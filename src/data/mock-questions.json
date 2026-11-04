@@ -1,0 +1,3555 @@
+[
+  {
+    "id": "celpip-speaking-t1-650da6",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Task 1: Giving Advice on Buying a First Used Car",
+    "question_number": "#101",
+    "title": "Task 1: Giving Advice on Buying a First Used Car",
+    "difficulty": "Medium",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Your younger cousin, Liam, recently got his driver's licence and is planning to buy his first used car in Ontario with a modest budget. Call Liam and advise him on what mechanical checks to make, how to inspect vehicle history reports, and why winter tires are crucial.",
+      "sample_answer": "Hey Liam! Huge congratulations on getting your driver's licence—that is a massive milestone! Since you are shopping for your first used car, here are three essential tips. First, never buy a vehicle without reviewing the Carfax report to ensure it has a clean title and no undisclosed accident history. Second, spend a hundred dollars to take the car to an independent certified mechanic for a pre-purchase inspection; they can spot rusted brake lines or engine leaks you might miss. Finally, remember to budget for a set of dedicated winter tires, because Ontario winters can be treacherous for new drivers. Call me before you make an offer, Liam!"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null,
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-full-mock-01"
+    }
+  },
+  {
+    "id": "celpip-writing-t1-b3ce00",
+    "exam_type": "celpip",
+    "skill": "writing",
+    "task_code": "celpip_w1",
+    "task_title": "Task 1: Writing an Email to Municipal Transit Authority",
+    "question_number": "#102",
+    "title": "Task 1: Writing an Email to Municipal Transit Authority",
+    "difficulty": "Medium",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "You regularly take the express commuter bus from your suburban neighbourhood to downtown, but over the past two months the 7:45 AM departure has been repeatedly delayed or canceled without prior notice. Write an email to the transit customer service manager (150–200 words):\n• Explain the punctuality issues and their impact on your job\n• Point out the lack of real-time mobile app alerts\n• Request concrete scheduling solutions and refund credits",
+      "sample_answer": "Dear Customer Service Manager,\n\nI am writing to express my mounting frustration regarding the reliability of the Route 42 Express bus from Maplewood to downtown. Over the past two months, the 7:45 AM scheduled departure has either been canceled or delayed by over 25 minutes on at least eight occasions. As a healthcare worker with rigid morning shift handovers, these chronic delays have jeopardized my punctuality and created tremendous professional anxiety.\n\nTo make matters worse, your transit tracking application consistently reports the bus as 'on time' even when no vehicle arrives at the stop, leaving dozens of passengers stranded in sub-zero winter temperatures without alternative travel arrangements.\n\nI urge transit management to dispatch a backup bus during peak morning hours and to update your GPS live-feed system promptly. Furthermore, I request a credit towards my monthly transit pass to compensate for the taxi fares I was forced to incur.\n\nSincerely,\nCandidate"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1620,
+    "min_words": 150,
+    "max_words": 200,
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-full-mock-01"
+    }
+  },
+  {
+    "id": "pte-core-speaking-ra-355c36",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "RA — Read Aloud: Marine Biodiversity Conservation",
+    "question_number": "#103",
+    "title": "RA — Read Aloud: Marine Biodiversity Conservation",
+    "difficulty": "Medium",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Look at the text below. In 35 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.",
+      "passage_text": "Marine protected areas play an indispensable role in safeguarding vulnerable coastal ecosystems from industrial overfishing and habitat degradation. By restricting commercial extraction within designated boundaries, these oceanic reserves allow depleted fish populations to recover, rebuild natural genetic diversity, and enhance the ecological resilience of surrounding open waters.",
+      "sample_answer": "Marine protected areas play an indispensable role in safeguarding vulnerable coastal ecosystems from industrial overfishing and habitat degradation. By restricting commercial extraction within designated boundaries, these oceanic reserves allow depleted fish populations to recover, rebuild natural genetic diversity, and enhance the ecological resilience of surrounding open waters."
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null,
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "medium",
+      "mock_set_id": "pte-core-mock-01"
+    }
+  },
+  {
+    "id": "pte-core-writing-we-0f829e",
+    "exam_type": "pte",
+    "skill": "writing",
+    "task_code": "we",
+    "task_title": "WE — Write Email: Rescheduling Client Consultation",
+    "question_number": "#104",
+    "title": "WE — Write Email: Rescheduling Client Consultation",
+    "difficulty": "Medium",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "You have a scheduled Zoom consultation with an important enterprise client tomorrow morning at 10:00 AM, but an urgent departmental server outage requires your full technical attention. Write an email to the client (80–120 words):\n• Apologize for the short-notice schedule adjustment\n• Explain the technical emergency succinctly\n• Propose two alternative meeting slots later in the week",
+      "sample_answer": "Dear Ms. Henderson,\n\nPlease accept my sincere apologies, but I must respectfully request to reschedule our consultation call set for tomorrow morning at 10:00 AM. Our IT infrastructure team has encountered an unexpected server outage this evening that requires my immediate, hands-on oversight to restore client database operations.\n\nTo ensure we have uninterrupted time to review your Q3 marketing strategy, would you be available to meet either on Thursday afternoon at 2:00 PM or Friday morning at 11:00 AM? If neither of these options fits your schedule, please let me know your availability next week.\n\nThank you for your understanding.\n\nBest regards,\nCandidate"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 540,
+    "min_words": 80,
+    "max_words": 120,
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "medium",
+      "mock_set_id": "pte-core-mock-01"
+    }
+  },
+  {
+    "id": "tcf-canada-writing-ee2-5d329a",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tâche 2 : Écrire un article de blog sur le télétravail",
+    "question_number": "#105",
+    "title": "Tâche 2 : Écrire un article de blog sur le télétravail",
+    "difficulty": "Hard",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Vous écrivez un court article pour le blog de votre entreprise (120 à 150 mots) pour partager votre expérience du travail hybride depuis deux ans. Exposez deux avantages majeurs pour votre équilibre de vie, mentionnez une difficulté surmontée et donnez une recommandation concrète à vos collègues.",
+      "sample_answer": "Après deux années passées en formule hybride, le bilan est extrêmement positif pour mon quotidien. D'une part, économiser deux heures de trajet chaque jour me permet de pratiquer une activité sportive régulière et de partager des repas équilibrés en famille. D'autre part, le calme de mon domicile favorise une concentration profonde sur les dossiers complexes.\n\nCertes, maintenir une frontière claire entre vie professionnelle et vie privée a représenté un défi initial. J'avais tendance à consulter mes courriels tard le soir. J'ai toutefois résolu ce problème en aménageant un espace dédié et en coupant rigoureusement les notifications après dix-huit heures.\n\nJe conseille vivement à mes collègues d'adopter des plages horaires strictes et de planifier des moments informels en visio pour préserver l'esprit d'équipe."
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150,
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "hard",
+      "mock_set_id": "tcf-canada-mock-01"
+    }
+  },
+  {
+    "id": "tef-canada-speaking-eo1-4e323c",
+    "exam_type": "tef",
+    "skill": "speaking",
+    "task_code": "tef_eo1",
+    "task_title": "Section A : Obtenir des renseignements pour un stage de cuisine",
+    "question_number": "#106",
+    "title": "Section A : Obtenir des renseignements pour un stage de cuisine",
+    "difficulty": "Hard",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Vous avez lu une petite annonce dans un journal montréalais proposant des ateliers de cuisine italienne le week-end. Vous téléphonez au responsable de l'atelier pour obtenir des renseignements complets (au moins 8 à 10 questions précises : horaires, matériel fourni, niveau requis, tarifs et politique d'annulation).",
+      "passage_text": "« Atelier de cuisine italienne traditionnelle à Montréal. Cours pour débutants et passionnés. Inscriptions ouvertes. Contact : 514-555-0199 »",
+      "sample_answer": "Bonjour Monsieur, je vous contacte au sujet de votre petite annonce pour les ateliers de cuisine italienne. Je serais vivement intéressé et j'aimerais vous poser quelques questions. Pourriez-vous tout d'abord me préciser les jours et horaires exacts des sessions du week-end ? Combien de participants accueillez-vous au maximum par atelier ? Les ingrédients et ustensiles professionnels sont-ils entièrement fournis ou devons-nous apporter notre propre tablier ? Proposez-vous des formules pour végétariens ? Enfin, quels sont vos tarifs par séance et quelles sont vos conditions de remboursement en cas d'empêchement ? Je vous remercie pour ces précisions."
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 300,
+    "min_words": null,
+    "max_words": null,
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "hard",
+      "mock_set_id": "tef-canada-mock-01"
+    }
+  },
+  {
+    "id": "celpip-celpip-full-mock-9d825b",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #1",
+    "question_number": "#107",
+    "title": "Celpip Full Mock #1",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nturingtest2\nturingtest2\nUser level:\nLevel 10\n280,531 points\nAug 17, 2022 7:01 PM in response to henryk224\nFLAC isn't a supported file type, hence the recommendation of a third party solution. FWIW I've just redownloaded a past purchase from Bandcamp in FLAC, then used MediaHuman to convert to ALAC. Works as expected and the converted files will import to Music."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-celpip-full-mock-755ef7",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #2",
+    "question_number": "#108",
+    "title": "Celpip Full Mock #2",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nturingtest2\nturingtest2\nUser level:\nLevel 10\n280,531 points\nAug 17, 2022 1:40 PM in response to henryk224\nTry this link instead:"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-celpip-full-mock-87dfb8",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #3",
+    "question_number": "#109",
+    "title": "Celpip Full Mock #3",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nDustin_R_308\nDustin_R_308\nUser level:\nCommunity Specialist\nAug 17, 2022 2:37 PM in response to henryk224\nGreetings henryk224,\nYou can learn how to convert supported files types here:"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-celpip-full-mock-ca8419",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #4",
+    "question_number": "#110",
+    "title": "Celpip Full Mock #4",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nturingtest2\nturingtest2\nUser level:\nLevel 10\n280,531 points\nAug 18, 2022 1:30 AM in response to henryk224\nThe Audio Convertor app should be free for basic conversion tasks. There are some additional features that can be paid for but you don't need those. I was able install it and convert a few files last night. Other similar software is available."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-celpip-full-mock-07c6fa",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #5",
+    "question_number": "#111",
+    "title": "Celpip Full Mock #5",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nturingtest2\nturingtest2\nUser level:\nLevel 10\n280,531 points\nAug 17, 2022 12:54 PM in response to henryk224\nTry"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-celpip-full-mock-65e4d5",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #6",
+    "question_number": "#112",
+    "title": "Celpip Full Mock #6",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nhenryk224\nhenryk224\nAuthor\nUser level:\nLevel 1\n11 points\nAug 17, 2022 1:35 PM in response to turingtest2"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-celpip-full-mock-ef017f",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_full_mock",
+    "task_title": "Celpip Full Mock #7",
+    "question_number": "#113",
+    "title": "Celpip Full Mock #7",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "User profile for user:\nhenryk224\nhenryk224\nAuthor\nUser level:\nLevel 1\n11 points\nAug 18, 2022 1:10 AM in response to turingtest2"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-full-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-254c38",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #1",
+    "question_number": "#114",
+    "title": "Read Aloud #1",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "I have stage fear; I can't talk to a stranger in person fluently in an IELTS speaking module, but PTE is computer based so that's the reason I have taken PTE Academic."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-44f2a5",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #2",
+    "question_number": "#115",
+    "title": "Read Aloud #2",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "The test is objective and there is no prejudice toward the test takers as there is no human interaction. The test result is available in hours after the test. I highly recommend PTE Academic if your state allows it."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-bd2d78",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #3",
+    "question_number": "#116",
+    "title": "Read Aloud #3",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "I can’t thank you enough, I passed my PTE because of your course and methods. Now, I can start my visa screening and continue with my process."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-c277e3",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #4",
+    "question_number": "#117",
+    "title": "Read Aloud #4",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "PTE Academic has made it possible for me to study at one of the top universities in Australia. Its rapid delivery of the test result saved me time... Honestly, I would highly recommend PTE Academic."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-93f75f",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #5",
+    "question_number": "#118",
+    "title": "Read Aloud #5",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "As an introvert, I feel that the speaking test on a computer help me to be more focused and less nervous. PTE more accurately reflects my speaking ability in English."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-48a08a",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #6",
+    "question_number": "#119",
+    "title": "Read Aloud #6",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "I chose PTE because... I heard from many of my friends that PTE uses computer-based testing which is something that I am comfortable with. PTE result is also quicker than any other English test acceptable in Australia."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-173038",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #1",
+    "question_number": "#120",
+    "title": "Read Aloud #1",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "PTE Academic has made it possible for me to study at one of the top universities in Australia. Its rapid delivery of the test result had saved me time... Honestly, I would highly recommend PTE Academic."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-75a00a",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #2",
+    "question_number": "#121",
+    "title": "Read Aloud #2",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Since it is a computer-based exam, it has no potential for examiner bias plus there are no added fees. I can’t thank you enough, I passed my PTE because of your course and methods. Now, I can start my visa screening."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-e21777",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #3",
+    "question_number": "#122",
+    "title": "Read Aloud #3",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "For someone who is terrified of public speaking and managing speaking anxiety, PTE is the best option to take."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tef-canada-tef-a-20bd48",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Learn More AboutAllTEF Canada ExamModules",
+    "question_number": "#123",
+    "title": "Learn More AboutAllTEF Canada ExamModules",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Your\nGuide\nto Succeeding on the\nTEF Canada Exam\nEverything you need to succeed on the TEF Canada exam, all in one place.\nMock Tests\n+\nSTUDENTS ASSISTED"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": null
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1620,
+    "min_words": 80,
+    "max_words": 200
+  },
+  {
+    "id": "tcf-canada-tcf-reading-0e6480",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "Une question ?",
+    "question_number": "#124",
+    "title": "Une question ?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Utilisez notre formulaire de contact pour nous envoyer votre message directement."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tef-canada-tef-a-2ab232",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "TEF Listening Section Simplified: Important Update for Septe",
+    "question_number": "#125",
+    "title": "TEF Listening Section Simplified: Important Update for Septe",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Starting September 2025, the TEF listening section will be simplified with fewer answer options and..."
+    },
+    "metadata": {
+      "frequency": "medium",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 80,
+    "max_words": 200
+  },
+  {
+    "id": "tef-canada-tcf-ee2-371ed3",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#126",
+    "title": "Free TEF practice",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Try the TEF format for free before you decide how much prep you need."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-258e5b",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#127",
+    "title": "Listening section page",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Format, level span, and score relevance for compréhension orale."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-5220ed",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#128",
+    "title": "Reading section page",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Format, level span, and score relevance for compréhension écrite."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tef-eo1-8feb3c",
+    "exam_type": "tef",
+    "skill": "speaking",
+    "task_code": "tef_eo1",
+    "task_title": "Speaking section page",
+    "question_number": "#129",
+    "title": "Speaking section page",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Task structure and scoring for expression orale."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tef-canada-tcf-ee2-c53f00",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#130",
+    "title": "Writing section page",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Task structure and scoring for expression écrite."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tef-a-a97fa4",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A : fait divers (continuation)",
+    "question_number": "#131",
+    "title": "Section A : fait divers (continuation)",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "On vous donne le début d'un article (un fait divers) ; vous écrivez la suite, 80 mots minimum, registre neutre et factuel (\"Les faits se sont déroulés…\")."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 80,
+    "max_words": 200
+  },
+  {
+    "id": "tef-canada-tef-b-e2454a",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_b",
+    "task_title": "Section B : argumentation, point de vue",
+    "question_number": "#132",
+    "title": "Section B : argumentation, point de vue",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "On vous présente une affirmation controversée ; vous écrivez 200 mots minimum pour défendre ou nuancer une position avec une structure argumentative claire."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 200,
+    "max_words": 350
+  },
+  {
+    "id": "tef-canada-tcf-ee2-a6302d",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#133",
+    "title": "TEF Canada Placement Check",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "No signup\nTEF Canada Placement Check\n15 questions · about 15 min · no signup. Listening and reading, up to 3 plays per recording. Instant level estimate.\nStart the placement check ↓"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-c11130",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#134",
+    "title": "TEF Canada Demo Mock Exam",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Free demo\nTEF Canada Demo Mock Exam\nSee your estimated level in all four skills: listening, reading, writing with AI feedback and speaking with an AI examiner. 8 questions, about 40 minutes, once per account.\nStart the free demo →\nYou create a free account first. No card needed."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-39a87b",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#135",
+    "title": "Fewer than 100 questions",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "The guarantee applies if you have answered fewer than 100 questions on the platform."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-cf87d5",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#136",
+    "title": "Just send an email",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Send your request tobilling@prepmyfuture.com."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-274cf9",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#137",
+    "title": "Atelier de préparation TEF",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Atelier de préparation TEF\nCompréhension écrite"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-4e4e41",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#138",
+    "title": "Atelier de préparation TEF",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Atelier de préparation TEF\nCompréhension orale"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-7fc652",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#139",
+    "title": "Tutoriel d’entraînement TEF",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Tutoriel d’entraînement TEF\nCompréhension écrite"
+    },
+    "metadata": {
+      "frequency": "medium",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-e9a7fb",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#140",
+    "title": "Tutoriel d’entraînement TEF",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Tutoriel d’entraînement TEF\nCompréhension orale"
+    },
+    "metadata": {
+      "frequency": "medium",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-85441b",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#141",
+    "title": "Tutoriel d’entraînement TEF",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Tutoriel d’entraînement TEF\nExpression écrite"
+    },
+    "metadata": {
+      "frequency": "medium",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tef-a-a6f8f9",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Le fait divers : préparer la section A de l’expression écrit",
+    "question_number": "#142",
+    "title": "Le fait divers : préparer la section A de l’expression écrit",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Vous vous posez des questions sur la section A de l’épreuve d’expression écrite du TEF, le fait divers, et vous demandez comment la préparer ? Si c’est le cas, cet article est fait pour vous !"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 80,
+    "max_words": 200
+  },
+  {
+    "id": "tef-canada-tef-b-3a0772",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_b",
+    "task_title": "L’argumentation : préparer la section B de l’expression écri",
+    "question_number": "#143",
+    "title": "L’argumentation : préparer la section B de l’expression écri",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Vous passez prochainement le TEF et vous vous demandez comment préparer la section B de l'expression écrite ? Dans cet article, nous vous donnons quelques conseils pour mieux vous y préparer."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 200,
+    "max_words": 350
+  },
+  {
+    "id": "celpip-giving-advice-488ab9",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "آمادگی برای سلپیپ",
+    "question_number": "#144",
+    "title": "آمادگی برای سلپیپ",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "آمادگی برای سلپیپ\nسلپیپ چیست؟\nCELPIP\nیا\nCanadian English Language Proficiency Index Program\nیک آزمون سنجش مهارت زبان انگلیسی است که برای ارزیابی توانایی‌های کاربردی زبان طراحی شده است. این آزمون به‌طور رسمی توسط\nاداره مهاجرت، پناهندگی و شهروندی کانادا (IRCC)\nبرای درخواست‌های اقامت دائم و سایر مسیرهای مهاجرتی پذیرفته می‌شود."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-abfc92",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "نمونه منابع آمادگی در آزمون سلپیپ",
+    "question_number": "#145",
+    "title": "نمونه منابع آمادگی در آزمون سلپیپ",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "نمونه منابع آمادگی در آزمون سلپیپ\nمی 3, 2020\nبرخی از متقاضیان مهاجرت به کانادا تقاضا داشتند که چند صفحه از منابع آزمون سلپیپ را قرار\nادامه مطلب »"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-3a7541",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "دوره آموزشی Celpip Listening",
+    "question_number": "#146",
+    "title": "دوره آموزشی Celpip Listening",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "دوره آموزشی Celpip Listening\nمارس 2, 2020\nکتاب PDF سلپیپ لیسنینگ (Celpip Listening Practice) به طور کاملا اختصاصی برای اولین بار در جهان توسط\nادامه مطلب »"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-de5e26",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #1",
+    "question_number": "#147",
+    "title": "Giving Advice #1",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Only thing I used for my CELPIP exam. it worth every penny. thank you for this amazing platform"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-404b04",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #2",
+    "question_number": "#148",
+    "title": "Giving Advice #2",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "This website has had a significant impact on my study routine. The materials are straightforward, highly effective, and easy to grasp. If you're getting ready for CELPIP, this is definitely the place to go!"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-1fa90a",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #3",
+    "question_number": "#149",
+    "title": "Giving Advice #3",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Did I found Celtestpip website by luck or by accident? Who knows…\nIt helped me pratice a lot from the 1000 test that they offer.\nThe friendly and quick responsive staff are very helpfull to answer any questions related to the website.\nCeltestpip helped me to overperfome on my Celpip exam.\nI would recommend this website to anyone who has some difficulties on any part of the Celpip test."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-21b699",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #4",
+    "question_number": "#150",
+    "title": "Giving Advice #4",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "I recently used CELTESTPIP to prepare for my CELPIP test, and I couldn't be happier with the results. The resources and practice tests were incredibly helpful and well-structured, making my study process smooth and effective. Thanks to CELTESTPIP, I passed my test with scores of 7 in Listening, and 8 in Reading, Writing, and Speaking! Highly recommend this service to anyone preparing for the CELPIP test."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-192224",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #5",
+    "question_number": "#151",
+    "title": "Giving Advice #5",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Great website! OMG I am so lucky to find this website. The system is great and helped me A LOT for my exam. Also cheaper than any other options."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-e65cf6",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #21",
+    "question_number": "#152",
+    "title": "Giving Advice #21",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "The customer service was top notch! Moon contacted me for help and figured out everything for me!"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-c77905",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #23",
+    "question_number": "#153",
+    "title": "Giving Advice #23",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "The website provided excellent resources and practice materials, making my CELPIP test preparation smooth and efficient. It boosted my confidence and helped me perform well on test day!"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-5ac465",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #24",
+    "question_number": "#154",
+    "title": "Giving Advice #24",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "I have tried the weekly subscription and it was all worth it. Very helpful and informative. I forgot to cancel the subscription prior to the renewal date but I still got refunded. Thank you so much."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-task-2-survey-459f58",
+    "exam_type": "celpip",
+    "skill": "writing",
+    "task_code": "celpip_w2",
+    "task_title": "Try this on a real Task 2 question, free",
+    "question_number": "#155",
+    "title": "Try this on a real Task 2 question, free",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Try this on a real Task 2 question, free\nSign up free and answer the first Writing Task 2 survey question on the real clock. You get up to three AI-scored tries, with feedback on what to fix before test day.\nAnswer a free Writing Task 2 question"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1620,
+    "min_words": 150,
+    "max_words": 200
+  },
+  {
+    "id": "celpip-giving-advice-b6a268",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Sample 1: Two-option, transit(169 words)",
+    "question_number": "#156",
+    "title": "Sample 1: Two-option, transit(169 words)",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Sample 1: Two-option, transit\n(169 words)\nPrompt\nYour city can add more bus-only lanes or reduce bus fares by 10%. Choose one and explain why it helps commuters more.\nI support adding more bus-only lanes, because they cut travel time and make service reliable. Price matters, but people stop using buses when trips take too long or the schedule cannot be trusted.\nFirst, dedicated lanes keep buses moving during rush hour. On Main Street, a trip that should take 20 minutes often becomes 40 because buses sit behind single-occupant cars. A bus lane would let them bypass that queue and stay on schedule.\nSecond, faster and more predictable trips bring in new riders. Commuters plan around time, not small savings. If the ride is quicker, more students and workers will leave the car at home, which reduces traffic for everyone.\nA 10% fare cut does help people who already ride, and for someone on a tight budget that is real money every month. But a cheaper ticket does not make the bus arrive. When buses run late, people miss classes and shifts, and a discount does not repair that. For these reasons, bus-only lanes deliver the bigger benefit."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-ddbde1",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Sample 2: Agree/disagree, workplace(176 words)",
+    "question_number": "#157",
+    "title": "Sample 2: Agree/disagree, workplace(176 words)",
+    "difficulty": "Hard",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Sample 2: Agree/disagree, workplace\n(176 words)\nPrompt\nYour employer proposes allowing staff to work from home two days a week. Statement:\n\"The company should allow two work-from-home days.\"\nDo you agree or disagree?\nI agree that the company should allow two work-from-home days. The main reason is that the office day and the productive day are not the same thing for everyone.\nFirst, quiet time is hard to find in an open office. Work that needs concentration, like writing reports and checking figures, gets broken up by interruptions every few minutes. Two days at home would give people a stretch of focused time without changing their total hours."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "hard",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-6688d7",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Sample 3: Two-option, parks(162 words)",
+    "question_number": "#158",
+    "title": "Sample 3: Two-option, parks(162 words)",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Sample 3: Two-option, parks\n(162 words)\nPrompt\nYour neighbourhood association has money for one improvement to the local park: more benches, or a new washroom building. Which do you support?\nI support building the washroom, because it decides whether people can stay in the park at all.\nFirst, the current single washroom cannot handle a busy weekend. At the summer concert in July, the line by the playground ran about 15 minutes, and I watched three families with small children pack up and leave before the music finished. Benches would not have kept any of them there.\nSecond, a proper washroom keeps the park usable in the cold months. Right now the portable unit is closed from November, so the walking path sits empty all winter even on clear days. Older neighbours in particular will not walk a loop that has nowhere to stop.\nMore benches would be genuinely pleasant, and anyone who has carried a toddler across that field knows the value of somewhere to sit. But a bench only improves a visit you were already able to make. For these reasons, the washroom is the better use of the money."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-28dbce",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Sample 4: Agree/disagree, library(160 words)",
+    "question_number": "#159",
+    "title": "Sample 4: Agree/disagree, library(160 words)",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Sample 4: Agree/disagree, library\n(160 words)\nPrompt\nYour city library is considering staying open until 9:00 p.m. on weekdays instead of closing at 6:00 p.m. Statement:\n\"The library should extend its weekday hours.\"\nDo you agree or disagree?\nI agree that the library should stay open until 9:00 p.m., because the current closing time locks out the people who need it most.\nFirst, most shift workers and newcomers finish work around 6:00 p.m. By the time they arrive the doors are shut. My neighbour is studying for a licensing exam and has one quiet place to do it, and three evenings a week she gets there ten minutes too late."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-7dc3ca",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Sample 5: Two-option, apartment building(158 words)",
+    "question_number": "#160",
+    "title": "Sample 5: Two-option, apartment building(158 words)",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Sample 5: Two-option, apartment building\n(158 words)\nPrompt\nYour building is choosing a new delivery policy: drivers leave all orders at the lobby desk, or drivers bring orders to each apartment door. Which do you support?\nI support keeping deliveries at the lobby desk, because it is the only version that works when nobody is home.\nFirst, door delivery assumes someone is there to answer. Most people on my floor work until at least 5:00 p.m., so a package left in a hallway sits unattended for hours. Two were taken from the seventh floor last winter, and neither was recovered.\nSecond, a single collection point is far easier to run. The desk staff already sign for mail, so adding parcels costs the building nothing, while door delivery means letting a different driver into the residential floors several times a day.\nDoor delivery is undeniably better for anyone who struggles with stairs or heavy boxes, and that is a real group of people in this building, not a small one. But the desk can hold a box for someone and bring it up on request. For these reasons, the lobby desk is the safer choice."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-17767c",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Sample 6: Agree/disagree, city centre(168 words)",
+    "question_number": "#161",
+    "title": "Sample 6: Agree/disagree, city centre(168 words)",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Sample 6: Agree/disagree, city centre\n(168 words)\nPrompt\nYour city is considering closing the four downtown blocks of Main Street to cars every Sunday. Statement:\n\"Main Street should be closed to cars on Sundays.\"\nDo you agree or disagree?\nI agree that Main Street should close to cars on Sundays, because the street is worth more to the city as a space than as a road.\nFirst, Sunday traffic there is light and the noise is not. Two lanes of cars run past cafes with outdoor seating that nobody uses, and the exhaust and engine noise are the reason. Closing the road for one day turns four blocks of asphalt into the largest public space downtown at no construction cost."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-43a8fd",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "CELPIP Email Format: What Examiners Mark in Task 1 (Video)",
+    "question_number": "#162",
+    "title": "CELPIP Email Format: What Examiners Mark in Task 1 (Video)",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Video Guides\nOct 21, 2026\nCELPIP Email Format: What Examiners Mark in Task 1 (Video)\nMatthew Zare"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-69732a",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "CELPIP Grammar 2026: How It Is Scored and What to Fix",
+    "question_number": "#163",
+    "title": "CELPIP Grammar 2026: How It Is Scored and What to Fix",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Writing\nSep 28, 2026\nCELPIP Grammar 2026: How It Is Scored and What to Fix\nMatthew Zare"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-9f7af4",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "CELPIP Writing Spell Check & Retake Rules: What You Must Know",
+    "question_number": "#164",
+    "title": "CELPIP Writing Spell Check & Retake Rules: What You Must Know",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Writing\nJul 16, 2026\nCELPIP Writing Spell Check & Retake Rules: What You Must Know\nMatthew Zare"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-f15009",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #3",
+    "question_number": "#165",
+    "title": "Giving Advice #3",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Video transcript: In terms of the biggest frustration when preparing for the celtip exam, I think was the fact that they used like physical papers. So I ran out of preparing materials quite quickly. So that was one of the problems. And also not being able to know if the answers were right or like have that instant feedback loop. And the exam here of help me with that.\nI think the biggest way that Exam Hero helped me is that it replicates, like, how it is having a private tutorial, like 24 7. And obviously you can practice anytime. So that was a big, big improvement for me. And also, the exams really look like the real exams. So that's also very good because I already got into the feeling of having the real exam just by doing practices on Exam Hero.\nI would say to my friend that they don't want to waste time using, like, random websites or different, like, PDFs, physical books and whatever. They should definitely try Exam Hero. And also being like, subscription, it's obviously very easy to. To get signed up. You can test it. So, yeah, there's not much that you can use.\n“\"The exams really look like the real exams, I already got into the feeling of having the real exam just by doing practices on ExamHero.\"”\nMike C.\nHalifax, NS\nPosted 5 months ago\nView full story"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-195042",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Listening Practice",
+    "question_number": "#166",
+    "title": "Listening Practice",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "With real-life conversations and timed questions, you'll train to stay focused, even when accents are fast or unfamiliar."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-958f90",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Reading Practice",
+    "question_number": "#167",
+    "title": "Reading Practice",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "You’ll learn how to scan, find key details, and understand questions quickly, just like the test expects."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-task-1-email-33dc31",
+    "exam_type": "celpip",
+    "skill": "writing",
+    "task_code": "celpip_w1",
+    "task_title": "CELPIP Writing guide: Writing an Email",
+    "question_number": "#168",
+    "title": "CELPIP Writing guide: Writing an Email",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Task 1 explained: the 1-3-1 email template and how to answer every prompt point."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1620,
+    "min_words": 150,
+    "max_words": 200
+  },
+  {
+    "id": "celpip-giving-advice-613a8d",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "CELPIP Speaking guide: Giving Advice",
+    "question_number": "#169",
+    "title": "CELPIP Speaking guide: Giving Advice",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Task 1 explained: the Feel · Tip · Tip · Cheer template for a clear answer."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-4a66b3",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Got Questions? We've Got Answers",
+    "question_number": "#170",
+    "title": "Got Questions? We've Got Answers",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Everything you need to know about preparing, practicing, scoring, and using our platform all in one place."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-4135e9",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Get scored on every section",
+    "question_number": "#171",
+    "title": "Get scored on every section",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Listening and Reading are marked automatically. Writing and Speaking are graded by the AI coach against the criteria official CELPIP raters use."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-6500b2",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Understand the task",
+    "question_number": "#172",
+    "title": "Understand the task",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Free study guides for every scored task, explaining what assessors mark and where people lose marks."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-f94b6c",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Charged after cancelling a gym membership",
+    "question_number": "#173",
+    "title": "Charged after cancelling a gym membership",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Sample\n1\nCharged after cancelling a gym membership\nYou cancelled your gym membership last month, but you have been charged again. Write an email to the gym manager.\nIn your email:\nexplain when and how you cancelled\ndescribe the problem with the charge\nsay what you want the gym to do",
+      "sample_answer": "172\nwords)\nDear Ms. Patel,\nI am writing about an incorrect charge on my credit card from FitLife Downtown. I cancelled my monthly membership in person at the front desk on September 3, and the staff member who helped me, Jordan, told me that no further payments would be taken. He also gave me a printed cancellation confirmation, which I still have.\nHowever, on October 1 I was charged the full monthly fee of $64.99. I have not visited the gym since I cancelled, so this payment is clearly an error. To make matters worse, my card was close to its limit, and the extra charge caused another one of my payments to be declined.\nI would therefore appreciate it if you could refund the $64.99 to my card within the next five business days and confirm in writing that my account is closed. I have attached a copy of my cancellation confirmation for your records.\nThank you for your prompt attention to this matter. I look forward to your reply.\nSincerely,\nDaniel Moreno\nWhy it scores CLB 9+\nTask fulfillment: each bullet gets its own paragraph, with dates, names and the exact amount.\nCoherence: \"However\", \"To make matters worse\" and \"therefore\" carry the reader from the facts to the request.\nVocabulary: precise, polite phrases such as \"clearly an error\" and \"for your records\" instead of angry ones.\nReadability: a firm, specific request with a deadline, which is what raters look for in a complaint."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-7822b4",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Apartment elevator out of service for two weeks",
+    "question_number": "#174",
+    "title": "Apartment elevator out of service for two weeks",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Sample\n2\nApartment elevator out of service for two weeks\nThe elevator in your apartment building has been out of service for two weeks. Write an email to the property management company.\nIn your email:\ndescribe the problem\nexplain how it is affecting you and other residents\nsuggest what the company should do",
+      "sample_answer": "182\nwords)\nDear Property Management Team,\nI live in unit 1207 at 45 Maple Avenue, and I am writing to complain about our elevator, which has been out of service since September 20. In two weeks, the only update residents have received is a handwritten sign in the lobby saying \"repairs in progress\", yet no technician appears to have visited.\nThis has become a serious problem for many of us. I live on the twelfth floor, so every trip with groceries means a long, exhausting climb. My elderly neighbour in unit 1204 uses a walker and has not been able to leave her apartment at all; she now relies on other residents to bring her food and medicine.\nI would ask you to do three things. First, please tell residents in writing when the repair will be finished. Second, until then, arrange help with deliveries for residents who cannot use the stairs. Finally, given how long this has lasted, a partial rent reduction for this month would be fair.\nI hope to hear from you by the end of this week.\nRegards,\nAmira Hassan\nWhy it scores CLB 9+\nTask fulfillment: the effect on other residents gets a concrete example, not just \"it is hard for everyone\".\nCoherence: \"First, Second, Finally\" makes three suggestions easy to follow.\nVocabulary: \"out of service\", \"relies on\" and \"partial rent reduction\" are natural, accurate word choices.\nReadability: varied sentences, including a semicolon and a contrast with \"yet\", without losing clarity."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-1d67e5",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Problems with a catering order for a family event",
+    "question_number": "#175",
+    "title": "Problems with a catering order for a family event",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Sample\n3\nProblems with a catering order for a family event\nYou ordered food from a catering company for a family event, but there were problems with the order. Write an email to the company's manager.\nIn your email:\ndescribe the event and what you ordered\nexplain what went wrong\nsay what you expect the company to do",
+      "sample_answer": "163\nwords)\nDear Mr. Chen,\nLast Saturday, I hosted my parents' 40th anniversary dinner for 30 guests, and I ordered catering from Golden Leaf Kitchen for the occasion. My order, which I placed three weeks in advance, included two vegetarian main dishes, a chicken curry and a dessert tray, to be delivered at 5:30 p.m.\nUnfortunately, the evening did not go as planned. The delivery arrived almost an hour late, so my guests waited without food. Moreover, one of the vegetarian dishes was missing entirely, which left my vegetarian relatives with very little to eat. When I called your restaurant, nobody could explain what had happened.\nI understand that mistakes happen, but this one spoiled an important family celebration. I would like a refund for the missing dish, which cost $120, and a partial refund of the delivery fee because of the delay. I would also appreciate an explanation of what went wrong.\nI look forward to hearing from you soon.\nYours sincerely,\nPriya Sharma\nWhy it scores CLB 9+\nTask fulfillment: the event, the order and the problems are all specific enough to act on.\nCoherence: \"Unfortunately\" and \"Moreover\" signal the shift to the problems and add the second one.\nVocabulary: relative clauses (\"which I placed\", \"which left\") show range without sounding forced.\nReadability: the tone stays reasonable (\"I understand that mistakes happen\"), which makes the request more persuasive."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-33b578",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #1",
+    "question_number": "#176",
+    "title": "Giving Advice #1",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Teacher Alan is excellent. He explains things meticulously, pointing out problems and solutions step by step. He's very patient! 😊👍🙏\nNicole is highly praised. She introduced the advantages of different courses and actively cooperated, becoming a bridge between me and the teacher. 👍😁"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-29f86e",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #2",
+    "question_number": "#177",
+    "title": "Giving Advice #2",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "I highly recommend the courses here! The teachers are all very professional and patient, and they have a good grasp of CELPIP exam techniques and question types. The in-class exercises and grading are also very effective and greatly help improve scores. Truly excellent!"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-fff8de",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #3",
+    "question_number": "#178",
+    "title": "Giving Advice #3",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "The teacher is very professional and improved my grades in a short period of time. The class schedule is also very flexible, with options for both online and offline classes. Highly recommended!"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-643d9f",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #4",
+    "question_number": "#179",
+    "title": "Giving Advice #4",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Teacher Alan is hilarious and he teaches well! Thank you so much to the whole team that keeps giving me advice!! In only 6 lessons, my reading score rise from 5.5 to 7.5. This is absolutely incredible!"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-fce824",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #5",
+    "question_number": "#180",
+    "title": "Giving Advice #5",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "I had an exceptional tutoring experience here, the teachers are great and helped me lots especially with English. I definitely could see my improvement!"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-9736f8",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Giving Advice #6",
+    "question_number": "#181",
+    "title": "Giving Advice #6",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "CTP is awesome! Teachers over there are super nice, and really helped me with my CELPIP speaking and writing a lot. I totally recommend it."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-b1b933",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 01",
+    "question_number": "#182",
+    "title": "General Mock Test 01",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 01 / 75\nLocked\nGeneral Mock Test 01\n~175 min · Listening, Reading, Writing, Speaking\n87 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-2781b9",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 02",
+    "question_number": "#183",
+    "title": "General Mock Test 02",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 02 / 75\nLocked\nGeneral Mock Test 02\n~175 min · Listening, Reading, Writing, Speaking\n88 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-d43c9e",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 03",
+    "question_number": "#184",
+    "title": "General Mock Test 03",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 03 / 75\nLocked\nGeneral Mock Test 03\n~175 min · Listening, Reading, Writing, Speaking\n87 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-b1f0b5",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 04",
+    "question_number": "#185",
+    "title": "General Mock Test 04",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 04 / 75\nLocked\nGeneral Mock Test 04\n~175 min · Listening, Reading, Writing, Speaking\n89 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-5ec0d3",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 05",
+    "question_number": "#186",
+    "title": "General Mock Test 05",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 05 / 75\nLocked\nGeneral Mock Test 05\n~175 min · Listening, Reading, Writing, Speaking\n87 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-ca71e5",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 06",
+    "question_number": "#187",
+    "title": "General Mock Test 06",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 06 / 75\nLocked\nGeneral Mock Test 06\n~175 min · Listening, Reading, Writing, Speaking\n86 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-0fa973",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 07",
+    "question_number": "#188",
+    "title": "General Mock Test 07",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 07 / 75\nLocked\nGeneral Mock Test 07\n~175 min · Listening, Reading, Writing, Speaking\n87 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-4338f0",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 08",
+    "question_number": "#189",
+    "title": "General Mock Test 08",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 08 / 75\nLocked\nGeneral Mock Test 08\n~175 min · Listening, Reading, Writing, Speaking\n90 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-6b6337",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "General Mock Test 09",
+    "question_number": "#190",
+    "title": "General Mock Test 09",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test 09 / 75\nLocked\nGeneral Mock Test 09\n~175 min · Listening, Reading, Writing, Speaking\n87 questions · Target CLB 7-10\nUpgrade to Start\nLog In"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-86a0fe",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "1500+ freeCELPIP practice tasks",
+    "question_number": "#191",
+    "title": "1500+ freeCELPIP practice tasks",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Practice Listening, Reading, Writing and Speaking with exam-style questions, real timers and answers, and start in seconds."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-d60ff6",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Welcome to Your Online CELPIP Practice Journey",
+    "question_number": "#192",
+    "title": "Welcome to Your Online CELPIP Practice Journey",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Get comprehensive, computer-based CELPIP mock tests that mirror the real exam experience. Prepare effectively and achieve your Canadian immigration goals."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "celpip-giving-advice-add337",
+    "exam_type": "celpip",
+    "skill": "speaking",
+    "task_code": "celpip_s1",
+    "task_title": "Ready for your Free CELPIP Practice Test?",
+    "question_number": "#193",
+    "title": "Ready for your Free CELPIP Practice Test?",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Begin your preparation today with our comprehensivefree CELPIP mock tests online."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "celpip-curated-mock-01"
+    },
+    "prep_seconds": 30,
+    "duration_seconds": 90,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-repeat-sentence-7f1915",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "rs",
+    "task_title": "Got Questions? We've Got Answers",
+    "question_number": "#194",
+    "title": "Got Questions? We've Got Answers",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Everything you need to know about PTE Core prep, scoring, free access, and refunds, all in one place."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 3,
+    "duration_seconds": 15,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-5c7c00",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Which question types does the PTE Core question bank cover?",
+    "question_number": "#195",
+    "title": "Which question types does the PTE Core question bank cover?",
+    "difficulty": "Medium",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Every type on the real exam. Speaking covers Personal Introduction, Read Aloud, Repeat Sentence, Describe Image, Respond to a Situation and Answer Short Question. Writing covers Summarize Written Text and Write Email. Reading covers Reading and Writing Fill in the Blanks, Multiple Choice single and multiple answers, Re-order Paragraphs and Reading Fill in the Blanks. Listening covers Summarize Spoken Text, Multiple Choice single and multiple answers, Listening Fill in the Blanks, Highlight Incorrect Words, Select Missing Word and Write from Dictation."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "medium",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-repeat-sentence-85853a",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "rs",
+    "task_title": "Can I practise one question type at a time?",
+    "question_number": "#196",
+    "title": "Can I practise one question type at a time?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Yes. The question bank is organised by skill and then by question type, so you can drill Repeat Sentence or Write from Dictation on its own rather than sitting a full two-hour mock exam. This is the fastest way to turn a specific weakness into a strength."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 3,
+    "duration_seconds": 15,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-6ac72b",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "How much of the question bank is free?",
+    "question_number": "#197",
+    "title": "How much of the question bank is free?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "You get 1 free practice question in every part of the question bank, so you can try each question type and see how the AI scoring works before deciding to upgrade. No credit card is needed."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-bb27c1",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "How many questions are in the bank?",
+    "question_number": "#198",
+    "title": "How many questions are in the bank?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "The bank holds thousands of PTE Core style questions across the four skills, and questions are added over time. Your attempt history is saved, so you can revisit a question and compare a new answer against your earlier one."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-ae0855",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Practice the Algorithm",
+    "question_number": "#199",
+    "title": "Practice the Algorithm",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Train with real-time AI feedback modelled on the latest scoring patterns."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-a0e04b",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "3500 + Questions to Practice",
+    "question_number": "#200",
+    "title": "3500 + Questions to Practice",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "We give the students various exercises and practice"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-e0f12d",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Practice Questions",
+    "question_number": "#201",
+    "title": "Practice Questions",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Thousands of practice questions with detailed explanations to reinforce your learning."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-4bbd00",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Practice Questions",
+    "question_number": "#202",
+    "title": "Practice Questions",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Test what you know. Learn from each explanation."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-8f9dab",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Frequently Asked Questions",
+    "question_number": "#203",
+    "title": "Frequently Asked Questions",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Everything you need to know about OpenExamPrep and its study resources."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-064567",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Top Practice Resources",
+    "question_number": "#204",
+    "title": "Top Practice Resources",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Ranked by study guide coverage, related article depth, and available practice question volume."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-17f217",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Get ready with over 3100practice questions",
+    "question_number": "#205",
+    "title": "Get ready with over 3100practice questions",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "If you want to pass PTE, you need to study smart.Through our practice exams, you can pass the exam in no time. Combined with over 20 scored mock tests and other PTE tools such as AI Machine Learning, practicing with our website gives you the best chance to succeed."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-924bc1",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Scored mock test (sectional)",
+    "question_number": "#206",
+    "title": "Scored mock test (sectional)",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "If you want to focus on one section of the exam, you can with our sectional mock tests. Choose from either Reading, Listening, Writing, or Speaking and focus on one area at a time."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-7e10de",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Most repeated practice questions",
+    "question_number": "#207",
+    "title": "Most repeated practice questions",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "You get to practice on realistic questions that appeared on our data bank."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-d80a79",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #1",
+    "question_number": "#208",
+    "title": "Read Aloud #1",
+    "difficulty": "Hard",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Failed PTE Core once before. Found this platform, focused on Listening for 3 weeks, and passed with CLB 9. The AI scoring was accurate — no surprises on test day."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "hard",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-a6c636",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #2",
+    "question_number": "#209",
+    "title": "Read Aloud #2",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Had 8 weeks before my deadline. Practiced 30 min daily, focused on Speaking. Got 90 on Speaking — higher than I expected."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-9d4651",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #3",
+    "question_number": "#210",
+    "title": "Read Aloud #3",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Only 20 minutes a day between shifts. The task-by-task structure let me focus on Reading without touching everything. CLB 8+ on first attempt."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-da6294",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #4",
+    "question_number": "#211",
+    "title": "Read Aloud #4",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Listening was my weakest skill. Two weeks on Summarize Spoken Text and Highlight Incorrect Words, and my score jumped 12 points."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-dbade7",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Read Aloud #6",
+    "question_number": "#212",
+    "title": "Read Aloud #6",
+    "difficulty": "Hard",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Needed CLB 9 across all four skills for max CRS points. Used this platform for 6 weeks. Got there. Now waiting for ITA."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "hard",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-028e5d",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Part 1: Speaking & Writing",
+    "question_number": "#213",
+    "title": "Part 1: Speaking & Writing",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Part 1: Speaking & Writing\n~50 min\nPersonal Introduction (unscored)\nRead Aloud\nRepeat Sentence\nDescribe Image\nRespond to a Situation\nAnswer Short Question"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-fib_rw-fc3d5f",
+    "exam_type": "pte",
+    "skill": "reading",
+    "task_code": "fib_rw",
+    "task_title": "Part 2: Reading",
+    "question_number": "#214",
+    "title": "Part 2: Reading",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Part 2: Reading\n~30 min\nReading & Writing: Fill in the Blanks\nMultiple Choice (Multiple Answers)\nReorder Paragraphs\nFill in the Blanks\nMultiple Choice (Single Answer)\nPractice Reading"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-summarize-spoken-text-c2e035",
+    "exam_type": "pte",
+    "skill": "listening",
+    "task_code": "sst",
+    "task_title": "Part 3: Listening",
+    "question_number": "#215",
+    "title": "Part 3: Listening",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Part 3: Listening\n~30 min\nSummarize Spoken Text\nMultiple Choice (Multiple Answers)\nFill in the Blanks\nMultiple Choice (Single Answer)\nSelect Missing Word\nHighlight Incorrect Words"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": 20,
+    "max_words": 30
+  },
+  {
+    "id": "pte-core-read-aloud-3574f5",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Does the mock test follow the real PTE Core sections?",
+    "question_number": "#216",
+    "title": "Does the mock test follow the real PTE Core sections?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Yes. The flow follows official PTE Core part sequencing with exam-style timing, mid-test navigation, and section breaks that match the real test."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-e30f0e",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "PTEcorepractice",
+    "question_number": "#217",
+    "title": "PTEcorepractice",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Best for:Repeating individual tasks and checking four scores against a CLB target."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-ac3c1d",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Pearson PTE Core AI Practice",
+    "question_number": "#218",
+    "title": "Pearson PTE Core AI Practice",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Best for:Official preparation materials, with a separate product for a scored readiness check."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-50a8b4",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Repeat a task and review feedback",
+    "question_number": "#219",
+    "title": "Repeat a task and review feedback",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Try PTEcorepractice for individual practice and a CLB target check. Start as a guest; a free account raises the daily allowance. Full mock tests require Premium."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-221f98",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "What can I practise free on PTEcorepractice?",
+    "question_number": "#220",
+    "title": "What can I practise free on PTEcorepractice?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Guests can view the first 5 questions per module and complete 3 attempts per module per day. A free account allows 10 per module per day. Premium removes those daily practice limits and includes full mock tests. Practice scores are third-party estimates, not Pearson results."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-bf586c",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "How does Pearson AI Practice differ from Scored Practice Tes",
+    "question_number": "#221",
+    "title": "How does Pearson AI Practice differ from Scored Practice Tes",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Pearson AI Practice supports learning with official preparation questions and AI guidance. Its free tier includes two diagnostic tests, sample questions and sample AI feedback. Pearson Scored Practice Tests are a separate readiness-check product using the official scoring engine."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "pte-core-read-aloud-fdf47e",
+    "exam_type": "pte",
+    "skill": "speaking",
+    "task_code": "ra",
+    "task_title": "Choose your next practice task",
+    "question_number": "#222",
+    "title": "Choose your next practice task",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Start with Read Aloud or Write Email to see how our practice feedback works, or enter your four scores in the CLB calculator. Use official Pearson scoring separately when checking exam readiness."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "pte-core-curated-mock-01"
+    },
+    "prep_seconds": 35,
+    "duration_seconds": 40,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-5aa4b3",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tcf Ee2 #2",
+    "question_number": "#223",
+    "title": "Tcf Ee2 #2",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "moeny1\nAbordabilité\nNous vous formons à des prix réduits\nbook1\nAccréditation\nTestez votre niveau et obtenez votre note selon le NCLC pour chaque épreuve\nscholl1\nExcellence"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee1-425376",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee1",
+    "task_title": "Octobre 2026",
+    "question_number": "#224",
+    "title": "Octobre 2026",
+    "difficulty": "Hard",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Correction des sujets d'expression écrite\nDes thèmes traités à un niveau avancé, pour vous aider à exceller dans votre préparation.\nOctobre 2026\nVoir la correction\nSeptembre 2026\nVoir la correction\nAoût 2026\nVoir la correction"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "hard",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 60,
+    "max_words": 120
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-d544e3",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Marc:",
+    "question_number": "#225",
+    "title": "Marc:",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Marc:\n“Salut Julie, tu as passé un bon week-end?”\nJulie:\n“Oui, très bien! Je suis allée au marché fermier samedi matin. J’ai acheté des légumes bio et du fromage local. Et toi?”\nMarc:\n“Moi, j’ai fait une randonnée avec des amis. Le temps était magnifique.”"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-e81c5b",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tcf Ee2 #3",
+    "question_number": "#226",
+    "title": "Tcf Ee2 #3",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "“Mesdames et messieurs, le train pour Montréal quittera la voie 8 dans dix minutes. Les passagers sont priés de se présenter à l’embarquement avec leur billet et une pièce d’identité. Merci.”"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-5b408a",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Objet : Invitation à la réunion d’équipe",
+    "question_number": "#227",
+    "title": "Objet : Invitation à la réunion d’équipe",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Objet : Invitation à la réunion d’équipe\nBonjour à tous,Je vous écris pour confirmer notre réunion mensuelle qui aura lieu ce vendredi 15 mars à 14h00 dans la salle de conférence B. Nous discuterons des résultats du premier trimestre et des objectifs pour le trimestre à venir.Veuillez préparer un bref rapport de vos activités actuelles. Si vous ne pouvez pas assister à cette réunion, merci de m’en informer avant mercredi.Cordialement,\nMarie Dubois, Responsable d’équipe"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-62dd64",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "GRANDE OUVERTURE : Librairie Le Petit Prince",
+    "question_number": "#228",
+    "title": "GRANDE OUVERTURE : Librairie Le Petit Prince",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "GRANDE OUVERTURE : Librairie Le Petit Prince\nSituée au cœur du quartier Latin, notre nouvelle librairie vous accueille du mardi au samedi, de 10h à 19h. Découvrez notre collection unique de littérature française et francophone.\nPromotion spéciale :\n-20% sur tous les romans pendant le mois d’ouverture! 45 rue des Écoles, Paris 5e"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-1611f9",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tcf Ee2 #6",
+    "question_number": "#229",
+    "title": "Tcf Ee2 #6",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "“Je m’appelle [name]. J’ai [age] ans et je viens de [country]. J’habite à [city] depuis [time]. Je travaille comme [profession]. Pendant mon temps libre, j’aime [activity 1] et [activity 2].”"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-7d8e6f",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tcf Ee2 #7",
+    "question_number": "#230",
+    "title": "Tcf Ee2 #7",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "“Sur cette photo, je vois un marché animé avec beaucoup de stands. À gauche, il y a un vendeur de fruits qui propose des pommes et des oranges. Au centre, des clients discutent avec les commerçants. L’atmosphère semble conviviale et animée.”"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-f6bede",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Open:",
+    "question_number": "#231",
+    "title": "Open:",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Open:\n“À mon avis, le télétravail présente des avantages significatifs pour les employés.”\nArgue:\n“D’une part, il offre plus de flexibilité et permet d’éviter les longs trajets. D’autre part, les employés peuvent organiser leur journée de manière plus efficace.”\nHandle pushback:\n“Certains diront que le télétravail crée de l’isolement. C’est vrai, mais un modèle hybride, avec deux jours au bureau et trois à la maison, résout ce problème.”\nClose:\n“En conclusion, je pense que le télétravail est bénéfique quand il est bien encadré.”"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-4b7339",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tcf Ee2 #9",
+    "question_number": "#232",
+    "title": "Tcf Ee2 #9",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Salut Thomas,Je suis vraiment désolé, mais je vais arriver en retard à notre rendez-vous de 14h. Il y a beaucoup de circulation sur l’autoroute à cause d’un accident. Je pense arriver vers 14h30 au plus tôt.Est-ce que ça te convient, ou préfères-tu qu’on se retrouve à 15h plutôt? Dis-moi ce qui fonctionne le mieux pour toi. Encore désolé pour le changement!À très bientôt,\n[Your name]"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-36e5de",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tcf Ee2 #10",
+    "question_number": "#233",
+    "title": "Tcf Ee2 #10",
+    "difficulty": "Medium",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Les réseaux sociaux sont devenus omniprésents dans notre quotidien. À mon avis, ils ont transformé nos relations de manière à la fois positive et négative.D’une part, ils permettent de rester en contact avec des amis et de la famille à l’étranger. Par exemple, grâce à WhatsApp, je peux parler avec mes parents chaque jour malgré la distance.Cependant, ces plateformes peuvent aussi remplacer les vraies conversations. On observe que beaucoup de jeunes préfèrent envoyer un message plutôt que se voir en personne.En conclusion, les réseaux sociaux sont un outil utile, mais il faut les utiliser avec modération pour préserver nos relations authentiques."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "medium",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-reading-219df4",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "Get thefull practice set",
+    "question_number": "#234",
+    "title": "Get thefull practice set",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Tell us where to send it and the gate opens for good on this device: every sample question, the matching audio and video, and two printable writing sections with model answers.\nSpeaking prompts with real sample recordingsTwo full writing tasks, downloadable as PDFReading passages styled on the real exam formatListening tracks at true exam pace"
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-reading-7684e7",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "Free TEF and TCF practice tests",
+    "question_number": "#235",
+    "title": "Free TEF and TCF practice tests",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Timed reading and listening questions in the exam format. Each audio clip plays once, and you see your score at the end. Free, no account needed."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-reading-f5a295",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "Practice shows you the format.A structured program builds th",
+    "question_number": "#236",
+    "title": "Practice shows you the format.A structured program builds th",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "These samples show you what to expect. The two programs below build the actual reading, listening, speaking and writing skills an examiner scores, from your first class to a test-ready mock exam."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-d386ba",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Still have exam questions?Ask them live.",
+    "question_number": "#237",
+    "title": "Still have exam questions?Ask them live.",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Bring your TEF or TCF questions straight to our instructors at the weekly Q&A. Pick your date and we'll send you the join link."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-1659c8",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Exam questions,answered.",
+    "question_number": "#238",
+    "title": "Exam questions,answered.",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "The questions students ask us most before booking a TEF or TCF test date."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-666fe2",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "TCF Canada practice test",
+    "question_number": "#239",
+    "title": "TCF Canada practice test",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Take a free TCF Canada practice test and get an instant CLB band estimate before paying for full prep."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee1-4e273e",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee1",
+    "task_title": "Tâche 1 — Message (60–120 mots)",
+    "question_number": "#240",
+    "title": "Tâche 1 — Message (60–120 mots)",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Court message à un destinataire (proche, collègue, voisin) pour décrire, raconter, donner des nouvelles. Le registre dépend du destinataire."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 60,
+    "max_words": 120
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-0d1c36",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Tâche 2 — Article / compte rendu (120–150 mots)",
+    "question_number": "#241",
+    "title": "Tâche 2 — Article / compte rendu (120–150 mots)",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Article pour un journal/blog : raconter, décrire, comparer. Registre semi-formel, structure narration + commentaire."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee3-d54bf8",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee3",
+    "task_title": "Tâche 3 — Argumentation à partir de 2 documents (120–180 mot",
+    "question_number": "#242",
+    "title": "Tâche 3 — Argumentation à partir de 2 documents (120–180 mot",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Vous comparez les points de vue de deux documents puis exprimez votre opinion. Texte structuré, registre formel."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 180
+  },
+  {
+    "id": "tcf-canada-tcf-reading-6b84a3",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "TCF Canada Placement Check",
+    "question_number": "#243",
+    "title": "TCF Canada Placement Check",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "No signup\nTCF Canada Placement Check\n15 questions · about 15 min · no signup. Listening and reading, up to 3 plays per recording. Instant level estimate.\nStart the placement check ↓"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-reading-30ef5f",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "TCF Canada Demo Mock Exam",
+    "question_number": "#244",
+    "title": "TCF Canada Demo Mock Exam",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Free demo\nTCF Canada Demo Mock Exam\nSee your estimated level in all four skills: listening, reading, writing with AI feedback and speaking with an AI examiner. 9 questions, about 45 minutes, once per account.\nStart the free demo →\nYou create a free account first. No card needed."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-reading-8bfbfa",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "Where can I find a free TCF Canada practice test?",
+    "question_number": "#245",
+    "title": "Where can I find a free TCF Canada practice test?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Begin with official France Éducation international examples for format, then use original, clearly labelled practice for additional repetition. This page includes an unofficial reading sample and guidance for all four sections."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-reading-b2d089",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "How many sections are in TCF Canada?",
+    "question_number": "#246",
+    "title": "How many sections are in TCF Canada?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "There are four mandatory tests for immigration: listening, reading, speaking and writing. Speaking and writing each contain three tasks, while listening and reading each contain 39 multiple-choice questions under the current format."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-4e48be",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Are unofficial TCF sample questions the same as the real tes",
+    "question_number": "#247",
+    "title": "Are unofficial TCF sample questions the same as the real tes",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "No. Unofficial questions can imitate skills and task types, but they are not live official content and cannot duplicate the test's calibrated scoring. Use them for practice, not prediction."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-reading-2692a8",
+    "exam_type": "tcf",
+    "skill": "reading",
+    "task_code": "tcf_reading",
+    "task_title": "Where can I find a free TEF Canada practice test?",
+    "question_number": "#248",
+    "title": "Where can I find a free TEF Canada practice test?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "Start with the official provider's preparation materials for authentic format guidance, then use clearly labelled original samples for additional repetition. This page includes an unofficial reading sample and links practice to the four current test sections."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 60,
+    "min_words": null,
+    "max_words": null
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-50227a",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Are practice-test scores the same as official TEF results?",
+    "question_number": "#249",
+    "title": "Are practice-test scores the same as official TEF results?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "No. Unofficial practice scores are estimates and cannot reproduce the official calibrated scoring and assessment process. Use them to track patterns and readiness, not as a certificate prediction."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tcf-canada-tcf-ee2-867488",
+    "exam_type": "tcf",
+    "skill": "writing",
+    "task_code": "tcf_ee2",
+    "task_title": "Are these sample questions from a real TEF Canada exam?",
+    "question_number": "#250",
+    "title": "Are these sample questions from a real TEF Canada exam?",
+    "difficulty": "Easy",
+    "is_prediction": true,
+    "content": {
+      "prompt_text": "No. The sample on this page is original and unofficial. Live exam content is not reproduced or represented as preparation material."
+    },
+    "metadata": {
+      "frequency": "high",
+      "difficulty": "easy",
+      "mock_set_id": "tcf-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-a47e8d",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#251",
+    "title": "TEF Canada practice test: sample questions",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "Three worked listening questions in the TEF Canada format, each with its recording: a conversation with drawings, a voicemail message and an interview you hear twice. Play the recording, choose an answer, then open the answer."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tcf-ee2-afdd8f",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Section A: Faits divers (≥ 80 mots)",
+    "question_number": "#252",
+    "title": "More TEF Canada practice test questions, no signup",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "111TEF practice questions with answers and explanations are open to everyone:97reading and14listening. Pick a set and start. No account needed.\n2024set,68questions2023set,14questions2022set,9questions2021set,8questions2020set,6questions2019set,6questions\nA paid plan adds full timed TEF Canada mock exams across all four sections, AI writing feedback and AI speaking conversations.See pricing."
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 120,
+    "max_words": 150
+  },
+  {
+    "id": "tef-canada-tef-a-3a097a",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_a",
+    "task_title": "Prepare yourself for section A of the TEF written expression",
+    "question_number": "#253",
+    "title": "Prepare yourself for section A of the TEF written expression",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "You would like to know more about the section A of the written expression test of the TEF, the story, and how to prepare for it?"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 80,
+    "max_words": 200
+  },
+  {
+    "id": "tef-canada-tef-b-30f26c",
+    "exam_type": "tef",
+    "skill": "writing",
+    "task_code": "tef_b",
+    "task_title": "Prepare yourself for section B of the TEF written expression",
+    "question_number": "#254",
+    "title": "Prepare yourself for section B of the TEF written expression",
+    "difficulty": "Easy",
+    "is_prediction": false,
+    "content": {
+      "prompt_text": "You are taking the TEF and would like to know how to prepare for section B of the written expression test?"
+    },
+    "metadata": {
+      "frequency": "standard",
+      "difficulty": "easy",
+      "mock_set_id": "tef-canada-curated-mock-01"
+    },
+    "prep_seconds": 0,
+    "duration_seconds": 1200,
+    "min_words": 200,
+    "max_words": 350
+  }
+]

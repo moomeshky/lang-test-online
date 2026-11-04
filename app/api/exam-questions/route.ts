@@ -1,0 +1,149 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseServerClient } from "@/lib/supabase";
+
+export const CATALOG_COLS =
+  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, created_at";
+
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
+  const exam = searchParams.get("exam");
+  const skill = searchParams.get("skill");
+  const task = searchParams.get("task");
+  const id = searchParams.get("id");
+  const view = searchParams.get("view");
+  const columnsParam = searchParams.get("columns");
+  const limit = Math.min(Math.max(parseInt(searchParams.get("limit") || "1000", 10), 1), 5000);
+  const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
+
+  const supabase = getSupabaseServerClient();
+  if (!supabase) {
+    return NextResponse.json(
+      {
+        success: false,
+        count: 0,
+        questions: [],
+        error: {
+          code: "NO_SUPABASE_CONFIG",
+          message: "Supabase URL or Key is not configured in environment.",
+        },
+      },
+      { status: 200 }
+    );
+  }
+
+  try {
+    // 1. Single Question lookup by ID: Always return full details
+    if (id) {
+      const { data: single, error: singleErr } = await supabase
+        .from("exam_questions")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (!singleErr && single) {
+        return NextResponse.json({
+          success: true,
+          count: 1,
+          question: single,
+          questions: [single],
+          error: null,
+        });
+      }
+
+      // Fallback check on 'questions' table
+      const { data: singleFlat } = await supabase
+        .from("questions")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+
+      if (singleFlat) {
+        return NextResponse.json({
+          success: true,
+          count: 1,
+          question: singleFlat,
+          questions: [singleFlat],
+          error: null,
+        });
+      }
+
+      return NextResponse.json({
+        success: false,
+        count: 0,
+        question: null,
+        questions: [],
+        error: { code: "NOT_FOUND", message: "Question not found" },
+      });
+    }
+
+    // 2. Projection: List/Catalog queries select lightweight columns
+    // Avoids fetching heavy 'passage' or full test content until the candidate enters a question.
+    let selectFields = "*";
+    if (view === "catalog" || columnsParam === "catalog") {
+      selectFields = CATALOG_COLS;
+    } else if (columnsParam && columnsParam !== "full") {
+      selectFields = columnsParam;
+    }
+
+    let query = supabase.from("exam_questions").select(selectFields, { count: "exact" });
+
+    if (exam) {
+      query = query.eq("exam_type", exam.toLowerCase());
+    }
+
+    if (skill) {
+      query = query.eq("skill", skill.toLowerCase());
+    }
+
+    if (task) {
+      const alt = task.includes("_") ? task.replace(/_/g, "-") : task.replace(/-/g, "_");
+      query = query.in("task_code", [task, alt, task.toLowerCase()]);
+    }
+
+    query = query.order("created_at", { ascending: false }).range(offset, offset + limit - 1);
+
+    const { data, error, count } = await query;
+
+    if (error) {
+      return NextResponse.json(
+        {
+          success: false,
+          count: 0,
+          total: 0,
+          questions: [],
+          error: {
+            code: error.code,
+            message: error.message,
+            hint:
+              error.hint ||
+              (error.code === "42501"
+                ? "Run GRANT ALL ON TABLE public.exam_questions TO anon, authenticated; in Supabase SQL Editor"
+                : undefined),
+          },
+        },
+        { status: 200 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      count: data?.length || 0,
+      total: count ?? data?.length ?? 0,
+      questions: data || [],
+      error: null,
+    });
+  } catch (err: any) {
+    return NextResponse.json(
+      {
+        success: false,
+        count: 0,
+        questions: [],
+        error: {
+          code: "SERVER_ERROR",
+          message: err?.message || String(err),
+        },
+      },
+      { status: 200 }
+    );
+  }
+}

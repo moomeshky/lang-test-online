@@ -1,0 +1,344 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import {
+  canonicalExamKey,
+  type ExamKey,
+  type SkillKey,
+  type Difficulty,
+  type QuestionStatus,
+  type CurationTier,
+  type ExamQuestion,
+} from "@/lib/questionsRepo";
+import { auditExamQuestion } from "@/lib/qaCurationEngine";
+
+interface RawQuestionPayload {
+  id?: string;
+  exam?: string;
+  exam_type?: string;
+  skill?: string;
+  task_id?: string | number;
+  task_code?: string;
+  task_title?: string;
+  title?: string;
+  difficulty?: Difficulty;
+  frequency?: string;
+  status?: QuestionStatus;
+  curation_tier?: CurationTier;
+  quality_score?: number;
+  audit_notes?: string;
+  prompt_text?: string;
+  passage?: string;
+  passage_text?: string;
+  options?: string[];
+  correct_answer?: string | string[];
+  sample_answer?: string;
+  explanation_fa?: string;
+  metadata?: Record<string, any>;
+  content?: {
+    prompt_text?: string;
+    passage_text?: string;
+    options?: string[];
+    correct_answer?: string | string[];
+    sample_answer?: string;
+    explanation_fa?: string;
+    [key: string]: any;
+  };
+  prep_seconds?: number;
+  duration_seconds?: number;
+  min_words?: number;
+  max_words?: number;
+  is_prediction?: boolean;
+}
+
+function normalizeInputItem(item: RawQuestionPayload) {
+  const normExam = (canonicalExamKey(item.exam || item.exam_type) || item.exam || item.exam_type || "celpip").toLowerCase() as ExamKey;
+  const normSkill = (item.skill || "writing").toLowerCase().trim() as SkillKey;
+  const taskId = String(item.task_id || item.task_code || `${normExam}_${normSkill}_1`).trim();
+  const title = (item.title || `${normExam.toUpperCase()} ${normSkill} Question`).trim();
+  const promptText = item.prompt_text || item.content?.prompt_text || "";
+  const passageText = item.passage || item.passage_text || item.content?.passage_text || null;
+  const options = Array.isArray(item.options)
+    ? item.options
+    : Array.isArray(item.content?.options)
+    ? item.content.options
+    : null;
+  const sampleAnswer = item.sample_answer || item.content?.sample_answer || null;
+  const explanationFa = item.explanation_fa || item.content?.explanation_fa || null;
+  const correctAnswer = item.correct_answer || item.content?.correct_answer || null;
+  const difficulty = (["Easy", "Medium", "Hard"].includes(item.difficulty || "") ? item.difficulty : "Medium") as Difficulty;
+  const frequency = item.frequency || "High";
+  const durationSeconds = item.duration_seconds !== undefined ? Number(item.duration_seconds) : undefined;
+  const prepSeconds = item.prep_seconds !== undefined ? Number(item.prep_seconds) : undefined;
+  const minWords = item.min_words !== undefined ? Number(item.min_words) : undefined;
+  const maxWords = item.max_words !== undefined ? Number(item.max_words) : undefined;
+  const taskTitle = item.task_title || title;
+
+  const qId =
+    item.id && String(item.id).trim().length > 0
+      ? String(item.id).trim()
+      : `gen_${normExam}_${taskId}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+
+  const isPte = normExam === "pte" || (normExam as string) === "pte-core";
+  const isPrediction = isPte
+    ? Boolean(item.is_prediction || item.metadata?.is_prediction || item.metadata?.is_core_p)
+    : false;
+
+  const rawMetadata = (item.metadata && typeof item.metadata === "object" ? { ...item.metadata } : {}) as Record<string, any>;
+  if (!isPte) {
+    delete rawMetadata.is_prediction;
+    delete rawMetadata.is_core_p;
+  }
+
+  const tempContent = {
+    prompt_text: promptText,
+    passage_text: passageText || undefined,
+    options: options || undefined,
+    correct_answer: correctAnswer || undefined,
+    sample_answer: sampleAnswer || undefined,
+    explanation_fa: explanationFa || undefined,
+    ...(item.content && typeof item.content === "object" ? item.content : {}),
+  };
+
+  const tempQ: ExamQuestion = {
+    id: qId,
+    exam_type: normExam,
+    skill: normSkill,
+    task_code: String(taskId),
+    task_title: taskTitle,
+    title,
+    difficulty,
+    is_prediction: isPrediction,
+    content: tempContent,
+    prep_seconds: prepSeconds,
+    duration_seconds: durationSeconds,
+    min_words: minWords,
+    max_words: maxWords,
+    status: item.status,
+    curation_tier: item.curation_tier,
+    quality_score: item.quality_score,
+    audit_notes: item.audit_notes,
+  };
+
+  const audit = auditExamQuestion(tempQ);
+  const status: QuestionStatus = item.status || audit.status;
+  const curationTier: CurationTier = item.curation_tier || audit.curation_tier;
+  const qualityScore =
+    typeof item.quality_score === "number" ? item.quality_score : audit.quality_score;
+  const auditNotes = item.audit_notes || audit.audit_notes;
+
+  // Payload for "questions" table schema (as legacy fallback)
+  const flatQuestionsPayload = {
+    id: qId,
+    exam: normExam,
+    skill: normSkill,
+    task_id: String(taskId),
+    title,
+    prompt_text: promptText,
+    passage: passageText,
+    options,
+    metadata: {
+      difficulty,
+      frequency,
+      status,
+      curation_tier: curationTier,
+      quality_score: qualityScore,
+      audit_notes: auditNotes,
+      duration_seconds: durationSeconds,
+      prep_seconds: prepSeconds,
+      min_words: minWords,
+      max_words: maxWords,
+      sample_answer: sampleAnswer,
+      explanation_fa: explanationFa,
+      correct_answer: correctAnswer,
+      task_title: taskTitle,
+      is_prediction: isPte ? isPrediction : false,
+      ...rawMetadata,
+    },
+  };
+
+  // Payload for "exam_questions" table schema (primary canonical schema)
+  const examQuestionsPayload = {
+    id: qId,
+    exam_type: normExam,
+    skill: normSkill,
+    task_code: String(taskId),
+    task_title: taskTitle,
+    title,
+    difficulty,
+    is_prediction: isPrediction,
+    status,
+    curation_tier: curationTier,
+    quality_score: qualityScore,
+    audit_notes: auditNotes,
+    content: tempContent,
+    prep_seconds: prepSeconds,
+    duration_seconds: durationSeconds,
+    min_words: minWords,
+    max_words: maxWords,
+  };
+
+  return {
+    qId,
+    flatQuestionsPayload,
+    examQuestionsPayload,
+  };
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+
+    if (!body) {
+      return NextResponse.json(
+        { success: false, error: "محتوای درخواست نامعتبر است." },
+        { status: 400 }
+      );
+    }
+
+    const rawItems: RawQuestionPayload[] = Array.isArray(body)
+      ? body
+      : Array.isArray(body?.questions)
+      ? body.questions
+      : [body];
+
+    if (rawItems.length === 0) {
+      return NextResponse.json(
+        { success: false, error: "هیچ سوالی برای ذخیره ارسال نشده است." },
+        { status: 400 }
+      );
+    }
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceRoleKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+    if (!supabaseUrl || !serviceRoleKey) {
+      return NextResponse.json(
+        { success: false, error: "پیکربندی کلید سرور Supabase یافت نشد." },
+        { status: 500 }
+      );
+    }
+
+    // Initialize Supabase admin client with Service Role Key to bypass RLS policies
+    const supabase = createClient(supabaseUrl, serviceRoleKey, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+
+    const normalized = rawItems.map(normalizeInputItem);
+    const examQuestionsRecords = normalized.map((n) => n.examQuestionsPayload);
+    const flatQuestionsRecords = normalized.map((n) => n.flatQuestionsPayload);
+
+    let savedToAny = false;
+    let lastError: string | null = null;
+    const savedIds: string[] = [];
+
+    // 1. Attempt upsert into 'exam_questions' (core repo table)
+    const { data: dataExam, error: errExam } = await supabase
+      .from("exam_questions")
+      .upsert(examQuestionsRecords, { onConflict: "id" })
+      .select("id");
+
+    if (!errExam) {
+      savedToAny = true;
+      if (Array.isArray(dataExam)) {
+        dataExam.forEach((r) => r.id && savedIds.push(r.id));
+      }
+    } else {
+      // If error is NOT table-not-found (42P01 / PGRST205), note error
+      if (errExam.code !== "42P01" && errExam.code !== "PGRST205") {
+        lastError = errExam.message;
+        console.warn("[save-question] exam_questions upsert error:", errExam.message);
+      }
+    }
+
+    // 2. Dual-support: Also attempt upsert into 'questions' table (matches questions schema)
+    const { data: dataFlat, error: errFlat } = await supabase
+      .from("questions")
+      .upsert(flatQuestionsRecords, { onConflict: "id" })
+      .select("id");
+
+    if (!errFlat) {
+      savedToAny = true;
+      if (Array.isArray(dataFlat)) {
+        dataFlat.forEach((r) => r.id && !savedIds.includes(r.id) && savedIds.push(r.id));
+      }
+    } else {
+      if (errFlat.code !== "42P01" && errFlat.code !== "PGRST205") {
+        if (!savedToAny) {
+          lastError = errFlat.message;
+        }
+        console.warn("[save-question] questions upsert notice:", errFlat.message);
+      }
+    }
+
+    // If both failed and we encountered a hard error
+    if (!savedToAny && lastError) {
+      return NextResponse.json(
+        { success: false, error: `خطا در ذخیره در Supabase: ${lastError}` },
+        { status: 500 }
+      );
+    }
+
+    const firstId = savedIds[0] || normalized[0]?.qId;
+
+    return NextResponse.json({
+      success: true,
+      questionId: firstId,
+      question: normalized[0]?.examQuestionsPayload,
+      count: normalized.length,
+    });
+  } catch (err: unknown) {
+    console.error("[save-question API] Exception:", err);
+    return NextResponse.json(
+      {
+        success: false,
+        error: err instanceof Error ? err.message : "خطای ناشناخته در سرور هنگام ذخیره سوال",
+      },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get("id");
+
+    if (!id) {
+      return NextResponse.json({ success: false, error: "شناسه سوال الزامی است." }, { status: 400 });
+    }
+
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const serviceRoleKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+    if (!supabaseUrl || !serviceRoleKey) {
+      return NextResponse.json(
+        { success: false, error: "پیکربندی کلید سرور Supabase یافت نشد." },
+        { status: 500 }
+      );
+    }
+
+    const supabase = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+
+    await supabase.from("exam_questions").delete().eq("id", id);
+    await supabase.from("questions").delete().eq("id", id);
+
+    return NextResponse.json({ success: true, message: "سوال با موفقیت حذف گردید." });
+  } catch (err: unknown) {
+    return NextResponse.json(
+      { success: false, error: err instanceof Error ? err.message : "خطا در حذف سوال" },
+      { status: 500 }
+    );
+  }
+}
+

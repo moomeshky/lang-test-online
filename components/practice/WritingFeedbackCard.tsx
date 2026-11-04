@@ -1,0 +1,450 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import {
+  Award,
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  Copy,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Sparkles,
+  Info,
+  BookOpen,
+  HelpCircle,
+  Flame,
+  ArrowRight,
+  RotateCcw,
+} from "lucide-react";
+import type { WritingEvaluationResponse, InLineCorrection } from "@/app/api/ai/evaluate-writing/route";
+
+interface WritingFeedbackCardProps {
+  evaluation: WritingEvaluationResponse | null;
+  isLoading?: boolean;
+  userText: string;
+  onRetry?: () => void;
+  className?: string;
+}
+
+export default function WritingFeedbackCard({
+  evaluation,
+  isLoading = false,
+  userText,
+  onRetry,
+  className = "",
+}: WritingFeedbackCardProps) {
+  const [selectedCorrection, setSelectedCorrection] = useState<InLineCorrection | null>(null);
+  const [modelAnswerOpen, setModelAnswerOpen] = useState(true);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyModel = () => {
+    if (!evaluation?.model_rewrite_clb9) return;
+    navigator.clipboard.writeText(evaluation.model_rewrite_clb9);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  // Build annotated text highlighting original errors
+  const annotatedTextSegments = useMemo(() => {
+    if (!userText || !evaluation?.in_line_corrections?.length) {
+      return [{ text: userText, correction: null }];
+    }
+
+    const corrections = evaluation.in_line_corrections;
+    const segments: { text: string; correction: InLineCorrection | null }[] = [];
+    let remaining = userText;
+
+    // Find first occurrence of any correction phrase
+    while (remaining.length > 0) {
+      let earliestMatch: { index: number; correction: InLineCorrection } | null = null;
+
+      for (const corr of corrections) {
+        if (!corr.original) continue;
+        const idx = remaining.toLowerCase().indexOf(corr.original.toLowerCase());
+        if (idx !== -1 && (earliestMatch === null || idx < earliestMatch.index)) {
+          earliestMatch = { index: idx, correction: corr };
+        }
+      }
+
+      if (earliestMatch) {
+        if (earliestMatch.index > 0) {
+          segments.push({
+            text: remaining.slice(0, earliestMatch.index),
+            correction: null,
+          });
+        }
+        const matchLength = earliestMatch.correction.original.length;
+        segments.push({
+          text: remaining.slice(earliestMatch.index, earliestMatch.index + matchLength),
+          correction: earliestMatch.correction,
+        });
+        remaining = remaining.slice(earliestMatch.index + matchLength);
+      } else {
+        segments.push({ text: remaining, correction: null });
+        break;
+      }
+    }
+
+    return segments;
+  }, [userText, evaluation]);
+
+  // Loading state with animated rubric scanner
+  if (isLoading) {
+    return (
+      <div
+        className={`w-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-8 text-center space-y-6 ${className}`}
+        dir="rtl"
+      >
+        <div className="relative w-16 h-16 mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <Sparkles className="w-8 h-8 animate-pulse" />
+          </div>
+          <div className="absolute inset-0 rounded-2xl border-2 border-indigo-500 border-t-transparent animate-spin" />
+        </div>
+
+        <div className="space-y-2">
+          <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+            موتور هوش مصنوعی در حال ارزیابی پاسخ شماست...
+          </h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+            تطبیق خط‌به‌خط با سنجه‌های رسمی آزمون، بررسی دامنه لغات، صحت دستوری و محاسبه معیار زبانی CLB 9+
+          </p>
+        </div>
+
+        {/* Step-by-step scanner indicator pulses */}
+        <div className="max-w-xs mx-auto space-y-2 pt-2 text-start text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>شمارش و تحلیل طول کلمات و قالب تسک</span>
+          </div>
+          <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 animate-pulse">
+            <div className="w-4 h-4 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin shrink-0" />
+            <span>اسکن خطاهای گرامری، ساختار جملات و املای واژگان</span>
+          </div>
+          <div className="flex items-center gap-2 text-slate-400">
+            <div className="w-4 h-4 rounded-full border border-slate-300 dark:border-slate-700 shrink-0" />
+            <span>تدوین بازنویسی نمونه پاسخ سطح طلایی (Band 9 Rewrite)</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!evaluation) return null;
+
+  const scorePercentage = Math.round((evaluation.overall_score / evaluation.max_score) * 100);
+
+  return (
+    <div
+      className={`w-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 sm:p-8 space-y-8 animate-in fade-in duration-200 ${className}`}
+      dir="rtl"
+    >
+      {/* 1. Header & Score Summary Card */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 p-6 rounded-2xl bg-gradient-to-r from-indigo-50/80 via-purple-50/40 to-white dark:from-indigo-950/40 dark:via-purple-950/20 dark:to-slate-900 border border-indigo-100 dark:border-indigo-900/50">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">
+              کارنامه تحلیلی هوش مصنوعی
+            </span>
+            {evaluation.submission_id && (
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 inline-flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                <span>ذخیره در تاریخچه</span>
+              </span>
+            )}
+            {evaluation.is_fallback && (
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+                ارزیابی سنجه‌ای پایه
+              </span>
+            )}
+          </div>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+            نتیجه ارزیابی رسمی نگارش
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            نمره و برآورد سطح مهاجرتی کانادا بر اساس سنجه‌های آزمون
+          </p>
+        </div>
+
+        {/* Circular Progress & Level Capsule */}
+        <div className="flex items-center gap-4 self-start sm:self-auto">
+          {/* Circular Score Ring */}
+          <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
+            <svg className="w-20 h-20 -rotate-90" viewBox="0 0 36 36">
+              <path
+                className="text-slate-200 dark:text-slate-800"
+                strokeWidth="3.5"
+                stroke="currentColor"
+                fill="none"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+              <path
+                className="text-indigo-600 transition-all duration-1000 ease-out"
+                strokeDasharray={`${scorePercentage}, 100`}
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                stroke="currentColor"
+                fill="none"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+            </svg>
+            <div className="absolute flex flex-col items-center">
+              <span className="text-base font-black text-slate-900 dark:text-white" dir="ltr">
+                {evaluation.overall_score}
+              </span>
+              <span className="text-[9px] text-slate-400">از {evaluation.max_score}</span>
+            </div>
+          </div>
+
+          {/* Benchmark Badge */}
+          <div className="flex flex-col gap-1">
+            <div className="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-black text-sm shadow-sm" dir="ltr">
+              {evaluation.estimated_clb_or_nclb}
+            </div>
+            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+              {scorePercentage >= 75 ? "✅ واجد شرایط اکسپرس انتری" : "⚠️ نیازمند تمرین و ارتقا"}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Sub-Scores Breakdown Table */}
+      {evaluation.sub_scores?.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <span>📊</span>
+              <span>تفکیک نمرات بر پایه معیارهای رسمی (Sub-Scores):</span>
+            </h3>
+            <span className="text-xs text-slate-400">
+              {evaluation.sub_scores.length} سنجه ارزیابی
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {evaluation.sub_scores.map((item, idx) => {
+              const ratio = item.max_score > 0 ? item.score / item.max_score : 0;
+              const color =
+                ratio >= 0.8
+                  ? "bg-emerald-500 text-emerald-700 dark:text-emerald-300"
+                  : ratio >= 0.6
+                  ? "bg-amber-500 text-amber-700 dark:text-amber-300"
+                  : "bg-rose-500 text-rose-700 dark:text-rose-300";
+
+              return (
+                <div
+                  key={idx}
+                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span className="text-slate-900 dark:text-white" dir="ltr">
+                      {item.criterion}
+                    </span>
+                    <span className="font-mono text-xs">
+                      {item.score} / {item.max_score}
+                    </span>
+                  </div>
+
+                  {/* Score Bar */}
+                  <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${
+                        ratio >= 0.8 ? "bg-emerald-500" : ratio >= 0.6 ? "bg-amber-500" : "bg-rose-500"
+                      }`}
+                      style={{ width: `${Math.round(ratio * 100)}%` }}
+                    />
+                  </div>
+
+                  {item.feedback && (
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {item.feedback}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 3. Interactive Text Inspector (Error Highlighter) */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span>🔍</span>
+            <span>تحلیل تعاملی متن شما (Text Inspector):</span>
+          </h3>
+          <span className="text-xs text-slate-400">
+            {evaluation.in_line_corrections?.length || 0} خطا یا پیشنهاد ویرایشی
+          </span>
+        </div>
+
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          روی عبارت‌های هایلایت‌شده کلیک کنید تا علت خطا و شکل صحیح آن را در جعبه راهنما مشاهده کنید.
+        </p>
+
+        {/* Text Container with Clickable Highlights */}
+        <div
+          className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 font-sans text-sm leading-8 text-slate-800 dark:text-slate-100 select-text whitespace-pre-wrap"
+          dir="ltr"
+        >
+          {annotatedTextSegments.map((seg, idx) => {
+            if (!seg.correction) {
+              return <span key={idx}>{seg.text}</span>;
+            }
+
+            const corr = seg.correction;
+            const isSelected = selectedCorrection === corr;
+
+            const badgeStyles: Record<string, string> = {
+              grammar: "bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-200 border-b-2 border-rose-500",
+              vocab: "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-200 border-b-2 border-amber-500",
+              spelling: "bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-200 border-b-2 border-purple-500",
+              punctuation: "bg-blue-100 dark:bg-blue-950/80 text-blue-800 dark:text-blue-200 border-b-2 border-blue-500",
+            };
+
+            const styleClass = badgeStyles[corr.type] || badgeStyles.grammar;
+
+            return (
+              <mark
+                key={idx}
+                onClick={() => setSelectedCorrection(isSelected ? null : corr)}
+                className={`cursor-pointer px-1 py-0.5 rounded transition mx-0.5 font-medium ${styleClass} ${
+                  isSelected ? "ring-2 ring-indigo-500 shadow-sm" : "hover:opacity-80"
+                }`}
+                title="کلیک برای مشاهده توضیح خطا"
+              >
+                {seg.text}
+              </mark>
+            );
+          })}
+        </div>
+
+        {/* Selected Correction Tooltip / Card */}
+        {selectedCorrection && (
+          <div
+            className="p-4 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs space-y-2 animate-in fade-in slide-in-from-top-1 duration-150"
+            dir="rtl"
+          >
+            <div className="flex items-center justify-between">
+              <span className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+                <Info className="w-4 h-4" />
+                <span>تحلیل خطای انتخاب‌شده ({selectedCorrection.type}):</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedCorrection(null)}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
+              >
+                <XCircle className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3 font-mono text-xs" dir="ltr">
+              <span className="line-through text-rose-600 bg-rose-50 dark:bg-rose-950/50 px-2 py-0.5 rounded border border-rose-200 dark:border-rose-900">
+                {selectedCorrection.original}
+              </span>
+              <span className="text-slate-400">→</span>
+              <span className="text-emerald-700 dark:text-emerald-300 font-bold bg-emerald-50 dark:bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-900">
+                {selectedCorrection.corrected}
+              </span>
+            </div>
+
+            <p className="text-slate-700 dark:text-slate-200 leading-relaxed font-sans pt-1">
+              {selectedCorrection.explanation}
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* 4. Strengths & Areas for Improvement */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Strengths */}
+        {evaluation.strengths?.length > 0 && (
+          <div className="p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/40 space-y-2.5">
+            <h4 className="text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <span>نقاط قوت برجسته (Strengths):</span>
+            </h4>
+            <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc ps-4 leading-relaxed">
+              {evaluation.strengths.map((str, idx) => (
+                <li key={idx}>{str}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Weaknesses */}
+        {evaluation.weaknesses?.length > 0 && (
+          <div className="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 space-y-2.5">
+            <h4 className="text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 text-amber-600" />
+              <span>محورهای نیازمند تقویت (Areas for Improvement):</span>
+            </h4>
+            <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300 list-disc ps-4 leading-relaxed">
+              {evaluation.weaknesses.map((w, idx) => (
+                <li key={idx}>{w}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {/* 5. AI Model Answer (Band 9 / C1 Rewrite) */}
+      {evaluation.model_rewrite_clb9 && (
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setModelAnswerOpen(!modelAnswerOpen)}
+            className="w-full p-4 flex items-center justify-between text-start cursor-pointer hover:bg-slate-100/60 dark:hover:bg-slate-800/80 transition"
+          >
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span className="text-xs font-bold text-slate-900 dark:text-white">
+                پاسخ نمونه طلایی سطح ۹ (AI Model Rewrite - CLB 9+ / C1)
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] text-slate-400 font-medium hidden sm:inline">
+                {modelAnswerOpen ? "بستن کادر" : "نمایش متن کامل"}
+              </span>
+              {modelAnswerOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </div>
+          </button>
+
+          {modelAnswerOpen && (
+            <div className="p-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                  پاسخ کامل و حرفه‌ای متناسب با دقیقاً همان صورت سوال:
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCopyModel}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:text-indigo-600 transition cursor-pointer"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? "کپی شد" : "کپی متن"}</span>
+                </button>
+              </div>
+
+              <div
+                className="p-4 rounded-xl bg-white dark:bg-slate-950 font-sans text-sm leading-7 text-slate-900 dark:text-slate-100 select-text whitespace-pre-wrap border border-slate-200 dark:border-slate-800"
+                dir="ltr"
+              >
+                {evaluation.model_rewrite_clb9}
+              </div>
+
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                💡 این پاسخ نمونه از واژگان پیشرفته، افعال چندکلمه‌ای استاندارد، حروف ربط طبیعی و پاراگراف‌بندی هدفمند جهت کسب حداکثر نمره نگارش استفاده نموده است.
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+

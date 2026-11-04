@@ -1,0 +1,674 @@
+import { getSupabaseClient } from "@/lib/supabase";
+
+export type GhostLevel = "standard" | "advanced" | "custom";
+
+export interface GhostBlueprint {
+  id: string;
+  exam: string;
+  taskId: string;
+  level: GhostLevel;
+  title: string;
+  templateText: string;
+  wordCount: number;
+  highlightPatterns?: string[]; // key phrases or discourse markers
+}
+
+export interface CustomTemplate {
+  id: string;
+  exam: string;
+  taskId: string;
+  title: string;
+  template_text: string;
+  level?: string;
+  created_at?: string;
+}
+
+/**
+ * Pre-defined blueprints for official exams (Standard / CLB 7-8 vs. Advanced / CLB 9-10 / C1).
+ */
+export const BUILTIN_GHOST_TEMPLATES: Record<string, Record<"standard" | "advanced", GhostBlueprint[]>> = {
+  // CELPIP Writing Task 1 (Email)
+  "celpip_1": {
+    standard: [
+      {
+        id: "celpip_w1_std_1",
+        exam: "celpip",
+        taskId: "1",
+        level: "standard",
+        title: "Standard Email Blueprint (CLB 7-8)",
+        templateText: `Dear Mr. Smith,
+
+I am writing this email to bring to your attention a problem regarding our apartment maintenance. Over the past week, the heating system in unit 402 has not been working properly, causing uncomfortable temperatures.
+
+Firstly, my family has had to rely on space heaters, which are inefficient and increase our electricity costs. Secondly, we noticed a strange noise coming from the radiators whenever the system attempts to turn on. 
+
+To resolve this issue promptly, could you please arrange for a certified HVAC technician to inspect our unit this Thursday afternoon? Furthermore, please let me know when we can expect a permanent repair.
+
+Thank you for your time and understanding. I look forward to hearing from you soon.
+
+Sincerely,
+Alex Taylor`,
+        wordCount: 125,
+      },
+      {
+        id: "celpip_w1_std_2",
+        exam: "celpip",
+        taskId: "1",
+        level: "standard",
+        title: "Standard Workplace Request (CLB 7-8)",
+        templateText: `Dear Ms. Davis,
+
+I am writing to formally request approval to adjust my working hours for the upcoming fall semester. As part of my professional development, I have enrolled in an evening project management certification course.
+
+Starting next month, the lectures will take place on Tuesday and Thursday afternoons. Therefore, I would like to propose starting my work day one hour earlier, at 7:30 a.m., so that I can complete all my daily obligations without falling behind on team deadlines.
+
+Could we schedule a brief 10-minute meeting this Wednesday morning to review this proposal in person? I am confident this arrangement will not disrupt our team workflow.
+
+Thank you very much for considering my request.
+
+Best regards,
+Jordan Lee`,
+        wordCount: 121,
+      },
+    ],
+    advanced: [
+      {
+        id: "celpip_w1_adv_1",
+        exam: "celpip",
+        taskId: "1",
+        level: "advanced",
+        title: "Official Band 9+ Exemplary Email (CLB 9-10)",
+        templateText: `Dear Property Management Team,
+
+I am writing to register an urgent complaint regarding the persistent failure of our central heating infrastructure in building 45 Maple Avenue. Despite previous verbal assurances from the on-site superintendent, the ambient temperature in unit 1204 has repeatedly dropped below acceptable municipal standards over the preceding fortnight.
+
+This ongoing outage poses several tangible difficulties for our household. Most critically, my elderly mother, who suffers from chronic arthritis, cannot withstand prolonged exposure to sub-standard indoor temperatures. Furthermore, our reliance on auxiliary electric heaters has led to a steep, unwarranted increase in our monthly utility expenditure.
+
+To rectify this unacceptable situation, I request that you dispatch a licensed technician within forty-eight hours to thoroughly overhaul the heating furnace. Additionally, given the disruption and personal expense incurred, a modest twenty percent abatement on this month's maintenance fee would represent a fair gesture of goodwill.
+
+I appreciate your prompt attention to this urgent matter and anticipate your written response by Friday morning.
+
+Yours sincerely,
+Marcus Vance`,
+        wordCount: 168,
+      },
+      {
+        id: "celpip_w1_adv_2",
+        exam: "celpip",
+        taskId: "1",
+        level: "advanced",
+        title: "Official Band 9+ Workplace Dilemma (CLB 9-10)",
+        templateText: `Dear Ms. Henderson,
+
+I am writing to formally propose an operational update to our current hybrid work policy. Following extensive consultations with senior team members across product development, it has become evident that our current fixed three-day in-office requirement is inadvertently impeding productivity and employee retention.
+
+Firstly, team members report substantial disruptions when conducting cross-regional sprint planning meetings amidst our open-plan office acoustics. Secondly, affording employees greater scheduling autonomy would significantly alleviate peak-hour transit stress, thereby enhancing daily focus during core delivery hours.
+
+To establish a mutually advantageous balance, I suggest introducing a trial period wherein teams can autonomously select two designated collaborative anchor days per week. Could we allocate fifteen minutes during tomorrow's executive briefing to discuss the transition metrics outlined in the attached proposal?
+
+Thank you for your receptive leadership and continuous support of team wellness.
+
+Warm regards,
+Elena Rostova`,
+        wordCount: 151,
+      },
+    ],
+  },
+
+  // CELPIP Writing Task 2 (Survey Response)
+  "celpip_2": {
+    standard: [
+      {
+        id: "celpip_w2_std_1",
+        exam: "celpip",
+        taskId: "2",
+        level: "standard",
+        title: "Standard Survey Response (Option A / Green Park)",
+        templateText: `In response to the city council's survey regarding the vacant downtown land, I strongly support Option A: developing an open-air public green park. While I acknowledge the commercial benefits of building another shopping plaza, I believe a public park would offer superior long-term advantages for our residents.
+
+First and foremost, our downtown core already has numerous commercial retail centers, but it suffers from a noticeable shortage of recreational green spaces. A well-designed park would give families, office workers, and senior citizens a peaceful sanctuary to exercise and unwind outdoors.
+
+Secondly, preserving natural greenery improves urban air quality and provides crucial cooling during summer heatwaves. This environmental consideration is vital for promoting healthy, sustainable community living.
+
+In conclusion, constructing a welcoming public park will significantly enrich the overall quality of life for everyone in our neighbourhood.
+
+Thank you for seeking citizen input on this important decision.`,
+        wordCount: 153,
+      },
+    ],
+    advanced: [
+      {
+        id: "celpip_w2_adv_1",
+        exam: "celpip",
+        taskId: "2",
+        level: "advanced",
+        title: "Official Band 9+ Survey Response (Option A vs B)",
+        templateText: `In response to the municipal council's survey regarding the redevelopment of the waterfront parcel, I firmly advocate for Option A: constructing an open-air public park and community recreation pavilion. While developing a multi-level commercial complex would admittedly augment short-term municipal tax revenues, a public park yields far greater social, environmental, and civic dividends for the general populace.
+
+First and foremost, our downtown sector is already saturated with corporate retail malls, yet it suffers from an acute deficit of accessible, low-impact green spaces. Establishing a vibrant public park would provide urban families, remote professionals, and elderly citizens with an inclusive sanctuary for physical exercise and psychological rejuvenation.
+
+Furthermore, integrating natural wetlands and native tree canopies into our urban core plays an indispensable role in combating the urban heat island effect and mitigating rainwater runoff. Investing in sustainable civic infrastructure ultimately enhances long-term property values and fosters civic pride far more effectively than another commercial shopping plaza.
+
+Taking these compelling arguments into consideration, I wholeheartedly urge council members to endorse Option A. Thank you for welcoming resident perspectives on this critical municipal initiative.`,
+        wordCount: 178,
+      },
+    ],
+  },
+
+  // PTE Core Summarize Written Text (SWT)
+  "pte_summarize_written_text": {
+    standard: [
+      {
+        id: "pte_swt_std_1",
+        exam: "pte",
+        taskId: "summarize_written_text",
+        level: "standard",
+        title: "Standard Single-Sentence Summary (30-40 words)",
+        templateText: `Although urban migration offers individuals better employment prospects and educational facilities, rapid demographic growth often exerts severe strain on municipal infrastructure, thereby necessitating comprehensive long-term urban planning and sustained investment in public transit.`,
+        wordCount: 33,
+      },
+    ],
+    advanced: [
+      {
+        id: "pte_swt_adv_1",
+        exam: "pte",
+        taskId: "summarize_written_text",
+        level: "advanced",
+        title: "Flawless PTE Core Complex Compound Sentence (40-48 words)",
+        templateText: `While recent technological breakthroughs in renewable energy have dramatically lowered generation costs across North America, systemic infrastructural inadequacies within regional power grids continue to hinder widespread adoption; consequently, substantial governmental subsidies and regulatory reforms remain essential to achieve carbon neutrality goals by 2030.`,
+        wordCount: 44,
+      },
+    ],
+  },
+
+  // PTE Core Write Email
+  "pte_write_email": {
+    standard: [
+      {
+        id: "pte_we_std_1",
+        exam: "pte",
+        taskId: "write_email",
+        level: "standard",
+        title: "PTE Core Concise 100-Word Email",
+        templateText: `Dear Mr. Robinson,
+
+I am writing to inquire about the upcoming training workshop on workplace communication scheduled for next Tuesday. 
+
+Firstly, could you please clarify whether training materials will be provided digitally or in hard copy? Secondly, I would appreciate confirmation regarding the exact room number and whether remote attendance via videoconference is permissible. Finally, please let me know if any preparatory reading is required prior to the opening session.
+
+Thank you for your guidance. I look forward to your response.
+
+Sincerely,
+Jordan Reed`,
+        wordCount: 88,
+      },
+    ],
+    advanced: [
+      {
+        id: "pte_we_adv_1",
+        exam: "pte",
+        taskId: "write_email",
+        level: "advanced",
+        title: "PTE Core Band 90 Flawless Business Email",
+        templateText: `Dear Ms. Montgomery,
+
+I am writing regarding the upcoming regional client symposium scheduled for next Thursday morning. 
+
+Firstly, I would be grateful if you could confirm the exact schedule and whether audiovisual projection facilities will be available for our department's keynote presentation. Secondly, could you inform me of the anticipated attendee headcount so that we can prepare sufficient briefing dossiers? Finally, please let me know if special dietary accommodations have been finalized for our visiting corporate guests.
+
+Thank you for your assistance, and I anticipate your prompt clarification.
+
+Kind regards,
+Alex Mercer`,
+        wordCount: 92,
+      },
+    ],
+  },
+
+  // TCF Canada Expression Écrite - Tâche 1 (Message court)
+  "tcf_1": {
+    standard: [
+      {
+        id: "tcf_ee1_std_1",
+        exam: "tcf",
+        taskId: "1",
+        level: "standard",
+        title: "Modèle TCF Tâche 1 : Invitation & Remerciement (Niveau B1/B2)",
+        templateText: `Salut Thomas,
+
+J'espère que tu vas très bien ! Je t'écris pour te remercier chaleureusement pour ton aide précieuse lors de mon déménagement le week-end dernier.
+
+Pour fêter mon installation dans mon nouvel appartement, j'organise une petite crémaillère ce samedi 15 novembre à partir de 19h00. Il y aura plusieurs amis de l'université, de la bonne musique et un buffet canadien où chacun apporte un plat typique.
+
+Dis-moi si tu es disponible avant jeudi afin que je puisse m'organiser pour les courses. N'hésite pas à venir avec ta conjointe !
+
+Au plaisir de te revoir très bientôt,
+Amicalement,
+Marc`,
+        wordCount: 99,
+      },
+    ],
+    advanced: [
+      {
+        id: "tcf_ee1_adv_1",
+        exam: "tcf",
+        taskId: "1",
+        level: "advanced",
+        title: "Modèle TCF Tâche 1 : Expression raffinée (Niveau B2/C1)",
+        templateText: `Chère Sophie,
+
+Je tiens tout d'abord à t'exprimer ma sincère gratitude pour ta chaleureuse carte de félicitations reçue à l'occasion de ma récente promotion professionnelle.
+
+Afin de célébrer cette heureuse étape comme il se doit, j'ai le grand plaisir de te convier à un dîner convivial chez moi le samedi 22 novembre dès 19h30. Ce sera l'occasion idéale de nous retrouver en toute simplicité et d'échanger autour d'un savoureux repas fait maison.
+
+Pourrais-tu avoir l'amabilité de me confirmer ta présence avant la fin de semaine afin que je peaufine les préparatifs culinaires ?
+
+En attendant la joie de te recevoir, reçois mes pensées les plus affectueuses.
+
+Bien à toi,
+Julien`,
+        wordCount: 111,
+      },
+    ],
+  },
+
+  // TCF Canada Expression Écrite - Tâche 3 (Essai argumentatif)
+  "tcf_3": {
+    standard: [
+      {
+        id: "tcf_ee3_std_1",
+        exam: "tcf",
+        taskId: "3",
+        level: "standard",
+        title: "TCF Tâche 3 : Essai argumentatif structuré (Niveau B2)",
+        templateText: `De nos jours, la question du télétravail suscite de vifs débats au sein de notre société. Alors que certains privilégient la présence physique au bureau, d'autres vantent la flexibilité du travail à distance.
+
+D'une part, les détracteurs soulignent que le télétravail peut entraîner un sentiment d'isolement social et nuire à la cohésion d'équipe. De surcroît, la frontière entre vie privée et vie professionnelle a tendance à s'estomper, provoquant un stress accru chez certains employés.
+
+D'autre part, les partisans de cette pratique rappellent que la suppression des trajets quotidiens permet d'économiser un temps précieux et de réduire considérablement l'empreinte carbone. En outre, une plus grande autonomie favorise souvent une meilleure concentration et une productivité accrue.
+
+En conclusion, il me semble indispensable de trouver un compromis équilibré en adoptant un modèle hybride, combinant efficacité personnelle et collaboration collective.`,
+        wordCount: 139,
+      },
+    ],
+    advanced: [
+      {
+        id: "tcf_ee3_adv_1",
+        exam: "tcf",
+        taskId: "3",
+        level: "advanced",
+        title: "TCF Tâche 3 : Essai dialectique magistral (Niveau C1)",
+        templateText: `À l'ère de la transformation numérique, la démocratisation du travail à distance soulève des interrogations fondamentales quant à l'organisation future du monde professionnel. Si cette mutation offre des perspectives d'émancipation indéniables, elle n'est pas exempte d'écueils majeurs.
+
+D'un côté, il convient de reconnaître que le télétravail généralisé comporte des dérives non négligeables. L'effritement du sentiment d'appartenance institutionnelle et la raréfaction des interactions informelles menacent la dynamique d'innovation collective. De surcroît, la porosité grandissante entre sphère intime et impératifs professionnels engendre un risque avéré de surmenage intellectuel.
+
+D'un autre côté, cette flexibilité organisationnelle confère aux salariés une autonomie hautement émancipatrice. L'éradication des temps de transport pendulaire allège le fardeau mental des travailleurs tout en participant activement à la décarbonation urbaine. Par ailleurs, les entreprises bénéficient d'un vivier de compétences élargi, s'affranchissant des contraintes géographiques traditionnelles.
+
+En somme, loin d'opposer stérilement présentiel et distanciel, l'enjeu réside désormais dans l'instauration d'un modèle hybride concerté, garantissant à la fois l'épanouissement individuel et la pérennité du collectif.`,
+        wordCount: 168,
+      },
+    ],
+  },
+
+  // TEF Canada Section B (Lettre argumentative)
+  "tef_2": {
+    standard: [
+      {
+        id: "tef_b_std_1",
+        exam: "tef",
+        taskId: "2",
+        level: "standard",
+        title: "TEF Section B : Lettre d'opinion formelle (Niveau B2)",
+        templateText: `Monsieur le Rédacteur en chef,
+
+Ayant pris connaissance avec le plus grand intérêt de votre récent article consacré à la gratuité des transports publics urbains, je me permets de vous adresser ce courrier afin d'exprimer mon total désaccord avec les thèses défendues dans vos colonnes.
+
+En premier lieu, la gratuité des transports collectifs constitue un levier d'équité sociale incontestable. Elle offre aux étudiants, aux aînés et aux ménages modestes une mobilité garantie, favorisant ainsi leur pleine insertion socio-économique.
+
+En second lieu, cette mesure incite directement les automobilistes à renoncer à leur véhicule personnel, ce qui permettrait de désengorger les artères urbaines et de diminuer drastiquement les émissions de gaz à effet de serre.
+
+Espérant que ces quelques réflexions sauront trouver un écho favorable auprès de vos lecteurs, je vous prie d'agréer, Monsieur le Rédacteur en chef, mes salutations distinguées.
+
+Alexandre Tremblay`,
+        wordCount: 147,
+      },
+    ],
+    advanced: [
+      {
+        id: "tef_b_adv_1",
+        exam: "tef",
+        taskId: "2",
+        level: "advanced",
+        title: "TEF Section B : Plaidoyer éloquent (Niveau C1)",
+        templateText: `Monsieur le Rédacteur en chef,
+
+C'est avec une vive perplexité que j'ai parcouru la tribune publiée dans votre dernière édition, stigmatisant l'éventuelle instauration de la gratuité des transports en commun dans notre agglomération. En tant que citoyen engagé, je me fais un devoir de réfuter ces assertions réductrices.
+
+D'emblée, affirmer que la gratuité compromettrait la qualité des services relève d'une méconnaissance des impératifs contemporains. Loin de représenter une dépense dispendieuse, l'accessibilité universelle aux transports doit être appréhendée comme un investissement pérenne en faveur de la justice sociale, permettant aux catégories les plus vulnérables de s'émanciper des contingences tarifaires.
+
+En outre, sur le plan écologique, cette incitation audacieuse constitue l'unique parade crédible à l'hégémonie automobile qui asphyxie nos centres-villes. Les bénéfices en matière de santé publique et d'atténuation du dérèglement climatique compensent largement les coûts de fonctionnement initiaux.
+
+Confiant dans votre volonté d'animer un débat pluraliste, je vous saurais gré de bien vouloir accorder à ce point de vue l'hospitalité de vos colonnes.
+
+Veuillez agréer, Monsieur le Rédacteur en chef, l'expression de ma considération distinguée.
+
+Julien Beaulieu`,
+        wordCount: 178,
+      },
+    ],
+  },
+};
+
+/**
+ * Normalizes exam and taskId keys to match blueprint lookup.
+ */
+export function getBlueprintLookupKey(exam: string, taskId: string): string {
+  const normExam = exam.toLowerCase().replace(/[-_]/g, "");
+  const normTask = taskId.toLowerCase().replace(/[-_]/g, "").replace(/\D/g, "");
+
+  if (normExam.includes("celpip")) {
+    return normTask === "2" || normTask.includes("survey") ? "celpip_2" : "celpip_1";
+  }
+  if (normExam.includes("pte")) {
+    if (normTask.includes("email") || normTask === "2" || normTask.includes("we")) {
+      return "pte_write_email";
+    }
+    return "pte_summarize_written_text";
+  }
+  if (normExam.includes("tcf")) {
+    if (normTask === "3") return "tcf_3";
+    if (normTask === "2") return "tcf_3"; // fallback or general
+    return "tcf_1";
+  }
+  if (normExam.includes("tef")) {
+    return normTask === "1" ? "tef_2" : "tef_2";
+  }
+
+  return "celpip_1";
+}
+
+/**
+ * Retrieves built-in blueprints for the specified exam, task, and level.
+ */
+export function getAvailableBlueprints(
+  exam: string,
+  taskId: string,
+  level: "standard" | "advanced",
+  sampleAnswerFallback?: string
+): GhostBlueprint[] {
+  const key = getBlueprintLookupKey(exam, taskId);
+  const found = BUILTIN_GHOST_TEMPLATES[key]?.[level] || [];
+
+  if (found.length > 0) {
+    return found;
+  }
+
+  // Fallback to sampleAnswer if present
+  if (sampleAnswerFallback && sampleAnswerFallback.trim().length > 20) {
+    return [
+      {
+        id: `fallback_${exam}_${taskId}`,
+        exam,
+        taskId,
+        level,
+        title: level === "advanced" ? "Official Model Response (Band 9+)" : "Standard Sample Response",
+        templateText: sampleAnswerFallback.trim(),
+        wordCount: sampleAnswerFallback.trim().split(/\s+/).filter(Boolean).length,
+      },
+    ];
+  }
+
+  // Generic universal fallback
+  return [
+    {
+      id: "generic_sample",
+      exam,
+      taskId,
+      level,
+      title: "Universal Writing Framework",
+      templateText: `In response to the prompt, I am writing to outline my perspective with clarity and precision.
+
+First and foremost, it is important to emphasize that structured communication directly fosters alignment and progress. Furthermore, providing concrete rationale ensures all stakeholders understand the underlying objectives.
+
+In conclusion, adopting a measured and proactive approach produces the most beneficial outcomes. Thank you for your consideration.`,
+      wordCount: 65,
+    },
+  ];
+}
+
+/* ============================================================================
+   Custom Template Storage Helpers (Supabase + localStorage fallback)
+   ============================================================================ */
+
+const LOCAL_STORAGE_KEY = "lang_user_custom_templates";
+
+export function getLocalTemplates(exam: string, taskId: string): CustomTemplate[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: CustomTemplate[] = JSON.parse(raw);
+    const cleanExam = exam.toLowerCase();
+    const cleanTask = String(taskId);
+    return parsed.filter(
+      (t) => t.exam.toLowerCase() === cleanExam && String(t.taskId) === cleanTask
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalTemplate(template: Omit<CustomTemplate, "id"> & { id?: string }): CustomTemplate {
+  const id = template.id || `custom_tpl_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+  const record: CustomTemplate = {
+    ...template,
+    id,
+    created_at: new Date().toISOString(),
+  };
+
+  if (typeof window !== "undefined") {
+    try {
+      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      const list: CustomTemplate[] = raw ? JSON.parse(raw) : [];
+      const filtered = list.filter((x) => x.id !== id);
+      filtered.unshift(record);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(filtered));
+    } catch (e) {
+      console.warn("[saveLocalTemplate error]:", e);
+    }
+  }
+
+  return record;
+}
+
+export function deleteLocalTemplate(id: string): void {
+  if (typeof window !== "undefined") {
+    try {
+      const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (!raw) return;
+      const list: CustomTemplate[] = JSON.parse(raw);
+      const filtered = list.filter((x) => x.id !== id);
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(filtered));
+    } catch {}
+  }
+}
+
+/**
+ * In-memory local state cache for custom user templates
+ * Prevents redundant database queries when candidates switch blueprints or shuffle
+ */
+const userTemplatesCache = new Map<string, { data: CustomTemplate[]; timestamp: number }>();
+export const USER_TEMPLATES_STALE_TIME = 1000 * 60 * 15; // 15 minutes
+
+export function invalidateUserTemplatesCache(exam?: string, taskId?: string) {
+  if (exam && taskId) {
+    const key = `${(exam || "").toLowerCase()}:${(taskId || "").toLowerCase()}`;
+    userTemplatesCache.delete(key);
+  } else {
+    userTemplatesCache.clear();
+  }
+}
+
+/**
+ * Fetches user custom templates with in-memory caching and fallback to localStorage.
+ * Switching ghost blueprints in local state avoids hitting the database repeatedly.
+ */
+export async function fetchUserTemplates(
+  exam: string,
+  taskId: string,
+  options?: { force?: boolean }
+): Promise<CustomTemplate[]> {
+  const localList = getLocalTemplates(exam, taskId);
+  const cacheKey = `${(exam || "").toLowerCase()}:${(taskId || "").toLowerCase()}`;
+
+  // Return fresh in-memory cached templates if available
+  if (!options?.force) {
+    const cached = userTemplatesCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < USER_TEMPLATES_STALE_TIME) {
+      return cached.data;
+    }
+  }
+
+  if (typeof window === "undefined") return localList;
+
+  try {
+    let token: string | undefined;
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        token = session?.access_token;
+      } catch {}
+    }
+
+    const res = await fetch(`/api/user/templates?exam=${encodeURIComponent(exam)}&taskId=${encodeURIComponent(taskId)}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.templates) && data.templates.length > 0) {
+        // Merge with local avoiding duplicates
+        const map = new Map<string, CustomTemplate>();
+        data.templates.forEach((t: any) => {
+          map.set(t.id, {
+            id: t.id,
+            exam: t.exam,
+            taskId: t.task_id,
+            title: t.title,
+            template_text: t.template_text,
+            level: t.level,
+            created_at: t.created_at,
+          });
+        });
+        localList.forEach((t) => {
+          if (!map.has(t.id)) map.set(t.id, t);
+        });
+        const result = Array.from(map.values());
+        userTemplatesCache.set(cacheKey, { data: result, timestamp: Date.now() });
+        return result;
+      }
+    }
+  } catch (err) {
+    console.warn("[fetchUserTemplates error, using local]:", err);
+  }
+
+  userTemplatesCache.set(cacheKey, { data: localList, timestamp: Date.now() });
+  return localList;
+}
+
+/**
+ * Persists a user custom template to Supabase and saves local mirror.
+ */
+export async function persistCustomTemplate(
+  exam: string,
+  taskId: string,
+  title: string,
+  templateText: string
+): Promise<CustomTemplate> {
+  const savedLocal = saveLocalTemplate({
+    exam,
+    taskId,
+    title,
+    template_text: templateText,
+  });
+
+  try {
+    let token: string | undefined;
+    let userId: string | undefined;
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        token = session?.access_token;
+        userId = session?.user?.id;
+      } catch {}
+    }
+
+    const res = await fetch("/api/user/templates", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        id: savedLocal.id.startsWith("custom_tpl_") ? undefined : savedLocal.id,
+        user_id: userId,
+        exam,
+        skill: "writing",
+        task_id: taskId,
+        title,
+        template_text: templateText,
+        level: "custom",
+      }),
+    });
+
+    if (res.ok) {
+      const json = await res.json();
+      if (json.template) {
+        const remoteTemplate: CustomTemplate = {
+          id: json.template.id,
+          exam: json.template.exam,
+          taskId: json.template.task_id,
+          title: json.template.title,
+          template_text: json.template.template_text,
+          created_at: json.template.created_at,
+        };
+        saveLocalTemplate(remoteTemplate);
+        invalidateUserTemplatesCache(exam, taskId);
+        return remoteTemplate;
+      }
+    }
+  } catch (err) {
+    console.warn("[persistCustomTemplate remote error, saved locally]:", err);
+  }
+
+  invalidateUserTemplatesCache(exam, taskId);
+  return savedLocal;
+}
+
+/**
+ * Deletes custom template from remote and local.
+ */
+export async function removeCustomTemplate(id: string): Promise<void> {
+  deleteLocalTemplate(id);
+  invalidateUserTemplatesCache();
+
+  try {
+    let token: string | undefined;
+    const sb = getSupabaseClient();
+    if (sb) {
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        token = session?.access_token;
+      } catch {}
+    }
+
+    await fetch(`/api/user/templates?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+  } catch {}
+}
+

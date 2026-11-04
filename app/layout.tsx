@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Vazirmatn, Plus_Jakarta_Sans } from "next/font/google";
+import "./globals.css";
+import { PlatformProvider } from "@/components/PlatformContext";
+import TopNav from "@/components/TopNav";
+import SelectionToolbar from "@/components/SelectionToolbar";
+
+const vazir = Vazirmatn({
+  subsets: ["arabic"],
+  variable: "--font-vazir",
+  weight: ["300", "400", "500", "600", "700"],
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+});
+
+export const metadata: Metadata = {
+  title: "LinguaPrep AI | CELPIP, PTE Core, TCF & TEF Exam Simulator",
+  description:
+    "Bilingual (English/French + Persian) AI-powered language exam simulator and CLB 9+ writing tutor.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html
+      lang="fa"
+      dir="rtl"
+      className={`${vazir.variable} ${jakarta.variable} h-full antialiased`}
+    >
+      <body className="min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+        <PlatformProvider>
+          <Suspense fallback={<div className="h-16 bg-[#1e3c72]" />}>
+            <TopNav />
+          </Suspense>
+          <SelectionToolbar />
+          <main className="flex-1 flex flex-col w-full min-h-screen overflow-x-hidden">{children}</main>
+        </PlatformProvider>
+      </body>
+    </html>
+  );
+}
