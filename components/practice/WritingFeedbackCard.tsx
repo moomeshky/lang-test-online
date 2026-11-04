@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import {
   Award,
   CheckCircle2,
@@ -17,8 +17,11 @@ import {
   Flame,
   ArrowRight,
   RotateCcw,
+  Cloud,
 } from "lucide-react";
 import type { WritingEvaluationResponse, InLineCorrection } from "@/app/api/ai/evaluate-writing/route";
+import { recordGuestSubmission } from "@/lib/guestStore";
+import { usePlatform } from "@/components/PlatformContext";
 
 interface WritingFeedbackCardProps {
   evaluation: WritingEvaluationResponse | null;
@@ -26,6 +29,8 @@ interface WritingFeedbackCardProps {
   userText: string;
   onRetry?: () => void;
   className?: string;
+  taskId?: string;
+  promptText?: string;
 }
 
 export default function WritingFeedbackCard({
@@ -34,10 +39,55 @@ export default function WritingFeedbackCard({
   userText,
   onRetry,
   className = "",
+  taskId,
+  promptText,
 }: WritingFeedbackCardProps) {
   const [selectedCorrection, setSelectedCorrection] = useState<InLineCorrection | null>(null);
   const [modelAnswerOpen, setModelAnswerOpen] = useState(true);
   const [copied, setCopied] = useState(false);
+  const { openAuthModal, activeExam } = usePlatform();
+  const [isPersistedToCloud, setIsPersistedToCloud] = useState(Boolean(evaluation?.submission_id));
+
+  useEffect(() => {
+    if (evaluation?.submission_id) {
+      setIsPersistedToCloud(true);
+    }
+  }, [evaluation?.submission_id]);
+
+  useEffect(() => {
+    const handleSynced = () => {
+      setIsPersistedToCloud(true);
+    };
+    if (typeof window !== "undefined") {
+      window.addEventListener("guest_data_synced", handleSynced);
+      return () => window.removeEventListener("guest_data_synced", handleSynced);
+    }
+  }, []);
+
+  // Save guest submission locally if not already stored on the server
+  useEffect(() => {
+    if (evaluation && !evaluation.submission_id) {
+      recordGuestSubmission({
+        exam: activeExam,
+        skill: "writing",
+        taskId: taskId || "writing_task",
+        questionId: taskId || "writing_task",
+        promptText: promptText || "Writing Prompt",
+        userResponseText: userText,
+        overallScore: evaluation.overall_score,
+        benchmarkLevel: evaluation.estimated_clb_or_nclb || "CLB 7",
+        subScores: evaluation.sub_scores,
+        feedbackData: {
+          strengths: evaluation.strengths,
+          weaknesses: evaluation.weaknesses,
+          in_line_corrections: evaluation.in_line_corrections,
+          model_rewrite_clb9: evaluation.model_rewrite_clb9,
+          notes: evaluation.notes,
+          word_count: userText.trim().split(/\s+/).filter(Boolean).length,
+        },
+      });
+    }
+  }, [evaluation, activeExam, userText, taskId, promptText]);
 
   const handleCopyModel = () => {
     if (!evaluation?.model_rewrite_clb9) return;
@@ -442,6 +492,39 @@ export default function WritingFeedbackCard({
               </p>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Lazy Registration & Cloud Sync Banner */}
+      {!isPersistedToCloud && (
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-sky-950/30 to-indigo-950/40 border border-indigo-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-right">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+              <Cloud className="w-5 h-5 text-indigo-400" />
+            </div>
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-bold text-white">
+                  این کارنامه در حافظه موقت مرورگر نگهداری می‌شود
+                </p>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 font-semibold">
+                  موقت (مهمان)
+                </span>
+              </div>
+              <p className="text-[11px] text-indigo-200/80 leading-relaxed">
+                برای ثبت دائمی در پرونده تحلیلی، حفظ بازنویسی طلایی و دسترسی در تمام دستگاه‌ها، با ۱ کلیک وارد شوید.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => openAuthModal("save_report")}
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-600/30 flex items-center justify-center gap-1.5 shrink-0 transition cursor-pointer"
+          >
+            <span>ذخیره دائمی در کارنامه ابری</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
     </div>

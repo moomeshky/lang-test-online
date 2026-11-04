@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { getSupabaseClient } from "@/lib/supabase";
 import { checkHasStudyPlan } from "@/lib/studyPlanStorage";
 import { isWhitelistedAdminEmail } from "@/lib/adminAuth";
+import { syncGuestDataToAccount } from "@/lib/guestSyncService";
 
 function CallbackHandler() {
   const router = useRouter();
@@ -54,6 +55,9 @@ function CallbackHandler() {
 
         if (session) {
           syncSessionUser(session);
+          try {
+            await syncGuestDataToAccount(session.user.id, session.access_token);
+          } catch {}
           if (returnTo) {
             router.push(returnTo);
             return;
@@ -70,6 +74,9 @@ function CallbackHandler() {
             if (newSession) {
               subscription.unsubscribe();
               syncSessionUser(newSession);
+              try {
+                await syncGuestDataToAccount(newSession.user.id, newSession.access_token);
+              } catch {}
               if (returnTo) {
                 router.push(returnTo);
                 return;

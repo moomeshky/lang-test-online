@@ -1,0 +1,451 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import {
+  X,
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
+  Mail,
+  Lock,
+  User,
+  ArrowRight,
+  AlertCircle,
+  Cloud,
+  FileCheck2,
+  Zap,
+} from "lucide-react";
+import { getSupabaseClient } from "@/lib/supabase";
+import { getGuestSummary, getGuestPendingCount } from "@/lib/guestStore";
+import { syncGuestDataToAccount } from "@/lib/guestSyncService";
+
+export type AuthTriggerReason =
+  | "save_report"
+  | "sync_progress"
+  | "quota_limit"
+  | "export_report"
+  | "general_convert";
+
+interface ProgressiveAuthModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  triggerReason?: AuthTriggerReason;
+  onSuccess?: () => void;
+  customTitle?: string;
+  customSubtitle?: string;
+}
+
+export default function ProgressiveAuthModal({
+  isOpen,
+  onClose,
+  triggerReason = "save_report",
+  onSuccess,
+  customTitle,
+  customSubtitle,
+}: ProgressiveAuthModalProps) {
+  const [mode, setMode] = useState<"signup" | "signin">("signup");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successNotice, setSuccessNotice] = useState<string | null>(null);
+
+  // Read guest state metrics for dynamic personalization
+  const [guestSummary, setGuestSummary] = useState<{
+    submissionCount: number;
+    latestScore: number | null;
+    latestBenchmark: string | null;
+  }>({ submissionCount: 0, latestScore: null, latestBenchmark: null });
+
+  useEffect(() => {
+    if (isOpen) {
+      const summary = getGuestSummary();
+      setGuestSummary({
+        submissionCount: getGuestPendingCount(),
+        latestScore: summary.latestScore,
+        latestBenchmark: summary.latestBenchmark,
+      });
+      setErrorMessage(null);
+      setSuccessNotice(null);
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  // Contextual copy tailored to the exact milestone
+  const triggerCopy: Record<
+    AuthTriggerReason,
+    { title: string; subtitle: string; icon: React.ReactNode; badgeText?: string }
+  > = {
+    save_report: {
+      title: customTitle || "ذخیره دائمی کارنامه و تحلیل صوتی",
+      subtitle:
+        customSubtitle ||
+        "ارزیابی شما آماده است! با ساخت رایگان حساب، این نتیجه همراه با پاسخ نمونه مدل تراز اول و بانک اشتباهات در پرونده تحلیلی شما ثبت می‌گردد.",
+      icon: <FileCheck2 className="w-6 h-6 text-emerald-500" />,
+      badgeText: guestSummary.latestBenchmark
+        ? `نمره ارزیابی‌شده شما: ${guestSummary.latestBenchmark}`
+        : "کارنامه اختصاصی هوش مصنوعی آماده اتصال",
+    },
+    sync_progress: {
+      title: customTitle || "همگام‌سازی ابری و دسترسی چنددستگاهی",
+      subtitle:
+        customSubtitle ||
+        "پیشرفت مطالعاتی، واژگان برگزیده و زنجیره مطالعه خود را ذخیره کنید تا در تلفن همراه، تبلت و رایانه به طور یکپارچه در دسترس باشند.",
+      icon: <Cloud className="w-6 h-6 text-sky-500" />,
+      badgeText: "همگام‌سازی نامحدود پیشرفت",
+    },
+    quota_limit: {
+      title: customTitle || "فعال‌سازی سهمیه رایگان ارزیابی هوشمند",
+      subtitle:
+        customSubtitle ||
+        "برای ادامه آزمون‌ها با موتور تبدیل صوت Whisper و تصحیح‌کننده هوش مصنوعی، وارد حساب کاربری شوید تا سهمیه روزانه شما فوراً شارژ گردد.",
+      icon: <Zap className="w-6 h-6 text-amber-500" />,
+      badgeText: "شارژ فوری سهمیه هوش مصنوعی",
+    },
+    export_report: {
+      title: customTitle || "دریافت و استخراج کارنامه رسمی",
+      subtitle:
+        customSubtitle ||
+        "برای خروجی گرفتن از فایل گزارش جامع مهارت‌ها و برآورد نمره CLB/NCLC، لطفاً حساب کاربری خود را متصل کنید.",
+      icon: <Sparkles className="w-6 h-6 text-indigo-500" />,
+      badgeText: "گزارش تحلیلی استاندارد",
+    },
+    general_convert: {
+      title: customTitle || "عضویت در پلتفرم جامع آزمون‌های زبان",
+      subtitle:
+        customSubtitle ||
+        "سوابق تمرینات شما به رایگان حفظ می‌شود و به شبیه‌ساز رسمی، پلنر هوشمند و بانک سوالات پرتکرار دسترسی پیدا خواهید کرد.",
+      icon: <Sparkles className="w-6 h-6 text-indigo-500" />,
+      badgeText: "دسترسی کامل داوطلب",
+    },
+  };
+
+  const currentCopy = triggerCopy[triggerReason] || triggerCopy.save_report;
+
+  // Complete post-auth actions: sync local guest data and notify caller
+  const handleAuthComplete = async (userId: string, token?: string) => {
+    try {
+      await syncGuestDataToAccount(userId, token);
+    } catch (e) {
+      console.warn("[ProgressiveAuthModal] Auto-sync notice:", e);
+    }
+    setSuccessNotice("اطلاعات شما با موفقیت ذخیره شد.");
+    setTimeout(() => {
+      onClose();
+      if (onSuccess) onSuccess();
+    }, 600);
+  };
+
+  // 1-Click Google OAuth Sign-In
+  const handleGoogleSignIn = async () => {
+    setGoogleLoading(true);
+    setErrorMessage(null);
+    const supabase = getSupabaseClient();
+
+    if (!supabase) {
+      // Local dev bypass
+      setTimeout(() => {
+        setGoogleLoading(false);
+        try {
+          localStorage.setItem(
+            "lang_auth_user",
+            JSON.stringify({
+              id: "google-demo-user",
+              email: "candidate@demo.com",
+              name: "داوطلب گرامی",
+              role: "candidate",
+            })
+          );
+        } catch {}
+        handleAuthComplete("google-demo-user");
+      }, 700);
+      return;
+    }
+
+    try {
+      const returnUrl = typeof window !== "undefined" ? window.location.href : "/dashboard";
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?returnTo=${encodeURIComponent(
+            returnUrl
+          )}`,
+        },
+      });
+
+      if (error) throw error;
+    } catch (err: any) {
+      setGoogleLoading(false);
+      setErrorMessage(err.message || "خطا در برقراری ارتباط با گوگل.");
+    }
+  };
+
+  // Email/Password Submit
+  const handleEmailAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    if (!email.trim() || !email.includes("@")) {
+      setErrorMessage("لطفاً یک آدرس ایمیل معتبر وارد فرمایید.");
+      return;
+    }
+
+    if (password.length < 6) {
+      setErrorMessage("گذرواژه باید حداقل شامل ۶ کاراکتر باشد.");
+      return;
+    }
+
+    if (mode === "signup" && !fullName.trim()) {
+      setErrorMessage("لطفاً نام خود را وارد فرمایید.");
+      return;
+    }
+
+    setIsLoading(true);
+    const supabase = getSupabaseClient();
+
+    if (!supabase) {
+      // Offline fallback
+      setTimeout(() => {
+        setIsLoading(false);
+        const demoId = `user_${Date.now()}`;
+        try {
+          localStorage.setItem(
+            "lang_auth_user",
+            JSON.stringify({
+              id: demoId,
+              email: email.trim(),
+              name: fullName.trim() || email.split("@")[0],
+              role: "candidate",
+            })
+          );
+        } catch {}
+        handleAuthComplete(demoId);
+      }, 600);
+      return;
+    }
+
+    try {
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: {
+              full_name: fullName.trim(),
+            },
+          },
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          handleAuthComplete(data.session.user.id, data.session.access_token);
+        } else {
+          setSuccessNotice("لینک تأیید به ایمیل شما ارسال شد. حساب ایجاد گردید.");
+          setTimeout(() => {
+            onClose();
+            if (onSuccess) onSuccess();
+          }, 1500);
+        }
+      } else {
+        // Sign In
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          handleAuthComplete(data.session.user.id, data.session.access_token);
+        }
+      }
+    } catch (err: any) {
+      setIsLoading(false);
+      setErrorMessage(
+        err.message?.includes("Invalid login credentials")
+          ? "ایمیل یا گذرواژه وارد شده صحیح نمی‌باشد."
+          : err.message || "خطا در پردازش درخواست ورود/ثبت‌نام."
+      );
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      dir="rtl"
+    >
+      <div
+        className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-7 space-y-5"
+        role="dialog"
+        aria-modal="true"
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-4 left-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          aria-label="بستن پنجره"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        {/* Dynamic Earned Value Highlight */}
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-center shrink-0">
+            {currentCopy.icon}
+          </div>
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+              <Sparkles className="w-3 h-3 text-indigo-500" />
+              <span>{currentCopy.badgeText}</span>
+            </span>
+            <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">
+              {currentCopy.title}
+            </h2>
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          {currentCopy.subtitle}
+        </p>
+
+        {/* Alert / Feedback messages */}
+        {errorMessage && (
+          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+
+        {successNotice && (
+          <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{successNotice}</span>
+          </div>
+        )}
+
+        {/* Primary Frictionless Action: 1-Click Google OAuth */}
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          disabled={googleLoading || isLoading}
+          className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition active:scale-[0.99] cursor-pointer disabled:opacity-50"
+        >
+          <svg className="w-4 h-4" viewBox="0 0 24 24">
+            <path
+              fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+            />
+          </svg>
+          <span>
+            {googleLoading ? "در حال اتصال به حساب گوگل..." : "ورود مستقیم با گوگل (۱ کلیک و سریع)"}
+          </span>
+        </button>
+
+        {/* Divider */}
+        <div className="relative flex items-center justify-center">
+          <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
+          <span className="bg-white dark:bg-slate-900 px-3 text-[11px] text-slate-400 absolute">
+            یا با آدرس ایمیل
+          </span>
+        </div>
+
+        {/* Email / Password Form */}
+        <form onSubmit={handleEmailAuth} className="space-y-3">
+          {mode === "signup" && (
+            <div className="relative">
+              <User className="w-4 h-4 text-slate-400 absolute right-3 top-3.5" />
+              <input
+                type="text"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="نام و نام خانوادگی"
+                className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition"
+              />
+            </div>
+          )}
+
+          <div className="relative">
+            <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-3.5" />
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="آدرس ایمیل شما"
+              dir="ltr"
+              className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition text-left"
+            />
+          </div>
+
+          <div className="relative">
+            <Lock className="w-4 h-4 text-slate-400 absolute right-3 top-3.5" />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="گذرواژه (حداقل ۶ نویسه)"
+              dir="ltr"
+              className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition text-left"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading || googleLoading}
+            className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition active:scale-[0.99] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5"
+          >
+            <span>
+              {isLoading
+                ? "در حال پردازش..."
+                : mode === "signup"
+                ? "ایجاد حساب و ذخیره فوری کارنامه"
+                : "ورود به حساب و همگام‌سازی"}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </form>
+
+        {/* Switch Mode & Low-Friction Non-blocking Continuation */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+          <button
+            type="button"
+            onClick={() => {
+              setMode(mode === "signup" ? "signin" : "signup");
+              setErrorMessage(null);
+            }}
+            className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold"
+          >
+            {mode === "signup"
+              ? "قبلاً حساب داشته‌اید؟ ورود به حساب"
+              : "حساب کاربری ندارید؟ ثبت‌نام رایگان"}
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition text-[11px]"
+          >
+            فعلاً به عنوان مهمان ادامه می‌دهم ›
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+

@@ -18,10 +18,11 @@ import {
 import { FlagIcon } from "@/components/FlagIcon";
 import { checkIsAdmin, isWhitelistedAdminEmail } from "@/lib/adminAuth";
 import { getSupabaseClient } from "@/lib/supabase";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Cloud } from "lucide-react";
 import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
+import { getGuestPendingCount } from "@/lib/guestStore";
 
 // Official root practice hubs for each supported exam
 export const EXAM_ROOT_HUBS: Record<ExamKey, string> = {
@@ -81,10 +82,12 @@ export default function TopNav() {
     setPracticeMode,
     isDarkMode,
     toggleDarkMode,
+    openAuthModal,
   } = usePlatform();
 
   // Hydration safety: render skeleton on server and initial client pass
   const [mounted, setMounted] = useState(false);
+  const [guestPendingCount, setGuestPendingCount] = useState(0);
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdminUser, setIsAdminUser] = useState(false);
@@ -151,6 +154,16 @@ export default function TopNav() {
     }
 
     syncAuth();
+    setGuestPendingCount(getGuestPendingCount());
+
+    const updateGuestCount = () => {
+      setGuestPendingCount(getGuestPendingCount());
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("guest_state_updated", updateGuestCount);
+      window.addEventListener("guest_data_synced", updateGuestCount);
+    }
 
     // Listen to real-time auth state changes (Google sign-in, token refresh, logout)
     const supabase = getSupabaseClient();
@@ -184,6 +197,16 @@ export default function TopNav() {
             }
           } else {
             syncAuth();
+    setGuestPendingCount(getGuestPendingCount());
+
+    const updateGuestCount = () => {
+      setGuestPendingCount(getGuestPendingCount());
+    };
+
+    if (typeof window !== "undefined") {
+      window.addEventListener("guest_state_updated", updateGuestCount);
+      window.addEventListener("guest_data_synced", updateGuestCount);
+    }
           }
         });
         authSub = data.subscription;
@@ -744,18 +767,34 @@ export default function TopNav() {
               )}
             </div>
           ) : (
-            <Link
-              href="/auth/login"
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
-                pathname.startsWith("/auth")
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 hover:text-white"
-              }`}
-              title="ورود به حساب کاربری"
-            >
-              <span>👤</span>
-              <span className="hidden sm:inline">ورود</span>
-            </Link>
+            <div className="flex items-center gap-1.5">
+              {guestPendingCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("sync_progress")}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer animate-pulse shadow-xs"
+                  title="کارنامه‌های ذخیره‌نشده در حافظه موقت مرورگر شما"
+                >
+                  <Cloud className="w-3.5 h-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">{guestPendingCount} تمرین موقت</span>
+                  <span className="sm:hidden">{guestPendingCount}</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => openAuthModal("general_convert")}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer ${
+                  pathname.startsWith("/auth")
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 hover:text-white"
+                }`}
+                title="ورود به حساب یا ایجاد پرونده تحلیلی"
+              >
+                <span>👤</span>
+                <span className="hidden sm:inline">ورود / عضویت</span>
+              </button>
+            </div>
           )}
 
           {/* Dark / Light Toggle */}

@@ -7,6 +7,9 @@ import React, {
   useEffect,
   useCallback,
 } from "react";
+import ProgressiveAuthModal, { type AuthTriggerReason } from "./auth/ProgressiveAuthModal";
+import { syncGuestDataToAccount } from "@/lib/guestSyncService";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export type LanguageCode = "en" | "fr";
 export type ExamType = "CELPIP" | "PTE Core" | "TCF" | "TEF";
@@ -55,6 +58,10 @@ interface PlatformContextType {
   savedShablons: SavedShablonItem[];
   addShablonItem: (text: string, category?: string) => void;
   removeShablonItem: (id: string) => void;
+  isAuthModalOpen: boolean;
+  openAuthModal: (reason?: AuthTriggerReason) => void;
+  closeAuthModal: () => void;
+  authModalReason: AuthTriggerReason;
 }
 
 const PlatformContext = createContext<PlatformContextType | undefined>(
@@ -73,6 +80,36 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [studiedMinutesToday, setStudiedMinutesToday] = useState<number>(15);
   const [streakDays] = useState<number>(7);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalReason, setAuthModalReason] = useState<AuthTriggerReason>("save_report");
+
+  const openAuthModal = useCallback((reason: AuthTriggerReason = "save_report") => {
+    setAuthModalReason(reason);
+    setIsAuthModalOpen(true);
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    setIsAuthModalOpen(false);
+  }, []);
+
+  // Listen for Supabase sign-in to hydrate guest activity automatically
+  useEffect(() => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+
+    try {
+      const {
+        data: { subscription },
+      } = supabase.auth.onAuthStateChange(async (event, session) => {
+        if (session?.user && (event === "SIGNED_IN" || event === "INITIAL_SESSION")) {
+          syncGuestDataToAccount(session.user.id, session.access_token);
+        }
+      });
+      return () => {
+        subscription.unsubscribe();
+      };
+    } catch {}
+  }, []);
   const [savedVocab, setSavedVocab] = useState<SavedVocabItem[]>([
     {
       id: "default-vocab-1",
@@ -373,6 +410,10 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         savedShablons,
         addShablonItem,
         removeShablonItem,
+        isAuthModalOpen,
+        openAuthModal,
+        closeAuthModal,
+        authModalReason,
       }}
     >
       <div
@@ -384,6 +425,13 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         }
       >
         {children}
+        {mounted && (
+          <ProgressiveAuthModal
+            isOpen={isAuthModalOpen}
+            onClose={closeAuthModal}
+            triggerReason={authModalReason}
+          />
+        )}
       </div>
     </PlatformContext.Provider>
   );
