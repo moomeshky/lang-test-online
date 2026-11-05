@@ -166,7 +166,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "celpip-celpip-full-mock-755ef7",
@@ -189,7 +192,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "celpip-celpip-full-mock-87dfb8",
@@ -212,7 +218,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "celpip-celpip-full-mock-ca8419",
@@ -235,7 +244,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "celpip-celpip-full-mock-07c6fa",
@@ -258,7 +270,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "celpip-celpip-full-mock-65e4d5",
@@ -281,7 +296,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "celpip-celpip-full-mock-ef017f",
@@ -304,7 +322,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "pte-core-read-aloud-254c38",
@@ -532,15 +553,18 @@
       "mock_set_id": null
     },
     "prep_seconds": 0,
-    "duration_seconds": 1620,
+    "duration_seconds": 1800,
     "min_words": 80,
-    "max_words": 200
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-reading-0e6480",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "Une question ?",
     "question_number": "#124",
     "title": "Une question ?",
@@ -578,9 +602,12 @@
       "mock_set_id": "tef-canada-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 80,
-    "max_words": 200
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-371ed3",
@@ -601,9 +628,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-258e5b",
@@ -624,9 +654,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-5220ed",
@@ -647,9 +680,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tef-eo1-8feb3c",
@@ -672,7 +708,10 @@
     "prep_seconds": 30,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-c53f00",
@@ -693,9 +732,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tef-a-a97fa4",
@@ -716,7 +758,7 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 80,
     "max_words": 200
   },
@@ -739,7 +781,7 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 200,
     "max_words": 350
   },
@@ -762,9 +804,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-c11130",
@@ -785,9 +830,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-39a87b",
@@ -808,9 +856,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-cf87d5",
@@ -831,9 +882,9 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200
   },
   {
     "id": "tef-canada-tcf-ee2-274cf9",
@@ -854,9 +905,9 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200
   },
   {
     "id": "tef-canada-tcf-ee2-4e4e41",
@@ -877,9 +928,9 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200
   },
   {
     "id": "tef-canada-tcf-ee2-7fc652",
@@ -900,9 +951,9 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200
   },
   {
     "id": "tef-canada-tcf-ee2-e9a7fb",
@@ -923,9 +974,9 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200
   },
   {
     "id": "tef-canada-tcf-ee2-85441b",
@@ -946,9 +997,9 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200
   },
   {
     "id": "tef-canada-tef-a-a6f8f9",
@@ -969,7 +1020,7 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 80,
     "max_words": 200
   },
@@ -992,7 +1043,7 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 200,
     "max_words": 350
   },
@@ -1268,9 +1319,12 @@
       "mock_set_id": "celpip-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1620,
+    "duration_seconds": 1560,
     "min_words": 150,
-    "max_words": 200
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "celpip-giving-advice-b6a268",
@@ -1615,7 +1669,10 @@
     "prep_seconds": 30,
     "duration_seconds": 90,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "celpip-giving-advice-4135e9",
@@ -2170,7 +2227,10 @@
     "prep_seconds": 3,
     "duration_seconds": 15,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "pte-core-read-aloud-5c7c00",
@@ -2216,7 +2276,10 @@
     "prep_seconds": 3,
     "duration_seconds": 15,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "pte-core-read-aloud-6ac72b",
@@ -2377,7 +2440,10 @@
     "prep_seconds": 35,
     "duration_seconds": 40,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "pte-core-read-aloud-064567",
@@ -2630,7 +2696,10 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "pte-core-summarize-spoken-text-c2e035",
@@ -2653,7 +2722,10 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": 20,
-    "max_words": 30
+    "max_words": 30,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "pte-core-read-aloud-3574f5",
@@ -3073,7 +3145,7 @@
     "id": "tcf-canada-tcf-reading-219df4",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "Get thefull practice set",
     "question_number": "#234",
     "title": "Get thefull practice set",
@@ -3090,13 +3162,16 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-reading-7684e7",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "Free TEF and TCF practice tests",
     "question_number": "#235",
     "title": "Free TEF and TCF practice tests",
@@ -3113,13 +3188,16 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-reading-f5a295",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "Practice shows you the format.A structured program builds th",
     "question_number": "#236",
     "title": "Practice shows you the format.A structured program builds th",
@@ -3136,7 +3214,10 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee2-d386ba",
@@ -3159,7 +3240,10 @@
     "prep_seconds": 0,
     "duration_seconds": 1200,
     "min_words": 120,
-    "max_words": 150
+    "max_words": 150,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee2-1659c8",
@@ -3182,7 +3266,10 @@
     "prep_seconds": 0,
     "duration_seconds": 1200,
     "min_words": 120,
-    "max_words": 150
+    "max_words": 150,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee2-666fe2",
@@ -3205,7 +3292,10 @@
     "prep_seconds": 0,
     "duration_seconds": 1200,
     "min_words": 120,
-    "max_words": 150
+    "max_words": 150,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee1-4e273e",
@@ -3280,7 +3370,7 @@
     "id": "tcf-canada-tcf-reading-6b84a3",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "TCF Canada Placement Check",
     "question_number": "#243",
     "title": "TCF Canada Placement Check",
@@ -3297,13 +3387,16 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-reading-30ef5f",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "TCF Canada Demo Mock Exam",
     "question_number": "#244",
     "title": "TCF Canada Demo Mock Exam",
@@ -3320,13 +3413,16 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-reading-8bfbfa",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "Where can I find a free TCF Canada practice test?",
     "question_number": "#245",
     "title": "Where can I find a free TCF Canada practice test?",
@@ -3349,7 +3445,7 @@
     "id": "tcf-canada-tcf-reading-b2d089",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "How many sections are in TCF Canada?",
     "question_number": "#246",
     "title": "How many sections are in TCF Canada?",
@@ -3366,7 +3462,10 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee2-4e48be",
@@ -3389,13 +3488,16 @@
     "prep_seconds": 0,
     "duration_seconds": 1200,
     "min_words": 120,
-    "max_words": 150
+    "max_words": 150,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-reading-2692a8",
     "exam_type": "tcf",
     "skill": "reading",
-    "task_code": "tcf_reading",
+    "task_code": "tcf_ce",
     "task_title": "Where can I find a free TEF Canada practice test?",
     "question_number": "#248",
     "title": "Where can I find a free TEF Canada practice test?",
@@ -3412,7 +3514,10 @@
     "prep_seconds": 0,
     "duration_seconds": 60,
     "min_words": null,
-    "max_words": null
+    "max_words": null,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee2-50227a",
@@ -3435,7 +3540,10 @@
     "prep_seconds": 0,
     "duration_seconds": 1200,
     "min_words": 120,
-    "max_words": 150
+    "max_words": 150,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tcf-canada-tcf-ee2-867488",
@@ -3458,7 +3566,10 @@
     "prep_seconds": 0,
     "duration_seconds": 1200,
     "min_words": 120,
-    "max_words": 150
+    "max_words": 150,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-a47e8d",
@@ -3479,9 +3590,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tef-canada-tcf-ee2-afdd8f",
@@ -3502,9 +3616,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
-    "min_words": 120,
-    "max_words": 150
+    "duration_seconds": 1800,
+    "min_words": 80,
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article, forum post, or language mismatch."
   },
   {
     "id": "tef-canada-tef-a-3a097a",
@@ -3525,9 +3642,12 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 80,
-    "max_words": 200
+    "max_words": 200,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   },
   {
     "id": "tef-canada-tef-b-30f26c",
@@ -3548,8 +3668,11 @@
       "mock_set_id": "tef-canada-curated-mock-01"
     },
     "prep_seconds": 0,
-    "duration_seconds": 1200,
+    "duration_seconds": 1800,
     "min_words": 200,
-    "max_words": 350
+    "max_words": 350,
+    "status": "quarantined",
+    "curation_tier": "Standard",
+    "audit_notes": "Quarantined: Detected scraped website FAQ article or language mismatch."
   }
 ]

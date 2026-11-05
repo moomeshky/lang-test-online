@@ -8,10 +8,10 @@ import {
   Search,
   Play,
   Clock,
-  CheckCircle2,
   AlertTriangle,
-  HelpCircle,
-  Sparkles,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
@@ -19,8 +19,8 @@ import { useQuestionAttemptHistory } from "@/hooks/useQuestionAttemptHistory";
 import TaskQuestionCard from "./TaskQuestionCard";
 
 export interface TaskQuestionCatalogProps {
-  exam: string; // "celpip" | "pte-core" | "tcf-canada" | "tef-canada" | string
-  skill: string; // "speaking" | "writing" | "reading" | "listening"
+  exam: string;
+  skill: string;
   taskId: string;
   taskTitle?: string;
   taskTitleEn?: string;
@@ -52,19 +52,58 @@ export default function TaskQuestionCatalog({
   taskTitleEn,
   taskTitleFa,
   taskBadge,
-  taskBadgeFa,
   taskDuration,
   officialTiming,
-  taskDescription,
-  taskDescriptionFa,
   questions,
   isLoading = false,
   backHref,
   onSelectQuestion,
   onStartPractice,
 }: TaskQuestionCatalogProps) {
+  const isPte = exam === "pte-core" || exam === "pte";
   const resolvedTaskTitle = taskTitle || taskTitleEn || "تمرین";
+  const displayTitle = taskTitleFa || resolvedTaskTitle;
   const resolvedDuration = taskDuration || officialTiming || "";
+
+  const PTE_ACRONYMS: Record<string, string> = {
+    read_aloud: "RA",
+    ra: "RA",
+    repeat_sentence: "RS",
+    rs: "RS",
+    describe_image: "DI",
+    di: "DI",
+    respond_to_a_situation: "RTS",
+    rts: "RTS",
+    answer_short_question: "ASQ",
+    asq: "ASQ",
+    summarize_written_text: "SWT",
+    swt: "SWT",
+    write_email: "WE",
+    we: "WE",
+    fib_rw: "FIB-RW",
+    reorder_paragraphs: "ROP",
+    ro: "ROP",
+    rop: "ROP",
+    fib_r: "FIB-R",
+    sst: "SST",
+    fib_l: "FIB-L",
+    hiw: "HIW",
+    wfd: "WFD",
+  };
+
+  const acronymTag = useMemo(() => {
+    const key = (taskId || "").toLowerCase().trim();
+    if (isPte && PTE_ACRONYMS[key]) {
+      return PTE_ACRONYMS[key];
+    }
+    if (taskBadge && taskBadge.length <= 10 && !taskBadge.includes("•")) {
+      return taskBadge;
+    }
+    if (taskTitleEn && taskTitleEn.length <= 10) {
+      return taskTitleEn;
+    }
+    return "";
+  }, [isPte, taskId, taskBadge, taskTitleEn]);
 
   const handleLaunch = (index: number, question?: ExamQuestion) => {
     const targetQ = question || questions[index] || questions[0];
@@ -82,35 +121,23 @@ export default function TaskQuestionCatalog({
   const [diffFilter, setDiffFilter] = useState<"all" | "Easy" | "Medium" | "Hard">("all");
   const [solvedSet, setSolvedSet] = useState<Set<string>>(new Set());
 
-  // Batched pagination: load 20 items at a time
-  const PAGE_SIZE = 20;
-  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const isPte = exam === "pte-core" || exam === "pte";
-
-  // Strictly filter questions: candidates must NEVER see quarantined or archived items
   const publishedQuestions = useMemo(() => {
     return questions.filter((q) => !q.status || q.status === "published");
   }, [questions]);
 
-  // Reset pagination when task, search, or filters change
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
+    setCurrentPage(1);
   }, [taskId, searchQuery, activeTab, diffFilter]);
 
-  // Cross-reference with candidate's actual practice_submissions in Supabase
-  const { statsMap, isLoading: isHistoryLoading } = useQuestionAttemptHistory(
-    exam,
-    skill,
-    publishedQuestions
-  );
+  const { statsMap } = useQuestionAttemptHistory(exam, skill, publishedQuestions);
 
-  // Load solved question IDs from localStorage as fast fallback
   useEffect(() => {
     setSolvedSet(getSolvedQuestionIds());
   }, []);
 
-  // Compute counts for the Quick Filter Tabs based strictly on published questions
   const tabCounts = useMemo(() => {
     let all = publishedQuestions.length;
     let high = 0;
@@ -122,8 +149,8 @@ export default function TaskQuestionCatalog({
         isPte &&
         Boolean(
           q.is_prediction ||
-          q.metadata?.is_prediction ||
-          q.metadata?.is_core_p
+            q.metadata?.is_prediction ||
+            q.metadata?.is_core_p
         );
       if (isCoreP) high++;
 
@@ -155,7 +182,6 @@ export default function TaskQuestionCatalog({
     }).length;
   }, [publishedQuestions, statsMap, solvedSet]);
 
-  // Filter questions based on curation tier, active tab, difficulty, and search query
   const filteredQuestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return publishedQuestions.filter((item) => {
@@ -166,11 +192,10 @@ export default function TaskQuestionCatalog({
         isPte &&
         Boolean(
           item.is_prediction ||
-          item.metadata?.is_prediction ||
-          item.metadata?.is_core_p
+            item.metadata?.is_prediction ||
+            item.metadata?.is_core_p
         );
 
-      // 1. Quick Filter Tabs (Core P strictly for PTE)
       if (activeTab === "high_frequency") {
         if (!isPte || !isCoreP) return false;
       }
@@ -181,7 +206,6 @@ export default function TaskQuestionCatalog({
         return false;
       }
 
-      // 2. Difficulty Filter
       if (
         diffFilter !== "all" &&
         item.difficulty?.toLowerCase() !== diffFilter.toLowerCase()
@@ -189,7 +213,6 @@ export default function TaskQuestionCatalog({
         return false;
       }
 
-      // 3. Search Query
       if (q) {
         const text = `${item.title || ""} ${item.question_number || ""} ${
           item.content?.prompt_text || ""
@@ -199,16 +222,47 @@ export default function TaskQuestionCatalog({
 
       return true;
     });
-  }, [publishedQuestions, searchQuery, activeTab, diffFilter, solvedSet, statsMap, isPte]);
+  }, [
+    publishedQuestions,
+    searchQuery,
+    activeTab,
+    diffFilter,
+    solvedSet,
+    statsMap,
+    isPte,
+  ]);
 
-  // Paginated visible items in batches of 20
-  const visibleQuestions = useMemo(() => {
-    return filteredQuestions.slice(0, visibleCount);
-  }, [filteredQuestions, visibleCount]);
+  const totalPages = Math.ceil(filteredQuestions.length / PAGE_SIZE) || 1;
+  const paginatedQuestions = useMemo(() => {
+    const start = (currentPage - 1) * PAGE_SIZE;
+    return filteredQuestions.slice(start, start + PAGE_SIZE);
+  }, [filteredQuestions, currentPage, PAGE_SIZE]);
+
+  const handlePageChange = (p: number) => {
+    setCurrentPage(p);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 160, behavior: "smooth" });
+    }
+  };
+
+  const pageNumbers = useMemo(() => {
+    const pages: (number | string)[] = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (currentPage > 3) pages.push("...");
+      const start = Math.max(2, currentPage - 1);
+      const end = Math.min(totalPages - 1, currentPage + 1);
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (currentPage < totalPages - 2) pages.push("...");
+      pages.push(totalPages);
+    }
+    return pages;
+  }, [totalPages, currentPage]);
 
   const defaultBack = `/practice/${exam}`;
 
-  // Clean consolidated Persian filter bar without redundant English or duplicate counts
   const QUICK_TABS: {
     id: QuickFilterTab;
     labelFa: string;
@@ -220,11 +274,13 @@ export default function TaskQuestionCatalog({
           {
             id: "high_frequency" as QuickFilterTab,
             labelFa: "پیش‌بینی‌های Core P",
-            icon: <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />,
+            icon: (
+              <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />
+            ),
           },
         ]
       : []),
-    { id: "unsolved", labelFa: "حل‌نشده" },
+    { id: "unsolved", labelFa: "تمرین‌نشده" },
     {
       id: "needs_improvement",
       labelFa: "نیاز به تمرین بیشتر",
@@ -233,83 +289,75 @@ export default function TaskQuestionCatalog({
   ];
 
   return (
-    <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6" dir="rtl">
-      {/* Top Breadcrumb & Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-        <Link
-          href={backHref || defaultBack}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-bold transition shadow-2xs"
-        >
-          <ArrowRight className="w-3.5 h-3.5" />
-          <span>بازگشت به فهرست مهارت‌ها ({exam.toUpperCase()})</span>
-        </Link>
+    <div
+      className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 pb-20"
+      dir="rtl"
+    >
+      {/* Slim Single-Row Task Header Bar */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border border-card-border bg-card shadow-2xs">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          <Link
+            href={backHref || defaultBack}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-card-border bg-surface hover:bg-surface/80 text-text-main font-bold text-xs transition shrink-0"
+            title="بازگشت به فهرست مهارت‌ها"
+          >
+            <ArrowRight className="w-3.5 h-3.5" />
+            <span>بازگشت</span>
+          </Link>
 
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-100 dark:border-indigo-900">
-            {filteredQuestions.length > PAGE_SIZE
-              ? `نمایش ${visibleQuestions.length} از ${filteredQuestions.length} سوال (دسته‌های ۲۰تایی)`
-              : `${questions.length} سوال موجود`}
-          </span>
-          <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-100 dark:border-emerald-900">
-            {solvedCount} حل شده
-          </span>
-          {tabCounts.needs_improvement > 0 && (
-            <span className="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold border border-rose-100 dark:border-rose-900">
-              {tabCounts.needs_improvement} نیاز به بهبود
-            </span>
-          )}
-        </div>
-      </div>
+          <div className="h-4 w-px bg-card-border shrink-0 hidden sm:block" />
 
-      {/* Task Header Banner */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md border border-indigo-900/40 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="px-3 py-1 rounded-lg bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 font-black text-xs uppercase tracking-wider">
-              {taskBadge || taskBadgeFa || `${skill.toUpperCase()} • TASK ${taskId}`}
+          <div className="flex items-center gap-2 min-w-0 flex-wrap">
+            <h1 className="text-sm sm:text-base font-bold text-text-main flex items-center gap-1.5 truncate">
+              <span>{displayTitle}</span>
+              {acronymTag &&
+                !displayTitle.toLowerCase().includes(acronymTag.toLowerCase()) && (
+                  <span
+                    className="text-xs sm:text-sm font-mono text-text-muted font-normal font-en"
+                    dir="ltr"
+                  >
+                    ({acronymTag})
+                  </span>
+                )}
+            </h1>
+
+            <span className="px-2 py-0.5 rounded-md bg-surface text-primary font-bold text-xs border border-card-border whitespace-nowrap shrink-0">
+              {filteredQuestions.length} تمرین
             </span>
+
+            {solvedCount > 0 && (
+              <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-xs border border-emerald-500/25 whitespace-nowrap shrink-0 hidden md:inline-flex">
+                {solvedCount} حل شده
+              </span>
+            )}
+
             {resolvedDuration && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300 text-xs font-mono">
-                <Clock className="w-3 h-3 text-amber-400" />
+              <span
+                dir="ltr"
+                className="inline-flex items-center gap-1 text-[11px] font-mono text-text-muted shrink-0 hidden lg:inline-flex font-en"
+              >
+                <Clock className="w-3 h-3 text-text-muted" />
                 <span>{resolvedDuration}</span>
               </span>
             )}
           </div>
-
-          {questions.length > 0 && (
-            <button
-              type="button"
-              onClick={() => handleLaunch(0, questions[0])}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs sm:text-sm shadow-md transition cursor-pointer"
-            >
-              <Play className="w-4 h-4 fill-white" />
-              <span>شروع از تمرین ۱ (سریع)</span>
-            </button>
-          )}
         </div>
 
-        <div className="space-y-1">
-          <h1 className="text-xl sm:text-2xl font-black flex flex-wrap items-center gap-2">
-            <span>{taskTitleFa || resolvedTaskTitle}</span>
-            <span
-              className="text-xs sm:text-sm font-normal text-indigo-300 font-mono"
-              dir="ltr"
-            >
-              ({resolvedTaskTitle})
-            </span>
-          </h1>
-          {(taskDescriptionFa || taskDescription) && (
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
-              {taskDescriptionFa || taskDescription}
-            </p>
-          )}
-        </div>
+        {questions.length > 0 && (
+          <button
+            type="button"
+            onClick={() => handleLaunch(0, questions[0])}
+            className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-95 flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs whitespace-nowrap shrink-0 self-stretch sm:self-auto"
+          >
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>شروع از تمرین ۱</span>
+          </button>
+        )}
       </div>
 
       {/* Quick Filter Tabs & Search Toolbar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
-        {/* Single Consolidated Filter Bar */}
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="p-3.5 sm:p-4 rounded-2xl ui-card shadow-2xs space-y-3">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {QUICK_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             const count = tabCounts[tab.id];
@@ -319,20 +367,20 @@ export default function TaskQuestionCatalog({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer select-none ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none shrink-0 ${
                   isActive
-                    ? "bg-indigo-600 text-white shadow-2xs border border-indigo-600"
-                    : "bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700"
+                    ? "bg-primary text-white shadow-2xs border border-primary"
+                    : "bg-surface text-text-muted hover:text-text-main border border-card-border"
                 }`}
               >
                 {tab.icon}
                 <span className="whitespace-nowrap">{tab.labelFa}</span>
                 <span
                   dir="ltr"
-                  className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold shrink-0 inline-flex items-center justify-center ${
+                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
                     isActive
                       ? "bg-white/20 text-white"
-                      : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300"
+                      : "bg-background text-text-main"
                   }`}
                 >
                   {count}
@@ -342,41 +390,48 @@ export default function TaskQuestionCatalog({
           })}
         </div>
 
-        {/* Row 3: Search Input & Difficulty Filter */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-          {/* Search Input */}
-          <div className="flex-1 min-w-[220px] relative">
-            <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2.5 border-t border-card-border">
+          <div className="flex-1 min-w-[200px] relative">
+            <Search className="w-4 h-4 text-text-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جستجو در عنوان یا متن سوالات این تسک…"
-              className="w-full pl-3 pr-9 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="جستجو در متن یا عنوان سوال..."
+              className="w-full pr-9 pl-8 py-2 text-xs sm:text-sm rounded-xl border border-card-border bg-surface text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition shadow-2xs"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 p-0.5 text-text-muted hover:text-text-main rounded transition cursor-pointer"
+                aria-label="پاک کردن جستجو"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
 
-          {/* Difficulty Filter Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-slate-400 font-medium ml-1">سطح:</span>
-            {(["all", "Easy", "Medium", "Hard"] as const).map((d) => (
+          <div className="inline-flex p-1 bg-surface rounded-xl text-xs border border-card-border shrink-0 self-center sm:self-auto">
+            {(
+              [
+                { key: "all", label: "همه سطوح" },
+                { key: "Easy", label: "ساده" },
+                { key: "Medium", label: "متوسط" },
+                { key: "Hard", label: "سخت" },
+              ] as const
+            ).map((d) => (
               <button
-                key={d}
+                key={d.key}
                 type="button"
-                onClick={() => setDiffFilter(d)}
-                className={`px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer text-xs ${
-                  diffFilter === d
-                    ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-2xs"
-                    : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                onClick={() => setDiffFilter(d.key)}
+                className={`px-3 py-1.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap ${
+                  diffFilter === d.key
+                    ? "bg-card shadow-2xs font-bold text-text-main"
+                    : "text-text-muted hover:text-text-main"
                 }`}
               >
-                {d === "all"
-                  ? "همه"
-                  : d === "Easy"
-                  ? "آسان (Easy)"
-                  : d === "Medium"
-                  ? "متوسط (Medium)"
-                  : "سخت (Hard)"}
+                {d.label}
               </button>
             ))}
           </div>
@@ -385,17 +440,17 @@ export default function TaskQuestionCatalog({
 
       {/* Question Cards List */}
       {isLoading ? (
-        <div className="p-12 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="w-8 h-8 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs sm:text-sm text-slate-500">
+        <div className="p-12 text-center rounded-2xl ui-card border border-card-border space-y-3">
+          <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs sm:text-sm text-text-muted">
             در حال بارگذاری سوالات و تمارین تسک…
           </p>
         </div>
       ) : filteredQuestions.length === 0 ? (
-        <div className="p-12 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-          <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+        <div className="p-12 text-center rounded-2xl ui-card border border-card-border space-y-3">
+          <p className="text-sm font-bold text-text-main">
             {activeTab === "needs_improvement"
-              ? "هیچ سوالی با نیاز به بهبود پیدا نشد. تمام تمارین حل شده نمره مطلوب (CLB 7+) دارند یا هنوز تلاشی ثبت نشده است."
+              ? "هیچ سوالی با نیاز به بهبود پیدا نشد. تمام تمارین حل شده نمره مطلوب دارند یا هنوز تلاشی ثبت نشده است."
               : activeTab === "unsolved"
               ? "آفرین! شما تمام سوالات این تسک را حداقل یک‌بار تمرین کرده‌اید."
               : "هیچ سوالی با این فیلترها پیدا نشد."}
@@ -407,17 +462,22 @@ export default function TaskQuestionCatalog({
               setActiveTab("all");
               setDiffFilter("all");
             }}
-            className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+            className="text-xs font-bold text-primary hover:opacity-80 cursor-pointer"
           >
             پاک کردن فیلترها و مشاهده تمام سوالات
           </button>
         </div>
       ) : (
         <>
-          <div className="space-y-3.5">
-            {visibleQuestions.map((q, index) => {
-              const actualIndex = questions.findIndex((item) => item.id === q.id);
-              const displayNumber = actualIndex >= 0 ? actualIndex + 1 : index + 1;
+          <div className="space-y-2">
+            {paginatedQuestions.map((q, index) => {
+              const actualIndex = questions.findIndex(
+                (item) => item.id === q.id
+              );
+              const displayNumber =
+                actualIndex >= 0
+                  ? actualIndex + 1
+                  : (currentPage - 1) * PAGE_SIZE + index + 1;
               const stats = statsMap[q.id];
 
               return (
@@ -435,24 +495,62 @@ export default function TaskQuestionCatalog({
             })}
           </div>
 
-          {/* Lazy Batch Pagination Controls (20 items per batch) */}
-          {filteredQuestions.length > visibleCount && (
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
-              >
-                <span>بارگذاری بیشتر (+{Math.min(PAGE_SIZE, filteredQuestions.length - visibleCount)} سوال دیگر)</span>
-                <span>↓</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisibleCount(filteredQuestions.length)}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800/60 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-bold transition cursor-pointer"
-              >
-                نمایش همه ({filteredQuestions.length} سوال)
-              </button>
+          {/* Dynamic Pagination Controller */}
+          {totalPages > 1 && (
+            <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <span className="text-text-muted">
+                نمایش {(currentPage - 1) * PAGE_SIZE + 1} تا{" "}
+                {Math.min(currentPage * PAGE_SIZE, filteredQuestions.length)} از{" "}
+                {filteredQuestions.length} سوال
+              </span>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={currentPage === 1}
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-card-border ui-card text-text-main font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed hover:bg-surface transition cursor-pointer shadow-2xs"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                  <span>قبلی</span>
+                </button>
+
+                <div className="flex items-center gap-1">
+                  {pageNumbers.map((p, idx) =>
+                    typeof p === "number" ? (
+                      <button
+                        key={p}
+                        type="button"
+                        onClick={() => handlePageChange(p)}
+                        className={`w-8 h-8 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center cursor-pointer font-en ${
+                          currentPage === p
+                            ? "bg-primary text-white shadow-2xs"
+                            : "ui-card text-text-muted hover:text-text-main border border-card-border hover:bg-surface"
+                        }`}
+                      >
+                        {p}
+                      </button>
+                    ) : (
+                      <span
+                        key={`ellipsis-${idx}`}
+                        className="w-6 text-center text-text-muted"
+                      >
+                        …
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  disabled={currentPage === totalPages}
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-card-border ui-card text-text-main font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed hover:bg-surface transition cursor-pointer shadow-2xs"
+                >
+                  <span>بعدی</span>
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           )}
         </>

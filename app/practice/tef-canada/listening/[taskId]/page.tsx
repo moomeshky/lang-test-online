@@ -224,31 +224,31 @@ function TefListeningContent() {
                 }}
             />
 
-            <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+            <div className="ui-card p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 shadow-2xs">
                 <div className="flex items-center gap-3">
-                    <span className="px-2.5 py-1 bg-[#0F2042] text-white text-xs font-bold rounded">
+                    <span className="px-2.5 py-1 bg-[var(--theme-primary)] text-white text-xs font-bold rounded">
                         Écoute {currentIndex + 1} / {questions.length}
                     </span>
-                    <span className="text-xs font-bold text-[#D32F2F] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#D32F2F] dark:text-red-400 uppercase tracking-wider">
                         {activeQuestion?.task_title || `Section ${taskId}`}
                     </span>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs text-red-700 bg-red-50 px-3 py-1 rounded-lg border border-red-200">
+                <div className="flex items-center gap-2 text-xs text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-3 py-1 rounded-lg border border-red-200 dark:border-red-900">
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Écoute unique • Barème CCIP : +3 / -1</span>
                 </div>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-2xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="ui-card p-6 rounded-xl shadow-2xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--card-border)]">
                     <div className="flex items-center gap-2">
-                        <Headphones className="w-5 h-5 text-[#0F2042]" />
-                        <h2 className="text-sm font-bold text-slate-900">
+                        <Headphones className="w-5 h-5 text-[var(--theme-primary)]" />
+                        <h2 className="text-sm font-bold text-[var(--text-main)]">
                             Piste audio de l&apos;épreuve CCIP
                         </h2>
                     </div>
-                    <span className="text-xs text-slate-400">Voix canadienne (fr-CA-SylvieNeural)</span>
+                    <span className="text-xs text-[var(--text-muted)]">Voix canadienne (fr-CA-SylvieNeural)</span>
                 </div>
 
                 <StrictExamAudioPlayer
@@ -258,12 +258,12 @@ function TefListeningContent() {
                 />
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-2xs space-y-5">
+            <div className="ui-card p-6 rounded-xl shadow-2xs space-y-5">
                 <div className="space-y-1">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
                         Question posée :
                     </span>
-                    <p className="text-base font-bold text-slate-900">
+                    <p className="text-base font-bold text-[var(--text-main)]">
                         {questionPrompt}
                     </p>
                 </div>
@@ -273,17 +273,17 @@ function TefListeningContent() {
                         const isSelected = selectedOption === opt.key;
                         const isCorrect = opt.key === correctAnswer;
 
-                        let borderClass = "border-slate-200 hover:border-red-300 hover:bg-slate-50";
-                        let bgClass = "bg-white";
+                        let borderClass = "border-[var(--card-border)] hover:border-[var(--theme-primary)] hover:bg-slate-50 dark:hover:bg-slate-800/60";
+                        let bgClass = "bg-[var(--card-bg)] text-[var(--text-main)]";
 
                         if (isSubmitted) {
                             if (isCorrect) {
-                                borderClass = "border-emerald-500 bg-emerald-50 text-emerald-950 font-medium";
+                                borderClass = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200 font-medium";
                             } else if (isSelected && !isCorrect) {
-                                borderClass = "border-rose-400 bg-rose-50 text-rose-950";
+                                borderClass = "border-rose-400 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
                             }
                         } else if (isSelected) {
-                            borderClass = "border-[#0F2042] bg-red-50/40 text-[#0F2042] font-medium shadow-2xs";
+                            borderClass = "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)] font-medium shadow-2xs";
                         }
 
                         return (
@@ -296,8 +296,8 @@ function TefListeningContent() {
                                 <span
                                     className={`w-6 h-6 rounded-md flex items-center justify-center font-bold shrink-0 text-xs ${
                                         isSelected
-                                            ? "bg-[#0F2042] text-white"
-                                            : "bg-slate-100 text-slate-700"
+                                            ? "bg-[var(--theme-primary)] text-white"
+                                            : "bg-slate-100 dark:bg-slate-800 text-[var(--text-main)]"
                                     }`}
                                 >
                                     {opt.key}
@@ -315,20 +315,20 @@ function TefListeningContent() {
                 </div>
 
                 {isSubmitted && (
-                    <div className="p-4 bg-red-50/60 border border-red-200 rounded-lg text-xs text-red-950 leading-relaxed">
+                    <div className="p-4 bg-red-50/60 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-lg text-xs text-red-950 dark:text-red-200 leading-relaxed">
                         <span className="font-bold block mb-1">Transcription et justification :</span>
-                        <p className="italic text-slate-700 mb-2">« {audioTranscript} »</p>
+                        <p className="italic text-slate-700 dark:text-slate-300 mb-2">« {audioTranscript} »</p>
                         <p>{explanation}</p>
                     </div>
                 )}
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-end">
+                <div className="pt-3 border-t border-[var(--card-border)] flex items-center justify-end">
                     {!isSubmitted ? (
                         <button
                             type="button"
                             disabled={!selectedOption}
                             onClick={handleValidate}
-                            className="px-6 py-2.5 min-h-[44px] bg-[#0F2042] hover:bg-slate-900 disabled:opacity-50 text-white font-bold text-xs rounded-lg transition active:scale-95 cursor-pointer shadow-2xs touch-manipulation flex items-center justify-center"
+                            className="px-6 py-2.5 min-h-[44px] bg-[var(--theme-primary)] hover:opacity-90 disabled:opacity-50 text-white font-bold text-xs rounded-lg transition active:scale-95 cursor-pointer shadow-2xs touch-manipulation flex items-center justify-center"
                         >
                             Valider le choix (+3 / -1)
                         </button>

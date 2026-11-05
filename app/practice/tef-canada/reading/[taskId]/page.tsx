@@ -205,9 +205,9 @@ function TefReadingContent() {
             )}
 
             {/* Barre de navigation */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div className="ui-card p-4 rounded-xl flex flex-wrap items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-3">
-                    <span className="px-2.5 py-1 bg-[#0F2042] text-white text-xs font-bold rounded">
+                    <span className="px-2.5 py-1 bg-[var(--theme-primary)] text-white text-xs font-bold rounded">
                         Item {currentIndex + 1} / {questions.length}
                     </span>
                     <span className="text-xs font-bold text-red-600 uppercase tracking-wider">
@@ -215,20 +215,20 @@ function TefReadingContent() {
                     </span>
                 </div>
 
-                <div className="text-xs text-slate-500 font-medium">
+                <div className="text-xs text-[var(--text-muted)] font-medium">
                     Compréhension Écrite • TEF Canada
                 </div>
             </div>
 
             {/* Mobile Segmented View Switcher (< lg) */}
-            <div className="lg:hidden sticky top-16 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-1.5">
+            <div className="lg:hidden sticky top-16 z-20 bg-[var(--card-bg)]/95 backdrop-blur-md p-1.5 rounded-xl border border-[var(--card-border)] shadow-sm flex items-center gap-1.5">
                 <button
                     type="button"
                     onClick={() => setMobileTab("passage")}
                     className={`flex-1 min-h-[44px] py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation ${
                         mobileTab === "passage"
-                            ? "bg-[#0F2042] text-white shadow-xs"
-                            : "text-slate-600 dark:text-slate-400 hover:bg-slate-100"
+                            ? "bg-[var(--theme-primary)] text-white shadow-xs"
+                            : "text-[var(--text-muted)] hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                 >
                     <span>📄</span>
@@ -239,8 +239,8 @@ function TefReadingContent() {
                     onClick={() => setMobileTab("questions")}
                     className={`flex-1 min-h-[44px] py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation ${
                         mobileTab === "questions"
-                            ? "bg-[#0F2042] text-white shadow-xs"
-                            : "text-slate-600 dark:text-slate-400 hover:bg-slate-100"
+                            ? "bg-[var(--theme-primary)] text-white shadow-xs"
+                            : "text-[var(--text-muted)] hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                 >
                     <span>❓</span>
@@ -250,31 +250,31 @@ function TefReadingContent() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1 min-h-[60dvh]">
                 {/* Colonne gauche : Document / Texte */}
-                <div className={`lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4 ${
+                <div className={`lg:col-span-7 ui-card p-6 rounded-2xl shadow-xs space-y-4 ${
                     mobileTab === "passage" ? "block" : "hidden lg:block"
                 }`}>
-                    <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                        <BookOpen className="w-4 h-4 text-[#0F2042] dark:text-red-400" />
-                        <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                    <div className="flex items-center gap-2 pb-3 border-b border-[var(--card-border)]">
+                        <BookOpen className="w-4 h-4 text-[var(--theme-primary)]" />
+                        <h2 className="text-sm font-bold text-[var(--text-main)]">
                             {currentQ?.title || "Document TEF Canada"}
                         </h2>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-serif whitespace-pre-line" dir="ltr">
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-[var(--card-border)] text-sm text-[var(--text-main)] leading-relaxed font-serif whitespace-pre-line" dir="ltr">
                         {currentQ?.content?.passage_text}
                     </div>
                 </div>
 
                 {/* Colonne droite : Question et QCM A, B, C, D */}
-                <div className={`lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between space-y-5 ${
+                <div className={`lg:col-span-5 ui-card p-6 rounded-2xl shadow-xs flex flex-col justify-between space-y-5 ${
                     mobileTab === "questions" ? "flex" : "hidden lg:flex"
                 }`}>
                     <div className="space-y-4">
                         <div className="space-y-1" dir="ltr">
-                            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
                                 Question posée :
                             </span>
-                            <p className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                            <p className="text-sm font-bold text-[var(--text-main)] leading-snug">
                                 {currentQ?.content?.prompt_text}
                             </p>
                         </div>
@@ -285,8 +285,8 @@ function TefReadingContent() {
                                 const isSelected = selectedOption === opt.key;
                                 const isCorrect = opt.key === correctAnswer;
 
-                                let borderClass = "border-slate-200 dark:border-slate-700 hover:border-red-400 hover:bg-slate-50 dark:hover:bg-slate-800";
-                                let bgClass = "bg-white dark:bg-slate-900";
+                                let borderClass = "border-[var(--card-border)] hover:border-[var(--theme-primary)] hover:bg-slate-50 dark:hover:bg-slate-800";
+                                let bgClass = "bg-[var(--card-bg)]";
 
                                 if (isSubmitted) {
                                     if (isCorrect) {
@@ -295,7 +295,7 @@ function TefReadingContent() {
                                         borderClass = "border-rose-400 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
                                     }
                                 } else if (isSelected) {
-                                    borderClass = "border-[#0F2042] bg-red-50/70 dark:bg-red-950/40 text-[#0F2042] dark:text-red-300 font-medium shadow-2xs";
+                                    borderClass = "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)] font-medium shadow-2xs";
                                 }
 
                                 return (
@@ -307,8 +307,8 @@ function TefReadingContent() {
                                     >
                                         <span className={`w-6 h-6 rounded-md flex items-center justify-center font-bold shrink-0 text-xs ${
                                             isSelected
-                                                ? "bg-[#0F2042] text-white"
-                                                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                                                ? "bg-[var(--theme-primary)] text-white"
+                                                : "bg-slate-100 dark:bg-slate-800 text-[var(--text-main)]"
                                         }`}>
                                             {opt.key}
                                         </span>
@@ -333,13 +333,13 @@ function TefReadingContent() {
                         )}
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <div className="pt-4 border-t border-[var(--card-border)] flex items-center justify-between">
                         {!isSubmitted ? (
                             <button
                                 type="button"
                                 disabled={!selectedOption}
                                 onClick={handleValidate}
-                                className="w-full min-h-[44px] py-2.5 bg-[#0F2042] hover:bg-slate-800 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition active:scale-95 cursor-pointer shadow-2xs touch-manipulation flex items-center justify-center"
+                                className="w-full min-h-[44px] py-2.5 bg-[var(--theme-primary)] hover:opacity-90 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition active:scale-95 cursor-pointer shadow-2xs touch-manipulation flex items-center justify-center"
                             >
                                 Valider la réponse
                             </button>

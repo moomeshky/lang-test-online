@@ -135,7 +135,7 @@ export default function SubjectFilters({
                 ? "جستجوی معنایی AI (مثال: شکایت از همسایه، جشن تولد، سفر، کار...)"
                 : "جستجو در متن اصلی، ترجمه فارسی و انگلیسی..."
             }
-            className="w-full pe-10 ps-16 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white text-xs sm:text-sm focus:border-[#1e3c72] focus:ring-2 focus:ring-[#1e3c72]/20 outline-none"
+            className="w-full pe-10 ps-16 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white text-xs sm:text-sm focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-accent)]/20 outline-none"
           />
 
           <div className="absolute left-3 flex items-center gap-1.5">
@@ -165,7 +165,7 @@ export default function SubjectFilters({
             onClick={() => updateField("searchMode", "keyword")}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
               filters.searchMode === "keyword"
-                ? "bg-[#1e3c72] text-white shadow-2xs"
+                ? "bg-[var(--theme-primary)] text-white shadow-2xs"
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
             }`}
           >
@@ -459,7 +459,7 @@ export default function SubjectFilters({
           <button
             type="button"
             onClick={handleCopy}
-            className="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#1e3c72] hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+            className="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[var(--theme-primary)] hover:text-white text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer"
           >
             {copiedFeedback
               ? "✓ سوژه‌ها در کلیپ‌بورد کپی شدند!"

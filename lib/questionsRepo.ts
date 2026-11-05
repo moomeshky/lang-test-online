@@ -50,6 +50,7 @@ export interface QuestionContent {
   passage_text?: string;
   document_2?: string;
   audio_script?: string;
+  audio_url?: string;
   image_url?: string;
   options?: string[];
   dropdown_gaps?: DropdownGap[];
@@ -64,6 +65,8 @@ export interface QuestionContent {
   reorder_items?: string[]; // paragraphs in the CORRECT order
   email_bullets?: string[];
   mcq_items?: McqItem[]; // multi-question reading/listening sets
+  doc1?: string;
+  doc2?: string;
 }
 
 export interface ExamQuestionMetadata {
@@ -418,16 +421,16 @@ export function canonicalTaskCode(rawCode: string, exam?: string, skill?: string
       if (s.startsWith("read")) return `celpip_r${numMatch[0]}`;
       if (s.startsWith("listen")) return `celpip_l${numMatch[0]}`;
     }
-    if (clean === "givingadvice") return "celpip_s1";
-    if (clean === "personalexperience") return "celpip_s2";
-    if (clean === "describingascene" || clean === "describingscene") return "celpip_s3";
-    if (clean === "makingpredictions") return "celpip_s4";
-    if (clean === "comparingpersuading" || clean === "comparingandpersuading") return "celpip_s5";
-    if (clean === "difficultsituation") return "celpip_s6";
-    if (clean === "expressingopinions") return "celpip_s7";
-    if (clean === "unusualsituation") return "celpip_s8";
-    if (clean === "writinganemail" || clean === "writingemail") return "celpip_w1";
-    if (clean === "survey" || clean === "respondingtosurvey") return "celpip_w2";
+    if (clean === "givingadvice" || clean.includes("advice")) return "celpip_s1";
+    if (clean === "personalexperience" || clean.includes("personal")) return "celpip_s2";
+    if (clean === "describingascene" || clean === "describingscene" || clean.includes("scene")) return "celpip_s3";
+    if (clean === "makingpredictions" || clean.includes("prediction")) return "celpip_s4";
+    if (clean === "comparingpersuading" || clean === "comparingandpersuading" || clean.includes("persuading")) return "celpip_s5";
+    if (clean === "difficultsituation" || clean.includes("difficult")) return "celpip_s6";
+    if (clean === "expressingopinions" || clean.includes("opinions")) return "celpip_s7";
+    if (clean === "unusualsituation" || clean.includes("unusual")) return "celpip_s8";
+    if (clean === "writinganemail" || clean === "writingemail" || clean.includes("email") || clean.includes("task1")) return "celpip_w1";
+    if (clean === "survey" || clean === "respondingtosurvey" || clean.includes("survey") || clean.includes("task2")) return "celpip_w2";
     if (clean === "correspondence") return "celpip_r1";
     if (clean === "diagram") return "celpip_r2";
     if (clean === "information") return "celpip_r3";
@@ -617,6 +620,8 @@ function pteToUnified(it: PteQuestionItem): ExamQuestion {
           .join("\n") || it.scoringNotesFa;
       break;
     case "r-fill-blanks":
+      content.prompt_text =
+        "In the text below some words are missing. Drag words from the box below to the appropriate place in the text.";
       content.passage_text = it.clozePassage;
       content.options = it.wordBankOptions;
       content.dropdown_gaps = (it.wordBankBlanks || []).map((b) => ({
@@ -630,6 +635,9 @@ function pteToUnified(it: PteQuestionItem): ExamQuestion {
           .join("\n") || it.scoringNotesFa;
       break;
     case "reorder-paragraphs":
+      content.prompt_text =
+        "The text boxes in the left panel have been placed in a random order. Restore the original order by dragging and dropping them into the right panel.";
+      content.passage_text = (it.reorderItems || []).map((r) => r.text).join("\n\n");
       content.reorder_items = [...(it.reorderItems || [])]
         .sort((a, b) => a.correctPosition - b.correctPosition)
         .map((r) => r.text);
@@ -686,6 +694,20 @@ function pteToUnified(it: PteQuestionItem): ExamQuestion {
   };
 }
 
+function makeCelpipSceneSvg(title: string, elements: string[]): string {
+  const items = elements
+    .slice(0, 4)
+    .map(
+      (el, i) =>
+        `<rect x="25" y="${80 + i * 36}" width="550" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>` +
+        `<circle cx="42" cy="${94 + i * 36}" r="5" fill="#0EA5E9"/>` +
+        `<text x="58" y="${98 + i * 36}" font-family="system-ui, sans-serif" font-size="12" fill="#1E293B">${el.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").slice(0, 75)}</text>`
+    )
+    .join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" width="100%" height="100%"><rect width="600" height="250" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/><rect x="20" y="16" width="560" height="42" rx="6" fill="#1E293B"/><text x="36" y="42" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#F8FAFC">🖼️ CELPIP Visual Scene: ${title.replace(/&/g, "&amp;").slice(0, 45)}</text>${items}</svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
 function speakingSeeds(): ExamQuestion[] {
   const out: ExamQuestion[] = [];
   for (const s of SPEAKING_QUESTIONS_BANK) {
@@ -698,6 +720,12 @@ function speakingSeeds(): ExamQuestion[] {
           ? `tcf_eo${s.taskId}`
           : `tef_eo${s.taskId}`;
     const task = findTask(code);
+    const isVisual =
+      exam === "celpip" && ["3", "4", "5", "8"].includes(String(s.taskId));
+    const imageUrl = isVisual
+      ? makeCelpipSceneSvg(s.subjectTitle, s.imageKeyElements || [])
+      : undefined;
+
     out.push({
       id: s.id,
       exam_type: exam,
@@ -712,6 +740,7 @@ function speakingSeeds(): ExamQuestion[] {
         prompt_text: s.promptText,
         fa_translation: s.faPromptTranslation,
         image_key_elements: s.imageKeyElements,
+        image_url: imageUrl,
         key_points: s.tipsFa,
         sample_answer: s.nativeSampleTranscript,
         explanation_fa: s.tipsFa.join("\n"),

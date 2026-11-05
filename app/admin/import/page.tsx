@@ -20,6 +20,7 @@ import {
   type ExamQuestion,
 } from "@/lib/questionsRepo";
 import AdminLayout from "@/components/admin/AdminLayout";
+import ExamTaskBar from "@/components/practice/ExamTaskBar";
 
 function ImporterInner() {
   const router = useRouter();
@@ -77,6 +78,19 @@ function ImporterInner() {
   useEffect(() => {
     void refreshQuestions();
   }, []);
+
+  const adminTaskCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const t of availableTasks) {
+      counts[t.code] = allQuestions.filter(
+        (q) =>
+          q.exam_type === examType &&
+          q.skill === skill &&
+          q.task_code === t.code
+      ).length;
+    }
+    return counts;
+  }, [availableTasks, allQuestions, examType, skill]);
 
   const scopedQuestions = useMemo(() => {
     const needle = manageQuery.trim().toLowerCase();
@@ -369,45 +383,17 @@ function ImporterInner() {
           </div>
         </div>
 
-        {/* Sleek Horizontal Task Selector Pills */}
+        {/* Sleek Horizontal Task Selector Bar */}
         <div>
           <label className="block text-xs font-bold text-slate-500 mb-1.5">
             نوع تسک (Task Type):
           </label>
-          <div className="ltr-box flex overflow-x-auto gap-2 py-1.5 px-1 scrollbar-none items-center">
-            {availableTasks.map((t) => {
-              const active = t.code === taskCode;
-              const count = allQuestions.filter(
-                (q) =>
-                  q.exam_type === examType &&
-                  q.skill === skill &&
-                  q.task_code === t.code
-              ).length;
-              return (
-                <button
-                  key={t.code}
-                  type="button"
-                  onClick={() => setTaskCode(t.code)}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold transition border cursor-pointer ${
-                    active
-                      ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                      : "bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
-                  }`}
-                >
-                  <span>{t.title}</span>
-                  <span
-                    className={`text-[11px] px-1.5 py-0.5 rounded-full font-bold ${
-                      active
-                        ? "bg-white/20 text-white"
-                        : "bg-slate-200/70 dark:bg-slate-800 text-slate-500"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <ExamTaskBar
+            items={availableTasks}
+            activeId={taskCode}
+            onSelect={setTaskCode}
+            counts={adminTaskCounts}
+          />
         </div>
 
         {(examType === "pte" || (examType as string) === "pte-core") && (

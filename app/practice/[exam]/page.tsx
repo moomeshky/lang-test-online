@@ -2,7 +2,6 @@
 
 import React, { Suspense } from "react";
 import { useParams } from "next/navigation";
-import ExamModeSwitcher from "@/components/practice/ExamModeSwitcher";
 import CelpipDashboard from "./celpip/page";
 import PteCoreDashboard from "./pte-core/page";
 import TcfCanadaHubPage from "../tcf-canada/page";

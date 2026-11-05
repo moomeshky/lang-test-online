@@ -6,15 +6,40 @@ import React, {
   useState,
   useEffect,
   useCallback,
+  useMemo,
+  Suspense,
 } from "react";
+import { usePathname } from "next/navigation";
 import ProgressiveAuthModal, { type AuthTriggerReason } from "./auth/ProgressiveAuthModal";
 import { syncGuestDataToAccount } from "@/lib/guestSyncService";
 import { getSupabaseClient } from "@/lib/supabase";
 
 export type LanguageCode = "en" | "fr";
 export type ExamType = "CELPIP" | "PTE Core" | "TCF" | "TEF";
+export type ExamSlug = "celpip" | "pte-core" | "tcf-canada" | "tef-canada";
 export type PracticeMode = "simulator" | "practice";
 export type ExamMode = "practice" | "simulation";
+
+/**
+ * Maps any exam key or title strictly to the CSS selector slug
+ */
+export function toExamSlug(exam: ExamType | string | null | undefined): ExamSlug {
+  const norm = String(exam || "").toLowerCase().trim();
+  if (norm.includes("pte")) return "pte-core";
+  if (norm.includes("celpip")) return "celpip";
+  if (norm.includes("tcf")) return "tcf-canada";
+  if (norm.includes("tef")) return "tef-canada";
+  return "pte-core";
+}
+
+export function getExamFromPathname(pathname: string): ExamType | null {
+  const lower = pathname.toLowerCase();
+  if (lower.includes("/pte-core") || lower.includes("/pte")) return "PTE Core";
+  if (lower.includes("/celpip")) return "CELPIP";
+  if (lower.includes("/tcf-canada") || lower.includes("/tcf")) return "TCF";
+  if (lower.includes("/tef-canada") || lower.includes("/tef")) return "TEF";
+  return null;
+}
 
 export interface SavedVocabItem {
   id: string;
@@ -62,16 +87,40 @@ interface PlatformContextType {
   openAuthModal: (reason?: AuthTriggerReason) => void;
   closeAuthModal: () => void;
   authModalReason: AuthTriggerReason;
+  currentExamId: ExamSlug;
+  currentExamSlug: ExamSlug;
 }
 
 const PlatformContext = createContext<PlatformContextType | undefined>(
   undefined
 );
 
+function RouteThemeSync({
+  onExamDetected,
+}: {
+  onExamDetected: (exam: ExamType) => void;
+}) {
+  const pathname = usePathname() || "";
+  useEffect(() => {
+    const detected = getExamFromPathname(pathname);
+    if (detected) {
+      onExamDetected(detected);
+    }
+  }, [pathname, onExamDetected]);
+
+  return null;
+}
+
 export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const [activeLanguage, setActiveLanguageState] = useState<LanguageCode>("en");
-  const [activeExam, setActiveExamState] = useState<ExamType>("CELPIP");
+  const [activeExam, setActiveExamState] = useState<ExamType>(() => {
+    if (typeof window !== "undefined") {
+      const detected = getExamFromPathname(window.location.pathname);
+      if (detected) return detected;
+    }
+    return "PTE Core";
+  });
   const [examMode, setExamModeState] = useState<ExamMode>("practice");
   const [practiceMode, setPracticeModeState] = useState<PracticeMode>("practice");
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -82,6 +131,53 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalReason, setAuthModalReason] = useState<AuthTriggerReason>("save_report");
+
+  const handleExamDetected = useCallback((detected: ExamType) => {
+    setActiveExamState((prev) => (prev !== detected ? detected : prev));
+  }, []);
+
+  const currentExamSlug = useMemo<ExamSlug>(() => {
+    return toExamSlug(activeExam);
+  }, [activeExam]);
+
+  const currentExamId = currentExamSlug;
+
+  // Client-side dynamic exam resolution on mount and event listeners
+  useEffect(() => {
+    function syncThemeExam() {
+      if (typeof window !== "undefined") {
+        const lower = window.location.pathname.toLowerCase();
+        let detected: ExamType | null = null;
+        if (lower.includes("/pte") || lower.includes("pte-core")) detected = "PTE Core";
+        else if (lower.includes("/celpip")) detected = "CELPIP";
+        else if (lower.includes("/tcf") || lower.includes("tcf-canada")) detected = "TCF";
+        else if (lower.includes("/tef") || lower.includes("tef-canada")) detected = "TEF";
+
+        if (detected && detected !== activeExam) {
+          setActiveExamState(detected);
+        }
+      }
+    }
+
+    syncThemeExam();
+    window.addEventListener("popstate", syncThemeExam);
+    return () => window.removeEventListener("popstate", syncThemeExam);
+  }, [activeExam]);
+
+  // Bind data-exam and dark mode class to documentElement & body for global theme cascade
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-exam", currentExamSlug);
+      document.body.setAttribute("data-exam", currentExamSlug);
+      if (isDarkMode) {
+        document.documentElement.classList.add("dark");
+        document.body.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+        document.body.classList.remove("dark");
+      }
+    }
+  }, [currentExamSlug, isDarkMode]);
 
   const openAuthModal = useCallback((reason: AuthTriggerReason = "save_report") => {
     setAuthModalReason(reason);
@@ -414,16 +510,22 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         openAuthModal,
         closeAuthModal,
         authModalReason,
+        currentExamId,
+        currentExamSlug,
       }}
     >
       <div
         suppressHydrationWarning
+        data-exam={currentExamSlug}
         className={
           mounted && isDarkMode
-            ? "dark min-h-screen bg-slate-950 text-slate-100 transition-colors"
-            : "min-h-screen bg-slate-100 text-slate-900 transition-colors"
+            ? "dark min-h-screen bg-background text-foreground transition-colors"
+            : "min-h-screen bg-background text-foreground transition-colors"
         }
       >
+        <Suspense fallback={null}>
+          <RouteThemeSync onExamDetected={handleExamDetected} />
+        </Suspense>
         {children}
         {mounted && (
           <ProgressiveAuthModal

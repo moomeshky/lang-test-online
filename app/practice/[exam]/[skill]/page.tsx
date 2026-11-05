@@ -3,9 +3,9 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, Circle, ArrowLeft, Flame } from "lucide-react";
+import { CheckCircle2, Circle, ArrowLeft, Flame, Search, X, RotateCw } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
-import ExamModeSwitcher from "@/components/practice/ExamModeSwitcher";
+import ExamTaskBar from "@/components/practice/ExamTaskBar";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import { useQuestionAttemptHistory } from "@/hooks/useQuestionAttemptHistory";
 import { useQuestions } from "@/hooks/useQuestions";
@@ -121,6 +121,18 @@ function HubInner() {
     [all, valid, normExam, skillParam]
   );
 
+  // Precomputed question counts per task code for O(1) selector pill lookups
+  const taskCountsMap = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const t of tasks) {
+      const codeNorm = normTaskCode(t.code);
+      map[t.code] = scoped.filter(
+        (q) => normTaskCode(q.task_code) === codeNorm
+      ).length;
+    }
+    return map;
+  }, [tasks, scoped]);
+
   // Filtered by Active Task, Query, Prediction (PTE only), and Difficulty
   const list = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -197,9 +209,6 @@ function HubInner() {
 
   return (
     <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-      {/* Prominent Segmented Mode Switcher */}
-      <ExamModeSwitcher isFrench={examParam === "tcf" || examParam === "tef"} />
-
       {/* Compact Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -262,118 +271,135 @@ function HubInner() {
         </div>
       )}
 
-      {/* Task Pill Selector Bar */}
-      <div className="flex flex-wrap gap-2 py-2.5 items-center border-y border-slate-200/80 dark:border-slate-800">
-        {tasks.map((t) => {
-          const count = scoped.filter(
-            (q) => normTaskCode(q.task_code) === normTaskCode(t.code)
-          ).length;
-          const active = normTaskCode(t.code) === normTaskCode(activeTask);
-          return (
-            <Link
-              key={t.code}
-              href={`${basePath}?task=${t.code}`}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border ${active
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400"
-                }`}
-            >
-              <span dir="ltr">{t.title}</span>
-              <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-bold ${active
-                    ? "bg-white/20 text-white"
-                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-                  }`}
-                dir="rtl"
-              >
-                {loading ? "…" : `${count} تمرین در دسترس`}
-              </span>
-            </Link>
-          );
-        })}
-      </div>
+      {/* Single-Row Unified Centralized Task Navigation Bar */}
+      <ExamTaskBar
+        items={tasks}
+        activeId={activeTask}
+        basePath={basePath}
+        counts={taskCountsMap}
+        loading={loading}
+      />
 
       {/* Search + Filter Bar */}
       <section className="space-y-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="جستجو در عنوان یا شماره سوال…"
-            className="flex-1 min-w-48 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-indigo-500"
-          />
-
-          {/* Difficulty Filter Chips */}
-          <div
-            dir="ltr"
-            className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs gap-1"
-          >
-            {(["all", "Easy", "Medium", "Hard"] as const).map((d) => (
+        <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+          {/* Search Input with Integrated Icon and Clear Button */}
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="جستجو در عنوان یا شماره سوال..."
+              className="w-full pr-9 pl-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-primary transition shadow-2xs"
+            />
+            {query && (
               <button
-                key={d}
                 type="button"
-                onClick={() => setDiffFilter(d)}
-                className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-                  diffFilter === d
-                    ? "bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs"
-                    : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
-                }`}
+                onClick={() => setQuery("")}
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded transition cursor-pointer"
+                aria-label="پاک کردن جستجو"
               >
-                {d === "all" ? "All Diff" : d}
+                <X className="w-3.5 h-3.5" />
               </button>
-            ))}
+            )}
           </div>
 
-          {/* Status Filter Chips */}
-          <div
-            dir="rtl"
-            className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 text-xs gap-1"
-          >
-            {(["all", "unsolved", "solved"] as const).map((s) => (
+          {/* Filter Controls Group */}
+          <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
+            {/* Difficulty Segmented Control */}
+            <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs border border-slate-200/60 dark:border-slate-700/60 shrink-0">
+              {(
+                [
+                  { key: "all", label: "همه سطوح" },
+                  { key: "Easy", label: "ساده" },
+                  { key: "Medium", label: "متوسط" },
+                  { key: "Hard", label: "سخت" },
+                ] as const
+              ).map((d) => (
+                <button
+                  key={d.key}
+                  type="button"
+                  onClick={() => setDiffFilter(d.key)}
+                  className={`px-2.5 py-1 rounded-md text-xs transition cursor-pointer select-none ${
+                    diffFilter === d.key
+                      ? "bg-primary text-white shadow-xs font-semibold"
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                  }`}
+                >
+                  {d.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Status Segmented Control */}
+            <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs border border-slate-200/60 dark:border-slate-700/60 shrink-0">
+              {(
+                [
+                  { key: "all", label: "همه" },
+                  { key: "unsolved", label: "حل‌نشده" },
+                  { key: "solved", label: "حل‌شده" },
+                ] as const
+              ).map((s) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  onClick={() => setStatusFilter(s.key)}
+                  className={`px-2.5 py-1 rounded-md text-xs transition cursor-pointer select-none ${
+                    statusFilter === s.key
+                      ? "bg-primary text-white shadow-xs font-semibold"
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Core P Filter (Strictly and Exclusively for PTE Core) */}
+            {isPteExam && (
               <button
-                key={s}
                 type="button"
-                onClick={() => setStatusFilter(s)}
-                className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-                  statusFilter === s
-                    ? "bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs"
-                    : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                onClick={() => setOnlyCoreP((p) => !p)}
+                title="فقط سوالات پیش‌بینی ماه Core P"
+                className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition ${
+                  onlyCoreP
+                    ? "bg-amber-500 border-amber-500 text-white shadow-xs"
+                    : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-amber-400"
                 }`}
               >
-                {s === "all" ? "همه وضعیت‌ها" : s === "solved" ? "حل شده" : "حل نشده"}
+                <span>🔥 پیش‌بینی</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                    onlyCoreP
+                      ? "bg-white/25 text-white"
+                      : "bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300"
+                  }`}
+                >
+                  {
+                    scoped.filter(
+                      (q) =>
+                        normTaskCode(q.task_code) ===
+                          normTaskCode(activeTask) && q.is_prediction
+                    ).length
+                  }
+                </span>
               </button>
-            ))}
-          </div>
+            )}
 
-          {/* Core P Filter (Strictly and Exclusively for PTE Core) */}
-          {isPteExam && (
+            {/* Refresh from Database Button */}
             <button
               type="button"
-              onClick={() => setOnlyCoreP((p) => !p)}
-              className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition ${
-                onlyCoreP
-                  ? "bg-orange-500 border-orange-500 text-white shadow-sm"
-                  : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
-              }`}
+              onClick={() => fetchQuestions(true)}
+              disabled={loading}
+              title="به‌روزرسانی سوالات از دیتابیس Supabase"
+              className="shrink-0 p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer disabled:opacity-50"
+              aria-label="به‌روزرسانی سوالات"
             >
-              🔥 فقط Core P (پیش‌بینی‌های PTE) (
-              {scoped.filter(
-                (q) => normTaskCode(q.task_code) === normTaskCode(activeTask) && q.is_prediction
-              ).length}
-              )
+              <RotateCw
+                className={`w-3.5 h-3.5 ${loading ? "animate-spin text-indigo-500" : ""}`}
+              />
             </button>
-          )}
-
-          {/* Refresh from Database Button */}
-          <button
-            type="button"
-            onClick={() => fetchQuestions(true)}
-            disabled={loading}
-            title="به‌روزرسانی سوالات از دیتابیس Supabase"
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer disabled:opacity-50"
-          >
-            <span className={loading ? "animate-spin inline-block" : ""}>🔄</span>
-          </button>
+          </div>
         </div>
 
         {/* Question Counter Header */}
@@ -385,7 +411,7 @@ function HubInner() {
                 : `نمایش ${visibleList.length} از مجموع ${list.length} سوال موجود`}
             </span>
             {list.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 font-bold text-[11px] border border-teal-100 dark:border-teal-900" dir="rtl">
+              <span className="whitespace-nowrap shrink-0 px-2 py-0.5 rounded-full bg-surface text-primary dark:text-[var(--theme-accent)] font-bold text-[11px] border border-accent/20" dir="rtl">
                 {list.length} تمرین در دسترس
               </span>
             )}
@@ -395,7 +421,7 @@ function HubInner() {
               <Link
                 href={`${basePath}/${encodeURIComponent(activeTask)}?mode=${practiceMode}`}
                 aria-label="Launch Practice"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:opacity-90 text-white font-bold text-xs shadow-xs transition"
               >
                 <span>Launch Practice • مشاهده فهرست تمرین‌ها ({list.length} سوال)</span>
                 <span>←</span>

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Vazirmatn, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { PlatformProvider } from "@/components/PlatformContext";
+import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
 import TopNav from "@/components/TopNav";
 import SelectionToolbar from "@/components/SelectionToolbar";
 
@@ -39,13 +40,13 @@ export default function RootLayout({
       dir="rtl"
       className={`${vazir.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-screen w-full flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+      <body className="min-h-screen w-full flex flex-col bg-background text-foreground font-sans selection:bg-primary selection:text-white overflow-x-hidden">
         <PlatformProvider>
-          <Suspense fallback={<div className="h-16 bg-[#1e3c72]" />}>
+          <Suspense fallback={<div className="h-16 bg-[var(--theme-primary)]" />}>
             <TopNav />
           </Suspense>
           <SelectionToolbar />
-          <main className="flex-1 flex flex-col w-full min-h-screen overflow-x-hidden">{children}</main>
+          <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
         </PlatformProvider>
       </body>
     </html>

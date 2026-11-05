@@ -332,7 +332,13 @@ export async function POST(req: NextRequest) {
     return guard.response;
   }
 
-  const rubric = getSpeakingRubricForExam(exam);
+  const taskId =
+    payload.task_id ||
+    payload.task_type ||
+    (payload as any).taskId ||
+    (payload as any).taskCode ||
+    "";
+  const rubric = getSpeakingRubricForExam(exam, taskId);
   const isFrench =
     exam.toLowerCase().includes("tcf") || exam.toLowerCase().includes("tef");
 
@@ -472,6 +478,20 @@ You must return a STRICT JSON object with this EXACT structure (NO MARKDOWN WRAP
 
     const parsed = JSON.parse(cleaned);
 
+    const isReadAloud =
+      taskId.toLowerCase().includes("read-aloud") ||
+      taskId.toLowerCase().includes("read_aloud") ||
+      taskId.toLowerCase() === "ra";
+
+    let sanitizedSubScores = Array.isArray(parsed.sub_scores) ? parsed.sub_scores : [];
+    if (isReadAloud) {
+      sanitizedSubScores = sanitizedSubScores.filter(
+        (s: any) =>
+          !s.criterion?.toLowerCase().includes("grammar") &&
+          !s.criterion?.toLowerCase().includes("vocab")
+      );
+    }
+
     const result: SpeakingEvaluationResponse = {
       overall_score: Number(parsed.overall_score) || 0,
       max_score: rubric.maxScore,
@@ -481,7 +501,7 @@ You must return a STRICT JSON object with this EXACT structure (NO MARKDOWN WRAP
         pause_feedback: "تحلیل تسلط صوتی محاسبه شد.",
         hesitation_notes: "از مکث‌های طولانی پرهیز کنید.",
       },
-      sub_scores: Array.isArray(parsed.sub_scores) ? parsed.sub_scores : [],
+      sub_scores: sanitizedSubScores,
       speech_errors: Array.isArray(parsed.speech_errors) ? parsed.speech_errors : [],
       strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
       areas_for_improvement: Array.isArray(parsed.areas_for_improvement)

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import PteCoreLayoutClient from "@/components/practice/PteCoreLayoutClient";
 
 export const metadata: Metadata = {
   title: "PTE Practice Platform",
@@ -14,5 +13,5 @@ export default function PteCoreLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <PteCoreLayoutClient>{children}</PteCoreLayoutClient>;
+  return <>{children}</>;
 }

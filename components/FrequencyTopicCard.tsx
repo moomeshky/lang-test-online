@@ -32,7 +32,7 @@ export default function FrequencyTopicCard({
   const isFrench = topic.examGroup === "FR";
 
   return (
-    <article className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-[#1e3c72] dark:hover:border-sky-500 shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
+    <article className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-[var(--theme-accent)] shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4">
       <div className="space-y-3">
         {/* Top Row: Rank + Frequency Badge + Metadata + Status Mark Selector */}
         <div
@@ -40,7 +40,7 @@ export default function FrequencyTopicCard({
           className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800"
         >
           <div className="flex flex-wrap items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-[#1e3c72] text-white font-mono text-xs font-black flex items-center justify-center">
+            <span className="w-7 h-7 rounded-lg bg-[var(--theme-primary)] text-white font-mono text-xs font-black flex items-center justify-center">
               #{rank}
             </span>
 
@@ -92,7 +92,7 @@ export default function FrequencyTopicCard({
         >
           {/* Bold Topic Title & Full Prompt Text (dir="ltr") */}
           <div dir="ltr" className="text-start space-y-1.5">
-            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[#1e3c72] dark:group-hover:text-sky-400 transition-colors">
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-[var(--theme-primary)] transition-colors">
               {topic.title}
             </h3>
             <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
@@ -137,7 +137,7 @@ export default function FrequencyTopicCard({
       {/* Footer Link */}
       <div
         dir="rtl"
-        className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#1e3c72] dark:text-sky-400"
+        className="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[var(--theme-primary)]"
       >
         <Link
           href={`/writing/task/${taskId}/subject/${topic.id}`}

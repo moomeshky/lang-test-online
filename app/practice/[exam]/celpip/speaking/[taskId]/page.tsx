@@ -504,7 +504,7 @@ function CelpipSpeakingContent() {
             {/* נوار وضعیت دو مرحله‌ای سلپیپ */}
             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
                 <div>
-                    <span className="text-xs font-bold text-[#2B6CB0] uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
                         Speaking Task {taskNum} of 8
                     </span>
                     <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
@@ -562,7 +562,7 @@ function CelpipSpeakingContent() {
                     {imageUrl ? (
                         <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 sm:p-4 shadow-xs space-y-2">
                             <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
-                                <span className="flex items-center gap-1.5 text-[#2B6CB0] dark:text-sky-400">
+                                <span className="flex items-center gap-1.5 text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">
                                     <ImageIcon className="w-4 h-4" />
                                     <span>Official Exam Scene / Illustration</span>
                                 </span>
@@ -598,7 +598,7 @@ function CelpipSpeakingContent() {
                     ) : null}
 
                     <div className="flex items-start gap-3 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm leading-relaxed" dir="ltr">
-                        <HelpCircle className="w-5 h-5 text-[#2B6CB0] shrink-0 mt-0.5" />
+                        <HelpCircle className="w-5 h-5 text-[var(--theme-primary)] shrink-0 mt-0.5" />
                         <div className="flex-1 text-left">
                             <p className="font-semibold text-slate-900 dark:text-white mb-1">Task Prompt Template:</p>
                             <p className="whitespace-pre-line leading-relaxed">

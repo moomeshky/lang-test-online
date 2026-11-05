@@ -200,7 +200,7 @@ function GapEngine({ q }: { q: ExamQuestion }) {
           <button
             type="button"
             onClick={() => setChecked(true)}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium shadow-sm cursor-pointer"
           >
             ✓ بررسی پاسخ (Check Answer)
           </button>
@@ -311,7 +311,7 @@ function ReorderEngine({ q }: { q: ExamQuestion }) {
           <button
             type="button"
             onClick={() => setChecked(true)}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium shadow-sm cursor-pointer"
           >
             ✓ بررسی پاسخ (Check Answer)
           </button>
@@ -381,7 +381,7 @@ function DictationEngine({ q }: { q: ExamQuestion }) {
             <button
               type="button"
               onClick={() => setChecked(true)}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium shadow-sm cursor-pointer"
             >
               ✓ بررسی پاسخ (Check Answer)
             </button>

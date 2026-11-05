@@ -92,7 +92,7 @@ export default function McqEngine({
                 <button
                   type="button"
                   onClick={() => setShowScript((p) => !p)}
-                  className="text-xs text-indigo-600 font-medium cursor-pointer"
+                  className="text-xs text-[var(--theme-primary)] font-medium cursor-pointer"
                 >
                   {showScript ? "پنهان کردن متن" : "نمایش متن (Transcript)"}
                 </button>
@@ -165,13 +165,13 @@ export default function McqEngine({
                   type="button"
                   disabled={sel.length === 0}
                   onClick={() => setLocked((l) => ({ ...l, [qi]: true }))}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
                 >
                   ✓ بررسی پاسخ
                 </button>
               )}
               {isLocked && it.explanation_fa && (
-                <p className="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 text-sm whitespace-pre-line">
+                <p className="p-3 rounded-xl bg-[var(--theme-surface)] text-sm whitespace-pre-line">
                   💡 {it.explanation_fa}
                 </p>
               )}

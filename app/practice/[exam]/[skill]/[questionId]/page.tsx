@@ -259,8 +259,8 @@ function WorkspaceInner() {
       <div
         className={`p-3.5 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs transition ${
           effectiveMode === "simulator"
-            ? "bg-[#1A365D] border-[#2B6CB0] text-blue-100 rounded-sm shadow-xs"
-            : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-xl shadow-xs"
+            ? "bg-[var(--theme-primary)] border-[var(--theme-accent)] text-white rounded-xl shadow-xs"
+            : "bg-[var(--card-bg)] border-[var(--card-border)] text-[var(--text-main)] rounded-xl shadow-xs"
         }`}
       >
         <div className="flex items-center gap-2.5">
@@ -269,7 +269,7 @@ function WorkspaceInner() {
           </span>
           <div>
             <div className="flex items-center gap-2">
-              <span className={`font-extrabold text-sm ${effectiveMode === "simulator" ? "text-white" : "text-slate-900 dark:text-white"}`}>
+              <span className={`font-extrabold text-sm ${effectiveMode === "simulator" ? "text-white" : "text-[var(--text-main)]"}`}>
                 {effectiveMode === "simulator"
                   ? "شبیه‌ساز رسمی آزمون (Official Mock Mode)"
                   : "مود تمرینی-آموزشی (Practice Mode)"}
@@ -277,8 +277,8 @@ function WorkspaceInner() {
               <span
                 className={`text-[10px] px-2 py-0.5 font-bold ${
                   effectiveMode === "simulator"
-                    ? "bg-amber-400 text-[#1A365D] rounded-sm font-mono"
-                    : "bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded-full"
+                    ? "bg-amber-400 text-slate-950 rounded-md font-mono font-black"
+                    : "bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20 rounded-full"
                 }`}
               >
                 {effectiveMode === "simulator" ? "زمان‌دار، شرایط رسمی" : "زمان آزاد، فیدبک آنی"}

@@ -164,7 +164,7 @@ function PteCoreWritingContent() {
 
             {/* کادر دستورالعمل پیرسون */}
             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-200 shadow-xs">
-                <span className="font-bold text-[#005A70] dark:text-teal-400">PTE Core Instructions: </span>
+                <span className="font-bold text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">PTE Core Instructions: </span>
                 {isEmail
                     ? "Read the description of a situation below. Write an email addressing the three points provided. You have 9 minutes. You should write at least 80 words but no more than 120 words."
                     : "Read the passage below and summarize it using one sentence. You have 10 minutes to finish your work. Your response will be judged on the quality of your writing and how well your response presents the key points in the passage."}
@@ -213,7 +213,7 @@ function PteCoreWritingContent() {
                                 if (currentQ?.id) markQuestionAsSolved(currentQ.id);
                                 alert("Response submitted for review!");
                             }}
-                            className="bg-[#005A70] hover:bg-[#004253] text-white px-5 py-2 rounded-xl font-bold transition cursor-pointer"
+                            className="bg-[var(--theme-primary)] hover:opacity-90 text-white px-5 py-2 rounded-xl font-bold transition cursor-pointer"
                         >
                             Submit Response
                         </button>

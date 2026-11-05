@@ -136,7 +136,7 @@ export default function LeaderboardPage() {
                     c.rank === 1
                       ? "bg-amber-400 text-slate-950"
                       : c.rank === 2
-                        ? "bg-slate-300 text-slate-900"
+                        ? "bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-slate-100"
                         : c.rank === 3
                           ? "bg-amber-700 text-white"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"

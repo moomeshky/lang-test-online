@@ -4,9 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Mic, PenTool, BookOpen, Headphones, ChevronRight, Clock, ShieldCheck, Sparkles, Award } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
-import ExamGuideModal from "@/components/common/ExamGuideModal";
-import ExamModeSwitcher from "@/components/practice/ExamModeSwitcher";
 import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
+import AutoGrid from "@/components/common/AutoGrid";
 import { getQuestionCountForTask } from "@/lib/questionsRepo";
 
 interface CelpipTask {
@@ -42,7 +41,7 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
         totalTasks: "8 Tasks",
         icon: Mic,
         accentColor: "text-blue-600 bg-blue-50 dark:bg-blue-950/60",
-        activeBorder: "border-[#2B6CB0] bg-[#1A365D] text-white",
+        activeBorder: "border-[var(--theme-accent)] bg-[var(--theme-primary)] text-white",
         tasks: [
             {
                 id: "s1",
@@ -316,64 +315,6 @@ export default function CelpipDashboard() {
             {/* Personalized Study Planner Widget */}
             <StudyPaceWidget overrideExam="celpip" />
 
-            {/* Prominent Segmented Switcher at the top of the hub */}
-            <ExamModeSwitcher />
-
-            {/* Header / Intro Card with ExamGuideModal prominently mounted */}
-            <div
-                className={`transition-all duration-200 border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                    isSimulation
-                        ? "bg-[#1A365D] text-white border-[#2B6CB0] rounded-sm p-5"
-                        : "bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-800 rounded-2xl p-6"
-                }`}
-            >
-                <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
-                            <span>CELPIP Test Hub</span>
-                            <span className="text-sm font-normal text-slate-400 dark:text-slate-400" dir="rtl">
-                                (داشبورد آزمون سلپیپ جنرال)
-                            </span>
-                        </h2>
-                        <span
-                            className={`text-[10px] uppercase font-mono font-bold px-2.5 py-0.5 ${
-                                isSimulation
-                                    ? "bg-amber-400 text-[#1A365D] rounded-sm"
-                                    : "bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 rounded-full"
-                            }`}
-                        >
-                            {isSimulation ? "Timed Simulation • شبیه‌ساز رسمی" : "Self-Paced • تمرین خودخوان"}
-                        </span>
-                    </div>
-                    <p className={`text-xs sm:text-sm max-w-2xl leading-relaxed ${isSimulation ? "text-blue-100" : "text-slate-600 dark:text-slate-300"}`}>
-                        {isSimulation ? (
-                            <>
-                                <span className="block font-medium">
-                                    Strict unpauseable exam conditions modeled after the official Prometric/Paragon interface. Time does not roll over.
-                                </span>
-                                <span className="block text-xs text-blue-200 mt-0.5" dir="rtl">
-                                    شرایط رسمی آزمون بدون امکان توقف زمان؛ فایل صوتی فقط یک‌بار پخش شده و زمان ذخیره نمی‌شود.
-                                </span>
-                            </>
-                        ) : (
-                            <>
-                                <span className="block font-medium">
-                                    Explore questions at your own speed with instant feedback, model answers, pauseable timers, and audio replays.
-                                </span>
-                                <span className="block text-xs text-slate-500 dark:text-slate-400 mt-0.5" dir="rtl">
-                                    تمرین مرحله‌به‌مرحله با زمان‌سنج قابل مکث، پاسخ‌های نمونه، نکات ارزیابی و بازپخش آزاد صدا.
-                                </span>
-                            </>
-                        )}
-                    </p>
-                </div>
-
-                {/* Visible Prominent Trigger Button */}
-                <div className="shrink-0 self-start sm:self-auto">
-                    <ExamGuideModal examKey="celpip" />
-                </div>
-            </div>
-
             {/* 1. Sleek Segmented Tab Bar for the 4 Skills */}
             <div className="bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-1.5 select-none">
                 {CELPIP_SKILLS.map((skill) => {
@@ -387,14 +328,12 @@ export default function CelpipDashboard() {
                             onClick={() => setActiveSkill(skill.id)}
                             className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-3 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation ${
                                 isActive
-                                    ? isSimulation
-                                        ? "bg-[#1A365D] text-white shadow-md border border-[#2B6CB0] scale-[1.01]"
-                                        : "bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-md border border-slate-200/80 dark:border-slate-700 scale-[1.01]"
-                                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/40 dark:hover:bg-slate-700/50"
+                                    ? "bg-[var(--theme-primary)] text-white shadow-md scale-[1.01]"
+                                    : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--theme-surface)]"
                             }`}
                         >
                             <div className="flex items-center gap-1.5">
-                                <Icon className={`w-4 h-4 shrink-0 ${isActive ? (isSimulation ? "text-amber-400" : "text-blue-600") : "text-slate-400"}`} />
+                                <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-[var(--text-muted)]"}`} />
                                 <span className="truncate">{skill.title}</span>
                             </div>
                             <span className="text-[11px] font-normal opacity-85 hidden sm:inline" dir="rtl">
@@ -403,10 +342,8 @@ export default function CelpipDashboard() {
                             <span
                                 className={`text-[10px] font-mono font-normal px-1.5 py-0.5 rounded-md hidden lg:inline-block ${
                                     isActive
-                                        ? isSimulation
-                                            ? "bg-blue-900/60 text-blue-200"
-                                            : "bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300"
-                                        : "bg-slate-200/60 dark:bg-slate-700 text-slate-500 dark:text-slate-400"
+                                        ? "bg-white/20 text-white"
+                                        : "bg-[var(--card-border)]/50 text-[var(--text-muted)]"
                                 }`}
                             >
                                 {skill.durationBadge}
@@ -438,78 +375,66 @@ export default function CelpipDashboard() {
             </div>
 
             {/* 2. Consistent Uniform Task Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <AutoGrid minItemWidth="280px" gap="3">
                 {currentSection.tasks.map((task) => {
                     const questionCount = getQuestionCountForTask("celpip", currentSection.id, task.id);
                     return (
                     <div
                         key={task.id}
-                        className={`min-h-[160px] flex flex-col justify-between border transition-all duration-200 ${
-                            isSimulation
-                                ? "bg-white border-slate-200 hover:border-[#1A365D] rounded-sm p-4 shadow-2xs hover:shadow-md"
-                                : "bg-white dark:bg-slate-900 border-slate-200/90 dark:border-slate-800 hover:border-blue-400 rounded-xl p-4 shadow-2xs hover:shadow-md"
-                        }`}
+                        className="ui-card !p-4 min-h-[160px] flex flex-col justify-between hover:border-[var(--theme-accent)] transition-all duration-200"
                     >
                         <div>
                             {/* Card Top: Badges and Duration */}
                             <div className="flex items-center justify-between gap-2 mb-2">
                                 <span
-                                    className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded flex items-center gap-1.5 ${
-                                        isSimulation
-                                            ? "bg-slate-100 text-[#1A365D] border border-slate-200"
-                                            : "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-100 dark:border-blue-900"
-                                    }`}
+                                    className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded flex items-center gap-1.5 bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20"
                                 >
                                     <span>{task.badge}</span>
                                     <span className="opacity-70 font-normal" dir="rtl">({task.faBadge})</span>
                                 </span>
                                 <div className="flex items-center gap-2">
                                     <span
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-bold text-[11px] border border-blue-100 dark:border-blue-900"
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--theme-primary)] font-bold text-[11px] border border-[var(--theme-accent)]/20"
                                         dir="rtl"
                                     >
                                         <span className="font-mono text-xs">{questionCount}</span> تمرین
                                     </span>
-                                    <div className="flex items-center gap-1 text-[11px] font-mono text-slate-400">
-                                        <Clock className="w-3 h-3 text-slate-400" />
+                                    <div className="flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)]">
+                                        <Clock className="w-3 h-3 text-[var(--text-muted)]" />
                                         <span>{task.duration}</span>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Card Title & Persian Subtitle */}
-                            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug mb-0.5">
+                            <h3 className="text-sm font-bold text-[var(--text-main)] leading-snug mb-0.5">
                                 {task.title}
                             </h3>
-                            <div className="text-xs font-semibold text-blue-600 dark:text-blue-400 mb-2 leading-relaxed" dir="rtl">
+                            <div className="text-xs font-semibold text-[var(--theme-primary)] mb-2 leading-relaxed" dir="rtl">
                                 {task.faTitle}
                             </div>
 
                             {/* Card Descriptions (English official context + Persian practical guide) */}
-                            <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-1">
+                            <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed mb-1">
                                 {task.description}
                             </p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed" dir="rtl">
+                            <p className="text-[11px] text-[var(--text-muted)] opacity-85 line-clamp-2 leading-relaxed" dir="rtl">
                                 {task.faDesc}
                             </p>
                         </div>
 
                         {/* Card Bottom: Question Counter Badge & Action Link */}
-                        <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <div className="pt-3 mt-3 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
                             <span
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/80 text-blue-800 dark:text-blue-300 font-medium text-[11px] border border-blue-200 dark:border-blue-900 shadow-2xs"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--theme-surface)] text-[var(--theme-primary)] font-medium text-[11px] border border-[var(--theme-accent)]/20 shadow-2xs"
                                 dir="rtl"
                             >
-                                <span className="font-mono font-bold text-blue-700 dark:text-blue-400">{questionCount}</span> تمرین در دسترس
+                                <span className="font-mono font-bold">{questionCount}</span> تمرین در دسترس
                             </span>
                             <Link
                                 href={task.href}
                                 aria-label="Launch Practice"
-                                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-bold transition rounded-lg touch-manipulation ${
-                                    isSimulation
-                                        ? "bg-[#1A365D] hover:bg-[#0F2942] text-white rounded-sm"
-                                        : "bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
-                                }`}
+                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-bold transition rounded-xl touch-manipulation bg-[var(--theme-primary)] hover:opacity-90 text-white shadow-xs"
                             >
                                 <span>Launch Practice</span>
                                 <span className="opacity-90 font-normal" dir="rtl">(مشاهده تمرین‌ها)</span>
@@ -518,7 +443,7 @@ export default function CelpipDashboard() {
                         </div>
                     </div>
                 );})}
-            </div>
+            </AutoGrid>
         </div>
     );
 }

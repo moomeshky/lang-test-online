@@ -3,22 +3,15 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import {
-    Calendar,
     Target,
     Clock,
-    CheckCircle2,
-    Circle,
-    Flame,
     Sparkles,
     Edit3,
     ArrowLeft,
     Check,
-    AlertCircle,
-    Trophy,
 } from "lucide-react";
 import {
     type UserStudyPlan,
-    type MilestoneTask,
     loadStudyPlan,
     saveStudyPlan,
     getDaysRemaining,
@@ -69,7 +62,6 @@ function StudyPaceWidgetInner({ className = "", overrideExam }: StudyPaceWidgetP
         setMounted(true);
         const current = loadStudyPlan();
         if (overrideExam && current.targetExam !== overrideExam) {
-            // Adapt target exam context for the active hub
             const updated = { ...current, targetExam: overrideExam };
             setPlan(updated);
             setDaysRemaining(getDaysRemaining(updated.targetDate));
@@ -78,7 +70,6 @@ function StudyPaceWidgetInner({ className = "", overrideExam }: StudyPaceWidgetP
             setDaysRemaining(getDaysRemaining(current.targetDate));
         }
 
-        // Auto trigger onboarding wizard on first visit if not yet completed
         if (!current.onboardingCompleted) {
             const hasSeen = sessionStorage.getItem("lang_seen_onboarding_modal");
             if (!hasSeen) {
@@ -118,160 +109,176 @@ function StudyPaceWidgetInner({ className = "", overrideExam }: StudyPaceWidgetP
 
     if (!mounted) {
         return (
-            <div className="h-44 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse" />
+            <div className="h-32 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse" />
         );
     }
+
+    const daysLabel =
+        daysRemaining !== null
+            ? daysRemaining > 0
+                ? `${daysRemaining} روز`
+                : daysRemaining === 0
+                ? "امروز"
+                : "منقضی"
+            : "نامشخص";
 
     return (
         <>
             <section
                 aria-label="Personalized Study Pace and Milestone Checklist"
-                className={`w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 transition-all select-none ${className}`}
+                className={`w-full rounded-2xl ui-card border border-[var(--card-border)] shadow-xs p-3.5 sm:p-4 select-none ${className}`}
                 dir="rtl"
             >
-                {/* Top Bar: Live Countdown & Edit Plan Action */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                        {/* Live Countdown Badge */}
-                        <div
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold ${examMeta.accentColor}`}
-                        >
-                            <span className="text-sm">{examMeta.icon}</span>
-                            {daysRemaining !== null ? (
-                                daysRemaining > 0 ? (
-                                    <span>
-                                        ⏳ {daysRemaining} روز تا آزمون {examMeta.name}
-                                    </span>
-                                ) : daysRemaining === 0 ? (
-                                    <span>🚨 امروز روز آزمون {examMeta.name} است!</span>
-                                ) : (
-                                    <span>⚠️ تاریخ آزمون سپری شده است</span>
-                                )
-                            ) : (
-                                <span>🎯 در حال آماده‌سازی برای {examMeta.name}</span>
-                            )}
+                {/* 1. Single-Line Compact Mentor Header */}
+                <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-[var(--card-border)]">
+                    <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap min-w-0">
+                        {/* Branding: Icon + Title */}
+                        <div className="flex items-center gap-2 shrink-0">
+                            <div className="w-7 h-7 rounded-lg bg-[var(--theme-surface)] border border-[var(--theme-accent)]/30 flex items-center justify-center text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">
+                                <Sparkles className="w-4 h-4" />
+                            </div>
+                            <h2 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white whitespace-nowrap">
+                                منتور هوشمند
+                            </h2>
                         </div>
 
-                        {/* Benchmark & Daily Minutes Capsule */}
-                        <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg">
-                            <span className="flex items-center gap-1">
-                                <Target className="w-3.5 h-3.5 text-indigo-500" />
+                        {/* Inline Badges: Target + Days Remaining + Daily Duration */}
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                            {/* Target CLB Badge */}
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--theme-primary)] dark:text-[var(--theme-accent)] border border-[var(--theme-accent)]/25 text-[11px] font-semibold whitespace-nowrap">
+                                <Target className="w-3 h-3 text-[var(--theme-primary)]" />
                                 <span>هدف: {plan.targetCLB}</span>
                             </span>
-                            <span className="text-slate-300 dark:text-slate-600">•</span>
-                            <span className="flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5 text-slate-400" />
-                                <span>روزی {plan.dailyMinutes} دقیقه</span>
+
+                            {/* Countdown Badge */}
+                            <span
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold whitespace-nowrap ${examMeta.accentColor}`}
+                            >
+                                <span>{examMeta.icon}</span>
+                                <span>روزهای باقیمانده: {daysLabel}</span>
+                            </span>
+
+                            {/* Daily Time Commitment */}
+                            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-[11px] font-semibold whitespace-nowrap">
+                                <Clock className="w-3 h-3 text-slate-400" />
+                                <span>{plan.dailyMinutes} دقیقه/روز</span>
                             </span>
                         </div>
                     </div>
 
-                    {/* Edit Plan Trigger */}
+                    {/* Edit Plan Action Button */}
                     <button
                         type="button"
                         onClick={() => setIsWizardOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-900/50 transition cursor-pointer self-start sm:self-auto"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-[var(--theme-primary)] hover:bg-[var(--theme-surface)] border border-[var(--theme-accent)]/30 transition cursor-pointer shrink-0"
                         title="ویرایش تاریخ، مهارت‌ها و هدف"
                     >
-                        <Edit3 className="w-3.5 h-3.5" />
-                        <span>ویرایش برنامه (Edit Plan)</span>
+                        <Edit3 className="w-3 h-3" />
+                        <span>ویرایش برنامه</span>
                     </button>
                 </div>
 
-                {/* Progress Status Bar */}
-                <div className="pt-3 pb-2 flex items-center justify-between gap-3 text-xs">
+                {/* 2. Slim Progress Bar Row */}
+                <div className="flex items-center justify-between gap-3 text-xs pt-2.5 pb-2">
                     <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-slate-800 dark:text-slate-100">
-                            چک‌لیست تمرین امروز:
+                        <span className="font-bold text-slate-800 dark:text-slate-200 text-xs">
+                            ماموریت امروز شما:
                         </span>
                         <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                            ({completedCount} از {milestones.length} تسک تکمیل شده)
+                            ({completedCount} از {milestones.length} تسک)
                         </span>
                     </div>
 
+                    {/* Integrated Micro Progress Bar */}
                     <div className="flex items-center gap-2 w-32 sm:w-44">
-                        <div className="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div className="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                             <div
                                 className="h-full rounded-full bg-emerald-500 transition-all duration-300"
                                 style={{ width: `${progressPercent}%` }}
                             />
                         </div>
-                        <span className="font-mono font-bold text-[11px] text-emerald-600 dark:text-emerald-400 w-8 text-end">
+                        <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400 w-8 text-end">
                             {progressPercent}%
                         </span>
                     </div>
                 </div>
 
-                {/* Milestone Checklist Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
-                    {milestones.map((task) => {
+                {/* 3. Balanced Dynamic 3-Column Mentor Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full mt-3">
+                    {milestones.slice(0, 3).map((task) => {
                         const isDone = completedSet.has(task.id);
                         return (
                             <div
                                 key={task.id}
-                                className={`p-3 rounded-xl border transition flex items-center justify-between gap-2.5 ${
+                                className={`flex flex-col justify-between p-3.5 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] min-h-[130px] transition-all hover:shadow-sm ${
                                     isDone
-                                        ? "bg-slate-50/80 dark:bg-slate-800/40 border-slate-200/60 dark:border-slate-800 text-slate-400"
-                                        : "bg-white dark:bg-slate-800/80 border-slate-200/80 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-slate-600 shadow-2xs"
+                                        ? "opacity-75 bg-[var(--theme-surface)]/40"
+                                        : ""
                                 }`}
                             >
-                                {/* Checkbox and Titles */}
+                                {/* Top Section: Checkbox + Task Title aligned cleanly */}
                                 <div className="flex items-start gap-2.5 min-w-0">
                                     <button
                                         type="button"
                                         onClick={() => toggleMilestone(task.id)}
-                                        className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition cursor-pointer ${
+                                        className={`mt-0.5 w-4.5 h-4.5 rounded-md border flex items-center justify-center shrink-0 transition cursor-pointer ${
                                             isDone
                                                 ? "bg-emerald-500 border-emerald-500 text-white"
-                                                : "border-slate-300 dark:border-slate-600 hover:border-indigo-500 bg-white dark:bg-slate-900"
+                                                : "border-[var(--card-border)] hover:border-primary bg-[var(--card-bg)] text-[var(--text-main)]"
                                         }`}
-                                        title={isDone ? "علامت‌گذاری به عنوان انجام‌نشده" : "علامت‌گذاری به عنوان تکمیل‌شده"}
+                                        title={isDone ? "تغییر به انجام‌نشده" : "تکمیل شد"}
                                     >
-                                        {isDone && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                                        {isDone && <Check className="w-3 h-3 stroke-[3]" />}
                                     </button>
 
-                                    <div className="min-w-0">
+                                    <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-1.5 flex-wrap">
-                                            <p
-                                                className={`text-xs font-bold leading-snug truncate ${
+                                            <h3
+                                                className={`text-xs sm:text-sm font-bold leading-snug line-clamp-1 ${
                                                     isDone
-                                                        ? "line-through text-slate-400 dark:text-slate-500"
-                                                        : "text-slate-800 dark:text-slate-100"
+                                                        ? "line-through text-[var(--text-muted)]"
+                                                        : "text-[var(--text-main)]"
                                                 }`}
                                             >
-                                                {task.faTitle}
-                                            </p>
+                                                {task.faTitle || task.title}
+                                            </h3>
                                             {task.isWeakArea && (
-                                                <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900">
-                                                    نیاز به تمرین 🔥
+                                                <span className="text-[11px] px-1.5 py-0.5 rounded-md font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 whitespace-nowrap">
+                                                    نقطه ضعف 🔥
                                                 </span>
                                             )}
                                         </div>
-                                        <span className="text-[10px] text-slate-400 block font-mono">
-                                            {task.durationMinutes} min • {task.title}
-                                        </span>
                                     </div>
                                 </div>
 
-                                {/* Direct Action Button */}
-                                <Link
-                                    href={task.href}
-                                    className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                                        isDone
-                                            ? "bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-600"
-                                            : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white"
-                                    }`}
-                                >
-                                    <span>{isDone ? "تکرار" : "تمرین"}</span>
-                                    <ArrowLeft className="w-3 h-3" />
-                                </Link>
+                                {/* Bottom Action Row: Time estimate + Compact "شروع تمرین" button */}
+                                <div className="flex items-center justify-between pt-2.5 border-t border-[var(--card-border)] text-xs mt-auto">
+                                    <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)] font-medium text-xs">
+                                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                                        <span>{task.durationMinutes} دقیقه</span>
+                                    </span>
+
+                                    {task.href ? (
+                                        <Link
+                                            href={task.href}
+                                            className="inline-flex items-center gap-1 bg-primary text-white text-xs px-3 py-1.5 rounded-lg hover:opacity-90 font-bold transition cursor-pointer shadow-2xs whitespace-nowrap"
+                                        >
+                                            <span>{isDone ? "مرور" : "شروع تمرین"}</span>
+                                            <ArrowLeft className="w-3 h-3" />
+                                        </Link>
+                                    ) : (
+                                        <span className="text-xs text-[var(--text-muted)]">
+                                            تکمیل خودکار
+                                        </span>
+                                    )}
+                                </div>
                             </div>
                         );
                     })}
                 </div>
             </section>
 
-            {/* Attached Modal for editing or first-time setup */}
+            {/* Interactive Update Plan Modal Wizard */}
             <StudyPlanWizard
                 isOpen={isWizardOpen}
                 onClose={() => setIsWizardOpen(false)}
@@ -284,7 +291,7 @@ function StudyPaceWidgetInner({ className = "", overrideExam }: StudyPaceWidgetP
 
 export default function StudyPaceWidget(props: StudyPaceWidgetProps) {
     return (
-        <React.Suspense fallback={<div className="h-44 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse" />}>
+        <React.Suspense fallback={<div className="h-32 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse" />}>
             <StudyPaceWidgetInner {...props} />
         </React.Suspense>
     );

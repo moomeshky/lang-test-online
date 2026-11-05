@@ -307,7 +307,7 @@ export default function GhostWritingEditor({
             type="button"
             onClick={() => setGhostMode((prev) => !prev)}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-              ghostMode ? "bg-indigo-600" : "bg-slate-300 dark:bg-slate-700"
+              ghostMode ? "bg-[var(--theme-primary)]" : "bg-slate-300 dark:bg-slate-700"
             }`}
             role="switch"
             aria-checked={ghostMode}
@@ -321,8 +321,8 @@ export default function GhostWritingEditor({
           </button>
 
           <div className="flex items-center gap-1.5 cursor-pointer" onClick={() => setGhostMode((p) => !p)}>
-            <Sparkles className={`w-4 h-4 ${ghostMode ? "text-indigo-600 dark:text-indigo-400 animate-pulse" : "text-slate-400"}`} />
-            <span className={`text-xs font-black select-none ${ghostMode ? "text-indigo-900 dark:text-indigo-200" : "text-slate-600 dark:text-slate-400"}`}>
+            <Sparkles className={`w-4 h-4 ${ghostMode ? "text-[var(--theme-primary)] animate-pulse" : "text-slate-400"}`} />
+            <span className={`text-xs font-black select-none ${ghostMode ? "text-[var(--theme-primary)] dark:text-[var(--theme-accent)]" : "text-slate-600 dark:text-slate-400"}`}>
               حالت شادوینگ و شابلون‌زنی (Ghost Mode)
             </span>
           </div>
@@ -338,7 +338,7 @@ export default function GhostWritingEditor({
                 onClick={() => setLevel("standard")}
                 className={`px-3 py-1 rounded-lg transition cursor-pointer ${
                   level === "standard"
-                    ? "bg-indigo-600 text-white shadow-xs"
+                    ? "bg-[var(--theme-primary)] text-white shadow-xs"
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
                 }`}
               >
@@ -350,7 +350,7 @@ export default function GhostWritingEditor({
                 onClick={() => setLevel("advanced")}
                 className={`px-3 py-1 rounded-lg transition cursor-pointer ${
                   level === "advanced"
-                    ? "bg-indigo-600 text-white shadow-xs"
+                    ? "bg-[var(--theme-primary)] text-white shadow-xs"
                     : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
                 }`}
               >
@@ -368,7 +368,7 @@ export default function GhostWritingEditor({
                   }}
                   className={`px-3 py-1 rounded-lg transition cursor-pointer flex items-center gap-1 ${
                     level === "custom"
-                      ? "bg-indigo-600 text-white shadow-xs"
+                      ? "bg-[var(--theme-primary)] text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
                   }`}
                 >

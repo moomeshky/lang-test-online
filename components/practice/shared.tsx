@@ -147,7 +147,7 @@ export function TtsButton({
             onClick={() => setRate(r)}
             className={`px-2 py-1 rounded-lg text-xs font-semibold cursor-pointer border ${
               rate === r
-                ? "bg-indigo-600 text-white border-indigo-600"
+                ? "bg-[var(--theme-primary)] text-white border-[var(--theme-primary)]"
                 : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
             }`}
           >
@@ -177,7 +177,7 @@ export function TabBar<T extends string>({
           onClick={() => onChange(t.id)}
           className={`px-4 py-1.5 rounded-lg text-sm font-medium cursor-pointer transition ${
             value === t.id
-              ? "bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-300 shadow-sm"
+              ? "bg-white dark:bg-slate-900 text-[var(--theme-primary)] shadow-sm"
               : "text-slate-500"
           }`}
         >

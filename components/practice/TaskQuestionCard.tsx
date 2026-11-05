@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Circle, Flame, ArrowLeft, RotateCcw, Sparkles } from "lucide-react";
+import { CheckCircle2, Circle, Flame, ArrowLeft, RotateCcw } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import type { QuestionAttemptStats } from "@/lib/submissionsRepo";
 
@@ -20,6 +20,12 @@ const DIFF_COLORS: Record<string, string> = {
   easy: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
   medium: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
   hard: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+};
+
+const DIFF_LABELS_FA: Record<string, string> = {
+  easy: "ساده",
+  medium: "متوسط",
+  hard: "سخت",
 };
 
 export default function TaskQuestionCard({
@@ -48,150 +54,114 @@ export default function TaskQuestionCard({
 
   const diffKey = (question.difficulty || "medium").toLowerCase();
   const diffBadgeClass = DIFF_COLORS[diffKey] || DIFF_COLORS.medium;
+  const diffLabelFa = DIFF_LABELS_FA[diffKey] || "متوسط";
 
   // Determine attempted status
   const attemptsCount = stats ? stats.attempts_count : isSolvedFallback ? 1 : 0;
   const isAttempted = attemptsCount > 0;
 
-  // Question index & short title formatting: e.g. "#12: Complaint to City Council about transit"
+  // Question index: e.g. #1, #2
   const qNum =
     displayNumber ??
     (question.question_number
       ? question.question_number.replace(/\D/g, "") || question.question_number
       : index + 1);
 
-  const cleanTitle = question.title?.trim() || `Prompt ${qNum}`;
-  const headerTitle = cleanTitle.startsWith("#")
-    ? cleanTitle
-    : `#${qNum}: ${cleanTitle}`;
-
-  // Prompt excerpt preview
-  const promptPreview =
-    question.content?.prompt_text ||
+  // Extract English prompt/passage snippet, stripping any boilerplate/placeholder
+  const rawSnippet =
     question.content?.passage_text ||
+    question.content?.prompt_text ||
     question.content?.audio_script ||
-    question.content?.explanation_fa ||
-    "دستورالعمل و متن سوال در مود تمرین در دسترس است.";
+    question.content?.sample_answer ||
+    "";
 
-  // Best score label
-  let bestScoreText: string | null = null;
-  if (stats && (stats.benchmark_level || stats.best_score !== null)) {
-    bestScoreText = stats.benchmark_level
-      ? stats.benchmark_level
-      : `نمره ${stats.best_score}`;
-  }
+  const isPlaceholder =
+    !rawSnippet ||
+    rawSnippet.includes("متن کامل") ||
+    rawSnippet.includes("قرار میگیرد") ||
+    rawSnippet.includes("دستورالعمل و متن سوال");
 
-  // Difficulty / Benchmark Badge text
-  const difficultyLabel = question.difficulty
-    ? question.difficulty === "Easy"
-      ? "CLB 5+ (Easy)"
-      : question.difficulty === "Medium"
-      ? "CLB 7+ (Medium)"
-      : "CLB 8+ (Hard)"
-    : "CLB 7+";
+  const cleanSnippet = isPlaceholder
+    ? (question.title && !question.title.includes("متن") ? question.title : `Reading prompt item #${qNum}`)
+    : rawSnippet.trim();
 
   return (
     <div
-      className={`p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-xs transition-all flex flex-col justify-between gap-3 group ${className}`}
+      className={`flex items-center justify-between gap-3 sm:gap-4 p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:shadow-xs transition-colors min-h-[52px] group ${className}`}
       dir="rtl"
     >
-      {/* 1. Header row: Question index + Short Topic Title + Frequency / Difficulty Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        {/* Left (Topic Title & Index) */}
-        <div className="flex items-center gap-2 min-w-0 flex-1">
-          <span className="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono font-bold text-xs shrink-0 border border-indigo-100 dark:border-indigo-900/60">
-            #{qNum}
+      {/* Right Side (Leading): Index badge + Difficulty chip + Core P */}
+      <div className="flex items-center gap-2 shrink-0">
+        <span className="px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--text-muted)] font-mono font-bold text-xs border border-[var(--card-border)] min-w-[32px] text-center">
+          #{qNum}
+        </span>
+        <span
+          className={`px-2 py-0.5 rounded-md font-bold text-[11px] border ${diffBadgeClass}`}
+        >
+          {diffLabelFa}
+        </span>
+        {isCoreP && (
+          <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-bold border border-orange-200 dark:border-orange-800 text-[10px]">
+            <Flame className="w-2.5 h-2.5 text-orange-500 fill-orange-500 shrink-0" />
+            <span>Core P</span>
           </span>
-          <h3
-            className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition"
-            dir="ltr"
-            title={cleanTitle}
-          >
-            {headerTitle}
-          </h3>
-        </div>
-
-        {/* Right (Core P & Difficulty Badges) - Official Replica temporarily hidden */}
-        <div className="flex items-center gap-1.5 shrink-0 flex-wrap">
-          {isCoreP && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-bold border border-orange-200 dark:border-orange-800 text-[11px] shadow-2xs">
-              <Flame className="w-3 h-3 text-orange-500 fill-orange-500 shrink-0" />
-              <span>Core P</span>
-            </span>
-          )}
-
-          <span
-            className={`px-2.5 py-0.5 rounded-full font-bold border text-[11px] shadow-2xs ${diffBadgeClass}`}
-          >
-            {difficultyLabel}
-          </span>
-        </div>
+        )}
       </div>
 
-      {/* 2. Prompt Preview: 1-2 truncated lines */}
-      <div className="pt-0.5">
+      {/* Middle (Main Content): Single-line prompt preview with truncate */}
+      <div className="min-w-0 flex-1 px-1 sm:px-2">
         <p
-          className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed select-text"
+          className="text-xs sm:text-sm text-[var(--text-main)] font-serif truncate leading-normal select-text"
           dir="ltr"
+          title={cleanSnippet}
         >
-          {promptPreview}
+          {cleanSnippet}
         </p>
       </div>
 
-      {/* 3. Status & History Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-        {/* Left side: Status & Attempt History */}
-        <div className="flex flex-wrap items-center gap-2">
-          {isAttempted ? (
-            <>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800 shadow-2xs text-[11px]">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                <span>
-                  تلاش: {attemptsCount} بار
-                  {stats?.benchmark_level
-                    ? ` | آخرین نمره: ${stats.benchmark_level}`
-                    : bestScoreText
-                    ? ` | آخرین نمره: ${bestScoreText}`
-                    : ""}
-                </span>
-              </span>
-
-              {stats?.needs_improvement && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-semibold border border-rose-200 dark:border-rose-900 text-[10px]">
-                  <span>نیاز به تمرین بیشتر</span>
+      {/* Left Side (Actions & Status) */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Status indicator */}
+        {isAttempted ? (
+          <>
+            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800 text-[11px]">
+              <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <span>تمرین شده</span>
+              {attemptsCount > 1 && (
+                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">
+                  ({attemptsCount})
                 </span>
               )}
-            </>
-          ) : (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-medium text-[11px]">
-              <Circle className="w-3 h-3 text-slate-400 shrink-0" />
-              <span>حل‌نشده</span>
             </span>
-          )}
-        </div>
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 md:hidden shrink-0" />
+          </>
+        ) : (
+          <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-[var(--text-muted)] font-medium text-[11px]">
+            <Circle className="w-2 h-2 text-slate-400 shrink-0" />
+            <span>تمرین نشده</span>
+          </span>
+        )}
 
-        {/* Right side: Action Button */}
-        <div>
-          {isAttempted ? (
-            <button
-              type="button"
-              onClick={() => onLaunch(index, question)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 dark:bg-slate-800 dark:hover:bg-indigo-950/60 dark:text-slate-300 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 font-bold text-xs transition cursor-pointer shadow-2xs hover:shadow-xs"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>تمرین مجدد</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => onLaunch(index, question)}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-2xs hover:shadow-xs transition cursor-pointer"
-            >
-              <span>شروع تمرین</span>
-              <ArrowLeft className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
+        {/* Compact action button */}
+        {isAttempted ? (
+          <button
+            type="button"
+            onClick={() => onLaunch(index, question)}
+            className="bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] border border-[var(--card-border)] text-xs px-3 py-1.5 rounded-lg hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition font-medium shadow-2xs"
+          >
+            <RotateCcw className="w-3 h-3 text-[var(--text-muted)]" />
+            <span>تمرین مجدد</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onLaunch(index, question)}
+            className="bg-primary text-white text-xs px-3.5 py-1.5 rounded-lg hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition font-medium shadow-2xs"
+          >
+            <span>شروع تمرین</span>
+            <ArrowLeft className="w-3 h-3" />
+          </button>
+        )}
       </div>
     </div>
   );

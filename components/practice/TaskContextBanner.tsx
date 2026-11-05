@@ -5,8 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, BookOpen, ChevronRight } from "lucide-react";
 import { parseExamKeyFromPath } from "@/components/TopNav";
-import { usePlatform } from "@/components/PlatformContext";
-import PteMockBanner from "@/components/practice/PteMockBanner";
 import type { ExamKey } from "@/lib/questionsRepo";
 
 // Branding & theme definitions for each exam
@@ -25,36 +23,36 @@ const EXAM_CONFIGS: Record<ExamKey, ExamIdentityConfig> = {
         name: "CELPIP General",
         faName: "سلپیپ جنرال",
         icon: "🍁",
-        borderClass: "border-red-500/40 dark:border-red-500/30",
-        textAccentClass: "text-[#1A365D] dark:text-red-300",
-        badgeBgClass: "bg-[#1A365D] text-white",
+        borderClass: "border-[var(--theme-accent)]/40",
+        textAccentClass: "text-[var(--theme-primary)]",
+        badgeBgClass: "bg-[var(--theme-primary)] text-white",
         hubHref: "/practice/celpip",
     },
     pte: {
         name: "PTE Core™",
         faName: "پی‌تی‌ای کور",
         icon: "🎯",
-        borderClass: "border-[#005A70]/40 dark:border-teal-500/30",
-        textAccentClass: "text-[#005A70] dark:text-teal-300",
-        badgeBgClass: "bg-[#005A70] text-white",
+        borderClass: "border-[var(--theme-accent)]/40",
+        textAccentClass: "text-[var(--theme-primary)]",
+        badgeBgClass: "bg-[var(--theme-primary)] text-white",
         hubHref: "/practice/pte-core",
     },
     tcf: {
         name: "TCF Canada",
         faName: "تی‌سی‌اف کانادا",
         icon: "🇫🇷",
-        borderClass: "border-blue-500/40 dark:border-blue-400/30",
-        textAccentClass: "text-[#1B365D] dark:text-blue-300",
-        badgeBgClass: "bg-[#1B365D] text-[#E5B842]",
+        borderClass: "border-[var(--theme-accent)]/40",
+        textAccentClass: "text-[var(--theme-primary)]",
+        badgeBgClass: "bg-[var(--theme-primary)] text-white",
         hubHref: "/practice/tcf-canada",
     },
     tef: {
         name: "TEF Canada",
         faName: "تف کانادا",
         icon: "🔴",
-        borderClass: "border-red-600/40 dark:border-red-500/30",
-        textAccentClass: "text-[#0F2042] dark:text-red-400",
-        badgeBgClass: "bg-[#0F2042] text-red-200",
+        borderClass: "border-[var(--theme-accent)]/40",
+        textAccentClass: "text-[var(--theme-primary)]",
+        badgeBgClass: "bg-[var(--theme-primary)] text-white",
         hubHref: "/practice/tef-canada",
     },
 };
@@ -190,16 +188,6 @@ function TaskContextBannerInner({
         explicitTaskTitle ||
         TASK_NAME_MAP[lookupKey] ||
         (detectedTaskId ? `تسک ${detectedTaskId}` : "جلسه تمرین");
-
-    const { examMode } = usePlatform();
-
-    if (resolvedExamKey === "pte" && examMode === "simulation") {
-        return (
-            <div className="mb-4 w-full select-none">
-                <PteMockBanner />
-            </div>
-        );
-    }
 
     return (
         <div className="mb-4 w-full select-none" dir="rtl">

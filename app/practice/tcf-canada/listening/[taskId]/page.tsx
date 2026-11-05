@@ -223,9 +223,9 @@ function TcfListeningContent() {
             )}
 
             {/* Barre d'état de l'épreuve */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div className="bg-[var(--card-bg)] p-4 rounded-xl border border-[var(--card-border)] flex flex-wrap items-center justify-between gap-4 shadow-xs">
                 <div className="flex items-center gap-3">
-                    <span className="px-2.5 py-1 bg-[#1B365D] text-white text-xs font-bold rounded">
+                    <span className="px-2.5 py-1 bg-[var(--theme-primary)] text-white text-xs font-bold rounded">
                         Écoute {currentIndex + 1} / {questions.length}
                     </span>
                     <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider">
@@ -240,15 +240,15 @@ function TcfListeningContent() {
             </div>
 
             {/* Lecteur audio sécurisé à écoute unique */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="bg-[var(--card-bg)] p-6 rounded-2xl border border-[var(--card-border)] shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--card-border)]">
                     <div className="flex items-center gap-2">
-                        <Headphones className="w-5 h-5 text-[#1B365D] dark:text-blue-400" />
-                        <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+                        <Headphones className="w-5 h-5 text-[var(--theme-primary)]" />
+                        <h2 className="text-sm font-bold text-[var(--text-main)]">
                             Piste audio de l'épreuve
                         </h2>
                     </div>
-                    <span className="text-xs text-slate-400">Français Canadien (fr-CA)</span>
+                    <span className="text-xs text-[var(--text-muted)]">Français Canadien (fr-CA)</span>
                 </div>
 
                 <StrictExamAudioPlayer
@@ -261,12 +261,12 @@ function TcfListeningContent() {
             </div>
 
             {/* QCM de compréhension */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-5" dir="ltr">
+            <div className="bg-[var(--card-bg)] p-6 rounded-2xl border border-[var(--card-border)] shadow-xs space-y-5" dir="ltr">
                 <div className="space-y-1">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">
                         Question posée :
                     </span>
-                    <p className="text-base font-bold text-slate-900 dark:text-white">
+                    <p className="text-base font-bold text-[var(--text-main)]">
                         {currentQ?.content?.prompt_text}
                     </p>
                 </div>
@@ -276,8 +276,8 @@ function TcfListeningContent() {
                         const isSelected = selectedOption === opt.key;
                         const isCorrect = opt.key === correctAnswer;
 
-                        let borderClass = "border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800";
-                        let bgClass = "bg-white dark:bg-slate-900";
+                        let borderClass = "border-[var(--card-border)] hover:border-[var(--theme-accent)] hover:bg-[var(--theme-surface)]";
+                        let bgClass = "bg-[var(--card-bg)]";
 
                         if (isSubmitted) {
                             if (isCorrect) {
@@ -286,7 +286,7 @@ function TcfListeningContent() {
                                 borderClass = "border-rose-400 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
                             }
                         } else if (isSelected) {
-                            borderClass = "border-[#1B365D] bg-blue-50/70 dark:bg-blue-950/40 text-[#1B365D] dark:text-blue-300 font-medium shadow-2xs";
+                            borderClass = "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)] font-medium shadow-2xs";
                         }
 
                         return (
@@ -298,7 +298,7 @@ function TcfListeningContent() {
                             >
                                 <span className={`w-6 h-6 rounded-md flex items-center justify-center font-bold shrink-0 text-xs ${
                                     isSelected
-                                        ? "bg-[#1B365D] text-white"
+                                        ? "bg-[var(--theme-primary)] text-white"
                                         : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                                 }`}>
                                     {opt.key}
@@ -317,19 +317,19 @@ function TcfListeningContent() {
 
                 {/* Explication après validation */}
                 {isSubmitted && (
-                    <div className="p-3.5 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-900 rounded-xl text-xs text-blue-900 dark:text-blue-200 leading-relaxed">
+                    <div className="p-3.5 bg-[var(--theme-surface)] border border-[var(--theme-accent)]/30 rounded-xl text-xs text-[var(--theme-primary)] leading-relaxed">
                         <span className="font-bold block mb-1">Explication :</span>
                         <p>{explanation}</p>
                     </div>
                 )}
 
-                <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div className="pt-4 border-t border-[var(--card-border)] flex items-center justify-between">
                     {!isSubmitted ? (
                         <button
                             type="button"
                             disabled={!selectedOption}
                             onClick={handleValidate}
-                            className="w-full min-h-[44px] py-2.5 bg-[#1B365D] hover:bg-blue-900 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition active:scale-95 cursor-pointer shadow-2xs touch-manipulation flex items-center justify-center"
+                            className="w-full min-h-[44px] py-2.5 bg-[var(--theme-primary)] hover:opacity-90 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition active:scale-95 cursor-pointer shadow-2xs touch-manipulation flex items-center justify-center"
                         >
                             Valider la réponse
                         </button>

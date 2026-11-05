@@ -383,7 +383,7 @@ export default function ExamAudioRecorder({
     };
 
     return (
-        <div className={`w-full max-w-md mx-auto p-4 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs ${className}`}>
+        <div className={`w-full max-w-md mx-auto p-4 bg-[var(--card-bg)] rounded-xl border border-[var(--card-border)] shadow-xs ${className}`}>
             {/* Visualizer & Mic status */}
             <div className="flex flex-col items-center justify-center gap-3">
                 {status === "recording" ? (

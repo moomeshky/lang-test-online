@@ -259,7 +259,7 @@ function CelpipWritingContent() {
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[80vh] shadow-xs">
                     <div className="space-y-4">
                         <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
-                            <span className="text-xs font-bold text-[#2B6CB0] uppercase tracking-wider">
+                            <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
                                 Writing Task {taskNum} of 2
                             </span>
                             <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
@@ -278,7 +278,7 @@ function CelpipWritingContent() {
                                 <label
                                     className={`block p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ${
                                         selectedOption === "A"
-                                            ? "border-[#2B6CB0] bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200"
+                                            ? "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)]"
                                             : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300"
                                     }`}
                                 >
@@ -287,7 +287,7 @@ function CelpipWritingContent() {
                                         name="survey_option"
                                         checked={selectedOption === "A"}
                                         onChange={() => setSelectedOption("A")}
-                                        className="mr-2 text-[#2B6CB0] focus:ring-[#2B6CB0]"
+                                        className="mr-2 text-[var(--theme-primary)] focus:ring-[var(--theme-primary)]"
                                     />
                                     <strong>Option A:</strong> Construction of a new multi-level shopping center and parking plaza.
                                 </label>
@@ -295,7 +295,7 @@ function CelpipWritingContent() {
                                 <label
                                     className={`block p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ${
                                         selectedOption === "B"
-                                            ? "border-[#2B6CB0] bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200"
+                                            ? "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)]"
                                             : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300"
                                     }`}
                                 >
@@ -304,7 +304,7 @@ function CelpipWritingContent() {
                                         name="survey_option"
                                         checked={selectedOption === "B"}
                                         onChange={() => setSelectedOption("B")}
-                                        className="mr-2 text-[#2B6CB0] focus:ring-[#2B6CB0]"
+                                        className="mr-2 text-[var(--theme-primary)] focus:ring-[var(--theme-primary)]"
                                     />
                                     <strong>Option B:</strong> Development of an open-air public green park and community recreation center.
                                 </label>

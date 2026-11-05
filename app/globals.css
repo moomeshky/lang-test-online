@@ -1,18 +1,96 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #F8FAFC;
   --foreground: #0F172A;
+
+  --card-bg: #ffffff;
+  --card-border: rgba(226, 232, 240, 0.8);
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+
+  /* تم پایه و پیش‌فرض */
+  --theme-primary: #0284c7;
+  --theme-accent: #0ea5e9;
+  --theme-surface: #f0f9ff;
 }
 
 .dark {
   --background: #090D16;
   --foreground: #F9FAFB;
+
+  --card-bg: #111827;
+  --card-border: #1F2937;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+
+  --theme-surface: #0f172a;
 }
 
+/* تغییر هوشمند پالت رنگی بر اساس آزمون فعال */
+[data-exam="pte-core"],
+[data-exam="pte"] {
+  --theme-primary: #0f766e;
+  --theme-accent: #14b8a6;
+  --theme-surface: #f0fdfa;
+}
+.dark [data-exam="pte-core"],
+[data-exam="pte-core"].dark,
+.dark [data-exam="pte"],
+[data-exam="pte"].dark {
+  --theme-surface: #042f2e;
+}
+
+[data-exam="celpip"] {
+  --theme-primary: #be123c;
+  --theme-accent: #f43f5e;
+  --theme-surface: #fff1f2;
+}
+.dark [data-exam="celpip"],
+[data-exam="celpip"].dark {
+  --theme-surface: #4c0519;
+}
+
+[data-exam="tcf-canada"],
+[data-exam="tcf"] {
+  --theme-primary: #1d4ed8;
+  --theme-accent: #3b82f6;
+  --theme-surface: #eff6ff;
+}
+.dark [data-exam="tcf-canada"],
+[data-exam="tcf-canada"].dark,
+.dark [data-exam="tcf"],
+[data-exam="tcf"].dark {
+  --theme-surface: #172554;
+}
+
+[data-exam="tef-canada"],
+[data-exam="tef"] {
+  --theme-primary: #6d28d9;
+  --theme-accent: #8b5cf6;
+  --theme-surface: #f5f3ff;
+}
+.dark [data-exam="tef-canada"],
+[data-exam="tef-canada"].dark,
+.dark [data-exam="tef"],
+[data-exam="tef"].dark {
+  --theme-surface: #2e1065;
+}
+
+/* تعریف توکن‌های رنگی و فونت‌ها در موتور Tailwind v4 */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--theme-primary);
+  --color-accent: var(--theme-accent);
+  --color-surface: var(--theme-surface);
+
   --font-sans: var(--font-vazir), var(--font-jakarta), sans-serif;
   --font-en: var(--font-jakarta), sans-serif;
 }
@@ -34,16 +112,17 @@ body {
 
 /* کلاس اختصاصی برای باکس سوالات انگلیسی و اعداد (جلوگیری از به‌هم‌ریختگی RTL) */
 .ltr-box {
-  direction: ltr; unicode-bidi: isolate;
+  direction: ltr;
+  unicode-bidi: isolate;
   text-align: left;
   font-family: var(--font-jakarta), sans-serif;
   line-height: 1.6;
 }
 
-/* استایل یکدست کارت‌های کل سایت بدون نیاز به @apply */
+/* استایل کارت‌های یکدست کل پلتفرم با توکن‌های طراحی معنایی */
 .ui-card {
-  background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
   border-radius: 1rem;
   padding: 1.5rem;
   box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.03);
@@ -51,8 +130,8 @@ body {
 }
 
 .dark .ui-card {
-  background-color: #111827;
-  border-color: #1F2937;
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
 }
 
 .scrollbar-none,

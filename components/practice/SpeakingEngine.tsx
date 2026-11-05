@@ -412,7 +412,7 @@ export default function SpeakingEngine({
             <img
               src={c.image_url}
               alt=""
-              className="max-h-72 rounded-xl border border-slate-200"
+              className="max-h-72 rounded-xl border border-slate-200 dark:border-slate-800"
             />
           )}
           {c.fa_translation && (
@@ -477,7 +477,7 @@ export default function SpeakingEngine({
           )}
 
           {/* Recorder */}
-          <div className={`${CARD} bg-slate-50/50 space-y-4`}>
+          <div className={`${CARD} bg-slate-50/50 dark:bg-slate-900/60 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <span
@@ -510,7 +510,7 @@ export default function SpeakingEngine({
                       timer.stop();
                       void beginRecording();
                     }}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-medium cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium cursor-pointer"
                   >
                     رد کردن آماده‌سازی
                   </button>
@@ -528,7 +528,7 @@ export default function SpeakingEngine({
                     <button
                       type="button"
                       onClick={start}
-                      className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium shadow-sm cursor-pointer"
                     >
                       {stage === "done" ? "تلاش مجدد" : "🎙️ شروع ضبط"}
                     </button>
@@ -596,7 +596,7 @@ export default function SpeakingEngine({
                   }
                   grade();
                 }}
-                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm disabled:opacity-60 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium shadow-sm disabled:opacity-60 cursor-pointer"
               >
                 {grading ? "⏳ در حال ارزیابی…" : "ثبت و بررسی با هوش مصنوعی"}
               </button>
@@ -606,7 +606,7 @@ export default function SpeakingEngine({
           {result && (
             <div className={`${CARD} space-y-4`}>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="ltr-box text-2xl font-bold text-indigo-600">
+                <span className="ltr-box text-2xl font-bold text-[var(--theme-primary)]">
                   {result.overall_score}
                 </span>
               </div>

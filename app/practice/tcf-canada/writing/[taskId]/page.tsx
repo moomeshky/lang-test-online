@@ -209,12 +209,12 @@ function TcfWritingContent() {
             )}
 
             {/* En-tête de la tâche avec consignes */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+            <div className="ui-card p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-xs">
                 <div>
                     <span className="text-xs font-bold text-[#C5A059] uppercase tracking-wider">
                         Épreuve d'Expression Écrite • {baseTask.title}
                     </span>
-                    <h2 className="text-base font-bold text-[#1B365D] dark:text-blue-300">
+                    <h2 className="text-base font-bold text-[var(--theme-primary)]">
                         {currentQ?.title || "Exigence de longueur et correction linguistique"}
                     </h2>
                 </div>
@@ -232,14 +232,14 @@ function TcfWritingContent() {
             {/* Layout principal: Sujet à gauche, Éditeur à droite */}
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-5 min-h-[75dvh]">
                 {/* Colonne Gauche: Sujet et Consignes officielles */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[80vh] shadow-xs">
+                <div className="ui-card p-5 rounded-2xl flex flex-col justify-between overflow-y-auto max-h-[80vh] shadow-xs">
                     <div className="space-y-4">
-                        <div className="flex items-start gap-2.5 text-slate-900 dark:text-white font-bold text-sm border-b border-slate-100 dark:border-slate-800 pb-3">
+                        <div className="flex items-start gap-2.5 text-[var(--text-main)] font-bold text-sm border-b border-slate-100 dark:border-slate-800 pb-3">
                             <HelpCircle className="w-5 h-5 text-[#C5A059] shrink-0 mt-0.5" />
                             <span>Sujet de rédaction officiel :</span>
                         </div>
 
-                        <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 whitespace-pre-line" dir="ltr">
+                        <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-[var(--card-border)] whitespace-pre-line" dir="ltr">
                             {subjectText}
                         </div>
 
@@ -254,7 +254,7 @@ function TcfWritingContent() {
                 </div>
 
                 {/* Colonne Droite: Zone de saisie et Barre d'accents français */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-xs">
+                <div className="ui-card p-5 rounded-2xl flex flex-col justify-between shadow-xs">
                     <div className="flex-1 flex flex-col space-y-3">
                         {/* Barre d'accents français avec insertion directe */}
                         <FrenchAccentsToolbar onInsert={handleInsertAccent} />
@@ -285,7 +285,7 @@ function TcfWritingContent() {
                                 if (currentQ?.id) markQuestionAsSolved(currentQ.id);
                                 alert("Votre réponse a été enregistrée avec succès.");
                             }}
-                            className="bg-[#1B365D] hover:bg-[#132742] text-white px-4 py-2 rounded-xl font-bold transition cursor-pointer flex items-center gap-1.5"
+                            className="bg-[var(--theme-primary)] hover:opacity-90 text-white px-4 py-2 rounded-xl font-bold transition cursor-pointer flex items-center gap-1.5"
                         >
                             <Save className="w-4 h-4" />
                             <span>Enregistrer la réponse</span>

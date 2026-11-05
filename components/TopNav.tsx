@@ -6,13 +6,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { usePlatform } from "./PlatformContext";
 import {
   EXAM_CATALOG,
-  EXAM_LABEL,
   SKILL_KEYS,
   examKeyFromType,
   examTypeFromKey,
   getSkillMeta,
   isExamKey,
-  isSkillKey,
   type ExamKey,
 } from "@/lib/questionsRepo";
 import { FlagIcon } from "@/components/FlagIcon";
@@ -24,7 +22,6 @@ import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import { getGuestPendingCount } from "@/lib/guestStore";
 
-// Official root practice hubs for each supported exam
 export const EXAM_ROOT_HUBS: Record<ExamKey, string> = {
   celpip: "/practice/celpip",
   pte: "/practice/pte-core",
@@ -43,36 +40,38 @@ export function parseExamKeyFromPath(path: string): ExamKey | null {
   return null;
 }
 
-// Visual brand themes for each exam
-const BRAND_BY_EXAM: Record<ExamKey, {
-  name: string;
-  icon: string;
-  pillClasses: string;
-}> = {
+const BRAND_BY_EXAM: Record<
+  ExamKey,
+  {
+    name: string;
+    dataExam: string;
+    flags: ("gb" | "ca" | "fr")[];
+  }
+> = {
   celpip: {
     name: "CELPIP General",
-    icon: "🍁",
-    pillClasses: "bg-[#1A365D] border border-red-500/50 text-white shadow-xs hover:border-red-400",
+    dataExam: "celpip",
+    flags: ["ca"],
   },
   pte: {
-    name: "PTE Core™",
-    icon: "🎯",
-    pillClasses: "bg-[#005A70] border border-teal-400/50 text-white shadow-xs hover:border-teal-300",
+    name: "PTE Core",
+    dataExam: "pte-core",
+    flags: ["ca", "gb"],
   },
   tcf: {
     name: "TCF Canada",
-    icon: "🇫🇷",
-    pillClasses: "bg-[#1D4ED8] border border-[#C5A059]/60 text-white shadow-xs hover:border-amber-300",
+    dataExam: "tcf-canada",
+    flags: ["ca", "fr"],
   },
   tef: {
     name: "TEF Canada",
-    icon: "🔴",
-    pillClasses: "bg-[#0F2042] border border-red-500/60 text-white shadow-xs hover:border-red-400",
+    dataExam: "tef-canada",
+    flags: ["ca", "fr"],
   },
 };
 
 export default function TopNav() {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
   const router = useRouter();
   const {
     activeExam,
@@ -85,7 +84,6 @@ export default function TopNav() {
     openAuthModal,
   } = usePlatform();
 
-  // Hydration safety: render skeleton on server and initial client pass
   const [mounted, setMounted] = useState(false);
   const [guestPendingCount, setGuestPendingCount] = useState(0);
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
@@ -100,6 +98,7 @@ export default function TopNav() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isQuotaModalOpen, setIsQuotaModalOpen] = useState(false);
   const { quota, isLoading: quotaLoading } = useAIQuota();
+
   const dropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -113,11 +112,12 @@ export default function TopNav() {
       if (res.user) {
         setCurrentUser(res.user);
       } else {
-        // Fallback: check session or localStorage for general logged-in candidate
         const supabase = getSupabaseClient();
         if (supabase) {
           try {
-            const { data: { session } } = await supabase.auth.getSession();
+            const {
+              data: { session },
+            } = await supabase.auth.getSession();
             if (session?.user && isMounted) {
               const email = session.user.email || "";
               const admin = isWhitelistedAdminEmail(email);
@@ -125,7 +125,10 @@ export default function TopNav() {
               setCurrentUser({
                 id: session.user.id,
                 email,
-                name: session.user.user_metadata?.full_name || session.user.user_metadata?.name || email.split("@")[0],
+                name:
+                  session.user.user_metadata?.full_name ||
+                  session.user.user_metadata?.name ||
+                  email.split("@")[0],
                 role: admin ? "admin" : "candidate",
               });
               return;
@@ -137,13 +140,15 @@ export default function TopNav() {
           if (raw && isMounted) {
             const parsed = JSON.parse(raw);
             if (parsed.email) {
-              const admin = isWhitelistedAdminEmail(parsed.email) || parsed.role === "admin";
+              const admin =
+                isWhitelistedAdminEmail(parsed.email) ||
+                parsed.role === "admin";
               setIsAdminUser(admin);
               setCurrentUser({
                 id: parsed.id,
                 email: parsed.email,
                 name: parsed.name || parsed.email.split("@")[0],
-                role: admin ? "admin" : (parsed.role || "candidate"),
+                role: admin ? "admin" : parsed.role || "candidate",
               });
               return;
             }
@@ -157,69 +162,66 @@ export default function TopNav() {
     setGuestPendingCount(getGuestPendingCount());
 
     const updateGuestCount = () => {
-      setGuestPendingCount(getGuestPendingCount());
+      if (isMounted) setGuestPendingCount(getGuestPendingCount());
     };
 
-    if (typeof window !== "undefined") {
-      window.addEventListener("guest_state_updated", updateGuestCount);
-      window.addEventListener("guest_data_synced", updateGuestCount);
-    }
+    window.addEventListener("guest_state_updated", updateGuestCount);
+    window.addEventListener("guest_data_synced", updateGuestCount);
 
-    // Listen to real-time auth state changes (Google sign-in, token refresh, logout)
     const supabase = getSupabaseClient();
     let authSub: { unsubscribe: () => void } | null = null;
     if (supabase) {
       try {
-        const { data } = supabase.auth.onAuthStateChange(async (_event, session) => {
-          if (!isMounted) return;
-          if (session?.user) {
-            const email = session.user.email || "";
-            const admin = isWhitelistedAdminEmail(email);
-            setIsAdminUser(admin);
-            setCurrentUser({
-              id: session.user.id,
-              email,
-              name: session.user.user_metadata?.full_name || session.user.user_metadata?.name || email.split("@")[0],
-              role: admin ? "admin" : "candidate",
-            });
-            if (admin) {
-              try {
-                localStorage.setItem(
-                  "lang_auth_user",
-                  JSON.stringify({
-                    id: session.user.id,
-                    email,
-                    role: "admin",
-                    name: session.user.user_metadata?.full_name || email.split("@")[0],
-                  })
-                );
-              } catch {}
+        const { data } = supabase.auth.onAuthStateChange(
+          async (_event, session) => {
+            if (!isMounted) return;
+            if (session?.user) {
+              const email = session.user.email || "";
+              const admin = isWhitelistedAdminEmail(email);
+              setIsAdminUser(admin);
+              setCurrentUser({
+                id: session.user.id,
+                email,
+                name:
+                  session.user.user_metadata?.full_name ||
+                  session.user.user_metadata?.name ||
+                  email.split("@")[0],
+                role: admin ? "admin" : "candidate",
+              });
+              if (admin) {
+                try {
+                  localStorage.setItem(
+                    "lang_auth_user",
+                    JSON.stringify({
+                      id: session.user.id,
+                      email,
+                      role: "admin",
+                      name:
+                        session.user.user_metadata?.full_name ||
+                        email.split("@")[0],
+                    })
+                  );
+                } catch {}
+              }
+            } else {
+              syncAuth();
+              updateGuestCount();
             }
-          } else {
-            syncAuth();
-    setGuestPendingCount(getGuestPendingCount());
-
-    const updateGuestCount = () => {
-      setGuestPendingCount(getGuestPendingCount());
-    };
-
-    if (typeof window !== "undefined") {
-      window.addEventListener("guest_state_updated", updateGuestCount);
-      window.addEventListener("guest_data_synced", updateGuestCount);
-    }
           }
-        });
+        );
         authSub = data.subscription;
       } catch {}
     }
 
     return () => {
       isMounted = false;
+      window.removeEventListener("guest_state_updated", updateGuestCount);
+      window.removeEventListener("guest_data_synced", updateGuestCount);
       if (authSub) authSub.unsubscribe();
     };
   }, [pathname]);
 
-  // Click outside listener for dropdowns
+  // بستن منوهای کشویی با کلیک بیرون یا دکمه Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -235,8 +237,19 @@ export default function TopNav() {
         setExamDropdownOpen(false);
       }
     }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setExamDropdownOpen(false);
+        setUserDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    }
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const handleLogout = async () => {
@@ -258,7 +271,9 @@ export default function TopNav() {
   useEffect(() => {
     setMounted(true);
     try {
-      const savedExam = localStorage.getItem("activeExam");
+      const savedExam =
+        localStorage.getItem("lang_active_exam") ||
+        localStorage.getItem("activeExam");
       if (savedExam && isExamKey(savedExam.toLowerCase())) {
         const k = savedExam.toLowerCase() as ExamKey;
         setActiveExam(examTypeFromKey(k));
@@ -267,62 +282,34 @@ export default function TopNav() {
     } catch {}
   }, [setActiveExam, setActiveLanguage]);
 
-  // Sync activeExam from route /practice/[exam]/...
   useEffect(() => {
     const pathExamKey = parseExamKeyFromPath(pathname);
     if (pathExamKey) {
       const urlExamType = examTypeFromKey(pathExamKey);
       if (urlExamType !== activeExam) {
         setActiveExam(urlExamType);
-        setActiveLanguage(pathExamKey === "tcf" || pathExamKey === "tef" ? "fr" : "en");
+        setActiveLanguage(
+          pathExamKey === "tcf" || pathExamKey === "tef" ? "fr" : "en"
+        );
       }
     }
   }, [pathname, activeExam, setActiveExam, setActiveLanguage]);
 
-  // Close dropdown on outside click or Escape key
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setExamDropdownOpen(false);
-      }
-    }
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setExamDropdownOpen(false);
-        setMobileMenuOpen(false);
-      }
-    }
-    if (examDropdownOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("keydown", handleKeyDown);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [examDropdownOpen]);
-
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setExamDropdownOpen(false);
+    setUserDropdownOpen(false);
   }, [pathname]);
 
   if (!mounted) {
-    return <div className="h-16 bg-slate-900 border-b border-slate-800" />;
+    return <div className="h-16 bg-card border-b border-card-border" />;
   }
 
   const isRoot = pathname === "/";
   const pathExamKey = parseExamKeyFromPath(pathname);
   const examKey: ExamKey = pathExamKey ?? examKeyFromType(activeExam);
-  const urlMatch = pathname.match(/^\/practice\/([^/]+)(?:\/([^/]+))?/);
-  const currentSkill =
-    urlMatch && urlMatch[2] && isSkillKey(urlMatch[2])
-      ? urlMatch[2]
-      : "speaking";
+  const examHubBase = EXAM_ROOT_HUBS[examKey] ?? `/practice/${examKey}`;
+  const activeBrand = BRAND_BY_EXAM[examKey] || BRAND_BY_EXAM.pte;
 
   const currentExamMeta =
     EXAM_CATALOG.find((e) => e.key === examKey) ?? EXAM_CATALOG[0];
@@ -332,15 +319,14 @@ export default function TopNav() {
     setActiveExam(nextType);
     setActiveLanguage(key === "tcf" || key === "tef" ? "fr" : "en");
     try {
+      localStorage.setItem("lang_active_exam", nextType);
       localStorage.setItem("activeExam", key);
     } catch {}
 
     setExamDropdownOpen(false);
     setMobileMenuOpen(false);
 
-    // Strictly navigate to the root practice hub of the selected exam
     const targetRoute = EXAM_ROOT_HUBS[key] ?? `/practice/${key}`;
-    if (!mounted) return;
     router.push(targetRoute);
   };
 
@@ -348,129 +334,117 @@ export default function TopNav() {
   const frenchExams = EXAM_CATALOG.filter((e) => e.lang === "fr");
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white shadow-md border-b border-slate-800 select-none w-full">
+    <header
+      data-exam={activeBrand.dataExam}
+      className="sticky top-0 z-40 bg-card/90 backdrop-blur-md text-text-main border-b border-card-border shadow-2xs select-none w-full transition-colors duration-200"
+    >
       <div className="max-w-7xl mx-auto px-4 min-h-16 flex flex-wrap items-center justify-between gap-2 sm:gap-3 py-1.5 sm:py-0">
-        {/* START: Logo + Compact Exam Capsule Dropdown */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
-          {/* Brand Logo */}
+        {/* ۱. راست: لوگو + انتخابگر آزمون */}
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
           <Link
-            href="/dashboard"
+            href="/"
             className="flex items-center gap-2 shrink-0 group focus:outline-none"
-            title="داشبورد اصلی LinguaPrep AI"
+            title="صفحه اصلی انتخاب آزمون"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-500 flex items-center justify-center font-black text-white shadow-md shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-xs group-hover:scale-105 transition-transform font-en">
               L
             </div>
-            <span className="font-extrabold tracking-wide text-sm sm:text-base text-slate-100 hidden md:inline-block">
-              LinguaPrep AI
+            <span className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en">
+              LinguaPrep
             </span>
           </Link>
 
           {!isRoot && (
-            /* Sticky Top Navigation Badge & Switcher */
             <div className="relative" ref={dropdownRef}>
-              <div className="flex items-center rounded-xl bg-slate-800/90 border border-slate-700/80 p-0.5 shadow-sm">
-                {/* Prominent Active Exam Pill */}
+              <div className="flex items-center rounded-xl bg-surface border border-card-border p-0.5">
                 <button
                   type="button"
                   onClick={() => setExamDropdownOpen((prev) => !prev)}
                   aria-expanded={examDropdownOpen}
                   aria-haspopup="true"
-                  className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer select-none ${
-                    (BRAND_BY_EXAM[examKey] || BRAND_BY_EXAM.celpip).pillClasses
-                  }`}
-                  title={`آزمون فعال: ${(BRAND_BY_EXAM[examKey] || BRAND_BY_EXAM.celpip).name}`}
+                  className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-2xs transition cursor-pointer"
+                  title={`آزمون فعال: ${activeBrand.name}`}
                 >
-                  <span className="text-sm shrink-0">
-                    {(BRAND_BY_EXAM[examKey] || BRAND_BY_EXAM.celpip).icon}
+                  <span className="inline-flex items-center gap-1 shrink-0">
+                    {activeBrand.flags.map((f) => (
+                      <FlagIcon
+                        key={f}
+                        country={f}
+                        className="w-3.5 h-2.5 rounded-[2px] object-cover"
+                      />
+                    ))}
                   </span>
-                  <span className="flex items-center gap-1">
-                    <span className="text-slate-200 text-[11px] font-normal hidden lg:inline" dir="rtl">
-                      در حال تمرین:
-                    </span>
-                    <span dir="ltr" className="tracking-wide font-extrabold text-white">
-                      {(BRAND_BY_EXAM[examKey] || BRAND_BY_EXAM.celpip).name}
-                    </span>
+                  <span className="font-en tracking-wide font-extrabold">
+                    {activeBrand.name}
                   </span>
                 </button>
 
-                {/* Subtle Switch Trigger Button */}
                 <button
                   type="button"
                   onClick={() => setExamDropdownOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 rounded-lg text-[11px] font-medium text-slate-300 hover:text-white hover:bg-slate-700/60 transition cursor-pointer select-none"
+                  className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-text-muted hover:text-text-main transition cursor-pointer"
                   title="تغییر آزمون هدف"
                 >
-                  <span className="hidden xl:inline" dir="rtl">
-                    تغییر آزمون
-                  </span>
-                  <svg
-                    className={`w-3.5 h-3.5 text-slate-400 transition-transform ${
+                  <span className="hidden xl:inline">تغییر آزمون</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 transition-transform ${
                       examDropdownOpen ? "rotate-180" : ""
                     }`}
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
+                  />
                 </button>
               </div>
 
-              {/* Scalable Dropdown Menu */}
+              {/* منوی کشویی انتخاب آزمون */}
               {examDropdownOpen && (
                 <div
-                  className="absolute start-0 mt-2 w-72 rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl p-2.5 space-y-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                  className="absolute start-0 mt-2 w-72 rounded-2xl bg-card border border-card-border shadow-xl p-2.5 space-y-2.5 z-50"
                   role="menu"
                 >
-                  <div className="px-2 pt-1 pb-1 border-b border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                    <span className="font-semibold">انتخاب آزمون هدف</span>
-                    <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">
-                      Esc بستن
+                  <div className="px-2 pt-1 pb-1.5 border-b border-card-border flex items-center justify-between text-[11px] text-text-muted">
+                    <span className="font-bold text-text-main">
+                      انتخاب آزمون هدف
+                    </span>
+                    <span className="text-[10px] bg-surface px-1.5 py-0.5 rounded border border-card-border font-en">
+                      Esc
                     </span>
                   </div>
 
-                  {/* Group 1: English Exams */}
+                  {/* گروه انگلیسی */}
                   <div className="space-y-1">
-                    <div className="px-2 py-0.5 text-[11px] font-bold text-blue-400 flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1">
-                        <FlagIcon country="gb" className="w-4 h-2.5 rounded-xs" />
-                        <FlagIcon country="ca" className="w-4 h-2.5 rounded-xs" />
-                      </span>
+                    <div className="px-2 py-0.5 text-[11px] font-bold text-text-muted flex items-center gap-1.5">
+                      <FlagIcon country="ca" className="w-4 h-2.5 rounded-xs" />
+                      <FlagIcon country="gb" className="w-4 h-2.5 rounded-xs" />
                       <span>آزمون‌های انگلیسی</span>
                     </div>
                     {englishExams.map((exam) => {
                       const isSelected = exam.key === examKey;
-                      const hubHref = EXAM_ROOT_HUBS[exam.key] ?? `/practice/${exam.key}`;
+                      const hubHref =
+                        EXAM_ROOT_HUBS[exam.key] ?? `/practice/${exam.key}`;
                       return (
                         <Link
                           key={exam.key}
                           href={hubHref}
+                          data-exam={BRAND_BY_EXAM[exam.key]?.dataExam}
                           onClick={(e) => {
                             e.preventDefault();
                             switchExam(exam.key);
                           }}
-                          className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition cursor-pointer text-start ${
+                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition cursor-pointer text-start ${
                             isSelected
-                              ? "bg-indigo-600/20 text-white border border-indigo-500/40"
-                              : "text-slate-300 hover:text-white hover:bg-slate-800/80"
+                              ? "bg-surface text-primary border border-primary/30 font-bold"
+                              : "text-text-main hover:bg-surface/70"
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="font-bold ltr-box truncate">
+                            <p className="font-bold font-en truncate">
                               {exam.fullTitle}
                             </p>
-                            <p className="text-[10px] text-slate-400 truncate">
+                            <p className="text-[10px] text-text-muted truncate">
                               {exam.desc}
                             </p>
                           </div>
                           {isSelected && (
-                            <span className="text-indigo-400 font-bold shrink-0 ms-2">
+                            <span className="text-primary font-bold shrink-0 ms-2">
                               ✓
                             </span>
                           )}
@@ -479,76 +453,48 @@ export default function TopNav() {
                     })}
                   </div>
 
-                  {/* Group 2: French Exams */}
-                  <div className="space-y-1 pt-1 border-t border-slate-800/80">
-                    <div className="px-2 py-0.5 text-[11px] font-bold text-rose-400 flex items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1">
-                        <FlagIcon country="fr" className="w-4 h-2.5 rounded-xs" />
-                        <FlagIcon country="ca" className="w-4 h-2.5 rounded-xs" />
-                      </span>
+                  {/* گروه فرانسوی */}
+                  <div className="space-y-1 pt-1.5 border-t border-card-border">
+                    <div className="px-2 py-0.5 text-[11px] font-bold text-text-muted flex items-center gap-1.5">
+                      <FlagIcon country="ca" className="w-4 h-2.5 rounded-xs" />
+                      <FlagIcon country="fr" className="w-4 h-2.5 rounded-xs" />
                       <span>آزمون‌های فرانسوی</span>
                     </div>
                     {frenchExams.map((exam) => {
                       const isSelected = exam.key === examKey;
-                      const hubHref = EXAM_ROOT_HUBS[exam.key] ?? `/practice/${exam.key}`;
+                      const hubHref =
+                        EXAM_ROOT_HUBS[exam.key] ?? `/practice/${exam.key}`;
                       return (
                         <Link
                           key={exam.key}
                           href={hubHref}
+                          data-exam={BRAND_BY_EXAM[exam.key]?.dataExam}
                           onClick={(e) => {
                             e.preventDefault();
                             switchExam(exam.key);
                           }}
-                          className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition cursor-pointer text-start ${
+                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition cursor-pointer text-start ${
                             isSelected
-                              ? "bg-indigo-600/20 text-white border border-indigo-500/40"
-                              : "text-slate-300 hover:text-white hover:bg-slate-800/80"
+                              ? "bg-surface text-primary border border-primary/30 font-bold"
+                              : "text-text-main hover:bg-surface/70"
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="font-bold ltr-box truncate">
+                            <p className="font-bold font-en truncate">
                               {exam.fullTitle}
                             </p>
-                            <p className="text-[10px] text-slate-400 truncate">
+                            <p className="text-[10px] text-text-muted truncate">
                               {exam.desc}
                             </p>
                           </div>
                           {isSelected && (
-                            <span className="text-indigo-400 font-bold shrink-0 ms-2">
+                            <span className="text-primary font-bold shrink-0 ms-2">
                               ✓
                             </span>
                           )}
                         </Link>
                       );
                     })}
-                  </div>
-
-                  {/* Group 3: Other Languages (German & Spanish) */}
-                  <div className="space-y-1 pt-1.5 border-t border-slate-800/80">
-                    <div className="px-2 py-0.5 text-[10px] font-bold text-slate-400 flex items-center justify-between">
-                      <span>سایر زبان‌ها</span>
-                      <span className="text-[9px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">
-                        به‌زودی
-                      </span>
-                    </div>
-                    <div className="px-2.5 py-1.5 rounded-xl bg-slate-800/30 text-slate-400 text-xs flex items-center justify-between">
-                      <span dir="ltr" className="font-semibold text-[11px] text-slate-300">
-                        Goethe / TestDaF
-                      </span>
-                      <span className="text-[10px] text-slate-400 flex items-center gap-1.5">
-                        <FlagIcon country="de" className="w-3.5 h-2.5 rounded-xs" />
-                        <span>آلمانی</span>
-                      </span>
-                    </div>
-                    <div className="px-2.5 py-1.5 rounded-xl bg-slate-800/30 text-slate-400 text-xs flex items-center justify-between">
-                      <span dir="ltr" className="font-semibold text-[11px] text-slate-300">
-                        DELE / SIELE
-                      </span>
-                      <span className="text-[10px] text-slate-400 flex items-center gap-1.5">
-                        <FlagIcon country="es" className="w-3.5 h-2.5 rounded-xs" />
-                        <span>اسپانیایی</span>
-                      </span>
-                    </div>
                   </div>
                 </div>
               )}
@@ -556,37 +502,39 @@ export default function TopNav() {
           )}
         </div>
 
-        {/* CENTER / NAVIGATION: Dynamic 4-Skill Nav (Adapted by Language) */}
+        {/* ۲. وسط: ناوبری ۴ مهارت اصلی */}
         {!isRoot && (
           <nav
             aria-label="Skill Navigation"
-            className="hidden md:flex items-center gap-1 xl:gap-2 overflow-x-auto no-scrollbar py-1 max-w-full min-w-0"
+            className="hidden md:flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 max-w-full min-w-0"
           >
             {SKILL_KEYS.map((s) => {
-              const href = `/practice/${examKey}/${s}`;
-              const active = pathname.startsWith(`/practice/${examKey}/${s}`);
+              const href = `${examHubBase}/${s}`;
+              const active =
+                pathname.startsWith(`${examHubBase}/${s}`) ||
+                pathname.startsWith(`/practice/${examKey}/${s}`);
               const meta = getSkillMeta(s, examKey);
 
               return (
                 <Link
                   key={s}
                   href={href}
-                  className={`group px-2.5 xl:px-3 py-1.5 rounded-xl transition cursor-pointer text-start flex flex-col justify-center shrink-0 ${
+                  className={`group px-3 py-1.5 rounded-xl transition cursor-pointer text-start flex flex-col justify-center shrink-0 border ${
                     active
-                      ? "bg-indigo-600 text-white shadow-sm ring-1 ring-indigo-400/30"
-                      : "bg-slate-800/40 text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-800/60"
+                      ? "bg-primary text-white border-primary shadow-2xs"
+                      : "bg-surface/60 text-text-main hover:bg-surface border-card-border"
                   }`}
                   title={`${meta.title} — ${meta.subFa}`}
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs">{meta.icon}</span>
-                    <span className="ltr-box font-bold text-xs whitespace-nowrap">
+                    <span className="font-en font-bold text-xs whitespace-nowrap">
                       {meta.title}
                     </span>
                   </div>
                   <span
-                    className={`text-[10px] leading-tight transition-opacity hidden xl:block ${
-                      active ? "text-indigo-200" : "text-slate-400 group-hover:text-slate-300"
+                    className={`text-[10px] leading-tight hidden xl:block ${
+                      active ? "text-white/85" : "text-text-muted"
                     }`}
                   >
                     {meta.subFa}
@@ -594,27 +542,24 @@ export default function TopNav() {
                 </Link>
               );
             })}
-
           </nav>
         )}
 
-        {/* END: Actions (Mode Switcher + Theme Toggle + Mobile Menu Trigger) */}
+        {/* ۳. چپ: تغییر حالت آزمون، پلنر، ادمین، پروفایل و دارک‌مود */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Global Mode Switcher Capsule (Simulator vs. Practice) */}
           {!isRoot && (
             <div
-              dir="rtl"
-              className="hidden xl:inline-flex items-center bg-slate-950/70 p-0.5 rounded-xl border border-slate-800 text-xs shrink-0"
+              className="hidden xl:inline-flex items-center bg-surface p-0.5 rounded-xl border border-card-border text-xs shrink-0"
               role="radiogroup"
               aria-label="حالت آزمون"
             >
               <button
                 type="button"
                 onClick={() => setPracticeMode("simulator")}
-                className={`px-2 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   practiceMode === "simulator"
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-primary text-white shadow-2xs"
+                    : "text-text-muted hover:text-text-main"
                 }`}
                 title="شبیه‌ساز رسمی: زمان‌بندی دقیق، بدون پاسخ آنی"
               >
@@ -624,10 +569,10 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => setPracticeMode("practice")}
-                className={`px-2 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   practiceMode === "practice"
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-primary text-white shadow-2xs"
+                    : "text-text-muted hover:text-text-main"
                 }`}
                 title="مود تمرینی: زمان آزاد، با تحلیل و پاسخ‌های نمونه"
               >
@@ -637,37 +582,37 @@ export default function TopNav() {
             </div>
           )}
 
-          {/* Planner Link */}
+          {/* لینک پلنر */}
           <Link
             href="/onboarding"
-            className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+            className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
               pathname.startsWith("/onboarding")
-                ? "bg-indigo-600 text-white shadow-xs"
-                : "bg-slate-800 hover:bg-slate-750 text-indigo-300 border border-slate-700 hover:text-white"
+                ? "bg-primary text-white border-primary shadow-2xs"
+                : "bg-surface hover:bg-surface/80 text-text-main border-card-border"
             }`}
-            title="برنامه‌ریزی هوشمند مطالعاتی و آنبوردینگ"
+            title="برنامه‌ریزی هوشمند مطالعاتی"
           >
             <span>✨</span>
             <span className="hidden lg:inline">پلنر</span>
           </Link>
 
-          {/* Admin Panel Link (Only visible to authenticated administrators) */}
+          {/* دکمه پنل مدیریت ویژه ادمین */}
           {isAdminUser && (
             <Link
               href="/admin"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border ${
                 pathname.startsWith("/admin")
-                  ? "bg-amber-400 text-slate-950 shadow-md shadow-amber-500/20 font-black ring-2 ring-amber-300"
-                  : "bg-amber-500/15 text-amber-300 hover:bg-amber-400 hover:text-slate-950 border border-amber-500/40"
+                  ? "bg-amber-500 text-slate-950 border-amber-500 shadow-xs"
+                  : "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/20"
               }`}
               title="ورود مستقیم به پنل مدیریت سیستم"
             >
               <span>🛡️</span>
-              <span className="inline">پنل مدیریت (Admin)</span>
+              <span className="hidden sm:inline">پنل مدیریت</span>
             </Link>
           )}
 
-          {/* Daily AI Quota Badge */}
+          {/* نشان سهمیه هوش مصنوعی */}
           <div className="hidden lg:flex items-center">
             <AIQuotaBadge
               quota={quota}
@@ -676,62 +621,47 @@ export default function TopNav() {
             />
           </div>
 
-          {/* User Profile / Menu or Login Link */}
+          {/* منوی پروفایل کاربر */}
           {currentUser ? (
             <div className="relative" ref={userDropdownRef}>
               <button
                 type="button"
                 onClick={() => setUserDropdownOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border cursor-pointer ${
-                  isAdminUser
-                    ? "bg-amber-500/10 border-amber-500/30 text-amber-200 hover:bg-amber-500/20"
-                    : "bg-slate-800 hover:bg-slate-750 text-slate-200 border-slate-700 hover:text-white"
-                }`}
+                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border bg-surface hover:bg-surface/80 text-text-main border-card-border cursor-pointer"
                 title={currentUser.email}
               >
-                <span className="w-5 h-5 rounded-full bg-gradient-to-tr from-indigo-600 to-indigo-400 text-[10px] text-white flex items-center justify-center font-black uppercase shadow-xs">
+                <span className="w-5 h-5 rounded-full bg-primary text-[10px] text-white flex items-center justify-center font-black uppercase font-en">
                   {currentUser.email.charAt(0)}
                 </span>
-                <span className="hidden sm:inline max-w-[110px] truncate text-slate-200">
+                <span className="hidden sm:inline max-w-[110px] truncate font-en">
                   {currentUser.name || currentUser.email.split("@")[0]}
                 </span>
-                <ChevronDown className="w-3 h-3 text-slate-400" />
+                <ChevronDown className="w-3 h-3 text-text-muted" />
               </button>
 
               {userDropdownOpen && (
-                <div
-                  className="absolute left-0 mt-2 w-56 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl p-2 z-50 text-right space-y-1 backdrop-blur-xl"
-                  dir="rtl"
-                >
-                  <div className="px-3 py-2 border-b border-slate-800/80">
-                    <p className="text-xs font-bold text-white truncate">
+                <div className="absolute end-0 mt-2 w-56 rounded-2xl bg-card border border-card-border shadow-xl p-2 z-50 text-start space-y-1">
+                  <div className="px-3 py-2 border-b border-card-border">
+                    <p className="text-xs font-bold text-text-main truncate">
                       {currentUser.name || "کاربر گرامی"}
                     </p>
-                    <p className="text-[11px] text-slate-400 font-mono truncate" dir="ltr">
+                    <p
+                      className="text-[11px] text-text-muted font-en truncate"
+                      dir="ltr"
+                    >
                       {currentUser.email}
                     </p>
                     {isAdminUser && (
-                      <span className="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                        🛡️ مدیر ارشد سیستم (Admin)
+                      <span className="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                        🛡️ مدیر ارشد سیستم
                       </span>
                     )}
                   </div>
 
-                  {isAdminUser && (
-                    <Link
-                      href="/admin"
-                      onClick={() => setUserDropdownOpen(false)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-amber-300 hover:bg-amber-500/15 transition"
-                    >
-                      <span>🛡️</span>
-                      <span>پنل مدیریت (Admin)</span>
-                    </Link>
-                  )}
-
                   <Link
                     href="/dashboard"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-text-main hover:bg-surface transition"
                   >
                     <span>📊</span>
                     <span>داشبورد داوطلب</span>
@@ -740,7 +670,7 @@ export default function TopNav() {
                   <Link
                     href="/dashboard?tab=analytics"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-text-main hover:bg-surface transition"
                   >
                     <span>📈</span>
                     <span>کارنامه و آمار تحلیلی</span>
@@ -749,7 +679,7 @@ export default function TopNav() {
                   <Link
                     href="/onboarding"
                     onClick={() => setUserDropdownOpen(false)}
-                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition"
+                    className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-text-main hover:bg-surface transition"
                   >
                     <span>✨</span>
                     <span>پلنر هوشمند مطالعاتی</span>
@@ -758,7 +688,7 @@ export default function TopNav() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 transition cursor-pointer text-right"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer text-start"
                   >
                     <span>🚪</span>
                     <span>خروج از حساب</span>
@@ -772,11 +702,13 @@ export default function TopNav() {
                 <button
                   type="button"
                   onClick={() => openAuthModal("sync_progress")}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition cursor-pointer animate-pulse shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition cursor-pointer"
                   title="کارنامه‌های ذخیره‌نشده در حافظه موقت مرورگر شما"
                 >
-                  <Cloud className="w-3.5 h-3.5 text-amber-400" />
-                  <span className="hidden sm:inline">{guestPendingCount} تمرین موقت</span>
+                  <Cloud className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">
+                    {guestPendingCount} تمرین موقت
+                  </span>
                   <span className="sm:hidden">{guestPendingCount}</span>
                 </button>
               )}
@@ -784,69 +716,54 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => openAuthModal("general_convert")}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer ${
-                  pathname.startsWith("/auth")
-                    ? "bg-indigo-600 text-white shadow-xs"
-                    : "bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 hover:text-white"
-                }`}
-                title="ورود به حساب یا ایجاد پرونده تحلیلی"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer bg-primary text-white shadow-2xs hover:opacity-95"
               >
-                <span>👤</span>
-                <span className="hidden sm:inline">ورود / عضویت</span>
+                <span>ورود / عضویت</span>
               </button>
             </div>
           )}
 
-          {/* Dark / Light Toggle */}
+          {/* دکمه تغییر تم تاریک/روشن */}
           <button
             type="button"
             onClick={toggleDarkMode}
             aria-label="Toggle theme"
-            className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-750 active:bg-slate-700 border border-slate-700 flex items-center justify-center cursor-pointer text-slate-200 transition shrink-0"
+            className="w-9 h-9 rounded-xl bg-surface hover:bg-surface/80 border border-card-border flex items-center justify-center cursor-pointer text-text-main transition shrink-0"
             title={isDarkMode ? "تغییر به تم روشن" : "تغییر به تم تاریک"}
           >
             {isDarkMode ? "☀️" : "🌙"}
           </button>
 
-          {/* Mobile Menu Hamburger (md:hidden) */}
+          {/* دکمه منوی موبایل */}
           {!isRoot && (
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="منوی مهارت‌ها"
               aria-expanded={mobileMenuOpen}
-              className="md:hidden w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 flex items-center justify-center cursor-pointer text-slate-200 transition shrink-0"
+              className="md:hidden w-9 h-9 rounded-xl bg-surface border border-card-border flex items-center justify-center cursor-pointer text-text-main transition shrink-0"
             >
-              {mobileMenuOpen ? (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
+              {mobileMenuOpen ? "✕" : "☰"}
             </button>
           )}
         </div>
       </div>
 
-      {/* Mobile Menu Drawer (md:hidden) */}
+      {/* کشوی موبایل */}
       {!isRoot && mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-slate-900/98 px-4 py-3 space-y-3 animate-in fade-in slide-in-from-top-1 duration-150 shadow-xl">
-          <div className="text-[11px] font-bold text-slate-400 flex items-center justify-between pb-1 border-b border-slate-800">
+        <div className="md:hidden border-t border-card-border bg-card px-4 py-3 space-y-3 shadow-lg">
+          <div className="text-[11px] font-bold text-text-muted flex items-center justify-between pb-1 border-b border-card-border">
             <span>مهارت‌های {currentExamMeta.label}</span>
           </div>
 
-          {/* Mobile Mode Switcher */}
-          <div className="grid grid-cols-2 gap-2 pt-1 pb-1">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setPracticeMode("simulator")}
-              className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+              className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
                 practiceMode === "simulator"
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "bg-slate-800 text-slate-300"
+                  ? "bg-primary text-white border-primary"
+                  : "bg-surface text-text-main border-card-border"
               }`}
             >
               <span>⏱️</span>
@@ -855,10 +772,10 @@ export default function TopNav() {
             <button
               type="button"
               onClick={() => setPracticeMode("practice")}
-              className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+              className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
                 practiceMode === "practice"
-                  ? "bg-emerald-600 text-white shadow-xs"
-                  : "bg-slate-800 text-slate-300"
+                  ? "bg-primary text-white border-primary"
+                  : "bg-surface text-text-main border-card-border"
               }`}
             >
               <span>💡</span>
@@ -868,29 +785,31 @@ export default function TopNav() {
 
           <div className="grid grid-cols-2 gap-2">
             {SKILL_KEYS.map((s) => {
-              const href = `/practice/${examKey}/${s}`;
-              const active = pathname.startsWith(`/practice/${examKey}/${s}`);
+              const href = `${examHubBase}/${s}`;
+              const active =
+                pathname.startsWith(`${examHubBase}/${s}`) ||
+                pathname.startsWith(`/practice/${examKey}/${s}`);
               const meta = getSkillMeta(s, examKey);
 
               return (
                 <Link
                   key={s}
                   href={href}
-                  className={`p-2.5 rounded-xl transition text-start flex flex-col gap-0.5 ${
+                  className={`p-2.5 rounded-xl transition text-start flex flex-col gap-0.5 border ${
                     active
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "bg-slate-800/70 text-slate-200 hover:bg-slate-800 border border-slate-700/60"
+                      ? "bg-primary text-white border-primary"
+                      : "bg-surface text-text-main border-card-border"
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="text-sm">{meta.icon}</span>
-                    <span className="ltr-box font-bold text-xs truncate">
+                    <span className="font-en font-bold text-xs truncate">
                       {meta.title}
                     </span>
                   </div>
                   <span
                     className={`text-[10px] ${
-                      active ? "text-indigo-200" : "text-slate-400"
+                      active ? "text-white/85" : "text-text-muted"
                     }`}
                   >
                     {meta.subFa}
@@ -899,64 +818,9 @@ export default function TopNav() {
               );
             })}
           </div>
-
-          {isAdminUser && (
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold hover:bg-amber-400 hover:text-slate-950 transition"
-            >
-              <span>🛡️</span>
-              <span>ورود به پنل مدیریت (Admin)</span>
-            </Link>
-          )}
-
-          {/* Mobile Daily Quota Badge */}
-          <div className="flex items-center justify-between py-1 px-1">
-            <span className="text-xs text-slate-400 font-medium">سهمیه ارزیابی امروز:</span>
-            <AIQuotaBadge
-              quota={quota}
-              isLoading={quotaLoading}
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsQuotaModalOpen(true);
-              }}
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-800">
-            <Link
-              href="/onboarding"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold hover:bg-indigo-600 hover:text-white transition"
-            >
-              <span>✨</span>
-              <span>پلنر و آنبوردینگ</span>
-            </Link>
-            {currentUser ? (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-bold hover:bg-rose-500/25 transition cursor-pointer"
-              >
-                <span>🚪</span>
-                <span>خروج از حساب</span>
-              </button>
-            ) : (
-              <Link
-                href="/auth/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 text-xs font-bold hover:bg-slate-700 hover:text-white transition"
-              >
-                <span>👤</span>
-                <span>ورود / حساب</span>
-              </Link>
-            )}
-          </div>
         </div>
       )}
 
-      {/* Quota Exceeded Modal */}
       <QuotaExceededModal
         isOpen={isQuotaModalOpen}
         onClose={() => setIsQuotaModalOpen(false)}

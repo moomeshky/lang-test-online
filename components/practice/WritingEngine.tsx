@@ -156,7 +156,7 @@ export default function WritingEngine({
       />
 
       {/* Source material */}
-      <div className={`${isSimulator ? "rounded-sm border border-slate-300 bg-white p-5 shadow-xs" : `${CARD} p-6`} ltr-box space-y-4`}>
+      <div className={`${isSimulator ? "rounded-sm border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs" : `${CARD} p-6`} ltr-box space-y-4`}>
         {c.audio_script && (
           <div className="rtl-fa" dir="rtl">
             <TtsButton
@@ -233,14 +233,14 @@ export default function WritingEngine({
         )
       ) : (
         <>
-          <div className={`${isSimulator ? "rounded-sm border border-slate-300 bg-white p-5 shadow-xs" : `${CARD} p-6`} space-y-4`}>
+          <div className={`${isSimulator ? "rounded-sm border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs" : `${CARD} p-6`} space-y-4`}>
             {/* Timer Banner: Strict unpauseable simulation timer (turns red < 60s) vs. pauseable practice controls */}
             {isSimulator ? (
               <div
                 className={`p-3 rounded-sm border flex items-center justify-between text-xs transition-colors duration-200 select-none ${
                   timer.seconds <= 60 && timer.seconds > 0
                     ? "bg-rose-600 text-white border-rose-700 animate-pulse"
-                    : "bg-[#1A365D] text-white border-[#2B6CB0]"
+                    : "bg-[var(--theme-primary)] text-white border-[var(--theme-accent)]"
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -327,9 +327,7 @@ export default function WritingEngine({
                 className={`px-5 py-2.5 text-white text-sm font-bold shadow-sm disabled:opacity-60 cursor-pointer transition ${
                   isExceeded
                     ? "bg-slate-400 dark:bg-slate-700 cursor-not-allowed"
-                    : isSimulator
-                    ? "bg-[#1A365D] hover:bg-[#0F2942] rounded-sm"
-                    : "bg-indigo-600 hover:bg-indigo-700 rounded-xl"
+                    : "bg-[var(--theme-primary)] hover:opacity-90 rounded-xl"
                 }`}
               >
                 {grading

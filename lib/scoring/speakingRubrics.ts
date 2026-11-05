@@ -35,6 +35,59 @@ export interface ExamSpeakingRubricDefinition {
   };
 }
 
+export const PTE_READ_ALOUD_RUBRIC: ExamSpeakingRubricDefinition = {
+  examId: "pte-core",
+  examName: "PTE Core™ (Read Aloud)",
+  scoreScale: "Pearson 10–90",
+  maxScore: 90,
+  optimalWpmRange: [110, 160],
+  criteria: [
+    {
+      id: "content",
+      name: "Content",
+      nameFa: "محتوا و انطباق با متن اصلی",
+      nameEn: "Content & Reading Accuracy",
+      maxScore: 3,
+      description: "Appropriate accuracy of words read aloud according to the prompt passage without omissions, substitutions, or insertions.",
+      descriptionFa: "خواندن کامل و دقیق متن بدون حذف، اضافه کردن یا اشتباه خواندن واژه‌ها",
+    },
+    {
+      id: "pronunciation",
+      name: "Pronunciation",
+      nameFa: "تلفظ و وضوح آواها",
+      nameEn: "Phonetic Clarity & Stress",
+      maxScore: 5,
+      description: "Accurate vowel and consonant articulation, word stress, intelligible to international speakers.",
+      descriptionFa: "تلفظ صحیح صداها، استرس کلمات و شفافیت گفتار برای سنجش‌گر استاندارد پیرسون",
+    },
+    {
+      id: "oral_fluency",
+      name: "Oral Fluency",
+      nameFa: "روانی کلام و ریتم گفتار",
+      nameEn: "Rhythm & Hesitation Control",
+      maxScore: 5,
+      description: "Smooth rhythm, continuous phrasing without unnatural pauses longer than 2s.",
+      descriptionFa: "ریتم یکنواخت گفتار، پرهیز از مکث‌های طولانی بالای ۲ ثانیه و تپق زدن",
+    },
+  ],
+  calculateOverall: (subScores) => {
+    const rawTotal = (subScores.content || 0) + (subScores.pronunciation || 0) + (subScores.oral_fluency || 0);
+    const maxRaw = 13; // 3 + 5 + 5 (Official Pearson PTE Read Aloud standard)
+    const ratio = Math.min(1, Math.max(0, rawTotal / maxRaw));
+    const overallScore = Math.round(10 + ratio * 80);
+
+    let estimatedBenchmark = "CLB 4";
+    if (overallScore >= 88) estimatedBenchmark = "CLB 10+";
+    else if (overallScore >= 79) estimatedBenchmark = "CLB 9";
+    else if (overallScore >= 69) estimatedBenchmark = "CLB 8";
+    else if (overallScore >= 60) estimatedBenchmark = "CLB 7";
+    else if (overallScore >= 51) estimatedBenchmark = "CLB 6";
+    else if (overallScore >= 42) estimatedBenchmark = "CLB 5";
+
+    return { overallScore, estimatedBenchmark };
+  },
+};
+
 export const PTE_CORE_SPEAKING_RUBRIC: ExamSpeakingRubricDefinition = {
   examId: "pte-core",
   examName: "PTE Core™",
@@ -217,9 +270,16 @@ export const TEF_SPEAKING_RUBRIC: ExamSpeakingRubricDefinition = {
   examName: "TEF Canada (Expression Orale)",
 };
 
-export function getSpeakingRubricForExam(exam: string): ExamSpeakingRubricDefinition {
+export function getSpeakingRubricForExam(exam: string, taskId?: string): ExamSpeakingRubricDefinition {
   const norm = (exam || "").trim().toLowerCase().replace(/[_\s]+/g, "-");
-  if (norm.includes("pte")) return PTE_CORE_SPEAKING_RUBRIC;
+  const taskNorm = (taskId || "").trim().toLowerCase().replace(/[_\s]+/g, "-");
+
+  if (norm.includes("pte")) {
+    if (taskNorm.includes("read-aloud") || taskNorm === "ra") {
+      return PTE_READ_ALOUD_RUBRIC;
+    }
+    return PTE_CORE_SPEAKING_RUBRIC;
+  }
   if (norm.includes("celpip")) return CELPIP_SPEAKING_RUBRIC;
   if (norm.includes("tef")) return TEF_SPEAKING_RUBRIC;
   if (norm.includes("tcf")) return TCF_SPEAKING_RUBRIC;

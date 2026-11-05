@@ -15,7 +15,6 @@ import {
   type ExamKey,
 } from "@/lib/questionsRepo";
 import { FlagIcon } from "@/components/FlagIcon";
-import ExamModeSwitcher from "@/components/practice/ExamModeSwitcher";
 import MentorDailyPlan from "@/components/dashboard/MentorDailyPlan";
 import AnalyticsOverview from "@/components/dashboard/AnalyticsOverview";
 import { BarChart3, BookOpen } from "lucide-react";
@@ -136,9 +135,6 @@ function DashboardContent() {
         <>
           {/* Personalized AI Mentor Daily Plan & Milestone Pace */}
           <MentorDailyPlan />
-
-          {/* 2. Prominent Segmented Switcher (Practice Tasks vs. Full Official Mock) */}
-          <ExamModeSwitcher isFrench={activeExam === "TCF" || activeExam === "TEF"} />
 
           {/* 3. 4-Skill Cards Grid (Writing, Speaking, Reading, Listening) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

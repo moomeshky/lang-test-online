@@ -92,7 +92,7 @@ export default function QuestionNavigatorBar({
     if (position === "bottom") return null;
     return (
       <div
-        className={`bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs ${className}`}
+        className={`rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs ${className}`}
       >
         <div className="flex items-center gap-2">
           {(onBackToList || backToListHref) && (
@@ -100,7 +100,7 @@ export default function QuestionNavigatorBar({
               <Link
                 href={backToListHref}
                 onClick={onBackToList}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer"
                 title="مشاهده لیست کامل تمرین‌های این تسک"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -110,7 +110,7 @@ export default function QuestionNavigatorBar({
               <button
                 type="button"
                 onClick={onBackToList}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer"
                 title="مشاهده لیست کامل تمرین‌های این تسک"
               >
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -118,11 +118,11 @@ export default function QuestionNavigatorBar({
               </button>
             )
           )}
-          <span className="font-bold text-slate-700 dark:text-slate-200" dir="rtl">
+          <span className="font-bold text-[var(--text-main)]" dir="rtl">
             تمرین ۱ از ۱
           </span>
           {questionNumber && (
-            <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
+            <span className="px-2 py-0.5 rounded bg-[var(--theme-surface)] text-[var(--text-muted)] border border-[var(--card-border)] font-mono text-[11px]">
               {questionNumber}
             </span>
           )}
@@ -146,134 +146,158 @@ export default function QuestionNavigatorBar({
     );
   }
 
+  const isCustomRow = className.includes("flex-row") || (className.includes("flex") && !className.includes("flex-col"));
+
+  const leadingControls = (
+    <div className="flex items-center gap-2 shrink-0 flex-wrap">
+      {(onBackToList || backToListHref) && (
+        backToListHref ? (
+          <Link
+            href={backToListHref}
+            onClick={onBackToList}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer shrink-0"
+            title="مشاهده لیست کامل تمرین‌های این تسک"
+          >
+            <ArrowRight className="w-3.5 h-3.5" />
+            <span>مشاهده تمرین‌ها</span>
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={onBackToList}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer shrink-0"
+            title="مشاهده لیست کامل تمرین‌های این تسک"
+          >
+            <ArrowRight className="w-3.5 h-3.5" />
+            <span>مشاهده تمرین‌ها</span>
+          </button>
+        )
+      )}
+
+      <button
+        type="button"
+        onClick={handlePrev}
+        disabled={!canPrev}
+        aria-label="Previous question"
+        title="سوال قبلی (Previous Question)"
+        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0"
+      >
+        <ChevronRight className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
+        <span dir="rtl">سوال قبلی</span>
+      </button>
+
+      <div
+        className="px-3 py-1.5 rounded-lg bg-[var(--theme-surface)] border border-[var(--card-border)] text-[var(--theme-primary)] font-bold text-xs whitespace-nowrap shrink-0"
+        dir="rtl"
+      >
+        تمرین <span className="font-mono text-sm">{currentIndex + 1}</span> از{" "}
+        <span className="font-mono text-sm">{totalCount}</span>
+      </div>
+
+      <button
+        type="button"
+        onClick={handleNext}
+        disabled={!canNext}
+        aria-label="Next question"
+        title="سوال بعدی (Next Question)"
+        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0"
+      >
+        <span dir="rtl">سوال بعدی</span>
+        <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
+      </button>
+    </div>
+  );
+
+  const trailingControls = (
+    <div className="flex items-center gap-2 shrink-0 flex-wrap">
+      {totalCount > 10 && (
+        <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] shrink-0">
+          <span className="hidden sm:inline" dir="rtl">
+            پرش سریع:
+          </span>
+          <select
+            value={currentIndex}
+            onChange={(e) => onSelectIndex(Number(e.target.value))}
+            className="bg-[var(--theme-surface)] border border-[var(--card-border)] rounded-lg px-2 py-1 text-xs font-semibold text-[var(--text-main)] focus:outline-teal-500 cursor-pointer"
+          >
+            {Array.from({ length: totalCount }, (_, i) => (
+              <option key={i} value={i}>
+                سوال #{i + 1}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {diffLabel && (
+        <span
+          className={`px-2.5 py-0.5 rounded border text-[11px] font-medium whitespace-nowrap shrink-0 ${diffColor}`}
+        >
+          {diffLabel}
+        </span>
+      )}
+
+      {showCoreP && (
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 text-[11px] font-bold whitespace-nowrap shrink-0">
+          <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500 animate-pulse" />
+          <span>Core P</span>
+        </span>
+      )}
+    </div>
+  );
+
+  const pillTrack = (
+    <div
+      ref={scrollContainerRef}
+      className={`flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scroll-smooth ${
+        isCustomRow ? "min-w-0 flex-1 px-2 no-scrollbar" : position === "bottom" ? "mt-2" : ""
+      }`}
+    >
+      {Array.from({ length: totalCount }, (_, idx) => {
+        const isActive = idx === currentIndex;
+        return (
+          <button
+            key={idx}
+            data-pill-index={idx}
+            onClick={() => onSelectIndex(idx)}
+            className={`min-w-[34px] h-[32px] px-2 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center shrink-0 cursor-pointer ${
+              isActive
+                ? "bg-[var(--theme-primary)] text-white shadow-xs ring-2 ring-[var(--theme-accent)]/30 scale-105"
+                : "bg-slate-100 dark:bg-slate-800 text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-slate-200 dark:hover:bg-slate-700"
+            }`}
+            title={`رفتن به تمرین #${idx + 1}`}
+          >
+            {idx + 1}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  if (isCustomRow) {
+    return (
+      <div className={className}>
+        {leadingControls}
+        {pillTrack}
+        {trailingControls}
+      </div>
+    );
+  }
+
   return (
     <div
-      className={`bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-xl ${position === "bottom" ? "p-3" : "p-3.5 space-y-3"
-        } shadow-2xs ${className}`}
+      className={`rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] shadow-2xs ${
+        position === "bottom" ? "p-3" : "p-3.5 space-y-3"
+      } ${className}`}
     >
       {/* Top Header Row: Back to List, Counter, Prev/Next buttons, and Status Badges */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        {/* Back to List & Prev/Next & Counter */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {(onBackToList || backToListHref) && (
-            backToListHref ? (
-              <Link
-                href={backToListHref}
-                onClick={onBackToList}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition shadow-2xs cursor-pointer"
-                title="مشاهده لیست کامل تمرین‌های این تسک"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-                <span>مشاهده تمرین‌ها</span>
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={onBackToList}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition shadow-2xs cursor-pointer"
-                title="مشاهده لیست کامل تمرین‌های این تسک"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-                <span>مشاهده تمرین‌ها</span>
-              </button>
-            )
-          )}
-
-          <button
-            type="button"
-            onClick={handlePrev}
-            disabled={!canPrev}
-            aria-label="Previous question"
-            title="سوال قبلی (Previous Question)"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
-          >
-            <ChevronRight className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
-            <span dir="rtl">سوال قبلی</span>
-          </button>
-
-          <div
-            className="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-100 dark:border-teal-900 text-teal-800 dark:text-teal-300 font-bold text-xs"
-            dir="rtl"
-          >
-            تمرین <span className="font-mono text-sm">{currentIndex + 1}</span> از{" "}
-            <span className="font-mono text-sm">{totalCount}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={!canNext}
-            aria-label="Next question"
-            title="سوال بعدی (Next Question)"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
-          >
-            <span dir="rtl">سوال بعدی</span>
-            <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
-          </button>
-        </div>
-
-        {/* Badges & Jump Select */}
-        <div className="flex items-center gap-2 flex-wrap">
-          {totalCount > 10 && (
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className="hidden sm:inline" dir="rtl">
-                پرش سریع:
-              </span>
-              <select
-                value={currentIndex}
-                onChange={(e) => onSelectIndex(Number(e.target.value))}
-                className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-teal-500 cursor-pointer"
-              >
-                {Array.from({ length: totalCount }, (_, i) => (
-                  <option key={i} value={i}>
-                    سوال #{i + 1}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          {diffLabel && (
-            <span
-              className={`px-2.5 py-0.5 rounded border text-[11px] font-medium ${diffColor}`}
-            >
-              {diffLabel}
-            </span>
-          )}
-
-          {showCoreP && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 text-[11px] font-bold">
-              <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500 animate-pulse" />
-              <span>Core P</span>
-            </span>
-          )}
-        </div>
+        {leadingControls}
+        {trailingControls}
       </div>
 
       {/* Pill Track Carousel */}
-      <div
-        ref={scrollContainerRef}
-        className={`flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scroll-smooth ${position === "bottom" ? "mt-2" : ""
-          }`}
-      >
-        {Array.from({ length: totalCount }, (_, idx) => {
-          const isActive = idx === currentIndex;
-          return (
-            <button
-              key={idx}
-              data-pill-index={idx}
-              onClick={() => onSelectIndex(idx)}
-              className={`min-w-[34px] h-[32px] px-2 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center shrink-0 cursor-pointer ${isActive
-                ? "bg-[#005A70] text-white shadow-xs ring-2 ring-[#005A70]/30 scale-105"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
-                }`}
-              title={`رفتن به تمرین #${idx + 1}`}
-            >
-              {idx + 1}
-            </button>
-          );
-        })}
-      </div>
+      {pillTrack}
     </div>
   );
 }

@@ -2148,8 +2148,8 @@ function SubjectPracticeInner() {
                         key={st.step}
                         className={`p-2.5 rounded-xl border ${
                           scoringStep >= st.step
-                            ? "bg-emerald-100 border-emerald-400 text-emerald-900"
-                            : "bg-slate-50 border-slate-200 text-slate-400"
+                            ? "bg-emerald-100 dark:bg-emerald-950/60 border-emerald-400 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
+                            : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500"
                         }`}
                       >
                         {st.label}
@@ -2292,7 +2292,7 @@ function SubjectPracticeInner() {
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                           active
                             ? "bg-purple-600 text-white border-purple-600"
-                            : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200"
+                            : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
                         }`}
                       >
                         {active ? "✓ " : ""}

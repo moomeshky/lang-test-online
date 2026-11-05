@@ -440,7 +440,7 @@ function TaskOverviewInner() {
               <Link
                 key={num}
                 href={`/writing/task/${num}`}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                className={`h-9 sm:h-10 px-3.5 inline-flex items-center justify-center rounded-lg text-xs font-bold transition select-none ${
                   isCurrent
                     ? "bg-[#1e3c72] text-white shadow-2xs"
                     : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"

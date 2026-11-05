@@ -10,18 +10,83 @@ import {
   examTypeFromKey,
   type ExamKey,
 } from "@/lib/questionsRepo";
+import { EXAM_ROOT_HUBS } from "@/components/TopNav";
+
+function normalizeExamParam(raw: string): ExamKey | null {
+  const clean = raw.toLowerCase().trim();
+  if (clean === "pte" || clean === "pte-core") return "pte";
+  if (clean === "celpip") return "celpip";
+  if (clean === "tcf" || clean === "tcf-canada") return "tcf";
+  if (clean === "tef" || clean === "tef-canada") return "tef";
+  if (isExamKey(clean)) return clean;
+  return null;
+}
+
+const DATA_EXAM_MAP: Record<ExamKey, string> = {
+  pte: "pte-core",
+  celpip: "celpip",
+  tcf: "tcf-canada",
+  tef: "tef-canada",
+};
+
+interface ModeOption {
+  id: "simulator" | "practice";
+  icon: string;
+  badge: string;
+  titleFa: string;
+  titleEn: string;
+  description: string;
+  features: string[];
+  ctaText: string;
+  isPrimaryVariant: boolean;
+}
+
+const MODE_OPTIONS: ModeOption[] = [
+  {
+    id: "simulator",
+    icon: "⏱️",
+    badge: "محیط رسمی و استاندارد",
+    titleFa: "شبیه‌ساز رسمی آزمون",
+    titleEn: "Exam Simulator Mode",
+    description:
+      "محیط واقعی و زمان‌دار آزمون؛ مناسب برای سنجش آمادگی واقعی و ارزیابی سطح نهایی پیش از شرکت در امتحان اصلی.",
+    features: [
+      "تایمر رسمی معکوس و زمان‌بندی استاندارد هر تسک",
+      "قفل بودن راهنما و پاسخ‌های نمونه تا ثبت نهایی کارنامه",
+      "محاسبه دقیق نمره کلی منطبق با معیارهای رسمی CLB / NCLC",
+    ],
+    ctaText: "ورود به شبیه‌ساز رسمی آزمون",
+    isPrimaryVariant: true,
+  },
+  {
+    id: "practice",
+    icon: "💡",
+    badge: "آموزش و یادگیری آزاد",
+    titleFa: "مود تمرینی و آموزشی",
+    titleEn: "Practice & Learning Mode",
+    description:
+      "تمرین آزاد بدون استرس زمان با دسترسی لحظه‌ای به نکات کلیدی، پاسخ‌های نمونه سطح بالا و تحلیل هوشمند.",
+    features: [
+      "زمان آزاد با قابلیت مکث و رد کردن تایمر آماده‌سازی",
+      "دسترسی آنی به پاسخ‌های نمونه، ترجمه لغات و تحلیل ساختار",
+      "امکان تلاش مجدد نامحدود برای تسلط کامل بر نقاط ضعف",
+    ],
+    ctaText: "ورود به مود تمرینی و آموزشی",
+    isPrimaryVariant: false,
+  },
+];
 
 function ModeSelectInner() {
   const params = useParams<{ exam: string }>();
   const router = useRouter();
-  const { setActiveExam, setActiveLanguage, setPracticeMode, setExamMode } = usePlatform();
+  const { setActiveExam, setActiveLanguage, setPracticeMode, setExamMode } =
+    usePlatform();
 
-  const examParam = params?.exam ?? "";
-  const valid = isExamKey(examParam);
+  const examKey = normalizeExamParam(params?.exam ?? "");
   const [isMounted, setIsMounted] = useState(false);
 
   const currentExam =
-    EXAM_CATALOG.find((e) => e.key === examParam) ?? EXAM_CATALOG[0];
+    EXAM_CATALOG.find((e) => e.key === examKey) ?? EXAM_CATALOG[0];
 
   useEffect(() => {
     setIsMounted(true);
@@ -29,201 +94,146 @@ function ModeSelectInner() {
 
   useEffect(() => {
     if (!isMounted) return;
-    if (!valid) {
+    if (!examKey) {
       router.replace("/");
       return;
     }
-    setActiveExam(examTypeFromKey(examParam as ExamKey));
-    setActiveLanguage(examParam === "tcf" || examParam === "tef" ? "fr" : "en");
-  }, [isMounted, valid, examParam, router, setActiveExam, setActiveLanguage]);
+    const examType = examTypeFromKey(examKey);
+    setActiveExam(examType);
+    setActiveLanguage(examKey === "tcf" || examKey === "tef" ? "fr" : "en");
+    try {
+      localStorage.setItem("lang_active_exam", examType);
+      localStorage.setItem("activeExam", examKey);
+    } catch {}
+  }, [isMounted, examKey, router, setActiveExam, setActiveLanguage]);
 
-  if (!isMounted || !valid) return null;
+  if (!isMounted || !examKey) return null;
+
+  const dataExamAttr = DATA_EXAM_MAP[examKey];
 
   const selectMode = (mode: "simulator" | "practice") => {
-    if (!isMounted) return;
     setPracticeMode(mode);
     setExamMode(mode === "simulator" ? "simulation" : "practice");
     try {
       localStorage.setItem("lang_practice_mode", mode);
-      localStorage.setItem("lang_exam_mode", mode === "simulator" ? "simulation" : "practice");
-    } catch { }
+      localStorage.setItem(
+        "lang_exam_mode",
+        mode === "simulator" ? "simulation" : "practice"
+      );
+    } catch {}
 
-    // Direct candidate to the corresponding practice hub
-    if (examParam === "celpip") {
-      router.push("/practice/celpip");
-    } else if (examParam === "pte") {
-      router.push("/practice/pte-core");
-    } else if (examParam === "tcf") {
-      router.push("/practice/tcf-canada");
-    } else if (examParam === "tef") {
-      router.push("/practice/tef-canada");
-    } else {
-      router.push("/dashboard");
-    }
+    const targetHub = EXAM_ROOT_HUBS[examKey] ?? "/dashboard";
+    router.push(targetHub);
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-8">
+    <div
+      data-exam={dataExamAttr}
+      className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-10 bg-background text-foreground"
+    >
       <div className="w-full max-w-4xl mx-auto space-y-8">
-        {/* Navigation & Breadcrumb */}
-        <div className="flex items-center justify-between">
+        {/* 1. Top Breadcrumb & Active Exam Pill */}
+        <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-text-muted hover:text-primary transition group"
           >
-            <span>→</span>
+            <span className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
             <span>بازگشت به انتخاب آزمون‌ها</span>
           </Link>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
-            <span dir="ltr">{currentExam.fullTitle}</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-primary/25 text-xs font-extrabold text-primary font-en shadow-2xs">
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            <span>{currentExam.fullTitle}</span>
           </div>
         </div>
 
-        {/* Title Header */}
-        <header className="text-center space-y-2">
-          <h1
-            dir="rtl"
-            className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight"
-          >
-            انتخاب حالت آزمون برای {currentExam.label}
+        {/* 2. Page Title Header */}
+        <header className="text-center space-y-2.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-text-main tracking-tight">
+            انتخاب حالت تمرین برای{" "}
+            <span className="text-primary font-en">{currentExam.label}</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            لطفاً نحوه اجرای سوالات و تسک‌ها را مشخص کنید. شما در هر زمان می‌توانید این حالت را از بالای صفحه تغییر دهید.
+          <p className="text-xs sm:text-sm text-text-muted max-w-xl mx-auto leading-relaxed">
+            نحوه اجرای سوالات و تسک‌ها را مشخص کنید. در هر زمان می‌توانید این حالت را از نوار بالای صفحه تغییر دهید.
           </p>
         </header>
 
-        {/* 2-Card Dual Mode Selection Grid */}
+        {/* 3. Symmetrical 2-Card Mode Selection Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Option 1: Exam Simulator */}
-          <div
-            onClick={() => selectMode("simulator")}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                selectMode("simulator");
-              }
-            }}
-            className="group relative rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-600 dark:hover:border-indigo-500 p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between gap-6"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/70 dark:border-indigo-800/70 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                  ⏱️
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                  محیط رسمی و استاندارد
-                </span>
-              </div>
-
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  شبیه‌ساز رسمی آزمون
-                </h2>
-                <p dir="ltr" className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">
-                  Exam Simulator Mode
-                </p>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                  محیط واقعی و زمان‌دار آزمون؛ مناسب برای سنجش آمادگی واقعی و ارزیابی سطح نهایی پیش از شرکت در امتحان.
-                </p>
-              </div>
-
-              {/* Feature Checklist */}
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 pt-4">
-                <li className="flex items-center gap-2">
-                  <span className="text-indigo-600 font-bold">✓</span>
-                  <span>تایمر رسمی معکوس و زمان‌بندی استاندارد آزمون</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-indigo-600 font-bold">✓</span>
-                  <span>قفل بودن پاسخ‌های نمونه تا زمان ثبت نهایی کارنامه</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-indigo-600 font-bold">✓</span>
-                  <span>محاسبه دقیق نمره کلی و انطباق با معیارهای رسمی CLB / NCLC</span>
-                </li>
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                selectMode("simulator");
+          {MODE_OPTIONS.map((option) => (
+            <div
+              key={option.id}
+              onClick={() => selectMode(option.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  selectMode(option.id);
+                }
               }}
-              className="w-full py-3 min-h-[44px] rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              className="ui-card group relative hover:border-primary hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6 p-6 sm:p-7"
             >
-              <span>ورود به شبیه‌ساز رسمی آزمون</span>
-              <span className="text-base">←</span>
-            </button>
-          </div>
+              <div className="space-y-4">
+                {/* Icon & Badge */}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="w-12 h-12 rounded-2xl bg-surface border border-primary/20 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                    {option.icon}
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-surface text-primary border border-primary/20">
+                    {option.badge}
+                  </span>
+                </div>
 
-          {/* Option 2: Practice & Learning Mode */}
-          <div
-            onClick={() => selectMode("practice")}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                selectMode("practice");
-              }
-            }}
-            className="group relative rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-emerald-600 dark:hover:border-emerald-500 p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between gap-6"
-          >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3">
-                <span className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/70 dark:border-emerald-800/70 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
-                  💡
-                </span>
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                  آموزش و یادگیری آزاد
-                </span>
+                {/* Titles & Description */}
+                <div>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-text-main">
+                    {option.titleFa}
+                  </h2>
+                  <p className="text-xs font-bold text-primary font-en mt-0.5">
+                    {option.titleEn}
+                  </p>
+                  <p className="text-xs sm:text-sm text-text-muted mt-2.5 leading-relaxed">
+                    {option.description}
+                  </p>
+                </div>
+
+                {/* Feature Checklist */}
+                <ul className="space-y-2.5 text-xs sm:text-sm text-text-main border-t border-card-border pt-4">
+                  {option.features.map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-primary font-black shrink-0 mt-0.5">
+                        ✓
+                      </span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
-                  مود تمرینی-آموزشی
-                </h2>
-                <p dir="ltr" className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                  Practice & Learning Mode
-                </p>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                  تمرین آزاد بدون استرس زمان با دسترسی لحظه‌ای به نکات کلیدی، پاسخ‌های نمونه سطح بالا و تحلیل هوش مصنوعی.
-                </p>
-              </div>
-
-              {/* Feature Checklist */}
-              <ul className="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-t border-slate-100 dark:border-slate-800/80 pt-4">
-                <li className="flex items-center gap-2">
-                  <span className="text-emerald-600 font-bold">✓</span>
-                  <span>زمان آزاد و تایمر اختیاری بدون استرس مهلت زمان</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-emerald-600 font-bold">✓</span>
-                  <span>دسترسی آنی به پاسخ‌های نمونه و تحلیل ساختار نگارش/مکالمه</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-emerald-600 font-bold">✓</span>
-                  <span>امکان بازنویسی و تلاش مجدد برای تسلط کامل بر نقاط ضعف</span>
-                </li>
-              </ul>
+              {/* Action CTA Button */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  selectMode(option.id);
+                }}
+                className={`w-full h-12 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between cursor-pointer group/btn ${
+                  option.isPrimaryVariant
+                    ? "bg-primary text-white shadow-sm hover:opacity-95"
+                    : "bg-surface text-primary border-2 border-primary hover:bg-primary hover:text-white"
+                }`}
+              >
+                <span>{option.ctaText}</span>
+                <span className="text-base transition-transform group-hover/btn:-translate-x-1">
+                  ←
+                </span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                selectMode("practice");
-              }}
-              className="w-full py-3 min-h-[44px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
-            >
-              <span>ورود به مود تمرینی-آموزشی</span>
-              <span className="text-base">←</span>
-            </button>
-          </div>
+          ))}
         </div>
       </div>
     </div>
@@ -232,9 +242,14 @@ function ModeSelectInner() {
 
 export default function ModeSelectPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">…</div>}>
+    <Suspense
+      fallback={
+        <div className="p-8 text-center text-sm text-text-muted">
+          در حال بارگذاری...
+        </div>
+      }
+    >
       <ModeSelectInner />
     </Suspense>
   );
 }
-

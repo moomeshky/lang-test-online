@@ -346,7 +346,7 @@ export default function StudyWidget() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
         >
           <div className="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
-            <div className="px-6 py-4 bg-gradient-to-r from-[#1e3c72] to-[#2a5298] text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-gradient-to-r from-[var(--theme-primary)] to-[var(--theme-accent)] text-white flex items-center justify-between">
               <div>
                 <h2 id="study-settings-title" className="font-bold text-base">
                   Study Goal &amp; Exam Settings
@@ -438,7 +438,7 @@ export default function StudyWidget() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#1e3c72] hover:bg-[#162d57] text-white text-xs font-bold shadow-sm transition cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold shadow-sm transition cursor-pointer"
                 >
                   Save Settings / ذخیره تنظیمات
                 </button>

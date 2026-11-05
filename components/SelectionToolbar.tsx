@@ -1,8 +1,49 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, { useState, useEffect, useCallback, useRef, Suspense } from "react";
+import { usePathname } from "next/navigation";
 import { usePlatform } from "./PlatformContext";
 import { playNaturalSpeech } from "@/lib/ttsClient";
+import ExamModeSwitcher from "@/components/practice/ExamModeSwitcher";
+
+export { default as ExamModeSwitcher } from "@/components/practice/ExamModeSwitcher";
+
+function UniversalPracticeBar() {
+  const pathname = usePathname();
+  const [currentPath, setCurrentPath] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      return window.location.pathname;
+    }
+    return "";
+  });
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setCurrentPath(window.location.pathname);
+    }
+  }, [pathname]);
+
+  const effectivePath = pathname || currentPath;
+
+  // عدم نمایش نوار در صفحه انتخاب حالت آزمون (چون خود صفحه برای همین کار است)
+  if (effectivePath.includes("/mode-select")) {
+    return null;
+  }
+
+  const isPractice =
+    effectivePath.startsWith("/practice") ||
+    effectivePath.startsWith("/pte");
+
+  if (!isPractice) return null;
+
+  return (
+    <div className="w-full bg-card border-b border-card-border py-2 px-3 sm:px-6 transition-colors shadow-2xs">
+      <div className="max-w-7xl mx-auto">
+        <ExamModeSwitcher />
+      </div>
+    </div>
+  );
+}
 
 const QUICK_PERSIAN_DICTIONARY: Record<string, string> = {
   malfunctioning: "دچار نقص فنی / از کار افتاده",
@@ -111,8 +152,6 @@ export default function SelectionToolbar() {
     };
   }, [updateSelection]);
 
-  if (!selectedText || !coords) return null;
-
   const handleSpeak = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -120,13 +159,13 @@ export default function SelectionToolbar() {
       activeExam === "TCF" || activeExam === "TEF"
         ? "fr-CA-JeanNeural"
         : "en-CA-LiamNeural";
-    setStatusToast("🔊 در حال ارتباط با سرور صوت و پخش...");
+    setStatusToast("🔊 در حال پخش تلفظ...");
     playNaturalSpeech(selectedText, { voice })
       .then(() => {
         setTimeout(() => setStatusToast(null), 2000);
       })
       .catch(() => {
-        setStatusToast("خطا در برقراری ارتباط با سرویس صوت");
+        setStatusToast("خطا در سرویس صوت");
         setTimeout(() => setStatusToast(null), 2000);
       });
   };
@@ -137,12 +176,11 @@ export default function SelectionToolbar() {
     if (faTooltip) {
       setFaTooltip(null);
       return;
-    }
+      }
     setIsLoadingFa(true);
     const localResult = translateToPersianLocal(selectedText);
     setFaTooltip(localResult);
 
-    // Optional live translation refinement via MyMemory free endpoint
     try {
       const sourceLang =
         activeExam === "TCF" || activeExam === "TEF" ? "fr" : "en";
@@ -159,7 +197,7 @@ export default function SelectionToolbar() {
         }
       }
     } catch {
-      // Keep local dictionary translation on network fallback
+      // Keep local dictionary fallback
     } finally {
       setIsLoadingFa(false);
     }
@@ -170,83 +208,84 @@ export default function SelectionToolbar() {
     e.stopPropagation();
     const translation = faTooltip || translateToPersianLocal(selectedText);
     addVocabItem(selectedText, translation);
-    setStatusToast("✓ ذخیره در لغات انجام شد");
+    setStatusToast("✓ در لغات ذخیره شد");
     setTimeout(() => setStatusToast(null), 2200);
   };
 
   return (
-    <div
-      ref={toolbarRef}
-      style={{
-        left: `${coords.x}px`,
-        top: `${coords.y}px`,
-        transform: "translate(-50%, -100%)",
-      }}
-      className="fixed z-50 flex flex-col items-center pointer-events-auto select-none"
-    >
-      {/* Floating Circular Button Group: Learning Tools (Pronunciation, Persian Translation, Add to Vocabulary) */}
-      <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-900/95 text-white shadow-2xl border border-slate-700 backdrop-blur-md">
-        {/* a) TTS Speak Button */}
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleSpeak}
-          title="تلفظ صوتی (TTS Speak)"
-          className="w-8 h-8 rounded-full bg-sky-500/20 hover:bg-sky-500 text-sky-200 hover:text-white border border-sky-400/30 flex items-center justify-center text-xs font-bold transition cursor-pointer"
-        >
-          🔊
-        </button>
+    <>
+      <Suspense fallback={null}>
+        <UniversalPracticeBar />
+      </Suspense>
 
-        {/* b) "FA" Persian Translation Button */}
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleTranslateFa}
-          title="ترجمه به فارسی (FA Translation)"
-          className={`w-8 h-8 rounded-full border flex items-center justify-center text-xs font-extrabold transition cursor-pointer ${
-            faTooltip
-              ? "bg-emerald-500 text-white border-emerald-400"
-              : "bg-emerald-500/20 hover:bg-emerald-500 text-emerald-200 hover:text-white border-emerald-400/30"
-          }`}
-        >
-          FA
-        </button>
-
-        {/* c) "+" Save to Vocabulary Button (ذخیره در لغات) */}
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleSaveVocab}
-          title="ذخیره در لغات (Save to Vocabulary)"
-          className="w-8 h-8 rounded-full bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-slate-950 border border-amber-400/30 flex items-center justify-center text-sm font-black transition cursor-pointer"
-        >
-          +
-        </button>
-      </div>
-
-      {/* Caret pointer */}
-      <div className="w-2.5 h-2.5 bg-slate-900 rotate-45 -mt-1 border-r border-b border-slate-700" />
-
-      {/* RTL Persian Translation / Status Tooltip below the buttons */}
-      {(faTooltip || statusToast) && (
+      {coords && (
         <div
-          dir="rtl"
-          className="mt-2 max-w-xs sm:max-w-sm px-3.5 py-2.5 rounded-xl bg-slate-900/95 text-white border border-slate-700 shadow-2xl text-xs leading-relaxed text-end"
+          ref={toolbarRef}
+          style={{
+            left: `${coords.x}px`,
+            top: `${coords.y}px`,
+            transform: "translate(-50%, -100%)",
+          }}
+          className="fixed z-50 flex flex-col items-center pointer-events-auto select-none"
         >
-          {statusToast && (
-            <div className="font-bold text-emerald-400 mb-1">{statusToast}</div>
-          )}
-          {faTooltip && (
-            <div>
-              <span className="text-[10px] font-bold text-sky-400 block mb-0.5">
-                {isLoadingFa ? "در حال ترجمه دقیق..." : "معنی و کاربرد به فارسی:"}
-              </span>
-              <p className="text-slate-100 font-medium">{faTooltip}</p>
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-card text-text-main shadow-xl border border-card-border backdrop-blur-md">
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleSpeak}
+              title="تلفظ صوتی"
+              className="w-8 h-8 rounded-full bg-surface hover:bg-primary text-text-main hover:text-white border border-card-border flex items-center justify-center text-xs font-bold transition cursor-pointer"
+            >
+              🔊
+            </button>
+
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleTranslateFa}
+              title="ترجمه به فارسی"
+              className={`w-8 h-8 rounded-full border flex items-center justify-center text-xs font-extrabold transition cursor-pointer font-en ${
+                faTooltip
+                  ? "bg-primary text-white border-primary"
+                  : "bg-surface hover:bg-primary text-text-main hover:text-white border-card-border"
+              }`}
+            >
+              FA
+            </button>
+
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={handleSaveVocab}
+              title="ذخیره در بانک لغات"
+              className="w-8 h-8 rounded-full bg-surface hover:bg-primary text-text-main hover:text-white border border-card-border flex items-center justify-center text-sm font-black transition cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+
+          <div className="w-2.5 h-2.5 bg-card rotate-45 -mt-1 border-r border-b border-card-border" />
+
+          {(faTooltip || statusToast) && (
+            <div
+              dir="rtl"
+              className="mt-2 max-w-xs sm:max-w-sm px-3.5 py-2.5 rounded-xl bg-card text-text-main border border-card-border shadow-xl text-xs leading-relaxed text-start"
+            >
+              {statusToast && (
+                <div className="font-bold text-primary mb-1">{statusToast}</div>
+              )}
+              {faTooltip && (
+                <div>
+                  <span className="text-[10px] font-bold text-text-muted block mb-0.5">
+                    {isLoadingFa ? "در حال ترجمه دقیق..." : "معنی و کاربرد به فارسی:"}
+                  </span>
+                  <p className="text-text-main font-medium">{faTooltip}</p>
+                </div>
+              )}
             </div>
           )}
         </div>
       )}
-    </div>
+    </>
   );
 }
-
