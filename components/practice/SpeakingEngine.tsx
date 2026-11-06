@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { EXAM_LABEL, type ExamQuestion } from "@/lib/questionsRepo";
+import { markQuestionAsSolved } from "@/lib/solvedQuestions";
+import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
@@ -308,6 +310,15 @@ export default function SpeakingEngine({
         throw new Error(data?.message || data?.error || "خطا در ارزیابی");
       }
       setResult(data as SpeakingResult);
+      if (q?.id) {
+        markQuestionAsSolved(q.id);
+        recordLocalQuestionAttempt({
+          questionId: q.id,
+          score: (data as any)?.overall_score ?? (data as any)?.overallScore ?? null,
+          benchmarkLevel: (data as any)?.estimated_benchmark ?? (data as any)?.clb_level ?? null,
+          exam: q.exam_type === "pte" ? "pte-core" : q.exam_type || "pte-core",
+        });
+      }
       refreshQuota();
     } catch (e) {
       setError(e instanceof Error ? e.message : "خطا در ارزیابی");

@@ -11,6 +11,7 @@ import SpeakingFeedbackCard from "@/components/practice/SpeakingFeedbackCard";
 import type { SpeakingEvaluationResponse } from "@/app/api/ai/evaluate-speaking/route";
 import { getSupabaseClient } from "@/lib/supabase";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
+import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { uploadSpeakingAudio } from "@/lib/storage/audioUpload";
 import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
@@ -430,6 +431,12 @@ function CelpipSpeakingContent() {
             setEvaluationResult(evalData);
             if (currentQ?.id) {
                 markQuestionAsSolved(currentQ.id);
+                recordLocalQuestionAttempt({
+                    questionId: currentQ.id,
+                    score: evalData.overall_score,
+                    benchmarkLevel: evalData.estimated_benchmark,
+                    exam: "celpip",
+                });
                 if (typeof window !== "undefined") {
                     window.dispatchEvent(
                         new CustomEvent("practice-submission-created", {

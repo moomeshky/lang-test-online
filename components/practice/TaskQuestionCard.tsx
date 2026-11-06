@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Circle, Flame, ArrowLeft, RotateCcw } from "lucide-react";
+import { Flame, Bookmark } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import type { QuestionAttemptStats } from "@/lib/submissionsRepo";
 
@@ -17,15 +17,10 @@ export interface TaskQuestionCardProps {
 }
 
 const DIFF_COLORS: Record<string, string> = {
-  easy: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
-  medium: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
-  hard: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
-};
-
-const DIFF_LABELS_FA: Record<string, string> = {
-  easy: "ساده",
-  medium: "متوسط",
-  hard: "سخت",
+  easy: "text-teal-600 border-teal-400/60 bg-teal-50/50 dark:text-teal-400 dark:border-teal-700 dark:bg-teal-950/30",
+  medium:
+    "text-amber-600 border-amber-400/60 bg-amber-50/50 dark:text-amber-400 dark:border-amber-700 dark:bg-amber-950/30",
+  hard: "text-rose-600 border-rose-400/60 bg-rose-50/50 dark:text-rose-400 dark:border-rose-700 dark:bg-rose-950/30",
 };
 
 export default function TaskQuestionCard({
@@ -48,120 +43,187 @@ export default function TaskQuestionCard({
     isPte &&
     Boolean(
       question.is_prediction ||
-      question.metadata?.is_prediction ||
-      question.metadata?.is_core_p
+        question.metadata?.is_prediction ||
+        question.metadata?.is_core_p
     );
 
   const diffKey = (question.difficulty || "medium").toLowerCase();
   const diffBadgeClass = DIFF_COLORS[diffKey] || DIFF_COLORS.medium;
-  const diffLabelFa = DIFF_LABELS_FA[diffKey] || "متوسط";
+  const diffLabelEn =
+    diffKey === "easy" ? "Easy" : diffKey === "hard" ? "Hard" : "Medium";
 
-  // Determine attempted status
-  const attemptsCount = stats ? stats.attempts_count : isSolvedFallback ? 1 : 0;
+  // تعداد دفعات تمرین
+  const attemptsCount =
+    stats && typeof stats.attempts_count === "number" && stats.attempts_count > 0
+      ? stats.attempts_count
+      : isSolvedFallback
+      ? 1
+      : 0;
+
   const isAttempted = attemptsCount > 0;
 
-  // Question index: e.g. #1, #2
-  const qNum =
-    displayNumber ??
-    (question.question_number
-      ? question.question_number.replace(/\D/g, "") || question.question_number
-      : index + 1);
+  // استخراج آخرین نمره (از stats ارسالی)
+  const rawScore =
+    stats && typeof stats.latest_score === "number"
+      ? stats.latest_score
+      : stats && typeof stats.best_score === "number"
+      ? stats.best_score
+      : stats &&
+        typeof (stats as unknown as Record<string, unknown>).last_score ===
+          "number"
+      ? Number((stats as unknown as Record<string, unknown>).last_score)
+      : null;
 
-  // Extract English prompt/passage snippet, stripping any boilerplate/placeholder
-  const rawSnippet =
-    question.content?.passage_text ||
-    question.content?.prompt_text ||
-    question.content?.audio_script ||
-    question.content?.sample_answer ||
-    "";
+  const maxScore = isPte ? 90 : question.exam_type === "celpip" ? 12 : 90;
 
-  const isPlaceholder =
-    !rawSnippet ||
-    rawSnippet.includes("متن کامل") ||
-    rawSnippet.includes("قرار میگیرد") ||
-    rawSnippet.includes("دستورالعمل و متن سوال");
+  // شماره سوال (مثلاً #4 یا #147) — جلوگیری از نمایش شناسه‌های طولانی مثل #pte-core-read-aloud-7e10...
+  const resolveCleanQuestionNumber = (): string => {
+    const candidates = [displayNumber, question.question_number];
+    for (const cand of candidates) {
+      if (cand === undefined || cand === null) continue;
+      const stripped = String(cand).replace(/^#+/, "").trim();
+      if (/^\d{1,6}$/.test(stripped)) {
+        return `#${stripped}`;
+      }
+    }
+    return `#${index + 1}`;
+  };
 
-  const cleanSnippet = isPlaceholder
-    ? (question.title && !question.title.includes("متن") ? question.title : `Reading prompt item #${qNum}`)
-    : rawSnippet.trim();
+  const formattedNum = resolveCleanQuestionNumber();
+
+  // حذف پیشوندهای تکراری و شناسه‌های سیستمی از عنوان برای نمایش تمیز به سبک APEUni
+  const deriveDisplayTitle = (): string => {
+    const raw = (question.title || "")
+      .replace(
+        /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|WFD|FIB[-_\s]*[A-Z]*|RO|ROP)\s*[—–\-:]+\s*/i,
+        ""
+      )
+      .replace(
+        /^(?:Read\s+Aloud|Repeat\s+Sentence|Describe\s+Image|Respond\s+to\s+a?\s*Situation|Answer\s+Short\s+Question)\s*[—–\-:]+\s*/i,
+        ""
+      )
+      .replace(
+        /#?(?:pte-core|pte_core|pte|celpip|tcf-canada|tef-canada)[-_][a-z0-9\-_]+/gi,
+        ""
+      )
+      .replace(/^#?\d+\s*[—–\-:]?\s*/, "")
+      .trim();
+
+    const isUglySlug =
+      !raw ||
+      raw.length <= 2 ||
+      /^[a-f0-9\-_]{8,}$/i.test(raw) ||
+      (raw.includes("-") && !raw.includes(" ") && raw.length > 12);
+
+    if (!isUglySlug) {
+      return raw;
+    }
+
+    const passage =
+      question.content?.passage_text ||
+      question.content?.prompt_text ||
+      question.content?.audio_script ||
+      "";
+    if (passage) {
+      const words = passage
+        .replace(/[^a-zA-Z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length > 2)
+        .slice(0, 4);
+      if (words.length > 0) {
+        return words
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+          .join(" ");
+      }
+    }
+
+    return `Question ${formattedNum}`;
+  };
+
+  const cleanTitle = deriveDisplayTitle();
 
   return (
     <div
-      className={`flex items-center justify-between gap-3 sm:gap-4 p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] hover:shadow-xs transition-colors min-h-[52px] group ${className}`}
-      dir="rtl"
+      onClick={() => onLaunch(index, question)}
+      className={`flex items-center justify-between gap-4 px-4 py-3.5 border-b border-card-border bg-card hover:bg-surface/60 transition-colors cursor-pointer group ${className}`}
+      dir="ltr"
     >
-      {/* Right Side (Leading): Index badge + Difficulty chip + Core P */}
-      <div className="flex items-center gap-2 shrink-0">
-        <span className="px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--text-muted)] font-mono font-bold text-xs border border-[var(--card-border)] min-w-[32px] text-center">
-          #{qNum}
+      {/* سمت چپ (LTR): شماره سوال + عنوان کوتاه + بج‌های وضعیت (دقیقاً به سبک APEUni) */}
+      <div className="flex items-center gap-2.5 min-w-0 flex-1 font-en">
+        <span className="text-sm sm:text-[15px] font-semibold text-text-main truncate group-hover:text-primary transition-colors">
+          {formattedNum} {cleanTitle}
         </span>
+
+        <span className="px-2 py-0.5 rounded bg-surface text-text-muted font-mono text-[11px] font-semibold border border-card-border shrink-0">
+          {formattedNum}
+        </span>
+
         <span
-          className={`px-2 py-0.5 rounded-md font-bold text-[11px] border ${diffBadgeClass}`}
+          className={`px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${diffBadgeClass}`}
         >
-          {diffLabelFa}
+          {diffLabelEn}
         </span>
+
         {isCoreP && (
-          <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-bold border border-orange-200 dark:border-orange-800 text-[10px]">
-            <Flame className="w-2.5 h-2.5 text-orange-500 fill-orange-500 shrink-0" />
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-orange-500/10 text-orange-600 dark:text-orange-400 font-bold border border-orange-500/25 text-[11px] shrink-0">
+            <Flame className="w-3 h-3 text-orange-500 fill-orange-500" />
             <span>Core P</span>
           </span>
         )}
       </div>
 
-      {/* Middle (Main Content): Single-line prompt preview with truncate */}
-      <div className="min-w-0 flex-1 px-1 sm:px-2">
-        <p
-          className="text-xs sm:text-sm text-[var(--text-main)] font-serif truncate leading-normal select-text"
-          dir="ltr"
-          title={cleanSnippet}
-        >
-          {cleanSnippet}
-        </p>
-      </div>
-
-      {/* Left Side (Actions & Status) */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-        {/* Status indicator */}
-        {isAttempted ? (
-          <>
-            <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800 text-[11px]">
-              <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>تمرین شده</span>
-              {attemptsCount > 1 && (
-                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">
-                  ({attemptsCount})
-                </span>
-              )}
+      {/* سمت راست (LTR): آخرین نمره (My Score) + دکمه Practice * N + نشانک */}
+      <div className="flex items-center gap-4 sm:gap-6 shrink-0 font-en">
+        {/* ستون نمره (My Score) */}
+        <div className="w-16 text-right">
+          {rawScore !== null && rawScore > 0 ? (
+            <span className="text-xs sm:text-sm font-bold text-text-muted">
+              <strong
+                className={
+                  rawScore >= maxScore * 0.85
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : rawScore >= maxScore * 0.65
+                    ? "text-amber-600 dark:text-amber-400"
+                    : "text-rose-600 dark:text-rose-400"
+                }
+              >
+                {rawScore}
+              </strong>{" "}
+              / {maxScore}
             </span>
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 md:hidden shrink-0" />
-          </>
-        ) : (
-          <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/80 text-[var(--text-muted)] font-medium text-[11px]">
-            <Circle className="w-2 h-2 text-slate-400 shrink-0" />
-            <span>تمرین نشده</span>
-          </span>
-        )}
+          ) : (
+            <span className="text-xs text-text-muted/40 font-mono">—</span>
+          )}
+        </div>
 
-        {/* Compact action button */}
-        {isAttempted ? (
-          <button
-            type="button"
-            onClick={() => onLaunch(index, question)}
-            className="bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] border border-[var(--card-border)] text-xs px-3 py-1.5 rounded-lg hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition font-medium shadow-2xs"
-          >
-            <RotateCcw className="w-3 h-3 text-[var(--text-muted)]" />
-            <span>تمرین مجدد</span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => onLaunch(index, question)}
-            className="bg-primary text-white text-xs px-3.5 py-1.5 rounded-lg hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition font-medium shadow-2xs"
-          >
-            <span>شروع تمرین</span>
-            <ArrowLeft className="w-3 h-3" />
-          </button>
-        )}
+        {/* دکمه Practice * N */}
+        <div className="flex items-center gap-2.5">
+          {isAttempted ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onLaunch(index, question);
+              }}
+              className="px-3 py-1 rounded-md bg-teal-500 hover:bg-teal-600 text-white text-xs font-bold shadow-2xs transition cursor-pointer min-w-[92px] text-center"
+            >
+              Practice * {attemptsCount}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onLaunch(index, question);
+              }}
+              className="px-3 py-1 rounded-md bg-surface hover:bg-primary hover:text-white text-text-main border border-card-border text-xs font-semibold transition cursor-pointer min-w-[92px] text-center"
+            >
+              Practice
+            </button>
+          )}
+
+          <Bookmark className="w-4 h-4 text-text-muted/30 hover:text-amber-500 transition-colors hidden sm:block" />
+        </div>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ import type { ExamType } from "@/components/PlatformContext";
  * Avoids retrieving heavy text columns ('passage', full 'content' JSONB) in list queries.
  */
 export const CATALOG_COLUMNS_EXAM_QUESTIONS =
-  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, created_at";
+  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, content, metadata, created_at";
 
 export const CATALOG_COLUMNS_QUESTIONS =
   "id, exam, skill, task_id, title, curation_tier, status, metadata";
@@ -1002,9 +1002,94 @@ function isGenericRaInstruction(text?: string): boolean {
   );
 }
 
+function deriveCleanShortTitle(
+  rawTitle: string | undefined,
+  passageOrPrompt: string | undefined,
+  taskCode: string
+): string {
+  // حذف پیشوندهای تکراری از ابتدای عنوان (مثل "RA — Read Aloud:" یا "RA -")
+  const stripTaskPrefix = (str: string) =>
+    str
+      .replace(
+        /^(?:ra|rs|di|rts|asq|swt|we|sst|wfd|fib[_\s-]*[a-z]*|ro|rop)\s*[—–\-:]+\s*/i,
+        ""
+      )
+      .replace(
+        /^(?:read\s+aloud|repeat\s+sentence|describe\s+image|respond\s+to\s+a?\s*situation|answer\s+short\s+question)\s*[—–\-:]+\s*/i,
+        ""
+      )
+      .trim();
+
+  const cleanRaw = stripTaskPrefix(rawTitle ? rawTitle.trim() : "");
+  const lowerRaw = cleanRaw.toLowerCase();
+
+  const isGenericPlaceholder =
+    lowerRaw.includes("most repeated") ||
+    lowerRaw.includes("practice question") ||
+    lowerRaw.includes("practice item") ||
+    lowerRaw === "ra" ||
+    lowerRaw === "read aloud" ||
+    cleanRaw.length <= 2;
+
+  const prefix = taskCode ? `${taskCode.toUpperCase()} — ` : "";
+
+  // اگر عنوان فعلی کوتاه و معنادار است (بین ۲ تا ۷ کلمه)، همان را با پیشوند استاندارد برگردان
+  if (!isGenericPlaceholder && cleanRaw.split(/\s+/).length <= 7) {
+    return `${prefix}${cleanRaw}`;
+  }
+
+  // در غیر این صورت، استخراج ۳ تا ۵ کلمه کلیدی از جمله اول متن سوال
+  const cleanedPassage = stripTaskPrefix(
+    passageOrPrompt ? passageOrPrompt.trim() : ""
+  );
+  const sourceText = !isGenericPlaceholder ? cleanRaw : cleanedPassage;
+
+  if (!sourceText) return `${prefix}Speaking Passage`;
+
+  const stopWords = new Set([
+    "the",
+    "a",
+    "an",
+    "in",
+    "on",
+    "at",
+    "to",
+    "for",
+    "of",
+    "is",
+    "are",
+    "was",
+    "were",
+    "it",
+    "this",
+    "that",
+    "during",
+    "when",
+    "while",
+  ]);
+
+  const firstSentence = sourceText.split(/[.!?]/)[0].trim();
+  const words = firstSentence
+    .replace(/[^a-zA-Z0-9\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const meaningful = words.filter((w) => !stopWords.has(w.toLowerCase()));
+  const chosen =
+    meaningful.length >= 2 ? meaningful.slice(0, 5) : words.slice(0, 5);
+
+  const formatted = chosen
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+
+  return formatted ? `${prefix}${formatted}` : `${prefix}Speaking Passage`;
+}
+
 export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
-  const isPte = q.exam_type === "pte" || (q.exam_type as string) === "pte-core";
-  const c = { ...(q.content || {}) };
+  const isPte =
+    q.exam_type === "pte" || (q.exam_type as string) === "pte-core";
+  const c = { ...(q.content ? q.content : {}) };
+
   if (q.task_code === "ra" || q.task_code === "read_aloud") {
     const candidates = [
       c.passage_text,
@@ -1012,8 +1097,9 @@ export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
       c.audio_script,
       c.sample_answer,
     ];
+    const found = candidates.find((txt) => !isGenericRaInstruction(txt));
     const best =
-      candidates.find((txt) => !isGenericRaInstruction(txt)) ||
+      found ||
       c.passage_text ||
       c.prompt_text ||
       c.audio_script ||
@@ -1025,12 +1111,19 @@ export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
     }
   }
 
-  // Prediction / Core P is strictly and exclusively for PTE Core
+  const cleanTitle = deriveCleanShortTitle(
+    q.title,
+    c.passage_text ? c.passage_text : c.prompt_text,
+    q.task_code
+  );
+
   const isPrediction = isPte
-    ? Boolean(q.is_prediction) ||
-      q.metadata?.frequency === "high" ||
-      Boolean(q.metadata?.is_prediction) ||
-      Boolean(q.metadata?.is_core_p)
+    ? Boolean(
+        q.is_prediction ||
+          q.metadata?.frequency === "high" ||
+          q.metadata?.is_prediction ||
+          q.metadata?.is_core_p
+      )
     : false;
 
   const metadata = q.metadata ? { ...q.metadata } : undefined;
@@ -1039,15 +1132,19 @@ export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
     delete metadata.is_core_p;
   }
 
-  const status: QuestionStatus = q.status || "published";
-  const curationTier: CurationTier =
-    q.curation_tier || (isPte && isPrediction ? "Predicted" : "Standard");
+  const status: QuestionStatus = q.status ? q.status : "published";
+  const curationTier: CurationTier = q.curation_tier
+    ? q.curation_tier
+    : isPte && isPrediction
+    ? "Predicted"
+    : "Standard";
   const qualityScore =
     typeof q.quality_score === "number" ? q.quality_score : 100;
-  const auditNotes = q.audit_notes || "";
+  const auditNotes = q.audit_notes ? q.audit_notes : "";
 
   return {
     ...q,
+    title: cleanTitle,
     is_prediction: isPrediction,
     status,
     curation_tier: curationTier,
@@ -1115,9 +1212,12 @@ export async function fetchRemoteQuestions(options?: {
   const projection =
     options?.columns === "full"
       ? "*"
-      : options?.columns || CATALOG_COLUMNS_EXAM_QUESTIONS;
+      : options?.columns === "catalog"
+      ? CATALOG_COLUMNS_EXAM_QUESTIONS
+      : options?.columns
+      ? options.columns
+      : CATALOG_COLUMNS_EXAM_QUESTIONS;
 
-  // 1. Direct Supabase Client Query with no artificial limit (range up to 5000)
   if (sb) {
     try {
       let query = sb.from("exam_questions").select(projection);
@@ -1131,47 +1231,34 @@ export async function fetchRemoteQuestions(options?: {
         const alt = options.taskCode.includes("_")
           ? options.taskCode.replace(/_/g, "-")
           : options.taskCode.replace(/-/g, "_");
-        query = query.in("task_code", [options.taskCode, alt, options.taskCode.toLowerCase()]);
+        query = query.in("task_code", [
+          options.taskCode,
+          alt,
+          options.taskCode.toLowerCase(),
+        ]);
       }
       const { data, error } = await query.range(0, 4999);
       if (error) {
-        const errPayload = {
-          code: error.code,
-          message: error.message,
-          hint: error.hint,
-          details: error.details,
-        };
-        console.error(
-          `[questionsRepo] Supabase fetch error [${error.code || "UNKNOWN"}]: ${error.message || "Unknown error"}`,
-          JSON.stringify(errPayload, null, 2)
-        );
+        console.warn("[questionsRepo] Supabase query notice:", error.message);
         lastSupabaseError = {
           code: error.code,
           message: error.message,
-          hint:
-            error.hint ||
-            (error.code === "42501"
-              ? "GRANT ALL ON TABLE public.exam_questions TO anon, authenticated;"
-              : undefined),
+          hint: error.hint ? error.hint : undefined,
         };
       } else if (data && data.length > 0) {
         lastSupabaseError = null;
-        questions = (data as unknown as ExamQuestion[]).map(normalizeExamQuestion);
+        questions = (data as unknown as ExamQuestion[]).map(
+          normalizeExamQuestion
+        );
         return questions;
       }
-    } catch (err: any) {
-      const errMsg = err?.message || String(err) || "Unknown error";
-      console.error(
-        `[questionsRepo] Exception querying Supabase directly: ${errMsg}`,
-        JSON.stringify(err, Object.getOwnPropertyNames(err || {}), 2)
-      );
-      lastSupabaseError = {
-        message: errMsg,
-      };
+    } catch (err: unknown) {
+      const errMsg = err instanceof Error ? err.message : String(err);
+      console.warn("[questionsRepo] Supabase fallback notice:", errMsg);
+      lastSupabaseError = { message: errMsg };
     }
   }
 
-  // 2. Server API Route Fallback (fetches via /api/exam-questions if in browser)
   if (typeof window !== "undefined") {
     try {
       const params = new URLSearchParams();
@@ -1195,7 +1282,7 @@ export async function fetchRemoteQuestions(options?: {
         }
       }
     } catch (apiErr) {
-      console.warn("[questionsRepo] /api/exam-questions fetch failed:", apiErr);
+      console.warn("[questionsRepo] /api/exam-questions fetch notice:", apiErr);
     }
   }
 

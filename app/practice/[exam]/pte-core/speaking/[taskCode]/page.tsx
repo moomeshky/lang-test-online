@@ -1,5 +1,6 @@
 "use client";
 
+import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import React, { useState, useEffect, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { Sparkles, Loader2, Eye, EyeOff } from "lucide-react";
@@ -77,17 +78,20 @@ function PteCoreSpeakingContent() {
   const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
-  const taskCode = (params?.taskCode as string) || "read_aloud";
+  const taskCode = params?.taskCode ? (params.taskCode as string) : "read_aloud";
   const canonical = canonicalTaskCode(taskCode, "pte", "speaking");
-  const taskDef = findTask(canonical) || findTask(taskCode);
-  const taskMeta = PTE_SPEAKING_METAS[taskCode] || {
-    title: taskDef?.title || taskCode,
-    faTitle: taskDef?.titleFa || "مهارت گفتاری پیرسون کور",
-    duration: "40s",
-    desc:
-      taskDef?.desc ||
-      "Complete this PTE Core speaking item following official exam specifications.",
-  };
+  const foundTask = findTask(canonical);
+  const taskDef = foundTask ? foundTask : findTask(taskCode);
+  const taskMeta = PTE_SPEAKING_METAS[taskCode]
+    ? PTE_SPEAKING_METAS[taskCode]
+    : {
+        title: taskDef?.title ? taskDef.title : taskCode,
+        faTitle: taskDef?.titleFa ? taskDef.titleFa : "مهارت گفتاری پیرسون کور",
+        duration: "40s",
+        desc: taskDef?.desc
+          ? taskDef.desc
+          : "Complete this PTE Core speaking item following official exam specifications.",
+      };
 
   const initialQParam = searchParams.get("q");
   const [view, setView] = useState<"catalog" | "runner">(
@@ -96,7 +100,7 @@ function PteCoreSpeakingContent() {
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(
-    initialQParam ? Number(initialQParam) || 0 : 0
+    initialQParam ? (Number(initialQParam) ? Number(initialQParam) : 0) : 0
   );
   const [status, setStatus] = useState<
     "prep" | "ready" | "playing" | "recording" | "completed" | "idle"
@@ -111,7 +115,10 @@ function PteCoreSpeakingContent() {
   const [showTranscript, setShowTranscript] = useState(false);
 
   const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
-  const [, setRecordedUrl] = useState<string | null>(null);
+  const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
+  const [liveBrowserTranscript, setLiveBrowserTranscript] = useState<string>("");
+  const [actualRecordedSec, setActualRecordedSec] = useState<number>(0);
+
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [evaluationResult, setEvaluationResult] =
     useState<SpeakingEvaluationResponse | null>(null);
@@ -130,6 +137,8 @@ function PteCoreSpeakingContent() {
   const resetEvaluationState = () => {
     setRecordedBlob(null);
     setRecordedUrl(null);
+    setLiveBrowserTranscript("");
+    setActualRecordedSec(0);
     setIsEvaluating(false);
     setEvaluationResult(null);
     setTranscriptionResult(null);
@@ -140,12 +149,10 @@ function PteCoreSpeakingContent() {
   useEffect(() => {
     const qParam = searchParams.get("q");
     if (qParam !== null) {
+      const parsedIdx = Number(qParam) ? Number(qParam) : 0;
       const idx = Math.max(
         0,
-        Math.min(
-          Number(qParam) || 0,
-          questions.length > 0 ? questions.length - 1 : 0
-        )
+        Math.min(parsedIdx, questions.length > 0 ? questions.length - 1 : 0)
       );
       setCurrentIndex(idx);
       setView("runner");
@@ -162,9 +169,10 @@ function PteCoreSpeakingContent() {
         setQuestions(items);
         setIsLoading(false);
         if (items.length > 0) {
+          const parsedStart = Number(initialQParam) ? Number(initialQParam) : 0;
           const startIdx =
             initialQParam !== null
-              ? Math.min(Number(initialQParam) || 0, items.length - 1)
+              ? Math.min(parsedStart, items.length - 1)
               : 0;
           setCurrentIndex(startIdx);
           const q = items[startIdx];
@@ -185,7 +193,8 @@ function PteCoreSpeakingContent() {
     return () => {
       alive = false;
     };
-  }, [taskCode, taskDef?.prep, taskDef?.duration, initialQParam]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [taskCode, taskDef?.prep, taskDef?.duration]);
 
   useEffect(() => {
     if (view === "runner" && typeof window !== "undefined") {
@@ -235,7 +244,11 @@ function PteCoreSpeakingContent() {
 
   const handleSkipPrep = () => {
     setPrepSeconds(0);
-    if (taskCode === "repeat_sentence" || taskCode === "answer_short_question") {
+    const isAudioFirst =
+      taskCode === "repeat_sentence"
+        ? true
+        : taskCode === "answer_short_question";
+    if (isAudioFirst) {
       setStatus("playing");
     } else {
       setStatus("recording");
@@ -243,7 +256,11 @@ function PteCoreSpeakingContent() {
   };
 
   const handlePromptAudioEnded = () => {
-    if (taskCode === "repeat_sentence" || taskCode === "answer_short_question") {
+    const isAudioFirst =
+      taskCode === "repeat_sentence"
+        ? true
+        : taskCode === "answer_short_question";
+    if (isAudioFirst) {
       const currentItem = questions[currentIndex];
       setRecordSeconds(
         getDefaultRecordSeconds(
@@ -257,13 +274,17 @@ function PteCoreSpeakingContent() {
   };
 
   const currentQ = questions[currentIndex];
-  const promptText =
-    currentQ?.content?.prompt_text ||
-    currentQ?.content?.passage_text ||
-    currentQ?.content?.audio_script ||
-    (taskCode === "respond_situation"
-      ? "You ordered a product online for an urgent project, but it arrived two days late and is missing a vital cable. Call the customer service department, explain the issue, and demand an immediate replacement or refund."
-      : "Scientific research indicates that daily physical activity significantly enhances cognitive function, boosts metabolic rate, and reduces stress levels across all demographic groups.");
+  const rawPrompt = currentQ?.content?.prompt_text
+    ? currentQ.content.prompt_text
+    : currentQ?.content?.passage_text
+    ? currentQ.content.passage_text
+    : currentQ?.content?.audio_script;
+
+  const promptText = rawPrompt
+    ? rawPrompt
+    : taskCode === "respond_situation"
+    ? "You ordered a product online for an urgent project, but it arrived two days late and is missing a vital cable. Call the customer service department, explain the issue, and demand an immediate replacement or refund."
+    : "Scientific research indicates that daily physical activity significantly enhances cognitive function, boosts metabolic rate, and reduces stress levels across all demographic groups.";
 
   const totalDuration = getDefaultRecordSeconds(
     taskCode,
@@ -281,24 +302,33 @@ function PteCoreSpeakingContent() {
 
     const normalizedExam = "pte-core";
     const currentTaskType = taskCode === "read_aloud" ? "read-aloud" : taskCode;
-    const targetPassage =
-      currentQ?.content?.prompt_text ||
-      currentQ?.content?.passage_text ||
-      promptText ||
-      "";
+    const targetPassage = promptText;
+    const effectiveDuration =
+      actualRecordedSec > 0
+        ? actualRecordedSec
+        : Math.max(5, totalDuration - recordSeconds);
 
     try {
-      let transcribedText = (transcriptionResult?.transcript || "").trim();
-      let wpm = transcriptionResult?.wpm || 0;
-      let pause_count = transcriptionResult?.pause_count || 0;
-      let duration = transcriptionResult?.duration || totalDuration || 35;
+      let transcribedText = transcriptionResult?.transcript
+        ? transcriptionResult.transcript.trim()
+        : "";
+      let wpm = transcriptionResult?.wpm ? transcriptionResult.wpm : 0;
+      let pause_count = transcriptionResult?.pause_count
+        ? transcriptionResult.pause_count
+        : 0;
+      let duration = transcriptionResult?.duration
+        ? transcriptionResult.duration
+        : effectiveDuration;
 
       if (!transcribedText) {
         const formData = new FormData();
-        formData.append("file", recordedBlob, "speaking_recording.webm");
+        formData.append("file", recordedBlob, "speaking_recording.wav");
         formData.append("language", "en");
         formData.append("exam", normalizedExam);
-        formData.append("duration", String(duration));
+        formData.append("duration", String(effectiveDuration));
+        if (liveBrowserTranscript) {
+          formData.append("transcript", liveBrowserTranscript);
+        }
 
         let transRes = await fetch("/api/transcribe", {
           method: "POST",
@@ -314,10 +344,16 @@ function PteCoreSpeakingContent() {
 
         if (transRes.ok) {
           const transData = await transRes.json();
-          transcribedText = (transData.transcript || "").trim();
-          wpm = transData.wpm || 0;
-          pause_count = transData.pause_count || 0;
-          duration = transData.duration || duration;
+          transcribedText = transData.transcript
+            ? String(transData.transcript).trim()
+            : "";
+          wpm = transData.wpm ? Number(transData.wpm) : 0;
+          pause_count = transData.pause_count
+            ? Number(transData.pause_count)
+            : 0;
+          duration = transData.duration
+            ? Number(transData.duration)
+            : effectiveDuration;
           setTranscriptionResult({
             transcript: transcribedText,
             wpm,
@@ -327,9 +363,21 @@ function PteCoreSpeakingContent() {
         }
       }
 
+      if (!transcribedText && liveBrowserTranscript) {
+        transcribedText = liveBrowserTranscript.trim();
+        const wc = transcribedText.split(/\s+/).filter(Boolean).length;
+        wpm = Math.round((wc / Math.max(1, effectiveDuration)) * 60);
+        setTranscriptionResult({
+          transcript: transcribedText,
+          wpm,
+          pause_count: 0,
+          duration: effectiveDuration,
+        });
+      }
+
       if (!transcribedText) {
         throw new Error(
-          "صدایی در فایل ضبط‌شده تشخیص داده نشد. لطفاً میکروفون خود را بررسی کرده و مجدداً با صدای واضح ضبط کنید."
+          "صدایی در فایل ضبط‌شده تشخیص داده نشد. لطفاً میکروفون خود را بررسی کرده و هنگام ضبط، متن انگلیسی را با صدای واضح بخوانید."
         );
       }
 
@@ -365,13 +413,14 @@ function PteCoreSpeakingContent() {
 
       const evaluationPayload = {
         exam: normalizedExam,
+        question_id: currentQ?.id, // <--- ارسال شناسه دقیق سوال برای ثبت تاریخچه
         taskType: currentTaskType,
         task_id: taskCode,
         task_type: `PTE Core Speaking: ${taskMeta.title}`,
         transcript: transcribedText,
         targetText: targetPassage,
         prompt_text: targetPassage,
-        audioDuration: duration || 35,
+        audioDuration: duration,
         wpm,
         pause_count,
         target_benchmark: "CLB 8",
@@ -401,16 +450,28 @@ function PteCoreSpeakingContent() {
 
       const evalData = await evalRes.json();
       if (!evalRes.ok) {
-        if (evalRes.status === 429 || evalData?.error === "quota_exceeded") {
+        if (evalRes.status === 429 ? true : evalData?.error === "quota_exceeded") {
           setShowQuotaModal(true);
         }
         throw new Error(
-          evalData.message || evalData.error || "خطا در ارزیابی گفتار"
+          evalData.message
+            ? evalData.message
+            : evalData.error
+            ? evalData.error
+            : "خطا در ارزیابی گفتار"
         );
       }
 
       setEvaluationResult(evalData);
-      if (currentQ?.id) markQuestionAsSolved(currentQ.id);
+      if (currentQ?.id) {
+        markQuestionAsSolved(currentQ.id);
+        recordLocalQuestionAttempt({
+          questionId: currentQ.id,
+          score: evalData.overall_score,
+          benchmarkLevel: evalData.estimated_benchmark,
+          exam: normalizedExam,
+        });
+      }
       refreshQuota();
     } catch (err: unknown) {
       const msg =
@@ -429,10 +490,11 @@ function PteCoreSpeakingContent() {
     if (status === "prep" && prepSeconds > 0) {
       timer = setInterval(() => setPrepSeconds((s) => s - 1), 1000);
     } else if (status === "prep" && prepSeconds === 0) {
-      if (
-        taskCode === "repeat_sentence" ||
-        taskCode === "answer_short_question"
-      ) {
+      const isAudioFirst =
+        taskCode === "repeat_sentence"
+          ? true
+          : taskCode === "answer_short_question";
+      if (isAudioFirst) {
         setStatus("playing");
       } else {
         setStatus("recording");
@@ -482,12 +544,23 @@ function PteCoreSpeakingContent() {
     );
   }
 
+  const showAudioBar = [
+    taskCode === "repeat_sentence",
+    taskCode === "answer_short_question",
+    taskCode === "respond_situation",
+  ].some(Boolean);
+
+  const shouldHideManualStart = [
+    status === "prep",
+    status === "playing",
+    status === "ready",
+  ].some(Boolean);
+
   return (
     <div
       data-exam="pte-core"
       className="flex-1 flex flex-col gap-5 max-w-4xl w-full mx-auto px-4 py-5 pb-24"
     >
-      {/* 1. Unified Top Question Navigator Bar */}
       {questions.length > 0 && (
         <QuestionNavigatorBar
           currentIndex={currentIndex}
@@ -504,7 +577,6 @@ function PteCoreSpeakingContent() {
         />
       )}
 
-      {/* 2. Official Pearson Prompt Instructions */}
       <div
         dir="ltr"
         className="ltr-box ui-card p-4 text-xs sm:text-sm leading-relaxed text-text-muted"
@@ -522,35 +594,19 @@ function PteCoreSpeakingContent() {
           "You will hear a question. Please give a simple and short answer to the question."}
       </div>
 
-      {/* 3. Main Reading & Recording Console Card */}
       <div className="ui-card p-5 sm:p-7 flex flex-col gap-6">
         <div className="space-y-4">
-          {(taskCode === "repeat_sentence" ||
-            taskCode === "answer_short_question" ||
-            taskCode === "respond_situation") && (
+          {showAudioBar && (
             <div className="pb-3 border-b border-card-border flex items-center justify-between flex-wrap gap-2">
               <NaturalAudioPlayer
-                key={`audio_${currentQ?.id || currentIndex}`}
-                text={
-                  currentQ?.content?.audio_script ||
-                  currentQ?.content?.prompt_text ||
-                  currentQ?.content?.passage_text ||
-                  promptText
-                }
-                audioUrl={
-                  (currentQ?.content as Record<string, unknown>)?.audio_url as
-                    | string
-                    | null ||
-                  (currentQ?.metadata as Record<string, unknown>)?.audio_url as
-                    | string
-                    | null ||
-                  null
-                }
+                key={`audio_${currentQ?.id ? currentQ.id : currentIndex}`}
+                text={promptText}
+                audioUrl={null}
                 voice="en-CA-LiamNeural"
                 label="🔊 Play Official Prompt Audio"
                 autoPlay={
                   taskCode === "repeat_sentence" &&
-                  (status === "playing" || prepSeconds === 0)
+                  (status === "playing" ? true : prepSeconds === 0)
                 }
                 onStartPlaying={() => {
                   if (
@@ -598,7 +654,6 @@ function PteCoreSpeakingContent() {
             </div>
           )}
 
-          {/* Reading Passage Box (Clean Sans-Serif font-en matching Pearson UI) */}
           {taskCode === "repeat_sentence" && !showTranscript ? (
             <div className="flex flex-col items-center justify-center py-8 px-4 bg-surface rounded-xl border border-dashed border-card-border text-center gap-2">
               <p className="text-xs text-text-main font-medium font-en">
@@ -619,7 +674,6 @@ function PteCoreSpeakingContent() {
           )}
         </div>
 
-        {/* Pearson Recording Console */}
         <div
           dir="ltr"
           className="ltr-box rounded-xl border border-card-border bg-background/50 p-4 sm:p-5 space-y-4"
@@ -633,7 +687,9 @@ function PteCoreSpeakingContent() {
               <div className="flex items-center gap-2">
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
-                    status === "prep" || status === "ready"
+                    status === "prep"
+                      ? "bg-amber-500 animate-pulse"
+                      : status === "ready"
                       ? "bg-amber-500 animate-pulse"
                       : status === "playing"
                       ? "bg-primary animate-pulse"
@@ -666,7 +722,6 @@ function PteCoreSpeakingContent() {
             )}
           </div>
 
-          {/* Progress Bar */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-[11px] font-en text-text-muted">
               <span>
@@ -698,7 +753,9 @@ function PteCoreSpeakingContent() {
             <div className="w-full bg-surface rounded-full h-2.5 overflow-hidden border border-card-border">
               <div
                 className={`h-full transition-all duration-300 ${
-                  status === "prep" || status === "ready"
+                  status === "prep"
+                    ? "bg-amber-500"
+                    : status === "ready"
                     ? "bg-amber-500"
                     : status === "recording"
                     ? "bg-primary"
@@ -720,13 +777,13 @@ function PteCoreSpeakingContent() {
             </div>
           </div>
 
-          {/* Microphone Recorder & AI Evaluation Trigger */}
           <div className="pt-2 flex flex-col items-center justify-center gap-3">
             <ExamAudioRecorder
-              key={`rec_${currentQ?.id || currentIndex}`}
+              key={`rec_${currentQ?.id ? currentQ.id : currentIndex}`}
               exam="pte-core"
               language="en"
               isRecordingExternal={status === "recording"}
+              hideManualStartButton={shouldHideManualStart}
               autoStopSeconds={totalDuration}
               onStartRecording={() => setStatus("recording")}
               onStopRecording={() => setStatus("completed")}
@@ -736,64 +793,72 @@ function PteCoreSpeakingContent() {
                 setRecordSeconds(totalDuration);
                 setAudioProgressPct(0);
               }}
-              onRecordingComplete={(blob, url) => {
+              onRecordingComplete={(blob, url, _mime, liveText, recSec) => {
                 setRecordedBlob(blob);
                 setRecordedUrl(url);
+                if (liveText) setLiveBrowserTranscript(liveText);
+                if (recSec) setActualRecordedSec(recSec);
                 setStatus("completed");
               }}
             />
 
-            {(recordedBlob || status === "completed") && !evaluationResult && (
-              <div
-                dir="rtl"
-                className="flex flex-col items-center gap-2.5 pt-2 w-full"
-              >
-                <AIQuotaBadge
-                  quota={quota}
-                  isLoading={quotaLoading}
-                  onClick={() => setShowQuotaModal(true)}
-                />
-                <button
-                  type="button"
-                  disabled={isEvaluating || !recordedBlob || isExceeded}
-                  onClick={handleEvaluate}
-                  className={`inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-50 ${
-                    isExceeded
-                      ? "bg-surface text-text-muted border border-card-border cursor-not-allowed"
-                      : "bg-primary hover:opacity-95 text-white"
-                  }`}
+            {(recordedBlob ? true : status === "completed") &&
+              !evaluationResult && (
+                <div
+                  dir="rtl"
+                  className="flex flex-col items-center gap-2.5 pt-2 w-full"
                 >
-                  {isEvaluating ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>در حال پیاده‌سازی صوت و نمره‌دهی پیرسون...</span>
-                    </>
-                  ) : isExceeded ? (
-                    <span>🚫 سقف مجاز ارزیابی روزانه تکمیل شده است</span>
-                  ) : (
-                    <>
-                      <Sparkles className="w-4 h-4" />
-                      <span>ارزیابی هوشمند پاسخ (Whisper STT + AI Scoring)</span>
-                    </>
+                  <AIQuotaBadge
+                    quota={quota}
+                    isLoading={quotaLoading}
+                    onClick={() => setShowQuotaModal(true)}
+                  />
+                  <button
+                    type="button"
+                    disabled={
+                      isEvaluating ? true : !recordedBlob ? true : isExceeded
+                    }
+                    onClick={handleEvaluate}
+                    className={`inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-50 ${
+                      isExceeded
+                        ? "bg-surface text-text-muted border border-card-border cursor-not-allowed"
+                        : "bg-primary hover:opacity-95 text-white"
+                    }`}
+                  >
+                    {isEvaluating ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>در حال پیاده‌سازی صوت و نمره‌دهی پیرسون...</span>
+                      </>
+                    ) : isExceeded ? (
+                      <span>🚫 سقف مجاز ارزیابی روزانه تکمیل شده است</span>
+                    ) : (
+                      <>
+                        <Sparkles className="w-4 h-4" />
+                        <span>
+                          ارزیابی هوشمند پاسخ (Whisper STT + AI Scoring)
+                        </span>
+                      </>
+                    )}
+                  </button>
+                  {evaluationError && (
+                    <p className="text-xs text-rose-600 dark:text-rose-400 font-bold text-center">
+                      {evaluationError}
+                    </p>
                   )}
-                </button>
-                {evaluationError && (
-                  <p className="text-xs text-rose-600 dark:text-rose-400 font-bold text-center">
-                    {evaluationError}
-                  </p>
-                )}
-              </div>
-            )}
+                </div>
+              )}
           </div>
         </div>
       </div>
 
-      {/* 4. Official 3-Trait Pearson Speaking Feedback Card */}
-      {(evaluationResult || transcriptionResult) && transcriptionResult && (
+      {transcriptionResult && (
         <SpeakingFeedbackCard
           evaluation={evaluationResult}
           isLoadingEvaluation={isEvaluating && !evaluationResult}
           transcript={transcriptionResult.transcript}
+          targetText={promptText}
+          recordedAudioUrl={recordedUrl}
           wpm={transcriptionResult.wpm}
           pauseCount={transcriptionResult.pause_count}
           durationSeconds={transcriptionResult.duration}

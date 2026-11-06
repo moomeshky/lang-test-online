@@ -1,171 +1,294 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-function cleanReadAloudText(raw?: string): string {
-  if (!raw) return "";
-  return raw
-    .replace(
-      /^look at the text below\.?\s*in \d+ seconds,?\s*you must read this text aloud as naturally and clearly as possible\.?\s*you have \d+ seconds to read aloud\.?\s*/i,
-      ""
-    )
+/**
+ * تابع ضدضربه برای تمیزکاری و ترمیم JSONهای ناقص یا دارای کاراکترهای کنترل‌نشده
+ */
+function safeParseAndRepairJson(rawText: string): Record<string, any> {
+  let cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
     .trim();
+
+  const firstBrace = cleaned.indexOf("{");
+  if (firstBrace > 0) {
+    cleaned = cleaned.slice(firstBrace);
+  }
+
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // ادامه برای ترمیم خودکار
+  }
+
+  let sanitized = "";
+  let inString = false;
+  let isEscaped = false;
+
+  for (let i = 0; i < cleaned.length; i++) {
+    const ch = cleaned[i];
+    if (isEscaped) {
+      sanitized += ch;
+      isEscaped = false;
+      continue;
+    }
+    if (ch === "\\") {
+      sanitized += ch;
+      isEscaped = true;
+      continue;
+    }
+    if (ch === '"') {
+      inString = !inString;
+      sanitized += ch;
+      continue;
+    }
+    if (inString && (ch === "\n" || ch === "\r")) {
+      sanitized += "\\n";
+      continue;
+    }
+    sanitized += ch;
+  }
+
+  try {
+    return JSON.parse(sanitized);
+  } catch {
+    let repaired = sanitized;
+    if (inString) {
+      repaired += '"';
+    }
+    repaired = repaired.replace(/,\s*$/, "");
+    const openBraces = (repaired.match(/\{/g) || []).length;
+    const closeBraces = (repaired.match(/\}/g) || []).length;
+    for (let b = 0; b < openBraces - closeBraces; b++) {
+      repaired += "}";
+    }
+
+    try {
+      return JSON.parse(repaired);
+    } catch {
+      const extractField = (key: string): string => {
+        const regex = new RegExp(`"${key}"\\s*:\\s*"([^"]*)"`, "i");
+        const match = sanitized.match(regex);
+        return match ? match[1].replace(/\\n/g, "\n") : "";
+      };
+
+      return {
+        question_number: extractField("question_number") || "#101",
+        title: extractField("title") || "Extracted Practice Question",
+        difficulty: extractField("difficulty") || "Medium",
+        passage_text:
+          extractField("passage_text") || extractField("prompt_text"),
+        prompt_text:
+          extractField("prompt_text") || extractField("passage_text"),
+        audio_script: extractField("audio_script"),
+        explanation_fa: extractField("explanation_fa"),
+        sample_answer: extractField("sample_answer"),
+      };
+    }
+  }
 }
 
-export async function POST(request: Request) {
-  try {
-    const { rawText, imageBase64, examType, skill, taskCode } =
-      await request.json();
+const ACTIVE_VISION_MODELS = [
+  "openai/gpt-4o-mini",
+  "google/gemini-2.5-flash",
+  "anthropic/claude-3.5-haiku",
+];
 
-    if (!rawText && !imageBase64) {
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const {
+      rawText = "",
+      imageBase64 = "",
+      examType = "pte",
+      skill = "speaking",
+      taskCode = "ra",
+    } = body;
+
+    if (!rawText.trim() && !imageBase64) {
       return NextResponse.json(
-        { error: "لطفاً متن خام سوال یا تصویر آن را ارسال کنید." },
+        { error: "لطفاً متن سوال یا تصویر اسکرین‌شات را وارد کنید." },
         { status: 400 }
       );
     }
 
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) {
+    const openRouterKey = process.env.OPENROUTER_API_KEY;
+    const geminiKey = process.env.GEMINI_API_KEY;
+
+    if (!openRouterKey && !geminiKey) {
       return NextResponse.json(
-        { error: "کلید OPENROUTER_API_KEY در فایل .env.local تنظیم نشده است." },
+        {
+          error:
+            "کلید API هوش مصنوعی (OPENROUTER_API_KEY) در فایل .env تنظیم نشده است.",
+        },
         { status: 500 }
       );
     }
 
     const isReadAloud = taskCode === "ra" || taskCode === "read_aloud";
 
-    const systemPrompt = `You are an expert AI exam parser and OCR extractor for language tests (CELPIP, PTE Core, TCF Canada, TEF Canada).
-Your goal is to parse raw unformatted text OR screenshot images (from sites like APEUni, official mock tests, or PDFs) into a strict structured JSON matching our exam question schema.
+    const systemPrompt = `You are an expert exam content extractor for ${examType.toUpperCase()} (${skill} - task: ${taskCode}).
+Extract the question content from the user's raw text or screenshot image and return ONLY a valid JSON object.
 
-Exam Context:
-- Exam: ${examType || "pte"}
-- Skill: ${skill || "speaking"}
-- Task Code: ${taskCode || "ra"}
+IMPORTANT RULES:
+1. Extract the exact English/French passage or prompt text completely without cutting any sentence.
+2. Generate a short, meaningful 3-to-5 word topic title in "title" (e.g., "Fast Food Consumption Habits"). NEVER put the entire paragraph in "title" and NEVER use generic titles like "Read Aloud" or "Practice Question".
+3. Keep "explanation_fa" concise (maximum 2 sentences in Persian).
+4. For Read Aloud (ra), put the exact reading paragraph in BOTH "passage_text" and "prompt_text", and leave "sample_answer" empty to save tokens.
 
-CRITICAL RULES FOR READ ALOUD (taskCode = "ra" or "read_aloud"):
-1. Extract the FULL English reading passage from the screenshot or text word-for-word.
-2. Ignore exam UI instructions such as "Look at the text below. In 35 seconds, you must read this text aloud...", timers, or button labels.
-3. Put the extracted reading passage into BOTH "passage_text" AND "prompt_text".
-4. NEVER hide the reading passage inside "sample_answer" or "explanation_fa".
-
-Extract and format the fields strictly in JSON:
+Return STRICT JSON matching this exact structure:
 {
-  "question_number": string (e.g. "#338" or "#101" if found in image/text, else generate a plausible #ID),
-  "title": string (concise topic title in English or French),
+  "question_number": "#102",
+  "title": "Short 3-5 Word Topic Title",
   "difficulty": "Easy" | "Medium" | "Hard",
-  "is_prediction": boolean (true if text/image contains "Prediction", "Core P", "High Frequency", or "پرتکرار"),
-  "passage_text": string (REQUIRED for Read Aloud, Reading passages, Summarize Written Text, or Cloze blanks with {{1}}, {{2}}),
-  "prompt_text": string (For Read Aloud: MUST be the exact same full reading paragraph as passage_text. For other tasks: the speaking/writing prompt or question statement),
-  "document_2": string (optional secondary text or table if present),
-  "audio_script": string (for Repeat Sentence, Write from Dictation, or Listening transcript),
-  "options": string[] (array of choices for MCQ or word-bank items),
-  "correct_answer": string or string[] (the correct option, missing word, or transcript),
-  "dropdown_gaps": [
-    { "index": 1, "options": ["opt1", "opt2", "opt3", "opt4"], "answer": "correct_opt" }
-  ],
-  "explanation_fa": string (concise Persian explanation of pronunciation, key vocabulary, or grammar tips),
-  "sample_answer": string (Band 9 / CLB 10 / C1 model answer for writing/speaking tasks)
-}
+  "is_prediction": true,
+  "passage_text": "Full extracted reading/speaking passage...",
+  "prompt_text": "Full prompt or passage text...",
+  "audio_script": "",
+  "options": [],
+  "correct_answer": "",
+  "explanation_fa": "توضیح کوتاه و کاربردی به فارسی در حداکثر ۲ جمله.",
+  "sample_answer": ""
+}`;
 
-Always return ONLY raw valid JSON, no markdown codeblocks, no extra text.`;
+    const userTextPrompt = rawText.trim()
+      ? `Extract the exam question from this raw text:\n\n${rawText.trim()}`
+      : `Extract the exact text of the exam question shown in this screenshot image. (Task: ${taskCode}, ReadAloud: ${isReadAloud})`;
 
-    const userContent: Array<{
-      type: string;
-      text?: string;
-      image_url?: { url: string };
-    }> = [];
-    if (rawText) {
-      userContent.push({
-        type: "text",
-        text: `Raw text to parse (Task: ${taskCode}):\n\n${rawText}`,
-      });
-    } else if (imageBase64) {
-      userContent.push({
-        type: "text",
-        text: `Extract the complete exam question for task "${taskCode}" from this screenshot. ${
-          isReadAloud
-            ? 'Put the full paragraph to be read aloud into BOTH "passage_text" and "prompt_text".'
-            : ""
-        }`,
-      });
-    }
-    if (imageBase64) {
-      userContent.push({
-        type: "image_url",
-        image_url: {
-          url: imageBase64.startsWith("data:")
-            ? imageBase64
-            : `data:image/jpeg;base64,${imageBase64}`,
-        },
-      });
-    }
+    let rawAiOutput = "";
+    let lastError = "";
 
-    const openRouterResponse = await fetch(
-      "https://openrouter.ai/api/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: "openai/gpt-4o-mini",
-          response_format: { type: "json_object" },
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userContent },
-          ],
-          temperature: 0.1,
-        }),
+    if (openRouterKey) {
+      const userContent: any[] = [{ type: "text", text: userTextPrompt }];
+
+      if (imageBase64) {
+        userContent.push({
+          type: "image_url",
+          image_url: {
+            url: imageBase64,
+          },
+        });
       }
+
+      // چرخش خودکار روی مدل‌های فعال در صورت در دسترس نبودن یک مدل
+      for (const modelName of ACTIVE_VISION_MODELS) {
+        try {
+          const res = await fetch(
+            "https://openrouter.ai/api/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${openRouterKey}`,
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://lang-test-app.local",
+                "X-Title": "LangTestApp Admin Importer",
+              },
+              body: JSON.stringify({
+                model: modelName,
+                max_tokens: 2500,
+                temperature: 0.1,
+                response_format: { type: "json_object" },
+                messages: [
+                  { role: "system", content: systemPrompt },
+                  { role: "user", content: userContent },
+                ],
+              }),
+            }
+          );
+
+          if (res.ok) {
+            const data = await res.json();
+            const content = data?.choices?.[0]?.message?.content || "";
+            if (content.trim()) {
+              rawAiOutput = content;
+              break;
+            }
+          } else {
+            const errText = await res.text();
+            lastError = `(${modelName} -> ${res.status}): ${errText.slice(0, 100)}`;
+          }
+        } catch (e: unknown) {
+          lastError = e instanceof Error ? e.message : String(e);
+        }
+      }
+    }
+
+    if (!rawAiOutput && geminiKey) {
+      const parts: any[] = [{ text: `${systemPrompt}\n\n${userTextPrompt}` }];
+
+      if (imageBase64 && imageBase64.includes("base64,")) {
+        const [meta, b64Data] = imageBase64.split("base64,");
+        const mimeType =
+          meta.replace("data:", "").replace(";", "").trim() || "image/png";
+        parts.push({
+          inlineData: {
+            mimeType,
+            data: b64Data,
+          },
+        });
+      }
+
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
+      const res = await fetch(geminiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts }],
+          generationConfig: {
+            temperature: 0.1,
+            maxOutputTokens: 2500,
+            responseMimeType: "application/json",
+          },
+        }),
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        rawAiOutput = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      }
+    }
+
+    if (!rawAiOutput) {
+      throw new Error(
+        `پاسخی از هوش مصنوعی دریافت نشد. جزئیات: ${lastError}`
+      );
+    }
+
+    const parsed = safeParseAndRepairJson(rawAiOutput);
+
+    const finalPassage =
+      parsed.passage_text || parsed.prompt_text || rawText.trim() || "";
+
+    return NextResponse.json({
+      question_number: parsed.question_number || "#102",
+      title: parsed.title || "Fast Food Consumption",
+      difficulty: ["Easy", "Medium", "Hard"].includes(parsed.difficulty)
+        ? parsed.difficulty
+        : "Medium",
+      is_prediction:
+        typeof parsed.is_prediction === "boolean" ? parsed.is_prediction : true,
+      passage_text: finalPassage,
+      prompt_text: isReadAloud
+        ? finalPassage
+        : parsed.prompt_text || finalPassage,
+      audio_script: parsed.audio_script || "",
+      options: Array.isArray(parsed.options) ? parsed.options : [],
+      correct_answer: parsed.correct_answer || "",
+      explanation_fa:
+        parsed.explanation_fa ||
+        "در روخوانی این متن، به ادای واضح کلمات چندسیلابی و رعایت مکث‌های کوتاه در ویرگول‌ها دقت کنید.",
+      sample_answer: isReadAloud ? "" : parsed.sample_answer || "",
+    });
+  } catch (err: unknown) {
+    console.error("[/api/parse-question] Error:", err);
+    return NextResponse.json(
+      {
+        error:
+          err instanceof Error
+            ? err.message
+            : "خطا در استخراج هوشمند سوال از تصویر یا متن",
+      },
+      { status: 500 }
     );
-
-    if (!openRouterResponse.ok) {
-      const errText = await openRouterResponse.text();
-      return NextResponse.json(
-        { error: `OpenRouter error: ${errText}` },
-        { status: openRouterResponse.status }
-      );
-    }
-
-    const completion = await openRouterResponse.json();
-    const rawContent = completion?.choices?.[0]?.message?.content;
-    if (!rawContent) {
-      return NextResponse.json(
-        { error: "پاسخی از هوش مصنوعی دریافت نشد." },
-        { status: 502 }
-      );
-    }
-
-    const parsed = JSON.parse(rawContent);
-
-    const isPte = examType === "pte" || examType === "pte-core";
-    if (!isPte) {
-      parsed.is_prediction = false;
-    }
-
-    // Guarantee Read Aloud text is stored in both passage_text and prompt_text
-    if (isReadAloud) {
-      const candidates = [
-        cleanReadAloudText(parsed.passage_text),
-        cleanReadAloudText(parsed.prompt_text),
-        cleanReadAloudText(parsed.audio_script),
-        cleanReadAloudText(parsed.sample_answer),
-      ].filter((s) => s.length > 15);
-
-      const bestPassage =
-        candidates.sort((a, b) => b.length - a.length)[0] ||
-        parsed.passage_text ||
-        parsed.prompt_text ||
-        parsed.sample_answer ||
-        "";
-
-      parsed.passage_text = bestPassage;
-      parsed.prompt_text = bestPassage;
-    }
-
-    return NextResponse.json(parsed);
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "خطای ناشناخته در پردازش سوال";
-    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

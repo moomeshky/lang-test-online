@@ -2,18 +2,31 @@
 
 import React, { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import {
+  Sparkles,
+  Save,
+  Trash2,
+  Edit3,
+  PlusCircle,
+  ExternalLink,
+  Image as ImageIcon,
+  CheckCircle2,
+  AlertCircle,
+  Search,
+  RotateCcw,
+} from "lucide-react";
 import {
   EXAM_KEYS,
   EXAM_LABEL,
   SKILL_KEYS,
-  SKILL_LABEL,
   getTasks,
   findTask,
   loadAllQuestions,
   saveQuestion,
   deleteQuestion,
   getSkillMeta,
+  canonicalTaskCode,
   type ExamKey,
   type SkillKey,
   type Difficulty,
@@ -22,8 +35,81 @@ import {
 import AdminLayout from "@/components/admin/AdminLayout";
 import ExamTaskBar from "@/components/practice/ExamTaskBar";
 
-function ImporterInner() {
-  const router = useRouter();
+/**
+ * استخراج خودکار تیتر کوتاه ۳ تا ۵ کلمه‌ای از متن انگلیسی در صورتی که عنوان خالی یا مساوی کل متن باشد
+ */
+function buildSmartTitleFromText(text: string, taskCode: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (!clean) return `${taskCode.toUpperCase()} Practice Item`;
+
+  const stopWords = new Set([
+    "the",
+    "a",
+    "an",
+    "in",
+    "on",
+    "at",
+    "to",
+    "for",
+    "of",
+    "is",
+    "are",
+    "was",
+    "were",
+    "it",
+    "this",
+    "that",
+    "hundreds",
+    "millions",
+    "many",
+    "most",
+    "some",
+    "during",
+    "when",
+  ]);
+
+  const firstClause = clean.split(/[.!?;,—–-]/)[0].trim();
+  const words = firstClause
+    .replace(/[^a-zA-Z0-9\s]/g, "")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const meaningful = words.filter((w) => !stopWords.has(w.toLowerCase()));
+  const selected = (meaningful.length >= 3 ? meaningful : words).slice(0, 4);
+
+  const titleCap = selected
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join(" ");
+
+  return titleCap || `${taskCode.toUpperCase()} Passage`;
+}
+
+/**
+ * ساخت لینک صحیح صفحه تمرین بر اساس ساختار روتینگ پلتفرم
+ */
+function getPracticeHref(
+  exam: ExamKey,
+  skill: SkillKey,
+  taskCode: string,
+  indexInTask: number
+): string {
+  if (exam === "pte") {
+    const pteSlugMap: Record<string, string> = {
+      ra: "read_aloud",
+      rs: "repeat_sentence",
+      di: "describe_image",
+      rts: "respond_situation",
+      asq: "answer_short_question",
+      swt: "summarize_written_text",
+      we: "write_email",
+    };
+    const slug = pteSlugMap[taskCode] || taskCode;
+    return `/practice/pte-core/${skill}/${slug}?q=${Math.max(0, indexInTask)}`;
+  }
+  return `/practice/${exam}/${skill}/${taskCode}?q=${Math.max(0, indexInTask)}`;
+}
+
+function ImporterStudioInner() {
   const searchParams = useSearchParams();
 
   const [examType, setExamType] = useState<ExamKey>(() => {
@@ -35,24 +121,8 @@ function ImporterInner() {
     return SKILL_KEYS.includes(s) ? s : "speaking";
   });
   const [taskCode, setTaskCode] = useState<string>(() => {
-    const t = searchParams.get("task");
-    return t || "ra";
+    return searchParams.get("task") || "ra";
   });
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  // Sync URL query params if TopNav changes them
-  useEffect(() => {
-    const e = searchParams.get("exam") as ExamKey;
-    const s = searchParams.get("skill") as SkillKey;
-    const t = searchParams.get("task");
-    if (e && EXAM_KEYS.includes(e)) setExamType(e);
-    if (s && SKILL_KEYS.includes(s)) setSkill(s);
-    if (t) setTaskCode(t);
-  }, [searchParams]);
 
   const availableTasks = getTasks(examType, skill);
 
@@ -65,13 +135,39 @@ function ImporterInner() {
     }
   }, [availableTasks, taskCode]);
 
-  // Existing Questions List for Management & Deletion
   const [allQuestions, setAllQuestions] = useState<ExamQuestion[]>([]);
   const [manageQuery, setManageQuery] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  // فیلدهای ورودی AI
+  const [rawText, setRawText] = useState("");
+  const [imagePreview, setImagePreview] = useState<string>("");
+  const [isParsing, setIsParsing] = useState(false);
+  const [statusBanner, setStatusBanner] = useState<{
+    type: "error" | "success" | "info";
+    text: string;
+  } | null>(null);
+
+  // فیلدهای فرم سوال
+  const [questionNumber, setQuestionNumber] = useState("#101");
+  const [title, setTitle] = useState("");
+  const [difficulty, setDifficulty] = useState<Difficulty>("Medium");
+  const [isPrediction, setIsPrediction] = useState(true);
+  const [passageText, setPassageText] = useState("");
+  const [promptText, setPromptText] = useState("");
+  const [audioScript, setAudioScript] = useState("");
+  const [optionsStr, setOptionsStr] = useState("");
+  const [correctAnswer, setCorrectAnswer] = useState("");
+  const [explanationFa, setExplanationFa] = useState("");
+  const [sampleAnswer, setSampleAnswer] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   const refreshQuestions = async () => {
-    const loaded = await loadAllQuestions();
+    const loaded = await loadAllQuestions(undefined, {
+      columns: "full",
+      force: true,
+    });
     setAllQuestions(loaded);
   };
 
@@ -86,7 +182,7 @@ function ImporterInner() {
         (q) =>
           q.exam_type === examType &&
           q.skill === skill &&
-          q.task_code === t.code
+          canonicalTaskCode(q.task_code, examType, skill) === t.code
       ).length;
     }
     return counts;
@@ -94,47 +190,93 @@ function ImporterInner() {
 
   const scopedQuestions = useMemo(() => {
     const needle = manageQuery.trim().toLowerCase();
-    return allQuestions.filter(
-      (q) =>
+    return allQuestions.filter((q) => {
+      const matchTask =
         q.exam_type === examType &&
         q.skill === skill &&
-        q.task_code === taskCode &&
-        (!needle ||
-          `${q.title} ${q.question_number} ${q.id}`
-            .toLowerCase()
-            .includes(needle))
-    );
+        (q.task_code === taskCode ||
+          canonicalTaskCode(q.task_code, examType, skill) === taskCode);
+      if (!matchTask) return false;
+      if (!needle) return true;
+      const hay = `${q.title} ${q.question_number} ${q.content?.passage_text || ""} ${q.content?.prompt_text || ""}`.toLowerCase();
+      return hay.includes(needle);
+    });
   }, [allQuestions, examType, skill, taskCode, manageQuery]);
 
-  // Mode state
-  const [activeTab, setActiveTab] = useState<"ai" | "manual">("ai");
+  // محاسبه خودکار شماره سوال بعدی هنگام تغییر تسک یا اضافه شدن سوال جدید
+  const computeNextQuestionNumber = useMemo(() => {
+    let maxNum = 100;
+    scopedQuestions.forEach((q) => {
+      const m = (q.question_number || "").match(/\d+/);
+      if (m) {
+        const val = parseInt(m[0], 10);
+        if (val >= maxNum && val < 99999) maxNum = val;
+      }
+    });
+    return `#${maxNum + 1}`;
+  }, [scopedQuestions]);
 
-  // AI Import Inputs
-  const [rawText, setRawText] = useState("");
-  const [imagePreview, setImagePreview] = useState<string>("");
-  const [isParsing, setIsParsing] = useState(false);
-  const [parseError, setParseError] = useState("");
-
-  // Question Form Fields
-  const [questionNumber, setQuestionNumber] = useState("#101");
-  const [title, setTitle] = useState("");
-  const [difficulty, setDifficulty] = useState<Difficulty>("Medium");
-  const [isPrediction, setIsPrediction] = useState(true);
-
-  // Content Fields
-  const [promptText, setPromptText] = useState("");
-  const [passageText, setPassageText] = useState("");
-  const [audioScript, setAudioScript] = useState("");
-  const [optionsStr, setOptionsStr] = useState("");
-  const [correctAnswer, setCorrectAnswer] = useState("");
-  const [explanationFa, setExplanationFa] = useState("");
-  const [sampleAnswer, setSampleAnswer] = useState("");
-
-  // Saving state
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveSuccessMsg, setSaveSuccessMsg] = useState("");
+  useEffect(() => {
+    if (!editingId) {
+      setQuestionNumber(computeNextQuestionNumber);
+    }
+  }, [computeNextQuestionNumber, editingId, taskCode]);
 
   const isReadAloud = taskCode === "ra" || taskCode === "read_aloud";
+  const isRepeatOrShort =
+    taskCode === "rs" ||
+    taskCode === "repeat_sentence" ||
+    taskCode === "asq" ||
+    taskCode === "answer_short_question" ||
+    taskCode === "wfd";
+  const isMcqOrFib = skill === "reading" || skill === "listening";
+
+  const resetFormForNew = () => {
+    setEditingId(null);
+    setRawText("");
+    setImagePreview("");
+    setQuestionNumber(computeNextQuestionNumber);
+    setTitle("");
+    setDifficulty("Medium");
+    setIsPrediction(examType === "pte");
+    setPassageText("");
+    setPromptText("");
+    setAudioScript("");
+    setOptionsStr("");
+    setCorrectAnswer("");
+    setExplanationFa("");
+    setSampleAnswer("");
+    setStatusBanner(null);
+  };
+
+  const handleLoadForEdit = (q: ExamQuestion) => {
+    setEditingId(q.id);
+    setQuestionNumber(q.question_number || "#101");
+    setTitle(q.title || "");
+    setDifficulty(q.difficulty || "Medium");
+    setIsPrediction(Boolean(q.is_prediction));
+    const pText = q.content?.passage_text || q.content?.prompt_text || "";
+    setPassageText(pText);
+    setPromptText(q.content?.prompt_text || pText);
+    setAudioScript(q.content?.audio_script || "");
+    setOptionsStr(
+      Array.isArray(q.content?.options) ? q.content.options.join("\n") : ""
+    );
+    setCorrectAnswer(
+      Array.isArray(q.content?.correct_answer)
+        ? q.content.correct_answer.join(", ")
+        : q.content?.correct_answer || ""
+    );
+    setExplanationFa(q.content?.explanation_fa || "");
+    setSampleAnswer(q.content?.sample_answer || "");
+    setStatusBanner({
+      type: "info",
+      text: `در حال ویرایش سوال ${q.question_number} (${q.title})`,
+    });
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -157,6 +299,10 @@ function ImporterInner() {
           const reader = new FileReader();
           reader.onloadend = () => {
             setImagePreview(reader.result as string);
+            setStatusBanner({
+              type: "info",
+              text: "تصویر اسکرین‌شات دریافت شد. روی دکمه «استخراج هوشمند با AI» کلیک کنید.",
+            });
           };
           reader.readAsDataURL(file);
         }
@@ -166,14 +312,15 @@ function ImporterInner() {
 
   const handleAiParse = async () => {
     if (!rawText.trim() && !imagePreview) {
-      setParseError(
-        "لطفاً متن سوال را پیست کنید یا تصویری از سوال بارگذاری نمایید."
-      );
+      setStatusBanner({
+        type: "error",
+        text: "لطفاً متن سوال را وارد کنید یا اسکرین‌شات را با Ctrl+V پیست نمایید.",
+      });
       return;
     }
+
     setIsParsing(true);
-    setParseError("");
-    setSaveSuccessMsg("");
+    setStatusBanner(null);
 
     try {
       const res = await fetch("/api/parse-question", {
@@ -190,31 +337,47 @@ function ImporterInner() {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "خطا در پردازش هوشمند سوال");
+        throw new Error(data.error || "خطا در استخراج سوال با هوش مصنوعی");
       }
 
-      if (data.question_number) setQuestionNumber(data.question_number);
-      if (data.title) setTitle(data.title);
-      if (data.difficulty) setDifficulty(data.difficulty);
-      if (typeof data.is_prediction === "boolean")
-        setIsPrediction(data.is_prediction);
+      const extractedPassage = (
+        data.passage_text ||
+        data.prompt_text ||
+        data.audio_script ||
+        rawText ||
+        ""
+      ).trim();
+
+      // تضمین ساخت عنوان کوتاه و تمیز (هرگز کل متن در عنوان قرار نمی‌گیرد)
+      const rawCandidateTitle = (data.title || "").trim();
+      const smartTitle =
+        rawCandidateTitle &&
+        rawCandidateTitle.split(/\s+/).length <= 7 &&
+        rawCandidateTitle.length < 55 &&
+        !rawCandidateTitle.toLowerCase().includes("practice question")
+          ? rawCandidateTitle
+          : buildSmartTitleFromText(extractedPassage, taskCode);
+
+      setTitle(smartTitle);
+      if (!editingId) {
+        setQuestionNumber(computeNextQuestionNumber);
+      }
+      if (data.difficulty && ["Easy", "Medium", "Hard"].includes(data.difficulty)) {
+        setDifficulty(data.difficulty as Difficulty);
+      }
 
       if (isReadAloud) {
-        const resolvedPassage =
-          data.passage_text ||
-          data.prompt_text ||
-          data.audio_script ||
-          data.sample_answer ||
-          "";
-        setPassageText(resolvedPassage);
-        setPromptText(resolvedPassage);
+        setPassageText(extractedPassage);
+        setPromptText(extractedPassage);
+      } else if (isRepeatOrShort) {
+        setAudioScript(data.audio_script || extractedPassage);
+        setPromptText(extractedPassage);
       } else {
-        if (data.prompt_text) setPromptText(data.prompt_text);
-        if (data.passage_text) setPassageText(data.passage_text);
+        setPassageText(data.passage_text || extractedPassage);
+        setPromptText(data.prompt_text || extractedPassage);
       }
 
-      if (data.audio_script) setAudioScript(data.audio_script);
-      if (data.options && Array.isArray(data.options)) {
+      if (Array.isArray(data.options) && data.options.length > 0) {
         setOptionsStr(data.options.join("\n"));
       }
       if (data.correct_answer) {
@@ -224,70 +387,97 @@ function ImporterInner() {
             : String(data.correct_answer)
         );
       }
-      if (data.explanation_fa) setExplanationFa(data.explanation_fa);
-      if (data.sample_answer) setSampleAnswer(data.sample_answer);
+      setExplanationFa(
+        data.explanation_fa ||
+          "در ادای این متن، به تلفظ دقیق کلمات کلیدی، رعایت استرس واژگان و پرهیز از مکث‌های طولانی دقت کنید."
+      );
+      if (data.sample_answer && !isReadAloud) {
+        setSampleAnswer(data.sample_answer);
+      }
 
-      setActiveTab("manual");
+      setStatusBanner({
+        type: "success",
+        text: "✨ استخراج هوشمند انجام شد! تمام فیلدها در ستون سمت چپ آماده بررسی و ذخیره هستند.",
+      });
     } catch (err) {
-      setParseError(err instanceof Error ? err.message : "خطا در پردازش سوال");
+      setStatusBanner({
+        type: "error",
+        text: err instanceof Error ? err.message : "خطا در پردازش سوال",
+      });
     } finally {
       setIsParsing(false);
     }
   };
 
   const handleSaveQuestion = async () => {
-    if (!title.trim()) {
-      setParseError("لطفاً عنوان سوال را وارد کنید.");
+    const mainBodyText = (
+      passageText.trim() ||
+      promptText.trim() ||
+      audioScript.trim() ||
+      rawText.trim()
+    ).trim();
+
+    if (!mainBodyText) {
+      setStatusBanner({
+        type: "error",
+        text: "متن اصلی سوال نمی‌تواند خالی باشد.",
+      });
       return;
     }
 
     setIsSaving(true);
-    setParseError("");
-    setSaveSuccessMsg("");
+    setStatusBanner(null);
 
     const currentTask = findTask(taskCode);
-    const cleanNum = questionNumber.replace(/[^a-zA-Z0-9_-]/g, "");
-    const id = `${examType}-${taskCode}-${cleanNum || Date.now()}`;
+    const finalQuestionNum = questionNumber.trim().startsWith("#")
+      ? questionNumber.trim()
+      : `#${questionNumber.trim() || "101"}`;
+
+    const cleanNum = finalQuestionNum.replace(/[^a-zA-Z0-9_-]/g, "");
+    const id = editingId || `${examType}-${taskCode}-${cleanNum}-${Date.now().toString().slice(-4)}`;
+
+    // اگر کاربر عنوان را دستی پاک کرده یا کل پاراگراف را در عنوان کپی کرده بود، خودکار کوتاهش کن
+    const finalTitle =
+      title.trim() && title.trim().split(/\s+/).length <= 8
+        ? title.trim()
+        : buildSmartTitleFromText(mainBodyText, taskCode);
 
     const optionsArray = optionsStr
       .split("\n")
       .map((s) => s.trim())
       .filter(Boolean);
 
-    const raText = isReadAloud
-      ? passageText.trim() ||
-        promptText.trim() ||
-        audioScript.trim() ||
-        sampleAnswer.trim()
-      : "";
-
     const questionObj: ExamQuestion = {
       id,
       exam_type: examType,
       skill,
       task_code: taskCode,
-      task_title: currentTask?.title || taskCode,
-      question_number: questionNumber.startsWith("#")
-        ? questionNumber
-        : `#${questionNumber}`,
-      title: title.trim(),
+      task_title: currentTask?.title || taskCode.toUpperCase(),
+      question_number: finalQuestionNum,
+      title: finalTitle,
       difficulty,
-      is_prediction: (examType === "pte" || (examType as string) === "pte-core") ? isPrediction : false,
+      is_prediction: examType === "pte" ? isPrediction : false,
       content: {
         passage_text: isReadAloud
-          ? raText || undefined
-          : passageText.trim() || undefined,
+          ? mainBodyText
+          : passageText.trim() || mainBodyText,
         prompt_text: isReadAloud
-          ? raText || undefined
-          : promptText.trim() || undefined,
-        audio_script: audioScript.trim() || undefined,
+          ? mainBodyText
+          : promptText.trim() || mainBodyText,
+        audio_script: isRepeatOrShort
+          ? audioScript.trim() || mainBodyText
+          : audioScript.trim() || undefined,
         options: optionsArray.length > 0 ? optionsArray : undefined,
         correct_answer: correctAnswer.trim() || undefined,
-        explanation_fa: explanationFa.trim() || undefined,
-        sample_answer: sampleAnswer.trim() || undefined,
+        explanation_fa:
+          explanationFa.trim() ||
+          "به تلفظ صحیح کلمات چندسیلابی و روانی کلام توجه ویژه داشته باشید.",
+        sample_answer: isReadAloud
+          ? mainBodyText
+          : sampleAnswer.trim() || undefined,
       },
-      prep_seconds: currentTask?.prep,
-      duration_seconds: currentTask?.duration,
+      prep_seconds: currentTask?.prep ?? (isReadAloud ? 35 : 25),
+      duration_seconds: currentTask?.duration ?? 40,
       min_words: currentTask?.min,
       max_words: currentTask?.max,
     };
@@ -297,17 +487,24 @@ function ImporterInner() {
     setIsSaving(false);
 
     if (res.local) {
-      setSaveSuccessMsg(
-        res.remote
-          ? "✅ سوال با موفقیت در Supabase و حافظه محلی ذخیره شد!"
-          : "✅ سوال در حافظه محلی ذخیره شد."
-      );
-      setTimeout(() => {
-        if (!isMounted) return;
-        router.push(`/practice/${examType}/${skill}/${encodeURIComponent(id)}`);
-      }, 900);
+      setStatusBanner({
+        type: "success",
+        text: res.remote
+          ? `✅ سوال «${finalTitle}» (${finalQuestionNum}) با موفقیت در دیتابیس Supabase ذخیره شد!`
+          : `✅ سوال «${finalTitle}» در حافظه مرورگر ذخیره شد.`,
+      });
+      setEditingId(null);
+      setRawText("");
+      setImagePreview("");
+      setTitle("");
+      setPassageText("");
+      setPromptText("");
+      setAudioScript("");
     } else {
-      setParseError(res.error || "خطا در ذخیره سوال");
+      setStatusBanner({
+        type: "error",
+        text: res.error || "خطا در ذخیره‌سازی سوال",
+      });
     }
   };
 
@@ -321,38 +518,56 @@ function ImporterInner() {
     setDeletingId(id);
     await deleteQuestion(id);
     setAllQuestions((prev) => prev.filter((item) => item.id !== id));
+    if (editingId === id) {
+      resetFormForNew();
+    }
     setDeletingId(null);
   };
 
   return (
     <div
-      className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6"
+      className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 text-text-main"
       onPaste={handleClipboardPaste}
+      dir="rtl"
     >
-      <header className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight">
-          استودیو ورود و مدیریت سوالات
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          سوالات را از سایت‌های خارجی کپی کنید یا اسکرین‌شات را مستقیم اینجا{" "}
-          <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">
-            Ctrl+V
-          </kbd>{" "}
-          کنید تا با هوش مصنوعی استخراج و ذخیره شود.
-        </p>
-      </header>
+      {/* ۱. هدر استودیو و انتخابگر سریع آزمون/مهارت/تسک */}
+      <div className="ui-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3.5">
+          <div>
+            <h1 className="text-lg sm:text-xl font-extrabold text-text-main">
+              استودیو یکپارچه طراحی، استخراج و مدیریت سوالات
+            </h1>
+            <p className="text-xs text-text-muted mt-0.5">
+              اسکرین‌شات سوال را مستقیم با{" "}
+              <kbd className="px-1.5 py-0.5 rounded bg-surface border border-card-border font-en font-bold text-[11px]">
+                Ctrl+V
+              </kbd>{" "}
+              در هر جای صفحه پیست کنید؛ شماره سوال و تیتر کوتاه به صورت خودکار تولید می‌شوند.
+            </p>
+          </div>
 
-      {/* Selectors card */}
-      <div className="ui-card !p-5 dark:!bg-slate-900 dark:!border-slate-800 space-y-4">
+          <button
+            type="button"
+            onClick={resetFormForNew}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface hover:bg-surface/80 text-primary border border-primary/25 text-xs font-bold transition cursor-pointer"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>فرم سوال جدید ({computeNextQuestionNumber})</span>
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">
-              آزمون (Exam)
+            <label className="block text-xs font-bold text-text-muted mb-1">
+              ۱. انتخاب آزمون (Exam)
             </label>
             <select
               value={examType}
-              onChange={(e) => setExamType(e.target.value as ExamKey)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-semibold"
+              onChange={(e) => {
+                setExamType(e.target.value as ExamKey);
+                resetFormForNew();
+              }}
+              className="w-full px-3 py-2 rounded-xl border border-card-border bg-surface text-text-main text-sm font-bold"
             >
               {EXAM_KEYS.map((k) => (
                 <option key={k} value={k}>
@@ -363,13 +578,16 @@ function ImporterInner() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">
-              مهارت (Skill)
+            <label className="block text-xs font-bold text-text-muted mb-1">
+              ۲. انتخاب مهارت (Skill)
             </label>
             <select
               value={skill}
-              onChange={(e) => setSkill(e.target.value as SkillKey)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-semibold"
+              onChange={(e) => {
+                setSkill(e.target.value as SkillKey);
+                resetFormForNew();
+              }}
+              className="w-full px-3 py-2 rounded-xl border border-card-border bg-surface text-text-main text-sm font-bold"
             >
               {SKILL_KEYS.map((s) => {
                 const meta = getSkillMeta(s, examType);
@@ -383,365 +601,439 @@ function ImporterInner() {
           </div>
         </div>
 
-        {/* Sleek Horizontal Task Selector Bar */}
         <div>
-          <label className="block text-xs font-bold text-slate-500 mb-1.5">
-            نوع تسک (Task Type):
+          <label className="block text-xs font-bold text-text-muted mb-1.5">
+            ۳. انتخاب تسک (Task Type):
           </label>
           <ExamTaskBar
             items={availableTasks}
             activeId={taskCode}
-            onSelect={setTaskCode}
+            onSelect={(code) => {
+              setTaskCode(code);
+              setEditingId(null);
+            }}
             counts={adminTaskCounts}
           />
         </div>
-
-        {(examType === "pte" || (examType as string) === "pte-core") && (
-          <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <label className="flex items-center gap-2 text-xs font-bold text-orange-600 dark:text-orange-400 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={isPrediction}
-                onChange={(e) => setIsPrediction(e.target.checked)}
-                className="rounded w-4 h-4 text-orange-600 focus:ring-orange-500"
-              />
-              🔥 نشان‌گذاری به عنوان سوال پیش‌بینی ماه (Core P / Prediction)
-            </label>
-          </div>
-        )}
       </div>
 
-      {/* Mode selection tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-        <button
-          type="button"
-          onClick={() => setActiveTab("ai")}
-          className={`px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${
-            activeTab === "ai"
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+      {/* بنر وضعیت عملیات */}
+      {statusBanner && (
+        <div
+          className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 text-xs font-bold ${
+            statusBanner.type === "error"
+              ? "bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400"
+              : statusBanner.type === "success"
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300"
+              : "bg-primary/10 border-primary/30 text-primary"
           }`}
         >
-          ✨ حالت A: استخراج هوشمند با AI (متن یا اسکرین‌شات)
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("manual")}
-          className={`px-4 py-2 rounded-xl text-sm font-bold transition cursor-pointer ${
-            activeTab === "manual"
-              ? "bg-indigo-600 text-white shadow-sm"
-              : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
-          }`}
-        >
-          ✍️ حالت B: فرم دستی / ویرایش نهایی
-        </button>
-      </div>
-
-      {/* Mode A: AI Importer */}
-      {activeTab === "ai" && (
-        <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
-              متن خام کپی شده از سایت آزمون (Raw Text):
-            </label>
-            <textarea
-              dir="ltr"
-              rows={6}
-              value={rawText}
-              onChange={(e) => setRawText(e.target.value)}
-              placeholder="Paste raw text from APEUni or other exam mock test here..."
-              className="ltr-box w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1.5">
-              یا اسکرین‌شات از سوال (انتخاب فایل یا Paste مستقیم با Ctrl+V):
-            </label>
-            <div className="flex flex-wrap items-center gap-3">
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleImageChange}
-                className="text-xs text-slate-500 file:me-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
-              />
-              {imagePreview && (
-                <button
-                  type="button"
-                  onClick={() => setImagePreview("")}
-                  className="text-xs text-rose-600 font-semibold cursor-pointer"
-                >
-                  ✕ پاک کردن تصویر
-                </button>
-              )}
-            </div>
-            {imagePreview && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={imagePreview}
-                alt="Uploaded question"
-                className="mt-3 max-h-52 rounded-xl border border-slate-200 dark:border-slate-700 object-contain"
-              />
+          <div className="flex items-center gap-2">
+            {statusBanner.type === "error" ? (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
             )}
+            <span>{statusBanner.text}</span>
           </div>
-
-          <div className="flex items-center justify-between pt-2">
-            <span className="text-xs text-rose-500">{parseError}</span>
-            <button
-              type="button"
-              disabled={isParsing}
-              onClick={handleAiParse}
-              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition disabled:opacity-60 cursor-pointer"
-            >
-              {isParsing
-                ? "⏳ در حال استخراج و ساختاربندی با AI..."
-                : "✨ استخراج هوشمند و فرمت‌بندی با AI"}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setStatusBanner(null)}
+            className="text-xs opacity-70 hover:opacity-100 cursor-pointer"
+          >
+            ✕
+          </button>
         </div>
       )}
 
-      {/* Mode B: Manual / Final Review Form */}
-      {activeTab === "manual" && (
-        <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">
-                شماره / شناسه سوال
+      {/* ۲. میز کار دو ستونه (راست: ورودی اسکرین‌شات/AI | چپ: ویرایشگر زنده و ذخیره) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        {/* ستون راست (۵ واحد): ورودی اسکرین‌شات و متن خام */}
+        <div className="lg:col-span-5 ui-card p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-card-border pb-2.5">
+            <h2 className="text-sm font-extrabold text-text-main flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span>ورودی هوشمند (اسکرین‌شات یا متن خام)</span>
+            </h2>
+            <span className="text-[11px] px-2 py-0.5 rounded bg-surface text-primary font-bold">
+              گام اول
+            </span>
+          </div>
+
+          {/* باکس Drag & Paste اسکرین‌شات */}
+          <div className="rounded-xl border-2 border-dashed border-card-border hover:border-primary/50 bg-surface/40 p-4 text-center space-y-2.5 transition">
+            {imagePreview ? (
+              <div className="space-y-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imagePreview}
+                  alt="Preview"
+                  className="max-h-48 mx-auto rounded-lg border border-card-border object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => setImagePreview("")}
+                  className="text-xs text-rose-600 font-bold cursor-pointer hover:underline"
+                >
+                  ✕ حذف تصویر اسکرین‌شات
+                </button>
+              </div>
+            ) : (
+              <div className="py-3 space-y-2">
+                <ImageIcon className="w-7 h-7 text-text-muted mx-auto opacity-75" />
+                <p className="text-xs font-bold text-text-main">
+                  اسکرین‌شات را با <span className="font-en text-primary">Ctrl+V</span> پیست کنید
+                </p>
+                <p className="text-[11px] text-text-muted">
+                  یا فایل تصویر را از کامپیوتر انتخاب نمایید:
+                </p>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                  className="text-xs text-text-muted file:me-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-card file:text-primary cursor-pointer"
+                />
+              </div>
+            )}
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-text-muted mb-1">
+              یا متن خام سوال را اینجا پیست کنید:
+            </label>
+            <textarea
+              dir="ltr"
+              rows={4}
+              value={rawText}
+              onChange={(e) => {
+                const val = e.target.value;
+                setRawText(val);
+                // اگر کاربر متن را مستقیم پیست کرد، بلافاصله متن و تیتر پیشنهادی را هم در فرم چپ پر کن
+                if (val.trim() && !passageText) {
+                  setPassageText(val.trim());
+                  setPromptText(val.trim());
+                  if (!title) {
+                    setTitle(buildSmartTitleFromText(val.trim(), taskCode));
+                  }
+                }
+              }}
+              placeholder="Paste raw English/French text here..."
+              className="ltr-box w-full p-3 rounded-xl border border-card-border bg-surface text-text-main text-xs sm:text-sm font-en leading-relaxed"
+            />
+          </div>
+
+          <button
+            type="button"
+            disabled={isParsing}
+            onClick={handleAiParse}
+            className="w-full py-2.5 px-4 rounded-xl bg-primary hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>
+              {isParsing
+                ? "در حال خواندن تصویر و ساخت تیتر هوشمند..."
+                : "استخراج خودکار متن و تیتر با هوش مصنوعی"}
+            </span>
+          </button>
+        </div>
+
+        {/* ستون چپ (۷ واحد): فرم ویرایش نهایی و ذخیره آنی */}
+        <div className="lg:col-span-7 ui-card p-5 space-y-4">
+          <div className="flex items-center justify-between border-b border-card-border pb-2.5">
+            <h2 className="text-sm font-extrabold text-text-main flex items-center gap-1.5">
+              <Edit3 className="w-4 h-4 text-primary" />
+              <span>
+                {editingId
+                  ? `ویرایش سوال موجود (${questionNumber})`
+                  : "مشخصات و محتوای نهایی سوال (آماده ذخیره)"}
+              </span>
+            </h2>
+            {editingId && (
+              <button
+                type="button"
+                onClick={resetFormForNew}
+                className="text-xs text-rose-600 font-bold flex items-center gap-1 cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>لغو ویرایش</span>
+              </button>
+            )}
+          </div>
+
+          {/* ردیف ۱: شماره خودکار + عنوان کوتاه + سطح دشواری */}
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div className="sm:col-span-3">
+              <label className="block text-[11px] font-bold text-text-muted mb-1">
+                شناسه (خودکار)
               </label>
               <input
                 dir="ltr"
                 value={questionNumber}
                 onChange={(e) => setQuestionNumber(e.target.value)}
-                placeholder="#338"
-                className="ltr-box w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm font-mono"
+                className="ltr-box w-full px-3 py-2 rounded-xl border border-card-border bg-surface text-text-main text-xs sm:text-sm font-mono font-bold font-en"
               />
             </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">
-                عنوان سوال (Title)
-              </label>
+
+            <div className="sm:col-span-6">
+              <div className="flex items-center justify-between mb-1">
+                <label className="text-[11px] font-bold text-text-muted">
+                  عنوان کوتاه سوال (۳ تا ۵ کلمه)
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setTitle(
+                      buildSmartTitleFromText(
+                        passageText || promptText || rawText,
+                        taskCode
+                      )
+                    )
+                  }
+                  className="text-[10px] text-primary font-bold hover:underline cursor-pointer"
+                >
+                  ⚡ تولید تیتر از متن
+                </button>
+              </div>
               <input
                 dir="ltr"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Parent Teacher Conferences"
-                className="ltr-box w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                placeholder="e.g. Fast Food Consumption Habits"
+                className="ltr-box w-full px-3 py-2 rounded-xl border border-card-border bg-surface text-text-main text-xs sm:text-sm font-semibold font-en"
               />
             </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">
+
+            <div className="sm:col-span-3">
+              <label className="block text-[11px] font-bold text-text-muted mb-1">
                 سطح دشواری
               </label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as Difficulty)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+                className="w-full px-2.5 py-2 rounded-xl border border-card-border bg-surface text-text-main text-xs sm:text-sm font-bold font-en"
               >
-                <option value="Easy">Easy</option>
-                <option value="Medium">Medium</option>
-                <option value="Hard">Hard</option>
+                <option value="Easy">Easy (ساده)</option>
+                <option value="Medium">Medium (متوسط)</option>
+                <option value="Hard">Hard (سخت)</option>
               </select>
             </div>
           </div>
 
+          {/* متن اصلی سوال */}
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">
+            <label className="block text-xs font-bold text-text-muted mb-1">
               {isReadAloud
-                ? "متن کامل روانخوانی (Read Aloud Passage Text — در هر دو فیلد passage_text و prompt_text ذخیره می‌شود):"
-                : "متن کامل ریدینگ یا جاهای خالی با {{1}} (Passage Text):"}
+                ? "متن کامل روخوانی (Read Aloud Passage):"
+                : isRepeatOrShort
+                ? "جمله صوتی (Audio Script / Sentence):"
+                : "متن کامل سوال / ریدینگ (Passage / Prompt Text):"}
             </label>
             <textarea
               dir="ltr"
               rows={5}
-              value={passageText}
+              value={isRepeatOrShort ? audioScript || passageText : passageText}
               onChange={(e) => {
-                setPassageText(e.target.value);
-                if (isReadAloud) setPromptText(e.target.value);
+                const val = e.target.value;
+                setPassageText(val);
+                setPromptText(val);
+                if (isRepeatOrShort) setAudioScript(val);
+                if (!title.trim()) {
+                  setTitle(buildSmartTitleFromText(val, taskCode));
+                }
               }}
-              placeholder="Main reading passage or Read Aloud paragraph..."
-              className="ltr-box w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-base leading-relaxed"
+              placeholder="Full question passage text..."
+              className="ltr-box w-full p-3.5 rounded-xl border border-card-border bg-surface text-text-main text-sm sm:text-base leading-relaxed font-en"
             />
           </div>
 
-          {!isReadAloud && (
-            <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">
-                صورت سوال / متن پرامپت (Prompt Text):
-              </label>
-              <textarea
-                dir="ltr"
-                rows={3}
-                value={promptText}
-                onChange={(e) => setPromptText(e.target.value)}
-                placeholder="The main task prompt or question statement..."
-                className="ltr-box w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-              />
+          {/* فیلدهای اختصاصی سوالات چهارگزینه‌ای یا جای خالی (فقط وقتی تسک مربوطه فعال است) */}
+          {isMcqOrFib && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label className="block text-xs font-bold text-text-muted mb-1">
+                  گزینه‌ها (هر گزینه در یک خط):
+                </label>
+                <textarea
+                  dir="ltr"
+                  rows={3}
+                  value={optionsStr}
+                  onChange={(e) => setOptionsStr(e.target.value)}
+                  className="ltr-box w-full p-2.5 rounded-xl border border-card-border bg-surface text-text-main text-xs font-en"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-text-muted mb-1">
+                  پاسخ صحیح (Correct Answer):
+                </label>
+                <textarea
+                  dir="ltr"
+                  rows={3}
+                  value={correctAnswer}
+                  onChange={(e) => setCorrectAnswer(e.target.value)}
+                  className="ltr-box w-full p-2.5 rounded-xl border border-card-border bg-surface text-text-main text-xs font-en"
+                />
+              </div>
             </div>
           )}
 
+          {/* راهنمای فارسی */}
           <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">
-              متن صوتی / دیکته / جمله تکرار (Audio Script):
-            </label>
-            <textarea
-              dir="ltr"
-              rows={2}
-              value={audioScript}
-              onChange={(e) => setAudioScript(e.target.value)}
-              placeholder="Transcript used for TTS audio synthesis or dictation..."
-              className="ltr-box w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">
-                گزینه‌های چهارگزینه‌ای (هر گزینه در یک سطر):
-              </label>
-              <textarea
-                dir="ltr"
-                rows={3}
-                value={optionsStr}
-                onChange={(e) => setOptionsStr(e.target.value)}
-                placeholder="Option A&#10;Option B&#10;Option C&#10;Option D"
-                className="ltr-box w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-slate-500 mb-1">
-                پاسخ صحیح (Correct Answer):
-              </label>
-              <textarea
-                dir="ltr"
-                rows={3}
-                value={correctAnswer}
-                onChange={(e) => setCorrectAnswer(e.target.value)}
-                placeholder="The exact correct word, option text, or sentence..."
-                className="ltr-box w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">
-              پاسخ تشریحی به زبان فارسی (Persian Explanation):
+            <label className="block text-xs font-bold text-text-muted mb-1">
+              نکته آموزشی و راهنمای نمره‌گیری (اختیاری - فارسی):
             </label>
             <textarea
               dir="rtl"
-              rows={3}
+              rows={2}
               value={explanationFa}
               onChange={(e) => setExplanationFa(e.target.value)}
-              placeholder="توضیح فارسی برای نکات گرامری، دایره واژگان یا تله‌های تستی..."
-              className="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
+              placeholder="نکات تلفظی یا استراتژی پاسخ‌دهی به این سوال..."
+              className="w-full p-2.5 rounded-xl border border-card-border bg-surface text-text-main text-xs leading-relaxed"
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">
-              نمونه پاسخ عالی (Band 9 / CLB 10 / C1 Model Answer):
-            </label>
-            <textarea
-              dir="ltr"
-              rows={4}
-              value={sampleAnswer}
-              onChange={(e) => setSampleAnswer(e.target.value)}
-              placeholder="Exemplary model answer for reference..."
-              className="ltr-box w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm"
-            />
-          </div>
+          {/* چک‌باکس پیش‌بینی و دکمه ذخیره */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-card-border">
+            {examType === "pte" ? (
+              <label className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={isPrediction}
+                  onChange={(e) => setIsPrediction(e.target.checked)}
+                  className="rounded w-4 h-4 text-primary"
+                />
+                <span>🔥 سوال پرتکرار پیش‌بینی ماه (Core P)</span>
+              </label>
+            ) : (
+              <div />
+            )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <div>
-              {parseError && (
-                <span className="text-xs text-rose-500">{parseError}</span>
-              )}
-              {saveSuccessMsg && (
-                <span className="text-xs text-emerald-600 font-bold">
-                  {saveSuccessMsg}
-                </span>
-              )}
-            </div>
             <button
               type="button"
               disabled={isSaving}
               onClick={handleSaveQuestion}
-              className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-sm transition disabled:opacity-60 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-2xs transition flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
-              {isSaving ? "⏳ در حال ذخیره سوال..." : "💾 ذخیره در بانک سوالات"}
+              <Save className="w-4 h-4" />
+              <span>
+                {isSaving
+                  ? "در حال ذخیره در دیتابیس..."
+                  : editingId
+                  ? "به‌روزرسانی و ذخیره تغییرات"
+                  : `ذخیره سوال در بانک (${questionNumber})`}
+              </span>
             </button>
           </div>
         </div>
-      )}
+      </div>
 
-      {/* Existing Questions Management & Deletion List */}
-      <section className="ui-card dark:!bg-slate-900 dark:!border-slate-800 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
+      {/* ۳. جدول مدیریت، ویرایش و پیش‌نمایش سوالات موجود در این تسک */}
+      <section className="ui-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
           <div>
-            <h2 className="text-base font-bold">
-              🗂 مدیریت سوالات موجود در این تسک ({scopedQuestions.length})
+            <h2 className="text-sm sm:text-base font-extrabold text-text-main">
+              🗂 بانک سوالات موجود در این تسک ({scopedQuestions.length} سوال)
             </h2>
-            <p className="text-xs text-slate-500">
-              با کلیک روی «حذف»، سوال از جدول{" "}
-              <code className="font-mono">exam_questions</code> در Supabase و
-              بانک محلی برای همیشه حذف می‌شود.
+            <p className="text-xs text-text-muted mt-0.5">
+              برای اصلاح عنوان یا متن هر سوال روی دکمه «ویرایش» کلیک کنید تا در فرم بالا بارگذاری شود.
             </p>
           </div>
-          <input
-            value={manageQuery}
-            onChange={(e) => setManageQuery(e.target.value)}
-            placeholder="جستجو در سوالات این تسک…"
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs"
-          />
+
+          <div className="relative w-full sm:w-64">
+            <Search className="w-3.5 h-3.5 text-text-muted absolute right-3 top-1/2 -translate-y-1/2" />
+            <input
+              value={manageQuery}
+              onChange={(e) => setManageQuery(e.target.value)}
+              placeholder="جستجو در عنوان یا متن سوالات..."
+              className="w-full pr-8 pl-3 py-1.5 rounded-xl border border-card-border bg-surface text-text-main text-xs"
+            />
+          </div>
         </div>
 
         {scopedQuestions.length === 0 ? (
-          <p className="text-xs text-slate-500 py-4 text-center">
-            سوالی در این تسک وجود ندارد.
+          <p className="text-xs text-text-muted py-8 text-center">
+            هنوز سوالی در این تسک ثبت نشده است.
           </p>
         ) : (
-          <ul className="space-y-2 max-h-96 overflow-y-auto pe-1">
-            {scopedQuestions.map((q) => (
-              <li
-                key={q.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40"
-              >
-                <Link
-                  href={`/practice/${q.exam_type}/${q.skill}/${encodeURIComponent(q.id)}`}
-                  className="ltr-box flex items-center gap-2.5 min-w-0 flex-1 hover:text-indigo-600 transition"
-                >
-                  <span className="px-2 py-0.5 rounded-md bg-slate-900 text-white text-xs font-mono shrink-0">
-                    {q.question_number}
-                  </span>
-                  <span className="text-sm font-semibold truncate">
-                    {q.title}
-                  </span>
-                  {(q.exam_type === "pte" || (q.exam_type as string) === "pte-core") && q.is_prediction && (
-                    <span className="px-2 py-0.5 rounded-md bg-orange-50 text-orange-600 text-[11px] font-semibold border border-orange-100 shrink-0">
-                      🔥 Core P
-                    </span>
-                  )}
-                </Link>
+          <div className="divide-y divide-card-border border border-card-border rounded-xl overflow-hidden">
+            {scopedQuestions.map((q, idx) => {
+              const bodyPreview =
+                q.content?.passage_text ||
+                q.content?.prompt_text ||
+                q.content?.audio_script ||
+                "";
+              const practiceUrl = getPracticeHref(
+                q.exam_type,
+                q.skill,
+                taskCode,
+                idx
+              );
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <Link
-                    href={`/practice/${q.exam_type}/${q.skill}/${encodeURIComponent(q.id)}`}
-                    className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              return (
+                <div
+                  key={q.id}
+                  className={`p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
+                    editingId === q.id
+                      ? "bg-primary/10"
+                      : "bg-card hover:bg-surface/50"
+                  }`}
+                >
+                  <div
+                    dir="ltr"
+                    className="min-w-0 flex-1 space-y-1 text-left font-en"
                   >
-                    مشاهده
-                  </Link>
-                  <button
-                    type="button"
-                    disabled={deletingId === q.id}
-                    onClick={() => handleDeleteQuestion(q.id, q.title)}
-                    className="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                  >
-                    {deletingId === q.id ? "…" : "🗑 حذف"}
-                  </button>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="px-2 py-0.5 rounded bg-surface border border-card-border text-primary text-xs font-mono font-bold">
+                        {q.question_number || `#${idx + 1}`}
+                      </span>
+                      <span className="text-sm font-bold text-text-main truncate">
+                        {q.title}
+                      </span>
+                      <span className="text-[11px] px-2 py-0.5 rounded bg-surface text-text-muted border border-card-border">
+                        {q.difficulty}
+                      </span>
+                      {q.is_prediction && (
+                        <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold border border-amber-500/25">
+                          🔥 Core P
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-text-muted line-clamp-1">
+                      {bodyPreview || "⚠️ بدون متن (نیاز به ویرایش)"}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                    <button
+                      type="button"
+                      onClick={() => handleLoadForEdit(q)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-card-border bg-surface hover:border-primary text-text-main text-xs font-bold transition cursor-pointer"
+                    >
+                      <Edit3 className="w-3.5 h-3.5 text-primary" />
+                      <span>ویرایش</span>
+                    </button>
+
+                    <Link
+                      href={practiceUrl}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-card-border bg-card hover:bg-surface text-text-main text-xs font-bold transition"
+                    >
+                      <span>تمرین</span>
+                      <ExternalLink className="w-3 h-3 text-text-muted" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      disabled={deletingId === q.id}
+                      onClick={() => handleDeleteQuestion(q.id, q.title)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-400 text-xs font-bold transition cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>{deletingId === q.id ? "..." : "حذف"}</span>
+                    </button>
+                  </div>
                 </div>
-              </li>
-            ))}
-          </ul>
+              );
+            })}
+          </div>
         )}
       </section>
     </div>
@@ -751,8 +1043,14 @@ function ImporterInner() {
 export default function QuestionImporterPage() {
   return (
     <AdminLayout activeTab="import">
-      <Suspense fallback={<div className="p-8 text-sm text-slate-500">…</div>}>
-        <ImporterInner />
+      <Suspense
+        fallback={
+          <div className="p-8 text-sm text-text-muted text-center">
+            در حال بارگذاری استودیو سوالات...
+          </div>
+        }
+      >
+        <ImporterStudioInner />
       </Suspense>
     </AdminLayout>
   );

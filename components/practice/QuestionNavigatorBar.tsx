@@ -121,11 +121,12 @@ export default function QuestionNavigatorBar({
           <span className="font-bold text-[var(--text-main)]" dir="rtl">
             تمرین ۱ از ۱
           </span>
-          {questionNumber && (
-            <span className="px-2 py-0.5 rounded bg-[var(--theme-surface)] text-[var(--text-muted)] border border-[var(--card-border)] font-mono text-[11px]">
-              {questionNumber}
-            </span>
-          )}
+          {questionNumber &&
+            /^\d{1,6}$/.test(String(questionNumber).replace(/^#+/, "").trim()) && (
+              <span className="px-2 py-0.5 rounded bg-[var(--theme-surface)] text-[var(--text-muted)] border border-[var(--card-border)] font-mono text-[11px]">
+                #{String(questionNumber).replace(/^#+/, "").trim()}
+              </span>
+            )}
         </div>
         <div className="flex items-center gap-2">
           {diffLabel && (

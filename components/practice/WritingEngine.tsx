@@ -9,6 +9,7 @@ import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
+import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import GhostWritingEditor from "@/components/practice/GhostWritingEditor";
 import {
   CARD,
@@ -128,6 +129,15 @@ export default function WritingEngine({
       setEvaluation(data as WritingEvaluationResponse);
       if (q?.id) {
         markQuestionAsSolved(q.id);
+        recordLocalQuestionAttempt({
+          questionId: q.id,
+          score: (data as any)?.overall_score ?? null,
+          benchmarkLevel:
+            (data as any)?.estimated_benchmark ??
+            (data as any)?.benchmark_level ??
+            null,
+          exam: q.exam_type === "pte" ? "pte-core" : q.exam_type || "pte-core",
+        });
         if (typeof window !== "undefined") {
           window.dispatchEvent(
             new CustomEvent("practice-submission-created", {

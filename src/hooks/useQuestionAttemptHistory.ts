@@ -7,6 +7,7 @@ import type { ExamQuestion } from "@/lib/questionsRepo";
 import {
   type QuestionAttemptStats,
   getTaskQuestionsAttemptStats,
+  getLocalQuestionStatsMap,
 } from "@/lib/submissionsRepo";
 
 export function useQuestionAttemptHistory(
@@ -77,26 +78,58 @@ export function useQuestionAttemptHistory(
       setStatsMap(result);
     } catch (err) {
       console.warn("[useQuestionAttemptHistory] Failed to load history:", err);
-      // Fallback: build stats from local solved set
+      // Fallback: build stats from local stats map + solved set
       const solvedSet = getSolvedQuestionIds();
+      const localMap = getLocalQuestionStatsMap();
       const fallbackMap: Record<string, QuestionAttemptStats> = {};
       questions.forEach((q) => {
+        const localStat = localMap[q.id];
         const isSolved = solvedSet.has(q.id);
-        fallbackMap[q.id] = {
-          attempts_count: isSolved ? 1 : 0,
-          best_score: null,
-          latest_score: null,
-          benchmark_level: null,
-          status: isSolved ? "completed" : "new",
-          needs_improvement: false,
-          last_attempted_at: null,
-        };
+        if (localStat && localStat.attempts_count > 0) {
+          fallbackMap[q.id] = { ...localStat };
+        } else {
+          fallbackMap[q.id] = {
+            attempts_count: isSolved ? 1 : 0,
+            best_score: null,
+            latest_score: null,
+            benchmark_level: null,
+            status: isSolved ? "completed" : "new",
+            needs_improvement: false,
+            last_attempted_at: null,
+          };
+        }
       });
       setStatsMap(fallbackMap);
     } finally {
       setIsLoading(false);
     }
   }, [exam, skill, questions, questionIdsKey]);
+
+  const resetStatsMap = useCallback(
+    (questionIds?: string[]) => {
+      if (!questionIds || questionIds.length === 0) {
+        setStatsMap({});
+        return;
+      }
+      const idSet = new Set(questionIds);
+      setStatsMap((prev) => {
+        const next = { ...prev };
+        idSet.forEach((id) => {
+          next[id] = {
+            attempts_count: 0,
+            best_score: null,
+            latest_score: null,
+            benchmark_level: null,
+            status: "new",
+            needs_improvement: false,
+            last_attempted_at: null,
+          };
+        });
+        return next;
+      });
+    },
+    []
+  );
 
   useEffect(() => {
     fetchHistory();
@@ -106,12 +139,14 @@ export function useQuestionAttemptHistory(
     };
 
     if (typeof window !== "undefined") {
+      window.addEventListener("question_stats_updated", handleUpdate);
       window.addEventListener("practice-submission-created", handleUpdate);
       window.addEventListener("storage", handleUpdate);
     }
 
     return () => {
       if (typeof window !== "undefined") {
+        window.removeEventListener("question_stats_updated", handleUpdate);
         window.removeEventListener("practice-submission-created", handleUpdate);
         window.removeEventListener("storage", handleUpdate);
       }
@@ -120,6 +155,8 @@ export function useQuestionAttemptHistory(
 
   return {
     statsMap,
+    setStatsMap,
+    resetStatsMap,
     isLoading,
     refreshHistory: fetchHistory,
   };
