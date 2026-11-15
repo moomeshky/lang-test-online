@@ -18,7 +18,11 @@ export type PteModuleSlug =
   | "mcs-reading"
   // Listening
   | "summarize-spoken-text"
+  | "mcm-listening"
   | "listening-fill-blanks"
+  | "mcs-listening"
+  | "select-missing-word"
+  | "highlight-incorrect-words"
   | "write-from-dictation";
 
 export interface PteModuleMeta {
@@ -124,6 +128,8 @@ export interface PteQuestionItem {
   // Listening: listening-fill-blanks
   // Transcript with tokens like {{1}}, {{2}}, {{3}}, {{4}}
   listeningBlanks?: PteListeningBlankItem[];
+  // Listening: highlight-incorrect-words
+  hiwWrongWords?: string[];
   isAiGenerated?: boolean;
 }
 
@@ -413,6 +419,26 @@ export const PTE_MODULES_META: PteModuleMeta[] = [
     ],
   },
   {
+    slug: "mcm-listening",
+    abbr: "MCM-L",
+    skill: "listening",
+    codeBadge: "MCM-L • Multiple Answers",
+    priorityBadge: "⚠️ Negative Marking",
+    integratedBoostBadge: "Boosts: Listening Only",
+    stars: 2,
+    title: "Multiple Choice, Multiple Answers (Listening)",
+    faTitle: "چهارگزینه‌ای چندپاسخی شنیداری (MCM-L — Multiple Answers)",
+    shortDesc:
+      "Listen to the audio recording and select ALL correct options (negative marking applies).",
+    faDesc:
+      "گوش دادن به فایل صوتی و انتخاب بیش از یک گزینه صحیح (دارای نمره منفی برای انتخاب غلط).",
+    timeGuide: "Select 2+ Options • Audio Once",
+    scoringCriteriaFa: [
+      "قانون نمره منفی: هر گزینه درست +۱ و هر گزینه غلط -۱ امتیاز دارد (حداقل نمره ۰).",
+      "فقط گزینه‌ای را انتخاب کنید که ۱۰۰٪ از شنیدن معادل آن در فایل صوتی مطمئن هستید.",
+    ],
+  },
+  {
     slug: "listening-fill-blanks",
     abbr: "FIB-L",
     skill: "listening",
@@ -430,6 +456,66 @@ export const PTE_MODULES_META: PteModuleMeta[] = [
     scoringCriteriaFa: [
       "توجه به -s جمع و -ed گذشته: پس از اتمام فایل صوتی، گرامر جمله را چک کنید تا مطمئن شوید کلمه مفرد/جمع یا گذشته است.",
       "املای دقیق (Spelling): حتی یک حرف جابجا باعث از دست رفتن نمره آن جای خالی می‌شود.",
+    ],
+  },
+  {
+    slug: "mcs-listening",
+    abbr: "MCS-L",
+    skill: "listening",
+    codeBadge: "MCS-L • Single Answer",
+    priorityBadge: "⚡ Fast 45s Task",
+    integratedBoostBadge: "Boosts: Listening Only",
+    stars: 2,
+    title: "Multiple Choice, Single Answer (Listening)",
+    faTitle: "چهارگزینه‌ای تک‌پاسخی شنیداری (MCS-L — Single Answer)",
+    shortDesc:
+      "Listen to a short audio clip and choose the single best answer to the prompt.",
+    faDesc:
+      "گوش دادن به فایل صوتی کوتاه و انتخاب تنها یک گزینه صحیح (بدون نمره منفی).",
+    timeGuide: "1 Correct Option • Fast Pick",
+    scoringCriteriaFa: [
+      "بدون نمره منفی: حتی اگر شک دارید حتماً یک گزینه را انتخاب کنید و سریع به سوال بعد بروید تا زمان برای WFD بماند.",
+      "تمرکز بر هدف اصلی گوینده یا علت رویداد مطرح‌شده در صوت.",
+    ],
+  },
+  {
+    slug: "select-missing-word",
+    abbr: "SMW",
+    skill: "listening",
+    codeBadge: "SMW • Beep Completion",
+    priorityBadge: "⚡ Fast 45s Task",
+    integratedBoostBadge: "Boosts: Listening Only",
+    stars: 2,
+    title: "Select Missing Word",
+    faTitle: "انتخاب کلمه/عبارت جایگزین بوق (SMW — Select Missing Word)",
+    shortDesc:
+      "The final word or phrase of the audio is replaced by a beep. Select the option that logically completes it.",
+    faDesc:
+      "کلمه یا عبارت پایانی فایل صوتی با صدای بوق جایگزین شده است؛ گزینه‌ای که از نظر معنایی و گرامری جمله را کامل می‌کند انتخاب نمایید.",
+    timeGuide: "End Beep • 1 Correct Option",
+    scoringCriteriaFa: [
+      "توجه ویژه به جمله آخر و کلمات ربط قبل از بوق (مثلاً however، therefore، instead of).",
+      "بدون نمره منفی: بلافاصله پس از بوق گزینه مناسب را انتخاب و تایید کنید.",
+    ],
+  },
+  {
+    slug: "highlight-incorrect-words",
+    abbr: "HIW",
+    skill: "listening",
+    codeBadge: "HIW • Listening & Reading",
+    priorityBadge: "🔥 High Priority (Negative Marking)",
+    integratedBoostBadge: "Boosts: Listening + Reading",
+    stars: 4,
+    title: "Highlight Incorrect Words",
+    faTitle: "یافتن کلمات مغایر با فایل صوتی (HIW — Highlight Incorrect Words)",
+    shortDesc:
+      "Follow the transcript while listening to the audio and click on words that differ from what the speaker says.",
+    faDesc:
+      "حرکت دادن نشانگر ماوس روی کلمات متن هم‌زمان با پخش صدا و کلیک روی ۴ تا ۶ کلمه‌ای که گوینده متفاوت از متن می‌خواند.",
+    timeGuide: "Live Tracking • +1 / -1 Scoring",
+    scoringCriteriaFa: [
+      "قانون نمره منفی: هر کلمه مغایر که درست هایلایت شود +۱ و هر کلمه سالم که به اشتباه کلیک شود -۱ نمره دارد (حداقل ۰).",
+      "پیش از شروع صدا، در ۱۰ ثانیه آمادگی چشم خود را روی اسامی، افعال و صفت‌های متن ببرید و هم‌زمان با صدای گوینده خط به خط جلو بروید.",
     ],
   },
   {
@@ -957,7 +1043,7 @@ export const PTE_CORE_QUESTIONS_BANK: PteQuestionItem[] = [
       "Propose two practical new initiatives for this year's budget.",
     ],
     modelAnswer:
-      "Dear Ms. Alvarez,\n\nI am writing to share my suggestions for the upcoming Employee Wellness Program. First, I would like to thank your department for organizing last autumn's mindfulness workshops, which helped our team manage project stress effectively.\n\nHowever, because most staff members now spend over सात hours a day seated at computer monitors, many colleagues are experiencing chronic back strain and eye fatigue.\n\nTo address this issue within this year's budget, I recommend offering subsidized ergonomic standing-desk converters and partnering with a local fitness studio to host twice-weekly lunchtime stretching classes.\n\nThank you for valuing employee well-being.\n\nSincerely,\nAlex Morgan",
+      "Dear Ms. Alvarez,\n\nI am writing to share my suggestions for the upcoming Employee Wellness Program. First, I would like to thank your department for organizing last autumn's mindfulness workshops, which helped our team manage project stress effectively.\n\nHowever, because most staff members now spend over seven hours a day seated at computer monitors, many colleagues are experiencing chronic back strain and eye fatigue.\n\nTo address this issue within this year's budget, I recommend offering subsidized ergonomic standing-desk converters and partnering with a local fitness studio to host twice-weekly lunchtime stretching classes.\n\nThank you for valuing employee well-being.\n\nSincerely,\nAlex Morgan",
     scoringNotesFa:
       "تعداد کلمات نمونه استاندارد: ۱۰۳ کلمه (دقیقاً در بازه ۸۰ تا ۱۲۰ کلمه). هر بولت‌پوینت در یک پاراگراف کوتاه و شفاف پوشش داده شده است.",
   },
@@ -1230,7 +1316,7 @@ export const PTE_CORE_QUESTIONS_BANK: PteQuestionItem[] = [
       },
       {
         blankNumber: 4,
-        options: ["filtering out", "Giving up", "calling off", "turning down"],
+        options: ["filtering out", "giving up", "calling off", "turning down"],
         correctIdx: 0,
         explanationEn:
           "Bioswales 'filter out' heavy metals before water reaches local rivers.",
@@ -1450,7 +1536,7 @@ export const PTE_CORE_QUESTIONS_BANK: PteQuestionItem[] = [
     moduleSlug: "reorder-paragraphs",
     skill: "reading",
     title: "Evolution of Contactless Transit Fare Systems",
-    faTitle: "مرتب‌سازی مراحل گذار از بلیت کاغذی مترو به پرداخت без‌تماس بانکی",
+    faTitle: "مرتب‌سازی مراحل گذار از بلیت کاغذی مترو به پرداخت بی‌تماس بانکی",
     levelBadge: "CLB 9+",
     recordOrWorkSeconds: 150,
     reorderItems: [
@@ -1471,7 +1557,7 @@ export const PTE_CORE_QUESTIONS_BANK: PteQuestionItem[] = [
       },
       {
         id: "ro1-s2",
-        text: "Although reloadable plastic smart-cards improved boarding speed in the 2000s, Occasional visitors still found it frustrating to buy a dedicated card for a single trip.",
+        text: "Although reloadable plastic smart-cards improved boarding speed in the 2000s, occasional visitors still found it frustrating to buy a dedicated card for a single trip.",
         correctPosition: 1,
       },
     ],
@@ -2295,6 +2381,281 @@ export const PTE_CORE_QUESTIONS_BANK: PteQuestionItem[] = [
     ],
     scoringNotesFa:
       "گزینه ۲ صحیح است: تیم‌های مستقر در مناطق زمانی مختلف می‌توانند بدون قطع کردن تمرکز کاری همکاران، گزارش پیشرفت را ببینند.",
+  },
+
+  // =========================================================================
+  // 16. LISTENING — MULTIPLE CHOICE, MULTIPLE ANSWERS (MCM-L)
+  // =========================================================================
+  {
+    id: "pte-mcml-1",
+    moduleSlug: "mcm-listening",
+    skill: "listening",
+    title: "Municipal Composting & Waste Diversion Update",
+    faTitle: "تغییرات جدید برنامه بازیافت و کمپوست شهری",
+    levelBadge: "CLB 9",
+    recordOrWorkSeconds: 90,
+    readAloudOrAudioText:
+      "Starting next month, the municipal waste department will distribute locking green bins to all residential households in order to prevent wildlife from scattering organic waste. In addition, collection trucks will switch from bi-weekly to weekly pickup for organic bins throughout the summer months. Residents are reminded that plastic liner bags are no longer permitted inside the green bins; only certified compostable paper liners or loose food scraps will be accepted.",
+    mcqQuestionPrompt:
+      "According to the speaker, which of the following changes are being introduced to the municipal organic waste program? (Select more than one response.)",
+    mcqChoices: [
+      {
+        id: "mcml1-a",
+        text: "Households will receive animal-resistant locking green bins.",
+        isCorrect: true,
+      },
+      {
+        id: "mcml1-b",
+        text: "Organic waste collection will occur every week during the summer.",
+        isCorrect: true,
+      },
+      {
+        id: "mcml1-c",
+        text: "Residents must pay an extra monthly fee for glass recycling.",
+        isCorrect: false,
+      },
+      {
+        id: "mcml1-d",
+        text: "Standard plastic bags are banned from being used inside the green bins.",
+        isCorrect: true,
+      },
+      {
+        id: "mcml1-e",
+        text: "Pickup services will be suspended completely on statutory holidays.",
+        isCorrect: false,
+      },
+    ],
+    scoringNotesFa:
+      "گزینه‌های ۱، ۲ و ۴ صحیح هستند: توزیع سطل‌های قفل‌دار ضدحیوانات، جمع‌آوری هفتگی در تابستان و ممنوعیت کیسه‌های پلاستیکی معمولی در سطل سبز.",
+  },
+  {
+    id: "pte-mcml-2",
+    moduleSlug: "mcm-listening",
+    skill: "listening",
+    title: "Workplace Ergonomics & Preventive Health Seminar",
+    faTitle: "سمینار ارگونومی محیط کار و سلامت ستون فقرات",
+    levelBadge: "CLB 9",
+    recordOrWorkSeconds: 90,
+    readAloudOrAudioText:
+      "During today's occupational health briefing, our physiotherapist emphasized that simply purchasing an expensive ergonomic chair is not enough to prevent lower back strain. Office staff should position the top of their computer monitor at eye level and take a brief two-minute standing or stretching break every forty-five minutes. Furthermore, using an external keyboard when working on a laptop prevents neck flexion.",
+    mcqQuestionPrompt:
+      "Which recommendations did the physiotherapist make to prevent workplace musculoskeletal strain? (Select all that apply.)",
+    mcqChoices: [
+      {
+        id: "mcml2-a",
+        text: "Aligning the top edge of the monitor with eye level.",
+        isCorrect: true,
+      },
+      {
+        id: "mcml2-b",
+        text: "Taking short standing or stretching breaks every 45 minutes.",
+        isCorrect: true,
+      },
+      {
+        id: "mcml2-c",
+        text: "Working exclusively from a standing desk for eight hours straight.",
+        isCorrect: false,
+      },
+      {
+        id: "mcml2-d",
+        text: "Connecting an external keyboard when using a laptop.",
+        isCorrect: true,
+      },
+    ],
+    scoringNotesFa:
+      "گزینه‌های ۱، ۲ و ۴ صحیح هستند: تنظیم بالای مانیتور هم‌سطح چشم، استراحت کوتاه هر ۴۵ دقیقه و استفاده از کیبورد مجزا هنگام کار با لپ‌تاپ.",
+  },
+
+  // =========================================================================
+  // 17. LISTENING — MULTIPLE CHOICE, SINGLE ANSWER (MCS-L)
+  // =========================================================================
+  {
+    id: "pte-mcsl-1",
+    moduleSlug: "mcs-listening",
+    skill: "listening",
+    title: "Regional Train Delay Announcement",
+    faTitle: "اطلاعیه علت تاخیر قطار حومه شهری",
+    levelBadge: "CLB 8",
+    recordOrWorkSeconds: 60,
+    readAloudOrAudioText:
+      "Attention passengers on Platform 4: the 8:15 Lakeshore West express train is currently delayed by approximately twenty minutes. While overnight track maintenance was completed on schedule, a signal power outage near Oakville Station requires trains to reduce speed through that corridor. Shuttle buses are not needed as technicians are already restoring power.",
+    mcqQuestionPrompt:
+      "What is the immediate cause of the train delay mentioned in the announcement?",
+    mcqChoices: [
+      {
+        id: "mcsl1-a",
+        text: "Unfinished overnight railway track repairs.",
+        isCorrect: false,
+      },
+      {
+        id: "mcsl1-b",
+        text: "An electrical signal failure near Oakville Station.",
+        isCorrect: true,
+      },
+      {
+        id: "mcsl1-c",
+        text: "A shortage of replacement shuttle bus drivers.",
+        isCorrect: false,
+      },
+      {
+        id: "mcsl1-d",
+        text: "Severe winter weather blocking Platform 4.",
+        isCorrect: false,
+      },
+    ],
+    scoringNotesFa:
+      "گزینه ۲ صحیح است: تعمیرات شبانه به موقع تمام شده اما قطعی برق سیگنال نزدیک ایستگاه Oakville باعث کاهش سرعت قطارها شده است.",
+  },
+  {
+    id: "pte-mcsl-2",
+    moduleSlug: "mcs-listening",
+    skill: "listening",
+    title: "Small Business Inventory Software Upgrade",
+    faTitle: "دلیل اصلی ارتقای نرم‌افزار انبارداری فروشگاه",
+    levelBadge: "CLB 9",
+    recordOrWorkSeconds: 60,
+    readAloudOrAudioText:
+      "We decided to migrate our pharmacy's inventory system to a cloud-based platform this quarter. Although the old desktop software was inexpensive to maintain, it only updated stock counts at midnight, which meant our sales staff frequently promised customers items that had already sold out earlier in the afternoon.",
+    mcqQuestionPrompt:
+      "Why did the pharmacy decide to replace its previous inventory software?",
+    mcqChoices: [
+      {
+        id: "mcsl2-a",
+        text: "The old software had become too expensive to license.",
+        isCorrect: false,
+      },
+      {
+        id: "mcsl2-b",
+        text: "It failed to provide real-time stock updates during business hours.",
+        isCorrect: true,
+      },
+      {
+        id: "mcsl2-c",
+        text: "Pharmacists wanted to stop selling over-the-counter products.",
+        isCorrect: false,
+      },
+      {
+        id: "mcsl2-d",
+        text: "The cloud platform required zero staff training.",
+        isCorrect: false,
+      },
+    ],
+    scoringNotesFa:
+      "گزینه ۲ صحیح است: نرم‌افزار قبلی موجودی انبار را فقط نیمه‌شب به‌روز می‌کرد و در طول روز اطلاعات لحظه‌ای به کارکنان نمی‌داد.",
+  },
+
+  // =========================================================================
+  // 18. LISTENING — SELECT MISSING WORD (SMW)
+  // =========================================================================
+  {
+    id: "pte-smw-1",
+    moduleSlug: "select-missing-word",
+    skill: "listening",
+    title: "Customer Subscription Renewal Policy",
+    faTitle: "تکمیل جمله پایانی درباره سیاست تمدید اشتراک",
+    levelBadge: "CLB 8",
+    recordOrWorkSeconds: 45,
+    readAloudOrAudioText:
+      "Many software companies offer a thirty-day free trial to attract new users, hoping they will continue paying once the promotional period ends. However, consumer protection regulations in several provinces now require businesses to send an explicit email reminder at least seven days before charging a customer's credit card, giving subscribers a fair opportunity to [BEEP]",
+    mcqQuestionPrompt:
+      "Listen to the recording. The last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
+    mcqChoices: [
+      {
+        id: "smw1-a",
+        text: "cancel their membership",
+        isCorrect: true,
+      },
+      {
+        id: "smw1-b",
+        text: "pay a double penalty",
+        isCorrect: false,
+      },
+      {
+        id: "smw1-c",
+        text: "delete their email account",
+        isCorrect: false,
+      },
+      {
+        id: "smw1-d",
+        text: "hire a software engineer",
+        isCorrect: false,
+      },
+    ],
+    scoringNotesFa:
+      "گزینه ۱ (cancel their membership) صحیح است: ارسال ایمیل یادآوری ۷ روز قبل از کسر وجه به مشتری فرصت منصفانه‌ای برای لغو اشتراک می‌دهد.",
+  },
+  {
+    id: "pte-smw-2",
+    moduleSlug: "select-missing-word",
+    skill: "listening",
+    title: "Indoor Air Quality in Winter Offices",
+    faTitle: "تکمیل جمله پایانی درباره تهویه هوای دفاتر کاری در زمستان",
+    levelBadge: "CLB 9",
+    recordOrWorkSeconds: 45,
+    readAloudOrAudioText:
+      "During harsh Canadian winters, commercial buildings are tightly sealed to conserve heat and minimize utility bills. While this insulation keeps indoor temperatures comfortable, insufficient fresh air circulation can cause carbon dioxide levels to rise by mid-afternoon, leaving employees feeling [BEEP]",
+    mcqQuestionPrompt:
+      "Listen to the recording. The last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
+    mcqChoices: [
+      {
+        id: "smw2-a",
+        text: "drowsy and unfocused",
+        isCorrect: true,
+      },
+      {
+        id: "smw2-b",
+        text: "energized and alert",
+        isCorrect: false,
+      },
+      {
+        id: "smw2-c",
+        text: "freezing cold outdoors",
+        isCorrect: false,
+      },
+      {
+        id: "smw2-d",
+        text: "wealthy and promoted",
+        isCorrect: false,
+      },
+    ],
+    scoringNotesFa:
+      "گزینه ۱ (drowsy and unfocused) صحیح است: افزایش دی‌اکسید کربن در بعدازظهر باعث خواب‌آلودگی و کاهش تمرکز کارکنان می‌شود.",
+  },
+
+  // =========================================================================
+  // 19. LISTENING — HIGHLIGHT INCORRECT WORDS (HIW)
+  // =========================================================================
+  {
+    id: "pte-hiw-1",
+    moduleSlug: "highlight-incorrect-words",
+    skill: "listening",
+    title: "Community Library Digital Archive Expansion",
+    faTitle: "تشخیص ۵ کلمه مغایر در متن دیجیتالی‌سازی کتابخانه عمومی",
+    levelBadge: "CLB 9+",
+    recordOrWorkSeconds: 75,
+    readAloudOrAudioText:
+      "Our municipal library system has launched an ambitious project to digitize historical newspapers and local photographs from the nineteenth century. Volunteers carefully scan fragile pages using high-resolution optical equipment so that students and historians can search the collection remotely without damaging the original paper documents.",
+    passageText:
+      "Our municipal library system has launched an optional project to digitize historical newspapers and local paintings from the nineteenth century. Volunteers carefully scan fragile pages using high-resolution medical equipment so that students and tourists can search the collection remotely without destroying the original paper documents.",
+    hiwWrongWords: ["optional", "paintings", "medical", "tourists", "destroying"],
+    scoringNotesFa:
+      "۵ کلمه مغایر در متن مکتوب (که باید روی آن‌ها کلیک کنید): ۱. optional (در صوت: ambitious) ۲. paintings (در صوت: photographs) ۳. medical (در صوت: optical) ۴. tourists (در صوت: historians) ۵. destroying (در صوت: damaging).",
+  },
+  {
+    id: "pte-hiw-2",
+    moduleSlug: "highlight-incorrect-words",
+    skill: "listening",
+    title: "Workplace Fire Drill & Emergency Assembly Protocol",
+    faTitle: "تشخیص ۵ کلمه مغایر در دستورالعمل مانور ایمنی ساختمان",
+    levelBadge: "CLB 9",
+    recordOrWorkSeconds: 75,
+    readAloudOrAudioText:
+      "Please be advised that building management will conduct a mandatory fire alarm inspection this Thursday afternoon at two o'clock. When the siren sounds, all employees must leave their workstations immediately, use the nearest emergency stairwell, and gather at the designated parking lot across the street until the safety warden grants permission to return.",
+    passageText:
+      "Please be advised that building management will conduct a voluntary fire alarm inspection this Thursday morning at two o'clock. When the siren sounds, all employees must lock their workstations immediately, use the nearest emergency elevator, and gather at the designated parking lot across the street until the safety director grants permission to return.",
+    hiwWrongWords: ["voluntary", "morning", "lock", "elevator", "director"],
+    scoringNotesFa:
+      "۵ کلمه مغایر در متن مکتوب: ۱. voluntary (در صوت: mandatory) ۲. morning (در صوت: afternoon) ۳. lock (در صوت: leave) ۴. elevator (در صوت: stairwell) ۵. director (در صوت: warden).",
   },
 ];
 

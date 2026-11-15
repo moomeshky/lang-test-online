@@ -2,6 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import type { ExamQuestion, McqItem } from "@/lib/questionsRepo";
+import { markQuestionAsSolved } from "@/lib/solvedQuestions";
+import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { CARD, TtsButton, langFor } from "./shared";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
@@ -9,6 +11,18 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"];
 function toArray(v: string | string[] | undefined): string[] {
   if (v === undefined) return [];
   return Array.isArray(v) ? v : [v];
+}
+
+function scoreMcqItem(want: string[], selected: string[]) {
+  const multi = want.length > 1;
+  if (!multi) {
+    const ok = selected.length === 1 && want.includes(selected[0]);
+    return { earned: ok ? 1 : 0, max: 1, rightHits: ok ? 1 : 0, wrongHits: ok ? 0 : selected.length };
+  }
+  const rightHits = selected.filter((s) => want.includes(s)).length;
+  const wrongHits = selected.filter((s) => !want.includes(s)).length;
+  const earned = Math.max(0, rightHits - wrongHits);
+  return { earned, max: want.length, rightHits, wrongHits };
 }
 
 export default function McqEngine({
@@ -36,6 +50,9 @@ export default function McqEngine({
     return [];
   }, [c]);
 
+  const isSimulator = mode === "simulator";
+  const isSmw = q.task_code === "smw";
+
   const [picked, setPicked] = useState<Record<number, string[]>>({});
   const [locked, setLocked] = useState<Record<number, boolean>>({});
   const [showScript, setShowScript] = useState(false);
@@ -44,7 +61,7 @@ export default function McqEngine({
     setPicked({});
     setLocked({});
     setShowScript(false);
-  }, [q.id]);
+  }, [q.id, mode]);
 
   if (items.length === 0) {
     return (
@@ -56,12 +73,40 @@ export default function McqEngine({
     );
   }
 
+  const recordIfAllLocked = (
+    nextLocked: Record<number, boolean>,
+    nextPicked: Record<number, string[]>
+  ) => {
+    const allDone = items.every((_, idx) => Boolean(nextLocked[idx]));
+    if (!allDone) return;
+    let totalEarned = 0;
+    let totalMax = 0;
+    items.forEach((it, idx) => {
+      const s = scoreMcqItem(toArray(it.correct_answer), nextPicked[idx] ?? []);
+      totalEarned += s.earned;
+      totalMax += s.max;
+    });
+    markQuestionAsSolved(q.id);
+    const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+    const scaled90 = Math.max(10, Math.round(10 + (pct / 100) * 80));
+    const clb =
+      pct >= 90 ? "CLB 10" : pct >= 80 ? "CLB 9" : pct >= 65 ? "CLB 8" : pct >= 50 ? "CLB 7" : "CLB 6";
+    recordLocalQuestionAttempt({
+      questionId: q.id,
+      score: scaled90,
+      benchmarkLevel: clb,
+      exam: q.exam_type,
+    });
+  };
+
   const answered = items.filter((_, i) => locked[i]).length;
-  const right = items.filter((it, i) => {
-    if (!locked[i]) return false;
-    const want = toArray(it.correct_answer).slice().sort().join("|");
-    return (picked[i] ?? []).slice().sort().join("|") === want;
-  }).length;
+  let totalEarnedPoints = 0;
+  let totalMaxPoints = 0;
+  items.forEach((it, i) => {
+    const s = scoreMcqItem(toArray(it.correct_answer), picked[i] ?? []);
+    totalMaxPoints += s.max;
+    if (locked[i]) totalEarnedPoints += s.earned;
+  });
 
   const choose = (qi: number, opt: string, multi: boolean) => {
     if (locked[qi]) return;
@@ -74,27 +119,56 @@ export default function McqEngine({
         };
       });
     } else {
-      setPicked((p) => ({ ...p, [qi]: [opt] }));
-      setLocked((l) => ({ ...l, [qi]: true }));
+      const nextPicked = { ...picked, [qi]: [opt] };
+      const nextLocked = { ...locked, [qi]: true };
+      setPicked(nextPicked);
+      setLocked(nextLocked);
+      recordIfAllLocked(nextLocked, nextPicked);
     }
   };
 
-  const hasSource = Boolean(c.passage_text || c.document_2 || c.audio_script);
+  const imageUrl = c.image_url || q.metadata?.image_url;
+  const hasSource = Boolean(c.passage_text || c.document_2 || c.audio_script || imageUrl);
 
   return (
     <div className={`grid grid-cols-1 ${hasSource ? "lg:grid-cols-2" : ""} gap-5 items-start`}>
       {hasSource && (
         <div className={`${CARD} ltr-box space-y-4 lg:sticky lg:top-20 max-h-[75vh] overflow-y-auto`}>
+          {imageUrl && (
+            <div className="w-full flex flex-col items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 p-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imageUrl}
+                alt={q.title || "Question Visual"}
+                className="max-h-[420px] w-auto object-contain rounded-lg"
+              />
+            </div>
+          )}
           {c.audio_script && (
             <div dir="rtl" className="space-y-3">
-              <TtsButton text={c.audio_script} lang={lang} label="🔊 پخش فایل شنیداری" />
-              {mode !== "simulator" && (
+              <TtsButton
+                text={c.audio_script}
+                lang={lang}
+                singlePlay={isSimulator}
+                hideSpeed={isSimulator}
+                playBeepAtEnd={isSmw}
+                label={
+                  isSimulator
+                    ? isSmw
+                      ? "🔊 Play Official Recording (Ends with BEEP · Plays Once)"
+                      : "🔊 Play Official Audio (Plays Once)"
+                    : isSmw
+                      ? "🔊 پخش فایل صوتی (همراه با صدای بوق پایانی)"
+                      : "🔊 پخش فایل شنیداری"
+                }
+              />
+              {(!isSimulator || answered === items.length) && (
                 <button
                   type="button"
                   onClick={() => setShowScript((p) => !p)}
                   className="text-xs text-[var(--theme-primary)] font-medium cursor-pointer"
                 >
-                  {showScript ? "پنهان کردن متن" : "نمایش متن (Transcript)"}
+                  {showScript ? "پنهان کردن متن" : "👁️ نمایش متن فایل صوتی (Transcript)"}
                 </button>
               )}
             </div>
@@ -130,7 +204,10 @@ export default function McqEngine({
                 </p>
               )}
               {multi && !isLocked && (
-                <p className="text-xs text-slate-500">چند پاسخ درست انتخاب کنید.</p>
+                <p className="text-xs text-slate-500">
+                  چند پاسخ درست انتخاب کنید.{" "}
+                  <strong>(نمره‌دهی رسمی Pearson: هر انتخاب درست ۱+ و هر انتخاب غلط ۱- امتیاز، حداقل ۰)</strong>
+                </p>
               )}
               <div className="ltr-box space-y-2">
                 {it.options.map((o, oi) => {
@@ -155,7 +232,17 @@ export default function McqEngine({
                       <span className="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
                         {LETTERS[oi]}
                       </span>
-                      <span className="leading-relaxed">{o}</span>
+                      <span className="leading-relaxed flex-1">{o}</span>
+                      {isLocked && isRight && (
+                        <span className="text-xs font-bold text-emerald-700 shrink-0">
+                          {isSel ? "✓ انتخاب درست (+1)" : "✓ گزینه صحیح"}
+                        </span>
+                      )}
+                      {isLocked && !isRight && isSel && (
+                        <span className="text-xs font-bold text-rose-700 shrink-0">
+                          ✗ انتخاب نادرست ({multi ? "-1" : "0"})
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -164,7 +251,11 @@ export default function McqEngine({
                 <button
                   type="button"
                   disabled={sel.length === 0}
-                  onClick={() => setLocked((l) => ({ ...l, [qi]: true }))}
+                  onClick={() => {
+                    const nextLocked = { ...locked, [qi]: true };
+                    setLocked(nextLocked);
+                    recordIfAllLocked(nextLocked, picked);
+                  }}
                   className="px-4 py-2 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
                 >
                   ✓ بررسی پاسخ
@@ -180,11 +271,23 @@ export default function McqEngine({
         })}
 
         {answered === items.length && (
-          <div className="ui-card dark:!bg-slate-900 !p-4 text-sm font-semibold">
-            <span className="ltr-box inline-block">
-              {right}/{items.length}
-            </span>{" "}
-            پاسخ درست
+          <div className="ui-card dark:!bg-slate-900 !p-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
+            <div>
+              امتیاز کسب‌شده:{" "}
+              <span className="ltr-box inline-block px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                {totalEarnedPoints} / {totalMaxPoints}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setPicked({});
+                setLocked({});
+              }}
+              className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
+            >
+              ↺ تلاش مجدد
+            </button>
           </div>
         )}
       </div>

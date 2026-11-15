@@ -108,14 +108,22 @@ function WorkspaceInner() {
     setCurrentIndex(newIdx);
     const nextQ = questions[newIdx];
     setQ(nextQ);
-    const qs = search.toString();
-    const newUrl = `/practice/${exam}/${skill}/${encodeURIComponent(nextQ.id)}${
-      qs ? `?${qs}` : ""
-    }`;
-    window.history.replaceState(null, "", newUrl);
+    try {
+      const qs = new URLSearchParams(search.toString());
+      qs.set("q", String(newIdx));
+      qs.set("mode", effectiveMode);
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}?${qs.toString()}`
+      );
+    } catch {}
   };
 
-  const back = `/practice/${exam}/${skill}${q ? `?task=${q.task_code}` : ""}`;
+  const isPteExam = exam.toLowerCase().includes("pte");
+  const back = isPteExam
+    ? `/practice/pte-core?skill=${skill}&mode=${effectiveMode}`
+    : `/practice/${exam}/${skill}${q ? `?task=${q.task_code}` : ""}`;
 
   const handleDeleteCurrent = async () => {
     if (!isMounted || !q) return;
@@ -154,7 +162,11 @@ function WorkspaceInner() {
         taskTitle={q.task_title || q.title || `Task ${id}`}
         questions={questions}
         isLoading={questions.length === 0}
-        backHref={`/practice/${exam}/${skill}`}
+        backHref={
+          isPteExam
+            ? `/practice/pte-core?skill=${skill}&mode=${effectiveMode}`
+            : `/practice/${exam}/${skill}`
+        }
         onStartPractice={(idx, question) => {
           setCurrentIndex(idx);
           setQ(question);
@@ -162,6 +174,7 @@ function WorkspaceInner() {
           try {
             const qs = new URLSearchParams(search.toString());
             qs.set("q", String(idx));
+            qs.set("mode", effectiveMode);
             window.history.pushState(
               null,
               "",

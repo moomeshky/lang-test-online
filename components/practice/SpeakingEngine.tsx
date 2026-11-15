@@ -8,6 +8,7 @@ import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import { getPreferredCompressedAudioMimeType } from "@/components/common/ExamAudioRecorder";
+import PteChartVisual from "@/components/practice/PteChartVisual";
 import {
   CARD,
   TabBar,
@@ -58,46 +59,7 @@ type Stage = "idle" | "prep" | "rec" | "done";
 function ChartView({ q }: { q: ExamQuestion }) {
   const d = q.content.chart_data;
   if (!d) return null;
-  const max = Math.max(
-    1,
-    ...d.series.flatMap((s) => [s.value1, s.value2 ?? 0])
-  );
-  return (
-    <div className="space-y-2">
-      <div className="text-sm font-semibold">{d.chartTitle}</div>
-      <div className="flex items-end gap-4 h-44 border-b border-slate-200 dark:border-slate-700 px-2">
-        {d.series.map((s) => (
-          <div
-            key={s.label}
-            className="flex-1 flex flex-col items-center gap-1 h-full justify-end"
-          >
-            <div className="flex items-end gap-1 h-full w-full justify-center">
-              <div
-                className="w-5 rounded-t bg-indigo-500"
-                style={{ height: `${(s.value1 / max) * 100}%` }}
-                title={String(s.value1)}
-              />
-              {s.value2 !== undefined && (
-                <div
-                  className="w-5 rounded-t bg-emerald-500"
-                  style={{ height: `${(s.value2 / max) * 100}%` }}
-                  title={String(s.value2)}
-                />
-              )}
-            </div>
-            <span className="text-[11px] text-slate-500 text-center">
-              {s.label}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="text-xs text-slate-500">
-        {d.unitLabel}
-        {d.series1Name && ` · ■ ${d.series1Name}`}
-        {d.series2Name && ` · ■ ${d.series2Name}`}
-      </div>
-    </div>
-  );
+  return <PteChartVisual chart={d} />;
 }
 
 export default function SpeakingEngine({
@@ -288,7 +250,8 @@ export default function SpeakingEngine({
           targetText:
             c.passage_text || c.prompt_text || c.audio_script || "",
           readAloudText: isReadAloud || code === "rs" ? reference : undefined,
-          imageKeyElements: c.image_key_elements,
+          imageKeyElements: c.image_key_elements || c.key_points,
+          sampleAnswer: c.sample_answer,
           transcript,
           durationSeconds: secs,
           audioDuration: secs,
@@ -375,7 +338,7 @@ export default function SpeakingEngine({
             </p>
           )}
 
-          {raPassage && (
+          {raPassage && (mode !== "simulator" || stage === "done") && (
             <div
               dir="rtl"
               className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
@@ -418,15 +381,15 @@ export default function SpeakingEngine({
               </p>
             )}
           {code === "di" && <ChartView q={q} />}
-          {c.image_url && (
+          {(c.image_url || q.metadata?.image_url) && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={c.image_url}
-              alt=""
-              className="max-h-72 rounded-xl border border-slate-200 dark:border-slate-800"
+              src={c.image_url || q.metadata?.image_url}
+              alt={q.title || "Visual Prompt"}
+              className="max-h-80 w-auto mx-auto rounded-xl border border-slate-200 dark:border-slate-800 object-contain"
             />
           )}
-          {c.fa_translation && (
+          {c.fa_translation && (mode !== "simulator" || stage === "done") && (
             <p
               dir="rtl"
               style={{ textAlign: "start" }}

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
-import { useParams, useSearchParams } from "next/navigation";
-import { AlertCircle, HelpCircle, CheckCircle, ShieldAlert, Sparkles, Loader2 } from "lucide-react";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { AlertCircle, Sparkles, Loader2 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
@@ -13,6 +13,9 @@ import type { WritingEvaluationResponse } from "@/app/api/ai/evaluate-writing/ro
 import { useAIQuota } from "@/hooks/useAIQuota";
 import { getSupabaseClient } from "@/lib/supabase";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
+import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
+import { getWritingSpec } from "@/lib/scoring/officialWritingSpecs";
+import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import {
     loadQuestionsByTask,
     findTask,
@@ -37,12 +40,16 @@ const CELPIP_WRITING_METAS: Record<string, { title: string; faTitle: string; dur
 
 function CelpipWritingContent() {
     const params = useParams();
+    const router = useRouter();
     const searchParams = useSearchParams();
+    const isSimulation = useIsOfficialSimulator();
+    const { setPracticeMode, setExamMode, setActiveExam } = usePlatform();
+
     const rawTaskId = (params?.taskId as string) || "1";
     const canonical = canonicalTaskCode(rawTaskId, "celpip", "writing");
     const taskDef = findTask(canonical) || findTask(rawTaskId);
     const taskNum = rawTaskId.replace(/\D/g, "") || "1";
-    const isSurvey = canonical === "celpip_w2" || rawTaskId === "2";
+    const isSurvey = canonical === "celpip_w2" || taskNum === "2";
     const taskMeta = CELPIP_WRITING_METAS[taskNum] || {
         title: isSurvey ? "Responding to Survey Questions" : "Writing an Email",
         faTitle: isSurvey ? "پاسخ به سوالات نظرسنجی" : "نگارش ایمیل",
@@ -50,6 +57,19 @@ function CelpipWritingContent() {
         desc: "Complete this CELPIP writing prompt following standard length and timing constraints.",
     };
 
+    useEffect(() => {
+        setActiveExam("CELPIP");
+    }, [setActiveExam]);
+
+    const switchMode = (targetMode: "simulator" | "practice") => {
+        setPracticeMode(targetMode);
+        setExamMode(targetMode === "simulator" ? "simulation" : "practice");
+        const nextParams = new URLSearchParams(searchParams.toString());
+        nextParams.set("mode", targetMode);
+        router.replace(`/practice/celpip/writing/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
+    };
+
+    const modeParamValue = isSimulation ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
     const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
@@ -57,6 +77,7 @@ function CelpipWritingContent() {
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
     const [text, setText] = useState("");
     const [selectedOption, setSelectedOption] = useState<"A" | "B">("A");
+    const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
     const [isEvaluating, setIsEvaluating] = useState(false);
     const [evaluationResult, setEvaluationResult] = useState<WritingEvaluationResponse | null>(null);
@@ -64,12 +85,13 @@ function CelpipWritingContent() {
     const [showQuotaModal, setShowQuotaModal] = useState(false);
 
     const { quota, isLoading: quotaLoading, isExceeded, refreshQuota } = useAIQuota();
-    const { examMode } = usePlatform();
-    const isSimulation = examMode === "simulation";
+    const spec = getWritingSpec("celpip", rawTaskId);
+    const [timerResetKey, setTimerResetKey] = useState(0);
 
     const resetEvaluationState = () => {
         setEvaluationResult(null);
         setEvaluationError(null);
+        setTimerResetKey((k) => k + 1);
     };
 
     useEffect(() => {
@@ -90,7 +112,7 @@ function CelpipWritingContent() {
         };
     }, [rawTaskId, initialQParam]);
 
-    // Bug 2 Fix: Scroll window to top on runner mount or switch
+    // Scroll window to top on runner mount or switch
     useEffect(() => {
         if (view === "runner" && typeof window !== "undefined") {
             window.scrollTo({ top: 0, behavior: "instant" });
@@ -102,9 +124,10 @@ function CelpipWritingContent() {
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
+        setSelectedOption("A");
         setView("runner");
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}`);
+            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -113,7 +136,7 @@ function CelpipWritingContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", window.location.pathname);
+                window.history.pushState(null, "", `${window.location.pathname}?mode=${modeParamValue}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
@@ -124,23 +147,47 @@ function CelpipWritingContent() {
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
+        setSelectedOption("A");
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}`);
+            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
     const currentQ = questions[currentIndex];
     const words = text.trim() ? text.trim().split(/\s+/).filter(Boolean) : [];
     const wordCount = words.length;
-    const minWords = currentQ?.min_words ?? 150;
-    const maxWords = currentQ?.max_words ?? 200;
-    const isWithinLimit = wordCount >= minWords && wordCount <= maxWords;
-    const isUnderLimit = wordCount < minWords;
-    const isOverLimit = wordCount > maxWords;
+    const minWords = spec?.minWords ?? currentQ?.min_words ?? 150;
+    const maxWords = spec?.maxWords ?? currentQ?.max_words ?? 200;
 
     const topicText =
         currentQ?.content?.prompt_text ||
         "Your city is deciding how to use an empty plot of land in your downtown area.";
+    const emailBullets = currentQ?.content?.email_bullets || [];
+    const faTranslation = currentQ?.content?.fa_translation || "";
+    const keyPoints = currentQ?.content?.key_points || [];
+    const sampleAnswer = currentQ?.content?.sample_answer || "";
+
+    // Dynamically extract Option A & Option B from topicText for Task 2 Survey
+    const optAMatch = topicText.match(/Option\s*A\s*[:\-–]\s*([^\n]+)/i);
+    const optBMatch = topicText.match(/Option\s*B\s*[:\-–]\s*([^\n]+)/i);
+    const optionAText =
+        optAMatch?.[1]?.trim() ||
+        "Option A as described in the survey prompt.";
+    const optionBText =
+        optBMatch?.[1]?.trim() ||
+        "Option B as described in the survey prompt.";
+
+    const effectivePromptText = (() => {
+        let base = topicText;
+        if (!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0])) {
+            base += `\n\nIn your email, do the following:\n- ${emailBullets.join("\n- ")}`;
+        }
+        if (isSurvey) {
+            const chosenDesc = selectedOption === "A" ? optionAText : optionBText;
+            base += `\n\n[Candidate Selected Survey Choice: Option ${selectedOption} — ${chosenDesc}]`;
+        }
+        return base;
+    })();
 
     const handleEvaluate = async () => {
         if (isExceeded) {
@@ -183,7 +230,7 @@ function CelpipWritingContent() {
                     question_id: currentQ?.id ? String(currentQ.id) : undefined,
                     task_id: rawTaskId,
                     task_type: `CELPIP Writing Task ${taskNum}: ${taskMeta.title}`,
-                    prompt_text: topicText,
+                    prompt_text: effectivePromptText,
                     user_response: text,
                     user_id: userId,
                 }),
@@ -200,6 +247,12 @@ function CelpipWritingContent() {
             setEvaluationResult(data as WritingEvaluationResponse);
             if (currentQ?.id) {
                 markQuestionAsSolved(currentQ.id);
+                recordLocalQuestionAttempt({
+                    questionId: currentQ.id,
+                    score: (data as WritingEvaluationResponse).overall_score,
+                    benchmarkLevel: (data as WritingEvaluationResponse).estimated_clb_or_nclb,
+                    exam: "celpip",
+                });
                 if (typeof window !== "undefined") {
                     window.dispatchEvent(
                         new CustomEvent("practice-submission-created", {
@@ -231,7 +284,7 @@ function CelpipWritingContent() {
                 taskDescription={taskMeta.desc}
                 questions={questions}
                 isLoading={isLoading}
-                backHref="/practice/celpip"
+                backHref={`/practice/celpip?skill=writing&mode=${modeParamValue}`}
                 onStartPractice={handleStartPractice}
             />
         );
@@ -240,6 +293,56 @@ function CelpipWritingContent() {
     // Runner View
     return (
         <div className="flex-1 flex flex-col gap-4 max-w-5xl w-full mx-auto px-4 py-4">
+            {/* Simulator vs Practice Mode Banner & Switcher */}
+            <div
+                dir="rtl"
+                className={`rounded-2xl border p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${
+                    isSimulation
+                        ? "bg-rose-950/90 text-rose-100 border-rose-800 shadow-sm"
+                        : "bg-emerald-950/90 text-emerald-100 border-emerald-800 shadow-sm"
+                }`}
+            >
+                <div className="flex items-center gap-2.5 text-xs">
+                    <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
+                    <div>
+                        <span className="font-black text-white">
+                            {isSimulation
+                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP (Official Exam Simulator)"
+                                : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
+                        </span>
+                        <p className="text-[11px] opacity-90 mt-0.5">
+                            {isSimulation
+                                ? `تایمر رسمی غیرقابل توقف (${taskNum === "1" ? "۲۷ دقیقه" : "۲۶ دقیقه"}) • شمارنده کلمات رسمی (۱۵۰ تا ۲۰۰ کلمه) • غیرفعال بودن Paste خارجی و راهنماها`
+                                : "امکان توقف و ریست تایمر • حالت Ghost Writing (تایپ روی نمونه پاسخ CLB 10) • ترجمه فارسی، شابلون‌های آماده و نکات کلیدی"}
+                        </p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-700 self-end sm:self-auto shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => switchMode("practice")}
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                            !isSimulation
+                                ? "bg-emerald-600 text-white shadow-xs"
+                                : "text-slate-300 hover:text-white"
+                        }`}
+                    >
+                        🌱 تمرین آزاد
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => switchMode("simulator")}
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                            isSimulation
+                                ? "bg-rose-600 text-white shadow-xs"
+                                : "text-slate-300 hover:text-white"
+                        }`}
+                    >
+                        🔒 شبیه‌ساز آزمون
+                    </button>
+                </div>
+            </div>
+
             {/* Question Navigator Carousel with Back to List Button */}
             {questions.length > 0 && (
                 <QuestionNavigatorBar
@@ -247,6 +350,7 @@ function CelpipWritingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
+                    backToListHref={`/practice/celpip/writing/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -256,7 +360,7 @@ function CelpipWritingContent() {
 
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
                 {/* ستون چپ: صورت سوال و گزینه‌ها */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[80vh] shadow-xs">
+                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
                     <div className="space-y-4">
                         <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
                             <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
@@ -270,15 +374,32 @@ function CelpipWritingContent() {
                         <div className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
                             <p className="font-semibold text-slate-900 dark:text-white mb-2">Instructions & Prompt:</p>
                             <p className="whitespace-pre-line leading-relaxed">{topicText}</p>
+
+                            {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
+                            {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
+                                <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
+                                    <p className="font-semibold text-slate-900 dark:text-white mb-1.5 text-xs">
+                                        In about 150–200 words, write an email. Your email should do the following things:
+                                    </p>
+                                    <ul className="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                                        {emailBullets.map((b, idx) => (
+                                            <li key={idx}>{b}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
 
-                        {/* بررسی گزینه‌های نظرسنجی تسک ۲ */}
+                        {/* گزینه‌های نظرسنجی تسک ۲ (پویا بر اساس متن هر سوال) */}
                         {isSurvey && (
-                            <div className="space-y-3 pt-2" dir="ltr">
+                            <div className="space-y-2.5 pt-1" dir="ltr">
+                                <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                                    Choose ONE option below to support in your survey response:
+                                </div>
                                 <label
-                                    className={`block p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ${
+                                    className={`block p-3.5 rounded-xl border-2 cursor-pointer transition text-xs sm:text-sm ${
                                         selectedOption === "A"
-                                            ? "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)]"
+                                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-100 shadow-xs"
                                             : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300"
                                     }`}
                                 >
@@ -287,15 +408,15 @@ function CelpipWritingContent() {
                                         name="survey_option"
                                         checked={selectedOption === "A"}
                                         onChange={() => setSelectedOption("A")}
-                                        className="mr-2 text-[var(--theme-primary)] focus:ring-[var(--theme-primary)]"
+                                        className="mr-2 accent-indigo-600"
                                     />
-                                    <strong>Option A:</strong> Construction of a new multi-level shopping center and parking plaza.
+                                    <strong>Option A:</strong> {optionAText}
                                 </label>
 
                                 <label
-                                    className={`block p-3.5 rounded-xl border cursor-pointer transition text-xs sm:text-sm ${
+                                    className={`block p-3.5 rounded-xl border-2 cursor-pointer transition text-xs sm:text-sm ${
                                         selectedOption === "B"
-                                            ? "border-[var(--theme-primary)] bg-[var(--theme-surface)] text-[var(--theme-primary)]"
+                                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-100 shadow-xs"
                                             : "border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300"
                                     }`}
                                 >
@@ -304,16 +425,75 @@ function CelpipWritingContent() {
                                         name="survey_option"
                                         checked={selectedOption === "B"}
                                         onChange={() => setSelectedOption("B")}
-                                        className="mr-2 text-[var(--theme-primary)] focus:ring-[var(--theme-primary)]"
+                                        className="mr-2 accent-indigo-600"
                                     />
-                                    <strong>Option B:</strong> Development of an open-air public green park and community recreation center.
+                                    <strong>Option B:</strong> {optionBText}
                                 </label>
+                            </div>
+                        )}
+
+                        {/* راهنمای تمرین آزاد نگارش سلپیپ (فقط در حالت تمرین آزاد) */}
+                        {!isSimulation && (
+                            <div dir="rtl" className="rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 overflow-hidden">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPracticeHelper((p) => !p)}
+                                    className="w-full px-4 py-2.5 flex items-center justify-between text-right text-xs font-bold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 transition cursor-pointer"
+                                >
+                                    <span>🛠️ راهنمای تمرین آزاد، ترجمه فارسی، معیارهای رسمی و شابلون CLB 9+</span>
+                                    <span>{showPracticeHelper ? "▲ بستن" : "▼ نمایش"}</span>
+                                </button>
+                                {showPracticeHelper && (
+                                    <div className="p-3.5 border-t border-emerald-200 dark:border-emerald-800/60 space-y-3 text-xs">
+                                        {faTranslation && (
+                                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                                                <div className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">🇮🇷 ترجمه فارسی صورت سوال:</div>
+                                                <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{faTranslation}</p>
+                                            </div>
+                                        )}
+
+                                        {keyPoints.length > 0 && (
+                                            <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                                                <div className="font-bold text-sky-700 dark:text-sky-400 mb-1">🎯 نکات کلیدی مورد انتظار ممتحن:</div>
+                                                <ul className="list-disc pr-4 space-y-1 text-slate-700 dark:text-slate-300">
+                                                    {keyPoints.map((kp, i) => (
+                                                        <li key={i}>{kp}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                                            <div className="font-bold text-indigo-700 dark:text-indigo-400 mb-1">
+                                                📏 ۴ معیار رسمی تصحیح Writing در آزمون CELPIP:
+                                            </div>
+                                            <ul className="list-disc pr-4 space-y-1 text-slate-700 dark:text-slate-300 text-[11px]">
+                                                <li><strong>Content / Coherence:</strong> کیفیت ایده‌ها، استدلال‌های مشخص و انسجام پاراگراف‌ها</li>
+                                                <li><strong>Vocabulary:</strong> دامنه واژگان دقیق، کالوکیشن‌های طبیعی و اجتناب از تکرار</li>
+                                                <li><strong>Readability:</strong> تنوع ساختار جملات، گرامر، نقطه‌گذاری و رابط‌های متنی (Connectors)</li>
+                                                <li><strong>Task Fulfillment:</strong> پوشش کامل همه خواسته‌ها، لحن متناسب و رعایت بازه ۱۵۰ تا ۲۰۰ کلمه</li>
+                                            </ul>
+                                        </div>
+
+                                        {sampleAnswer && (
+                                            <div dir="ltr" className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-left">
+                                                <div className="font-bold text-emerald-700 dark:text-emerald-400 mb-1" dir="rtl">
+                                                    🌟 نمونه پاسخ استاندارد (CLB 10+ Sample Response):
+                                                </div>
+                                                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed text-[11px]">
+                                                    {sampleAnswer}
+                                                </p>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         )}
                     </div>
 
                     <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-                        Target Length: {minWords}–{maxWords} words • Time allocation: ~26 minutes.
+                        <span dir="ltr" className="block text-left">{spec?.instruction}</span>
+                        <span dir="ltr" className="block text-left mt-1">{spec?.helperNote ?? `Target Length: ${minWords}–${maxWords} words`}</span>
                     </div>
                 </div>
 
@@ -331,8 +511,11 @@ function CelpipWritingContent() {
                             minWords={minWords}
                             maxWords={maxWords}
                             isSimulation={isSimulation}
+                            timerSeconds={spec?.timerSeconds}
+                            timerPaused={isEvaluating || !!evaluationResult}
+                            timerResetKey={timerResetKey}
                             placeholder="Type your response here..."
-                            onPasteBlock={() => alert("Pasting is disabled in official simulation mode.")}
+                            onPasteBlock={() => alert("Pasting from external clipboard is disabled in official simulation mode.")}
                         />
                     </div>
 
@@ -376,7 +559,21 @@ function CelpipWritingContent() {
             {/* AI Evaluation Feedback Card */}
             {evaluationResult && (
                 <div className="mt-4">
-                    <WritingFeedbackCard evaluation={evaluationResult} userText={text} />
+                    <WritingFeedbackCard
+                        evaluation={evaluationResult}
+                        userText={text}
+                        taskId={spec?.code ?? rawTaskId}
+                        promptText={effectivePromptText}
+                        onRedo={() => {
+                            setText("");
+                            resetEvaluationState();
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                        onNext={() => {
+                            if (currentIndex < questions.length - 1) handleSelectIndex(currentIndex + 1);
+                            else handleBackToList();
+                        }}
+                    />
                 </div>
             )}
 
@@ -387,6 +584,7 @@ function CelpipWritingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
+                    backToListHref={`/practice/celpip/writing/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

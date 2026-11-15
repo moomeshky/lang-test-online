@@ -3,7 +3,20 @@
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import React, { useState, useEffect, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
-import { Sparkles, Loader2, Eye, EyeOff } from "lucide-react";
+import {
+  Sparkles,
+  Loader2,
+  Eye,
+  EyeOff,
+  Image as ImageIcon,
+  X,
+  ShieldAlert,
+  Sliders,
+  Pause,
+  Play,
+  RotateCcw,
+  BookOpen,
+} from "lucide-react";
 import ExamAudioRecorder from "@/components/common/ExamAudioRecorder";
 import NaturalAudioPlayer from "@/components/common/NaturalAudioPlayer";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
@@ -14,12 +27,16 @@ import { getSupabaseClient } from "@/lib/supabase";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { uploadSpeakingAudio } from "@/lib/storage/audioUpload";
 import { useAIQuota } from "@/hooks/useAIQuota";
+import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
+import { usePlatform } from "@/components/PlatformContext";
+import PteChartVisual from "@/components/practice/PteChartVisual";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import {
   loadQuestionsByTask,
   findTask,
   canonicalTaskCode,
+  isVisualTaskCode,
   type ExamQuestion,
 } from "@/lib/questionsRepo";
 
@@ -48,8 +65,8 @@ const PTE_SPEAKING_METAS: Record<
   respond_situation: {
     title: "Respond to a Situation",
     faTitle: "پاسخ گفتاری به موقعیت کاری/روزمره (اختصاصی PTE Core)",
-    duration: "40s • 2–4 items",
-    desc: "Listen to and read a real-life workplace situation and speak your constructive response into the mic.",
+    duration: "20s prep • 40s response",
+    desc: "Listen to and read a description of a situation. You will have 20 seconds to think about your answer, then 40 seconds to respond.",
   },
   answer_short_question: {
     title: "Answer Short Question",
@@ -59,18 +76,45 @@ const PTE_SPEAKING_METAS: Record<
   },
 };
 
+function isRespondSituationTask(code: string): boolean {
+  return code === "respond_situation" || code === "rts";
+}
+
+function isRepeatOrAsqTask(code: string): boolean {
+  return (
+    code === "repeat_sentence" ||
+    code === "rs" ||
+    code === "answer_short_question" ||
+    code === "asq"
+  );
+}
+
+function getInitialStatusForTask(
+  code: string
+): "prep" | "ready" | "playing" | "recording" | "completed" | "idle" {
+  // In official PTE Core Respond to a Situation, the prompt audio plays first, followed by 20s prep, then beep + 40s recording
+  if (isRespondSituationTask(code)) return "playing";
+  return "prep";
+}
+
 function getDefaultPrepSeconds(taskCode: string, fallback?: number): number {
+  if (isRespondSituationTask(taskCode)) {
+    if (fallback !== undefined && fallback !== 25 && fallback > 0) {
+      return fallback;
+    }
+    return 20;
+  }
   if (fallback !== undefined) return fallback;
-  if (taskCode === "read_aloud") return 35;
-  if (taskCode === "repeat_sentence") return 3;
-  if (taskCode === "answer_short_question") return 3;
+  if (taskCode === "read_aloud" || taskCode === "ra") return 35;
+  if (taskCode === "repeat_sentence" || taskCode === "rs") return 3;
+  if (taskCode === "answer_short_question" || taskCode === "asq") return 3;
   return 25;
 }
 
 function getDefaultRecordSeconds(taskCode: string, fallback?: number): number {
   if (fallback !== undefined) return fallback;
-  if (taskCode === "repeat_sentence") return 15;
-  if (taskCode === "answer_short_question") return 10;
+  if (taskCode === "repeat_sentence" || taskCode === "rs") return 15;
+  if (taskCode === "answer_short_question" || taskCode === "asq") return 10;
   return 40;
 }
 
@@ -104,8 +148,9 @@ function PteCoreSpeakingContent() {
   );
   const [status, setStatus] = useState<
     "prep" | "ready" | "playing" | "recording" | "completed" | "idle"
-  >("prep");
+  >(() => getInitialStatusForTask(taskCode));
   const [audioProgressPct, setAudioProgressPct] = useState(0);
+  const [audioInstanceKey, setAudioInstanceKey] = useState(0);
   const [prepSeconds, setPrepSeconds] = useState(() =>
     getDefaultPrepSeconds(taskCode, taskDef?.prep)
   );
@@ -185,7 +230,7 @@ function PteCoreSpeakingContent() {
               q.duration_seconds ?? taskDef?.duration
             )
           );
-          setStatus("prep");
+          setStatus(getInitialStatusForTask(taskCode));
           setShowTranscript(false);
         }
       }
@@ -206,6 +251,7 @@ function PteCoreSpeakingContent() {
     if (!questions[idx]) return;
     resetEvaluationState();
     setShowTranscript(false);
+    setIsPrepPaused(false);
     setCurrentIndex(idx);
     const q = questions[idx];
     setPrepSeconds(
@@ -214,22 +260,27 @@ function PteCoreSpeakingContent() {
     setRecordSeconds(
       getDefaultRecordSeconds(taskCode, q.duration_seconds ?? taskDef?.duration)
     );
-    setStatus("prep");
+    setAudioInstanceKey((k) => k + 1);
+    setStatus(getInitialStatusForTask(taskCode));
     setView("runner");
-    router.push(`/practice/pte-core/speaking/${taskCode}?q=${idx}`);
+    const modeStr = isSimulation ? "simulator" : "practice";
+    router.push(`/practice/pte-core/speaking/${taskCode}?q=${idx}&mode=${modeStr}`);
   };
 
   const handleBackToList = () => {
     resetEvaluationState();
     setShowTranscript(false);
+    setIsPrepPaused(false);
     setView("catalog");
-    router.replace(`/practice/pte-core/speaking/${taskCode}`);
+    const modeStr = isSimulation ? "simulator" : "practice";
+    router.replace(`/practice/pte-core/speaking/${taskCode}?mode=${modeStr}`);
   };
 
   const handleSelectIndex = (idx: number) => {
     if (!questions[idx]) return;
     resetEvaluationState();
     setShowTranscript(false);
+    setIsPrepPaused(false);
     setCurrentIndex(idx);
     const q = questions[idx];
     setPrepSeconds(
@@ -238,17 +289,38 @@ function PteCoreSpeakingContent() {
     setRecordSeconds(
       getDefaultRecordSeconds(taskCode, q.duration_seconds ?? taskDef?.duration)
     );
-    setStatus("prep");
-    router.replace(`/practice/pte-core/speaking/${taskCode}?q=${idx}`);
+    setAudioInstanceKey((k) => k + 1);
+    setStatus(getInitialStatusForTask(taskCode));
+    const modeStr = isSimulation ? "simulator" : "practice";
+    router.replace(`/practice/pte-core/speaking/${taskCode}?q=${idx}&mode=${modeStr}`);
+  };
+
+  const handleSkipAudio = () => {
+    setAudioProgressPct(0);
+    setAudioInstanceKey((k) => k + 1);
+    const currentItem = questions[currentIndex];
+    if (isRespondSituationTask(taskCode)) {
+      setPrepSeconds(
+        getDefaultPrepSeconds(
+          taskCode,
+          currentItem?.prep_seconds ?? taskDef?.prep
+        )
+      );
+      setStatus("prep");
+    } else {
+      setRecordSeconds(
+        getDefaultRecordSeconds(
+          taskCode,
+          currentItem?.duration_seconds ?? taskDef?.duration
+        )
+      );
+      setStatus("recording");
+    }
   };
 
   const handleSkipPrep = () => {
     setPrepSeconds(0);
-    const isAudioFirst =
-      taskCode === "repeat_sentence"
-        ? true
-        : taskCode === "answer_short_question";
-    if (isAudioFirst) {
+    if (isRepeatOrAsqTask(taskCode)) {
       setStatus("playing");
     } else {
       setStatus("recording");
@@ -256,24 +328,79 @@ function PteCoreSpeakingContent() {
   };
 
   const handlePromptAudioEnded = () => {
-    const isAudioFirst =
-      taskCode === "repeat_sentence"
-        ? true
-        : taskCode === "answer_short_question";
-    if (isAudioFirst) {
-      const currentItem = questions[currentIndex];
+    const currentItem = questions[currentIndex];
+    setAudioProgressPct(0);
+    if (isRespondSituationTask(taskCode)) {
+      // Respond to a Situation: After audio finishes, start 20-second preparation timer
+      setPrepSeconds(
+        getDefaultPrepSeconds(
+          taskCode,
+          currentItem?.prep_seconds ?? taskDef?.prep
+        )
+      );
+      setStatus("prep");
+      return;
+    }
+    if (isRepeatOrAsqTask(taskCode)) {
       setRecordSeconds(
         getDefaultRecordSeconds(
           taskCode,
           currentItem?.duration_seconds ?? taskDef?.duration
         )
       );
-      setAudioProgressPct(0);
       setStatus("recording");
     }
   };
 
   const currentQ = questions[currentIndex];
+  const isSimulation = useIsOfficialSimulator();
+  const { setPracticeMode, setExamMode } = usePlatform();
+  const [isPrepPaused, setIsPrepPaused] = useState(false);
+  const [showPracticeHelper, setShowPracticeHelper] = useState(false);
+
+  const handleSwitchMode = (nextSimulator: boolean) => {
+    if (nextSimulator) {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+      setShowTranscript(false);
+      setShowPracticeHelper(false);
+      setIsPrepPaused(false);
+    } else {
+      setPracticeMode("practice");
+      setExamMode("practice");
+    }
+    try {
+      localStorage.setItem(
+        "celpip_platform_mode",
+        nextSimulator ? "simulator" : "practice"
+      );
+    } catch {
+      // ignore
+    }
+    const modeStr = nextSimulator ? "simulator" : "practice";
+    router.replace(
+      `/practice/pte-core/speaking/${taskCode}?q=${currentIndex}&mode=${modeStr}`,
+      { scroll: false }
+    );
+  };
+  const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
+  const questionImageUrl =
+    currentQ?.content?.image_url || currentQ?.metadata?.image_url || "";
+  const imageKeyElements =
+    currentQ?.content?.image_key_elements || currentQ?.content?.key_points || [];
+  const sampleAnswer = currentQ?.content?.sample_answer || "";
+  const chartData = currentQ?.content?.chart_data;
+  const isDescribeImage =
+    taskCode === "describe_image" || taskCode === "di";
+  const isAsqTask =
+    taskCode === "answer_short_question" || taskCode === "asq";
+  const isRepeatSentenceTask =
+    taskCode === "repeat_sentence" || taskCode === "rs";
+  const isReadAloudOrRepeatTask =
+    taskCode === "read_aloud" ||
+    taskCode === "ra" ||
+    isRepeatSentenceTask;
+
   const rawPrompt = currentQ?.content?.prompt_text
     ? currentQ.content.prompt_text
     : currentQ?.content?.passage_text
@@ -282,8 +409,12 @@ function PteCoreSpeakingContent() {
 
   const promptText = rawPrompt
     ? rawPrompt
+    : isDescribeImage
+    ? "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response."
     : taskCode === "respond_situation"
     ? "You ordered a product online for an urgent project, but it arrived two days late and is missing a vital cable. Call the customer service department, explain the issue, and demand an immediate replacement or refund."
+    : isAsqTask
+    ? "What do we call a medical specialist who treats diseases and conditions of the eyes?"
     : "Scientific research indicates that daily physical activity significantly enhances cognitive function, boosts metabolic rate, and reduces stress levels across all demographic groups.";
 
   const totalDuration = getDefaultRecordSeconds(
@@ -411,6 +542,11 @@ function PteCoreSpeakingContent() {
         }
       } catch {}
 
+      const rawCorrectAnswer = currentQ?.content?.correct_answer;
+      const normalizedCorrectAnswer = Array.isArray(rawCorrectAnswer)
+        ? rawCorrectAnswer.join(", ")
+        : rawCorrectAnswer || currentQ?.content?.sample_answer || "";
+
       const evaluationPayload = {
         exam: normalizedExam,
         question_id: currentQ?.id, // <--- ارسال شناسه دقیق سوال برای ثبت تاریخچه
@@ -420,6 +556,11 @@ function PteCoreSpeakingContent() {
         transcript: transcribedText,
         targetText: targetPassage,
         prompt_text: targetPassage,
+        is_visual_task: isVisualTaskCode(taskCode) || Boolean(questionImageUrl),
+        image_key_elements: imageKeyElements,
+        key_points: imageKeyElements,
+        sample_answer: sampleAnswer || normalizedCorrectAnswer || undefined,
+        correct_answer: normalizedCorrectAnswer,
         audioDuration: duration,
         wpm,
         pause_count,
@@ -428,7 +569,7 @@ function PteCoreSpeakingContent() {
         audio_url: audioUrl,
       };
 
-      let evalRes = await fetch("/api/evaluate/speaking", {
+      const evalRes = await fetch("/api/ai/evaluate-speaking", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -436,17 +577,6 @@ function PteCoreSpeakingContent() {
         },
         body: JSON.stringify(evaluationPayload),
       });
-
-      if (!evalRes.ok) {
-        evalRes = await fetch("/api/ai/evaluate-speaking", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          },
-          body: JSON.stringify(evaluationPayload),
-        });
-      }
 
       const evalData = await evalRes.json();
       if (!evalRes.ok) {
@@ -488,13 +618,10 @@ function PteCoreSpeakingContent() {
     if (view !== "runner") return;
     let timer: NodeJS.Timeout;
     if (status === "prep" && prepSeconds > 0) {
+      if (!isSimulation && isPrepPaused) return;
       timer = setInterval(() => setPrepSeconds((s) => s - 1), 1000);
     } else if (status === "prep" && prepSeconds === 0) {
-      const isAudioFirst =
-        taskCode === "repeat_sentence"
-          ? true
-          : taskCode === "answer_short_question";
-      if (isAudioFirst) {
+      if (isRepeatOrAsqTask(taskCode)) {
         setStatus("playing");
       } else {
         setStatus("recording");
@@ -506,7 +633,7 @@ function PteCoreSpeakingContent() {
       if (currentQ?.id) markQuestionAsSolved(currentQ.id);
     }
     return () => clearInterval(timer);
-  }, [view, status, prepSeconds, recordSeconds, taskCode, currentQ?.id]);
+  }, [view, status, prepSeconds, recordSeconds, taskCode, currentQ?.id, isSimulation, isPrepPaused]);
 
   const recordingProgress = Math.min(
     100,
@@ -538,23 +665,48 @@ function PteCoreSpeakingContent() {
         taskDescription={taskMeta.desc}
         questions={questions}
         isLoading={isLoading}
-        backHref="/practice/pte-core"
+        backHref={`/practice/pte-core?skill=speaking&mode=${
+          isSimulation ? "simulator" : "practice"
+        }`}
         onStartPractice={handleStartPractice}
       />
     );
   }
 
+  const isRespondSituation = isRespondSituationTask(taskCode);
+  const isReadAloudTask = taskCode === "read_aloud" || taskCode === "ra";
   const showAudioBar = [
     taskCode === "repeat_sentence",
+    taskCode === "rs",
     taskCode === "answer_short_question",
-    taskCode === "respond_situation",
+    taskCode === "asq",
+    isRespondSituation,
   ].some(Boolean);
+
+  const canRevealHiddenText =
+    !isSimulation || status === "completed" || Boolean(evaluationResult);
 
   const shouldHideManualStart = [
     status === "prep",
     status === "playing",
     status === "ready",
   ].some(Boolean);
+
+  const speakingTemplateLines = isDescribeImage
+    ? [
+        "1. Introduction: The provided [chart / graph / layout map / process diagram] illustrates key information regarding [Title].",
+        "2. Key Feature 1: Looking at the details, the most prominent feature is [Category A], which stands at [Value / Stage 1].",
+        "3. Key Feature 2: In contrast / Moving to the next stage, [Category B] recorded [Value 2 / Stage 2], while [Category C] shows [lowest / final point].",
+        "4. Conclusion: Overall, the diagram highlights a clear trend/structure in [Main Topic].",
+      ]
+    : isRespondSituation
+    ? [
+        "1. Greeting & Context: Hi [Name / Title], this is [My Name] calling regarding [the specific situation].",
+        "2. Explaining the Issue: Unfortunately, [explain the unexpected problem or constraint clearly in one sentence].",
+        "3. Actionable Solution / Request: Because of this, would it be possible to [state your polite request or alternative solution]?",
+        "4. Polite Sign-off: Please let me know if that works for you, and thank you for your understanding!",
+      ]
+    : [];
 
   return (
     <div
@@ -567,7 +719,9 @@ function PteCoreSpeakingContent() {
           totalCount={questions.length}
           onSelectIndex={handleSelectIndex}
           onBackToList={handleBackToList}
-          backToListHref={`/practice/pte-core/speaking/${taskCode}`}
+          backToListHref={`/practice/pte-core/speaking/${taskCode}?mode=${
+            isSimulation ? "simulator" : "practice"
+          }`}
           exam="pte-core"
           isPrediction={currentQ?.is_prediction}
           difficulty={currentQ?.difficulty}
@@ -577,50 +731,236 @@ function PteCoreSpeakingContent() {
         />
       )}
 
+      {/* Official Simulator vs. Open Practice Mode Banner */}
+      <div
+        dir="rtl"
+        className={`ui-card p-3 border transition-all flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 ${
+          isSimulation
+            ? "border-rose-500/40 bg-rose-500/5"
+            : "border-emerald-500/35 bg-emerald-500/5"
+        }`}
+      >
+        <div className="flex items-center gap-2.5">
+          <div
+            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white ${
+              isSimulation ? "bg-rose-600" : "bg-emerald-600"
+            }`}
+          >
+            {isSimulation ? (
+              <ShieldAlert className="w-4 h-4" />
+            ) : (
+              <Sliders className="w-4 h-4" />
+            )}
+          </div>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-black text-text-main">
+                {isSimulation
+                  ? "شبیه‌ساز رسمی آزمون (Pearson Exam Simulator)"
+                  : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
+              </span>
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-en uppercase ${
+                  isSimulation
+                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30"
+                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                }`}
+              >
+                {isSimulation ? "Strict Rules" : "Open Learning"}
+              </span>
+            </div>
+            <p className="text-[11px] text-text-muted mt-0.5">
+              {isSimulation
+                ? "تایمر غیرقابل توقف، پخش تک‌بار صوت، قفل بودن متن مخفی تا پایان ضبط و تک‌بار بودن ضبط پاسخ."
+                : "امکان توقف/ریست/رد کردن تایمر آمادگی، پخش چندباره صوت، مشاهده متن مخفی، ترجمه فارسی، قالب و نمونه پاسخ."}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end sm:self-center">
+          <button
+            type="button"
+            onClick={() => handleSwitchMode(false)}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 ${
+              !isSimulation
+                ? "bg-emerald-600 text-white shadow-2xs"
+                : "text-text-muted hover:text-text-main"
+            }`}
+          >
+            <Sliders className="w-3 h-3" />
+            <span>تمرین آزاد</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSwitchMode(true)}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 ${
+              isSimulation
+                ? "bg-rose-600 text-white shadow-2xs"
+                : "text-text-muted hover:text-text-main"
+            }`}
+          >
+            <ShieldAlert className="w-3 h-3" />
+            <span>شبیه‌ساز آزمون</span>
+          </button>
+        </div>
+      </div>
+
       <div
         dir="ltr"
         className="ltr-box ui-card p-4 text-xs sm:text-sm leading-relaxed text-text-muted"
       >
         <span className="font-bold text-primary">PTE Core Instructions: </span>
-        {taskCode === "read_aloud" &&
+        {(taskCode === "read_aloud" || taskCode === "ra") &&
           "Look at the text below. In 35 seconds, you must read this text aloud as naturally and clearly as possible. You have 35–40 seconds to read aloud."}
-        {taskCode === "repeat_sentence" &&
+        {(taskCode === "repeat_sentence" || taskCode === "rs") &&
           "You will hear a sentence. Please repeat the sentence exactly as you hear it. You will hear the sentence only once."}
-        {taskCode === "describe_image" &&
-          "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing."}
-        {taskCode === "respond_situation" &&
-          "Listen to and read the situation below. You have 25 seconds to prepare. Then speak into the microphone and respond to the situation."}
-        {taskCode === "answer_short_question" &&
+        {(taskCode === "describe_image" || taskCode === "di") &&
+          "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response."}
+        {isRespondSituation &&
+          "Listen to and read a description of a situation. You will have 20 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question. Please answer as completely as you can."}
+        {(taskCode === "answer_short_question" || taskCode === "asq") &&
           "You will hear a question. Please give a simple and short answer to the question."}
       </div>
+
+      {/* Practice Mode Helper Drawer (Translation, Key Points, Templates, Model Answer) */}
+      {!isSimulation && (
+        <div
+          dir="rtl"
+          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 overflow-hidden"
+        >
+          <button
+            type="button"
+            onClick={() => setShowPracticeHelper((p) => !p)}
+            className="w-full px-4 py-3 flex items-center justify-between text-right cursor-pointer hover:bg-emerald-500/10 transition"
+          >
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span className="text-xs sm:text-sm font-extrabold text-text-main">
+                🛠️ راهنمای تمرین آزاد: ترجمه فارسی، نکات کلیدی، قالب استاندارد و نمونه پاسخ CLB 9+
+              </span>
+            </div>
+            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+              {showPracticeHelper ? "بستن راهنما ▲" : "مشاهده راهنما ▼"}
+            </span>
+          </button>
+
+          {showPracticeHelper && (
+            <div className="p-4 pt-2 border-t border-emerald-500/20 space-y-4 text-xs">
+              {isReadAloudTask && (
+                <div className="p-3 rounded-xl bg-card border border-card-border flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-bold text-text-main">
+                    🎧 شنیدن تلفظ و ریتم استاندارد متن (Native Model Audio):
+                  </span>
+                  <NaturalAudioPlayer
+                    text={promptText}
+                    voice="en-CA-LiamNeural"
+                    label="🔊 پخش تلفظ نیتیو متن"
+                  />
+                </div>
+              )}
+
+              {currentQ?.content?.fa_translation && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
+                  <div className="font-extrabold text-emerald-700 dark:text-emerald-400">
+                    🇮🇷 ترجمه فارسی صورت سوال:
+                  </div>
+                  <p className="text-text-main leading-relaxed">
+                    {currentQ.content.fa_translation}
+                  </p>
+                </div>
+              )}
+
+              {imageKeyElements.length > 0 && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
+                  <div className="font-extrabold text-primary">
+                    🎯 نکات کلیدی که باید در پاسخ خود پوشش دهید (Key Rubric Points):
+                  </div>
+                  <ul
+                    dir="ltr"
+                    className="list-disc list-inside space-y-1 font-en text-text-main"
+                  >
+                    {imageKeyElements.map((pt, i) => (
+                      <li key={i}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {speakingTemplateLines.length > 0 && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
+                  <div className="font-extrabold text-indigo-600 dark:text-indigo-400">
+                    📐 قالب استاندارد پاسخ‌دهی ۴ مرحله‌ای (CLB 9+ Speaking Template):
+                  </div>
+                  <div
+                    dir="ltr"
+                    className="space-y-1 font-en text-text-main bg-surface/60 p-2.5 rounded-lg border border-card-border"
+                  >
+                    {speakingTemplateLines.map((line, i) => (
+                      <p key={i} className="leading-relaxed">
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {sampleAnswer && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold text-emerald-700 dark:text-emerald-400">
+                      ✨ نمونه پاسخ نمره کامل (CLB 9+ / PTE 90 Model Answer):
+                    </span>
+                    <NaturalAudioPlayer
+                      text={sampleAnswer.split(/[\/,]/)[0]?.trim() || sampleAnswer}
+                      voice="en-CA-LiamNeural"
+                      label="🔊 شنیدن نمونه پاسخ"
+                    />
+                  </div>
+                  <p
+                    dir="ltr"
+                    className="font-en text-text-main leading-relaxed bg-surface/60 p-3 rounded-lg border border-card-border"
+                  >
+                    {sampleAnswer}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="ui-card p-5 sm:p-7 flex flex-col gap-6">
         <div className="space-y-4">
           {showAudioBar && (
             <div className="pb-3 border-b border-card-border flex items-center justify-between flex-wrap gap-2">
               <NaturalAudioPlayer
-                key={`audio_${currentQ?.id ? currentQ.id : currentIndex}`}
+                key={`audio_${currentQ?.id ? currentQ.id : currentIndex}_${audioInstanceKey}`}
                 text={promptText}
                 audioUrl={null}
                 voice="en-CA-LiamNeural"
-                label="🔊 Play Official Prompt Audio"
+                allowReplay={!isSimulation}
+                label={
+                  isRespondSituation
+                    ? isSimulation
+                      ? "🔊 Situation Audio (Plays Once)"
+                      : "🔊 Situation Audio Prompt"
+                    : isSimulation
+                    ? "🔊 Official Prompt Audio (Plays Once)"
+                    : "🔊 Play Official Prompt Audio"
+                }
                 autoPlay={
-                  taskCode === "repeat_sentence" &&
-                  (status === "playing" ? true : prepSeconds === 0)
+                  isRespondSituation
+                    ? status === "playing"
+                    : isRepeatOrAsqTask(taskCode) &&
+                      (status === "playing" ? true : prepSeconds === 0)
                 }
                 onStartPlaying={() => {
-                  if (
-                    taskCode === "repeat_sentence" &&
-                    status !== "recording"
-                  ) {
+                  if (status !== "recording" && status !== "completed") {
                     setStatus("playing");
                   }
                 }}
                 onAutoplayBlocked={() => {
-                  if (
-                    taskCode === "repeat_sentence" &&
-                    status !== "recording"
-                  ) {
+                  if (status !== "recording" && status !== "completed") {
                     setStatus("ready");
                   }
                 }}
@@ -632,44 +972,99 @@ function PteCoreSpeakingContent() {
                 onEnded={handlePromptAudioEnded}
               />
 
-              {taskCode === "repeat_sentence" && (
-                <button
-                  type="button"
-                  onClick={() => setShowTranscript((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface hover:bg-surface/80 text-text-main border border-card-border transition cursor-pointer font-en"
-                >
-                  {showTranscript ? (
-                    <>
-                      <EyeOff className="w-3.5 h-3.5 text-text-muted" />
-                      <span>Hide Transcript</span>
-                    </>
-                  ) : (
-                    <>
-                      <Eye className="w-3.5 h-3.5 text-primary" />
-                      <span>View Transcript</span>
-                    </>
-                  )}
-                </button>
-              )}
+              <div className="flex items-center gap-2">
+                {isRespondSituation && (
+                  <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-surface border border-card-border text-text-muted font-en">
+                    Official Limit: 40s (30–35s is ideal)
+                  </span>
+                )}
+
+                {(isRepeatSentenceTask || isAsqTask) && canRevealHiddenText && (
+                  <button
+                    type="button"
+                    onClick={() => setShowTranscript((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface hover:bg-surface/80 text-text-main border border-card-border transition cursor-pointer font-en"
+                  >
+                    {showTranscript ? (
+                      <>
+                        <EyeOff className="w-3.5 h-3.5 text-text-muted" />
+                        <span>
+                          {isAsqTask ? "🙈 Hide Question Text" : "Hide Transcript"}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <Eye className="w-3.5 h-3.5 text-primary" />
+                        <span>
+                          {isAsqTask ? "👁️ View Question Text" : "View Transcript"}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
             </div>
           )}
 
-          {taskCode === "repeat_sentence" && !showTranscript ? (
+          {(isRepeatSentenceTask || isAsqTask) &&
+          (!showTranscript || !canRevealHiddenText) ? (
             <div className="flex flex-col items-center justify-center py-8 px-4 bg-surface rounded-xl border border-dashed border-card-border text-center gap-2">
               <p className="text-xs text-text-main font-medium font-en">
-                🎧 Listen carefully. As soon as the audio finishes, repeat the exact sentence into the microphone.
+                {isAsqTask
+                  ? "🎧 Listen carefully to the question. When the audio finishes, give a simple, short 1–3 word answer into the microphone."
+                  : "🎧 Listen carefully. As soon as the audio finishes, repeat the exact sentence into the microphone."}
               </p>
               <span className="text-[11px] text-text-muted font-en">
-                (Transcript hidden to simulate official Pearson exam conditions)
+                {isSimulation
+                  ? "(Locked in Official Exam Simulator Mode until response is completed)"
+                  : isAsqTask
+                  ? "(Question text hidden — click 'View Question Text' above to reveal in Practice Mode)"
+                  : "(Transcript hidden — click 'View Transcript' above to reveal in Practice Mode)"}
               </span>
             </div>
           ) : (
-            <div dir="ltr" className="ltr-box">
-              <div className="p-5 sm:p-6 bg-surface/60 rounded-xl border border-card-border">
-                <p className="font-en text-base sm:text-lg leading-relaxed text-text-main select-text font-medium">
-                  {promptText}
-                </p>
-              </div>
+            <div dir="ltr" className="ltr-box space-y-4">
+              {questionImageUrl ? (
+                <div className="p-4 rounded-xl border border-card-border bg-surface/40 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-text-muted">
+                    <span className="flex items-center gap-1.5 text-primary font-en">
+                      <ImageIcon className="w-4 h-4" />
+                      <span>Official Visual Prompt — Click image to zoom</span>
+                    </span>
+                    <span dir="rtl" className="text-[11px] font-normal">
+                      برای بزرگ‌نمایی روی تصویر کلیک کنید
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-white p-2.5 border border-card-border flex items-center justify-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={questionImageUrl}
+                      alt={currentQ?.title || "Visual Prompt"}
+                      onClick={() => setZoomImageUrl(questionImageUrl)}
+                      className="max-h-[420px] w-auto max-w-full mx-auto rounded-lg object-contain shadow-2xs cursor-zoom-in"
+                    />
+                  </div>
+                </div>
+              ) : isDescribeImage && chartData && chartData.series?.length > 0 ? (
+                <PteChartVisual chart={chartData} />
+              ) : null}
+
+              {(() => {
+                const trimmedPrompt = (promptText || "").trim();
+                const isRedundantDescribePrompt =
+                  isDescribeImage &&
+                  (!trimmedPrompt ||
+                    trimmedPrompt.toLowerCase().startsWith("look at the image") ||
+                    trimmedPrompt.toLowerCase() === (currentQ?.title || "").trim().toLowerCase());
+                if (isRedundantDescribePrompt) return null;
+                return (
+                  <div className="p-5 sm:p-6 bg-surface/60 rounded-xl border border-card-border">
+                    <p className="font-en text-base sm:text-lg leading-relaxed text-text-main select-text font-medium">
+                      {promptText}
+                    </p>
+                  </div>
+                );
+              })()}
             </div>
           )}
         </div>
@@ -688,7 +1083,9 @@ function PteCoreSpeakingContent() {
                 <span
                   className={`w-2.5 h-2.5 rounded-full ${
                     status === "prep"
-                      ? "bg-amber-500 animate-pulse"
+                      ? isPrepPaused
+                        ? "bg-slate-400"
+                        : "bg-amber-500 animate-pulse"
                       : status === "ready"
                       ? "bg-amber-500 animate-pulse"
                       : status === "playing"
@@ -699,9 +1096,20 @@ function PteCoreSpeakingContent() {
                   }`}
                 />
                 <span className="text-xs sm:text-sm font-bold text-text-main font-en">
-                  {status === "prep" && `Beginning in ${prepSeconds} seconds`}
-                  {status === "ready" && "Ready • Play prompt to start"}
-                  {status === "playing" && "Playing prompt audio..."}
+                  {status === "prep" &&
+                    (isPrepPaused
+                      ? `Prep Paused (${prepSeconds}s remaining)`
+                      : isRespondSituation
+                      ? `Preparing... (${prepSeconds}s remaining)`
+                      : `Beginning in ${prepSeconds} seconds`)}
+                  {status === "ready" &&
+                    (isRespondSituation
+                      ? "Ready • Click Situation Audio to start"
+                      : "Ready • Play prompt to start")}
+                  {status === "playing" &&
+                    (isRespondSituation
+                      ? "Playing situation audio..."
+                      : "Playing prompt audio...")}
                   {status === "recording" &&
                     `Recording... (${recordSeconds}s remaining)`}
                   {status === "completed" && "Completed"}
@@ -710,15 +1118,69 @@ function PteCoreSpeakingContent() {
               </div>
             </div>
 
-            {status === "prep" && (
-              <button
-                type="button"
-                onClick={handleSkipPrep}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:opacity-95 text-white text-xs font-bold shadow-2xs transition cursor-pointer font-en"
-                title="Skip preparation timer and start recording immediately"
-              >
-                <span>⚡ Skip Prep</span>
-              </button>
+            {!isSimulation && (
+              <div className="flex flex-wrap items-center gap-2">
+                {(status === "playing" || status === "ready") && showAudioBar && (
+                  <button
+                    type="button"
+                    onClick={handleSkipAudio}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface hover:bg-surface/80 text-text-main border border-card-border text-xs font-bold shadow-2xs transition cursor-pointer font-en"
+                    title={
+                      isRespondSituation
+                        ? "Skip situation audio and jump to 20s preparation timer"
+                        : "Skip prompt audio and start recording"
+                    }
+                  >
+                    <span>
+                      {isRespondSituation
+                        ? "⏭️ Skip Audio (Start 20s Prep)"
+                        : "⏭️ Skip Audio"}
+                    </span>
+                  </button>
+                )}
+
+                {status === "prep" && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setIsPrepPaused((p) => !p)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surface/80 text-text-main border border-card-border text-xs font-bold transition cursor-pointer font-en"
+                    >
+                      {isPrepPaused ? (
+                        <>
+                          <Play className="w-3.5 h-3.5 text-emerald-500" />
+                          <span>Resume Prep</span>
+                        </>
+                      ) : (
+                        <>
+                          <Pause className="w-3.5 h-3.5 text-amber-500" />
+                          <span>Pause Prep</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsPrepPaused(false);
+                        setPrepSeconds(prepTotal);
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surface/80 text-text-muted hover:text-text-main border border-card-border text-xs font-bold transition cursor-pointer font-en"
+                      title="Reset preparation countdown"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Reset</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSkipPrep}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:opacity-95 text-white text-xs font-bold shadow-2xs transition cursor-pointer font-en"
+                      title="Skip preparation timer and start recording immediately"
+                    >
+                      <span>⚡ Skip Prep</span>
+                    </button>
+                  </>
+                )}
+              </div>
             )}
           </div>
 
@@ -728,11 +1190,13 @@ function PteCoreSpeakingContent() {
                 Status:{" "}
                 <strong className="text-text-main">
                   {status === "prep"
-                    ? "Preparing..."
+                    ? `Preparing (${prepSeconds}s)...`
                     : status === "recording"
-                    ? "Recording in progress..."
+                    ? "Recording in progress (after beep)..."
                     : status === "playing"
-                    ? "Listening..."
+                    ? isRespondSituation
+                      ? "Listening to situation..."
+                      : "Listening..."
                     : status === "completed"
                     ? "Finished"
                     : "Standby"}
@@ -785,6 +1249,7 @@ function PteCoreSpeakingContent() {
               isRecordingExternal={status === "recording"}
               hideManualStartButton={shouldHideManualStart}
               autoStopSeconds={totalDuration}
+              allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
               onStartRecording={() => setStatus("recording")}
               onStopRecording={() => setStatus("completed")}
               onReset={() => {
@@ -857,16 +1322,26 @@ function PteCoreSpeakingContent() {
           evaluation={evaluationResult}
           isLoadingEvaluation={isEvaluating && !evaluationResult}
           transcript={transcriptionResult.transcript}
-          targetText={promptText}
+          targetText={isReadAloudOrRepeatTask ? promptText : undefined}
           recordedAudioUrl={recordedUrl}
           wpm={transcriptionResult.wpm}
           pauseCount={transcriptionResult.pause_count}
           durationSeconds={transcriptionResult.duration}
           exam="pte-core"
           taskTitle={`PTE Core: ${taskMeta.title}`}
+          taskCode={taskCode}
+          imageKeyElements={imageKeyElements}
+          sampleAnswer={
+            currentQ?.content?.correct_answer
+              ? Array.isArray(currentQ.content.correct_answer)
+                ? currentQ.content.correct_answer.join(" / ")
+                : String(currentQ.content.correct_answer)
+              : sampleAnswer
+          }
           onRetry={() => {
             resetEvaluationState();
-            setStatus("prep");
+            setAudioInstanceKey((k) => k + 1);
+            setStatus(getInitialStatusForTask(taskCode));
             setPrepSeconds(
               getDefaultPrepSeconds(
                 taskCode,
@@ -878,6 +1353,29 @@ function PteCoreSpeakingContent() {
           }}
           onClose={() => resetEvaluationState()}
         />
+      )}
+
+      {zoomImageUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setZoomImageUrl(null)}
+        >
+          <div className="relative max-w-5xl max-h-[90vh] bg-white p-3 rounded-2xl shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setZoomImageUrl(null)}
+              className="absolute -top-3 -right-3 p-2 rounded-full bg-card border border-card-border text-text-main shadow-md cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={zoomImageUrl}
+              alt="Zoomed Visual Prompt"
+              className="max-h-[84vh] w-auto object-contain rounded-xl"
+            />
+          </div>
+        </div>
       )}
 
       <QuotaExceededModal

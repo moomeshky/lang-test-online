@@ -1016,6 +1016,29 @@ export const SPEAKING_QUESTIONS_BANK: SpeakingQuestion[] = [
       { word: "tout compris", fa: "تمام‌شمول (فول‌برد)" },
       { word: "un acompte", fa: "پیش‌پرداخت / بیعانه" },
     ],
+    examinerRoleplayReplies: [
+      {
+        questionTopic: "Hébergement & Confort (نوع اقامتگاه)",
+        examinerResponse:
+          "Nous logeons les participants dans des éco-chalets en bois chauffés au solaire, équipés de lits confortables et de douches à l'eau chaude.",
+        faTranslation:
+          "ما شرکت‌کنندگان را در کلبه‌های چوبی بوم‌گردی با گرمایش خورشیدی، تخت‌های راحت و دوش آب گرم اسکان می‌دهیم.",
+      },
+      {
+        questionTopic: "Transport & Départ (حمل‌ونقل و حرکت)",
+        examinerResponse:
+          "Une navette électrique part du centre-ville de Montréal le vendredi à 17h30. Le trajet dure environ deux heures.",
+        faTranslation:
+          "یک مینی‌بوس برقی روز جمعه ساعت ۱۷:۳۰ از مرکز شهر مونترال حرکت می‌کند و مسیر حدود دو ساعت طول می‌کشد.",
+      },
+      {
+        questionTopic: "Tarifs, Réductions & Annulation (هزینه و شرایط کنسلی)",
+        examinerResponse:
+          "Le forfait tout compris est à 290 dollars par adulte, avec un rabais de 15 % pour les étudiants et les familles. Vous pouvez annuler sans frais jusqu'à 72 heures avant le départ.",
+        faTranslation:
+          "بسته کامل برای هر بزرگسال ۲۹۰ دلار است و ۱۵٪ تخفیف برای دانشجویان و خانواده‌ها دارد. تا ۷۲ ساعت قبل از حرکت امکان لغو رایگان وجود دارد.",
+      },
+    ],
     nativeSampleTranscript:
       "Allô, bonjour ! Je vous appelle car je viens de voir votre annonce concernant le séjour éco-aventure en Mauricie et cette offre m'intéresse énormément. Auriez-vous quelques minutes pour répondre à mes questions ? Tout d'abord, quel type d'hébergement écologique proposez-vous exactement : s'agit-il de chalets en bois ou de tentes équipées ? Par ailleurs, le transport depuis Montréal est-il inclus dans le forfait ou prévoyez-vous une navette ? Concernant les activités de canoë-kayak, fournissez-vous tout le matériel de sécurité ? Enfin, quel est le tarif exact par personne et quelles sont les modalités d'annulation en cas de mauvais temps ?",
   },
@@ -1056,6 +1079,29 @@ export const SPEAKING_QUESTIONS_BANK: SpeakingQuestion[] = [
       { word: "joindre l'utile à l'agréable", fa: "هم فال و هم تماشا (ترکیب کار مفید و تفریح)" },
       { word: "au grand air", fa: "در هوای آزاد" },
       { word: "convivial", fa: "صمیمی و دلپذیر" },
+    ],
+    examinerRoleplayReplies: [
+      {
+        questionTopic: "Objection 1 : La fatigue de la semaine (بهانه خستگی)",
+        examinerResponse:
+          "Franchement, j'ai eu une semaine épuisante au bureau. Le dimanche matin, j'ai juste envie de faire la grasse matinée !",
+        faTranslation:
+          "صادقانه بگویم هفته بسیار خسته‌کننده‌ای در سر کار داشتم و یکشنبه صبح فقط دلم می‌خواهد تا دیروقت بخوابم!",
+      },
+      {
+        questionTopic: "Objection 2 : Le manque d'expérience et de matériel (نداشتن تجربه و ابزار)",
+        examinerResponse:
+          "En plus, je n'y connais rien en jardinage et je n'ai même pas de pelle ni de gants chez moi.",
+        faTranslation:
+          "علاوه بر این، من هیچ سررشته‌ای از باغبانی ندارم و حتی بیلچه یا دستکش هم در خانه ندارم.",
+      },
+      {
+        questionTopic: "Objection 3 : La météo et le transport (نگرانی بابت آب‌وهوا و مسیر)",
+        examinerResponse:
+          "Et s'il pleut dimanche ? En plus, le parc régional est assez loin et ma voiture est au garage.",
+        faTranslation:
+          "اگر یکشنبه باران ببارد چه؟ تازه پارک منطقه‌ای خیلی دور است و ماشین من هم در تعمیرگاه است.",
+      },
     ],
     nativeSampleTranscript:
       "Salut Camille ! Dis-moi, tu es libre ce dimanche ? Je viens de voir une affiche pour une journée citoyenne de reboisement au parc régional, et j'ai tout de suite pensé à toi ! Je sais que tu as eu une semaine chargée au bureau, mais justement, c'est l'occasion rêvée de joindre l'utile à l'agréable en prenant un grand bol d'air frais. En plus, tout l'équipement est fourni sur place et la matinée se termine par un grand pique-nique convivial avec des produits locaux. Allez, laisse-toi tenter, je passe te chercher en voiture à neuf heures !",

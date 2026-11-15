@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getRubricForExam } from "@/lib/scoring/rubrics";
+import { getWritingSpec } from "@/lib/scoring/officialWritingSpecs";
+import { buildDynamicSummaryFromPassage } from "@/lib/ghostTemplates";
+import {
+  detectEnglishIssues,
+  isKnownValidPhrase,
+  analyzeEmailStructure,
+} from "@/lib/grammarRules";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { savePracticeSubmission } from "@/lib/submissionsRepo";
 import { checkQuotaGuard } from "@/lib/quotaGuard";
@@ -14,6 +21,8 @@ export interface EvaluateWritingPayload {
   user_response: string;
   time_spent?: number; // seconds
   user_id?: string;
+  sample_answer?: string;
+  key_points?: string[];
 }
 
 export interface InLineCorrection {
@@ -103,43 +112,423 @@ async function persistWritingResult(
   }
 }
 
+function computePteSwtFormScore(text: string, wordCount: number): {
+  score: number;
+  feedback: string;
+} {
+  const trimmed = text.trim();
+  const hasBullets = /(?:^|\n)\s*(?:[-•*]|\d+\.)\s+/m.test(trimmed);
+  const lettersOnly = trimmed.replace(/[^a-zA-Z]/g, "");
+  const isAllCaps =
+    lettersOnly.length > 10 && lettersOnly === lettersOnly.toUpperCase();
+
+  if (hasBullets) {
+    return {
+      score: 0,
+      feedback:
+        "امتیاز Form صفر شد: در تسک Summarize Written Text نباید از بولت‌پوینت یا لیست شماره‌گذاری‌شده استفاده کنید.",
+    };
+  }
+  if (isAllCaps) {
+    return {
+      score: 0,
+      feedback:
+        "امتیاز Form صفر شد: نوشتن تمام کلمات با حروف بزرگ (ALL CAPS) در پیرسون نمره فرم را صفر می‌کند.",
+    };
+  }
+  if (wordCount >= 25 && wordCount <= 50) {
+    return {
+      score: 2,
+      feedback: `عالی! تعداد کلمات شما (${wordCount} کلمه) دقیقاً در بازه طلایی و رسمی PTE Core (۲۵ تا ۵۰ کلمه) قرار دارد (۲ از ۲ امتیاز).`,
+    };
+  }
+  if ((wordCount >= 20 && wordCount <= 24) || (wordCount >= 51 && wordCount <= 60)) {
+    return {
+      score: 1,
+      feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه ایده‌آل ۲۵ تا ۵۰ کلمه است (در بازه مرزی ۲۰–۲۴ یا ۵۱–۶۰ کلمه ۱ امتیاز از ۲ امتیاز تعلق می‌گیرد).`,
+    };
+  }
+  return {
+    score: 0,
+    feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از سقف مجاز پیرسون (کمتر از ۲۰ یا بیشتر از ۶۰ کلمه) است و امتیاز Form صفر محاسبه شد.`,
+  };
+}
+
+function computePteSstFormScore(
+  text: string,
+  wordCount: number
+): { score: number; feedback: string } {
+  const trimmed = text.trim();
+  const hasPunctuation = /[.!?]$/.test(trimmed);
+  const letters = trimmed.replace(/[^a-zA-Z]/g, "");
+  const isAllCaps =
+    letters.length > 5 && letters === letters.toUpperCase();
+
+  if (!hasPunctuation) {
+    return {
+      score: 0,
+      feedback:
+        "امتیاز Form صفر شد: خلاصه باید با نقطه (.) در پایان جمله بسته شود.",
+    };
+  }
+  if (isAllCaps) {
+    return {
+      score: 0,
+      feedback:
+        "امتیاز Form صفر شد: نوشتن تمام کلمات با حروف بزرگ (ALL CAPS) در پیرسون نمره فرم را صفر می‌کند.",
+    };
+  }
+  if (wordCount >= 20 && wordCount <= 30) {
+    return {
+      score: 2,
+      feedback: `عالی! تعداد کلمات شما (${wordCount} کلمه) دقیقاً در بازه رسمی PTE Core برای Summarize Spoken Text (۲۰ تا ۳۰ کلمه) قرار دارد (۲ از ۲ امتیاز).`,
+    };
+  }
+  if ((wordCount >= 15 && wordCount <= 19) || (wordCount >= 31 && wordCount <= 35)) {
+    return {
+      score: 1,
+      feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه ایده‌آل ۲۰ تا ۳۰ کلمه است (در بازه مرزی ۱۵–۱۹ یا ۳۱–۳۵ کلمه ۱ امتیاز از ۲ امتیاز تعلق می‌گیرد).`,
+    };
+  }
+  return {
+    score: 0,
+    feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه مجاز پیرسون (کمتر از ۱۵ یا بیشتر از ۳۵ کلمه) است و امتیاز Form صفر محاسبه شد.`,
+  };
+}
+
 /**
  * Deterministic heuristic evaluation fallback when API is unavailable or rate-limited.
  */
 function generateHeuristicFallback(
   payload: EvaluateWritingPayload,
-  rubric: ReturnType<typeof getRubricForExam>
+  rubric: ReturnType<typeof getRubricForExam>,
+  isPteSwt = false,
+  isPteEmail = false,
+  isPteSst = false
 ): WritingEvaluationResponse {
   const text = payload.user_response.trim();
   const words = text.split(/\s+/).filter(Boolean);
   const wordCount = words.length;
 
-  const isFrench = payload.exam.toLowerCase().includes("tcf") || payload.exam.toLowerCase().includes("tef");
+  const isFrench =
+    payload.exam.toLowerCase().includes("tcf") ||
+    payload.exam.toLowerCase().includes("tef");
 
-  // Basic heuristic checks
-  const inLineCorrections: InLineCorrection[] = [];
+  // Deterministic checks with ZERO false positives
+  const rawIssues = isFrench ? [] : detectEnglishIssues(text);
+  const inLineCorrections: InLineCorrection[] = rawIssues.filter(
+    (i) => !isKnownValidPhrase(i.original)
+  );
 
-  // Check basic capitalization or punctuation
-  if (text.length > 0 && !/^[A-ZÀ-ÖØ-ß]/.test(text)) {
+  // Check basic capitalization for French if needed
+  if (isFrench && text.length > 0 && !/^[A-ZÀ-ÖØ-ß]/.test(text)) {
     inLineCorrections.push({
       original: text.slice(0, 15) + "...",
       corrected: text.charAt(0).toUpperCase() + text.slice(1, 15) + "...",
-      explanation: isFrench ? "جمله باید با حرف بزرگ شروع شود." : "Sentences must start with a capital letter.",
+      explanation: "جمله باید با حرف بزرگ شروع شود.",
       type: "punctuation",
     });
   }
 
-  // Check for common contractions in formal writing
-  if (!isFrench && /\b(gonna|wanna|can't|don't)\b/i.test(text)) {
-    const match = text.match(/\b(gonna|wanna|can't|don't)\b/i);
-    if (match) {
-      inLineCorrections.push({
-        original: match[0],
-        corrected: match[0].toLowerCase() === "can't" ? "cannot" : "do not",
-        explanation: "در نگارش اداری و رسمی آزمون، استفاده از اشکال مخفف (Contractions) امتیاز کسر می‌کند.",
-        type: "vocab",
-      });
-    }
+  // 1. PTE Core Write Email (Dedicated 7-trait Pearson Evaluation)
+  if (isPteEmail) {
+    const spellingIssues = inLineCorrections.filter((i) => i.type === "spelling");
+    const grammarIssues = inLineCorrections.filter((i) => i.type === "grammar");
+    const struct = analyzeEmailStructure(text);
+
+    // Form (0-2): 50-120 words = 2, 30-49 or 121-140 = 1, otherwise 0
+    const emailFormScore =
+      wordCount >= 50 && wordCount <= 120
+        ? 2
+        : (wordCount >= 30 && wordCount <= 49) || (wordCount >= 121 && wordCount <= 140)
+        ? 1
+        : 0;
+    const emailFormFeedback =
+      emailFormScore === 2
+        ? `تعداد کلمات شما (${wordCount}) در بازه رسمی ۵۰ تا ۱۲۰ کلمه است (۲ از ۲).`
+        : emailFormScore === 1
+        ? `تعداد کلمات شما (${wordCount}) در بازه مرزی قرار دارد (۱ از ۲).`
+        : `تعداد کلمات شما (${wordCount}) خارج از بازه مجاز است (۰ از ۲).`;
+
+    // Spelling (0-2): MUST be 2/2 if 0 spelling errors
+    const spellingScore = spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length);
+    const spellingFeedback =
+      spellingScore === 2
+        ? "املای تمامی کلمات صحیح است و هیچ خطای املایی در متن مشاهده نشد (۲ از ۲)."
+        : `تعداد ${spellingIssues.length} مورد خطای املایی در متن مشاهده شد.`;
+
+    // Organization (0-2): MUST be 2/2 if clear paragraphs (greeting, body, sign-off)
+    const isWellOrganized = struct.hasGreeting && struct.hasSignOff && struct.paragraphs >= 2;
+    const orgScore = isWellOrganized ? 2 : 1;
+    const orgFeedback =
+      orgScore === 2
+        ? "ساختار پاراگراف‌بندی، تفکیک آغازین و پایانی، و پیوستگی ایده‌ها کاملاً استاندارد است (۲ از ۲)."
+        : "پاراگراف‌بندی متن یا پیوستگی جملات نیازمند انسجام و تفکیک بیشتری است.";
+
+    // Grammar (0-2): 2/2 if 0 errors, 1/2 if 1-2 errors (such as 'I am look forward')
+    const grammarScore = grammarIssues.length === 0 ? 2 : grammarIssues.length <= 2 ? 1 : 0;
+    const grammarFeedback =
+      grammarScore === 2
+        ? "ساختار دستوری جملات صحیح و بدون خطای گرامری است (۲ از ۲)."
+        : `تعداد ${grammarIssues.length} خطای دستوری (مانند ساختار فعل یا تطابق) مشاهده شد که در کادر تحلیل مشخص شده است (۱ از ۲).`;
+
+    // Email Conventions (0-2): 2/2 if proper salutation and sign-off
+    const convScore = struct.hasGreeting && struct.hasSignOff ? 2 : 1;
+    const convFeedback =
+      convScore === 2
+        ? "قواعد نامه‌نگاری رسمی شامل سلام آغازین، شرح هدف و خداحافظی پایانی به درستی رعایت شده است (۲ از ۲)."
+        : "قواعد آغازین یا پایانی ایمیل اداری (Salutation / Sign-off) به طور کامل درج نشده است.";
+
+    // Content (0-3)
+    const contentScore = wordCount >= 80 ? 3 : wordCount >= 50 ? 2.5 : 2;
+    const contentFeedback =
+      contentScore >= 3
+        ? "تمام محورهای اصلی سناریوی ایمیل با جزئیات کافی پوشش داده شده است (۳ از ۳)."
+        : "محورهای اصلی ایمیل تا حد خوبی پوشش داده شده است.";
+
+    // Vocabulary (0-2)
+    const vocabScore = wordCount >= 70 ? 2 : 1.5;
+    const vocabFeedback = "انتخاب لغات و لحن ایمیل متناسب با فضای کاری است (۲ از ۲).";
+
+    const subScores: SubScoreItem[] = [
+      { criterion: "Content", criterion_id: "content", score: contentScore, max_score: 3, feedback: contentFeedback },
+      { criterion: "Email Conventions", criterion_id: "email_conventions", score: convScore, max_score: 2, feedback: convFeedback },
+      { criterion: "Form", criterion_id: "form", score: emailFormScore, max_score: 2, feedback: emailFormFeedback },
+      { criterion: "Organization", criterion_id: "organization", score: orgScore, max_score: 2, feedback: orgFeedback },
+      { criterion: "Grammar", criterion_id: "grammar", score: grammarScore, max_score: 2, feedback: grammarFeedback },
+      { criterion: "Vocabulary", criterion_id: "vocabulary", score: vocabScore, max_score: 2, feedback: vocabFeedback },
+      { criterion: "Spelling", criterion_id: "spelling", score: spellingScore, max_score: 2, feedback: spellingFeedback },
+    ];
+
+    const rawTotal = subScores.reduce((sum, s) => sum + s.score, 0);
+    const overallScore = Math.min(90, Math.max(10, Math.round((rawTotal / 15) * 90)));
+    const benchmark =
+      rawTotal >= 14 ? "CLB 10" : rawTotal >= 12 ? "CLB 9" : rawTotal >= 10 ? "CLB 8" : rawTotal >= 8 ? "CLB 7" : rawTotal >= 6 ? "CLB 6" : "CLB 5";
+
+    return {
+      overall_score: overallScore,
+      max_score: 90,
+      estimated_clb_or_nclb: benchmark,
+      sub_scores: subScores,
+      strengths: [
+        `رعایت بازه کلمات استاندارد PTE Core (${wordCount} کلمه).`,
+        convScore === 2 ? "رعایت قواعد سلام و امضای استاندارد ایمیل اداری." : "پوشش کلی هدف سناریوی مطرح شده.",
+      ],
+      weaknesses: [
+        ...(grammarIssues.length > 0 ? [grammarIssues[0].explanation] : []),
+        ...(emailFormScore < 2 ? [emailFormFeedback] : []),
+        "برای کسب نمره CLB 10، به تنوع حروف ربط و پیوستگی ایده‌ها در هر پاراگراف توجه نمایید.",
+      ].slice(0, 3),
+      in_line_corrections: inLineCorrections,
+      model_rewrite_clb9: payload.sample_answer || "Dear Team,\n\nI am writing to share details regarding our upcoming gathering...",
+      notes: "ارزیابی تحلیلی استاندارد PTE Core (Write Email)",
+      is_fallback: true,
+    };
+  }
+
+  if (isPteSwt) {
+    const formCheck = computePteSwtFormScore(text, wordCount);
+    const passageTokens = (payload.prompt_text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 5);
+    const uniquePassageSet = new Set(passageTokens);
+    const matchedKeywords = words.filter((w) =>
+      uniquePassageSet.has(w.toLowerCase().replace(/[^a-z0-9]/g, ""))
+    );
+
+    const contentScore =
+      formCheck.score === 0 && wordCount < 12
+        ? 0
+        : matchedKeywords.length >= 4
+        ? 2
+        : matchedKeywords.length >= 2
+        ? 1.5
+        : 1;
+    const grammarScore = inLineCorrections.length === 0 ? 2 : 1;
+    const vocabScore = matchedKeywords.length >= 3 ? 2 : 1.5;
+
+    const subScores: SubScoreItem[] = [
+      {
+        criterion: "Content",
+        criterion_id: "content",
+        score: contentScore,
+        max_score: 2,
+        feedback:
+          contentScore >= 2
+            ? "نکات کلیدی و ایده اصلی متن به خوبی در خلاصه شما پوشش داده شده است."
+            : "بخشی از ایده‌های اصلی متن پوشش داده شده، اما اشاره به نتیجه یا چالش پایانی متن نمره Content را کامل می‌کند.",
+      },
+      {
+        criterion: "Form",
+        criterion_id: "form",
+        score: formCheck.score,
+        max_score: 2,
+        feedback: formCheck.feedback,
+      },
+      {
+        criterion: "Grammar",
+        criterion_id: "grammar",
+        score: grammarScore,
+        max_score: 2,
+        feedback:
+          grammarScore >= 2
+            ? "ساختار جمله‌بندی و علائم نگارشی استاندارد و بدون خطای ساختاری است."
+            : "برای کسب نمره کامل گرامر (۲ از ۲)، از حروف ربط مرکب مانند although، whereas یا ; however استفاده کنید.",
+      },
+      {
+        criterion: "Vocabulary",
+        criterion_id: "vocabulary",
+        score: vocabScore,
+        max_score: 2,
+        feedback:
+          "انتخاب واژگان متناسب با موضوع متن است؛ همواره سعی کنید به جای کپی مستقیم عبارات، از مترادف‌ها (Paraphrasing) استفاده نمایید.",
+      },
+    ];
+
+    const { overallScore, estimatedBenchmark } = rubric.calculateOverall({
+      content: contentScore,
+      form: formCheck.score,
+      grammar: grammarScore,
+      vocabulary: vocabScore,
+    });
+
+    const modelAnswer =
+      payload.sample_answer ||
+      buildDynamicSummaryFromPassage(payload.prompt_text, "swt") ||
+      "Canadian cities are adopting prefabricated mass timber for mid-rise housing because it reduces carbon emissions and accelerates construction, although high insurance premiums and a shortage of specialized engineers still limit widespread implementation.";
+
+    return {
+      overall_score: overallScore,
+      max_score: 90,
+      estimated_clb_or_nclb: estimatedBenchmark,
+      sub_scores: subScores,
+      strengths: [
+        formCheck.score === 2
+          ? `رعایت دقیق بازه کلمات استاندارد PTE Core (${wordCount} کلمه از بازه ۲۵ تا ۵۰ کلمه).`
+          : `نگارش خلاصه مرتبط با موضوع اصلی متن (${wordCount} کلمه).`,
+        "حفظ انسجام معنایی و اشاره به محورهای کلیدی متن ریدینگ.",
+      ],
+      weaknesses: [
+        ...(formCheck.score < 2 ? [formCheck.feedback] : []),
+        "برای ارتقای نمره Vocabulary و Content به سطح CLB 9+، نکات ابتدایی و پایانی متن را با کلمات مترادف (Paraphrase) در ۱ تا ۲ جمله ترکیب کنید.",
+      ],
+      in_line_corrections: inLineCorrections,
+      model_rewrite_clb9: modelAnswer,
+      notes: "ارزیابی بر اساس روبریک رسمی PTE Core Summarize Written Text (۲۵ تا ۵۰ کلمه)",
+      is_fallback: true,
+    };
+  }
+
+  if (isPteSst) {
+    const formCheck = computePteSstFormScore(text, wordCount);
+    const spellingIssues = inLineCorrections.filter((i) => i.type === "spelling");
+    const grammarIssues = inLineCorrections.filter((i) => i.type === "grammar");
+    const passageTokens = (payload.prompt_text || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 5);
+    const uniquePassageSet = new Set(passageTokens);
+    const matchedKeywords = words.filter((w) =>
+      uniquePassageSet.has(w.toLowerCase().replace(/[^a-z0-9]/g, ""))
+    );
+
+    const contentScore =
+      formCheck.score === 0 && wordCount < 10
+        ? 0
+        : matchedKeywords.length >= 3
+        ? 2
+        : matchedKeywords.length >= 1
+        ? 1.5
+        : 1;
+    const grammarScore = grammarIssues.length === 0 ? 2 : 1;
+    const vocabScore = matchedKeywords.length >= 2 ? 2 : 1.5;
+    const spellingScore = spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length);
+
+    const subScores: SubScoreItem[] = [
+      {
+        criterion: "Content",
+        criterion_id: "content",
+        score: contentScore,
+        max_score: 2,
+        feedback:
+          contentScore >= 2
+            ? "نکات کلیدی فایل صوتی به خوبی در خلاصه شما پوشش داده شده است (۲ از ۲)."
+            : "بخشی از پیام اصلی فایل صوتی ذکر شده است، اما پوشش دقیق‌تر علت و نتیجه نمره Content را کامل می‌کند.",
+      },
+      {
+        criterion: "Form",
+        criterion_id: "form",
+        score: formCheck.score,
+        max_score: 2,
+        feedback: formCheck.feedback,
+      },
+      {
+        criterion: "Grammar",
+        criterion_id: "grammar",
+        score: grammarScore,
+        max_score: 2,
+        feedback:
+          grammarScore >= 2
+            ? "ساختار دستوری جمله صحیح و استاندارد است (۲ از ۲)."
+            : "در ساختار جمله خطای گرامری مشاهده شد که در بخش تحلیل تعاملی مشخص شده است.",
+      },
+      {
+        criterion: "Vocabulary",
+        criterion_id: "vocabulary",
+        score: vocabScore,
+        max_score: 2,
+        feedback: "انتخاب واژگان متناسب با موضوع فایل صوتی است.",
+      },
+      {
+        criterion: "Spelling",
+        criterion_id: "spelling",
+        score: spellingScore,
+        max_score: 2,
+        feedback:
+          spellingScore === 2
+            ? "املای تمامی واژگان کاملاً صحیح است (۲ از ۲)."
+            : `تعداد ${spellingIssues.length} خطای املایی در خلاصه شما مشاهده شد.`,
+      },
+    ];
+
+    const { overallScore, estimatedBenchmark } = rubric.calculateOverall({
+      content: contentScore,
+      form: formCheck.score,
+      grammar: grammarScore,
+      vocabulary: vocabScore,
+      spelling: spellingScore,
+    });
+
+    const modelAnswer =
+      payload.sample_answer ||
+      buildDynamicSummaryFromPassage(payload.prompt_text, "sst") ||
+      "The speaker explains the primary initiatives and measurable outcomes discussed in the recording while highlighting key operational improvements.";
+
+    return {
+      overall_score: overallScore,
+      max_score: 90,
+      estimated_clb_or_nclb: estimatedBenchmark,
+      sub_scores: subScores,
+      strengths: [
+        formCheck.score === 2
+          ? `رعایت دقیق بازه کلمات استاندارد PTE Core SST (${wordCount} کلمه از بازه ۲۰ تا ۳۰ کلمه).`
+          : `نگارش خلاصه مرتبط با موضوع فایل صوتی (${wordCount} کلمه).`,
+        spellingScore === 2
+          ? "دقت املایی کامل در نوشتن واژگان کلیدی شنیده شده."
+          : "اشاره به محورهای اصلی فایل صوتی.",
+      ],
+      weaknesses: [
+        ...(formCheck.score < 2 ? [formCheck.feedback] : []),
+        "در Summarize Spoken Text آزمون PTE Core، خلاصه خود را دقیقاً بین ۲۰ تا ۳۰ کلمه تنظیم کنید تا ۲ امتیاز کامل Form را کسب نمایید.",
+      ],
+      in_line_corrections: inLineCorrections,
+      model_rewrite_clb9: modelAnswer,
+      notes: "ارزیابی بر اساس روبریک رسمی PTE Core Summarize Spoken Text (۲۰ تا ۳۰ کلمه)",
+      is_fallback: true,
+    };
   }
 
   // Calculate sub-scores based on length and structure
@@ -230,24 +619,117 @@ export async function POST(req: NextRequest) {
     return guard.response;
   }
 
-  const rubric = getRubricForExam(exam);
+  const taskIdOrType = (payload.task_id || payload.task_type || "").toLowerCase();
+  const isPte = exam.toLowerCase().includes("pte");
+  const isPteSwt =
+    isPte &&
+    (taskIdOrType === "swt" ||
+      taskIdOrType.includes("summarize_written_text") ||
+      taskIdOrType.includes("summarize-written-text") ||
+      taskIdOrType.includes("summarize written text"));
+
+  const isPteSst =
+    isPte &&
+    !isPteSwt &&
+    (taskIdOrType === "sst" ||
+      taskIdOrType.includes("summarize_spoken_text") ||
+      taskIdOrType.includes("summarize-spoken-text") ||
+      taskIdOrType.includes("summarize spoken text"));
+
+  const isPteEmail =
+    isPte &&
+    !isPteSwt &&
+    !isPteSst &&
+    (taskIdOrType === "we" ||
+      taskIdOrType.includes("write_email") ||
+      taskIdOrType.includes("write-email") ||
+      taskIdOrType.includes("email"));
+
+  // Official 7-trait PTE Core Write Email rubric (15 raw points)
+  const PTE_EMAIL_CRITERIA = [
+    { criterion: "Content", criterion_id: "content", max_score: 3, description: "Does the email address ALL three bullet points / prompts of the situation?" },
+    { criterion: "Email Conventions", criterion_id: "email_conventions", max_score: 2, description: "Proper salutation, opening purpose, closing sentence and sign-off." },
+    { criterion: "Form", criterion_id: "form", max_score: 2, description: "Word count: 2 for 50–120 words, 1 for 30–49 or 121–140, 0 otherwise." },
+    { criterion: "Organization", criterion_id: "organization", max_score: 2, description: "Clear paragraphing, logical flow and cohesive devices." },
+    { criterion: "Grammar", criterion_id: "grammar", max_score: 2, description: "Grammatical accuracy and sentence variety." },
+    { criterion: "Vocabulary", criterion_id: "vocabulary", max_score: 2, description: "Tone/register appropriate to the recipient and lexical precision." },
+    { criterion: "Spelling", criterion_id: "spelling", max_score: 2, description: "Spelling accuracy." },
+  ];
+  const emailWordCount = user_response.trim().split(/\s+/).filter(Boolean).length;
+  const emailFormScore =
+    emailWordCount >= 50 && emailWordCount <= 120
+      ? 2
+      : (emailWordCount >= 30 && emailWordCount <= 49) || (emailWordCount >= 121 && emailWordCount <= 140)
+      ? 1
+      : 0;
+  const emailFormFeedback =
+    emailFormScore === 2
+      ? `تعداد کلمات شما (${emailWordCount}) در بازه رسمی ۵۰ تا ۱۲۰ کلمه است (۲ از ۲).`
+      : emailFormScore === 1
+      ? `تعداد کلمات شما (${emailWordCount}) کمی خارج از بازه ۵۰–۱۲۰ است (بازه مرزی ۳۰–۴۹ یا ۱۲۱–۱۴۰؛ ۱ از ۲).`
+      : `تعداد کلمات شما (${emailWordCount}) بسیار خارج از بازه مجاز است (کمتر از ۳۰ یا بیشتر از ۱۴۰؛ ۰ از ۲).`;
+
+  const rubric = getRubricForExam(exam, taskIdOrType);
   const isFrench = exam.toLowerCase().includes("tcf") || exam.toLowerCase().includes("tef");
+  const wordCount = user_response.trim().split(/\s+/).filter(Boolean).length;
+  const swtFormEval = isPteSwt ? computePteSwtFormScore(user_response, wordCount) : null;
+  const sstFormEval = isPteSst ? computePteSstFormScore(user_response, wordCount) : null;
 
   const apiKey = process.env.OPENROUTER_API_KEY || process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
     // Graceful deterministic fallback
-    const fallback = generateHeuristicFallback(payload, rubric);
+    const fallback = generateHeuristicFallback(payload, rubric, isPteSwt, isPteEmail, isPteSst);
     fallback.submission_id = await persistWritingResult(payload, fallback, authHeader);
     return NextResponse.json(fallback);
   }
 
   // Construct rigorous senior examiner system prompt
-  const criteriaJsonSchema = rubric.criteria.map((c) => ({
-    criterion: c.name,
-    max_score: c.maxScore,
+  const criteriaJsonSchema = (isPteEmail ? PTE_EMAIL_CRITERIA : rubric.criteria).map((c: any) => ({
+    criterion: c.criterion || c.name,
+    max_score: c.max_score || c.maxScore,
     description: c.description,
   }));
+
+  const pteSwtSpecialRules = isPteSwt
+    ? `\nOFFICIAL PEARSON PTE CORE SUMMARIZE WRITTEN TEXT (SWT) RULES (CRITICAL):
+- Unlike PTE Academic, PTE Core SWT requires a summary of 25 to 50 words, and candidates ARE ALLOWED to write 1 to 3 sentences (do NOT penalize a candidate for writing 2 sentences!).
+- Candidate's exact word count is ${wordCount} words.
+- Official Form score (0–2): ${swtFormEval?.score}/2 (${swtFormEval?.feedback}). You MUST set the "Form" sub_score to ${swtFormEval?.score} out of 2.
+- Score each of the 4 criteria ("Content", "Form", "Grammar", "Vocabulary") with INTEGER scores 0, 1 or 2 (max_score: 2). The final overall score is computed from the raw total out of 8.
+- GRAMMAR/VOCABULARY CALIBRATION: If the summary has zero genuine grammatical errors and uses accurate academic paraphrasing, award 2/2 for Grammar and 2/2 for Vocabulary. Do NOT list "corrections" for stylistic preferences. A compound predicate sharing one subject (e.g. "It reduces emissions, offers fire resistance, and speeds up construction, but faces challenges...") is VALID; never demand a repeated pronoun like "but it faces". Only report in_line_corrections for real errors.
+${payload.sample_answer ? `- Reference Model Summary for this passage: "${payload.sample_answer}"` : ""}\n`
+    : isPteSst
+    ? `\nOFFICIAL PEARSON PTE CORE SUMMARIZE SPOKEN TEXT (SST) RULES (CRITICAL):
+- Unlike PTE Academic (50-70 words), PTE Core Summarize Spoken Text (SST) requires a concise summary of 20 to 30 words!
+- Candidate's exact word count is ${wordCount} words.
+- Official Form score (0–2): ${sstFormEval?.score}/2 (${sstFormEval?.feedback}). You MUST set the "Form" sub_score to ${sstFormEval?.score} out of 2.
+- Score each of the 5 criteria ("Content", "Form", "Grammar", "Vocabulary", "Spelling") with INTEGER scores 0, 1 or 2 (max_score: 2). Total raw points = 10.
+- Model rewrite ("model_rewrite_clb9") MUST be between 20 and 30 words!
+${payload.sample_answer ? `- Reference Model Summary (20–30 words): "${payload.sample_answer}"` : ""}\n`
+    : isPte
+    ? `\nOFFICIAL PEARSON PTE CORE WRITE EMAIL RULES (7 traits, 15 raw points):
+- Expected length: 50 to 120 words (Candidate's word count: ${emailWordCount} words); aim for ~100.
+- Score EXACTLY these 7 criteria as INTEGERS: Content (0-3, max_score 3), Email Conventions (0-2), Form (0-2), Organization (0-2), Grammar (0-2), Vocabulary (0-2), Spelling (0-2).
+- Form is fixed by word count: you MUST set Form = ${emailFormScore} (max_score 2).
+- Content: award 3 only if ALL three bullet points of the situation are addressed.
+- Organization: Award 2/2 if the email has clear paragraphs (greeting, body paragraphs, sign-off) and logical connectors.
+- Spelling: Award 2/2 if there are zero real spelling errors. Only deduct if a genuine word is misspelled.
+- Grammar: Evaluate sentence by sentence. You MUST detect auxiliary verb agreement and verb tense errors (such as "I am look forward..." -> must be "I look forward..." or "I am looking forward..."). If there is 1 such error, award Grammar = 1/2 and report the exact error in in_line_corrections. If 0 grammar errors, award 2/2.
+- CRITICAL: NEVER flag grammatically correct phrases like "collaborative", "collaborative working environment", "It will also be a great opportunity", or "all there" as errors!
+- In 'in_line_corrections', ONLY report real grammatical, lexical, spelling, or punctuation errors. If there are no errors in a sentence, do NOT invent stylistic corrections.
+${payload.sample_answer ? `- Reference Model Email for this prompt: "${payload.sample_answer}"` : ""}\n`
+    : "";
+
+  const officialSpec = getWritingSpec(exam, taskIdOrType);
+  const officialSpecNote =
+    officialSpec && !isPte
+      ? `\nOFFICIAL TASK SPEC (${officialSpec.title}):
+- Required length: ${officialSpec.minWords}–${officialSpec.maxWords} words (candidate wrote ${wordCount}).
+${officialSpec.penaltyBelowWords ? `- CELPIP: penalize heavily if the response is under ${officialSpec.penaltyBelowWords} or over ${officialSpec.penaltyAboveWords} words.\n` : ""}- Scoring scale: ${officialSpec.scale}.
+- Official dimensions (score each consistently with its max): ${officialSpec.traits.map((t) => `${t.name} (0-${t.max})`).join(", ")}.
+- Keep the overall score mathematically consistent with the sub-scores.\n`
+      : "";
 
   const systemPrompt = `You are a certified, senior official examiner for ${rubric.examName} writing exams for Canadian Immigration (IRCC).
 Evaluate the candidate's writing response with absolute accuracy according to official ${rubric.examName} scoring rubrics.
@@ -255,7 +737,7 @@ Evaluate the candidate's writing response with absolute accuracy according to of
 Exam: ${rubric.examName}
 Scoring Scale: ${rubric.scoreScale} (Max score: ${rubric.maxScore})
 Target Benchmark: ${isFrench ? "NCLC 4 to NCLC 10+" : "CLB 4 to CLB 10+"}
-
+${pteSwtSpecialRules}${officialSpecNote}
 Official Rubric Criteria:
 ${JSON.stringify(criteriaJsonSchema, null, 2)}
 
@@ -328,39 +810,62 @@ Guidelines:
       const geminiData = await geminiRes.json();
       rawJsonText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
     } else {
-      // OpenRouter API endpoint with Smart Model Routing (Comprehensive Evaluation)
+      // OpenRouter API endpoint with Smart Model Routing and multi-model fallback
       const modelConfig = getModelRoutingConfig("comprehensive");
-      const openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://linguaprep.ai",
-          "X-Title": "LinguaPrep AI Writing Evaluator",
-        },
-        body: JSON.stringify({
-          model: modelConfig.model,
-          max_tokens: modelConfig.max_tokens, // Strict 1200 max_tokens to prevent runaway costs
-          response_format: { type: "json_object" },
-          temperature: modelConfig.temperature,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userMessage },
-          ],
-        }),
-      });
+      const candidateModels = Array.from(
+        new Set([
+          modelConfig.model,
+          "google/gemini-2.5-flash",
+          "anthropic/claude-3-5-haiku",
+          "openai/gpt-4o-mini",
+        ])
+      );
 
-      if (!openRouterRes.ok) {
-        throw new Error(`OpenRouter API error: ${openRouterRes.statusText}`);
+      let lastError: any = null;
+      for (const currentModel of candidateModels) {
+        try {
+          const openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": "https://linguaprep.ai",
+              "X-Title": "LinguaPrep AI Writing Evaluator",
+            },
+            body: JSON.stringify({
+              model: currentModel,
+              max_tokens: 2500, // Generous token ceiling to prevent mid-JSON cutoffs
+              response_format: { type: "json_object" },
+              temperature: 0.2,
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userMessage },
+              ],
+            }),
+          });
+
+          if (!openRouterRes.ok) {
+            throw new Error(`OpenRouter (${currentModel}) returned ${openRouterRes.status}`);
+          }
+
+          const orData = await openRouterRes.json();
+          rawJsonText = orData?.choices?.[0]?.message?.content || "";
+          if (rawJsonText) {
+            const tokensReported = orData?.usage?.total_tokens;
+            const tokensUsed = tokensReported || estimateTokenUsage(systemPrompt + userMessage, rawJsonText);
+            await guard.recordSuccess({ tokensUsed });
+            lastError = null;
+            break;
+          }
+        } catch (callErr: any) {
+          lastError = callErr;
+          console.warn(`[OpenRouter attempt with ${currentModel} failed]:`, callErr?.message);
+        }
       }
 
-      const orData = await openRouterRes.json();
-      rawJsonText = orData?.choices?.[0]?.message?.content || "";
-      const tokensReported = orData?.usage?.total_tokens;
-      const tokensUsed = tokensReported || estimateTokenUsage(systemPrompt + userMessage, rawJsonText);
-
-      // Increment evaluations count and add tokens used in user_usage_quotas
-      await guard.recordSuccess({ tokensUsed });
+      if (!rawJsonText) {
+        throw (lastError || new Error("Failed to receive valid response from LLM models."));
+      }
     }
 
     // Clean JSON response string
@@ -373,15 +878,328 @@ Guidelines:
     }
 
     // Validate and normalize fields
+    let normalizedSubScores: SubScoreItem[] = Array.isArray(parsed.sub_scores)
+      ? parsed.sub_scores
+      : [];
+
+    if (isPteSwt && swtFormEval) {
+      const findSub = (key: string) =>
+        normalizedSubScores.find((s) =>
+          s.criterion?.toLowerCase().includes(key)
+        );
+      const cItem = findSub("content");
+      const gItem = findSub("grammar");
+      const vItem = findSub("vocab");
+
+      normalizedSubScores = [
+        {
+          criterion: "Content",
+          criterion_id: "content",
+          score: Math.min(2, Math.max(0, Number(cItem?.score ?? 1.5))),
+          max_score: 2,
+          feedback:
+            cItem?.feedback ||
+            "پوشش نکات کلیدی و پیام اصلی متن در خلاصه شما بررسی شد.",
+        },
+        {
+          criterion: "Form",
+          criterion_id: "form",
+          score: swtFormEval.score,
+          max_score: 2,
+          feedback: swtFormEval.feedback,
+        },
+        {
+          criterion: "Grammar",
+          criterion_id: "grammar",
+          score: Math.min(2, Math.max(0, Number(gItem?.score ?? 1.5))),
+          max_score: 2,
+          feedback:
+            gItem?.feedback ||
+            "ساختار دستوری و ترکیب جملات بر اساس استاندارد PTE Core ارزیابی شد.",
+        },
+        {
+          criterion: "Vocabulary",
+          criterion_id: "vocabulary",
+          score: Math.min(2, Math.max(0, Number(vItem?.score ?? 1.5))),
+          max_score: 2,
+          feedback:
+            vItem?.feedback ||
+            "تنوع واژگان و بازنویسی (Paraphrasing) مفاهیم متن بررسی شد.",
+        },
+      ];
+    }
+
+    let finalOverall = Number(parsed.overall_score) || 7;
+    let finalBenchmark =
+      parsed.estimated_clb_or_nclb || (isFrench ? "NCLC 7" : "CLB 8");
+
+    if (isPte) {
+      if (isPteSwt && normalizedSubScores.length === 4) {
+        const subMap: Record<string, number> = {};
+        normalizedSubScores.forEach((s, i) => {
+          subMap[s.criterion_id || String(i)] = s.score;
+        });
+        const calc = rubric.calculateOverall(subMap);
+        // If AI returned a raw score <= 10 instead of 10-90 scale, or if Form was adjusted, use calculated 10-90 score
+        if (finalOverall <= 12 || swtFormEval?.score === 0) {
+          finalOverall = calc.overallScore;
+        }
+        finalBenchmark = calc.estimatedBenchmark;
+      } else if (finalOverall <= 12) {
+        finalOverall = Math.min(90, Math.max(10, Math.round(10 + (finalOverall / 11) * 80)));
+      }
+    }
+
+    // 1. Clean LLM in-line corrections: drop no-ops, hallucinations, and known valid phrases
+    let cleanedCorrections: InLineCorrection[] = Array.isArray(parsed.in_line_corrections)
+      ? parsed.in_line_corrections.filter((c: InLineCorrection) => {
+          if (!c || !c.original || !c.corrected) return false;
+          if (c.original.trim().toLowerCase() === c.corrected.trim().toLowerCase()) return false;
+          if (isKnownValidPhrase(c.original)) return false;
+          // Must actually be in the candidate's text
+          if (!user_response.includes(c.original)) return false;
+          return true;
+        })
+      : [];
+
+    // 2. Augment with deterministic checks to catch real errors (e.g. 'I am look forward')
+    if (!isFrench) {
+      const deterministicIssues = detectEnglishIssues(user_response);
+      for (const d of deterministicIssues) {
+        if (isKnownValidPhrase(d.original)) continue;
+        const alreadyReported = cleanedCorrections.some(
+          (c) =>
+            c.original.toLowerCase().includes(d.original.toLowerCase()) ||
+            d.original.toLowerCase().includes(c.original.toLowerCase())
+        );
+        if (!alreadyReported) {
+          cleanedCorrections.push(d);
+        }
+      }
+    }
+
+    // PTE Core Write Email: normalize the 7 traits and scale 15 raw points -> 0-90
+    if (isPteEmail) {
+      const emailStruct = analyzeEmailStructure(user_response);
+      const spellingIssues = cleanedCorrections.filter((c) => c.type === "spelling");
+      const grammarIssues = cleanedCorrections.filter((c) => c.type === "grammar");
+
+      const aiSubs: SubScoreItem[] = normalizedSubScores;
+      const byName = (c: { criterion: string; criterion_id: string }) =>
+        aiSubs.find((s) => {
+          const n = (s.criterion || "").toLowerCase();
+          return n.includes(c.criterion.toLowerCase()) || n.replace(/\s+/g, "_") === c.criterion_id;
+        });
+
+      normalizedSubScores = PTE_EMAIL_CRITERIA.map((c) => {
+        if (c.criterion_id === "form") {
+          return {
+            criterion: c.criterion,
+            criterion_id: c.criterion_id,
+            score: emailFormScore,
+            max_score: 2,
+            feedback: emailFormFeedback,
+          };
+        }
+        if (c.criterion_id === "spelling") {
+          const score = spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length);
+          return {
+            criterion: c.criterion,
+            criterion_id: c.criterion_id,
+            score,
+            max_score: 2,
+            feedback:
+              score === 2
+                ? "املای تمامی واژگان صحیح و منطبق بر استاندارد نگارش است (۲ از ۲ امتیاز)."
+                : `تعداد ${spellingIssues.length} خطای املایی در متن مشاهده شد.`,
+          };
+        }
+        if (c.criterion_id === "organization") {
+          const isWellStructured = emailStruct.hasGreeting && emailStruct.hasSignOff && emailStruct.paragraphs >= 2;
+          const score = isWellStructured ? 2 : 1;
+          return {
+            criterion: c.criterion,
+            criterion_id: c.criterion_id,
+            score,
+            max_score: 2,
+            feedback:
+              score === 2
+                ? "ساختار پاراگراف‌بندی، تفکیک آغازین و پایانی، و علائم پیوستگی متن مناسب و استاندارد است (۲ از ۲ امتیاز)."
+                : "پاراگراف‌بندی متن یا ارتباط جملات نیازمند تفکیک و پیوستگی بیشتری است.",
+          };
+        }
+        if (c.criterion_id === "grammar") {
+          const score = grammarIssues.length === 0 ? 2 : grammarIssues.length <= 2 ? 1 : 0;
+          return {
+            criterion: c.criterion,
+            criterion_id: c.criterion_id,
+            score,
+            max_score: 2,
+            feedback:
+              score === 2
+                ? "ساختار دستوری جملات صحیح و بدون خطای گرامری است (۲ از ۲ امتیاز)."
+                : `تعداد ${grammarIssues.length} مورد خطای دستوری (شامل ساختار فعل یا تطابق) مشاهده شد که در تحلیل تعاملی مشخص شده است (۱ از ۲ امتیاز).`,
+          };
+        }
+        if (c.criterion_id === "email_conventions") {
+          const score = emailStruct.hasGreeting && emailStruct.hasSignOff ? 2 : 1;
+          return {
+            criterion: c.criterion,
+            criterion_id: c.criterion_id,
+            score,
+            max_score: 2,
+            feedback:
+              score === 2
+                ? "قواعد نامه‌نگاری رسمی شامل سلام آغازین، شرح هدف و خداحافظی پایانی به درستی رعایت شده است (۲ از ۲ امتیاز)."
+                : "قواعد آغازین یا پایانی ایمیل اداری (Salutation / Sign-off) به طور کامل درج نشده است.",
+          };
+        }
+
+        const found = byName(c);
+        const raw = Math.round(Number(found?.score ?? c.max_score));
+        return {
+          criterion: c.criterion,
+          criterion_id: c.criterion_id,
+          score: Math.min(c.max_score, Math.max(0, raw)),
+          max_score: c.max_score,
+          feedback: found?.feedback || `معیار ${c.criterion} بر اساس روبریک رسمی PTE Core بررسی شد.`,
+        };
+      });
+
+      const total = normalizedSubScores.reduce((sum, s) => sum + s.score, 0);
+      finalOverall = Math.min(90, Math.max(10, Math.round((total / 15) * 90)));
+      finalBenchmark =
+        total >= 14 ? "CLB 10" : total >= 12 ? "CLB 9" : total >= 10 ? "CLB 8" : total >= 8 ? "CLB 7" : total >= 6 ? "CLB 6" : total >= 4 ? "CLB 5" : "CLB 4";
+    }
+
+    // PTE Core SWT: enforce strict consistency between sub-scores and overall score
+    if (isPteSwt && normalizedSubScores.length === 4) {
+      const hasGrammarIssue = cleanedCorrections.some(
+        (c) => c.type === "grammar" || c.type === "punctuation" || c.type === "spelling"
+      );
+      const hasVocabIssue = cleanedCorrections.some((c) => c.type === "vocab");
+
+      normalizedSubScores = normalizedSubScores.map((s) => {
+        let score = Math.min(2, Math.max(0, Math.round(Number(s.score) || 0)));
+        const id = s.criterion_id;
+        // Clean writing (no flagged errors) earns full marks for Grammar / Vocabulary
+        if (id === "grammar" && !hasGrammarIssue && score < 2) {
+          score = 2;
+          s = { ...s, feedback: "ساختار جملات صحیح و بدون خطای دستوری است (از جمله گزاره‌های مرکب معتبر)." };
+        }
+        if (id === "vocabulary" && !hasVocabIssue && score < 2) {
+          score = 2;
+          s = { ...s, feedback: "انتخاب واژگان دقیق و بازنویسی (Paraphrasing) آکادمیک مناسب است." };
+        }
+        return { ...s, score };
+      });
+
+      const rawTotal = normalizedSubScores.reduce((sum, s) => sum + s.score, 0);
+      const SWT_MAP: Record<number, { score: number; clb: string }> = {
+        8: { score: 90, clb: "CLB 10" },
+        7: { score: 82, clb: "CLB 9" },
+        6: { score: 72, clb: "CLB 8" },
+        5: { score: 64, clb: "CLB 7" },
+        4: { score: 55, clb: "CLB 6" },
+        3: { score: 45, clb: "CLB 5" },
+        2: { score: 35, clb: "CLB 4" },
+        1: { score: 25, clb: "CLB 3" },
+        0: { score: 10, clb: "CLB 3" },
+      };
+      finalOverall = SWT_MAP[rawTotal].score;
+      finalBenchmark = SWT_MAP[rawTotal].clb;
+    }
+
+    // PTE Core SST: enforce strict 5-trait normalization (Content, Form, Grammar, Vocabulary, Spelling, 2 pts each = 10 pts)
+    if (isPteSst && sstFormEval) {
+      const spellingIssues = cleanedCorrections.filter((c) => c.type === "spelling");
+      const grammarIssues = cleanedCorrections.filter((c) => c.type === "grammar");
+      const findSub = (key: string) =>
+        normalizedSubScores.find((s) => s.criterion?.toLowerCase().includes(key));
+      const cItem = findSub("content");
+      const gItem = findSub("grammar");
+      const vItem = findSub("vocab");
+
+      normalizedSubScores = [
+        {
+          criterion: "Content",
+          criterion_id: "content",
+          score: Math.min(2, Math.max(0, Math.round(Number(cItem?.score ?? 2)))),
+          max_score: 2,
+          feedback:
+            cItem?.feedback || "پوشش نکات اصلی فایل صوتی در خلاصه شما بررسی شد.",
+        },
+        {
+          criterion: "Form",
+          criterion_id: "form",
+          score: sstFormEval.score,
+          max_score: 2,
+          feedback: sstFormEval.feedback,
+        },
+        {
+          criterion: "Grammar",
+          criterion_id: "grammar",
+          score: grammarIssues.length === 0 ? 2 : Math.min(2, Math.max(0, Math.round(Number(gItem?.score ?? 1)))),
+          max_score: 2,
+          feedback:
+            grammarIssues.length === 0
+              ? "ساختار دستوری جمله صحیح و بدون خطای گرامری است (۲ از ۲)."
+              : gItem?.feedback || "ساختار دستوری جمله بررسی شد.",
+        },
+        {
+          criterion: "Vocabulary",
+          criterion_id: "vocabulary",
+          score: Math.min(2, Math.max(0, Math.round(Number(vItem?.score ?? 2)))),
+          max_score: 2,
+          feedback:
+            vItem?.feedback || "انتخاب واژگان متناسب با موضوع فایل صوتی است.",
+        },
+        {
+          criterion: "Spelling",
+          criterion_id: "spelling",
+          score: spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length),
+          max_score: 2,
+          feedback:
+            spellingIssues.length === 0
+              ? "املای تمامی واژگان صحیح است (۲ از ۲)."
+              : `تعداد ${spellingIssues.length} خطای املایی مشاهده شد.`,
+        },
+      ];
+
+      const rawTotal = normalizedSubScores.reduce((sum, s) => sum + s.score, 0);
+      finalOverall = sstFormEval.score === 0 && wordCount < 10 ? 10 : Math.min(90, Math.max(10, Math.round(10 + (rawTotal / 10) * 80)));
+      finalBenchmark =
+        finalOverall >= 88
+          ? "CLB 10"
+          : finalOverall >= 79
+          ? "CLB 9"
+          : finalOverall >= 69
+          ? "CLB 8"
+          : finalOverall >= 60
+          ? "CLB 7"
+          : finalOverall >= 51
+          ? "CLB 6"
+          : "CLB 5";
+    }
+
+    const fallbackModelAnswer =
+      payload.sample_answer ||
+      (isPteSwt || isPteSst
+        ? buildDynamicSummaryFromPassage(prompt_text, isPteSst ? "sst" : "swt")
+        : "");
+
     const result: WritingEvaluationResponse = {
-      overall_score: Number(parsed.overall_score) || 7,
+      overall_score: finalOverall,
       max_score: rubric.maxScore,
-      estimated_clb_or_nclb: parsed.estimated_clb_or_nclb || (isFrench ? "NCLC 7" : "CLB 8"),
-      sub_scores: Array.isArray(parsed.sub_scores) ? parsed.sub_scores : [],
+      estimated_clb_or_nclb: finalBenchmark,
+      sub_scores: normalizedSubScores,
       strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
       weaknesses: Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [],
-      in_line_corrections: Array.isArray(parsed.in_line_corrections) ? parsed.in_line_corrections : [],
-      model_rewrite_clb9: parsed.model_rewrite_clb9 || "",
+      in_line_corrections: cleanedCorrections,
+      model_rewrite_clb9:
+        parsed.model_rewrite_clb9 && parsed.model_rewrite_clb9.trim().length > 20
+          ? parsed.model_rewrite_clb9
+          : fallbackModelAnswer,
       is_fallback: false,
     };
 
@@ -414,7 +1232,7 @@ Guidelines:
     return NextResponse.json(result);
   } catch (err: unknown) {
     console.warn("[Evaluate Writing API] Falling back to heuristic engine due to:", err);
-    const fallback = generateHeuristicFallback(payload, rubric);
+    const fallback = generateHeuristicFallback(payload, rubric, isPteSwt, isPteEmail, isPteSst);
     fallback.submission_id = await persistWritingResult(payload, fallback, authHeader);
 
     // Record fallback usage in quotas

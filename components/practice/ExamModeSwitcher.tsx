@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import { usePlatform, type ExamMode } from "@/components/PlatformContext";
 import { BookOpen, Trophy, Sparkles, ShieldCheck } from "lucide-react";
 import ExamGuideModal from "@/components/common/ExamGuideModal";
@@ -36,6 +37,10 @@ export default function ExamModeSwitcher({
       : activeExam === "TEF"
       ? "tef-canada"
       : "celpip");
+
+  const pathname = usePathname() || "";
+  const isWritingPage = pathname.includes("/writing");
+  const isReadingPage = pathname.includes("/reading");
 
   const isSimulation =
     examMode === "simulation" || practiceMode === "simulator";
@@ -100,14 +105,22 @@ export default function ExamModeSwitcher({
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-text-main">
             <ShieldCheck className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
             <span className="leading-snug">
-              شرایط رسمی: زمان‌سنج استاندارد بدون توقف، تک‌پخش صوت و ثبت کارنامه نهایی
+              {isWritingPage
+                ? "شرایط رسمی: زمان‌سنج استاندارد بدون توقف، غیرفعال بودن شابلون راهنما و ثبت کارنامه نهایی"
+                : isReadingPage
+                ? "شرایط رسمی: زمان‌سنج استاندارد بدون توقف و ثبت کارنامه نهایی"
+                : "شرایط رسمی: زمان‌سنج استاندارد بدون توقف، تک‌پخش صوت و ثبت کارنامه نهایی"}
             </span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 text-xs font-medium text-text-muted">
             <Sparkles className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
             <span className="leading-snug">
-              حالت تمرین: تایمر قابل مکث، امکان پخش مجدد صوت و مشاهده پاسخ نمونه
+              {isWritingPage
+                ? "حالت تمرین: تایمر قابل مدیریت، دسترسی به شابلون راهنما (Ghost Mode) و مشاهده پاسخ نمونه"
+                : isReadingPage
+                ? "حالت تمرین: تایمر قابل مدیریت و مشاهده پاسخ تشریحی"
+                : "حالت تمرین: تایمر قابل مکث، امکان پخش مجدد صوت و مشاهده پاسخ نمونه"}
             </span>
           </div>
         )}

@@ -37,6 +37,7 @@ export default function WritingEngine({
   const [evaluation, setEvaluation] = useState<WritingEvaluationResponse | null>(null);
   const [error, setError] = useState("");
   const [showQuotaModal, setShowQuotaModal] = useState(false);
+  const [showTranscript, setShowTranscript] = useState(false);
 
   const { quota, isLoading: quotaLoading, isExceeded, refreshQuota } = useAIQuota();
 
@@ -54,6 +55,7 @@ export default function WritingEngine({
     setEvaluation(null);
     setError("");
     setTab("write");
+    setShowTranscript(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.id, mode]);
 
@@ -168,12 +170,41 @@ export default function WritingEngine({
       {/* Source material */}
       <div className={`${isSimulator ? "rounded-sm border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs" : `${CARD} p-6`} ltr-box space-y-4`}>
         {c.audio_script && (
-          <div className="rtl-fa" dir="rtl">
-            <TtsButton
-              text={c.audio_script}
-              lang={lang}
-              label={isSimulator ? "🔊 Écouter l'enregistrement (1 écoute)" : "🔊 پخش متن شنیداری"}
-            />
+          <div className="rtl-fa space-y-3" dir="rtl">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <TtsButton
+                text={c.audio_script}
+                lang={lang}
+                singlePlay={isSimulator}
+                hideSpeed={isSimulator}
+                label={
+                  isSimulator
+                    ? lang.startsWith("fr")
+                      ? "🔊 Écouter l'enregistrement (1 écoute)"
+                      : "🔊 Play Official Audio (Plays Once)"
+                    : "🔊 پخش متن شنیداری"
+                }
+              />
+              {(!isSimulator || Boolean(evaluation)) && (
+                <button
+                  type="button"
+                  onClick={() => setShowTranscript((p) => !p)}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {showTranscript
+                    ? "👁️ پنهان کردن متن صوتی (Transcript)"
+                    : "👁️ نمایش متن فایل صوتی (Transcript)"}
+                </button>
+              )}
+            </div>
+            {showTranscript && (!isSimulator || Boolean(evaluation)) && (
+              <div
+                dir="ltr"
+                className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
+              >
+                {c.audio_script}
+              </div>
+            )}
           </div>
         )}
         {c.passage_text && (

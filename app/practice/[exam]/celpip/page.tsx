@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Mic, PenTool, BookOpen, Headphones, ChevronRight, Clock, ShieldCheck, Sparkles, Award } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
@@ -93,9 +94,9 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
                 faTitle: "مقایسه دو گزینه و متقاعدسازی",
                 badge: "Task 5 of 8",
                 faBadge: "تسک ۵ از ۸",
-                duration: "60s prep • 60s rec",
-                description: "Compare two product or travel options and persuade a family member to choose your favorite.",
-                faDesc: "بررسی دو جدول مشخصات و متقاعد کردن دوست یا عضو خانواده برای انتخاب گزینه مدنظر.",
+                duration: "60s select • 60s prep • 60s rec",
+                description: "Select one of two options (60s), compare against the alternative (60s prep), and persuade the listener (60s rec).",
+                faDesc: "مرحله ۱: انتخاب گزینه (۶۰ ثانیه) • مرحله ۲: آماده‌سازی مقایسه (۶۰ ثانیه) • مرحله ۳: ضبط استدلال (۶۰ ثانیه).",
                 href: "/practice/celpip/speaking/5",
             },
             {
@@ -304,9 +305,72 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
 ];
 
 export default function CelpipDashboard() {
-    const { examMode } = usePlatform();
-    const isSimulation = examMode === "simulation";
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const pathname = usePathname();
+    const { practiceMode, examMode, setPracticeMode, setExamMode, setActiveExam } = usePlatform();
+    const isSimulation = practiceMode === "simulator" || examMode === "simulation";
+    const platformMode: "practice" | "simulator" = isSimulation ? "simulator" : "practice";
     const [activeSkill, setActiveSkill] = useState<"speaking" | "writing" | "reading" | "listening">("speaking");
+
+    useEffect(() => {
+        setActiveExam("CELPIP");
+        const querySkill = searchParams?.get("skill");
+        if (
+            querySkill === "speaking" ||
+            querySkill === "writing" ||
+            querySkill === "reading" ||
+            querySkill === "listening"
+        ) {
+            setActiveSkill(querySkill);
+        }
+
+        const queryMode = searchParams?.get("mode");
+        if (queryMode === "simulator" || queryMode === "simulation") {
+            setPracticeMode("simulator");
+            setExamMode("simulation");
+            try {
+                localStorage.setItem("celpip_platform_mode", "simulator");
+            } catch {}
+            return;
+        }
+        if (queryMode === "practice") {
+            setPracticeMode("practice");
+            setExamMode("practice");
+            try {
+                localStorage.setItem("celpip_platform_mode", "practice");
+            } catch {}
+        }
+    }, [searchParams, setActiveExam, setPracticeMode, setExamMode]);
+
+    const handleModeSwitch = (nextMode: "practice" | "simulator") => {
+        if (nextMode === "simulator") {
+            setPracticeMode("simulator");
+            setExamMode("simulation");
+        } else {
+            setPracticeMode("practice");
+            setExamMode("practice");
+        }
+        try {
+            localStorage.setItem("celpip_platform_mode", nextMode);
+        } catch {}
+        if (pathname) {
+            const params = new URLSearchParams(searchParams?.toString() || "");
+            params.set("mode", nextMode);
+            params.set("skill", activeSkill);
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        }
+    };
+
+    const handleSkillChange = (nextSkill: "speaking" | "writing" | "reading" | "listening") => {
+        setActiveSkill(nextSkill);
+        if (pathname) {
+            const params = new URLSearchParams(searchParams?.toString() || "");
+            params.set("skill", nextSkill);
+            params.set("mode", platformMode);
+            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+        }
+    };
 
     const currentSection = CELPIP_SKILLS.find((s) => s.id === activeSkill) || CELPIP_SKILLS[0];
 
@@ -314,6 +378,55 @@ export default function CelpipDashboard() {
         <div className="space-y-6">
             {/* Personalized Study Planner Widget */}
             <StudyPaceWidget overrideExam="celpip" />
+
+            {/* Mode Switcher Banner: Practice vs. Official Simulator */}
+            <div
+                className={`p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
+                    isSimulation
+                        ? "bg-slate-900 text-white border-slate-700 shadow-sm"
+                        : "bg-blue-50/70 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800 text-slate-800 dark:text-slate-100"
+                }`}
+            >
+                <div className="flex items-center gap-2.5 text-xs sm:text-sm" dir="rtl">
+                    <span className="text-lg">{isSimulation ? "⏱️" : "💡"}</span>
+                    <div>
+                        <span className="font-extrabold">
+                            {isSimulation
+                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP-General فعال است"
+                                : "حالت تمرین آزاد و آموزشی CELPIP فعال است"}
+                        </span>
+                        <p className="text-[11px] opacity-80 mt-0.5">
+                            {isSimulation
+                                ? "تایمرهای غیرقابل توقف، پخش تک‌مرتبه‌ای فایل صوتی در Listening، بدون امکان رد کردن زمان آمادگی و قفل راهنماها تا پایان تسک"
+                                : "امکان توقف و رد کردن تایمر، پخش چندباره صوت، مشاهده شابلون‌های CLB 9+، ترجمه فارسی و نمونه پاسخ در حین تمرین"}
+                        </p>
+                    </div>
+                </div>
+                <div className="inline-flex p-1 rounded-xl bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 gap-1">
+                    <button
+                        type="button"
+                        onClick={() => handleModeSwitch("practice")}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
+                            !isSimulation
+                                ? "bg-[var(--theme-primary)] text-white shadow-xs"
+                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                        }`}
+                    >
+                        💡 تمرین آزاد (Practice)
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleModeSwitch("simulator")}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
+                            isSimulation
+                                ? "bg-amber-500 text-slate-950 shadow-xs"
+                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
+                        }`}
+                    >
+                        ⏱️ شبیه‌ساز آزمون (Simulator)
+                    </button>
+                </div>
+            </div>
 
             {/* 1. Sleek Segmented Tab Bar for the 4 Skills */}
             <div className="bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-1.5 select-none">
@@ -325,7 +438,7 @@ export default function CelpipDashboard() {
                         <button
                             key={skill.id}
                             type="button"
-                            onClick={() => setActiveSkill(skill.id)}
+                            onClick={() => handleSkillChange(skill.id)}
                             className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-3 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation ${
                                 isActive
                                     ? "bg-[var(--theme-primary)] text-white shadow-md scale-[1.01]"
@@ -432,7 +545,7 @@ export default function CelpipDashboard() {
                                 <span className="font-mono font-bold">{questionCount}</span> تمرین در دسترس
                             </span>
                             <Link
-                                href={task.href}
+                                href={`${task.href}?mode=${platformMode}`}
                                 aria-label="Launch Practice"
                                 className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-bold transition rounded-xl touch-manipulation bg-[var(--theme-primary)] hover:opacity-90 text-white shadow-xs"
                             >

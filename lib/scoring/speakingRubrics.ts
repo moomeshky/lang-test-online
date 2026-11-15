@@ -98,11 +98,11 @@ export const PTE_CORE_SPEAKING_RUBRIC: ExamSpeakingRubricDefinition = {
     {
       id: "content",
       name: "Content",
-      nameFa: "محتوا و انطباق با تسک",
-      nameEn: "Content & Prompt Fulfillment",
-      maxScore: 3,
-      description: "Appropriate details, complete coverage of prompt, relevant arguments.",
-      descriptionFa: "پوشش تمام بخش‌های خواسته شده در سوال با جزئیات شفاف و مرتبط",
+      nameFa: "محتوا و تناسب با موقعیت (Content / Appropriacy)",
+      nameEn: "Content & Appropriacy",
+      maxScore: 5,
+      description: "Appropriate details, complete coverage of image or situation prompt, relevant register.",
+      descriptionFa: "پوشش تمام بخش‌های خواسته شده در تصویر یا موقعیت با جزئیات شفاف و لحن متناسب",
     },
     {
       id: "pronunciation",
@@ -122,19 +122,10 @@ export const PTE_CORE_SPEAKING_RUBRIC: ExamSpeakingRubricDefinition = {
       description: "Smooth rhythm, continuous phrasing without unnatural pauses longer than 2s.",
       descriptionFa: "ریتم یکنواخت گفتار، پرهیز از مکث‌های طولانی بالای ۲ ثانیه و تپق زدن",
     },
-    {
-      id: "grammar_vocab",
-      name: "Grammar & Vocabulary",
-      nameFa: "دستور زبان و تنوع واژگان",
-      nameEn: "Lexical & Grammatical Range",
-      maxScore: 5,
-      description: "Accurate syntactic structures, appropriate collocations, register.",
-      descriptionFa: "استفاده از ساختارهای متنوع گرامری و دایره لغات متناسب با موقعیت کاری/عمومی",
-    },
   ],
   calculateOverall: (subScores) => {
     const rawTotal = Object.values(subScores).reduce((acc, v) => acc + (v || 0), 0);
-    const maxRaw = 18; // 3 + 5 + 5 + 5
+    const maxRaw = 15; // 5 + 5 + 5
     const ratio = Math.min(1, Math.max(0, rawTotal / maxRaw));
     const overallScore = Math.round(10 + ratio * 80);
 
@@ -158,40 +149,40 @@ export const CELPIP_SPEAKING_RUBRIC: ExamSpeakingRubricDefinition = {
   optimalWpmRange: [105, 155],
   criteria: [
     {
-      id: "task_fulfillment",
-      name: "Task Fulfillment",
-      nameFa: "تحقق هدف تسک و ارتباط با مخاطب",
-      nameEn: "Task Fulfillment & Relevance",
-      maxScore: 3,
-      description: "Addressing all parts of the situation, tone, completeness, social appropriateness.",
-      descriptionFa: "پاسخ کامل به سناریو، تناسب لحن صحبت و رعایت ادب اجتماعی متناسب با موقعیت",
-    },
-    {
       id: "fluency_coherence",
-      name: "Fluency & Coherence",
-      nameFa: "روانی کلام و انسجام منطقی",
-      nameEn: "Fluency & Cohesion",
+      name: "Content / Coherence",
+      nameFa: "محتوا و انسجام منطقی (Content / Coherence)",
+      nameEn: "Content & Coherence",
       maxScore: 3,
-      description: "Natural pacing, effective transition words, logical idea progression.",
-      descriptionFa: "سرعت طبیعی گفتار، کاربرد بجای کلمات ربط و اتصال روان ایده‌ها",
+      description: "Quality and depth of ideas, logical organization, smooth transitions and clear progression.",
+      descriptionFa: "کیفیت و عمق ایده‌ها، سازماندهی منطقی، کاربرد طبیعی کلمات ربط و پیوستگی معنایی",
     },
     {
       id: "vocabulary",
       name: "Vocabulary",
-      nameFa: "دایره واژگان و دقت اصطلاحات",
+      nameFa: "دایره واژگان و دقت کلمات (Vocabulary)",
       nameEn: "Vocabulary & Precision",
       maxScore: 3,
-      description: "Precise word choice, idiomatic expressions, natural collocations.",
-      descriptionFa: "کاربرد واژگان دقیق، عدم تکرار کلمات پیش‌پاافتاده و استفاده از عبارات اصطلاحی طبیعی",
+      description: "Range and precision of words, natural Canadian collocations and idiomatic expressions.",
+      descriptionFa: "گستره و دقت واژگان، هم‌نشینی‌های طبیعی (Collocations) و پرهیز از تکرار کلمات ساده",
     },
     {
       id: "grammar_clarity",
-      name: "Grammar & Clarity",
-      nameFa: "صحت گرامری و وضوح بیان",
-      nameEn: "Grammar & Intelligibility",
+      name: "Listenability",
+      nameFa: "گوش‌نوازی: روانی، تلفظ و گرامر (Listenability)",
+      nameEn: "Listenability (Rhythm, Pronunciation & Grammar)",
       maxScore: 3,
-      description: "Accurate complex sentences, clear pronunciation, intelligible accent.",
-      descriptionFa: "ساختار دستوری صحیح با جملات ترکیبی و تلفظ بدون ابهام",
+      description: "Rhythm, pronunciation, intonation, control of pauses/hesitations, and grammatical accuracy.",
+      descriptionFa: "روانی کلام، تلفظ و آهنگ جملات، کنترل مکث‌ها و صحت ساختارهای دستوری متنوع",
+    },
+    {
+      id: "task_fulfillment",
+      name: "Task Fulfillment",
+      nameFa: "تحقق هدف تسک، لحن و زمان‌بندی (Task Fulfillment)",
+      nameEn: "Task Fulfillment (Relevance, Tone & Timing)",
+      maxScore: 3,
+      description: "Addressing all parts of the prompt, appropriate social register/tone for the listener, and length.",
+      descriptionFa: "پاسخ کامل به تمام بخش‌های صورت سوال، تناسب لحن با مخاطب (دوستانه یا رسمی) و مدیریت کامل زمان",
     },
   ],
   calculateOverall: (subScores) => {

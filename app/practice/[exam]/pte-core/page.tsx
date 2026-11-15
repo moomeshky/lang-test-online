@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import {
   Mic,
   PenTool,
@@ -9,10 +10,13 @@ import {
   Headphones,
   ChevronRight,
   Clock,
+  ShieldAlert,
+  Sliders,
 } from "lucide-react";
 import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
 import AutoGrid from "@/components/common/AutoGrid";
 import { getQuestionCountForTask } from "@/lib/questionsRepo";
+import { usePlatform } from "@/components/PlatformContext";
 
 const PTE_ACRONYMS: Record<string, string> = {
   read_aloud: "RA",
@@ -30,6 +34,8 @@ const PTE_ACRONYMS: Record<string, string> = {
   sst: "SST",
   mcm_l: "MCM-L",
   fib_l: "FIB-L",
+  mcs_l: "MCS-L",
+  smw: "SMW",
   hiw: "HIW",
   wfd: "WFD",
 };
@@ -61,7 +67,7 @@ const PTE_SKILLS: PteSkillSection[] = [
     id: "speaking",
     title: "Speaking",
     faTitle: "مهارت گفتاری",
-    durationBadge: "~35 min",
+    durationBadge: "~30–35 min",
     totalTasks: "5 Task Types",
     icon: Mic,
     tasks: [
@@ -69,13 +75,13 @@ const PTE_SKILLS: PteSkillSection[] = [
         code: "read_aloud",
         name: "Read Aloud",
         faName: "روخوانی متن با تلفظ صحیح",
-        badge: "Speaking",
-        faBadge: "مهارت گفتاری",
-        duration: "30–40s • 6–7 items",
+        badge: "Speaking & Reading",
+        faBadge: "گفتاری + خواندن",
+        duration: "35s prep • 40s • 6–7 items",
         description:
-          "Read a short academic or workplace passage aloud naturally with proper pronunciation and oral fluency.",
+          "Read a short passage (up to 60 words) aloud naturally with proper pronunciation and oral fluency.",
         faDesc:
-          "روخوانی متن کوتاه با تلفظ صحیح، تکیه صوتی مناسب و روانی کلام طبیعی (۶ الی ۷ آیتم).",
+          "روخوانی متن کوتاه (تا ۶۰ کلمه) با تلفظ صحیح، تکیه صوتی مناسب و روانی کلام طبیعی پس از ۳۵ ثانیه آمادگی (۶ الی ۷ آیتم).",
         href: "/practice/pte-core/speaking/read_aloud",
       },
       {
@@ -88,20 +94,20 @@ const PTE_SKILLS: PteSkillSection[] = [
         description:
           "Listen to a 3–9 second recording and repeat the exact sentence with matching rhythm and intonation.",
         faDesc:
-          "شنیدن فایل صوتی ۳ تا ۹ ثانیه‌ای و تکرار کلمه‌به‌کلمه جمله با همان لحن و ریتم (۱۰ تا ۱۲ آیتم).",
+          "شنیدن فایل صوتی ۳ تا ۹ ثانیه‌ای و تکرار کلمه‌به‌کلمه جمله با همان لحن و ریتم در ۱۵ ثانیه (۱۰ تا ۱۲ آیتم).",
         href: "/practice/pte-core/speaking/repeat_sentence",
       },
       {
         code: "describe_image",
         name: "Describe Image",
-        faName: "توصیف نمودار یا چارت تصویری",
+        faName: "توصیف نمودار یا تصویر",
         badge: "Speaking",
         faBadge: "مهارت گفتاری",
-        duration: "40s • 3–4 items",
+        duration: "25s prep • 40s • 3–4 items",
         description:
-          "Analyze a chart, graph, map, or process illustration and describe its key trends within 40 seconds.",
+          "Analyze a chart, graph, map, or process illustration (25s prep) and describe its key trends within 40 seconds.",
         faDesc:
-          "تحلیل نمودار ستونی، خطی، نقشه یا چرخه و بیان روندهای اصلی، بالاترین و پایین‌ترین نقاط در ۴۰ ثانیه.",
+          "تحلیل نمودار ستونی، خطی، نقشه یا فرآیند (۲۵ ثانیه آمادگی) و بیان روندهای اصلی، بالاترین و پایین‌ترین نقاط در ۴۰ ثانیه.",
         href: "/practice/pte-core/speaking/describe_image",
       },
       {
@@ -110,24 +116,24 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "پاسخ گفتاری به موقعیت کاری/روزمره",
         badge: "Core Only",
         faBadge: "اختصاصی PTE Core",
-        duration: "40s • 2–4 items",
+        duration: "20s prep • 40s • 2–3 items",
         description:
-          "Listen to and read a real-life workplace situation and speak your constructive response into the mic.",
+          "Listen to and read a real-life workplace or everyday situation (20s prep) and speak your response into the mic (40s).",
         faDesc:
-          "خواندن و شنیدن موقعیتی در محیط کار و ارائه پاسخ حرفه‌ای، کاربردی و محترمانه در میکروفون.",
+          "خواندن و شنیدن موقعیتی روزمره یا کاری (۲۰ ثانیه آمادگی) و ارائه پاسخ حرفه‌ای، کاربردی و محترمانه در میکروفون (۴۰ ثانیه).",
         href: "/practice/pte-core/speaking/respond_situation",
       },
       {
         code: "answer_short_question",
         name: "Answer Short Question",
         faName: "پاسخ کوتاه تک‌کلمه‌ای به پرسش",
-        badge: "Speaking",
-        faBadge: "مهارت گفتاری",
+        badge: "Speaking & Listening",
+        faBadge: "گفتاری + شنیداری",
         duration: "10s • 5–6 items",
         description:
-          "Listen to a simple question and provide a direct, single-word or few-word accurate response.",
+          "Listen to a simple question and provide a direct, single-word or few-word accurate response within 10 seconds.",
         faDesc:
-          "شنیدن پرسشی درباره دانش عمومی روزمره و پاسخ سریع در قالب یک یا دو کلمه دقیق.",
+          "شنیدن پرسشی درباره دانش عمومی روزمره و پاسخ سریع در قالب یک یا چند کلمه دقیق در ۱۰ ثانیه (۵ تا ۶ آیتم).",
         href: "/practice/pte-core/speaking/answer_short_question",
       },
     ],
@@ -136,21 +142,21 @@ const PTE_SKILLS: PteSkillSection[] = [
     id: "writing",
     title: "Writing",
     faTitle: "مهارت نگارش",
-    durationBadge: "~19 min",
+    durationBadge: "~28 min",
     totalTasks: "2 Task Types",
     icon: PenTool,
     tasks: [
       {
         code: "summarize_written_text",
         name: "Summarize Written Text",
-        faName: "خلاصه‌سازی متن در یک جمله",
-        badge: "Writing",
-        faBadge: "مهارت نگارش",
-        duration: "10 min • 5–75 words",
+        faName: "خلاصه‌سازی متن نوشتاری (۲۵ تا ۵۰ کلمه)",
+        badge: "Writing & Reading",
+        faBadge: "نگارش + خواندن",
+        duration: "10 min • 25–50 words",
         description:
-          "Read a 300-word passage and synthesize the key points into exactly one single, complete grammatical sentence.",
+          "Read a passage of up to 200 words and summarize its main points in 25 to 50 words within 10 minutes.",
         faDesc:
-          "خواندن متنی تا ۳۰۰ کلمه و خلاصه کردن نکات اصلی دقیقاً در قالب یک تک‌جمله بین ۵ تا ۷۵ کلمه.",
+          "خواندن متنی تا ۲۰۰ کلمه و خلاصه کردن نکات اصلی در ۲۵ تا ۵۰ کلمه (استاندارد رسمی PTE Core در تایمر مستقل ۱۰ دقیقه‌ای).",
         href: "/practice/pte-core/writing/summarize_written_text",
       },
       {
@@ -159,11 +165,11 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "نگارش ایمیل در ۹ دقیقه",
         badge: "Core Only",
         faBadge: "اختصاصی PTE Core",
-        duration: "9 min • 80–120 words",
+        duration: "9 min • 50–120 words",
         description:
-          "Write a situational email to a colleague or client addressing all given bullet prompts thoroughly.",
+          "Write a situational email (50–120 words; optimal 80–120 words) addressing all three bullet prompts thoroughly in 9 minutes.",
         faDesc:
-          "نوشتن ایمیل بر اساس سناریوی کاری مشخص با پوشش تمام دستورالعمل‌ها (۸۰ تا ۱۲۰ کلمه).",
+          "نوشتن ایمیل ساختارمند بر اساس سناریوی کاری/روزمره با پوشش هر ۳ نکته خواسته‌شده در ۹ دقیقه (بازه رسمی ۵۰ تا ۱۲۰ کلمه — هدف ایده‌آل ۸۰ تا ۱۲۰ کلمه).",
         href: "/practice/pte-core/writing/write_email",
       },
     ],
@@ -172,7 +178,7 @@ const PTE_SKILLS: PteSkillSection[] = [
     id: "reading",
     title: "Reading",
     faTitle: "مهارت درک مطلب",
-    durationBadge: "~30 min",
+    durationBadge: "27–37 min",
     totalTasks: "5 Task Types",
     icon: BookOpen,
     tasks: [
@@ -184,9 +190,9 @@ const PTE_SKILLS: PteSkillSection[] = [
         faBadge: "ضریب نمره بالا",
         duration: "2–3 min • 5–6 items",
         description:
-          "Select the most appropriate contextual word from in-line dropdown blanks in a reading passage.",
+          "Select the most appropriate contextual word from in-line dropdown blanks in a reading passage (up to 200 words).",
         faDesc:
-          "انتخاب دقیق‌ترین واژه متناسب با متن از منوهای کشویی درون متن بر اساس کالوکیشن و ساختار متن.",
+          "انتخاب دقیق‌ترین واژه متناسب با متن از منوهای کشویی درون متن بر اساس کالوکیشن و گرامر (مؤثر بر Reading و Writing).",
         href: "/practice/pte-core/reading/fib_rw",
       },
       {
@@ -197,35 +203,35 @@ const PTE_SKILLS: PteSkillSection[] = [
         faBadge: "نمره منفی فعال",
         duration: "1.5 min • 1–2 items",
         description:
-          "Read a passage and select all correct response options. Incorrect selections deduct 1 point.",
+          "Read a passage and select all correct response options. Incorrect selections deduct 1 point (minimum score 0).",
         faDesc:
-          "انتخاب تمام پاسخ‌های درست؛ دقت کنید انتخاب گزینه غلط باعث کسر یک نمره مثبت خواهد شد.",
+          "انتخاب تمام گزینه‌های درست؛ هر انتخاب درست +۱ و هر انتخاب غلط -۱ نمره دارد (حداقل نمره ۰).",
         href: "/practice/pte-core/reading/mcm_r",
       },
       {
         code: "reorder",
         name: "Re-order Paragraphs",
-        faName: "مرتب‌سازی پاراگراف‌های نامرتب",
+        faName: "مرتب‌سازی پاراگراف‌ها",
         badge: "Reading",
-        faBadge: "مهارت خواندن",
+        faBadge: "نمره‌دهی جفتی",
         duration: "2 min • 2–3 items",
         description:
-          "Drag jumbled paragraph sentences into correct, cohesive chronological and narrative order.",
+          "Restore the original logical order of randomized text boxes. Scored +1 for each correct adjacent pair.",
         faDesc:
-          "کشیدن و رها کردن پاراگراف‌ها برای ایجاد توالی منطقی و معنایی پیوسته در متن.",
+          "چیدن جملات به‌هم‌ریخته با تشخیص جمله آغازین و روابط منطقی ضمایر (یک نمره به ازای هر جفت مجاور صحیح).",
         href: "/practice/pte-core/reading/reorder",
       },
       {
         code: "fib_r",
-        name: "Reading Fill in the Blanks",
-        faName: "پر کردن جای خالی با کلمات درگ‌کردنی",
-        badge: "Reading",
-        faBadge: "مهارت خواندن",
-        duration: "2 min • 4–5 items",
+        name: "Reading: Fill in the Blanks",
+        faName: "پر کردن جای خالی از بانک کلمات",
+        badge: "High Weight",
+        faBadge: "ضریب نمره بالا",
+        duration: "1.5 min • 4–5 items",
         description:
-          "Drag words from a bottom pool into empty gaps in a text passage.",
+          "Drag or click words from the word bank below the passage into the appropriate missing gaps.",
         faDesc:
-          "انتخاب و کشیدن کلمات صحیح از فهرست کلمات پایین صفحه به داخل جای خالی‌های متن.",
+          "انتخاب و جای‌گذاری کلمات مناسب از بانک واژگان پایین صفحه در جاهای خالی متن کوتاه (تا ۸۰ کلمه).",
         href: "/practice/pte-core/reading/fib_r",
       },
       {
@@ -236,7 +242,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         faBadge: "مهارت خواندن",
         duration: "1 min • 1–2 items",
         description:
-          "Read a short text and choose the single best answer from multiple choices.",
+          "Read a short text and choose the single best answer from four choices (no negative marking).",
         faDesc:
           "خواندن متن کوتاه و انتخاب فقط یک گزینه پاسخ درست (بدون نمره منفی).",
         href: "/practice/pte-core/reading/mcs_r",
@@ -247,21 +253,21 @@ const PTE_SKILLS: PteSkillSection[] = [
     id: "listening",
     title: "Listening",
     faTitle: "مهارت شنیداری",
-    durationBadge: "~30 min",
-    totalTasks: "5 Task Types",
+    durationBadge: "22–37 min",
+    totalTasks: "7 Task Types",
     icon: Headphones,
     tasks: [
       {
         code: "sst",
         name: "Summarize Spoken Text",
-        faName: "خلاصه‌سازی متن گفتاری در ۱۰ دقیقه",
-        badge: "10 min Dedicated",
-        faBadge: "تایمر مستقل ۱۰ دقیقه",
-        duration: "10 min • 20–30 words",
+        faName: "خلاصه‌سازی متن گفتاری در ۸ دقیقه",
+        badge: "8 min Dedicated",
+        faBadge: "تایمر مستقل ۸ دقیقه",
+        duration: "8 min • 20–30 words",
         description:
-          "Listen to an audio lecture and draft a 20–30 word summary capturing all essential ideas.",
+          "Listen to an audio recording (45–75s) and write a 20–30 word summary within an 8-minute dedicated timer.",
         faDesc:
-          "شنیدن فایل صوتی سخنرانی و نوشتن خلاصه ۲۰ تا ۳۰ کلمه‌ای از نکات کلیدی در تایمر مجزای ۱۰ دقیقه‌ای.",
+          "شنیدن فایل صوتی و نوشتن خلاصه ۲۰ تا ۳۰ کلمه‌ای از نکات کلیدی در تایمر مجزای ۸ دقیقه‌ای (استاندارد رسمی PTE Core).",
         href: "/practice/pte-core/listening/sst",
       },
       {
@@ -272,23 +278,49 @@ const PTE_SKILLS: PteSkillSection[] = [
         faBadge: "نمره منفی فعال",
         duration: "1 min • 1–2 items",
         description:
-          "Listen to audio and select multiple answers. Incorrect choices deduct 1 mark.",
+          "Listen to audio and select multiple answers. Incorrect choices deduct 1 mark (minimum 0).",
         faDesc:
-          "گوش دادن به صوت و انتخاب چند گزینه صحیح؛ هر انتخاب غلط یک نمره کسر می‌کند.",
+          "گوش دادن به صوت و انتخاب تمام گزینه‌های صحیح؛ هر انتخاب غلط ۱ نمره کسر می‌کند (حداقل ۰).",
         href: "/practice/pte-core/listening/mcm_l",
       },
       {
         code: "fib_l",
         name: "Fill in the Blanks",
         faName: "پر کردن جای خالی متن از روی صوت",
-        badge: "Listening",
-        faBadge: "مهارت شنیداری",
+        badge: "High Weight",
+        faBadge: "ضریب نمره بالا",
         duration: "1 min • 2–3 items",
         description:
           "Listen to an audio clip and type the missing words directly into blanks in the transcript.",
         faDesc:
-          "گوش دادن به فایل صوتی و تایپ هم‌زمان واژه‌های جاافتاده در جاهای خالی متن پیاده‌شده.",
+          "گوش دادن به فایل صوتی و تایپ هم‌زمان واژه‌های جاافتاده با املای دقیق در جاهای خالی متن (مؤثر بر Listening و Writing).",
         href: "/practice/pte-core/listening/fib_l",
+      },
+      {
+        code: "mcs_l",
+        name: "Multiple Choice (Single)",
+        faName: "چندگزینه‌ای شنیداری تک‌پاسخی",
+        badge: "Listening",
+        faBadge: "مهارت شنیداری",
+        duration: "1 min • 1–2 items",
+        description:
+          "Listen to a short recording and select the single best option that answers the question.",
+        faDesc:
+          "گوش دادن به فایل صوتی و انتخاب تنها یک گزینه صحیح از بین چهار گزینه (بدون نمره منفی).",
+        href: "/practice/pte-core/listening/mcs_l",
+      },
+      {
+        code: "smw",
+        name: "Select Missing Word",
+        faName: "انتخاب کلمه/عبارت پایانی جایگزین بوق",
+        badge: "Listening",
+        faBadge: "حدس ادامه صوت",
+        duration: "45s • 1–2 items",
+        description:
+          "The last word or group of words in the recording is replaced by a beep. Select the most appropriate option to complete it.",
+        faDesc:
+          "واژه یا عبارت پایانی فایل صوتی با صدای بوق (Beep) جایگزین شده است؛ گزینه منطقی تکمیل‌کننده جمله را انتخاب کنید.",
+        href: "/practice/pte-core/listening/smw",
       },
       {
         code: "hiw",
@@ -298,9 +330,9 @@ const PTE_SKILLS: PteSkillSection[] = [
         faBadge: "نمره منفی فعال",
         duration: "1 min • 2–3 items",
         description:
-          "Follow along with the audio and click words in the transcript that differ from the recording.",
+          "Follow along with the audio and click words in the transcript that differ from the recording (+1 correct, -1 wrong).",
         faDesc:
-          "هم‌گام شدن چشم با صوت گوینده و کلیک روی کلماتی که گوینده متفاوت از متن مکتوب ادا می‌کند.",
+          "هم‌گام شدن چشم با صوت گوینده و کلیک روی کلماتی که گوینده متفاوت از متن مکتوب ادا می‌کند (دارای نمره منفی).",
         href: "/practice/pte-core/listening/hiw",
       },
       {
@@ -311,9 +343,9 @@ const PTE_SKILLS: PteSkillSection[] = [
         faBadge: "بالاترین وزن نمره در PTE",
         duration: "30s • 3–4 items",
         description:
-          "Listen to a sentence spoken once and type every word accurately. Critical score yield.",
+          "Listen to a sentence spoken once and type every word accurately. Critical score yield for Listening & Writing.",
         faDesc:
-          "شنیدن یک جمله کوتاه که فقط یک‌بار پخش می‌شود و تایپ املای دقیق هر واژه؛ حیاتی‌ترین تسک کل آزمون.",
+          "شنیدن یک جمله کوتاه و تایپ املای دقیق هر واژه؛ حیاتی‌ترین تسک کل آزمون با تاثیر مستقیم بر Listening و Writing.",
         href: "/practice/pte-core/listening/wfd",
       },
     ],
@@ -321,9 +353,71 @@ const PTE_SKILLS: PteSkillSection[] = [
 ];
 
 export default function PteCoreDashboard() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { practiceMode, setPracticeMode, setExamMode, setActiveExam } = usePlatform();
   const [activeSkill, setActiveSkill] = useState<
     "speaking" | "writing" | "reading" | "listening"
   >("speaking");
+
+  const platformMode: "practice" | "simulator" =
+    practiceMode === "simulator" ? "simulator" : "practice";
+
+  useEffect(() => {
+    setActiveExam("PTE Core");
+    const querySkill = searchParams?.get("skill");
+    if (
+      querySkill === "speaking" ||
+      querySkill === "writing" ||
+      querySkill === "reading" ||
+      querySkill === "listening"
+    ) {
+      setActiveSkill(querySkill);
+    }
+
+    const queryMode = searchParams?.get("mode");
+    if (queryMode === "simulator" || queryMode === "simulation") {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+      try {
+        localStorage.setItem("celpip_platform_mode", "simulator");
+      } catch {
+        // ignore
+      }
+      return;
+    }
+    if (queryMode === "practice") {
+      setPracticeMode("practice");
+      setExamMode("practice");
+      try {
+        localStorage.setItem("celpip_platform_mode", "practice");
+      } catch {
+        // ignore
+      }
+      return;
+    }
+  }, [searchParams, setActiveExam, setPracticeMode, setExamMode]);
+
+  const handleModeSwitch = (nextMode: "practice" | "simulator") => {
+    if (nextMode === "simulator") {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+    } else {
+      setPracticeMode("practice");
+      setExamMode("practice");
+    }
+    try {
+      localStorage.setItem("celpip_platform_mode", nextMode);
+    } catch {
+      // ignore
+    }
+    if (pathname) {
+      const params = new URLSearchParams(searchParams?.toString() || "");
+      params.set("mode", nextMode);
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+  };
 
   const currentSection =
     PTE_SKILLS.find((s) => s.id === activeSkill) || PTE_SKILLS[0];
@@ -335,6 +429,81 @@ export default function PteCoreDashboard() {
     >
       {/* 1. Compact 3-Column Personalized Study Planner Widget */}
       <StudyPaceWidget overrideExam="pte-core" />
+
+      {/* 1.5 Official Simulator vs. Open Practice Mode Bar */}
+      <div
+        className={`ui-card p-3.5 border transition-all flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 ${
+          platformMode === "simulator"
+            ? "border-rose-500/40 bg-rose-500/5"
+            : "border-emerald-500/35 bg-emerald-500/5"
+        }`}
+      >
+        <div className="flex items-start sm:items-center gap-3">
+          <div
+            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+              platformMode === "simulator"
+                ? "bg-rose-600 text-white"
+                : "bg-emerald-600 text-white"
+            }`}
+          >
+            {platformMode === "simulator" ? (
+              <ShieldAlert className="w-5 h-5" />
+            ) : (
+              <Sliders className="w-5 h-5" />
+            )}
+          </div>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs sm:text-sm font-black text-text-main">
+                {platformMode === "simulator"
+                  ? "محیط شبیه‌ساز رسمی آزمون (Pearson PTE Core Exam Simulator)"
+                  : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
+              </span>
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-en uppercase ${
+                  platformMode === "simulator"
+                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30"
+                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
+                }`}
+              >
+                {platformMode === "simulator" ? "Strict Exam Rules" : "Open Learning"}
+              </span>
+            </div>
+            <p className="text-xs text-text-muted mt-0.5 leading-relaxed">
+              {platformMode === "simulator"
+                ? "تایمرهای رسمی غیرقابل توقف، پخش تک‌بار فایل صوتی، حذف دکمه‌های رد کردن آمادگی و قفل بودن متن/نمونه پاسخ تا پایان تسک — عیناً مشابه جلسه آزمون پیرسون."
+                : "دست شما کاملاً باز است: امکان مکث یا رد کردن تایمر، پخش چندباره صوت، مشاهده متن مخفی، نمونه پاسخ استاندارد CLB 9+، ترجمه فارسی و قالب‌های آماده نگارش در هر لحظه."}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end md:self-center">
+          <button
+            type="button"
+            onClick={() => handleModeSwitch("practice")}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+              platformMode === "practice"
+                ? "bg-emerald-600 text-white shadow-2xs"
+                : "text-text-muted hover:text-text-main"
+            }`}
+          >
+            <Sliders className="w-3.5 h-3.5" />
+            <span>حالت تمرین آزاد</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleModeSwitch("simulator")}
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
+              platformMode === "simulator"
+                ? "bg-rose-600 text-white shadow-2xs"
+                : "text-text-muted hover:text-text-main"
+            }`}
+          >
+            <ShieldAlert className="w-3.5 h-3.5" />
+            <span>شبیه‌ساز رسمی آزمون</span>
+          </button>
+        </div>
+      </div>
 
       {/* 2. Skills Filter Bar + Active Skill Summary */}
       <div className="ui-card p-2 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
@@ -348,10 +517,10 @@ export default function PteCoreDashboard() {
                 key={skill.id}
                 type="button"
                 onClick={() => setActiveSkill(skill.id)}
-                className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-primary text-white shadow-2xs"
-                    : "text-text-muted hover:text-text-main hover:bg-surface"
+                    ? "bg-primary text-white shadow-xs"
+                    : "bg-surface hover:bg-surface-hover text-text-muted hover:text-text-main"
                 }`}
               >
                 <Icon
@@ -388,6 +557,7 @@ export default function PteCoreDashboard() {
             task.code
           );
           const acronym = PTE_ACRONYMS[task.code] || task.code.toUpperCase();
+          const targetHref = `${task.href}?mode=${platformMode}`;
 
           return (
             <div
@@ -453,10 +623,18 @@ export default function PteCoreDashboard() {
               {/* Action CTA */}
               <div className="pt-2.5 border-t border-card-border">
                 <Link
-                  href={task.href}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-primary hover:opacity-95 text-white shadow-2xs transition cursor-pointer"
+                  href={targetHref}
+                  className={`w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white shadow-2xs transition cursor-pointer ${
+                    platformMode === "simulator"
+                      ? "bg-rose-600 hover:bg-rose-700"
+                      : "bg-primary hover:opacity-95"
+                  }`}
                 >
-                  <span>مشاهده و شروع تمرین</span>
+                  <span>
+                    {platformMode === "simulator"
+                      ? "ورود به شبیه‌ساز رسمی این تسک"
+                      : "مشاهده و شروع تمرین آزاد"}
+                  </span>
                   <ChevronRight className="w-3.5 h-3.5 rotate-180" />
                 </Link>
               </div>

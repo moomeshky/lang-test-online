@@ -27,6 +27,8 @@ import {
   deleteQuestion,
   getSkillMeta,
   canonicalTaskCode,
+  isVisualTaskCode,
+  getDefaultVisualInstruction,
   type ExamKey,
   type SkillKey,
   type Difficulty,
@@ -34,6 +36,52 @@ import {
 } from "@/lib/questionsRepo";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ExamTaskBar from "@/components/practice/ExamTaskBar";
+
+/**
+ * فشرده‌سازی تصویر در سمت مرورگر (Canvas WebP/JPEG) تا حجم زیر 120KB بماند و بدون خطا در دیتابیس/کش ذخیره شود
+ */
+async function compressImageDataUrl(
+  dataUrl: string,
+  maxWidth = 950,
+  quality = 0.82
+): Promise<string> {
+  if (typeof window === "undefined" || !dataUrl.startsWith("data:image/")) {
+    return dataUrl;
+  }
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    img.onload = () => {
+      try {
+        let width = img.width;
+        let height = img.height;
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        let compressed = canvas.toDataURL("image/webp", quality);
+        if (!compressed || compressed.length >= dataUrl.length) {
+          compressed = canvas.toDataURL("image/jpeg", quality);
+        }
+        resolve(compressed || dataUrl);
+      } catch {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
 
 /**
  * استخراج خودکار تیتر کوتاه ۳ تا ۵ کلمه‌ای از متن انگلیسی در صورتی که عنوان خالی یا مساوی کل متن باشد
@@ -161,7 +209,27 @@ function ImporterStudioInner() {
   const [correctAnswer, setCorrectAnswer] = useState("");
   const [explanationFa, setExplanationFa] = useState("");
   const [sampleAnswer, setSampleAnswer] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [keyPointsStr, setKeyPointsStr] = useState("");
+  const [attachImageToQuestion, setAttachImageToQuestion] = useState(() =>
+    isVisualTaskCode(taskCode)
+  );
   const [isSaving, setIsSaving] = useState(false);
+
+  const isVisualTask = isVisualTaskCode(taskCode);
+
+  useEffect(() => {
+    const visual = isVisualTaskCode(taskCode);
+    if (!editingId) {
+      setAttachImageToQuestion(visual);
+      if (visual && !promptText.trim() && !passageText.trim()) {
+        const defInstr = getDefaultVisualInstruction(examType, taskCode);
+        setPromptText(defInstr);
+        setPassageText(defInstr);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [taskCode, examType, editingId]);
 
   const refreshQuestions = async () => {
     const loaded = await loadAllQuestions(undefined, {
@@ -223,11 +291,11 @@ function ImporterStudioInner() {
   }, [computeNextQuestionNumber, editingId, taskCode]);
 
   const isReadAloud = taskCode === "ra" || taskCode === "read_aloud";
+  const isAsq = taskCode === "asq" || taskCode === "answer_short_question";
   const isRepeatOrShort =
     taskCode === "rs" ||
     taskCode === "repeat_sentence" ||
-    taskCode === "asq" ||
-    taskCode === "answer_short_question" ||
+    isAsq ||
     taskCode === "wfd";
   const isMcqOrFib = skill === "reading" || skill === "listening";
 
@@ -235,12 +303,17 @@ function ImporterStudioInner() {
     setEditingId(null);
     setRawText("");
     setImagePreview("");
+    setImageUrl("");
+    setKeyPointsStr("");
+    const visual = isVisualTaskCode(taskCode);
+    setAttachImageToQuestion(visual);
     setQuestionNumber(computeNextQuestionNumber);
     setTitle("");
     setDifficulty("Medium");
     setIsPrediction(examType === "pte");
-    setPassageText("");
-    setPromptText("");
+    const defInstr = visual ? getDefaultVisualInstruction(examType, taskCode) : "";
+    setPassageText(defInstr);
+    setPromptText(defInstr);
     setAudioScript("");
     setOptionsStr("");
     setCorrectAnswer("");
@@ -269,6 +342,13 @@ function ImporterStudioInner() {
     );
     setExplanationFa(q.content?.explanation_fa || "");
     setSampleAnswer(q.content?.sample_answer || "");
+    const existingImg = q.content?.image_url || q.metadata?.image_url || "";
+    setImageUrl(existingImg);
+    setImagePreview(existingImg);
+    setAttachImageToQuestion(Boolean(existingImg || isVisualTaskCode(q.task_code)));
+    const existingKp =
+      q.content?.image_key_elements || q.content?.key_points || [];
+    setKeyPointsStr(Array.isArray(existingKp) ? existingKp.join("\n") : "");
     setStatusBanner({
       type: "info",
       text: `در حال ویرایش سوال ${q.question_number} (${q.title})`,
@@ -282,8 +362,38 @@ function ImporterStudioInner() {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
+      reader.onloadend = async () => {
+        const rawDataUrl = reader.result as string;
+        setImagePreview(rawDataUrl);
+        if (isVisualTaskCode(taskCode) || attachImageToQuestion) {
+          const compressed = await compressImageDataUrl(rawDataUrl);
+          setImageUrl(compressed);
+        }
+        if (isVisualTaskCode(taskCode) && !promptText.trim()) {
+          const defInstr = getDefaultVisualInstruction(examType, taskCode);
+          setPromptText(defInstr);
+          setPassageText(defInstr);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleDirectVisualUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const rawDataUrl = reader.result as string;
+        const compressed = await compressImageDataUrl(rawDataUrl);
+        setImageUrl(compressed);
+        setImagePreview(rawDataUrl);
+        setAttachImageToQuestion(true);
+        if (isVisualTaskCode(taskCode) && !promptText.trim()) {
+          const defInstr = getDefaultVisualInstruction(examType, taskCode);
+          setPromptText(defInstr);
+          setPassageText(defInstr);
+        }
       };
       reader.readAsDataURL(file);
     }
@@ -297,11 +407,24 @@ function ImporterStudioInner() {
         const file = items[i].getAsFile();
         if (file) {
           const reader = new FileReader();
-          reader.onloadend = () => {
-            setImagePreview(reader.result as string);
+          reader.onloadend = async () => {
+            const rawDataUrl = reader.result as string;
+            setImagePreview(rawDataUrl);
+            if (isVisualTaskCode(taskCode) || attachImageToQuestion) {
+              const compressed = await compressImageDataUrl(rawDataUrl);
+              setImageUrl(compressed);
+            }
+            if (isVisualTaskCode(taskCode) && !promptText.trim()) {
+              const defInstr = getDefaultVisualInstruction(examType, taskCode);
+              setPromptText(defInstr);
+              setPassageText(defInstr);
+            }
             setStatusBanner({
               type: "info",
-              text: "تصویر اسکرین‌شات دریافت شد. روی دکمه «استخراج هوشمند با AI» کلیک کنید.",
+              text:
+                isVisualTaskCode(taskCode) || attachImageToQuestion
+                  ? "🖼️ تصویر سوال فشرده‌سازی و پیوست شد! اکنون روی «استخراج هوشمند با AI» کلیک کنید تا نکات کلیدی، تیتر و نمونه پاسخ تولید شود."
+                  : "تصویر اسکرین‌شات دریافت شد. روی دکمه «استخراج هوشمند با AI» کلیک کنید.",
             });
           };
           reader.readAsDataURL(file);
@@ -323,6 +446,14 @@ function ImporterStudioInner() {
     setStatusBanner(null);
 
     try {
+      const shouldPreserveImage =
+        isVisualTaskCode(taskCode) || attachImageToQuestion;
+
+      if (imagePreview && shouldPreserveImage && !imageUrl) {
+        const compressed = await compressImageDataUrl(imagePreview);
+        setImageUrl(compressed);
+      }
+
       const res = await fetch("/api/parse-question", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -332,6 +463,7 @@ function ImporterStudioInner() {
           examType,
           skill,
           taskCode,
+          preserveImageAsQuestion: shouldPreserveImage,
         }),
       });
 
@@ -340,11 +472,16 @@ function ImporterStudioInner() {
         throw new Error(data.error || "خطا در استخراج سوال با هوش مصنوعی");
       }
 
+      const defaultVisualPrompt = shouldPreserveImage
+        ? getDefaultVisualInstruction(examType, taskCode)
+        : "";
+
       const extractedPassage = (
         data.passage_text ||
         data.prompt_text ||
         data.audio_script ||
         rawText ||
+        defaultVisualPrompt ||
         ""
       ).trim();
 
@@ -352,8 +489,8 @@ function ImporterStudioInner() {
       const rawCandidateTitle = (data.title || "").trim();
       const smartTitle =
         rawCandidateTitle &&
-        rawCandidateTitle.split(/\s+/).length <= 7 &&
-        rawCandidateTitle.length < 55 &&
+        rawCandidateTitle.split(/\s+/).length <= 8 &&
+        rawCandidateTitle.length < 65 &&
         !rawCandidateTitle.toLowerCase().includes("practice question")
           ? rawCandidateTitle
           : buildSmartTitleFromText(extractedPassage, taskCode);
@@ -377,6 +514,10 @@ function ImporterStudioInner() {
         setPromptText(data.prompt_text || extractedPassage);
       }
 
+      if (Array.isArray(data.key_points) && data.key_points.length > 0) {
+        setKeyPointsStr(data.key_points.join("\n"));
+      }
+
       if (Array.isArray(data.options) && data.options.length > 0) {
         setOptionsStr(data.options.join("\n"));
       }
@@ -389,7 +530,7 @@ function ImporterStudioInner() {
       }
       setExplanationFa(
         data.explanation_fa ||
-          "در ادای این متن، به تلفظ دقیق کلمات کلیدی، رعایت استرس واژگان و پرهیز از مکث‌های طولانی دقت کنید."
+          "در پاسخ به این سوال، به پوشش نکات کلیدی، ساختار منسجم و روانی کلام دقت کنید."
       );
       if (data.sample_answer && !isReadAloud) {
         setSampleAnswer(data.sample_answer);
@@ -397,7 +538,9 @@ function ImporterStudioInner() {
 
       setStatusBanner({
         type: "success",
-        text: "✨ استخراج هوشمند انجام شد! تمام فیلدها در ستون سمت چپ آماده بررسی و ذخیره هستند.",
+        text: shouldPreserveImage
+          ? "✨ تحلیل تصویری با Vision AI انجام شد! تصویر سوال، نکات کلیدی روبریک و نمونه پاسخ در ستون چپ آماده ذخیره هستند."
+          : "✨ استخراج هوشمند انجام شد! تمام فیلدها در ستون سمت چپ آماده بررسی و ذخیره هستند.",
       });
     } catch (err) {
       setStatusBanner({
@@ -410,17 +553,23 @@ function ImporterStudioInner() {
   };
 
   const handleSaveQuestion = async () => {
+    const fallbackVisualText =
+      imageUrl.trim() || isVisualTaskCode(taskCode)
+        ? getDefaultVisualInstruction(examType, taskCode)
+        : "";
+
     const mainBodyText = (
       passageText.trim() ||
       promptText.trim() ||
       audioScript.trim() ||
-      rawText.trim()
+      rawText.trim() ||
+      fallbackVisualText
     ).trim();
 
-    if (!mainBodyText) {
+    if (!mainBodyText && !imageUrl.trim()) {
       setStatusBanner({
         type: "error",
-        text: "متن اصلی سوال نمی‌تواند خالی باشد.",
+        text: "متن اصلی یا تصویر سوال نمی‌تواند خالی باشد.",
       });
       return;
     }
@@ -447,6 +596,13 @@ function ImporterStudioInner() {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const keyPointsArray = keyPointsStr
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const finalImageUrl = imageUrl.trim() || undefined;
+
     const questionObj: ExamQuestion = {
       id,
       exam_type: examType,
@@ -467,15 +623,23 @@ function ImporterStudioInner() {
         audio_script: isRepeatOrShort
           ? audioScript.trim() || mainBodyText
           : audioScript.trim() || undefined,
+        image_url: finalImageUrl,
+        image_key_elements:
+          keyPointsArray.length > 0 ? keyPointsArray : undefined,
+        key_points: keyPointsArray.length > 0 ? keyPointsArray : undefined,
         options: optionsArray.length > 0 ? optionsArray : undefined,
-        correct_answer: correctAnswer.trim() || undefined,
+        correct_answer:
+          correctAnswer.trim() ||
+          (isAsq && sampleAnswer.trim() ? sampleAnswer.trim() : undefined),
         explanation_fa:
           explanationFa.trim() ||
           "به تلفظ صحیح کلمات چندسیلابی و روانی کلام توجه ویژه داشته باشید.",
         sample_answer: isReadAloud
           ? mainBodyText
-          : sampleAnswer.trim() || undefined,
+          : sampleAnswer.trim() ||
+            (isAsq && correctAnswer.trim() ? correctAnswer.trim() : undefined),
       },
+      metadata: finalImageUrl ? { image_url: finalImageUrl } : undefined,
       prep_seconds: currentTask?.prep ?? (isReadAloud ? 35 : 25),
       duration_seconds: currentTask?.duration ?? 40,
       min_words: currentTask?.min,
@@ -496,10 +660,16 @@ function ImporterStudioInner() {
       setEditingId(null);
       setRawText("");
       setImagePreview("");
+      setImageUrl("");
+      setKeyPointsStr("");
       setTitle("");
-      setPassageText("");
-      setPromptText("");
+      const defInstr = isVisualTaskCode(taskCode)
+        ? getDefaultVisualInstruction(examType, taskCode)
+        : "";
+      setPassageText(defInstr);
+      setPromptText(defInstr);
       setAudioScript("");
+      setSampleAnswer("");
     } else {
       setStatusBanner({
         type: "error",
@@ -663,26 +833,51 @@ function ImporterStudioInner() {
           {/* باکس Drag & Paste اسکرین‌شات */}
           <div className="rounded-xl border-2 border-dashed border-card-border hover:border-primary/50 bg-surface/40 p-4 text-center space-y-2.5 transition">
             {imagePreview ? (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imagePreview}
                   alt="Preview"
-                  className="max-h-48 mx-auto rounded-lg border border-card-border object-contain"
+                  className="max-h-48 mx-auto rounded-lg border border-card-border object-contain bg-white p-1"
                 />
-                <button
-                  type="button"
-                  onClick={() => setImagePreview("")}
-                  className="text-xs text-rose-600 font-bold cursor-pointer hover:underline"
-                >
-                  ✕ حذف تصویر اسکرین‌شات
-                </button>
+                <div className="flex flex-col items-center gap-2 pt-1">
+                  <label className="inline-flex items-center gap-2 text-xs font-bold text-primary cursor-pointer bg-primary/10 px-3 py-1.5 rounded-lg border border-primary/25">
+                    <input
+                      type="checkbox"
+                      checked={attachImageToQuestion}
+                      onChange={async (e) => {
+                        const checked = e.target.checked;
+                        setAttachImageToQuestion(checked);
+                        if (checked && imagePreview) {
+                          const compressed = await compressImageDataUrl(imagePreview);
+                          setImageUrl(compressed);
+                        } else if (!checked && !isVisualTask) {
+                          setImageUrl("");
+                        }
+                      }}
+                      className="rounded w-3.5 h-3.5 text-primary"
+                    />
+                    <span>📌 ذخیره این تصویر به عنوان تصویر اصلی سوال (نمایش به داوطلب)</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setImagePreview("");
+                      if (!editingId) setImageUrl("");
+                    }}
+                    className="text-xs text-rose-600 font-bold cursor-pointer hover:underline"
+                  >
+                    ✕ حذف تصویر اسکرین‌شات
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="py-3 space-y-2">
                 <ImageIcon className="w-7 h-7 text-text-muted mx-auto opacity-75" />
                 <p className="text-xs font-bold text-text-main">
-                  اسکرین‌شات را با <span className="font-en text-primary">Ctrl+V</span> پیست کنید
+                  {isVisualTask
+                    ? "🖼️ تصویر نمودار، صحنه یا آگهی سوال را با Ctrl+V پیست کنید"
+                    : "اسکرین‌شات را با Ctrl+V پیست کنید"}
                 </p>
                 <p className="text-[11px] text-text-muted">
                   یا فایل تصویر را از کامپیوتر انتخاب نمایید:
@@ -819,6 +1014,53 @@ function ImporterStudioInner() {
             </div>
           </div>
 
+          {/* باکس تصویر پیوست‌شده به سوال (Question Visual Asset) */}
+          {(isVisualTask || Boolean(imageUrl) || attachImageToQuestion) && (
+            <div className="p-3.5 rounded-xl border border-primary/30 bg-primary/5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-extrabold text-primary flex items-center gap-1.5">
+                  <ImageIcon className="w-4 h-4" />
+                  <span>🖼️ تصویر پیوست‌شده به سوال (Question Visual Asset)</span>
+                </span>
+                <div className="flex items-center gap-2">
+                  <label className="text-[11px] font-bold text-primary bg-card hover:bg-surface px-2.5 py-1 rounded-lg border border-card-border cursor-pointer transition">
+                    <span>{imageUrl ? "جایگزینی تصویر" : "+ آپلود تصویر سوال"}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleDirectVisualUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  {imageUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setImageUrl("")}
+                      className="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer px-2 py-1"
+                    >
+                      ✕ حذف تصویر سوال
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {imageUrl ? (
+                <div className="rounded-xl bg-white p-2 border border-card-border flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={imageUrl}
+                    alt="Question Visual Asset"
+                    className="max-h-56 w-auto object-contain rounded-lg"
+                  />
+                </div>
+              ) : (
+                <p className="text-[11px] text-text-muted">
+                  هنوز تصویری برای نمایش به داوطلب پیوست نشده است. تصویر نمودار، صحنه یا آگهی را با Ctrl+V پیست کنید یا از دکمه بالا آپلود نمایید.
+                </p>
+              )}
+            </div>
+          )}
+
           {/* متن اصلی سوال */}
           <div>
             <label className="block text-xs font-bold text-text-muted mb-1">
@@ -826,11 +1068,13 @@ function ImporterStudioInner() {
                 ? "متن کامل روخوانی (Read Aloud Passage):"
                 : isRepeatOrShort
                 ? "جمله صوتی (Audio Script / Sentence):"
+                : isVisualTask || Boolean(imageUrl)
+                ? "دستورالعمل نمایش‌داده‌شده بالای تصویر (Task Instruction / Prompt):"
                 : "متن کامل سوال / ریدینگ (Passage / Prompt Text):"}
             </label>
             <textarea
               dir="ltr"
-              rows={5}
+              rows={isVisualTask ? 3 : 5}
               value={isRepeatOrShort ? audioScript || passageText : passageText}
               onChange={(e) => {
                 const val = e.target.value;
@@ -841,10 +1085,73 @@ function ImporterStudioInner() {
                   setTitle(buildSmartTitleFromText(val, taskCode));
                 }
               }}
-              placeholder="Full question passage text..."
+              placeholder="Full question passage or instruction text..."
               className="ltr-box w-full p-3.5 rounded-xl border border-card-border bg-surface text-text-main text-sm sm:text-base leading-relaxed font-en"
             />
           </div>
+
+          {/* عناصر کلیدی تصویر برای ارزیاب هوش مصنوعی */}
+          {(isVisualTask || Boolean(imageUrl) || Boolean(keyPointsStr.trim())) && (
+            <div>
+              <label className="block text-xs font-bold text-text-muted mb-1">
+                🎯 عناصر و نکات کلیدی تصویر برای ارزیاب هوش مصنوعی (Key Visual Elements / Rubric Points - هر نکته در یک سطر):
+              </label>
+              <textarea
+                dir="ltr"
+                rows={4}
+                value={keyPointsStr}
+                onChange={(e) => setKeyPointsStr(e.target.value)}
+                placeholder={
+                  examType === "tcf" || examType === "tef"
+                    ? "Ex:\n- Tarif réduit pour les étudiants (25 $ par mois)\n- Ouvert du lundi au samedi de 8h à 21h\n- Certificat médical obligatoire..."
+                    : "e.g.\n- Peak value in 2023 at 78%\n- Lowest point in 2015 at 22%\n- Steady upward trend across all regions..."
+                }
+                className="ltr-box w-full p-3 rounded-xl border border-card-border bg-surface text-text-main text-xs sm:text-sm leading-relaxed font-en"
+              />
+            </div>
+          )}
+
+          {/* فیلد پاسخ‌های صحیح قابل قبول برای Answer Short Question (ASQ) */}
+          {isAsq && (
+            <div>
+              <label className="block text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                🎯 پاسخ‌های صحیح قابل قبول (Accepted Answers - با ویرگول جدا کنید):
+              </label>
+              <input
+                dir="ltr"
+                value={correctAnswer}
+                onChange={(e) => {
+                  setCorrectAnswer(e.target.value);
+                  if (!sampleAnswer.trim()) {
+                    setSampleAnswer(e.target.value);
+                  }
+                }}
+                placeholder="optometrist, ophthalmologist, optician"
+                className="ltr-box w-full px-3.5 py-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/5 text-text-main text-xs sm:text-sm font-bold font-en"
+              />
+            </div>
+          )}
+
+          {/* نمونه پاسخ استاندارد (Sample Answer - EN / FR) */}
+          {!isReadAloud && !isAsq && (skill === "speaking" || skill === "writing") && (
+            <div>
+              <label className="block text-xs font-bold text-text-muted mb-1">
+                ⭐ نمونه پاسخ استاندارد (Sample Answer - EN / FR):
+              </label>
+              <textarea
+                dir="ltr"
+                rows={3}
+                value={sampleAnswer}
+                onChange={(e) => setSampleAnswer(e.target.value)}
+                placeholder={
+                  examType === "tcf" || examType === "tef"
+                    ? "Réponse modèle de niveau NCLC 9+ en français..."
+                    : "High-scoring CLB 9+ / PTE 85+ model response in English..."
+                }
+                className="ltr-box w-full p-3 rounded-xl border border-card-border bg-surface text-text-main text-xs sm:text-sm leading-relaxed font-en"
+              />
+            </div>
+          )}
 
           {/* فیلدهای اختصاصی سوالات چهارگزینه‌ای یا جای خالی (فقط وقتی تسک مربوطه فعال است) */}
           {isMcqOrFib && (
@@ -961,6 +1268,7 @@ function ImporterStudioInner() {
                 q.content?.prompt_text ||
                 q.content?.audio_script ||
                 "";
+              const qImgUrl = q.content?.image_url || q.metadata?.image_url;
               const practiceUrl = getPracticeHref(
                 q.exam_type,
                 q.skill,
@@ -979,27 +1287,42 @@ function ImporterStudioInner() {
                 >
                   <div
                     dir="ltr"
-                    className="min-w-0 flex-1 space-y-1 text-left font-en"
+                    className="min-w-0 flex-1 flex items-center gap-3 text-left font-en"
                   >
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2 py-0.5 rounded bg-surface border border-card-border text-primary text-xs font-mono font-bold">
-                        {q.question_number || `#${idx + 1}`}
-                      </span>
-                      <span className="text-sm font-bold text-text-main truncate">
-                        {q.title}
-                      </span>
-                      <span className="text-[11px] px-2 py-0.5 rounded bg-surface text-text-muted border border-card-border">
-                        {q.difficulty}
-                      </span>
-                      {q.is_prediction && (
-                        <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold border border-amber-500/25">
-                          🔥 Core P
+                    {qImgUrl && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={qImgUrl}
+                        alt={q.title}
+                        className="w-12 h-12 rounded-lg object-cover border border-card-border shrink-0 bg-white"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="px-2 py-0.5 rounded bg-surface border border-card-border text-primary text-xs font-mono font-bold">
+                          {q.question_number || `#${idx + 1}`}
                         </span>
-                      )}
+                        <span className="text-sm font-bold text-text-main truncate">
+                          {q.title}
+                        </span>
+                        {qImgUrl && (
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-primary/10 text-primary font-bold border border-primary/20">
+                            🖼️ Visual
+                          </span>
+                        )}
+                        <span className="text-[11px] px-2 py-0.5 rounded bg-surface text-text-muted border border-card-border">
+                          {q.difficulty}
+                        </span>
+                        {q.is_prediction && (
+                          <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold border border-amber-500/25">
+                            🔥 Core P
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-text-muted line-clamp-1">
+                        {bodyPreview || "⚠️ بدون متن (نیاز به ویرایش)"}
+                      </p>
                     </div>
-                    <p className="text-xs text-text-muted line-clamp-1">
-                      {bodyPreview || "⚠️ بدون متن (نیاز به ویرایش)"}
-                    </p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">

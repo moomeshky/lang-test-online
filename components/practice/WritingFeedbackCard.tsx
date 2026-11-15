@@ -31,6 +31,9 @@ interface WritingFeedbackCardProps {
   className?: string;
   taskId?: string;
   promptText?: string;
+  /** Footer actions: clear/redo the current question and jump to the next one */
+  onRedo?: () => void;
+  onNext?: () => void;
 }
 
 export default function WritingFeedbackCard({
@@ -41,11 +44,14 @@ export default function WritingFeedbackCard({
   className = "",
   taskId,
   promptText,
+  onRedo,
+  onNext,
 }: WritingFeedbackCardProps) {
   const [selectedCorrection, setSelectedCorrection] = useState<InLineCorrection | null>(null);
   const [modelAnswerOpen, setModelAnswerOpen] = useState(true);
   const [copied, setCopied] = useState(false);
   const { openAuthModal, activeExam } = usePlatform();
+  const isCleanBenchmarkExam = /pte|celpip/i.test(String(activeExam || ""));
   const [isPersistedToCloud, setIsPersistedToCloud] = useState(Boolean(evaluation?.submission_id));
 
   useEffect(() => {
@@ -276,20 +282,16 @@ export default function WritingFeedbackCard({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {evaluation.sub_scores.map((item, idx) => {
               const ratio = item.max_score > 0 ? item.score / item.max_score : 0;
-              const color =
-                ratio >= 0.8
-                  ? "bg-emerald-500 text-emerald-700 dark:text-emerald-300"
-                  : ratio >= 0.6
-                  ? "bg-amber-500 text-amber-700 dark:text-amber-300"
-                  : "bg-rose-500 text-rose-700 dark:text-rose-300";
+              const barColor =
+                ratio >= 0.8 ? "bg-emerald-500" : ratio >= 0.4 ? "bg-amber-500" : "bg-rose-500";
 
               return (
                 <div
                   key={idx}
                   className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 space-y-2.5"
                 >
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-slate-900 dark:text-white" dir="ltr">
+                  <div dir="ltr" className="flex items-center justify-between text-xs font-bold">
+                    <span className="text-slate-900 dark:text-white">
                       {item.criterion}
                     </span>
                     <span className="font-mono text-xs">
@@ -297,18 +299,16 @@ export default function WritingFeedbackCard({
                     </span>
                   </div>
 
-                  {/* Score Bar */}
-                  <div className="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  {/* Score Bar (always fills left → right) */}
+                  <div dir="ltr" className="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-500 ${
-                        ratio >= 0.8 ? "bg-emerald-500" : ratio >= 0.6 ? "bg-amber-500" : "bg-rose-500"
-                      }`}
+                      className={`h-full rounded-full transition-all duration-500 ${barColor}`}
                       style={{ width: `${Math.round(ratio * 100)}%` }}
                     />
                   </div>
 
                   {item.feedback && (
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p dir="rtl" className="text-right text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                       {item.feedback}
                     </p>
                   )}
@@ -453,8 +453,15 @@ export default function WritingFeedbackCard({
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               <span className="text-xs font-bold text-slate-900 dark:text-white">
-                پاسخ نمونه طلایی سطح ۹ (AI Model Rewrite - CLB 9+ / C1)
+                {isCleanBenchmarkExam
+                  ? "پاسخ نمونه طلایی سطح CLB 9–10 (PTE 84+)"
+                  : "پاسخ نمونه طلایی سطح ۹ (AI Model Rewrite - CLB 9+ / C1)"}
               </span>
+              {isCleanBenchmarkExam && (
+                <span className="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-black" dir="ltr">
+                  CLB 9+ / PTE 90
+                </span>
+              )}
             </div>
             <div className="flex items-center gap-2">
               <span className="text-[10px] text-slate-400 font-medium hidden sm:inline">
@@ -525,6 +532,35 @@ export default function WritingFeedbackCard({
             <span>ذخیره دائمی در کارنامه ابری</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
+        </div>
+      )}
+
+      {/* 6. Footer Action Bar */}
+      {evaluation && !isLoading && (
+        <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            ✅ در تاریخچه تمرین‌های شما ثبت شد
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {onRedo && (
+              <button
+                type="button"
+                onClick={onRedo}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
+              >
+                <span>🔄 تمرین مجدد (Re-do / Clear)</span>
+              </button>
+            )}
+            {onNext && (
+              <button
+                type="button"
+                onClick={onNext}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+              >
+                <span>سوال بعدی (Next Question) ←</span>
+              </button>
+            )}
+          </div>
         </div>
       )}
     </div>

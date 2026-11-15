@@ -154,8 +154,12 @@ export function tcfToNclc(
 }
 
 /**
- * TEF Canada to NCLC mapping (CCI Paris Île-de-France)
- * Scales: 0 - 699 across all four components
+ * TEF Canada to NCLC mapping (Official IRCC & CCI Paris Île-de-France /699 Scale)
+ * Official IRCC Equivalency Thresholds (/699):
+ * - Compréhension Orale (CO): NCLC 10 (546–699), NCLC 9 (503–545), NCLC 8 (462–502), NCLC 7 (434–461), NCLC 6 (393–433), NCLC 5 (352–392), NCLC 4 (306–351)
+ * - Compréhension Écrite (CE): NCLC 10 (546–699), NCLC 9 (503–545), NCLC 8 (462–502), NCLC 7 (434–461), NCLC 6 (393–433), NCLC 5 (352–392), NCLC 4 (306–351)
+ * - Expression Écrite (EE):   NCLC 10 (558–699), NCLC 9 (512–557), NCLC 8 (472–511), NCLC 7 (428–471), NCLC 6 (379–427), NCLC 5 (330–378), NCLC 4 (268–329)
+ * - Expression Orale (EO):    NCLC 10 (556–699), NCLC 9 (518–555), NCLC 8 (494–517), NCLC 7 (456–493), NCLC 6 (422–455), NCLC 5 (387–421), NCLC 4 (328–386)
  */
 export function tefToNclc(
     skill: "co" | "ce" | "ee" | "eo",
@@ -163,38 +167,39 @@ export function tefToNclc(
 ): BenchmarkConversion {
     let level = 4;
 
-    if (skill === "co") {
-        if (score >= 541) level = 10;
-        else if (score >= 500) level = 9;
-        else if (score >= 458) level = 8;
-        else if (score >= 398) level = 7;
-        else if (score >= 369) level = 6;
-        else if (score >= 331) level = 5;
+    // Support /20 internal rubric scores for EE and EO if passed directly
+    if ((skill === "ee" || skill === "eo") && score <= 20) {
+        if (score >= 16) level = 10;
+        else if (score >= 14) level = 9;
+        else if (score >= 12) level = 8;
+        else if (score >= 10) level = 7;
+        else if (score >= 8) level = 6;
+        else if (score >= 6) level = 5;
         else level = 4;
-    } else if (skill === "ce") {
-        if (score >= 541) level = 10;
-        else if (score >= 500) level = 9;
-        else if (score >= 453) level = 8;
-        else if (score >= 406) level = 7;
-        else if (score >= 375) level = 6;
-        else if (score >= 342) level = 5;
+    } else if (skill === "co" || skill === "ce") {
+        if (score >= 546) level = 10;
+        else if (score >= 503) level = 9;
+        else if (score >= 462) level = 8;
+        else if (score >= 434) level = 7;
+        else if (score >= 393) level = 6;
+        else if (score >= 352) level = 5;
         else level = 4;
     } else if (skill === "ee") {
-        if (score >= 541) level = 10;
-        else if (score >= 500) level = 9;
-        else if (score >= 450) level = 8;
-        else if (score >= 400) level = 7;
-        else if (score >= 350) level = 6;
-        else if (score >= 300) level = 5;
+        if (score >= 558) level = 10;
+        else if (score >= 512) level = 9;
+        else if (score >= 472) level = 8;
+        else if (score >= 428) level = 7;
+        else if (score >= 379) level = 6;
+        else if (score >= 330) level = 5;
         else level = 4;
     } else {
-        // eo
-        if (score >= 541) level = 10;
-        else if (score >= 500) level = 9;
-        else if (score >= 450) level = 8;
-        else if (score >= 400) level = 7;
-        else if (score >= 350) level = 6;
-        else if (score >= 300) level = 5;
+        // eo (/699 scale)
+        if (score >= 556) level = 10;
+        else if (score >= 518) level = 9;
+        else if (score >= 494) level = 8;
+        else if (score >= 456) level = 7;
+        else if (score >= 422) level = 6;
+        else if (score >= 387) level = 5;
         else level = 4;
     }
 
@@ -205,9 +210,9 @@ export function tefToNclc(
         maxCrsBonus: level >= 9,
         description:
             level >= 9
-                ? "Niveau C1/C2 - Points bonis Mobilité et Entrée Express"
+                ? "Niveau C1/C2 - Points bonis Mobilité francophone et Entrée Express"
                 : level >= 7
-                ? "Niveau B2 - Seuil de sélection Express Entry"
+                ? "Niveau B2 - Seuil de sélection Entrée Express (IRCC)"
                 : "Niveau B1 - En cours d'acquisition",
     };
 }

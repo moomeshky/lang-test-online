@@ -32,6 +32,151 @@ export interface ExamRubricDefinition {
    Scaled 10-90 Pearson Score -> CLB 4-10+
    ============================================================================ */
 
+export const PTE_CORE_SWT_RUBRIC: ExamRubricDefinition = {
+  examId: "pte-core",
+  examName: "PTE Core™ (Summarize Written Text)",
+  scoreScale: "Pearson 10–90",
+  maxScore: 90,
+  criteria: [
+    {
+      id: "content",
+      name: "Content",
+      nameFa: "محتوا و پوشش نکات کلیدی متن",
+      nameEn: "Content & Key Points Summary",
+      maxScore: 2,
+      description:
+        "Provides a good summary of the text. All relevant aspects and main points are mentioned (0–2 points).",
+      descriptionFa:
+        "پوشش کامل ایده‌های اصلی متن بدون برداشت نادرست از موضوع (۰ تا ۲ امتیاز)",
+    },
+    {
+      id: "form",
+      name: "Form",
+      nameFa: "قالب و تعداد کلمات (۲۵ تا ۵۰ کلمه)",
+      nameEn: "Form & Word Count (25–50 words)",
+      maxScore: 2,
+      description:
+        "2 points for 25–50 words; 1 point for 20–24 or 51–60 words; 0 points for <20 or >60 words, all caps, or bullet points. (1 to 3 sentences allowed in PTE Core).",
+      descriptionFa:
+        "۲ امتیاز برای ۲۵ تا ۵۰ کلمه؛ ۱ امتیاز برای ۲۰–۲۴ یا ۵۱–۶۰ کلمه؛ ۰ امتیاز برای کمتر از ۲۰ یا بیشتر از ۶۰ کلمه",
+    },
+    {
+      id: "grammar",
+      name: "Grammar",
+      nameFa: "گرامر و ساختار جمله",
+      nameEn: "Grammatical Structure",
+      maxScore: 2,
+      description:
+        "Has correct grammatical structure and complex/compound synthesis (0–2 points).",
+      descriptionFa:
+        "ساختار دستوری صحیح و ترکیب اصولی جملات بدون خطای گرامری (۰ تا ۲ امتیاز)",
+    },
+    {
+      id: "vocabulary",
+      name: "Vocabulary",
+      nameFa: "واژگان و بازنویسی (Paraphrasing)",
+      nameEn: "Appropriate Choice of Words",
+      maxScore: 2,
+      description:
+        "Has appropriate choice of words and effective paraphrasing without copying long verbatim strings (0–2 points).",
+      descriptionFa:
+        "انتخاب واژگان متناسب و بازنویسی (Paraphrase) بدون کپی کردن عین جملات متن (۰ تا ۲ امتیاز)",
+    },
+  ],
+  calculateOverall: (subScores) => {
+    // Total raw max = 8 points (2 + 2 + 2 + 2)
+    const rawTotal = Object.values(subScores).reduce((acc, v) => acc + (v || 0), 0);
+    const maxRaw = 8;
+    const ratio = Math.min(1, Math.max(0, rawTotal / maxRaw));
+
+    const overallScore = rawTotal === 0 ? 10 : Math.round(10 + ratio * 80);
+
+    let estimatedBenchmark = "CLB 4";
+    if (overallScore >= 88) estimatedBenchmark = "CLB 10+";
+    else if (overallScore >= 79) estimatedBenchmark = "CLB 9";
+    else if (overallScore >= 69) estimatedBenchmark = "CLB 8";
+    else if (overallScore >= 60) estimatedBenchmark = "CLB 7";
+    else if (overallScore >= 51) estimatedBenchmark = "CLB 6";
+    else if (overallScore >= 41) estimatedBenchmark = "CLB 5";
+    else if (overallScore >= 33) estimatedBenchmark = "CLB 4";
+    else estimatedBenchmark = "زیر CLB 4";
+
+    return { overallScore, estimatedBenchmark };
+  },
+};
+
+export const PTE_CORE_SST_RUBRIC: ExamRubricDefinition = {
+  examId: "pte-core",
+  examName: "PTE Core™ (Summarize Spoken Text)",
+  scoreScale: "Pearson 10–90",
+  maxScore: 90,
+  criteria: [
+    {
+      id: "content",
+      name: "Content",
+      nameFa: "پوشش نکات کلیدی فایل صوتی",
+      nameEn: "Content & Main Ideas",
+      maxScore: 2,
+      description: "Provides a good summary of the text. All relevant aspects of the spoken audio are mentioned.",
+      descriptionFa: "پوشش دقیق پیام اصلی و نکات کلیدی فایل صوتی بدون تحریف اطلاعات",
+    },
+    {
+      id: "form",
+      name: "Form",
+      nameFa: "تعداد کلمات (۲۰ تا ۳۰ کلمه)",
+      nameEn: "Word Count & Format (20–30 words)",
+      maxScore: 2,
+      description: "2 points: 20–30 words. 1 point: 15–19 or 31–35 words. 0 points: <15 or >35 words, all caps, or bullet points.",
+      descriptionFa: "رعایت بازه رسمی ۲۰ تا ۳۰ کلمه در PTE Core (بازه مرزی ۱۵–۱۹ یا ۳۱–۳۵ دارای ۱ امتیاز)",
+    },
+    {
+      id: "grammar",
+      name: "Grammar",
+      nameFa: "گرامر و ساختار جمله",
+      nameEn: "Grammatical Accuracy",
+      maxScore: 2,
+      description: "Has correct grammatical structure with no errors.",
+      descriptionFa: "ساختار دستوری صحیح و ترکیب اصولی جملات",
+    },
+    {
+      id: "vocabulary",
+      name: "Vocabulary",
+      nameFa: "واژگان و انتخاب کلمات",
+      nameEn: "Lexical Choice",
+      maxScore: 2,
+      description: "Has appropriate choice of words and accurate paraphrasing.",
+      descriptionFa: "انتخاب واژگان دقیق و متناسب با موضوع فایل صوتی",
+    },
+    {
+      id: "spelling",
+      name: "Spelling",
+      nameFa: "املای واژگان",
+      nameEn: "Spelling Accuracy",
+      maxScore: 2,
+      description: "Correct spelling in consistent English convention (0 errors = 2, 1 error = 1, >1 errors = 0).",
+      descriptionFa: "املای صحیح تمامی واژگان (بدون خطای املایی = ۲ امتیاز، یک خطا = ۱ امتیاز)",
+    },
+  ],
+  calculateOverall: (subScores) => {
+    const rawTotal = Object.values(subScores).reduce((acc, v) => acc + (v || 0), 0);
+    const maxRaw = 10; // 2 + 2 + 2 + 2 + 2
+    const ratio = Math.min(1, Math.max(0, rawTotal / maxRaw));
+    const overallScore = Math.round(10 + ratio * 80);
+
+    let estimatedBenchmark = "CLB 4";
+    if (overallScore >= 88) estimatedBenchmark = "CLB 10+";
+    else if (overallScore >= 79) estimatedBenchmark = "CLB 9";
+    else if (overallScore >= 69) estimatedBenchmark = "CLB 8";
+    else if (overallScore >= 60) estimatedBenchmark = "CLB 7";
+    else if (overallScore >= 51) estimatedBenchmark = "CLB 6";
+    else if (overallScore >= 41) estimatedBenchmark = "CLB 5";
+    else if (overallScore >= 33) estimatedBenchmark = "CLB 4";
+    else estimatedBenchmark = "زیر CLB 4";
+
+    return { overallScore, estimatedBenchmark };
+  },
+};
+
 export const PTE_CORE_RUBRIC: ExamRubricDefinition = {
   examId: "pte-core",
   examName: "PTE Core™",
@@ -296,11 +441,30 @@ export const TEF_CANADA_RUBRIC: ExamRubricDefinition = {
 };
 
 /**
- * Returns the official rubric definition for any supported exam.
+ * Returns the official rubric definition for any supported exam and optional taskId.
  */
-export function getRubricForExam(exam: string): ExamRubricDefinition {
+export function getRubricForExam(exam: string, taskId?: string): ExamRubricDefinition {
   const normalized = exam.toLowerCase().replace(/_/g, "-");
-  if (normalized.includes("pte")) return PTE_CORE_RUBRIC;
+  const lowerTask = (taskId || "").toLowerCase();
+  if (normalized.includes("pte")) {
+    if (
+      lowerTask === "swt" ||
+      lowerTask.includes("summarize_written_text") ||
+      lowerTask.includes("summarize-written-text") ||
+      lowerTask.includes("summarize written text")
+    ) {
+      return PTE_CORE_SWT_RUBRIC;
+    }
+    if (
+      lowerTask === "sst" ||
+      lowerTask.includes("summarize_spoken_text") ||
+      lowerTask.includes("summarize-spoken-text") ||
+      lowerTask.includes("summarize spoken text")
+    ) {
+      return PTE_CORE_SST_RUBRIC;
+    }
+    return PTE_CORE_RUBRIC;
+  }
   if (normalized.includes("tcf")) return TCF_CANADA_RUBRIC;
   if (normalized.includes("tef")) return TEF_CANADA_RUBRIC;
   return CELPIP_RUBRIC;

@@ -164,8 +164,8 @@ Taking these compelling arguments into consideration, I wholeheartedly urge coun
         taskId: "summarize_written_text",
         level: "standard",
         title: "Standard Single-Sentence Summary (30-40 words)",
-        templateText: `Although urban migration offers individuals better employment prospects and educational facilities, rapid demographic growth often exerts severe strain on municipal infrastructure, thereby necessitating comprehensive long-term urban planning and sustained investment in public transit.`,
-        wordCount: 33,
+        templateText: `The passage explains the main benefits of its subject and notes the key challenges that remain, concluding that careful planning is needed to address them effectively.`,
+        wordCount: 27,
       },
     ],
     advanced: [
@@ -175,8 +175,8 @@ Taking these compelling arguments into consideration, I wholeheartedly urge coun
         taskId: "summarize_written_text",
         level: "advanced",
         title: "Flawless PTE Core Complex Compound Sentence (40-48 words)",
-        templateText: `While recent technological breakthroughs in renewable energy have dramatically lowered generation costs across North America, systemic infrastructural inadequacies within regional power grids continue to hinder widespread adoption; consequently, substantial governmental subsidies and regulatory reforms remain essential to achieve carbon neutrality goals by 2030.`,
-        wordCount: 44,
+        templateText: `While the passage highlights several clear advantages of its central subject, it also stresses significant practical challenges; consequently, careful planning and balanced long-term decisions are essential to achieve lasting benefits.`,
+        wordCount: 34,
       },
     ],
   },
@@ -310,7 +310,41 @@ En somme, loin d'opposer stérilement présentiel et distanciel, l'enjeu réside
     ],
   },
 
-  // TEF Canada Section B (Lettre argumentative)
+  // TEF Canada Section A (Fait divers — 80 mots minimum)
+  "tef_1": {
+    standard: [
+      {
+        id: "tef_a_std_1",
+        exam: "tef",
+        taskId: "1",
+        level: "standard",
+        title: "TEF Section A : Suite d'un fait divers (Niveau B2 / NCLC 7–8)",
+        templateText: `Tout a commencé lorsque le gardien de nuit, qui effectuait sa ronde habituelle vers deux heures du matin, a entendu un bruit suspect provenant de la salle principale. Alors qu'il s'approchait prudemment, il a découvert qu'une fenêtre avait été brisée et qu'un individu masqué tentait d'emporter une œuvre de grande valeur.
+
+Sans perdre son sang-froid, l'employé a immédiatement déclenché l'alarme silencieuse avant de verrouiller les issues de secours. Pris au piège, le malfaiteur a essayé de prendre la fuite par les toits, mais les policiers, alertés en quelques minutes, l'ont rapidement encerclé et interpellé sans incident.
+
+« J'ai simplement accompli mon devoir », a déclaré le vigile ému aux journalistes, tandis que la direction du musée l'a chaleureusement félicité pour son courage exemplaire.`,
+        wordCount: 128,
+      },
+    ],
+    advanced: [
+      {
+        id: "tef_a_adv_1",
+        exam: "tef",
+        taskId: "1",
+        level: "advanced",
+        title: "TEF Section A : Récit journalistique magistral (Niveau C1 / NCLC 9–10)",
+        templateText: `Les faits se sont déroulés aux alentours de minuit alors qu'une violente tempête de neige paralysait la circulation sur l'autoroute métropolitaine. Alertés par des automobilistes médusés, les services d'urgence ont été dépêchés sur les lieux où un camion-remorque, qui avait dérapé sur la chaussée verglacée, venait de perdre sa cargaison insolite.
+
+À leur arrivée, les patrouilleurs n'en ont pas cru leurs yeux : des centaines de colis destinés aux fêtes de fin d'année jonchaient la voie rapide, tandis que les passagers des véhicules bloqués s'étaient spontanément mobilisés pour prêter main-forte au chauffeur indemne mais sous le choc.
+
+Grâce à cette solidarité citoyenne inattendue, la totalité des marchandises a pu être récupérée avant l'aube. « Jamais nous n'avions assisté à un tel élan d'entraide en pleine nuit glaciale », a confié le capitaine des pompiers à notre rédaction.`,
+        wordCount: 144,
+      },
+    ],
+  },
+
+  // TEF Canada Section B (Lettre argumentative — 200 mots minimum)
   "tef_2": {
     standard: [
       {
@@ -318,19 +352,21 @@ En somme, loin d'opposer stérilement présentiel et distanciel, l'enjeu réside
         exam: "tef",
         taskId: "2",
         level: "standard",
-        title: "TEF Section B : Lettre d'opinion formelle (Niveau B2)",
+        title: "TEF Section B : Lettre d'opinion formelle (Niveau B2 • 210+ mots)",
         templateText: `Monsieur le Rédacteur en chef,
 
-Ayant pris connaissance avec le plus grand intérêt de votre récent article consacré à la gratuité des transports publics urbains, je me permets de vous adresser ce courrier afin d'exprimer mon total désaccord avec les thèses défendues dans vos colonnes.
+Ayant pris connaissance avec le plus grand intérêt de votre récent article affirmant que la gratuité des transports publics urbains serait une mesure financièrement irréaliste, je me permets de vous adresser ce courrier afin d'exprimer mon désaccord et de partager un point de vue complémentaire avec vos lecteurs.
 
-En premier lieu, la gratuité des transports collectifs constitue un levier d'équité sociale incontestable. Elle offre aux étudiants, aux aînés et aux ménages modestes une mobilité garantie, favorisant ainsi leur pleine insertion socio-économique.
+En premier lieu, la gratuité des transports collectifs constitue un levier d'équité sociale incontestable. En effet, elle offre aux étudiants, aux personnes âgées ainsi qu'aux ménages à revenus modestes une mobilité garantie au quotidien, favorisant ainsi leur pleine insertion professionnelle et culturelle au sein de la métropole.
 
-En second lieu, cette mesure incite directement les automobilistes à renoncer à leur véhicule personnel, ce qui permettrait de désengorger les artères urbaines et de diminuer drastiquement les émissions de gaz à effet de serre.
+En second lieu, sur le plan environnemental, cette mesure incite directement les automobilistes à renoncer à leur véhicule personnel lors des déplacements pendulaires. Par exemple, plusieurs municipalités ayant adopté ce modèle ont constaté une baisse rapide des embouteillages et une diminution notable des émissions de gaz à effet de serre.
 
-Espérant que ces quelques réflexions sauront trouver un écho favorable auprès de vos lecteurs, je vous prie d'agréer, Monsieur le Rédacteur en chef, mes salutations distinguées.
+Enfin, d'un point de vue économique, le dynamisme accru des commerces de centre-ville et la réduction des coûts liés à la pollution compensent largement l'investissement public initial.
+
+Espérant que ces réflexions sauront nourrir le débat dans vos colonnes, je vous prie d'agréer, Monsieur le Rédacteur en chef, mes salutations distinguées.
 
 Alexandre Tremblay`,
-        wordCount: 147,
+        wordCount: 208,
       },
     ],
     advanced: [
@@ -339,21 +375,21 @@ Alexandre Tremblay`,
         exam: "tef",
         taskId: "2",
         level: "advanced",
-        title: "TEF Section B : Plaidoyer éloquent (Niveau C1)",
+        title: "TEF Section B : Plaidoyer éloquent (Niveau C1 • 225+ mots)",
         templateText: `Monsieur le Rédacteur en chef,
 
-C'est avec une vive perplexité que j'ai parcouru la tribune publiée dans votre dernière édition, stigmatisant l'éventuelle instauration de la gratuité des transports en commun dans notre agglomération. En tant que citoyen engagé, je me fais un devoir de réfuter ces assertions réductrices.
+C'est avec une vive perplexité que j'ai parcouru la tribune publiée dans votre dernière édition, laquelle stigmatise l'éventuelle instauration de la gratuité des transports en commun dans notre agglomération. En tant que lecteur fidèle et citoyen engagé, je me fais un devoir de nuancer, voire de réfuter, ces assertions qui me semblent réductrices.
 
-D'emblée, affirmer que la gratuité compromettrait la qualité des services relève d'une méconnaissance des impératifs contemporains. Loin de représenter une dépense dispendieuse, l'accessibilité universelle aux transports doit être appréhendée comme un investissement pérenne en faveur de la justice sociale, permettant aux catégories les plus vulnérables de s'émanciper des contingences tarifaires.
+D'emblée, affirmer que la gratuité compromettrait la pérennité budgétaire des réseaux relève d'une vision purement comptable à court terme. Loin de représenter une dépense dispendieuse, l'accessibilité universelle aux mobilités collectives doit être appréhendée comme un investissement structurant en faveur de la cohésion sociale, permettant aux citoyens les plus vulnérables de s'émanciper des contraintes tarifaires.
 
-En outre, sur le plan écologique, cette incitation audacieuse constitue l'unique parade crédible à l'hégémonie automobile qui asphyxie nos centres-villes. Les bénéfices en matière de santé publique et d'atténuation du dérèglement climatique compensent largement les coûts de fonctionnement initiaux.
+En outre, sur le plan écologique, force est de constater que cette incitation audacieuse constitue l'unique alternative crédible à l'hégémonie automobile qui asphyxie nos artères urbaines. À titre d'illustration, les métropoles européennes et nord-américaines ayant expérimenté des réseaux gratuits ont enregistré un report modal spectaculaire dès la première année.
 
-Confiant dans votre volonté d'animer un débat pluraliste, je vous saurais gré de bien vouloir accorder à ce point de vue l'hospitalité de vos colonnes.
+Enfin, bien qu'une telle réforme exige une fiscalité locale adaptée, les retombées positives en matière de santé publique et d'attractivité commerciale surpassent amplement les coûts d'exploitation.
 
-Veuillez agréer, Monsieur le Rédacteur en chef, l'expression de ma considération distinguée.
+Confiant dans votre volonté d'animer un débat pluraliste, je vous saurais gré d'accorder à cette contribution l'hospitalité de vos colonnes et vous prie d'agréer, Monsieur le Rédacteur en chef, l'expression de ma considération distinguée.
 
 Julien Beaulieu`,
-        wordCount: 178,
+        wordCount: 233,
       },
     ],
   },
@@ -364,13 +400,14 @@ Julien Beaulieu`,
  */
 export function getBlueprintLookupKey(exam: string, taskId: string): string {
   const normExam = exam.toLowerCase().replace(/[-_]/g, "");
-  const normTask = taskId.toLowerCase().replace(/[-_]/g, "").replace(/\D/g, "");
+  const rawTask = taskId.toLowerCase().trim();
+  const normTask = rawTask.replace(/[-_]/g, "").replace(/\D/g, "");
 
   if (normExam.includes("celpip")) {
     return normTask === "2" || normTask.includes("survey") ? "celpip_2" : "celpip_1";
   }
   if (normExam.includes("pte")) {
-    if (normTask.includes("email") || normTask === "2" || normTask.includes("we")) {
+    if (rawTask.includes("email") || normTask === "2" || rawTask.includes("we")) {
       return "pte_write_email";
     }
     return "pte_summarize_written_text";
@@ -381,39 +418,247 @@ export function getBlueprintLookupKey(exam: string, taskId: string): string {
     return "tcf_1";
   }
   if (normExam.includes("tef")) {
-    return normTask === "1" ? "tef_2" : "tef_2";
+    if (normTask === "1" || rawTask === "a" || rawTask.endsWith("_a") || rawTask.includes("fait")) {
+      return "tef_1";
+    }
+    return "tef_2";
   }
 
   return "celpip_1";
 }
 
 /**
- * Retrieves built-in blueprints for the specified exam, task, and level.
+ * Builds a dynamic summary or response directly from the question's passage/prompt text
+ * when a specific sample_answer is not stored on the question record.
+ */
+export function buildDynamicSummaryFromPassage(
+  passageText: string,
+  taskId: string
+): string {
+  const clean = (passageText || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+
+  const lowerTask = (taskId || "").toLowerCase();
+  const isSwt =
+    lowerTask === "swt" ||
+    lowerTask.includes("summarize_written_text") ||
+    lowerTask.includes("summarize-written-text") ||
+    lowerTask === "sst" ||
+    lowerTask.includes("summarize_spoken_text");
+
+  if (!isSwt) {
+    return "";
+  }
+
+  // Split passage into sentences
+  const sentences = clean
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 15);
+
+  if (sentences.length === 0) return clean;
+
+  const firstClause = sentences[0]
+    .replace(/[.!?]+$/, "")
+    .split(/[,;—–]/)[0]
+    .trim();
+  const lastSentence =
+    sentences.length > 1
+      ? sentences[sentences.length - 1].replace(/[.!?]+$/, "").trim()
+      : "";
+
+  const lowerLastCleaned = lastSentence
+    .replace(/^(however|nevertheless|nonetheless|nonetheless|moreover|furthermore|in conclusion|overall|despite[^,]+),\s*/i, "")
+    .trim();
+
+  const lowerLast = lowerLastCleaned
+    ? lowerLastCleaned.charAt(0).toLowerCase() + lowerLastCleaned.slice(1)
+    : "";
+
+  let combined = lowerLast
+    ? `${firstClause}, although ${lowerLast}.`
+    : `${firstClause}.`;
+
+  const words = combined.split(/\s+/).filter(Boolean);
+  if (words.length > 48) {
+    combined = words.slice(0, 44).join(" ").replace(/[,;:]$/, "") + ".";
+  } else if (words.length < 25 && sentences.length > 1) {
+    const midClause = sentences[0].replace(/[.!?]+$/, "").trim();
+    const fullCombined = lowerLast
+      ? `${midClause}; however, ${lowerLast}.`
+      : `${midClause}.`;
+    const fullWords = fullCombined.split(/\s+/).filter(Boolean);
+    combined =
+      fullWords.length > 48
+        ? fullWords.slice(0, 45).join(" ").replace(/[,;:]$/, "") + "."
+        : fullCombined;
+  }
+
+  return combined;
+}
+
+/**
+ * Builds 2-3 summary variations per level that are derived ONLY from the current
+ * question's passage (and its sample answer), never from an unrelated topic.
+ *  - standard: direct 25-45 word summaries of the passage
+ *  - advanced: sampleAnswer first (if any), then "While ..., ...; consequently, ..." syntheses
+ */
+export function buildQuestionSpecificTemplates(
+  passageText: string,
+  sampleAnswer?: string
+): { standard: string[]; advanced: string[] } {
+  const clean = (passageText || "").replace(/\s+/g, " ").trim();
+  const sample = (sampleAnswer || "").trim();
+  const standard: string[] = [];
+  const advanced: string[] = [];
+  if (sample.length > 15) advanced.push(sample);
+
+  const sentences = clean
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.replace(/[.!?]+$/, "").trim())
+    .filter((s) => s.split(/\s+/).length >= 5);
+
+  if (sentences.length > 0) {
+    const lc = (s: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+    // Shorten a sentence to at most `max` words, preferring a clause boundary
+    const shorten = (s: string, max: number) => {
+      const w = s.split(/\s+/);
+      if (w.length <= max) return s;
+      const cut = w.slice(0, max).join(" ");
+      const idx = Math.max(cut.lastIndexOf(","), cut.lastIndexOf(";"));
+      return (idx > cut.length * 0.5 ? cut.slice(0, idx) : cut).replace(/[,;:]$/, "");
+    };
+    const stripLead = (s: string) =>
+      s.replace(/^(however|nevertheless|nonetheless|moreover|furthermore|in conclusion|overall|therefore|thus|in addition),\s*/i, "");
+    const first = sentences[0];
+    const mid = sentences[Math.floor(sentences.length / 2)];
+    const last = sentences[sentences.length - 1];
+    const hasMulti = sentences.length > 1;
+    const cap = (s: string) => {
+      const w = s.split(/\s+/);
+      return (w.length > 48 ? w.slice(0, 46).join(" ").replace(/[,;:]$/, "") : s) + ".";
+    };
+
+    if (!hasMulti) {
+      standard.push(cap(shorten(first, 45)));
+      advanced.push(cap(shorten(first, 45)));
+    } else {
+      standard.push(cap(`${shorten(first, 20)}, and ${lc(shorten(stripLead(last), 22))}`));
+      standard.push(cap(`${shorten(first, 20)}; furthermore, ${lc(shorten(stripLead(mid), 20))}`));
+      advanced.push(
+        cap(
+          `While ${lc(shorten(first, 16))}, ${lc(shorten(stripLead(mid), 14))}; consequently, ${lc(shorten(stripLead(last), 14))}`
+        )
+      );
+      advanced.push(
+        cap(`Although ${lc(shorten(first, 16))}, ${lc(shorten(stripLead(last), 24))}`)
+      );
+    }
+  }
+
+  const uniq = (arr: string[]) => Array.from(new Set(arr)).slice(0, 3);
+  return { standard: uniq(standard), advanced: uniq(advanced) };
+}
+
+/**
+ * Retrieves blueprints for the specified exam, task, and level.
+ * Prioritizes the current question's sampleAnswer (or a dynamic summary built from its passage)
+ * so Ghost Mode always matches the exact topic of the active question.
  */
 export function getAvailableBlueprints(
   exam: string,
   taskId: string,
   level: "standard" | "advanced",
-  sampleAnswerFallback?: string
+  sampleAnswerFallback?: string,
+  passageFallback?: string
 ): GhostBlueprint[] {
+  const cleanSample = (sampleAnswerFallback || "").trim();
+
+  // Summarize Written Text: always question-specific variations (never built-in other-topic text)
+  const lowerTaskId = (taskId || "").toLowerCase();
+  const isSwtTask =
+    lowerTaskId === "swt" ||
+    lowerTaskId.includes("summarize_written_text") ||
+    lowerTaskId.includes("summarize-written-text");
+  if (isSwtTask && ((passageFallback || "").trim() || cleanSample)) {
+    const tpl = buildQuestionSpecificTemplates(passageFallback || "", cleanSample);
+    const texts = tpl[level].length > 0 ? tpl[level] : tpl.standard.length ? tpl.standard : tpl.advanced;
+    if (texts.length > 0) {
+      return texts.map((t, i) => ({
+        id: `question_specific_${exam}_${taskId}_${level}_${i}`,
+        exam,
+        taskId,
+        level,
+        title:
+          level === "advanced"
+            ? `Advanced Summary Variation ${i + 1} (CLB 9+)`
+            : `Standard Summary Variation ${i + 1}`,
+        templateText: t,
+        wordCount: t.split(/\s+/).filter(Boolean).length,
+      }));
+    }
+  }
+
+  if (cleanSample.length > 15) {
+    return [
+      {
+        id: `question_sample_${exam}_${taskId}_${level}`,
+        exam,
+        taskId,
+        level,
+        title:
+          level === "advanced"
+            ? "Official Model Response for This Question (CLB 9+)"
+            : "Standard Sample Response for This Question",
+        templateText: cleanSample,
+        wordCount: cleanSample.split(/\s+/).filter(Boolean).length,
+      },
+    ];
+  }
+
+  const dynamicFromPassage = buildDynamicSummaryFromPassage(
+    passageFallback || "",
+    taskId
+  );
+  if (dynamicFromPassage.length > 15) {
+    return [
+      {
+        id: `dynamic_passage_${exam}_${taskId}_${level}`,
+        exam,
+        taskId,
+        level,
+        title: "Dynamic Summary for Current Passage (25–50 words)",
+        templateText: dynamicFromPassage,
+        wordCount: dynamicFromPassage.split(/\s+/).filter(Boolean).length,
+      },
+    ];
+  }
+
+  // Never show another topic's built-in template when a real question is on screen:
+  // only use built-ins if there is no question context at all.
+  const hasQuestionContext = ((passageFallback || "").trim().length > 0) || cleanSample.length > 0;
   const key = getBlueprintLookupKey(exam, taskId);
-  const found = BUILTIN_GHOST_TEMPLATES[key]?.[level] || [];
+  const found = hasQuestionContext ? [] : BUILTIN_GHOST_TEMPLATES[key]?.[level] || [];
 
   if (found.length > 0) {
     return found;
   }
 
-  // Fallback to sampleAnswer if present
-  if (sampleAnswerFallback && sampleAnswerFallback.trim().length > 20) {
+  const isFrenchExam = /tcf|tef/i.test(exam);
+  if (isFrenchExam) {
     return [
       {
-        id: `fallback_${exam}_${taskId}`,
+        id: "generic_sample_fr",
         exam,
         taskId,
         level,
-        title: level === "advanced" ? "Official Model Response (Band 9+)" : "Standard Sample Response",
-        templateText: sampleAnswerFallback.trim(),
-        wordCount: sampleAnswerFallback.trim().split(/\s+/).filter(Boolean).length,
+        title: "Cadre d'écriture universel",
+        templateText: `En réponse au sujet proposé, je souhaite exposer mon point de vue avec clarté et précision.
+
+Tout d'abord, il convient de souligner que le sujet soulève des enjeux importants. De plus, plusieurs arguments concrets permettent d'étayer cette position.
+
+En conclusion, une approche réfléchie et équilibrée apporte les meilleurs résultats. Je vous remercie de votre attention.`,
+        wordCount: 60,
       },
     ];
   }

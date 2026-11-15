@@ -22,6 +22,7 @@ import {
   getSkillMeta,
   getLastSupabaseError,
   normTaskCode,
+  type ExamKey,
   type ExamQuestion,
 } from "@/lib/questionsRepo";
 
@@ -205,7 +206,7 @@ function HubInner() {
 
   const basePath = `/practice/${examParam}/${skillParam}`;
   const addHref = `/admin/import?exam=${examParam}&skill=${skillParam}&task=${activeTask}`;
-  const skillMeta = valid ? getSkillMeta(skillParam, examParam) : null;
+  const skillMeta = valid ? getSkillMeta(skillParam, normExam as ExamKey) : null;
 
   return (
     <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -214,7 +215,7 @@ function HubInner() {
         <div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
             <span dir="ltr" className="font-extrabold text-slate-900 dark:text-white">
-              {EXAM_LABEL[examParam]}
+              {EXAM_LABEL[normExam as ExamKey]}
             </span>
             <span className="text-slate-400">·</span>
             <span dir="ltr" className="font-extrabold text-indigo-600 dark:text-indigo-400">

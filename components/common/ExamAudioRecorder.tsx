@@ -29,6 +29,7 @@ export interface ExamAudioRecorderProps {
   onStartRecording?: () => void;
   onStopRecording?: () => void;
   onReset?: () => void;
+  allowRetryRecording?: boolean;
   className?: string;
 }
 
@@ -230,6 +231,7 @@ export default function ExamAudioRecorder({
   onStartRecording,
   onStopRecording,
   onReset,
+  allowRetryRecording = true,
   className = "",
 }: ExamAudioRecorderProps) {
   const lang = resolveLanguage(exam, language);
@@ -664,14 +666,16 @@ export default function ExamAudioRecorder({
                   )}
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  className="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 min-h-[38px] text-xs font-semibold text-text-muted hover:text-text-main transition rounded-lg hover:bg-surface border border-transparent hover:border-card-border cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{t.recordAgain}</span>
-                </button>
+                {allowRetryRecording && (
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 min-h-[38px] text-xs font-semibold text-text-muted hover:text-text-main transition rounded-lg hover:bg-surface border border-transparent hover:border-card-border cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>{t.recordAgain}</span>
+                  </button>
+                )}
               </div>
             )}
           </div>

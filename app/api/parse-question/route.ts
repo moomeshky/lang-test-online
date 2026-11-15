@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import {
+  isVisualTaskCode,
+  getDefaultVisualInstruction,
+  type ExamKey,
+} from "@/lib/questionsRepo";
 
 /**
  * تابع ضدضربه برای تمیزکاری و ترمیم JSONهای ناقص یا دارای کاراکترهای کنترل‌نشده
@@ -126,15 +131,53 @@ export async function POST(req: NextRequest) {
     }
 
     const isReadAloud = taskCode === "ra" || taskCode === "read_aloud";
+    const isAsq =
+      taskCode === "asq" || taskCode === "answer_short_question";
+    const isFrench = examType === "tcf" || examType === "tef";
+    const isVisualTask =
+      isVisualTaskCode(taskCode) || Boolean(body.preserveImageAsQuestion);
+    const defaultVisualPrompt = getDefaultVisualInstruction(
+      examType as ExamKey,
+      taskCode
+    );
 
-    const systemPrompt = `You are an expert exam content extractor for ${examType.toUpperCase()} (${skill} - task: ${taskCode}).
-Extract the question content from the user's raw text or screenshot image and return ONLY a valid JSON object.
+    const visualTaskInstructions = isVisualTask
+      ? isFrench
+        ? `VISUAL TASK MODE (FRENCH — ${examType.toUpperCase()} ${taskCode}):
+- The uploaded image IS the official visual prompt (advertisement, flyer, brochure, chart, or scenario).
+- "title": Generate a concise, descriptive 3-to-5 word French title for this visual document (e.g., "Cours de cirque à Ottawa").
+- "prompt_text" and "passage_text": Use the official French task instruction (or extract the flyer's main heading + instruction). Default instruction if none is printed: "${defaultVisualPrompt}".
+- "key_points": Extract 4 to 6 key factual/visual elements in French from the image/flyer that the candidate should ask about, mention, or use as arguments (e.g., tarifs, horaires, lieu, conditions, avantages).
+- "sample_answer": Write a natural, high-scoring NCLC 9+ French model spoken response (approx. 90-130 words) using the proper register ("vous" for formal inquiry in Section A / Tâche 2, or "tu" for convincing a friend in Section B).
+- "explanation_fa": Write 2 concise sentences in Persian explaining how to structure the French response and which visual details to highlight.`
+        : taskCode === "di" || taskCode === "describe_image"
+        ? `VISUAL TASK MODE (PTE CORE DESCRIBE IMAGE):
+- The uploaded image is a chart, graph, map, table, or process diagram for PTE Core Describe Image.
+- "title": Generate a concise 3-to-5 word English title summarizing the chart/image topic (e.g., "Global Renewable Energy Growth").
+- "prompt_text" and "passage_text": Set to "${defaultVisualPrompt}".
+- "key_points": Extract 4 to 6 concrete visual data points in English (chart type, axes/categories, highest/peak value, lowest value, and overall trend/comparison).
+- "sample_answer": Write a fluent, high-scoring 40-second English spoken response (85-110 words) covering the introduction, key peak/lowest figures, trends, and a concluding summary.
+- "explanation_fa": Write 2 concise sentences in Persian advising the candidate on how to describe the main trend and extreme values clearly within 40 seconds.`
+        : `VISUAL TASK MODE (CELPIP VISUAL TASK — ${taskCode}):
+- The uploaded image is a CELPIP visual scene, prediction scene, comparison option card, unusual object/situation, or diagram.
+- "title": Generate a concise 3-to-5 word English title describing the scene/options (e.g., "Busy Community Park Scene").
+- "prompt_text" and "passage_text": Extract the task prompt if visible in the image, otherwise use "${defaultVisualPrompt}".
+- "key_points": Extract 4 to 6 specific visual details in English (people, actions, foreground/background locations, objects, or option features) that the evaluator should check in the candidate's response.
+- "sample_answer": Write a natural, high-scoring CLB 9+ 60-second English spoken response (110-140 words) using spatial prepositions, vivid vocabulary, and smooth transitions.
+- "explanation_fa": Write 2 concise sentences in Persian explaining which visual elements and spatial expressions to use for CLB 9+.`
+      : "";
+
+    const systemPrompt = `You are an expert exam content extractor and Vision AI analyzer for ${examType.toUpperCase()} (${skill} - task: ${taskCode}).
+Extract or analyze the question content from the user's raw text or screenshot image and return ONLY a valid JSON object.
+
+${visualTaskInstructions}
 
 IMPORTANT RULES:
-1. Extract the exact English/French passage or prompt text completely without cutting any sentence.
-2. Generate a short, meaningful 3-to-5 word topic title in "title" (e.g., "Fast Food Consumption Habits"). NEVER put the entire paragraph in "title" and NEVER use generic titles like "Read Aloud" or "Practice Question".
+1. If this is a text/reading task, extract the exact ${isFrench ? "French" : "English"} passage or prompt text completely without cutting any sentence.
+2. Generate a short, meaningful 3-to-5 word topic title in "title" in ${isFrench ? "French" : "English"}. NEVER put the entire paragraph in "title" and NEVER use generic titles like "Read Aloud" or "Practice Question".
 3. Keep "explanation_fa" concise (maximum 2 sentences in Persian).
 4. For Read Aloud (ra), put the exact reading paragraph in BOTH "passage_text" and "prompt_text", and leave "sample_answer" empty to save tokens.
+5. For Answer Short Question (asq / answer_short_question), put the exact question sentence in "prompt_text", "passage_text", and "audio_script", and ALWAYS populate "correct_answer" (and "sample_answer") with 2 to 3 valid synonymous short answers separated by commas (e.g., "optometrist, ophthalmologist, optician").
 
 Return STRICT JSON matching this exact structure:
 {
@@ -142,16 +185,19 @@ Return STRICT JSON matching this exact structure:
   "title": "Short 3-5 Word Topic Title",
   "difficulty": "Easy" | "Medium" | "Hard",
   "is_prediction": true,
-  "passage_text": "Full extracted reading/speaking passage...",
+  "passage_text": "Full extracted reading/speaking passage or visual instruction...",
   "prompt_text": "Full prompt or passage text...",
   "audio_script": "",
+  "key_points": ["Key point 1", "Key point 2", "Key point 3", "Key point 4"],
   "options": [],
   "correct_answer": "",
   "explanation_fa": "توضیح کوتاه و کاربردی به فارسی در حداکثر ۲ جمله.",
-  "sample_answer": ""
+  "sample_answer": "High-scoring sample response..."
 }`;
 
-    const userTextPrompt = rawText.trim()
+    const userTextPrompt = isVisualTask
+      ? `Analyze this visual exam image (${examType.toUpperCase()} - ${taskCode})${rawText.trim() ? ` and additional context:\n${rawText.trim()}` : ""}. Extract the title, official prompt instruction, 4-6 key visual rubric elements ("key_points"), a high-scoring model response ("sample_answer"), and Persian coaching tip ("explanation_fa").`
+      : rawText.trim()
       ? `Extract the exam question from this raw text:\n\n${rawText.trim()}`
       : `Extract the exact text of the exam question shown in this screenshot image. (Task: ${taskCode}, ReadAloud: ${isReadAloud})`;
 
@@ -257,11 +303,20 @@ Return STRICT JSON matching this exact structure:
     const parsed = safeParseAndRepairJson(rawAiOutput);
 
     const finalPassage =
-      parsed.passage_text || parsed.prompt_text || rawText.trim() || "";
+      parsed.passage_text ||
+      parsed.prompt_text ||
+      rawText.trim() ||
+      (isVisualTask ? defaultVisualPrompt : "");
+
+    const extractedKeyPoints = Array.isArray(parsed.key_points)
+      ? parsed.key_points
+      : Array.isArray(parsed.image_key_elements)
+      ? parsed.image_key_elements
+      : [];
 
     return NextResponse.json({
       question_number: parsed.question_number || "#102",
-      title: parsed.title || "Fast Food Consumption",
+      title: parsed.title || (isFrench ? "Sujet d'examen officiel" : "Visual Practice Item"),
       difficulty: ["Easy", "Medium", "Hard"].includes(parsed.difficulty)
         ? parsed.difficulty
         : "Medium",
@@ -272,12 +327,22 @@ Return STRICT JSON matching this exact structure:
         ? finalPassage
         : parsed.prompt_text || finalPassage,
       audio_script: parsed.audio_script || "",
+      key_points: extractedKeyPoints,
       options: Array.isArray(parsed.options) ? parsed.options : [],
-      correct_answer: parsed.correct_answer || "",
+      correct_answer: Array.isArray(parsed.correct_answer)
+        ? parsed.correct_answer.join(", ")
+        : parsed.correct_answer || (isAsq ? parsed.sample_answer || "" : ""),
       explanation_fa:
         parsed.explanation_fa ||
-        "در روخوانی این متن، به ادای واضح کلمات چندسیلابی و رعایت مکث‌های کوتاه در ویرگول‌ها دقت کنید.",
-      sample_answer: isReadAloud ? "" : parsed.sample_answer || "",
+        "در پاسخ به این سوال، به ادای واضح کلمات کلیدی و رعایت ساختار منسجم دقت کنید.",
+      sample_answer: isReadAloud
+        ? ""
+        : parsed.sample_answer ||
+          (isAsq && parsed.correct_answer
+            ? Array.isArray(parsed.correct_answer)
+              ? parsed.correct_answer.join(", ")
+              : String(parsed.correct_answer)
+            : ""),
     });
   } catch (err: unknown) {
     console.error("[/api/parse-question] Error:", err);

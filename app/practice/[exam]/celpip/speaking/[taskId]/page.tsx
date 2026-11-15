@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
-import { useParams, useSearchParams } from "next/navigation";
-import { Mic, HelpCircle, ArrowRight, Sparkles, Loader2, Play, Image as ImageIcon } from "lucide-react";
+import { useParams, useSearchParams, useRouter } from "next/navigation";
+import { Mic, HelpCircle, ArrowRight, Sparkles, Loader2, Play, Image as ImageIcon, CheckCircle2 } from "lucide-react";
 import NaturalAudioPlayer from "@/components/common/NaturalAudioPlayer";
-import ExamAudioRecorder from "@/components/common/ExamAudioRecorder";
+import ExamAudioRecorder, { playOfficialStartBeep } from "@/components/common/ExamAudioRecorder";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import SpeakingFeedbackCard from "@/components/practice/SpeakingFeedbackCard";
@@ -16,6 +16,8 @@ import { uploadSpeakingAudio } from "@/lib/storage/audioUpload";
 import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
+import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
+import { usePlatform } from "@/components/PlatformContext";
 import {
     loadQuestionsByTask,
     findTask,
@@ -51,8 +53,8 @@ const CELPIP_SPEAKING_METAS: Record<string, { title: string; faTitle: string; du
     "5": {
         title: "Comparing & Persuading",
         faTitle: "مقایسه دو گزینه و متقاعدسازی",
-        duration: "60s prep • 60s rec",
-        desc: "Compare two product or travel options and persuade a family member to choose your favorite.",
+        duration: "60s select • 60s prep • 60s rec",
+        desc: "Select one of two options (60s), prepare your comparison against the alternative (60s), and persuade the listener (60s).",
     },
     "6": {
         title: "Dealing with a Difficult Situation",
@@ -214,27 +216,105 @@ function SceneParkSvg() {
     );
 }
 
+function UnusualCatTableSvg() {
+    return (
+        <svg
+            viewBox="0 0 640 280"
+            className="w-full h-auto max-h-[290px]"
+            role="img"
+            aria-label="Futuristic circular glass coffee table with glowing blue aquarium base, spiral wooden cat ramp, velvet hammock, two orange tabby cats, wireless charger, and bonsai planter"
+        >
+            <rect width="640" height="280" rx="14" fill="#0f172a" />
+            {/* Ambient floor rug */}
+            <ellipse cx="320" cy="245" rx="250" ry="24" fill="#1e293b" stroke="#334155" strokeWidth="2" />
+            {/* Panoramic Glowing Neon-Blue Aquarium Cylinder Base */}
+            <rect x="210" y="95" width="220" height="135" rx="22" fill="#0284c7" stroke="#38bdf8" strokeWidth="3" />
+            <rect x="220" y="105" width="200" height="115" rx="16" fill="#0369a1" />
+            {/* Tropical Fish & Bubbles inside Aquarium */}
+            <polygon points="260,150 278,142 278,158" fill="#fb923c" />
+            <circle cx="255" cy="150" r="6" fill="#f97316" />
+            <polygon points="365,175 348,168 348,182" fill="#facc15" />
+            <circle cx="370" cy="175" r="5" fill="#eab308" />
+            <circle cx="290" cy="130" r="3" fill="#bae6fd" />
+            <circle cx="296" cy="118" r="4" fill="#bae6fd" />
+            <circle cx="340" cy="140" r="3" fill="#bae6fd" />
+            {/* Spiral Wooden Climbing Ramp wrapping around base */}
+            <path d="M 195 215 Q 320 185 445 155" stroke="#d97706" strokeWidth="12" fill="none" strokeLinecap="round" />
+            <path d="M 195 215 Q 320 185 445 155" stroke="#fbbf24" strokeWidth="4" fill="none" strokeDasharray="8,6" />
+            {/* Suspended Velvet Cat Hammock & Orange Tabby Cat #1 */}
+            <path d="M 245 185 Q 320 225 395 185" fill="#7c3aed" stroke="#c4b5fd" strokeWidth="2" />
+            <circle cx="315" cy="192" r="11" fill="#fb923c" />
+            <ellipse cx="332" cy="196" rx="16" ry="9" fill="#f97316" />
+            {/* Tempered Glass Tabletop */}
+            <ellipse cx="320" cy="92" rx="215" ry="26" fill="#e0f2fe" fillOpacity="0.35" stroke="#7dd3fc" strokeWidth="3" />
+            {/* Transparent Acrylic Bubble Dome on Top with Orange Tabby Cat #2 */}
+            <path d="M 285 90 A 35 32 0 0 1 355 90 Z" fill="#bae6fd" fillOpacity="0.45" stroke="#38bdf8" strokeWidth="2" />
+            <circle cx="320" cy="76" r="12" fill="#f97316" />
+            <polygon points="310,68 314,56 320,66" fill="#ea580c" />
+            <polygon points="330,68 326,56 320,66" fill="#ea580c" />
+            {/* Wireless Charging Pad (Left) & Mini Bonsai Planter (Right) */}
+            <ellipse cx="165" cy="92" rx="28" ry="10" fill="#10b981" stroke="#6ee7b7" strokeWidth="1.5" />
+            <text x="142" y="95" fontSize="9" fontWeight="bold" fill="#064e3b">⚡ CHARGE</text>
+            <rect x="445" y="78" width="28" height="14" rx="4" fill="#78350f" />
+            <circle cx="459" cy="68" r="14" fill="#16a34a" />
+            <circle cx="468" cy="72" r="10" fill="#15803d" />
+            {/* Labels for clarity */}
+            <text x="24" y="32" fontSize="12" fontWeight="bold" fill="#38bdf8">
+                🛋️ Futuristic Aquarium &amp; Cat-Tunnel Coffee Table
+            </text>
+            <text x="24" y="50" fontSize="10" fill="#94a3b8">
+                Tempered Glass Top • Glowing Fish Tank • Spiral Cat Ramp &amp; Velvet Hammock • Wireless Charger &amp; Bonsai
+            </text>
+        </svg>
+    );
+}
+
 function CelpipSpeakingContent() {
     const params = useParams();
+    const router = useRouter();
     const searchParams = useSearchParams();
+    const isSimulation = useIsOfficialSimulator();
+    const { setPracticeMode, setExamMode, setActiveExam } = usePlatform();
+
     const rawTaskId = (params?.taskId as string) || "1";
+    const taskNum = rawTaskId.replace(/\D/g, "") || "1";
     const canonical = canonicalTaskCode(rawTaskId, "celpip", "speaking");
     const taskDef = findTask(canonical) || findTask(rawTaskId);
-    const taskMeta = CELPIP_SPEAKING_METAS[rawTaskId.replace(/\D/g, "")] || {
+    const taskMeta = CELPIP_SPEAKING_METAS[taskNum] || {
         title: taskDef?.title || `Speaking Task ${rawTaskId}`,
         faTitle: taskDef?.titleFa || `تسک گفتاری ${rawTaskId}`,
         duration: "30s prep • 90s rec",
         desc: taskDef?.desc || "Complete this CELPIP Speaking prompt following official test constraints.",
     };
 
+    useEffect(() => {
+        setActiveExam("CELPIP");
+    }, [setActiveExam]);
+
+    const switchMode = (targetMode: "simulator" | "practice") => {
+        setPracticeMode(targetMode);
+        setExamMode(targetMode === "simulator" ? "simulation" : "practice");
+        const nextParams = new URLSearchParams(searchParams.toString());
+        nextParams.set("mode", targetMode);
+        router.replace(`/practice/celpip/speaking/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
+    };
+
+    const modeParamValue = isSimulation ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
     const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
-    const [phase, setPhase] = useState<"prep" | "recording" | "finished">("prep");
-    const [prepSeconds, setPrepSeconds] = useState(30);
+
+    // Task 5 has 3 official stages: 60s Selection -> 60s Preparation -> 60s Recording
+    const isTask5 = taskNum === "5";
+    const [phase, setPhase] = useState<"select" | "prep" | "recording" | "finished">(isTask5 ? "select" : "prep");
+    const [selectSeconds, setSelectSeconds] = useState(60);
+    const [prepSeconds, setPrepSeconds] = useState(isTask5 ? 60 : 30);
     const [recordSeconds, setRecordSeconds] = useState(60);
+    const [isTimerPaused, setIsTimerPaused] = useState(false);
+    const [selectedCompareIdx, setSelectedCompareIdx] = useState<number>(0);
+    const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
     const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
     const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
@@ -250,6 +330,21 @@ function CelpipSpeakingContent() {
     const [showQuotaModal, setShowQuotaModal] = useState(false);
 
     const { quota, isLoading: quotaLoading, isExceeded, refreshQuota } = useAIQuota();
+
+    const initTimersForQuestion = (q: ExamQuestion | undefined) => {
+        setIsTimerPaused(false);
+        if (isTask5) {
+            setSelectSeconds(60);
+            setPrepSeconds(q?.prep_seconds ?? 60);
+            setRecordSeconds(q?.duration_seconds ?? 60);
+            setPhase("select");
+            setSelectedCompareIdx(0);
+        } else {
+            setPrepSeconds(q?.prep_seconds ?? taskDef?.prep ?? 30);
+            setRecordSeconds(q?.duration_seconds ?? taskDef?.duration ?? 60);
+            setPhase("prep");
+        }
+    };
 
     const resetEvaluationState = () => {
         setRecordedBlob(null);
@@ -270,16 +365,14 @@ function CelpipSpeakingContent() {
                 if (items.length > 0) {
                     const startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
                     setCurrentIndex(startIdx);
-                    const q = items[startIdx];
-                    setPrepSeconds(q.prep_seconds ?? taskDef?.prep ?? 30);
-                    setRecordSeconds(q.duration_seconds ?? taskDef?.duration ?? 60);
-                    setPhase("prep");
+                    initTimersForQuestion(items[startIdx]);
                 }
             }
         });
         return () => {
             alive = false;
         };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [rawTaskId, taskDef?.prep, taskDef?.duration, initialQParam]);
 
     // Bug 2 Fix: Ensure page is at top on question mount or change
@@ -293,13 +386,10 @@ function CelpipSpeakingContent() {
         if (!questions[idx]) return;
         resetEvaluationState();
         setCurrentIndex(idx);
-        const q = questions[idx];
-        setPrepSeconds(q.prep_seconds ?? taskDef?.prep ?? 30);
-        setRecordSeconds(q.duration_seconds ?? taskDef?.duration ?? 60);
-        setPhase("prep");
+        initTimersForQuestion(questions[idx]);
         setView("runner");
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}`);
+            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -308,7 +398,7 @@ function CelpipSpeakingContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", window.location.pathname);
+                window.history.pushState(null, "", `${window.location.pathname}?mode=${modeParamValue}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
@@ -318,23 +408,40 @@ function CelpipSpeakingContent() {
         if (!questions[idx]) return;
         resetEvaluationState();
         setCurrentIndex(idx);
-        const q = questions[idx];
-        setPrepSeconds(q.prep_seconds ?? taskDef?.prep ?? 30);
-        setRecordSeconds(q.duration_seconds ?? taskDef?.duration ?? 60);
-        setPhase("prep");
+        initTimersForQuestion(questions[idx]);
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}`);
+            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
     const currentQ = questions[currentIndex];
-    const taskNum = rawTaskId.replace(/\D/g, "") || "1";
+    const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
     const promptText =
         currentQ?.content?.prompt_text ||
         currentQ?.content?.passage_text ||
         "A friend of yours is planning to move to your city for work. Call your friend and give them advice on finding housing, commuting, and getting settled.";
     const imageUrl = extractImageUrl(currentQ);
-    const isPictureTask = taskNum === "3" || taskNum === "4" || (currentQ as any)?.visualType === "scene_park";
+    const imageKeyElements =
+        currentQ?.content?.image_key_elements || currentQ?.content?.key_points || [];
+    const sampleAnswer = currentQ?.content?.sample_answer || "";
+    const faTranslation = currentQ?.content?.fa_translation || "";
+    const shablons = currentQ?.content?.shablons || [];
+    const suggestedVocab = currentQ?.content?.suggested_vocab || [];
+    const compareOptions = currentQ?.content?.compare_options || [];
+    const visualType = currentQ?.content?.visual_type || (currentQ as any)?.visualType;
+
+    const isSceneParkTask =
+        taskNum === "3" ||
+        taskNum === "4" ||
+        visualType === "scene_park";
+    const isUnusualItemTask =
+        taskNum === "8" ||
+        visualType === "unusual_item";
+    const isPictureTask =
+        isSceneParkTask ||
+        isUnusualItemTask ||
+        taskNum === "5" ||
+        Boolean(imageUrl);
 
     const handleEvaluate = async () => {
         if (isExceeded) {
@@ -398,6 +505,14 @@ function CelpipSpeakingContent() {
                 console.warn("[CELPIP Speaking] Audio storage upload non-fatal error:", storageErr);
             }
 
+            // Build contextual prompt for Task 5 comparison options if present
+            let effectivePromptText = promptText;
+            if (isTask5 && compareOptions.length >= 2) {
+                const chosenOpt = compareOptions[selectedCompareIdx] || compareOptions[0];
+                const otherOpt = compareOptions[selectedCompareIdx === 0 ? 1 : 0] || compareOptions[1];
+                effectivePromptText = `${promptText}\n\nCandidate's Selected Option (${chosenOpt.name} - ${chosenOpt.price}): ${(chosenOpt.specs || []).join("; ")}\nOther Option Not Chosen (${otherOpt.name} - ${otherOpt.price}): ${(otherOpt.specs || []).join("; ")}`;
+            }
+
             // 3. Multi-dimensional Speaking Evaluation
             const evalRes = await fetch("/api/ai/evaluate-speaking", {
                 method: "POST",
@@ -410,8 +525,12 @@ function CelpipSpeakingContent() {
                     question_id: currentQ?.id ? String(currentQ.id) : undefined,
                     task_id: rawTaskId,
                     task_type: `CELPIP Speaking Task ${taskNum}: ${taskMeta.title}`,
-                    prompt_text: promptText,
+                    prompt_text: effectivePromptText,
                     transcript: transcript,
+                    is_visual_task: isPictureTask || Boolean(imageUrl),
+                    image_key_elements: imageKeyElements,
+                    key_points: imageKeyElements,
+                    sample_answer: sampleAnswer || undefined,
                     wpm: wpm,
                     pause_count: pause_count,
                     target_benchmark: "CLB 9",
@@ -455,10 +574,16 @@ function CelpipSpeakingContent() {
 
     useEffect(() => {
         if (view !== "runner") return;
+        if (!isSimulation && isTimerPaused) return;
         let timer: NodeJS.Timeout;
-        if (phase === "prep" && prepSeconds > 0) {
+        if (phase === "select" && selectSeconds > 0) {
+            timer = setInterval(() => setSelectSeconds((s) => s - 1), 1000);
+        } else if (phase === "select" && selectSeconds === 0) {
+            setPhase("prep");
+        } else if (phase === "prep" && prepSeconds > 0) {
             timer = setInterval(() => setPrepSeconds((s) => s - 1), 1000);
         } else if (phase === "prep" && prepSeconds === 0) {
+            playOfficialStartBeep();
             setPhase("recording");
         } else if (phase === "recording" && recordSeconds > 0) {
             timer = setInterval(() => setRecordSeconds((s) => s - 1), 1000);
@@ -467,7 +592,7 @@ function CelpipSpeakingContent() {
             if (currentQ?.id) markQuestionAsSolved(currentQ.id);
         }
         return () => clearInterval(timer);
-    }, [view, phase, prepSeconds, recordSeconds, currentQ?.id]);
+    }, [view, phase, selectSeconds, prepSeconds, recordSeconds, currentQ?.id, isSimulation, isTimerPaused]);
 
     // If Catalog View: Render Question Catalog
     if (view === "catalog") {
@@ -484,7 +609,7 @@ function CelpipSpeakingContent() {
                 taskDescription={taskMeta.desc}
                 questions={questions}
                 isLoading={isLoading}
-                backHref="/practice/celpip"
+                backHref={`/practice/celpip?skill=speaking&mode=${modeParamValue}`}
                 onStartPractice={handleStartPractice}
             />
         );
@@ -493,6 +618,56 @@ function CelpipSpeakingContent() {
     // Runner View
     return (
         <div className="flex-1 flex flex-col gap-4 max-w-4xl w-full mx-auto px-4 py-4">
+            {/* Simulator vs Practice Mode Banner & Switcher */}
+            <div
+                dir="rtl"
+                className={`rounded-2xl border p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${
+                    isSimulation
+                        ? "bg-rose-950/90 text-rose-100 border-rose-800 shadow-sm"
+                        : "bg-emerald-950/90 text-emerald-100 border-emerald-800 shadow-sm"
+                }`}
+            >
+                <div className="flex items-center gap-2.5 text-xs">
+                    <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
+                    <div>
+                        <span className="font-black text-white">
+                            {isSimulation
+                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP (Official Exam Simulator)"
+                                : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
+                        </span>
+                        <p className="text-[11px] opacity-90 mt-0.5">
+                            {isSimulation
+                                ? "تایمرهای آماده‌سازی و ضبط غیرقابل توقف • مطالعه بی‌صدای صورت سوال (بدون پخش صوتی) • تک‌ضبطی مطابق نرم‌افزار رسمی Paragon"
+                                : "امکان توقف، ریست و رد کردن تایمر • پخش صوتی صورت سوال • شابلون‌های CLB 9+، ترجمه فارسی، لغات کلیدی و نمونه پاسخ صوتی"}
+                        </p>
+                    </div>
+                </div>
+                <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-700 self-end sm:self-auto shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => switchMode("practice")}
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                            !isSimulation
+                                ? "bg-emerald-600 text-white shadow-xs"
+                                : "text-slate-300 hover:text-white"
+                        }`}
+                    >
+                        🌱 تمرین آزاد
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => switchMode("simulator")}
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                            isSimulation
+                                ? "bg-rose-600 text-white shadow-xs"
+                                : "text-slate-300 hover:text-white"
+                        }`}
+                    >
+                        🔒 شبیه‌ساز آزمون
+                    </button>
+                </div>
+            </div>
+
             {/* Question Navigator Carousel with Back to List Button */}
             {questions.length > 0 && (
                 <QuestionNavigatorBar
@@ -500,7 +675,7 @@ function CelpipSpeakingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/speaking/${rawTaskId}`}
+                    backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -508,7 +683,7 @@ function CelpipSpeakingContent() {
                 />
             )}
 
-            {/* נوار وضعیت دو مرحله‌ای سلپیپ */}
+            {/* نوار وضعیت زمان‌بندی سلپیپ */}
             <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
                 <div>
                     <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
@@ -519,28 +694,80 @@ function CelpipSpeakingContent() {
                     </h2>
                 </div>
 
-                <div className="flex items-center gap-3">
-                    {/* دکمه شروع فوری ضبط (Skip Prep) */}
-                    {phase === "prep" && (
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setPrepSeconds(0);
-                                setPhase("recording");
-                            }}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs shadow-xs transition hover:scale-105 active:scale-95 cursor-pointer touch-manipulation animate-pulse"
-                            title="رد کردن زمان آماده‌سازی و شروع بلافاصله ضبط"
+                <div className="flex flex-wrap items-center gap-2.5">
+                    {/* کنترل‌های تمرین آزاد (توقف، ریست، رد کردن مرحله) — فقط در حالت تمرین آزاد */}
+                    {!isSimulation && (
+                        <div className="flex items-center gap-1.5">
+                            {(phase === "select" || phase === "prep" || phase === "recording") && (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsTimerPaused((p) => !p)}
+                                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
+                                >
+                                    {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    resetEvaluationState();
+                                    initTimersForQuestion(currentQ);
+                                }}
+                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
+                                title="ریست تایمر و شروع دوباره سوال"
+                            >
+                                ↺ ریست
+                            </button>
+                            {phase === "select" && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setSelectSeconds(0);
+                                        setPhase("prep");
+                                    }}
+                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+                                >
+                                    <span>تأیید گزینه و شروع آماده‌سازی ⬅</span>
+                                </button>
+                            )}
+                            {phase === "prep" && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setPrepSeconds(0);
+                                        playOfficialStartBeep();
+                                        setPhase("recording");
+                                    }}
+                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs shadow-xs transition hover:scale-105 active:scale-95 cursor-pointer touch-manipulation"
+                                    title="رد کردن زمان آماده‌سازی و شروع بلافاصله ضبط"
+                                >
+                                    <span>⚡ شروع فوری ضبط (Skip Prep)</span>
+                                </button>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Task 5 Selection Timer Box */}
+                    {isTask5 && (
+                        <div
+                            className={`px-3.5 py-1.5 rounded-xl text-center border transition ${
+                                phase === "select"
+                                    ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200"
+                                    : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400"
+                            }`}
                         >
-                            <span>⚡ شروع فوری پاسخ (Skip Prep)</span>
-                        </button>
+                            <div className="text-[10px] uppercase font-bold tracking-wider">Selection Time</div>
+                            <div className="text-base font-mono font-bold">{selectSeconds}s</div>
+                        </div>
                     )}
 
                     {/* باکس زمان آماده‌سازی */}
                     <div
-                        className={`px-3.5 py-1.5 rounded-xl text-center border transition ${phase === "prep"
+                        className={`px-3.5 py-1.5 rounded-xl text-center border transition ${
+                            phase === "prep"
                                 ? "bg-blue-50 dark:bg-blue-950/60 border-blue-300 dark:border-blue-800 text-blue-900 dark:text-blue-200"
                                 : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400"
-                            }`}
+                        }`}
                     >
                         <div className="text-[10px] uppercase font-bold tracking-wider">Preparation Time</div>
                         <div className="text-base font-mono font-bold">{prepSeconds}s</div>
@@ -548,10 +775,11 @@ function CelpipSpeakingContent() {
 
                     {/* باکس زمان ضبط صدا */}
                     <div
-                        className={`px-3.5 py-1.5 rounded-xl text-center border transition ${phase === "recording"
+                        className={`px-3.5 py-1.5 rounded-xl text-center border transition ${
+                            phase === "recording"
                                 ? "bg-red-50 dark:bg-red-950/60 border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 animate-pulse"
                                 : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400"
-                            }`}
+                        }`}
                     >
                         <div className="text-[10px] uppercase font-bold tracking-wider flex items-center justify-center gap-1">
                             <span className={`w-2 h-2 rounded-full ${phase === "recording" ? "bg-red-600" : "bg-slate-400"}`} />
@@ -565,7 +793,74 @@ function CelpipSpeakingContent() {
             {/* صورت سوال و دستورالعمل */}
             <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-xs">
                 <div className="space-y-4">
-                    {/* Scene Illustration if image URL exists or if Task 3/4 */}
+                    {/* Task 5 Official Side-by-Side Comparison Cards */}
+                    {isTask5 && compareOptions.length >= 2 && (
+                        <div className="space-y-3" dir="ltr">
+                            <div className="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 dark:bg-indigo-950/40 px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800">
+                                <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
+                                    {phase === "select"
+                                        ? "Step 1 (Selection Phase - 60s): Click on the option you prefer to persuade your listener."
+                                        : `Step 2 (${phase === "prep" ? "Preparation Phase" : "Recording Phase"}): Compare your choice (${compareOptions[selectedCompareIdx]?.name || "Option A"}) with the other option.`}
+                                </span>
+                                <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300" dir="rtl">
+                                    گزینه انتخابی شما: {compareOptions[selectedCompareIdx]?.name}
+                                </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {compareOptions.map((opt, idx) => {
+                                    const isSelected = selectedCompareIdx === idx;
+                                    const canSelect = phase === "select" || !isSimulation;
+                                    return (
+                                        <div
+                                            key={idx}
+                                            onClick={() => {
+                                                if (canSelect) setSelectedCompareIdx(idx);
+                                            }}
+                                            className={`relative rounded-2xl p-4 border-2 transition-all ${
+                                                canSelect ? "cursor-pointer" : "cursor-default"
+                                            } ${
+                                                isSelected
+                                                    ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md"
+                                                    : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-slate-300"
+                                            }`}
+                                        >
+                                            <div className="flex items-start justify-between gap-2 mb-2">
+                                                <div>
+                                                    <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 mb-1">
+                                                        {opt.badge || `Option ${idx === 0 ? "A" : "B"}`}
+                                                    </span>
+                                                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                                                        {opt.name}
+                                                    </h3>
+                                                </div>
+                                                <div className="text-right">
+                                                    <span className="text-sm font-black text-emerald-700 dark:text-emerald-400">
+                                                        {opt.price}
+                                                    </span>
+                                                    {isSelected && (
+                                                        <div className="flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">
+                                                            <CheckCircle2 className="w-3.5 h-3.5" />
+                                                            <span>Your Choice</span>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <ul className="space-y-1.5 mt-3 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
+                                                {(opt.specs || []).map((spec, sIdx) => (
+                                                    <li key={sIdx} className="leading-relaxed">
+                                                        {spec}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Scene Illustration if image URL exists, Task 3/4 Park Scene, or Task 8 Unusual Item */}
                     {imageUrl ? (
                         <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 sm:p-4 shadow-xs space-y-2">
                             <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -582,12 +877,28 @@ function CelpipSpeakingContent() {
                                 <img
                                     src={imageUrl}
                                     alt={currentQ?.title || "Speaking Scene Illustration"}
-                                    className="max-h-[400px] w-auto max-w-full object-contain mx-auto rounded-lg shadow-xs"
+                                    onClick={() => setZoomImageUrl(imageUrl)}
+                                    className="max-h-[400px] w-auto max-w-full object-contain mx-auto rounded-lg shadow-xs cursor-zoom-in"
                                     loading="eager"
                                 />
                             </div>
                         </div>
-                    ) : isPictureTask ? (
+                    ) : isUnusualItemTask ? (
+                        <div className="rounded-2xl overflow-hidden border-2 border-indigo-200 dark:border-indigo-800 bg-slate-900 p-3 sm:p-4 shadow-xs space-y-3">
+                            <div className="flex items-center justify-between text-xs font-bold text-slate-200">
+                                <span className="flex items-center gap-1.5 text-sky-400">
+                                    <ImageIcon className="w-4 h-4" />
+                                    <span>Official Task 8 Illustration — Unusual Situation / Object</span>
+                                </span>
+                                <span dir="rtl" className="text-sky-300 text-[11px] font-normal">
+                                    ویژگی‌های غیرمعمول این شیء را با دقت برای فردی که تصویر را نمی‌بیند توصیف کنید
+                                </span>
+                            </div>
+                            <div className="w-full max-h-[340px] overflow-hidden rounded-xl bg-slate-950 border border-slate-800 shadow-inner flex items-center justify-center p-2">
+                                <UnusualCatTableSvg />
+                            </div>
+                        </div>
+                    ) : isSceneParkTask ? (
                         <div className="rounded-2xl overflow-hidden border-2 border-sky-200 dark:border-sky-800 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 dark:from-slate-800 dark:via-slate-800 dark:to-emerald-950/50 p-3 sm:p-4 shadow-xs space-y-3">
                             <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                                 <span className="flex items-center gap-1.5 text-sky-700 dark:text-sky-300">
@@ -607,20 +918,105 @@ function CelpipSpeakingContent() {
                     <div className="flex items-start gap-3 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm leading-relaxed" dir="ltr">
                         <HelpCircle className="w-5 h-5 text-[var(--theme-primary)] shrink-0 mt-0.5" />
                         <div className="flex-1 text-left">
-                            <p className="font-semibold text-slate-900 dark:text-white mb-1">Task Prompt Template:</p>
+                            <p className="font-semibold text-slate-900 dark:text-white mb-1">Task Prompt:</p>
                             <p className="whitespace-pre-line leading-relaxed">
                                 {promptText}
                             </p>
-                            <div className="mt-3 flex justify-start">
-                                <NaturalAudioPlayer
-                                    key={currentQ?.id || currentIndex}
-                                    text={promptText}
-                                    voice="en-CA-LiamNeural"
-                                    label="Listen to Prompt"
-                                />
-                            </div>
+                            {/* در آزمون رسمی سلپیپ، صورت سوال گفتاری فقط روی صفحه خوانده می‌شود و پخش صوتی ندارد؛ در حالت تمرین آزاد فعال است */}
+                            {!isSimulation && (
+                                <div className="mt-3 flex justify-start">
+                                    <NaturalAudioPlayer
+                                        key={currentQ?.id || currentIndex}
+                                        text={promptText}
+                                        voice="en-CA-LiamNeural"
+                                        label="Listen to Prompt (Practice Mode)"
+                                    />
+                                </div>
+                            )}
                         </div>
                     </div>
+
+                    {/* بخش راهنمای تمرین آزاد، شابلون‌های CLB 9+، لغات و نمونه پاسخ (فقط در حالت تمرین آزاد) */}
+                    {!isSimulation && (
+                        <div dir="rtl" className="rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-950/20 overflow-hidden">
+                            <button
+                                type="button"
+                                onClick={() => setShowPracticeHelper((prev) => !prev)}
+                                className="w-full px-4 py-3 flex items-center justify-between text-right text-xs font-bold text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 transition cursor-pointer"
+                            >
+                                <span>🛠️ راهنمای تمرین آزاد، شابلون‌های CLB 9+، لغات کلیدی و نمونه پاسخ</span>
+                                <span>{showPracticeHelper ? "▲ بستن راهنما" : "▼ نمایش راهنما"}</span>
+                            </button>
+                            {showPracticeHelper && (
+                                <div className="p-4 border-t border-emerald-200 dark:border-emerald-800/60 space-y-4 text-xs">
+                                    {faTranslation && (
+                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                                            <div className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">🇮🇷 ترجمه فارسی صورت سوال:</div>
+                                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed">{faTranslation}</p>
+                                        </div>
+                                    )}
+
+                                    {imageKeyElements.length > 0 && (
+                                        <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
+                                            <div className="font-bold text-sky-700 dark:text-sky-400 mb-1.5">🎯 نکات کلیدی و المان‌های مهم برای پوشش در پاسخ:</div>
+                                            <ul className="list-disc pr-4 space-y-1 text-slate-700 dark:text-slate-300">
+                                                {imageKeyElements.map((item, i) => (
+                                                    <li key={i} className="leading-relaxed">{item}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
+                                    {shablons.length > 0 && (
+                                        <div dir="ltr" className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-left">
+                                            <div className="font-bold text-indigo-700 dark:text-indigo-400 mb-1.5" dir="rtl">📐 ساختار و شابلون‌های پیشنهادی (CLB 9+ Templates):</div>
+                                            <ul className="space-y-1.5 text-slate-700 dark:text-slate-300 text-[11px]">
+                                                {shablons.map((sh, i) => (
+                                                    <li key={i} className="p-2 rounded bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                                                        <div className="font-bold text-indigo-600 dark:text-indigo-400">{sh.label}:</div>
+                                                        <div className="font-mono mt-0.5">{sh.phrase}</div>
+                                                        {sh.fa && <div dir="rtl" className="text-slate-500 mt-0.5">{sh.fa}</div>}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
+                                    {suggestedVocab.length > 0 && (
+                                        <div dir="ltr" className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-left">
+                                            <div className="font-bold text-amber-700 dark:text-amber-400 mb-1.5" dir="rtl">📚 لغات و عبارات سطح بالا (High-CLB Vocabulary):</div>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {suggestedVocab.map((voc, i) => (
+                                                    <span
+                                                        key={i}
+                                                        className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold text-[11px]"
+                                                    >
+                                                        {voc.word} {voc.fa ? `(${voc.fa})` : ""}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {sampleAnswer && (
+                                        <div dir="ltr" className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800 text-left space-y-2">
+                                            <div className="flex items-center justify-between">
+                                                <span className="font-bold text-emerald-700 dark:text-emerald-400" dir="rtl">🌟 نمونه پاسخ استاندارد (CLB 10+ Sample Response):</span>
+                                                <NaturalAudioPlayer
+                                                    text={sampleAnswer}
+                                                    voice="en-CA-ClaraNeural"
+                                                    label="Listen to Sample"
+                                                />
+                                            </div>
+                                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                                                {sampleAnswer}
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
 
                 {/* Enregistreur audio en direct avec analyseur d'ondes */}
@@ -630,6 +1026,7 @@ function CelpipSpeakingContent() {
                         exam="celpip"
                         isRecordingExternal={phase === "recording"}
                         autoStopSeconds={currentQ?.duration_seconds ?? taskDef?.duration ?? 60}
+                        allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
                         onRecordingComplete={(blob, url) => {
                             setRecordedBlob(blob);
                             setRecordedUrl(url);
@@ -637,6 +1034,7 @@ function CelpipSpeakingContent() {
                         }}
                     />
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 font-medium">
+                        {phase === "select" && "Choose Option A or Option B above (60s Selection Time)..."}
                         {phase === "prep" && "Read the prompt and prepare your response..."}
                         {phase === "recording" && "Microphone is recording... Speak clearly into your mic."}
                         {phase === "finished" && !recordedBlob && "Response completed. Ready to submit."}
@@ -699,19 +1097,37 @@ function CelpipSpeakingContent() {
                     evaluation={evaluationResult}
                     isLoadingEvaluation={isEvaluating && !evaluationResult}
                     transcript={transcriptionResult.transcript}
+                    recordedAudioUrl={recordedUrl}
                     wpm={transcriptionResult.wpm}
                     pauseCount={transcriptionResult.pause_count}
                     durationSeconds={transcriptionResult.duration}
                     exam="celpip"
                     taskTitle={`CELPIP Speaking Task ${taskNum}: ${taskMeta.title}`}
+                    taskCode={`celpip_s${taskNum}`}
+                    imageKeyElements={imageKeyElements}
+                    sampleAnswer={sampleAnswer}
                     onRetry={() => {
                         resetEvaluationState();
-                        setPhase("prep");
-                        setPrepSeconds(currentQ?.prep_seconds ?? taskDef?.prep ?? 30);
-                        setRecordSeconds(currentQ?.duration_seconds ?? taskDef?.duration ?? 60);
+                        initTimersForQuestion(currentQ);
                     }}
                     onClose={() => resetEvaluationState()}
                 />
+            )}
+
+            {zoomImageUrl && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+                    onClick={() => setZoomImageUrl(null)}
+                >
+                    <div className="relative max-w-5xl max-h-[90vh] bg-white p-3 rounded-2xl shadow-2xl">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={zoomImageUrl}
+                            alt="Zoomed Visual Prompt"
+                            className="max-h-[84vh] w-auto object-contain rounded-xl"
+                        />
+                    </div>
+                </div>
             )}
 
             {/* Bottom Question Navigator */}
@@ -721,7 +1137,7 @@ function CelpipSpeakingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/speaking/${rawTaskId}`}
+                    backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

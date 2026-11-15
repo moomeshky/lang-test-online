@@ -19,6 +19,9 @@ import {
   X,
   FileText,
   Clock,
+  Scissors,
+  Copy,
+  ClipboardPaste,
 } from "lucide-react";
 import {
   GhostBlueprint,
@@ -46,6 +49,17 @@ export interface GhostWritingEditorProps {
   placeholder?: string;
   className?: string;
   onPasteBlock?: () => void;
+  /** Optional visible countdown (seconds) shown in the toolbar */
+  timerSeconds?: number;
+  /** Freeze the countdown (e.g. after submission) */
+  timerPaused?: boolean;
+  /** Change this value to reset the countdown to its full duration */
+  timerResetKey?: number;
+  /** Optional amber tolerance range for the word-count badge */
+  warnMinWords?: number;
+  warnMaxWords?: number;
+  /** Optional external ref to access the underlying textarea (e.g. for FrenchAccentsToolbar) */
+  textareaRef?: React.MutableRefObject<HTMLTextAreaElement | null>;
 }
 
 export default function GhostWritingEditor({
@@ -63,12 +77,46 @@ export default function GhostWritingEditor({
   placeholder = "پاسخ خود را در این بخش تایپ نمایید...",
   className = "",
   onPasteBlock,
+  timerSeconds,
+  timerPaused = false,
+  timerResetKey = 0,
+  warnMinWords,
+  warnMaxWords,
+  textareaRef: externalTextareaRef,
 }: GhostWritingEditorProps) {
-  // Ghost mode toggle
+  // Ghost mode toggle (OFF by default, and disabled/hidden in official simulation mode)
   const [ghostMode, setGhostMode] = useState<boolean>(false);
+  const effectiveGhostMode = !isSimulation && ghostMode;
   const [level, setLevel] = useState<GhostLevel>("advanced");
   const [selectedBlueprintIndex, setSelectedBlueprintIndex] = useState<number>(0);
   const [remainingShuffles, setRemainingShuffles] = useState<number>(3);
+  const [internalClipboard, setInternalClipboard] = useState<string>("");
+
+  // Live countdown timer (resets for every question)
+  const [timeLeft, setTimeLeft] = useState<number>(timerSeconds ?? 0);
+  const [userPausedTimer, setUserPausedTimer] = useState<boolean>(false);
+  // Reset to full duration on new question / explicit reset (Re-do)
+  useEffect(() => {
+    if (timerSeconds === undefined) return;
+    setTimeLeft(timerSeconds);
+    setUserPausedTimer(false);
+  }, [timerSeconds, question?.id, timerResetKey]);
+  // Tick only while not paused (paused on submission / evaluation, or manually in Practice mode)
+  const effectiveTimerPaused = timerPaused || (!isSimulation && userPausedTimer);
+  useEffect(() => {
+    if (timerSeconds === undefined || effectiveTimerPaused) return;
+    const id = setInterval(() => setTimeLeft((t) => (t > 0 ? t - 1 : 0)), 1000);
+    return () => clearInterval(id);
+  }, [timerSeconds, effectiveTimerPaused, question?.id, timerResetKey]);
+
+  const isSimulatorTimeUp =
+    isSimulation && timerSeconds !== undefined && timeLeft <= 0;
+  const effectiveDisabled = disabled || isSimulatorTimeUp;
+
+  useEffect(() => {
+    setGhostMode(false);
+    setSelectedBlueprintIndex(0);
+  }, [question?.id, isSimulation]);
 
   // Custom templates state
   const [customTemplates, setCustomTemplates] = useState<CustomTemplate[]>([]);
@@ -89,18 +137,27 @@ export default function GhostWritingEditor({
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const backgroundRef = useRef<HTMLDivElement | null>(null);
 
-  // Available blueprints
+  // Available blueprints (always dynamically matched to the current question)
   const blueprints = useMemo(() => {
     const fallbackAnswer =
       sampleAnswer ||
       question?.content?.sample_answer ||
+      (question as any)?.content?.model_answer ||
+      (Array.isArray((question as any)?.metadata?.sample_answers)
+        ? (question as any).metadata.sample_answers[0]
+        : (question as any)?.metadata?.sample_answers) ||
       (question as any)?.sample_answer;
+    const passageFallback =
+      question?.content?.passage_text ||
+      question?.content?.prompt_text ||
+      "";
 
     return getAvailableBlueprints(
       exam,
       taskId,
       level === "custom" ? "advanced" : level,
-      fallbackAnswer
+      fallbackAnswer,
+      passageFallback
     );
   }, [exam, taskId, level, sampleAnswer, question]);
 
@@ -147,7 +204,7 @@ export default function GhostWritingEditor({
       setStartTime(Date.now());
     }
 
-    if (ghostMode && activeGhostText) {
+    if (effectiveGhostMode && activeGhostText) {
       let correct = 0;
       const compareLen = Math.min(value.length, activeGhostText.length);
 
@@ -177,7 +234,7 @@ export default function GhostWritingEditor({
         setWpm(Math.round(wordsCount / elapsedMinutes));
       }
     }
-  }, [value, ghostMode, activeGhostText, startTime]);
+  }, [value, effectiveGhostMode, activeGhostText, startTime]);
 
   // Synchronize scroll position between textarea and background ghost overlay
   const handleScroll = (e: React.UIEvent<HTMLTextAreaElement>) => {
@@ -242,14 +299,84 @@ export default function GhostWritingEditor({
     }
   };
 
-  // Count typed words
+  // Count typed words & sentences
   const words = value.trim() ? value.trim().split(/\s+/).filter(Boolean) : [];
   const wordCount = words.length;
+  const sentenceCount = value.trim()
+    ? value
+        .trim()
+        .split(/[.!?]+/)
+        .map((s) => s.trim())
+        .filter(Boolean).length
+    : 0;
   const isWithinLimit = wordCount >= minWords && wordCount <= maxWords;
+  const isOverLimit = wordCount > maxWords;
+  const isWarnLimit =
+    !isWithinLimit &&
+    ((warnMinWords !== undefined && wordCount >= warnMinWords && wordCount < minWords) ||
+      (warnMaxWords !== undefined && wordCount > maxWords && wordCount <= warnMaxWords));
+  const isHardBad = warnMinWords !== undefined || warnMaxWords !== undefined ? !isWithinLimit && !isWarnLimit && wordCount > 0 : isOverLimit;
+
+  // Functional Cut / Copy / Paste handlers for standard Pearson PTE toolbar
+  const handleCutSelection = async () => {
+    const el = textareaRef.current;
+    if (!el || disabled) return;
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    if (start === end) return;
+    const selected = value.slice(start, end);
+    setInternalClipboard(selected);
+    if (!isSimulation) {
+      try { await navigator.clipboard.writeText(selected); } catch {}
+    }
+    const nextVal = value.slice(0, start) + value.slice(end);
+    onChange(nextVal);
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(start, start);
+    });
+  };
+
+  const handleCopySelection = async () => {
+    const el = textareaRef.current;
+    if (!el) return;
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    const selected = start !== end ? value.slice(start, end) : value;
+    if (!selected) return;
+    setInternalClipboard(selected);
+    if (!isSimulation) {
+      try { await navigator.clipboard.writeText(selected); } catch {}
+    }
+    el.focus();
+  };
+
+  const handlePasteAtCursor = async () => {
+    const el = textareaRef.current;
+    if (!el || disabled) return;
+    // Self-study: prefer the system clipboard (falls back to internal); simulator: internal only
+    let clipText = isSimulation ? internalClipboard : "";
+    if (!isSimulation) {
+      try {
+        clipText = await navigator.clipboard.readText();
+      } catch {}
+      if (!clipText) clipText = internalClipboard;
+    }
+    if (!clipText) return;
+    const start = el.selectionStart ?? value.length;
+    const end = el.selectionEnd ?? value.length;
+    const nextVal = value.slice(0, start) + clipText + value.slice(end);
+    onChange(nextVal);
+    const nextCursor = start + clipText.length;
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(nextCursor, nextCursor);
+    });
+  };
 
   // Render ghost shadow text overlay with character-by-character validation
   const renderGhostCharacters = () => {
-    if (!ghostMode || !activeGhostText) return null;
+    if (!effectiveGhostMode || !activeGhostText) return null;
 
     const nodes: React.ReactNode[] = [];
     const ghostLen = activeGhostText.length;
@@ -298,188 +425,236 @@ export default function GhostWritingEditor({
   return (
     <div className={`w-full flex flex-col space-y-3 ${className}`}>
       {/* =========================================================================
-          Toolbar 1: Ghost Writing & Shadowing Controls
+          Toolbar 1: Ghost Writing & Shadowing Controls (Hidden in Official Simulator Mode)
           ========================================================================= */}
-      <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
-        {/* Toggle Switch */}
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setGhostMode((prev) => !prev)}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-              ghostMode ? "bg-[var(--theme-primary)]" : "bg-slate-300 dark:bg-slate-700"
-            }`}
-            role="switch"
-            aria-checked={ghostMode}
-            title="فعال‌سازی یا غیرفعال‌سازی سایه‌نویسی و شابلون‌زنی"
-          >
-            <span
-              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
-                ghostMode ? "translate-x-5" : "translate-x-0"
+      {!isSimulation && (
+        <div className="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          {/* Toggle Switch */}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setGhostMode((prev) => !prev)}
+              dir="ltr"
+              className={`inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors focus:outline-none ${
+                effectiveGhostMode
+                  ? "bg-[var(--theme-primary)] justify-end"
+                  : "bg-slate-300 dark:bg-slate-700 justify-start"
               }`}
-            />
-          </button>
+              role="switch"
+              aria-checked={effectiveGhostMode}
+              title="فعال‌سازی یا غیرفعال‌سازی سایه‌نویسی و شابلون‌زنی"
+            >
+              <span className="h-5 w-5 rounded-full bg-white shadow-sm transition-all" />
+            </button>
 
-          <div className="flex items-center gap-1.5 cursor-pointer" onClick={() => setGhostMode((p) => !p)}>
-            <Sparkles className={`w-4 h-4 ${ghostMode ? "text-[var(--theme-primary)] animate-pulse" : "text-slate-400"}`} />
-            <span className={`text-xs font-black select-none ${ghostMode ? "text-[var(--theme-primary)] dark:text-[var(--theme-accent)]" : "text-slate-600 dark:text-slate-400"}`}>
-              حالت شادوینگ و شابلون‌زنی (Ghost Mode)
-            </span>
+            <div className="flex items-center gap-1.5 cursor-pointer" onClick={() => setGhostMode((p) => !p)}>
+              <Sparkles className={`w-4 h-4 ${effectiveGhostMode ? "text-[var(--theme-primary)] animate-pulse" : "text-slate-400"}`} />
+              <span className={`text-xs font-black select-none ${effectiveGhostMode ? "text-[var(--theme-primary)] dark:text-[var(--theme-accent)]" : "text-slate-600 dark:text-slate-400"}`}>
+                حالت شادوینگ و شابلون‌زنی (Ghost Mode)
+              </span>
+            </div>
           </div>
-        </div>
 
-        {/* Level Selector & Custom Template Buttons (Visible when Ghost Mode is ON) */}
-        {ghostMode && (
-          <div className="flex flex-wrap items-center gap-2 animate-in fade-in duration-200">
-            {/* Level Selector Pills */}
-            <div className="inline-flex rounded-xl bg-white dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setLevel("standard")}
-                className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                  level === "standard"
-                    ? "bg-[var(--theme-primary)] text-white shadow-xs"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
-                }`}
-              >
-                استاندارد (CLB 7-8)
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setLevel("advanced")}
-                className={`px-3 py-1 rounded-lg transition cursor-pointer ${
-                  level === "advanced"
-                    ? "bg-[var(--theme-primary)] text-white shadow-xs"
-                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
-                }`}
-              >
-                پیشرفته و بند ۹+ (CLB 9-10)
-              </button>
-
-              {customTemplates.length > 0 && (
+          {/* Level Selector & Custom Template Buttons (Visible when Ghost Mode is ON) */}
+          {effectiveGhostMode && (
+            <div className="flex flex-wrap items-center gap-2 animate-in fade-in duration-200">
+              {/* Level Selector Pills */}
+              <div className="inline-flex rounded-xl bg-white dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700 text-xs font-bold">
                 <button
                   type="button"
-                  onClick={() => {
-                    setLevel("custom");
-                    if (!activeCustomTemplateId && customTemplates[0]) {
-                      setActiveCustomTemplateId(customTemplates[0].id);
-                    }
-                  }}
-                  className={`px-3 py-1 rounded-lg transition cursor-pointer flex items-center gap-1 ${
-                    level === "custom"
+                  onClick={() => setLevel("standard")}
+                  className={`px-3 py-1 rounded-lg transition cursor-pointer ${
+                    level === "standard"
                       ? "bg-[var(--theme-primary)] text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
                   }`}
                 >
-                  <FileText className="w-3 h-3" />
-                  <span>قالب‌های من ({customTemplates.length})</span>
+                  استاندارد (CLB 7-8)
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setLevel("advanced")}
+                  className={`px-3 py-1 rounded-lg transition cursor-pointer ${
+                    level === "advanced"
+                      ? "bg-[var(--theme-primary)] text-white shadow-xs"
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
+                  }`}
+                >
+                  پیشرفته و بند ۹+ (CLB 9-10)
+                </button>
+
+                {customTemplates.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLevel("custom");
+                      if (!activeCustomTemplateId && customTemplates[0]) {
+                        setActiveCustomTemplateId(customTemplates[0].id);
+                      }
+                    }}
+                    className={`px-3 py-1 rounded-lg transition cursor-pointer flex items-center gap-1 ${
+                      level === "custom"
+                        ? "bg-[var(--theme-primary)] text-white shadow-xs"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
+                    }`}
+                  >
+                    <FileText className="w-3 h-3" />
+                    <span>قالب‌های من ({customTemplates.length})</span>
+                  </button>
+                )}
+              </div>
+
+              {/* Shuffle Button with Counter */}
+              {level !== "custom" && blueprints.length > 1 && (
+                <button
+                  type="button"
+                  disabled={remainingShuffles <= 0}
+                  onClick={handleShuffleBlueprint}
+                  title={
+                    remainingShuffles > 0
+                      ? `تغییر نمونه انشا (${remainingShuffles} بار باقیمانده)`
+                      : "سقف ۳ بار تغییر نمونه برای این تمرین مصرف شده است."
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>تغییر نمونه</span>
+                  <span className="px-1.5 py-0.2 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-mono font-bold">
+                    {remainingShuffles} بار
+                  </span>
                 </button>
               )}
-            </div>
 
-            {/* Shuffle Button with Counter */}
-            {level !== "custom" && (
+              {/* Custom Blueprint Button */}
               <button
                 type="button"
-                disabled={remainingShuffles <= 0}
-                onClick={handleShuffleBlueprint}
-                title={
-                  remainingShuffles > 0
-                    ? `تغییر نمونه انشا (${remainingShuffles} بار باقیمانده)`
-                    : "سقف ۳ بار تغییر نمونه برای این تمرین مصرف شده است."
-                }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-2xs"
+                onClick={() => setIsCustomModalOpen(true)}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900 text-xs font-bold transition cursor-pointer shadow-2xs"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>تغییر نمونه</span>
-                <span className="px-1.5 py-0.2 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[10px] font-mono font-bold">
-                  {remainingShuffles} بار
-                </span>
+                <Plus className="w-3.5 h-3.5" />
+                <span>متن دلخواه من</span>
               </button>
-            )}
-
-            {/* Custom Blueprint Button */}
-            <button
-              type="button"
-              onClick={() => setIsCustomModalOpen(true)}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900 text-xs font-bold transition cursor-pointer shadow-2xs"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>متن دلخواه من</span>
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* =========================================================================
-          Stats Bar: Word Count, Accuracy & Real-time Typing Speed (WPM)
-          ========================================================================= */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-        <div className="flex items-center gap-3">
-          {/* Word Count Badge */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-400 font-medium">تعداد کلمات:</span>
-            <span
-              className={`font-mono font-bold px-2 py-0.5 rounded-md text-xs ${
-                wordCount === 0
-                  ? "text-slate-400 bg-slate-100 dark:bg-slate-800"
-                  : isWithinLimit
-                  ? "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60"
-                  : "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60"
-              }`}
-            >
-              {wordCount}
-            </span>
-            <span className="text-slate-400 text-[11px] font-mono">
-              (هدف: {minWords}–{maxWords})
-            </span>
-          </div>
-
-          {/* Typing Accuracy Badge in Ghost Mode */}
-          {ghostMode && (
-            <div className="flex items-center gap-1.5 border-r border-slate-200 dark:border-slate-700 pr-3">
-              <Gauge className="w-3.5 h-3.5 text-indigo-500" />
-              <span className="text-slate-400 font-medium">دقت تایپ:</span>
-              <span
-                className={`font-mono font-bold px-1.5 py-0.5 rounded text-xs ${
-                  accuracy >= 95
-                    ? "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50"
-                    : accuracy >= 85
-                    ? "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50"
-                    : "text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50"
-                }`}
-              >
-                {accuracy}%
-              </span>
-
-              {lastCharMismatch && (
-                <span className="text-rose-600 dark:text-rose-400 text-[11px] font-bold animate-pulse">
-                  ⚠️ خطای تطابق
-                </span>
-              )}
-            </div>
-          )}
-
-          {/* Typing Speed (WPM) */}
-          {ghostMode && wpm > 0 && (
-            <div className="flex items-center gap-1.5 border-r border-slate-200 dark:border-slate-700 pr-3">
-              <Zap className="w-3.5 h-3.5 text-amber-500" />
-              <span className="text-slate-400 font-medium">سرعت تایپ:</span>
-              <span className="font-mono font-bold text-slate-700 dark:text-slate-300">
-                {wpm} WPM
-              </span>
             </div>
           )}
         </div>
+      )}
 
-        {/* Ghost Mode Status Tag */}
-        {ghostMode && activeGhostText && (
-          <div className="text-[11px] text-slate-400 hidden sm:flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>شابلون فعال: {level === "custom" ? "قالب اختصاصی" : level === "advanced" ? "بند ۹ ممتاز" : "استاندارد"}</span>
-          </div>
-        )}
+      {/* =========================================================================
+          Toolbar 2: Official Pearson PTE Writing Toolbar (Cut, Copy, Paste & Word/Sentence Count)
+          ========================================================================= */}
+      <div
+        dir="ltr"
+        className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-en"
+      >
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleCutSelection}
+            disabled={disabled}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold transition cursor-pointer shadow-2xs disabled:opacity-50"
+            title="Cut selected text"
+          >
+            <Scissors className="w-3.5 h-3.5 text-slate-500" />
+            <span>Cut</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopySelection}
+            disabled={disabled}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold transition cursor-pointer shadow-2xs disabled:opacity-50"
+            title="Copy selected text"
+          >
+            <Copy className="w-3.5 h-3.5 text-slate-500" />
+            <span>Copy</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handlePasteAtCursor}
+            disabled={disabled}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold transition cursor-pointer shadow-2xs disabled:opacity-50"
+            title="Paste text at cursor"
+          >
+            <ClipboardPaste className="w-3.5 h-3.5 text-slate-500" />
+            <span>Paste</span>
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`px-2.5 py-1 rounded-lg font-mono font-bold border ${
+              isWithinLimit
+                ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30"
+                : isHardBad
+                ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30"
+                : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
+            }`}
+          >
+            Word Count: {wordCount} / {minWords}–{maxWords} words
+          </span>
+
+          <span className="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+            Sentences: {sentenceCount}
+          </span>
+
+          {timerSeconds !== undefined && (
+            <div className="inline-flex items-center gap-1">
+              <span
+                className={`px-2.5 py-1 rounded-lg font-mono font-bold border ${
+                  timeLeft <= 60
+                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30"
+                    : effectiveTimerPaused
+                    ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
+                    : "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/30"
+                }`}
+                title="Time remaining"
+              >
+                ⏱️ {String(Math.floor(timeLeft / 60)).padStart(2, "0")}:
+                {String(timeLeft % 60).padStart(2, "0")}
+                {isSimulatorTimeUp ? " (Time Up)" : effectiveTimerPaused ? " (Paused)" : ""}
+              </span>
+              {!isSimulation && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setUserPausedTimer((p) => !p)}
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition cursor-pointer"
+                    title={userPausedTimer ? "ادامه تایمر" : "توقف تایمر در حالت تمرین آزاد"}
+                  >
+                    {userPausedTimer ? "▶ Resume" : "⏸ Pause"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUserPausedTimer(false);
+                      setTimeLeft(timerSeconds);
+                    }}
+                    className="px-2 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-500 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+                    title="ریست تایمر"
+                  >
+                    ↺
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+
+          {effectiveGhostMode && (
+            <span
+              className={`font-mono font-bold px-2 py-1 rounded-lg text-[11px] ${
+                accuracy >= 95
+                  ? "text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50"
+                  : accuracy >= 85
+                  ? "text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50"
+                  : "text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50"
+              }`}
+            >
+              Accuracy: {accuracy}%
+            </span>
+          )}
+        </div>
       </div>
 
       {/* =========================================================================
@@ -487,7 +662,7 @@ export default function GhostWritingEditor({
           ========================================================================= */}
       <div className="relative w-full rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 overflow-hidden shadow-xs focus-within:border-indigo-500 dark:focus-within:border-indigo-400 transition-colors">
         {/* Layer A: Ghost Shadow Overlay (Underneath) */}
-        {ghostMode && activeGhostText && (
+        {effectiveGhostMode && activeGhostText && (
           <div
             ref={backgroundRef}
             aria-hidden="true"
@@ -504,23 +679,53 @@ export default function GhostWritingEditor({
 
         {/* Layer B: Interactive Foreground Textarea (On Top) */}
         <textarea
-          ref={textareaRef}
+          ref={(el) => {
+            textareaRef.current = el;
+            if (externalTextareaRef) {
+              externalTextareaRef.current = el;
+            }
+          }}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onScroll={handleScroll}
-          disabled={disabled}
-          onContextMenu={(e) => isSimulation && e.preventDefault()}
+          disabled={effectiveDisabled}
           onPaste={(e) => {
-            if (isSimulation) {
-              e.preventDefault();
-              if (onPasteBlock) onPasteBlock();
-              else alert("امکان پیست متن در شبیه‌ساز رسمی آزمون غیرفعال است.");
+            // Official exam rule: only text cut/copied inside the response box may be pasted
+            if (!isSimulation) return;
+            e.preventDefault();
+            if (disabled || !internalClipboard) {
+              onPasteBlock?.();
+              return;
             }
+            const el = e.currentTarget;
+            const start = el.selectionStart ?? value.length;
+            const end = el.selectionEnd ?? value.length;
+            onChange(value.slice(0, start) + internalClipboard + value.slice(end));
+            const next = start + internalClipboard.length;
+            requestAnimationFrame(() => el.setSelectionRange(next, next));
+          }}
+          onCopy={(e) => {
+            if (!isSimulation) return;
+            const el = e.currentTarget;
+            const sel = value.slice(el.selectionStart ?? 0, el.selectionEnd ?? 0);
+            if (sel) setInternalClipboard(sel);
+            e.preventDefault();
+          }}
+          onCut={(e) => {
+            if (!isSimulation) return;
+            e.preventDefault();
+            if (disabled) return;
+            const el = e.currentTarget;
+            const start = el.selectionStart ?? 0;
+            const end = el.selectionEnd ?? 0;
+            if (start === end) return;
+            setInternalClipboard(value.slice(start, end));
+            onChange(value.slice(0, start) + value.slice(end));
           }}
           spellCheck={false}
           dir="ltr"
-          placeholder={ghostMode ? "" : placeholder}
-          className="relative z-10 w-full min-h-[320px] max-h-[550px] p-4 sm:p-5 bg-transparent resize-y focus:outline-none font-mono text-sm sm:text-base leading-relaxed text-slate-900 dark:text-slate-100 placeholder:text-slate-400 caret-indigo-600 dark:caret-indigo-400"
+          placeholder={effectiveGhostMode ? "" : placeholder}
+          className="relative z-10 w-full min-h-[260px] max-h-[550px] p-4 sm:p-5 bg-transparent resize-y focus:outline-none font-mono text-sm sm:text-base leading-relaxed text-slate-900 dark:text-slate-100 placeholder:text-slate-400 caret-indigo-600 dark:caret-indigo-400"
           style={{
             wordBreak: "break-word",
             tabSize: 4,
@@ -529,9 +734,9 @@ export default function GhostWritingEditor({
       </div>
 
       {/* Methodological Guidance Hint */}
-      {ghostMode && (
+      {effectiveGhostMode && (
         <p className="text-[11px] text-slate-500 dark:text-slate-400 px-1 leading-relaxed" dir="rtl">
-          💡 <strong>روش شادوینگ و سایه‌نویسی:</strong> روی شابلون محو بالا تایپ کنید. با هر کلید صحیح، حروف شابلون جذب متن شما می‌شوند و در صورت فشردن کلید اشتباه، هشدار قرمز نمایش داده می‌شود تا ساختار جملات بند ۹ در حافظه دست و ذهن شما تثبیت گردد.
+          💡 <strong>روش شادوینگ و سایه‌نویسی:</strong> روی شابلون محو بالا (که دقیقاً نمونه پاسخ استاندارد همین سوال است) تایپ کنید. با هر کلید صحیح، حروف شابلون جذب متن شما می‌شوند تا ساختار جملات CLB 9+ در حافظه دست و ذهن شما تثبیت گردد.
         </p>
       )}
 

@@ -7,7 +7,10 @@ import {
   type PteModuleSlug,
   type PteQuestionItem,
 } from "@/lib/pteCoreData";
-import { SPEAKING_QUESTIONS_BANK } from "@/lib/speakingQuestionsData";
+import {
+  SPEAKING_QUESTIONS_BANK,
+  type CompareOptionCard,
+} from "@/lib/speakingQuestionsData";
 import { COMPREHENSION_SETS_BANK } from "@/lib/comprehensionQuestionsData";
 import { HIGH_FREQUENCY_TOPICS } from "@/components/frequencyTopicsData";
 import MOCK_QUESTIONS_EXTRA from "@/src/data/mock-questions.json";
@@ -21,7 +24,67 @@ export const CATALOG_COLUMNS_EXAM_QUESTIONS =
   "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, content, metadata, created_at";
 
 export const CATALOG_COLUMNS_QUESTIONS =
-  "id, exam, skill, task_id, title, curation_tier, status, metadata";
+  "id, exam, skill, task_id, title, curation_tier, status, content, metadata";
+
+const VISUAL_TASK_CODES = new Set([
+  "di",
+  "describe_image",
+  "celpip_s3",
+  "celpip_s4",
+  "celpip_s5",
+  "celpip_s8",
+  "celpip_r2",
+  "tef_eo1",
+  "tef_eo2",
+  "tcf_eo2",
+  "tcf_eo3",
+]);
+
+export function isVisualTaskCode(taskCode?: string | null): boolean {
+  if (!taskCode) return false;
+  const norm = taskCode.toLowerCase().trim().replace(/-/g, "_");
+  return VISUAL_TASK_CODES.has(norm);
+}
+
+export function getDefaultVisualInstruction(
+  exam: ExamKey | string,
+  taskCode: string
+): string {
+  const norm = (taskCode || "").toLowerCase().trim().replace(/-/g, "_");
+  const lowerExam = (exam || "").toLowerCase();
+
+  if (norm === "di" || norm === "describe_image") {
+    return "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response.";
+  }
+  if (norm === "celpip_s3" || (lowerExam.includes("celpip") && norm === "3")) {
+    return "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.";
+  }
+  if (norm === "celpip_s4" || (lowerExam.includes("celpip") && norm === "4")) {
+    return "In this picture, what do you think will most probably happen next?";
+  }
+  if (norm === "celpip_s5" || (lowerExam.includes("celpip") && norm === "5")) {
+    return "Compare the two options shown below and persuade your friend/colleague why your chosen option is better.";
+  }
+  if (norm === "celpip_s8" || (lowerExam.includes("celpip") && norm === "8")) {
+    return "You are in an unusual situation. Call a friend or store associate and describe in detail what is in the picture.";
+  }
+  if (norm === "celpip_r2") {
+    return "Examine the diagram/schedule carefully and answer the reading comprehension questions based on the information shown.";
+  }
+  if (norm === "tef_eo1" || (lowerExam.includes("tef") && norm === "1")) {
+    return "Vous avez lu cette annonce. Vous téléphonez pour obtenir des renseignements complémentaires (posez une dizaine de questions).";
+  }
+  if (norm === "tef_eo2" || (lowerExam.includes("tef") && norm === "2")) {
+    return "Vous avez vu cette publicité. Présentez le document à un(e) ami(e) et convainquez-le/la d'y participer avec vous.";
+  }
+  if (norm === "tcf_eo2" || norm === "tcf_eo3" || (lowerExam.includes("tcf") && (norm === "2" || norm === "3"))) {
+    return "Interagissez avec l'examinateur en vous appuyant sur la situation et le document visuel ci-dessous.";
+  }
+  if (lowerExam.includes("tcf") || lowerExam.includes("tef")) {
+    return "Observez attentivement le document visuel ci-dessous et répondez à la consigne.";
+  }
+  return "Look at the visual document below and respond according to the official task instructions.";
+}
 
 /* ============================================================================
    1. UNIFIED TYPES
@@ -65,6 +128,13 @@ export interface QuestionContent {
   reorder_items?: string[]; // paragraphs in the CORRECT order
   email_bullets?: string[];
   mcq_items?: McqItem[]; // multi-question reading/listening sets
+  compare_options?: CompareOptionCard[];
+  shablons?: { label: string; phrase: string; fa: string }[];
+  suggested_vocab?: { word: string; fa: string }[];
+  examiner_replies?: { questionTopic: string; examinerResponse: string; faTranslation: string }[];
+  diagram_table?: { title: string; headers: string[]; rows: string[][] };
+  audio_speakers?: string;
+  visual_type?: string;
   doc1?: string;
   doc2?: string;
 }
@@ -319,7 +389,7 @@ export const TASK_CATALOG: Record<ExamKey, Record<SkillKey, TaskDef[]>> = {
     ],
     writing: [
       { code: "swt", title: "SWT — Summarize Written Text", fa: "خلاصه‌نویسی متن (۲۵–۵۰ کلمه)", engine: "writing", duration: 600, min: 25, max: 50 },
-      { code: "we", title: "WE — Write Email", fa: "نوشتن ایمیل (۸۰–۱۲۰ کلمه)", engine: "writing", duration: 540, min: 80, max: 120 },
+      { code: "we", title: "WE — Write Email", fa: "نوشتن ایمیل (۵۰–۱۲۰ کلمه)", engine: "writing", duration: 540, min: 50, max: 120 },
     ],
     reading: [
       { code: "fib_rw", title: "FIB-RW — Reading & Writing: Fill in the Blanks", fa: "جای‌خالی با لیست کشویی", engine: "fib" },
@@ -329,38 +399,60 @@ export const TASK_CATALOG: Record<ExamKey, Record<SkillKey, TaskDef[]>> = {
       { code: "mcs_r", title: "MCS-R — Multiple Choice, Single Answer", fa: "چندگزینه‌ای تک‌پاسخه", engine: "mcq" },
     ],
     listening: [
-      { code: "sst", title: "SST — Summarize Spoken Text", fa: "خلاصه متن شنیداری (۲۰–۳۰ کلمه)", engine: "writing", duration: 480, min: 20, max: 30 },
-      { code: "mcm_l", title: "MCM-L — Multiple Choice, Multiple Answers", fa: "چندگزینه‌ای چندپاسخه", engine: "mcq" },
+      { code: "sst", title: "SST — Summarize Spoken Text", fa: "خلاصه متن شنیداری (۲۰–۳۰ کلمه در ۸ دقیقه)", engine: "writing", duration: 480, min: 20, max: 30 },
+      { code: "mcm_l", title: "MCM-L — Multiple Choice, Multiple Answers", fa: "چندگزینه‌ای چندپاسخه شنیداری", engine: "mcq" },
       { code: "fib_l", title: "FIB-L — Listening: Fill in the Blanks", fa: "جای‌خالی هنگام شنیدن", engine: "fib" },
+      { code: "mcs_l", title: "MCS-L — Multiple Choice, Single Answer", fa: "چندگزینه‌ای تک‌پاسخه شنیداری", engine: "mcq" },
+      { code: "smw", title: "SMW — Select Missing Word", fa: "انتخاب کلمه جایگزین بوق", engine: "mcq" },
       { code: "hiw", title: "HIW — Highlight Incorrect Words", fa: "یافتن کلمات مغایر با صوت", engine: "fib" },
-      { code: "wfd", title: "WFD — Write from Dictation", fa: "دیکته", engine: "fib" },
+      { code: "wfd", title: "WFD — Write from Dictation", fa: "دیکته جملات پایانی", engine: "fib" },
     ],
   },
   tcf: {
     speaking: [
-      { code: "tcf_eo1", title: "Tâche 1: Entretien dirigé", fa: "مصاحبه هدایت‌شده", engine: "speaking", prep: 0, duration: 120 },
-      { code: "tcf_eo2", title: "Tâche 2: Exercice en interaction", fa: "تمرین تعاملی", engine: "speaking", prep: 120, duration: 300 },
-      { code: "tcf_eo3", title: "Tâche 3: Expression d'un point de vue", fa: "بیان دیدگاه", engine: "speaking", prep: 0, duration: 270 },
+      { code: "tcf_eo1", title: "Tâche 1: Entretien dirigé (Sans prép • 2 min)", fa: "مصاحبه هدایت‌شده (بدون آمادگی • ۲ دقیقه)", engine: "speaking", prep: 0, duration: 120 },
+      { code: "tcf_eo2", title: "Tâche 2: Exercice en interaction (2 min prép • 3m30s)", fa: "تمرین تعاملی و پرسش‌گری (۲ دقیقه آمادگی • ۳:۳۰ مکالمه)", engine: "speaking", prep: 120, duration: 210 },
+      { code: "tcf_eo3", title: "Tâche 3: Expression d'un point de vue (Sans prép • 4m30s)", fa: "بیان دیدگاه و مونولوگ استدلالی (بدون آمادگی • ۴:۳۰)", engine: "speaking", prep: 0, duration: 270 },
     ],
     writing: [
-      { code: "tcf_ee1", title: "Tâche 1: Message (60–120 mots)", fa: "پیام کوتاه", engine: "writing", duration: 1200, min: 60, max: 120 },
-      { code: "tcf_ee2", title: "Tâche 2: Article / Blog (120–150 mots)", fa: "مقاله / وبلاگ", engine: "writing", duration: 1200, min: 120, max: 150 },
-      { code: "tcf_ee3", title: "Tâche 3: Synthèse d'opinions (120–180 mots)", fa: "تلفیق نظرات", engine: "writing", duration: 1200, min: 120, max: 180 },
+      { code: "tcf_ee1", title: "Tâche 1: Message court (60–120 mots)", fa: "پیام کوتاه و اطلاع‌رسانی (۶۰ تا ۱۲۰ کلمه)", engine: "writing", duration: 900, min: 60, max: 120 },
+      { code: "tcf_ee2", title: "Tâche 2: Article / Récit d'expérience (120–150 mots)", fa: "مقاله وبلاگ / روایت تجربه (۱۲۰ تا ۱۵۰ کلمه)", engine: "writing", duration: 1200, min: 120, max: 150 },
+      { code: "tcf_ee3", title: "Tâche 3: Synthèse et argumentation (120–180 mots)", fa: "خلاصه دو سند متضاد و بیان دیدگاه (۱۲۰ تا ۱۸۰ کلمه)", engine: "writing", duration: 1500, min: 120, max: 180 },
     ],
-    reading: [{ code: "tcf_ce", title: "Compréhension écrite", fa: "درک مطلب", engine: "mcq" }],
-    listening: [{ code: "tcf_co", title: "Compréhension orale", fa: "درک شنیداری", engine: "mcq" }],
+    reading: [
+      { code: "tcf_ce1", title: "Niveau 1: Messages courts et avis (A1–A2)", fa: "سطح ۱: پیام‌های کوتاه و اطلاعیه‌ها (A1-A2)", engine: "mcq" },
+      { code: "tcf_ce2", title: "Niveau 2: Articles et textes informatifs (B1–B2)", fa: "سطح ۲: مقالات مطبوعاتی و متون تحلیلی (B1-B2)", engine: "mcq" },
+      { code: "tcf_ce3", title: "Niveau 3: Textes complexes et spécialisés (C1–C2)", fa: "سطح ۳: متون تخصصی و آکادمیک پیشرفته (C1-C2)", engine: "mcq" },
+      { code: "tcf_ce", title: "Compréhension écrite (Global)", fa: "درک مطلب جامع (۳۹ سوال)", engine: "mcq" },
+    ],
+    listening: [
+      { code: "tcf_co1", title: "Niveau 1: Situations quotidiennes (A1–A2)", fa: "سطح ۱: موقعیت‌های روزمره و اطلاعیه‌ها (A1-A2)", engine: "mcq" },
+      { code: "tcf_co2", title: "Niveau 2: Conversations et émissions radio (B1–B2)", fa: "سطح ۲: گفتگوها و برنامه‌های رادیویی (B1-B2)", engine: "mcq" },
+      { code: "tcf_co3", title: "Niveau 3: Conférences et débats complexes (C1–C2)", fa: "سطح ۳: سخنرانی‌ها و مناظرات تخصصی (C1-C2)", engine: "mcq" },
+      { code: "tcf_co", title: "Compréhension orale (Global)", fa: "درک شنیداری جامع (۳۹ سوال)", engine: "mcq" },
+    ],
   },
   tef: {
     speaking: [
-      { code: "tef_eo1", title: "Section A: Obtenir des informations", fa: "بخش A: کسب اطلاعات", engine: "speaking", prep: 0, duration: 300 },
-      { code: "tef_eo2", title: "Section B: Convaincre", fa: "بخش B: متقاعدسازی", engine: "speaking", prep: 0, duration: 600 },
+      { code: "tef_eo1", title: "Section A: Obtenir des informations (1 min prép + 5 min)", fa: "بخش A: کسب اطلاعات از روی آگهی (۱ دقیقه آمادگی + ۵ دقیقه)", engine: "speaking", prep: 60, duration: 300 },
+      { code: "tef_eo2", title: "Section B: Convaincre un ami (1 min prép + 10 min)", fa: "بخش B: متقاعدسازی و استدلال شفاهی (۱ دقیقه آمادگی + ۱۰ دقیقه)", engine: "speaking", prep: 60, duration: 600 },
     ],
     writing: [
-      { code: "tef_a", title: "Section A: Faits divers (≥ 80 mots)", fa: "بخش A: ادامه خبر", engine: "writing", duration: 1800, min: 80, max: 200 },
-      { code: "tef_b", title: "Section B: Argumenter (≥ 200 mots)", fa: "بخش B: استدلال", engine: "writing", duration: 1800, min: 200, max: 350 },
+      { code: "tef_a", title: "Section A: Faits divers (≥ 80 mots)", fa: "بخش A: تکمیل خبر روزنامه (حداقل ۸۰ کلمه • ۲۵ دقیقه)", engine: "writing", duration: 1500, min: 80, max: 200 },
+      { code: "tef_b", title: "Section B: Argumenter (≥ 200 mots)", fa: "بخش B: نامه استدلالی به سردبیر (حداقل ۲۰۰ کلمه • ۳۵ دقیقه)", engine: "writing", duration: 2100, min: 200, max: 350 },
     ],
-    reading: [{ code: "tef_ce", title: "Compréhension écrite", fa: "درک مطلب", engine: "mcq" }],
-    listening: [{ code: "tef_co", title: "Compréhension orale", fa: "درک شنیداری", engine: "mcq" }],
+    reading: [
+      { code: "tef_ce1", title: "Section 1: Documents quotidiens & Lecture rapide (A2–B1)", fa: "بخش ۱: اسناد روزمره، تابلوها و خوانش سریع گراف‌ها (A2-B1)", engine: "mcq" },
+      { code: "tef_ce2", title: "Section 2: Phrases & Textes lacunaires (B1–B2)", fa: "بخش ۲: تکمیل جملات و متون ناقص واژگانی و گرامری (B1-B2)", engine: "mcq" },
+      { code: "tef_ce3", title: "Section 3: Documents administratifs & Presse (B2–C1)", fa: "بخش ۳: متون اداری، حرفه‌ای و مقالات مطبوعاتی (B2-C1)", engine: "mcq" },
+      { code: "tef_ce", title: "Compréhension écrite (Global — 40 QCM)", fa: "درک مطلب جامع (۴۰ سوال • ۶۰ دقیقه)", engine: "mcq" },
+    ],
+    listening: [
+      { code: "tef_co1", title: "Section 1: Dialogues illustrés, Annonces & Messages (A2–B1)", fa: "بخش ۱: مکالمات تصویری، پیام‌های تلفنی و اطلاعیه‌ها (A2-B1)", engine: "mcq" },
+      { code: "tef_co2", title: "Section 2: Sondages radio, Micro-trottoirs & Chroniques (B1–B2)", fa: "بخش ۲: نظرسنجی‌های خیابانی و برنامه‌های رادیویی (B1-B2)", engine: "mcq" },
+      { code: "tef_co3", title: "Section 3: Interviews, Reportages & Phrases rapides (B2–C1)", fa: "بخش ۳: مصاحبه‌ها، گزارش‌های تحلیلی و جملات سریع (B2-C1)", engine: "mcq" },
+      { code: "tef_co", title: "Compréhension orale (Global — 40 QCM)", fa: "درک شنیداری جامع (۴۰ سوال • ۴۰ دقیقه)", engine: "mcq" },
+    ],
   },
 };
 
@@ -403,6 +495,8 @@ export function canonicalTaskCode(rawCode: string, exam?: string, skill?: string
   if (clean === "summarizespokentext" || clean === "sst") return "sst";
   if (clean === "mcmlistening" || clean === "mcml") return "mcm_l";
   if (clean === "listeningfillblanks" || clean === "fibl") return "fib_l";
+  if (clean === "mcslistening" || clean === "mcsl") return "mcs_l";
+  if (clean === "selectmissingword" || clean === "smw") return "smw";
   if (clean === "highlightincorrectwords" || clean === "hiw") return "hiw";
   if (clean === "writefromdictation" || clean === "wfd") return "wfd";
 
@@ -446,26 +540,27 @@ export function canonicalTaskCode(rawCode: string, exam?: string, skill?: string
       const s = skill.toLowerCase();
       if (s.startsWith("speak")) return `tcf_eo${numMatch[0]}`;
       if (s.startsWith("writ")) return `tcf_ee${numMatch[0]}`;
-      if (s.startsWith("read")) return `tcf_ce`;
-      if (s.startsWith("listen")) return `tcf_co`;
+      if (s.startsWith("read")) return `tcf_ce${numMatch[0]}`;
+      if (s.startsWith("listen")) return `tcf_co${numMatch[0]}`;
     }
-    const m = clean.match(/^(?:tcf)?(eo|ee)(\d)$/);
+    const m = clean.match(/^(?:tcf)?(eo|ee|ce|co)(?:p)?(\d)$/);
     if (m) return `tcf_${m[1]}${m[2]}`;
     if (clean.includes("ce") || clean.includes("read")) return "tcf_ce";
     if (clean.includes("co") || clean.includes("listen")) return "tcf_co";
   }
 
   if (normExam === "tef" || clean.startsWith("tef")) {
-    if (clean.includes("tcfee") || clean.includes("ee2") || clean.includes("ee1")) return "tef_a";
+    if (clean.includes("ee1")) return "tef_a";
+    if (clean.includes("ee2")) return "tef_b";
     const numMatch = clean.match(/^\d+$/);
     if (numMatch && skill) {
       const s = skill.toLowerCase();
       if (s.startsWith("speak")) return `tef_eo${numMatch[0]}`;
       if (s.startsWith("writ")) return numMatch[0] === "1" ? `tef_a` : `tef_b`;
-      if (s.startsWith("read")) return `tef_ce`;
-      if (s.startsWith("listen")) return `tef_co`;
+      if (s.startsWith("read")) return `tef_ce${numMatch[0]}`;
+      if (s.startsWith("listen")) return `tef_co${numMatch[0]}`;
     }
-    const m = clean.match(/^(?:tef)?(eo)(\d)$/);
+    const m = clean.match(/^(?:tef)?(eo|ce|co)(\d)$/);
     if (m) return `tef_${m[1]}${m[2]}`;
     if (clean === "tefa" || clean === "a") return "tef_a";
     if (clean === "tefb" || clean === "b") return "tef_b";
@@ -558,7 +653,11 @@ const PTE_CODE: Record<PteModuleSlug, string> = {
   "r-fill-blanks": "fib_r",
   "mcs-reading": "mcs_r",
   "summarize-spoken-text": "sst",
+  "mcm-listening": "mcm_l",
   "listening-fill-blanks": "fib_l",
+  "mcs-listening": "mcs_l",
+  "select-missing-word": "smw",
+  "highlight-incorrect-words": "hiw",
   "write-from-dictation": "wfd",
 };
 
@@ -653,6 +752,25 @@ function pteToUnified(it: PteQuestionItem): ExamQuestion {
         it.moduleSlug === "mcm-reading" ? correct : correct[0];
       break;
     }
+    case "mcm-listening":
+    case "mcs-listening":
+    case "select-missing-word": {
+      const choices = it.mcqChoices || [];
+      const correct = choices.filter((c) => c.isCorrect).map((c) => c.text);
+      content.audio_script = it.readAloudOrAudioText;
+      content.prompt_text = it.mcqQuestionPrompt;
+      content.options = choices.map((c) => c.text);
+      content.correct_answer =
+        it.moduleSlug === "mcm-listening" ? correct : correct[0];
+      break;
+    }
+    case "highlight-incorrect-words":
+      content.passage_text = it.passageText;
+      content.audio_script = it.readAloudOrAudioText;
+      content.correct_answer = it.hiwWrongWords || [];
+      content.prompt_text =
+        "You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker(s) said. Please click on the words that are different.";
+      break;
     case "summarize-spoken-text":
       content.audio_script = it.readAloudOrAudioText;
       break;
@@ -721,7 +839,9 @@ function speakingSeeds(): ExamQuestion[] {
           : `tef_eo${s.taskId}`;
     const task = findTask(code);
     const isVisual =
-      exam === "celpip" && ["3", "4", "5", "8"].includes(String(s.taskId));
+      exam === "celpip" &&
+      ["3", "4", "5", "8"].includes(String(s.taskId)) &&
+      !["scene_park", "compare_cards", "unusual_item"].includes(s.visualType);
     const imageUrl = isVisual
       ? makeCelpipSceneSvg(s.subjectTitle, s.imageKeyElements || [])
       : undefined;
@@ -744,6 +864,11 @@ function speakingSeeds(): ExamQuestion[] {
         key_points: s.tipsFa,
         sample_answer: s.nativeSampleTranscript,
         explanation_fa: s.tipsFa.join("\n"),
+        compare_options: s.compareOptions,
+        shablons: s.shablons,
+        suggested_vocab: s.suggestedVocab,
+        examiner_replies: s.examinerRoleplayReplies,
+        visual_type: s.visualType,
       },
       prep_seconds: s.prepSeconds,
       duration_seconds: s.recordSeconds,
@@ -761,7 +886,11 @@ function comprehensionSeeds(): ExamQuestion[] {
     const code =
       exam === "celpip"
         ? `celpip_${skill === "reading" ? "r" : "l"}${set.taskId}`
-        : `${exam}_${skill === "reading" ? "ce" : "co"}`;
+        : exam === "tcf"
+          ? `tcf_${skill === "reading" ? "ce" : "co"}${set.taskId}`
+          : exam === "tef"
+            ? `tef_${skill === "reading" ? "ce" : "co"}${set.taskId}`
+            : `${exam}_${skill === "reading" ? "ce" : "co"}`;
     const task = findTask(code);
     if (!task) continue;
     const table = set.diagramTable
@@ -785,7 +914,15 @@ function comprehensionSeeds(): ExamQuestion[] {
       content: {
         passage_text: set.passageParagraphs?.join("\n\n"),
         document_2: table,
+        diagram_table: set.diagramTable,
         audio_script: set.audioScript,
+        audio_speakers: set.audioSpeakers,
+        prompt_text: set.questions[0]?.prompt,
+        options: set.questions[0] ? [...set.questions[0].options] : undefined,
+        correct_answer: set.questions[0]
+          ? set.questions[0].options[set.questions[0].correctIdx]
+          : undefined,
+        explanation_fa: set.questions[0]?.explanationFa,
         mcq_items: set.questions.map((q) => ({
           prompt: q.prompt,
           options: [...q.options],
@@ -885,13 +1022,58 @@ function writingSeeds(): ExamQuestion[] {
       },
     },
     {
+      id: "tcf-ee1-fete-voisins",
+      exam_type: "tcf",
+      skill: "writing",
+      task_code: "tcf_ee1",
+      task_title: "Tâche 1: Message court (60–120 mots)",
+      question_number: "#101",
+      title: "Organisation de la fête des voisins",
+      difficulty: "Easy",
+      is_prediction: false,
+      duration_seconds: 900,
+      min_words: 60,
+      max_words: 120,
+      content: {
+        prompt_text:
+          "Vous souhaitez organiser une fête des voisins dans la cour de votre immeuble le samedi prochain. Vous écrivez un courriel aux résidents de l'immeuble pour les inviter. Vous précisez la date, l'heure, le lieu, le déroulement de la soirée et ce que chacun peut apporter (60 à 120 mots).",
+        fa_translation:
+          "شما می‌خواهید شنبه آینده یک «جشن همسایگان» در حیاط ساختمان خود برگزار کنید. ایمیلی به ساکنین ساختمان بنویسید و آن‌ها را دعوت کنید. تاریخ، ساعت، مکان، نحوه برگزاری مهمانی و چیزهایی که هرکس می‌تواند همراه بیاورد را مشخص کنید (۶۰ تا ۱۲۰ کلمه).",
+        key_points: [
+          "Salutation conviviale aux voisins (« Chers voisins, »)",
+          "Date, heure et lieu précis (ex: samedi 18 mai dès 18h dans la cour intérieure)",
+          "Programme / ambiance (repas partagé, musique, rencontre des nouveaux résidents)",
+          "Contribution de chacun (boisson, dessert ou chaises pliantes) et formule de clôture",
+        ],
+        shablons: [
+          {
+            label: "شروع صمیمانه پیام",
+            phrase: "Chers voisins, / Bonjour à toutes et à tous,",
+            fa: "همسایگان عزیز، / سلام به همگی،",
+          },
+          {
+            label: "هدف دعوت و جزئیات مکان/زمان",
+            phrase: "Avec le retour des beaux jours, je vous propose de nous réunir ce samedi à partir de 18 heures dans la cour de l'immeuble.",
+            fa: "با بازگشت روزهای آفتابی، پیشنهاد می‌کنم این شنبه از ساعت ۱۸ در حیاط ساختمان دور هم جمع شویم.",
+          },
+          {
+            label: "پیشنهاد مشارکت و پایان پیام",
+            phrase: "Chacun peut apporter un plat salé ou une boisson à partager. Au plaisir de vous y retrouver nombreux !",
+            fa: "هرکس می‌تواند یک غذا یا نوشیدنی برای اشتراک بیاورد. به امید دیدار تک‌تک شما!",
+          },
+        ],
+        sample_answer:
+          "Chers voisins,\n\nAvec l'arrivée des beaux jours, j'ai le plaisir de vous inviter à notre fête annuelle des voisins qui aura lieu ce samedi 20 mai, à partir de 18 h 30, dans le jardin communautaire de notre immeuble.\n\nCe sera l'occasion idéale de faire connaissance avec les nouveaux résidents autour d'un buffet convivial et d'un fond musical. Pour faciliter l'organisation, chacun est invité à apporter une spécialité culinaire ou des rafraîchissements à partager. Je m'occuperai des tables, des assiettes réutilisables et des jus pour les enfants.\n\nMerci de me confirmer votre présence d'ici jeudi soir. Au plaisir de passer cette belle soirée ensemble !\n\nBien cordialement,\nSami (Appartement 304)",
+      },
+    },
+    {
       id: "tcf-ee2-velo-ville",
       exam_type: "tcf",
       skill: "writing",
       task_code: "tcf_ee2",
-      task_title: "Tâche 2: Article / Blog (120–150 mots)",
+      task_title: "Tâche 2: Article / Récit d'expérience (120–150 mots)",
       question_number: "#201",
-      title: "Le vélo en ville",
+      title: "Mon expérience du vélo en ville",
       difficulty: "Medium",
       is_prediction: false,
       duration_seconds: 1200,
@@ -899,7 +1081,34 @@ function writingSeeds(): ExamQuestion[] {
       max_words: 150,
       content: {
         prompt_text:
-          "Vous écrivez un article pour le blog de votre quartier afin de raconter votre expérience de déplacement à vélo en ville et d'encourager vos voisins à faire de même (120 à 150 mots).",
+          "Vous écrivez un article pour le blog de votre quartier afin de raconter votre expérience de déplacement à vélo en ville au quotidien. Vous expliquez les avantages que vous y avez trouvés, mentionnez une difficulté rencontrée et donnez des conseils pour encourager vos voisins à adopter ce mode de transport (120 à 150 mots).",
+        fa_translation:
+          "مقاله‌ای برای وبلاگ محله خود بنویسید و تجربه روزانه‌تان از تردد با دوچرخه در شهر را روایت کنید. مزایایی که تجربه کرده‌اید را توضیح دهید، به یک چالش اشاره‌ کنید و توصیه‌هایی برای تشویق همسایگان به استفاده از دوچرخه ارائه دهید (۱۲۰ تا ۱۵۰ کلمه).",
+        key_points: [
+          "Titre accrocheur pour l'article de blog",
+          "Récit du changement d'habitude (pourquoi avoir remplacé la voiture/le bus par le vélo)",
+          "Avantages concrets (gain de temps, économies, bien-être physique et écologique)",
+          "Difficulté surmontée (météo, sécurité) + conseil motivant pour les lecteurs",
+        ],
+        shablons: [
+          {
+            label: "شروع جذاب مقاله وبلاگ",
+            phrase: "Il y a six mois, j'ai pris une décision qui a transformé mon quotidien : troquer ma voiture contre un vélo.",
+            fa: "شش ماه پیش تصمیمی گرفتم که زندگی روزمره‌ام را متحول کرد: تعویض خودرو با دوچرخه.",
+          },
+          {
+            label: "بیان چالش و راه‌حل (NCLC 8+)",
+            phrase: "Certes, les jours de pluie exigeaient une certaine adaptation au début, mais un bon équipement imperméable a vite réglé ce détail.",
+            fa: "البته روزهای بارانی در ابتدا نیازمند کمی سازگاری بود، اما یک لباس ضدآب مناسب خیلی زود این موضوع را حل کرد.",
+          },
+          {
+            label: "توصیه پایانی به خوانندگان",
+            phrase: "Si vous hésitez encore, commencez par les pistes cyclables sécurisées du quartier : vous ne le regretterez pas !",
+            fa: "اگر هنوز مردد هستید، از مسیرهای دوچرخه‌سواری ایمن محله شروع کنید؛ پشیمان نخواهید شد!",
+          },
+        ],
+        sample_answer:
+          "Pédaler vers le travail : un choix gagnant au quotidien !\n\nIl y a six mois, lassé des embouteillages interminables aux heures de pointe, j'ai décidé de remplacer ma voiture par un vélo pour mes trajets professionnels. Aujourd'hui, le bilan est extrêmement positif.\n\nD'une part, je mets désormais vingt minutes fixes pour rejoindre mon bureau tout en réalisant des économies substantielles sur le carburant et le stationnement. D'autre part, cette activité physique matinale me procure une énergie remarquable avant de commencer ma journée.\n\nCertes, la circulation dense et la pluie m'inquiétaient au début, mais l'achat d'une veste imperméable et d'un éclairage puissant m'a permis de rouler en toute sérénité. Si vous hésitez encore, testez les nouvelles pistes cyclables du quartier ce week-end : adopter le vélo, c'est conjuguer santé et écologie !",
       },
     },
     {
@@ -907,18 +1116,52 @@ function writingSeeds(): ExamQuestion[] {
       exam_type: "tcf",
       skill: "writing",
       task_code: "tcf_ee3",
-      task_title: "Tâche 3: Synthèse d'opinions (120–180 mots)",
+      task_title: "Tâche 3: Synthèse et argumentation (120–180 mots)",
       question_number: "#301",
-      title: "Le télétravail : pour ou contre ?",
+      title: "Le télétravail : progrès social ou risque d'isolement ?",
       difficulty: "Hard",
       is_prediction: false,
-      duration_seconds: 1200,
+      duration_seconds: 1500,
       min_words: 120,
       max_words: 180,
       content: {
+        passage_text:
+          "Document 1 (Tribune syndicale) : « L'essor du télétravail constitue une avancée majeure pour l'équilibre entre vie professionnelle et vie familiale. En supprimant les déplacements quotidiens stressants, les salariés gagnent en autonomie, réduisent leur fatigue et affichent une concentration accrue sur leurs dossiers complexes. »",
+        document_2:
+          "Document 2 (Étude en sociologie du travail) : « La généralisation du travail à domicile comporte des effets pervers préoccupants. L'absence d'échanges informels affaiblit la cohésion des équipes, accentue le sentiment de solitude et brouille dangereusement la frontière entre le temps de repos et les exigences professionnelles. »",
+        doc1:
+          "« L'essor du télétravail constitue une avancée majeure pour l'équilibre entre vie professionnelle et vie familiale. En supprimant les déplacements quotidiens stressants, les salariés gagnent en autonomie, réduisent leur fatigue et affichent une concentration accrue sur leurs dossiers complexes. »",
+        doc2:
+          "« La généralisation du travail à domicile comporte des effets pervers préoccupants. L'absence d'échanges informels affaiblit la cohésion des équipes, accentue le sentiment de solitude et brouille dangereusement la frontière entre le temps de repos et les exigences professionnelles. »",
         prompt_text:
-          "Document 1 : « Le télétravail améliore ma qualité de vie et ma productivité. »\nDocument 2 : « Le télétravail isole les employés et affaiblit l'esprit d'équipe. »\n\nRédigez une synthèse des deux opinions puis donnez votre point de vue personnel.",
-        document_2: "« Le télétravail isole les employés et affaiblit l'esprit d'équipe. »",
+          "À partir des deux documents ci-dessus, rédigez un texte comparatif et argumentatif (120 à 180 mots) :\n• 1re partie (40 à 60 mots) : Faites la synthèse des deux points de vue opposés avec vos propres mots (sans copier les textes).\n• 2e partie (80 à 120 mots) : Donnez votre opinion personnelle sur ce sujet en l'appuyant sur des arguments et des exemples précis.",
+        fa_translation:
+          "بر اساس دو سند متضاد بالا، یک متن تحلیلی در دو پاراگراف (مجموعاً ۱۲۰ تا ۱۸۰ کلمه) بنویسید:\n• بخش اول (۴۰ تا ۶۰ کلمه): خلاصه و بازنویسی هر دو دیدگاه متضاد با کلمات خودتان (بدون کپی کردن جملات).\n• بخش دوم (۸۰ تا ۱۲۰ کلمه): بیان نظر و موضع شخصی با استدلال و مثال مشخص.",
+        key_points: [
+          "1re partie (Synthèse — 40 à 60 mots) : Reformuler l'opposition entre les bienfaits du télétravail (autonomie, gain de temps) et ses dérives (isolement, perte du lien collectif)",
+          "Interdiction stricte de recopier des phrases entières des documents sources",
+          "2e partie (Argumentation — 80 à 120 mots) : Prendre position clairement (ex: modèle hybride équilibré) avec connecteurs logiques C1",
+          "Respect strict de la fourchette globale de 120 à 180 mots",
+        ],
+        shablons: [
+          {
+            label: "شروع پاراگراف اول (Synthèse C1)",
+            phrase: "Ces deux documents abordent la question controversée du télétravail sous deux angles opposés. Tandis que le premier met en avant..., le second souligne en revanche...",
+            fa: "این دو سند به موضوع بحث‌برانگیز دورکاری از دو زاویه متضاد می‌پردازند. در حالی که اولی بر ... تاکید دارد، دومی در مقابل به ... اشاره می‌کند.",
+          },
+          {
+            label: "ورود به پاراگراف دوم (پوزیشن شخصی NCLC 9+)",
+            phrase: "Pour ma part, j'estime que la solution idéale réside dans un modèle hybride encadré. En effet, bien que...",
+            fa: "به نوبه خود، معتقدم راه‌حل ایده‌آل در یک مدل ترکیبی قانون‌مند نهفته است. در واقع، با وجود اینکه...",
+          },
+          {
+            label: "جمع‌بندی استدلالی",
+            phrase: "Ainsi, conjuguer deux jours au bureau et trois jours à domicile permet de préserver tant la synergie collective que la qualité de vie.",
+            fa: "بدین ترتیب، ترکیب دو روز حضور در دفتر و سه روز کار در خانه هم هم‌افزایی تیمی و هم کیفیت زندگی را حفظ می‌کند.",
+          },
+        ],
+        sample_answer:
+          "Ces deux documents traitent de l'impact du travail à distance sur les salariés. Tandis que le premier texte valorise cette pratique pour le gain d'autonomie, d'efficacité et de bien-être lié à la fin des trajets quotidiens, le second alerte sur les risques d'isolement social, d'effritement de l'esprit d'équipe et de confusion entre sphère privée et professionnelle.\n\nPour ma part, je suis convaincu que le télétravail constitue un progrès indéniable à condition d'être pratiqué selon une formule hybride. En effet, travailler exclusivement chez soi finit par nuire à la créativité collective et au sentiment d'appartenance. En revanche, alterner trois jours à domicile pour les tâches exigeant une forte concentration et deux jours au bureau pour les réunions collaboratives offre un compromis optimal. De plus, l'instauration d'un droit strict à la déconnexion après dix-huit heures permet de protéger efficacement l'équilibre familial.",
       },
     },
     {
@@ -928,15 +1171,91 @@ function writingSeeds(): ExamQuestion[] {
       task_code: "tef_a",
       task_title: "Section A: Faits divers (≥ 80 mots)",
       question_number: "#101",
-      title: "Incendie dans un immeuble du quartier",
+      title: "Incendie spectaculaire dans un immeuble du centre-ville",
       difficulty: "Medium",
       is_prediction: false,
-      duration_seconds: 1800,
+      duration_seconds: 1500,
       min_words: 80,
       max_words: 200,
       content: {
         prompt_text:
-          "Vous avez lu dans le journal : « Un incendie s'est déclaré hier soir dans un immeuble du centre-ville. Les habitants ont été évacués à temps. » Vous avez été témoin de la scène. Continuez l'article en racontant ce que vous avez vu (au moins 80 mots).",
+          "Voici le début d'un article de presse paru dans la rubrique « Faits divers » d'un quotidien local :\n\n« FRAYEUR NOCTURNE AU CENTRE-VILLE — Un incendie s'est déclaré hier soir, peu avant minuit, au troisième étage d'un immeuble résidentiel situé sur l'avenue des Érables. Alertés par d'épaisses fumées noires, les voisins ont immédiatement donné l'alerte... »\n\nVous continuez cet article en imaginant la suite des événements : l'intervention des pompiers, le témoignage d'un habitant, les causes probables du sinistre et le bilan final (80 mots minimum).",
+        fa_translation:
+          "ابتدای یک خبر در ستون «حوادث روزنامه» داده شده است: «وحشت شبانه در مرکز شهر — شب گذشته کمی پیش از نیمه‌شب، آتش‌سوزی در طبقه سوم یک ساختمان مسکونی در خیابان اِرابل رخ داد. همسایگان با دیدن دود غلیظ سیاه فوراً زنگ خطر را به صدا درآوردند...» ادامه این گزارش خبری را بنویسید: حضور آتش‌نشانان، نقل قول یک شاهد عینی، علت احتمالی حادثه و نتیجه نهایی (حداقل ۸۰ کلمه).",
+        key_points: [
+          "حفظ لحن خبری و سوم شخص روزنامه‌نگاری (سبک Fait divers)",
+          "استفاده دقیق از زمان‌های گذشته (Imparfait برای توصیف صحنه، Passé composé برای وقایع اصلی، Plus-que-parfait برای وقایع پیشین)",
+          "به‌کارگیری ساختار مجهول (Voix passive: ont été évacués, a été maîtrisé) و حداقل یک نقل قول مستقیم یا غیرمستقیم از شاهد عینی",
+          "رعایت حداقل ۸۰ کلمه (بازه ایده‌آل: ۹۰ تا ۱۴۰ کلمه در ۲۵ دقیقه)",
+        ],
+        shablons: [
+          {
+            label: "شروع روایت عملیات امداد (پاسه کمپوزه)",
+            phrase: "Dépêchés rapidement sur les lieux, une vingtaine de sapeurs-pompiers ont déployé la grande échelle afin de secourir les occupants.",
+            fa: "حدود بیست آتش‌نشان که به سرعت به محل اعزام شده بودند، نردبان بلند را برای نجات ساکنان مستقر کردند.",
+          },
+          {
+            label: "نقل قول مستقیم از شاهد عینی",
+            phrase: "« J'étais en train de dormir lorsque l'alarme incendie a retenti », a témoigné un résident encore sous le choc.",
+            fa: "یک ساکن که هنوز در شوک بود شهادت داد: «در حال خواب بودم که آژیر آتش‌سوزی به صدا درآمد.»",
+          },
+          {
+            label: "بیان علت احتمالی حادثه با Conditionnel و مجهول",
+            phrase: "Selon les premières constatations, le sinistre aurait été provoqué par un court-circuit électrique.",
+            fa: "بر اساس مشاهدات اولیه، حادثه احتمالاً بر اثر اتصال کوتاه برق رخ داده است.",
+          },
+          {
+            label: "جمع‌بندی نهایی خبر (Dénouement)",
+            phrase: "Plus de peur que de mal : aucune victime n'est à déplorer, bien que les dégâts matériels soient considérables.",
+            fa: "خوشبختانه ترس ماجرا بیشتر از زیان جانی بود: هیچ تلفات جانی گزارش نشده، هرچند خسارات مالی قابل توجه است.",
+          },
+        ],
+        sample_answer:
+          "Dépêchés sur les lieux en moins de dix minutes, une trentaine de sapeurs-pompiers ont aussitôt déployé la grande échelle pour secourir une famille bloquée sur son balcon. Grâce à leur sang-froid, tous les occupants de l'édifice ont été évacués sains et saufs avant que les flammes ne se propagent aux étages supérieurs. « Nous étions en train de dormir lorsque la fumée a envahi le couloir ; sans la réactivité des secours, le pire serait arrivé », a confié un locataire encore sous le choc. Le brasier a finalement été maîtrisé vers deux heures du matin. Selon les premières constatations des enquêteurs, le sinistre aurait été causé par un chauffage d'appoint défectueux. Fort heureusement, aucune victime n'est à déplorer, et la municipalité a relogé provisoirement les sinistrés dans un gymnase voisin.",
+      },
+    },
+    {
+      id: "tef-a-animaux-autoroute",
+      exam_type: "tef",
+      skill: "writing",
+      task_code: "tef_a",
+      task_title: "Section A: Faits divers (≥ 80 mots)",
+      question_number: "#102",
+      title: "Insolite : Un troupeau de chèvres bloque l'autoroute 40",
+      difficulty: "Medium",
+      is_prediction: true,
+      duration_seconds: 1500,
+      min_words: 80,
+      max_words: 200,
+      content: {
+        prompt_text:
+          "Voici le début d'un article de presse :\n\n« EMBUTEILLAGE INSOLITE CE MATIN — Les automobilistes qui circulaient sur l'autoroute 40 à l'heure de pointe ont vécu une scène surréaliste. Vers 7 h 30, une douzaine de chèvres en liberté ont envahi les voies rapides, paralysant totalement le trafic sur plusieurs kilomètres... »\n\nContinuez cet article de faits divers en précisant d'où venaient ces animaux, la réaction des conducteurs, l'intervention de la police et le dénouement de l'histoire (80 mots minimum).",
+        fa_translation:
+          "ابتدای خبر: «ترافیک عجیب صبح امروز — رانندگانی که در ساعت اوج ترافیک در بزرگراه ۴۰ حرکت می‌کردند با صحنه‌ای باورنکردنی روبه‌رو شدند. حدود ساعت ۷:۳۰ صبح، دوازده بز آزادانه وارد خطوط سریع‌السیر شدند و ترافیک را برای چندین کیلومتر کاملاً فلج کردند...» ادامه خبر را بنویسید: این حیوانات از کجا آمده بودند، واکنش رانندگان، دخالت پلیس و پایان ماجرا (حداقل ۸۰ کلمه).",
+        key_points: [
+          "ترکیب واژگان روزنامه‌نگاری طنزآمیز/عجیب (insolite, stupéfaits, sains et saufs)",
+          "استفاده از Plus-que-parfait برای توضیح فرار حیوانات (s'étaient échappées d'une ferme voisine)",
+          "نقل قول از یک راننده یا مامور پلیس",
+        ],
+        shablons: [
+          {
+            label: "توضیح منشأ حادثه با Plus-que-parfait",
+            phrase: "Ces visiteurs inattendus s'étaient échappés à l'aube d'une ferme écologique située à proximité.",
+            fa: "این مهمانان ناخوانده سحرگاه از یک مزرعه بوم‌گردی در همان حوالی فرار کرده بودند.",
+          },
+          {
+            label: "توصیف واکنش رانندگان",
+            phrase: "Amusés plutôt qu'irrités, plusieurs conducteurs sont sortis de leur véhicule pour immortaliser la scène.",
+            fa: "چندین راننده که بیشتر سرگرم شده بودند تا عصبانی، برای ثبت این صحنه از خودروهای خود پیاده شدند.",
+          },
+          {
+            label: "پایان خوش خبر",
+            phrase: "Après une heure de course-poursuite, les patrouilleurs ont finalement réussi à rassembler le troupeau sain et sauf.",
+            fa: "پس از یک ساعت تعقیب و گریز، ماموران گشت سرانجام موفق شدند گله را صحیح و سالم جمع‌آوری کنند.",
+          },
+        ],
+        sample_answer:
+          "Ces visiteurs pour le moins inattendus s'étaient échappés à l'aube d'une ferme pédagogique située à deux kilomètres de là, après qu'une clôture en bois eut cédé sous la poussée du vent. D'abord stupéfaits, la plupart des conducteurs ont pris ce contretemps avec humour, certains sortant même leur téléphone pour photographier les caprins qui broutaient paisiblement sur le terre-plein central. Alertés, les agents de la Sûreté routière, aidés par le propriétaire de l'exploitation agricole, ont dû faire preuve de patience et utiliser des seaux de grains pour attirer les fugitifs hors de la chaussée. « En vingt ans de carrière, je n'avais jamais dressé de constat pour excès de lenteur à un troupeau de chèvres ! », a plaisanté le sergent responsable de l'opération. Vers neuf heures, toutes les bêtes avaient regagné leur enclos saines et sauves et la circulation a pu reprendre normalement.",
       },
     },
     {
@@ -946,15 +1265,91 @@ function writingSeeds(): ExamQuestion[] {
       task_code: "tef_b",
       task_title: "Section B: Argumenter (≥ 200 mots)",
       question_number: "#201",
-      title: "Les réseaux sociaux nuisent-ils aux jeunes ?",
+      title: "Les réseaux sociaux isolent-ils la jeunesse ?",
       difficulty: "Hard",
       is_prediction: false,
-      duration_seconds: 1800,
+      duration_seconds: 2100,
       min_words: 200,
       max_words: 350,
       content: {
         prompt_text:
-          "Un ami pense que les réseaux sociaux sont mauvais pour les adolescents. Écrivez-lui une lettre pour défendre votre opinion avec au moins deux arguments et un exemple (au moins 200 mots).",
+          "Vous avez lu l'affirmation suivante dans le courrier des lecteurs d'un grand quotidien francophone :\n\n« Les réseaux sociaux détruisent les relations humaines authentiques et enferment les jeunes dans une solitude virtuelle dangereuse. »\n\nÉcrivez une lettre au rédacteur en chef du journal pour donner votre point de vue sur cette déclaration. Développez au moins trois arguments structurés et illustrés par des exemples précis (200 mots minimum).",
+        fa_translation:
+          "در بخش «نامه‌های خوانندگان» یک روزنامه فرانسوی‌زبان این جمله را خوانده‌اید: «شبکه‌های اجتماعی روابط انسانی اصیل را نابود می‌کنند و جوانان را در یک تنهایی مجازی خطرناک حبس می‌نمایند.» نامه‌ای رسمی به سردبیر روزنامه بنویسید و دیدگاه خود را با حداقل سه استدلال ساختاریافته و مثال‌های مشخص بیان کنید (حداقل ۲۰۰ کلمه).",
+        key_points: [
+          "قالب رسمی نامه به سردبیر روزنامه (Monsieur le Rédacteur en chef + فرمول پایانی محترمانه)",
+          "بازنویسی دیدگاه مطرح‌شده در مقدمه بدون کپی کردن جملات صورت سوال",
+          "ارائه حداقل ۳ استدلال منسجم همراه با حروف ربط منطقی (En premier lieu, Par ailleurs, Néanmoins) و مثال‌های ملموس",
+          "استفاده از گرامر سطح B2/C1 (Subjonctif، Conditionnel، ضمایر موصولی مرکب) و رعایت حداقل ۲۰۰ کلمه",
+        ],
+        shablons: [
+          {
+            label: "شروع رسمی نامه به سردبیر و بازنویسی موضوع",
+            phrase: "Monsieur le Rédacteur en chef,\nC'est avec un vif intérêt que j'ai pris connaissance de l'article consacré à... Permettez-moi d'apporter quelques nuances à cette affirmation.",
+            fa: "جناب آقای سردبیر، با علاقه فراوان مقاله مربوط به... را مطالعه کردم. اجازه دهید چند نکته ظریف در نقد این ادعا مطرح کنم.",
+          },
+          {
+            label: "پذیرش نسبی دیدگاه مقابل (Concession)",
+            phrase: "Certes, force est de constater que l'usage excessif des écrans peut parfois nuire aux échanges en face à face.",
+            fa: "البته باید اذعان کرد که استفاده بیش از حد از صفحه‌نمایش گاهی می‌تواند به تعاملات چهره‌به‌چهره آسیب بزند.",
+          },
+          {
+            label: "رد ادعای مطلق و ارائه استدلال اصلی",
+            phrase: "Toutefois, il serait réducteur de condamner globalement ces plateformes numériques, lesquelles constituent aussi un formidable vecteur d'entraide et d'ouverture culturelle.",
+            fa: "با این حال، محکوم کردن کلی این پلتفرم‌های دیجیتال ساده‌انگارانه خواهد بود، چرا که آن‌ها بستر فوق‌العاده‌ای برای همیاری و تبادل فرهنگی نیز هستند.",
+          },
+          {
+            label: "جمع‌بندی با Subjonctif و فرمول پایانی نامه",
+            phrase: "En définitive, bien qu'il soit indispensable d'éduquer les jeunes à un usage raisonné, ces outils demeurent précieux. Veuillez agréer, Monsieur le Rédacteur en chef, l'expression de mes salutations distinguées.",
+            fa: "در نهایت، هرچند آموزش استفاده آگاهانه به جوانان ضروری است، این ابزارها همچنان ارزشمندند. جناب آقای سردبیر، احترامات فائقه مرا بپذیرید.",
+          },
+        ],
+        sample_answer:
+          "Monsieur le Rédacteur en chef,\n\nC'est avec un vif intérêt que j'ai lu la tribune publiée hier dans votre quotidien, selon laquelle les réseaux sociaux détruiraient les liens humains et plongeraient la jeunesse dans l'isolement. Bien que je comprenne les inquiétudes légitimes des parents, cette affirmation me semble excessivement catégorique et mérite d'être nuancée.\n\nEn premier lieu, il convient de reconnaître que la dérive algorithmique de certaines applications peut engendrer une dépendance réelle. Lorsqu'un adolescent passe cinq heures par jour devant son écran, cette surconsommation empiète inévitablement sur le sommeil, les activités sportives et les discussions familiales.\n\nToutefois, il serait injuste de réduire le numérique à une source d'aliénation. Tout d'abord, ces plateformes permettent aux jeunes issus de régions éloignées ou partageant des passions rares — comme l'astronomie, la programmation ou l'écriture — de tisser des liens d'amitié solides au-delà des frontières géographiques. De surcroît, les réseaux sociaux jouent aujourd'hui un rôle civique majeur : ils mobilisent la nouvelle génération autour de causes essentielles telles que la protection de l'environnement ou le bénévolat communautaire, débouchant très souvent sur des rencontres bien réelles.\n\nEn définitive, ce n'est pas l'outil technologique en lui-même qui isole, mais l'absence d'encadrement. Plutôt que de diaboliser ces médias, il est primordial que l'école et les familles forment les jeunes à un usage critique et équilibré.\n\nJe vous prie d'agréer, Monsieur le Rédacteur en chef, l'expression de ma considération distinguée.",
+      },
+    },
+    {
+      id: "tef-b-transports-gratuits",
+      exam_type: "tef",
+      skill: "writing",
+      task_code: "tef_b",
+      task_title: "Section B: Argumenter (≥ 200 mots)",
+      question_number: "#202",
+      title: "La gratuité totale des transports en commun en ville",
+      difficulty: "Hard",
+      is_prediction: true,
+      duration_seconds: 2100,
+      min_words: 200,
+      max_words: 350,
+      content: {
+        prompt_text:
+          "Dans la rubrique « Débats » d'un journal local, vous avez lu cette opinion :\n\n« Pour sauver le climat et désengorger les métropoles, les transports en commun devraient être totalement gratuits pour tous les citoyens. »\n\nÉcrivez une lettre argumentée au rédacteur en chef pour exprimer et justifier votre opinion à l'aide d'au moins trois arguments illustrés d'exemples (200 mots minimum).",
+        fa_translation:
+          "در ستون «مناظرات» یک روزنامه محلی این دیدگاه را خوانده‌اید: «برای نجات اقلیم و رفع ترافیک کلان‌شهرها، حمل‌ونقل عمومی باید برای تمام شهروندان کاملاً رایگان شود.» نامه‌ای استدلالی به سردبیر بنویسید و نظر خود را با حداقل سه استدلال و مثال تشریح کنید (حداقل ۲۰۰ کلمه).",
+        key_points: [
+          "رعایت ساختار رسمی نامه به سردبیر",
+          "بررسی جنبه‌های زیست‌محیطی، اجتماعی و مالی (مالیات و کیفیت زیرساخت)",
+          "استفاده از حداقل ۲۰۰ کلمه و تنوع واژگانی (congestion routière, pouvoir d'achat, financement pérenne)",
+        ],
+        shablons: [
+          {
+            label: "شروع رسمی نامه به سردبیر",
+            phrase: "Monsieur le Rédacteur en chef,\nFaisant suite à votre dossier portant sur la gratuité des transports collectifs, je tiens à vous faire part de ma réflexion.",
+            fa: "جناب آقای سردبیر، پیرو پرونده منتشرشده شما درباره رایگان شدن حمل‌ونقل عمومی، مایلم دیدگاه خود را با شما در میان بگذارم.",
+          },
+          {
+            label: "استدلال موافق (مزایای زیست‌محیطی و اجتماعی)",
+            phrase: "D'un côté, rendre l'autobus et le métro gratuits constituerait une mesure écologique et sociale forte.",
+            fa: "از یک سو، رایگان کردن اتوبوس و مترو اقدامی قدرتمند از نظر زیست‌محیطی و عدالت اجتماعی خواهد بود.",
+          },
+          {
+            label: "استدلال مخالف/مالی (چالش بودجه نگهداری)",
+            phrase: "D'un autre côté, la suppression des recettes tarifaires risquerait de priver les sociétés de transport des budgets nécessaires à l'entretien du réseau.",
+            fa: "از سوی دیگر، حذف درآمد حاصل از فروش بلیت ممکن است شرکت‌های حمل‌ونقل را از بودجه لازم برای نگهداری شبکه محروم کند.",
+          },
+        ],
+        sample_answer:
+          "Monsieur le Rédacteur en chef,\n\nFaisant suite à la publication de votre dossier consacré à la gratuité intégrale des transports en commun, je souhaite partager mon point de vue avec vos lecteurs. Si cette proposition paraît séduisante à première vue, sa mise en œuvre exige une analyse nuancée.\n\nD'une part, force est d'admettre que la gratuité présente des atouts écologiques et sociaux indéniables. En incitant les automobilistes à délaisser leur véhicule individuel au profit du métro ou de l'autobus, les municipalités réduiraient drastiquement les émissions de gaz à effet de serre ainsi que la congestion routière aux heures de pointe. En outre, dans un contexte d'inflation persistante, une telle mesure soutiendrait directement le pouvoir d'achat des ménages modestes et des étudiants.\n\nCependant, la gratuité universelle soulève un défi budgétaire majeur. Les recettes issues de la vente des titres de transport financent une part essentielle de la modernisation des infrastructures. Sans ces revenus, les villes devraient soit augmenter les impôts locaux, soit ralentir l'extension des lignes vers les banlieues mal desservies. Or, ce qui dissuade la majorité des conducteurs de prendre le bus n'est pas tant le prix du billet que le manque de fréquence et de ponctualité.\n\nEn conclusion, plutôt qu'une gratuité générale coûteuse, il me semblerait plus judicieux d'instaurer une tarification solidaire réservée aux jeunes, aux aînés et aux personnes à faible revenu, tout en investissant massivement dans la fiabilité du réseau.\n\nVeuillez agréer, Monsieur le Rédacteur en chef, mes salutations distinguées.",
       },
     },
   ];
@@ -1514,9 +1909,9 @@ export function createMockQuestionForTask(
       passage_text:
         "Urban agriculture has gained tremendous popularity in metropolitan centres across North America over the past two decades. By cultivating vegetables, fruits, and herbs on rooftops, abandoned industrial lots, and community gardens, city residents gain direct access to fresh, nutritious produce while reducing the carbon emissions associated with long-distance food transport. Furthermore, green rooftop initiatives help mitigate the urban heat island effect by absorbing solar radiation, improving local air quality, and retaining stormwater runoff that would otherwise overwhelm municipal drainage systems. While upfront installation expenses and zoning regulations present initial challenges for municipal planners, public health researchers consistently argue that the psychological benefits of community farming, combined with tangible climate resilience, make urban cultivation an essential pillar of future urban development.",
       prompt_text:
-        "Read the passage above and summarize it using exactly one complete sentence (25 to 50 words).",
+        "Read the passage below and summarize it using between 25 and 50 words. Type your response in the box at the bottom of the screen. You have 10 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points in the passage.",
       fa_translation:
-        "متن درباره مزایای کشاورزی شهری در آمریکای شمالی است. آن را دقیقاً در قالب یک تک‌جمله بین ۲۵ تا ۵۰ کلمه خلاصه کنید.",
+        "متن درباره مزایای کشاورزی شهری در آمریکای شمالی است. آن را در قالب یک خلاصه بین ۲۵ تا ۵۰ کلمه (۱ تا ۲ جمله) خلاصه کنید.",
       sample_answer:
         "Although urban agriculture faces initial regulatory and financial hurdles, it offers vital environmental, health, and psychological benefits by supplying fresh produce, reducing transportation emissions, and mitigating urban heat islands.",
     };
