@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import {
@@ -352,7 +352,7 @@ const PTE_SKILLS: PteSkillSection[] = [
   },
 ];
 
-export default function PteCoreDashboard() {
+function PteCoreDashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -643,5 +643,13 @@ export default function PteCoreDashboard() {
         })}
       </AutoGrid>
     </div>
+  );
+}
+
+export default function PteCoreDashboard() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading PTE Core Practice Hub...</div>}>
+      <PteCoreDashboardContent />
+    </Suspense>
   );
 }

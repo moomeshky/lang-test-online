@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Mic, PenTool, BookOpen, Headphones, ChevronRight, Clock, ShieldCheck, Sparkles, Award } from "lucide-react";
@@ -304,7 +304,7 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
     },
 ];
 
-export default function CelpipDashboard() {
+function CelpipDashboardContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const pathname = usePathname();
@@ -558,5 +558,13 @@ export default function CelpipDashboard() {
                 );})}
             </AutoGrid>
         </div>
+    );
+}
+
+export default function CelpipDashboard() {
+    return (
+        <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading CELPIP Practice Hub...</div>}>
+            <CelpipDashboardContent />
+        </Suspense>
     );
 }
