@@ -589,6 +589,78 @@ function generateHeuristicFallback(
   };
 }
 
+const WRITING_EVALUATION_JSON_SCHEMA = {
+  type: "json_schema" as const,
+  json_schema: {
+    name: "writing_evaluation",
+    strict: true,
+    schema: {
+      type: "object",
+      additionalProperties: false,
+      required: [
+        "overall_score",
+        "estimated_benchmark",
+        "sub_scores",
+        "strengths",
+        "areas_for_improvement",
+        "writing_errors",
+        "sample_answer",
+      ],
+      properties: {
+        overall_score: {
+          type: "number",
+          description: "Final writing score on the official exam scale.",
+        },
+        estimated_benchmark: {
+          type: "string",
+          description: "Estimated CLB or NCLC benchmark level (e.g. 'CLB 8' or 'NCLC 7').",
+        },
+        sub_scores: {
+          type: "array",
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: ["criterion", "score", "max_score", "feedback"],
+            properties: {
+              criterion: { type: "string" },
+              score: { type: "number" },
+              max_score: { type: "number" },
+              feedback: { type: "string" },
+            },
+          },
+        },
+        strengths: {
+          type: "array",
+          minItems: 2,
+          items: { type: "string" },
+        },
+        areas_for_improvement: {
+          type: "array",
+          minItems: 2,
+          items: { type: "string" },
+        },
+        writing_errors: {
+          type: "array",
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: ["phrase", "correction", "explanation"],
+            properties: {
+              phrase: { type: "string" },
+              correction: { type: "string" },
+              explanation: { type: "string" },
+            },
+          },
+        },
+        sample_answer: {
+          type: "string",
+          description: "A natural, high-scoring CLB 9+ / NCLC 8+ model response answering the exact same prompt.",
+        },
+      },
+    },
+  },
+};
+
 export async function POST(req: NextRequest) {
   let payload: EvaluateWritingPayload;
 
@@ -744,35 +816,36 @@ ${JSON.stringify(criteriaJsonSchema, null, 2)}
 You must return a STRICT JSON object with this EXACT schema:
 {
   "overall_score": number, // out of ${rubric.maxScore}
-  "estimated_clb_or_nclb": string, // e.g. "${isFrench ? "NCLC 7" : "CLB 8.5"}"
+  "estimated_benchmark": string, // e.g. "${isFrench ? "NCLC 7" : "CLB 8.5"}"
   "sub_scores": [
     {
       "criterion": string, // Exact name matching one of the official criteria
       "score": number, // Cannot exceed criterion max_score
       "max_score": number,
-      "feedback": string // Clear Persian or target language assessment of this criterion
+      "feedback": string // Clear Persian assessment of this criterion
     }
   ],
   "strengths": [
-    string // 2-3 specific positives in the candidate's writing
+    string, // At least 2-3 specific positives in the candidate's writing
+    string
   ],
-  "weaknesses": [
-    string // 2-3 specific areas needing improvement to reach top tier
+  "areas_for_improvement": [
+    string, // At least 2-3 specific areas needing improvement to reach top tier
+    string
   ],
-  "in_line_corrections": [
+  "writing_errors": [
     {
-      "original": string, // EXACT substring from candidate's text containing the error
-      "corrected": string, // Corrected version
-      "explanation": string, // Concise Persian explanation of the grammatical/lexical rule
-      "type": "grammar" | "vocab" | "spelling" | "punctuation"
+      "phrase": string, // EXACT substring from candidate's text containing the error
+      "correction": string, // Corrected version
+      "explanation": string // Concise Persian explanation of the grammatical/lexical/spelling rule
     }
   ],
-  "model_rewrite_clb9": string // A natural, flawless, high-scoring CLB 9+ / NCLC 8+ model response answering the EXACT same prompt
+  "sample_answer": string // A natural, flawless, high-scoring CLB 9+ / NCLC 8+ model response answering the EXACT same prompt
 }
 
 Guidelines:
 1. Be rigorous: high scores (CLB 9+ / NCLC 8+) require complex sentences, natural collocations, zero major grammar breakdowns, and appropriate register.
-2. In 'in_line_corrections', ensure 'original' is an exact verbatim phrase from the candidate text.
+2. In 'writing_errors', ensure 'phrase' is an exact verbatim phrase from the candidate text.
 3. Write explanations and feedback in clear, constructive Persian (Farsi).
 4. Return ONLY valid JSON without markdown fences.`;
 
@@ -824,7 +897,7 @@ Guidelines:
       let lastError: any = null;
       for (const currentModel of candidateModels) {
         try {
-          const openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+          let openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
             method: "POST",
             headers: {
               Authorization: `Bearer ${apiKey}`,
@@ -835,7 +908,10 @@ Guidelines:
             body: JSON.stringify({
               model: currentModel,
               max_tokens: 2500, // Generous token ceiling to prevent mid-JSON cutoffs
-              response_format: { type: "json_object" },
+              response_format: WRITING_EVALUATION_JSON_SCHEMA,
+              provider: {
+                require_parameters: true,
+              },
               temperature: 0.2,
               messages: [
                 { role: "system", content: systemPrompt },
@@ -843,6 +919,33 @@ Guidelines:
               ],
             }),
           });
+
+          // Parameter compatibility fallback to standard json_object if a model rejects json_schema
+          if (!openRouterRes.ok) {
+            try {
+              openRouterRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${apiKey}`,
+                  "Content-Type": "application/json",
+                  "HTTP-Referer": "https://linguaprep.ai",
+                  "X-Title": "LinguaPrep AI Writing Evaluator",
+                },
+                body: JSON.stringify({
+                  model: currentModel,
+                  max_tokens: 2500,
+                  response_format: { type: "json_object" },
+                  temperature: 0.2,
+                  messages: [
+                    { role: "system", content: systemPrompt },
+                    { role: "user", content: userMessage },
+                  ],
+                }),
+              });
+            } catch (fallbackErr) {
+              lastError = fallbackErr;
+            }
+          }
 
           if (!openRouterRes.ok) {
             throw new Error(`OpenRouter (${currentModel}) returned ${openRouterRes.status}`);
@@ -931,7 +1034,9 @@ Guidelines:
 
     let finalOverall = Number(parsed.overall_score) || 7;
     let finalBenchmark =
-      parsed.estimated_clb_or_nclb || (isFrench ? "NCLC 7" : "CLB 8");
+      parsed.estimated_benchmark ||
+      parsed.estimated_clb_or_nclb ||
+      (isFrench ? "NCLC 7" : "CLB 8");
 
     if (isPte) {
       if (isPteSwt && normalizedSubScores.length === 4) {
@@ -950,17 +1055,34 @@ Guidelines:
       }
     }
 
-    // 1. Clean LLM in-line corrections: drop no-ops, hallucinations, and known valid phrases
-    let cleanedCorrections: InLineCorrection[] = Array.isArray(parsed.in_line_corrections)
-      ? parsed.in_line_corrections.filter((c: InLineCorrection) => {
-          if (!c || !c.original || !c.corrected) return false;
-          if (c.original.trim().toLowerCase() === c.corrected.trim().toLowerCase()) return false;
-          if (isKnownValidPhrase(c.original)) return false;
-          // Must actually be in the candidate's text
-          if (!user_response.includes(c.original)) return false;
-          return true;
-        })
+    // 1. Clean LLM writing_errors / in_line_corrections: drop no-ops, hallucinations, and known valid phrases
+    const rawWritingErrors: InLineCorrection[] = Array.isArray(parsed.writing_errors)
+      ? parsed.writing_errors.map((e: Record<string, unknown>) => ({
+          original: String(e?.phrase || e?.original || ""),
+          corrected: String(e?.correction || e?.corrected || ""),
+          explanation: String(e?.explanation || ""),
+          type:
+            e?.type === "vocab" ||
+            e?.type === "spelling" ||
+            e?.type === "punctuation" ||
+            e?.type === "grammar"
+              ? e.type
+              : "grammar",
+        }))
+      : Array.isArray(parsed.in_line_corrections)
+      ? parsed.in_line_corrections
       : [];
+
+    let cleanedCorrections: InLineCorrection[] = rawWritingErrors.filter(
+      (c: InLineCorrection) => {
+        if (!c || !c.original || !c.corrected) return false;
+        if (c.original.trim().toLowerCase() === c.corrected.trim().toLowerCase()) return false;
+        if (isKnownValidPhrase(c.original)) return false;
+        // Must actually be in the candidate's text
+        if (!user_response.includes(c.original)) return false;
+        return true;
+      }
+    );
 
     // 2. Augment with deterministic checks to catch real errors (e.g. 'I am look forward')
     if (!isFrench) {
@@ -1188,18 +1310,27 @@ Guidelines:
         ? buildDynamicSummaryFromPassage(prompt_text, isPteSst ? "sst" : "swt")
         : "");
 
+    const parsedWeaknesses = Array.isArray(parsed.areas_for_improvement)
+      ? parsed.areas_for_improvement
+      : Array.isArray(parsed.weaknesses)
+      ? parsed.weaknesses
+      : [];
+    const parsedModelSample =
+      (typeof parsed.sample_answer === "string" && parsed.sample_answer.trim().length > 20
+        ? parsed.sample_answer
+        : typeof parsed.model_rewrite_clb9 === "string" && parsed.model_rewrite_clb9.trim().length > 20
+        ? parsed.model_rewrite_clb9
+        : "") || fallbackModelAnswer;
+
     const result: WritingEvaluationResponse = {
       overall_score: finalOverall,
       max_score: rubric.maxScore,
       estimated_clb_or_nclb: finalBenchmark,
       sub_scores: normalizedSubScores,
       strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
-      weaknesses: Array.isArray(parsed.weaknesses) ? parsed.weaknesses : [],
+      weaknesses: parsedWeaknesses,
       in_line_corrections: cleanedCorrections,
-      model_rewrite_clb9:
-        parsed.model_rewrite_clb9 && parsed.model_rewrite_clb9.trim().length > 20
-          ? parsed.model_rewrite_clb9
-          : fallbackModelAnswer,
+      model_rewrite_clb9: parsedModelSample,
       is_fallback: false,
     };
 

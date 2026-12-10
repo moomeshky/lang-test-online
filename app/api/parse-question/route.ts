@@ -99,6 +99,64 @@ const ACTIVE_VISION_MODELS = [
   "anthropic/claude-3.5-haiku",
 ];
 
+const QUESTION_PARSER_JSON_SCHEMA = {
+  type: "json_schema" as const,
+  json_schema: {
+    name: "question_parser_extraction",
+    strict: true,
+    schema: {
+      type: "object",
+      additionalProperties: false,
+      required: [
+        "title",
+        "prompt_text",
+        "passage_text",
+        "options",
+        "correct_answer",
+        "key_points",
+        "sample_answer",
+        "explanation_fa",
+      ],
+      properties: {
+        title: {
+          type: "string",
+          description: "Short, meaningful 3-to-5 word topic title.",
+        },
+        prompt_text: {
+          type: "string",
+          description: "Full extracted question prompt or reading passage.",
+        },
+        passage_text: {
+          type: "string",
+          description: "Full extracted reading/speaking passage or visual instruction.",
+        },
+        options: {
+          type: "array",
+          items: { type: "string" },
+          description: "Multiple choice options if present, otherwise empty array.",
+        },
+        correct_answer: {
+          type: "string",
+          description: "Correct answer key or accepted synonymous short answers separated by commas.",
+        },
+        key_points: {
+          type: "array",
+          items: { type: "string" },
+          description: "4 to 6 key factual or visual rubric elements.",
+        },
+        sample_answer: {
+          type: "string",
+          description: "High-scoring model response.",
+        },
+        explanation_fa: {
+          type: "string",
+          description: "Concise 1-2 sentence Persian coaching explanation.",
+        },
+      },
+    },
+  },
+};
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -219,7 +277,7 @@ Return STRICT JSON matching this exact structure:
       // چرخش خودکار روی مدل‌های فعال در صورت در دسترس نبودن یک مدل
       for (const modelName of ACTIVE_VISION_MODELS) {
         try {
-          const res = await fetch(
+          let res = await fetch(
             "https://openrouter.ai/api/v1/chat/completions",
             {
               method: "POST",
@@ -233,7 +291,10 @@ Return STRICT JSON matching this exact structure:
                 model: modelName,
                 max_tokens: 2500,
                 temperature: 0.1,
-                response_format: { type: "json_object" },
+                response_format: QUESTION_PARSER_JSON_SCHEMA,
+                provider: {
+                  require_parameters: true,
+                },
                 messages: [
                   { role: "system", content: systemPrompt },
                   { role: "user", content: userContent },
@@ -241,6 +302,39 @@ Return STRICT JSON matching this exact structure:
               }),
             }
           );
+
+          // Parameter compatibility fallback to standard json_object if a model rejects json_schema
+          if (!res.ok) {
+            try {
+              res = await fetch(
+                "https://openrouter.ai/api/v1/chat/completions",
+                {
+                  method: "POST",
+                  headers: {
+                    Authorization: `Bearer ${openRouterKey}`,
+                    "Content-Type": "application/json",
+                    "HTTP-Referer": "https://lang-test-app.local",
+                    "X-Title": "LangTestApp Admin Importer",
+                  },
+                  body: JSON.stringify({
+                    model: modelName,
+                    max_tokens: 2500,
+                    temperature: 0.1,
+                    response_format: { type: "json_object" },
+                    messages: [
+                      { role: "system", content: systemPrompt },
+                      { role: "user", content: userContent },
+                    ],
+                  }),
+                }
+              );
+            } catch (fallbackErr: unknown) {
+              lastError =
+                fallbackErr instanceof Error
+                  ? fallbackErr.message
+                  : String(fallbackErr);
+            }
+          }
 
           if (res.ok) {
             const data = await res.json();

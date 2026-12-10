@@ -1088,6 +1088,78 @@ function generateHeuristicSpeakingFallback(
   );
 }
 
+const SPEAKING_EVALUATION_JSON_SCHEMA = {
+  type: "json_schema" as const,
+  json_schema: {
+    name: "speaking_evaluation",
+    strict: true,
+    schema: {
+      type: "object",
+      additionalProperties: false,
+      required: [
+        "overall_score",
+        "estimated_benchmark",
+        "sub_scores",
+        "strengths",
+        "areas_for_improvement",
+        "speech_errors",
+        "model_answer_transcript",
+      ],
+      properties: {
+        overall_score: {
+          type: "number",
+          description: "Final speaking score on the official exam scale.",
+        },
+        estimated_benchmark: {
+          type: "string",
+          description: "Formatted CLB or NCLC benchmark level (e.g. 'CLB 8 (PTE 76+)' or 'NCLC 8 (B2+)').",
+        },
+        sub_scores: {
+          type: "array",
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: ["criterion", "score", "max_score", "feedback"],
+            properties: {
+              criterion: { type: "string" },
+              score: { type: "number" },
+              max_score: { type: "number" },
+              feedback: { type: "string" },
+            },
+          },
+        },
+        strengths: {
+          type: "array",
+          minItems: 2,
+          items: { type: "string" },
+        },
+        areas_for_improvement: {
+          type: "array",
+          minItems: 2,
+          items: { type: "string" },
+        },
+        speech_errors: {
+          type: "array",
+          items: {
+            type: "object",
+            additionalProperties: false,
+            required: ["phrase", "correction", "explanation"],
+            properties: {
+              phrase: { type: "string" },
+              correction: { type: "string" },
+              explanation: { type: "string" },
+            },
+          },
+        },
+        model_answer_transcript: {
+          type: "string",
+          description: "High-scoring model spoken response transcript.",
+        },
+      },
+    },
+  },
+};
+
 export async function POST(req: NextRequest) {
   let payload: EvaluateSpeakingPayload;
 
@@ -1415,42 +1487,100 @@ Return strict JSON with overall_score (max ${rubric.maxScore}), estimated_benchm
 
     if (openRouterKey) {
       const modelConfig = getModelRoutingConfig("comprehensive");
-      const activeModel =
+      const preferredModel =
         modelConfig.model && !modelConfig.model.includes("2.0-flash-001")
           ? modelConfig.model
           : "openai/gpt-4o-mini";
+      const candidateModels = Array.from(
+        new Set([
+          preferredModel,
+          "openai/gpt-4o-mini",
+          "google/gemini-2.5-flash",
+        ])
+      );
 
-      const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${openRouterKey}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": "https://lang-test-app.local",
-          "X-Title": "LangTestApp Speaking Evaluator",
-        },
-        body: JSON.stringify({
-          model: activeModel,
-          max_tokens: 1500,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          temperature: 0.1,
-          response_format: { type: "json_object" },
-        }),
-      });
+      let lastErr: unknown = null;
+      for (const currentModel of candidateModels) {
+        try {
+          let res = await fetch(
+            "https://openrouter.ai/api/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${openRouterKey}`,
+                "Content-Type": "application/json",
+                "HTTP-Referer": "https://lang-test-app.local",
+                "X-Title": "LangTestApp Speaking Evaluator",
+              },
+              body: JSON.stringify({
+                model: currentModel,
+                max_tokens: 1500,
+                messages: [
+                  { role: "system", content: systemPrompt },
+                  { role: "user", content: userPrompt },
+                ],
+                temperature: 0.1,
+                response_format: SPEAKING_EVALUATION_JSON_SCHEMA,
+                provider: {
+                  require_parameters: true,
+                },
+              }),
+            }
+          );
 
-      if (!res.ok) {
-        throw new Error(`OpenRouter error: ${res.status}`);
+          // Parameter compatibility fallback to standard json_object if a model rejects json_schema
+          if (!res.ok) {
+            try {
+              res = await fetch(
+                "https://openrouter.ai/api/v1/chat/completions",
+                {
+                  method: "POST",
+                  headers: {
+                    Authorization: `Bearer ${openRouterKey}`,
+                    "Content-Type": "application/json",
+                    "HTTP-Referer": "https://lang-test-app.local",
+                    "X-Title": "LangTestApp Speaking Evaluator",
+                  },
+                  body: JSON.stringify({
+                    model: currentModel,
+                    max_tokens: 1500,
+                    messages: [
+                      { role: "system", content: systemPrompt },
+                      { role: "user", content: userPrompt },
+                    ],
+                    temperature: 0.1,
+                    response_format: { type: "json_object" },
+                  }),
+                }
+              );
+            } catch (fallbackErr) {
+              lastErr = fallbackErr;
+            }
+          }
+
+          if (!res.ok) {
+            throw new Error(`OpenRouter (${currentModel}) error: ${res.status}`);
+          }
+
+          const data = await res.json();
+          rawText = data?.choices?.[0]?.message?.content
+            ? data.choices[0].message.content
+            : "";
+          if (rawText.trim()) {
+            tokensUsed = data?.usage?.total_tokens
+              ? data.usage.total_tokens
+              : estimateTokenUsage(systemPrompt + userPrompt, rawText);
+            lastErr = null;
+            break;
+          }
+        } catch (err) {
+          lastErr = err;
+        }
       }
 
-      const data = await res.json();
-      rawText = data?.choices?.[0]?.message?.content
-        ? data.choices[0].message.content
-        : "";
-      tokensUsed = data?.usage?.total_tokens
-        ? data.usage.total_tokens
-        : estimateTokenUsage(systemPrompt + userPrompt, rawText);
+      if (!rawText.trim() && lastErr) {
+        throw lastErr;
+      }
     } else if (geminiKey) {
       const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
       const res = await fetch(geminiUrl, {
@@ -1501,7 +1631,17 @@ Return strict JSON with overall_score (max ${rubric.maxScore}), estimated_benchm
     }
 
     const aiErrors: SpeechErrorItem[] = Array.isArray(parsed.speech_errors)
-      ? parsed.speech_errors
+      ? parsed.speech_errors.map((e: Record<string, unknown>) => ({
+          phrase: String(e?.phrase || ""),
+          correction: String(e?.correction || ""),
+          explanation: String(e?.explanation || ""),
+          category:
+            e?.category === "mispronunciation_guess" ||
+            e?.category === "filler_words" ||
+            e?.category === "grammar"
+              ? e.category
+              : "grammar",
+        }))
       : [];
 
     report.substitutions.forEach((sub) => {
