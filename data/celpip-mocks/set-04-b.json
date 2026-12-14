@@ -1,0 +1,1197 @@
+{
+  "slug": "set-04-b",
+  "set_number": 4,
+  "variant": "B",
+  "title": "CELPIP Mock — Set 4 • Test B",
+  "source_title": "CELPIP Golden — Set 4 Test B",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Husband Convinced Pair Glasses",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/4/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Good morning. Can I help you? WOMAN: Hi. My husband is convinced I need a pair of glasses for reading. I’ve never had glasses, so I’m not sure what to do. MAN: Well, you’ve come to the right place. Have you had your eyes checked recently? WOMAN: No, not recently. I get regular check-ups from my doctor, but I don’t remember him checking my eyes. MAN: OK, so the first step is to see an eye doctor and get your eyes tested. If your vision needs correcting, the doctor will give you a prescription. WOMAN: Do you do this testing here? MAN: Actually, there’s an eye clinic right next door. It’s on the left. You can go there and make an appointment. If they give you a prescription, bring it here and we can help you. WOMAN: Thanks. I’ll do that right now.",
+          "image_url": "https://www.celpiphub.com/storage/pack/4/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_2.mp3",
+          "transcript": "WOMAN: Hi. I was here last week. I did as you suggested and got my eyes tested. I have my prescription. MAN: Oh yes. Can I see your prescription? . . . Well, Mrs. Mackie, this shows you certainly do need glasses! WOMAN: Yes, so the doctor said. He was surprised I’d managed to wait so long. MAN: OK, so first you need to decide which frames you like. WOMAN: I don’t want anything too pricey. Just regular inexpensive glasses to help me see better will be fine. MAN: Here’s what we have in the lower price range. These are plastic frames, and they usually last a long time. I think these would look nice on you. Why don’t you try these on and see what you think? WOMAN: Oh my, they make me look like a different person! The blue frame looks great with my blue eyes. What do you think? MAN: I agree, and they are a good price. I’ll take some measurements so we can prepare the glasses for you. It’ll take a couple of weeks for them to be ready.",
+          "image_url": "https://www.celpiphub.com/storage/pack/4/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: I’m here to pick up my new glasses. MAN: Mrs. Mackie, please have a seat and I’ll get them for you . . . Here we are. Try them on. WOMAN: Oh my goodness, these are awesome! I can see! And the text on my cellphone is so much clearer! I won’t text the wrong person now! This is wonderful. MAN: Here’s a special cloth and cleaning solution. If you always use this, the lenses won’t get scratched. Just wet the glasses, spray on some solution, then dry them with the cloth. I’d do that every morning. WOMAN: This is wonderful! My husband will be delighted that I can see now, and that this whole experience didn’t cost as much as he feared. Thanks so much!",
+          "image_url": "https://www.celpiphub.com/storage/pack/4/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Good morning. Can I help you? WOMAN: Hi. My husband is convinced I need a pair of glasses for reading. I’ve never had glasses, so I’m not sure what to do. MAN: Well, you’ve come to the right place. Have you had your eyes checked recently? WOMAN: No, not recently. I get regular check-ups from my doctor, but I don’t remember him checking my eyes. MAN: OK, so the first step is to see an eye doctor and get your eyes tested. If your vision needs correcting, the doctor will give you a prescription. WOMAN: Do you do this testing here? MAN: Actually, there’s an eye clinic right next door. It’s on the left. You can go there and make an appointment. If they give you a prescription, bring it here and we can help you. WOMAN: Thanks. I’ll do that right now.\n\n[Section 2]\nWOMAN: Hi. I was here last week. I did as you suggested and got my eyes tested. I have my prescription. MAN: Oh yes. Can I see your prescription? . . . Well, Mrs. Mackie, this shows you certainly do need glasses! WOMAN: Yes, so the doctor said. He was surprised I’d managed to wait so long. MAN: OK, so first you need to decide which frames you like. WOMAN: I don’t want anything too pricey. Just regular inexpensive glasses to help me see better will be fine. MAN: Here’s what we have in the lower price range. These are plastic frames, and they usually last a long time. I think these would look nice on you. Why don’t you try these on and see what you think? WOMAN: Oh my, they make me look like a different person! The blue frame looks great with my blue eyes. What do you think? MAN: I agree, and they are a good price. I’ll take some measurements so we can prepare the glasses for you. It’ll take a couple of weeks for them to be ready.\n\n[Section 3]\nWOMAN: I’m here to pick up my new glasses. MAN: Mrs. Mackie, please have a seat and I’ll get them for you . . . Here we are. Try them on. WOMAN: Oh my goodness, these are awesome! I can see! And the text on my cellphone is so much clearer! I won’t text the wrong person now! This is wonderful. MAN: Here’s a special cloth and cleaning solution. If you always use this, the lenses won’t get scratched. Just wet the glasses, spray on some solution, then dry them with the cloth. I’d do that every morning. WOMAN: This is wonderful! My husband will be delighted that I can see now, and that this whole experience didn’t cost as much as he feared. Thanks so much!",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "Her husband needs new reading glasses.",
+            "Her husband thinks she needs glasses.",
+            "She has a prescription for new glasses.",
+            "She wants a second pair of glasses."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why is the woman visiting the store?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "to see if her prescription has changed",
+            "to figure out if she needs glasses",
+            "to find out why her left eye hurts",
+            "to get her yearly check-up"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "Why does the man suggest going to an eye doctor?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "She normally gets regular check-ups.",
+            "She needed a strong prescription.",
+            "Her problem was an easy one to fix.",
+            "Her glasses were in such bad shape."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "Why was the doctor surprised she had waited so long?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "colour",
+            "cost",
+            "size",
+            "style"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What is most important for the woman in choosing glasses?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "They are perfect.",
+            "They are long lasting.",
+            "They are too big.",
+            "They are too colourful."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What does the woman think of the frames he suggests?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/4/B/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/4/B/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/4/B/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/4/B/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "What did the woman come back to the store for?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "He wants her to purchase his expensive cleaner.",
+            "He wants her glasses to remain in good shape.",
+            "He thinks people don’t clean their glasses enough.",
+            "He thinks she won’t wear her glasses if they are dirty."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Why does the man talk about cleaning her glasses?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "buy another pair of glasses",
+            "show her husband the bill",
+            "go to another eyeglass store",
+            "use the cleaning solution"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What will the woman probably do next?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Andrew Minute Discuss Employee",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Andrew, do you have a minute? We need to discuss who should get the Top Employee Award. MAN: Sure, Irene. I guess you and I are this year’s selection committee. WOMAN: I don’t know anything about this award. What is it for? MAN: Well, the selection guidelines are very broad, and there’s really no definition for “top.” It used to be called Office Choice Award, but that was a popularity contest. Some people even paid friends to vote for them, if you can believe it. WOMAN: Wow, the award is that important? There are around 70 employees here, but only one person can get the award, right? Unless they make 70 mini-awards, or just give up on the award entirely. MAN: These ideas were discussed, too. But the award is given during the summer office picnic, and it’s part of the fun. The Top Employee Award has been given for three years now. We can only choose 5 recipients, you know. WOMAN: Really? This is getting interesting. So who got it last year? MAN: I think Ginette got it because she decorated her office space so well, and because she made the best cheesecake for the picnic. George also won it because of the spectacular entertainment he lined up for our Open House last Christmas. WOMAN: Oh, so the criteria are that relaxed? It sounds like we could just draw names out of a hat and then justify our choices afterwards! MAN: Well, to tell you the truth, that is how Ginette and George and the others were chosen last year! We put everyone’s names into a box and drew 5. Then we came up with reasons for why they are top employees. Oh, and we don’t choose the same people each year, and you and I are not eligible. It’s very democratic. WOMAN: I’ll say! And everyone’s OK with this system? MAN: Oh yeah. The award is a highlight of the picnic. Let’s get started. This won’t take long."
+        }
+      ],
+      "transcript": "WOMAN: Andrew, do you have a minute? We need to discuss who should get the Top Employee Award. MAN: Sure, Irene. I guess you and I are this year’s selection committee. WOMAN: I don’t know anything about this award. What is it for? MAN: Well, the selection guidelines are very broad, and there’s really no definition for “top.” It used to be called Office Choice Award, but that was a popularity contest. Some people even paid friends to vote for them, if you can believe it. WOMAN: Wow, the award is that important? There are around 70 employees here, but only one person can get the award, right? Unless they make 70 mini-awards, or just give up on the award entirely. MAN: These ideas were discussed, too. But the award is given during the summer office picnic, and it’s part of the fun. The Top Employee Award has been given for three years now. We can only choose 5 recipients, you know. WOMAN: Really? This is getting interesting. So who got it last year? MAN: I think Ginette got it because she decorated her office space so well, and because she made the best cheesecake for the picnic. George also won it because of the spectacular entertainment he lined up for our Open House last Christmas. WOMAN: Oh, so the criteria are that relaxed? It sounds like we could just draw names out of a hat and then justify our choices afterwards! MAN: Well, to tell you the truth, that is how Ginette and George and the others were chosen last year! We put everyone’s names into a box and drew 5. Then we came up with reasons for why they are top employees. Oh, and we don’t choose the same people each year, and you and I are not eligible. It’s very democratic. WOMAN: I’ll say! And everyone’s OK with this system? MAN: Oh yeah. The award is a highlight of the picnic. Let’s get started. This won’t take long.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "to choose award winners",
+            "to plan the award ceremony",
+            "to review award applications",
+            "to change the award process"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Why are the woman and the man meeting together?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "It provides entertainment.",
+            "It has no purpose.",
+            "It should be given to everyone.",
+            "It is an important achievement."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What is the man’s opinion of the award?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "by choosing the most deserving",
+            "by reviewing all applications",
+            "by counting staff votes",
+            "by drawing names from a box"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "How are the award winners chosen?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "at the summer picnic",
+            "at the Christmas party",
+            "at a staff meeting",
+            "at an awards ceremony"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "When is the award given?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "She is a manager.",
+            "She is an award candidate.",
+            "She is a new employee.",
+            "She will organize the picnic."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "Which statement is probably true about the woman?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Married July Looking Wedding",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_5.mp3",
+          "transcript": "MAN: Hello! I’m getting married this July and I’m looking for a wedding photographer. My friend John referred you to me. He got married last September and said you were excellent. I saw your photos and they were beautiful. He also showed me your online portfolio, and I have to say I was really impressed with your sense of design. WOMAN: Oh thanks, that’s nice to hear. Yes, I remember John’s wedding. I love garden ceremonies. Well, I’d be very interested in photographing your wedding. Could you first tell me the date and location, so I can check my calendar and see if I’m available? MAN: Sure! It’s July 2nd, and it will be at my parents’ property in Halifax. It won’t be as fancy as John’s wedding, but they have a beautiful backyard overlooking the ocean. My fiancée Sarah and I wanted something outdoors. WOMAN: Hmmmmm . . . it looks like I am unavailable on that day. I’m flying away to shoot another wedding. Now, when you checked my online portfolio, you must have seen my colleague, Cindy Shin’s work. Would you be interested in having her shoot your wedding? MAN: Oh, that’s such a pity. I guess I should have called earlier. Yes, I’ve seen her work, and I liked it as well. Her work bears a lot of similarities to yours. WOMAN: It certainly does, and that’s because she was my mentor. I’m looking at her schedule and she happens to be available that day. MAN: That is really lucky! Would prices be comparable? WOMAN: We charge the same rates, and we offer three different packages. The basic package starts at $3000. It includes an engagement portrait session and complete wedding day coverage, which covers everything from getting ready, to cutting of the cake, dancing, and guest portraits. In addition, we charge travel costs, food, and lodging when the ceremony is out of town. MAN: Basic is fine with me. That’s already slightly over my budget, so I’d rather not be tempted by the other packages! Do I choose which photos I want printed? Is printing included? WOMAN: Of course. You’ll receive a link to an online photo gallery of the best 200 photos within 3 weeks. You can pick out the 50 you like. MAN: That sounds great. I’ll talk it over with my fiancée and get back to you in a few days. Thank you very much!"
+        }
+      ],
+      "transcript": "MAN: Hello! I’m getting married this July and I’m looking for a wedding photographer. My friend John referred you to me. He got married last September and said you were excellent. I saw your photos and they were beautiful. He also showed me your online portfolio, and I have to say I was really impressed with your sense of design. WOMAN: Oh thanks, that’s nice to hear. Yes, I remember John’s wedding. I love garden ceremonies. Well, I’d be very interested in photographing your wedding. Could you first tell me the date and location, so I can check my calendar and see if I’m available? MAN: Sure! It’s July 2nd, and it will be at my parents’ property in Halifax. It won’t be as fancy as John’s wedding, but they have a beautiful backyard overlooking the ocean. My fiancée Sarah and I wanted something outdoors. WOMAN: Hmmmmm . . . it looks like I am unavailable on that day. I’m flying away to shoot another wedding. Now, when you checked my online portfolio, you must have seen my colleague, Cindy Shin’s work. Would you be interested in having her shoot your wedding? MAN: Oh, that’s such a pity. I guess I should have called earlier. Yes, I’ve seen her work, and I liked it as well. Her work bears a lot of similarities to yours. WOMAN: It certainly does, and that’s because she was my mentor. I’m looking at her schedule and she happens to be available that day. MAN: That is really lucky! Would prices be comparable? WOMAN: We charge the same rates, and we offer three different packages. The basic package starts at $3000. It includes an engagement portrait session and complete wedding day coverage, which covers everything from getting ready, to cutting of the cake, dancing, and guest portraits. In addition, we charge travel costs, food, and lodging when the ceremony is out of town. MAN: Basic is fine with me. That’s already slightly over my budget, so I’d rather not be tempted by the other packages! Do I choose which photos I want printed? Is printing included? WOMAN: Of course. You’ll receive a link to an online photo gallery of the best 200 photos within 3 weeks. You can pick out the 50 you like. MAN: That sounds great. I’ll talk it over with my fiancée and get back to you in a few days. Thank you very much!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "He met her at a wedding party last year.",
+            "He saw her pictures at a wedding fair.",
+            "His friend was a former client.",
+            "He found her on a photography website."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "How did the man find out about the photographer?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "a luxurious garden ceremony",
+            "a family ceremony in his backyard",
+            "an outdoor ceremony in a park",
+            "a simple ceremony at his parents’ place"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What will the man’s wedding be like?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "because the wedding is in a different city",
+            "because she is already booked for that day",
+            "because of the man’s modest budget",
+            "because she prefers indoor ceremonies"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Why does the woman suggest another photographer?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "because no other photographer is available",
+            "because Cindy Shin offers a discounted rate",
+            "because other photographers are less affordable",
+            "because he appreciates Cindy Shin’s work"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the man consider the woman’s partner?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "the basic package price without guest portraits",
+            "the basic package price and extra for portrait photos",
+            "the basic package price and nothing else",
+            "the basic package price plus printing of the photographs"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "What is the man prepared to pay for?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "as a combination of digital and print copies",
+            "as a specially printed photo album",
+            "as a collection of 200 prints",
+            "as an online display of the best photos"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "How will the photographer present the photos?",
+          "segment_index": 0,
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Group Protesters Gathered Local",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_6.mp3",
+      "transcript": "A group of protesters gathered at the local racetrack yesterday, asking people to sign a petition they intended to take to city hall. The petition requested that a newly erected billboard advertising the racetrack be removed. Protesters claim that the sign, with its blinking lights and animation of a racing horse, is highly distracting. Jillian Smith, spokesperson for the group, pointed out that the human eye is naturally attracted to bright lights and movement. She said that, when you’re driving on the highway, that’s a very bad thing. Smith went on to say that using a cellphone while driving is now illegal because of the distraction factor. Therefore, she said, roadside billboard advertising should also be illegal, especially when it is designed to take our attention off the road. The owner of the racetrack initially refused to comment, but, when pressed, he insisted there was nothing wrong with his sign. He pointed out that there’s no law against it, so he sees no obligation to take it down. Police could neither confirm nor disconfirm that roadside billboards are a contributing factor in highway accidents.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The protesters were _____",
+          "options": [
+            "collecting signatures.",
+            "disturbing spectators.",
+            "waiting at city hall.",
+            "watching racehorses."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The protesters believed the sign _____",
+          "options": [
+            "was a safety concern.",
+            "displayed scary images.",
+            "had inaccurate content.",
+            "was too large for the road."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "Spokesperson Jillian Smith mentioned a cellphone to _____",
+          "options": [
+            "quote a legal case.",
+            "make a comparison.",
+            "request information.",
+            "suggest a solution."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "The racetrack owner is _____",
+          "options": [
+            "unconvinced.",
+            "misinformed.",
+            "confused.",
+            "uninterested."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The police were consulted about _____",
+          "options": [
+            "the protesters’ rights.",
+            "the sign’s effectiveness.",
+            "problems caused by signs.",
+            "accident rates in the area."
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Emails Refusing Help Students",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/4/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Max: OK, I’ve been getting emails that you two are refusing to help students with their writing assignments. It’s my understanding—and I thought that you two understood this as well—that that is exactly what your job is. You are the Writing Skills Tutors. Robin: Yes, but it’s the end of the year, and students are coming to us for help with the end-of-the-year assignments worth half their grade! We both think it’s cheating and— Max: Cheating? How so? Claire: Well, by the time we’re through with their essay, we’ve turned a D essay into a B essay. We’ve done that. With our comments, our suggestions, our corrections, our questions . . . Robin: Getting that level of help with a major year-end essay? It isn’t fair to the students that have done the work on their own. Max: Isn’t there some way you can, I don’t know, lead the students to make the improvements themselves? Show them what to do without doing it for them? Robin: Normally, yes. But it’s March, and the students that are coming to our door now—for the first time—they’re not interested in doing the work themselves. They come in, throw their rough notes on the desk, and expect us to do the rest of the work. Claire: We make suggestions and demonstrate how to use them, but the students just pretend to listen—they didn’t come here to learn; they came here for free editing. Max: So how do you help? I mean, what did we hire you for? Robin: Well, the way I see it is that we’re here to help the students with their homework—the day-to-day assignments. And those students that have gotten help with the practice work are then prepared to do the graded assignments on their own. The others—I assume they don’t even do their homework. Like Claire said, they’re just here to get their corrections done for free. Max: What if you helped them with the final assignments only with the teacher’s authorization? That way the instructor would know which essays have had the benefit of your help and which ones the students have done on their own. And they can take that into account when they’re doing the grading. Claire: I don’t know . . . I guess we could try. As long as the teachers know that what they’re grading is partly our work, I guess that would be fair. But—I’m telling you—as soon as word gets out that we’re willing to help with final essays, you’re going to have to hire another half dozen Writing Skills Tutors. Robin: At least.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What has the man recently received? _____",
+          "options": [
+            "complaints",
+            "evaluations",
+            "permission",
+            "requests"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What describes the emails that the man received? _____",
+          "options": [
+            "They were poorly written.",
+            "They are quite misleading.",
+            "They were from instructors.",
+            "They were sent by mistake."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What is the supervisor’s main concern? _____",
+          "options": [
+            "The essay grades seem too high.",
+            "The instructors are asking questions.",
+            "The students are not learning enough.",
+            "The tutors are not doing their jobs."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "According to the women, what is cheating? _____",
+          "options": [
+            "coming for tutoring late in the year",
+            "failing to tell teachers they got help",
+            "having routine homework edited",
+            "receiving help with final essays"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "How would the women probably describe cheaters? _____",
+          "options": [
+            "They are disadvantaged.",
+            "They are opportunists.",
+            "They are too privileged.",
+            "They are like robbers."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "How does the woman in the middle respond to the man’s last suggestion? _____",
+          "options": [
+            "She is confused.",
+            "She is doubtful.",
+            "She is insincere.",
+            "She is resistant."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What will the speakers do to resolve the problem? _____",
+          "options": [
+            "have the women grade the essays",
+            "hire more writing skills tutors",
+            "provide less help with assignments",
+            "require permission from instructors"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What does this workplace seem to value? _____",
+          "options": [
+            "collaborating on making policy decisions",
+            "designing staff development systems",
+            "minimizing hiring and payroll costs",
+            "sustaining consistent client service"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Harold Sales Executive Export",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/4/B/listening/CE_main_best_7.mp3",
+      "transcript": "Harold is a sales executive at an export company. Every day he spends two hours on the road getting to and from work. At work, Harold spends his day talking and texting with his clients in China and India. Every week Harold uses a hundred dollars of gas and spends 10 hours stuck in traffic in order to talk to people who are in another country. Surely he could do his work from home. The question is: Why are we still commuting? Why not allow people like Harold to commute online rather than through our often-clogged transportation systems? If we did allow people to work from home, other economic benefits would follow. We would spend less on gas and more on leisure, education, and other consumer goods. Community restaurants and coffee shops would thrive. More importantly, there would be benefits to the environment with a decrease in gas consumption, especially in urban centres. Perhaps we are still commuting because corporations still associate productivity with physical presence and hours spent in the office. Clearly, though, corporations could also benefit from employees working at home. With staff working from home, corporate offices could be smaller and hence cheaper to run. Productivity per employee might also increase. Employees would be more able to work at times that might otherwise have been spent commuting. They could also tailor their work schedule to fit their family lives, which would improve their mental health and wellbeing. It seems that online commuting would have a positive impact on families, corporations, and our society as a whole. We might well wonder, then, why we still encounter traffic gridlock in almost every major city. Experts say there are four key difficulties with working from home. First, corporations fear offsite employees will be more easily distracted and work less. Second, many managers are concerned that they will not be able to manage staff when their staff are not present in the corporate workplace. A third issue is that the office is not simply a physical location. It is also a psychological space in which a team can develop a sharp, shared focus on the tasks at hand. People who work in the same space can think together and share ideas. Finally, the collective workspace helps staff to feel they belong to a community or culture. They will care more about their company’s product or service. So, will we always work in offices? Younger people increasingly ask to work from home. The younger generation has been raised in a socially networked world in which connections, culture, and creativity are no longer anchored in a geographical or physical space. Perhaps, as some in this generation are already saying, the office will become outdated.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "\"Benefits of connecting to work online include \" _____",
+          "options": [
+            "limiting the number of downtown residences.",
+            "shortening the time spent in meetings.",
+            "boosting expenditure on recreation.",
+            "reducing the costs of childcare."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Corporate productivity _____",
+          "options": [
+            "may not be influenced by online commuting.",
+            "will be harmed by employees' lack of social skills.",
+            "may be improved by staff working from home.",
+            "is not associated with employees’ commute times."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Corporations believe that attending a collective workplace _____",
+          "options": [
+            "is also important for part-time employees.",
+            "has no bearing on corporate profitability.",
+            "helps to maintain higher productivity.",
+            "increases the workload of the managerial staff."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Some managers worry that _____",
+          "options": [
+            "employees would bill for incomplete work.",
+            "their own commute would remain unchanged.",
+            "they could not manage complex tasks online.",
+            "they would struggle to supervise their staff."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "One advantage of the corporate workplace is that it _____",
+          "options": [
+            "helps young people make connections.",
+            "does not involve online social media distractions.",
+            "engenders a shared culture and work ethos.",
+            "provides important opportunities for promotion."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "Proponents of online workspaces claim that _____",
+          "options": [
+            "younger people cannot focus when working in offices.",
+            "social networking is not prevalent at work.",
+            "the young generation is moving away from city centers.",
+            "offices are likely to become obsolete in the future."
+          ],
+          "correct_index": 3
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Dear Jack, I have the most incredible news! Of course, it would be so much better if I could tell you in person, but since I’m near bursting with the excitement of it all, waiting until you get back from Chicago is simply out of the question. If you can believe it, I’ve been offered a promotion! To be honest I think I might still be in shock. I really didn’t think this day would ever come. Thankfully, I listened to you and all your wisdom, honey, when it came to sticking things out. I was convinced I’d be stuck in that cubicle writing boring memos for the rest of my life, but you assured me, if I just had patience, something great would come out of it all. Now, after five long years, something great has finally arrived; I’ve been promoted to Manager of International Accounts! Of course, I know what you’re probably thinking: the title doesn’t sound too glamorous, and it’s a long way off from my dream job as a travel writer. However, although I won’t be doing any writing in this position, I will be getting paid to travel all over the world—so at least the travel bug inside of me will be content. Also, there would be a significant salary increase with this position, meaning we would be able to afford that beautiful two-bedroom condo we’ve had our eye on. Imagine, soon we might actually be able to say we own a little piece of Toronto! I am, of course, getting ahead of myself and before I officially accept the position, there are some important things to consider. For one, as excited as I am about all the travel involved, it would mean delaying having children for another few years; something I’m not sure we want to do. Also, the workload will be pretty intense. In fact, I could see it being the case that although I’ll get to travel to beautiful places like Thailand, I won’t actually have the time to see any of them. Anyways, I’m anxious to hear what you think. If you have time after the conference today, write me back! Katy",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Katy, That is amazing! I knew that with a bit of time they’d see how lucky they are to have you as 7. a mother. an intern. a manager. a friend. It sounds like an incredible opportunity and with all the travelling",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "staying with friends in Toronto.",
+            "working temporarily in Chicago.",
+            "attending a conference in Toronto.",
+            "visiting his children in Chicago."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "at the same place for five years.",
+            "in international journalism.",
+            "in many different countries.",
+            "for several different employers."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "about an exciting job offer.",
+            "how well her interview went.",
+            "about a real estate opportunity.",
+            "how her new job is going."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "likes travelling to other countries.",
+            "doesn’t want to have children.",
+            "owns a condo in Toronto.",
+            "finds her current job interesting."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "will apply for.",
+            "currently holds.",
+            "only dreams of.",
+            "might accept."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Katy believes that Jack",
+          "options": [
+            "doesn’t want to travel with children.",
+            "has given her good advice in the past.",
+            "cannot afford to buy a condo.",
+            "should ask his boss for a raise."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "a mother.",
+            "an intern.",
+            "a manager.",
+            "a friend."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "be inspired to write about it.",
+            "overcome your fear of bugs.",
+            "have the chance to visit Thailand.",
+            "get used to flying in planes."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "you’ll want to experience",
+            "that should be bought",
+            "I’ll have to organize",
+            "we’ll want to think about"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "money",
+            "training",
+            "shifts",
+            "holidays"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "wife.",
+            "daughter.",
+            "mother.",
+            "friend."
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Obedience Classes Inquiry To: George Masters From: Michelle O’Brien Hello George, I am the owner of a one-year-old golden retriever, and I see you have many classes that 1. provide intensive training. encourage child participation. are offered all year round. focus on dog competitions. I want to give Nellie lots of training. However, she’s too gentle for 2. walking to heel. your extended courses. guard dog training. wilderness training. Also, Nellie’s already had obedience training elsewhere. Still, she’d actually learn from your Basic class since she is still mastering 3. basic rescue techniques. simple show skills. long sitting times. simple instructions. Ideally, I had hoped that Saturdays in January, Nellie could take obedience in the morning, followed immediately by Show Dogs in the afternoon, but I see that 4. this is possible only in April. the two class times conflict. the start dates are different. Basic is not offered at that time. I see, though, that in April I could sequence back-to-back classes in BasicObedience and Search and Rescue (which would be good exercise for both of us). Is it possible to 5. get to the afternoon class in time take the Sunday afternoon class get to your centre by 1PM switch to the morning Search and Rescue ? Cheers Michelle O’Brien",
+      "image_url": "https://www.celpiphub.com/storage/pack/4/B/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "provide intensive training.",
+            "encourage child participation.",
+            "are offered all year round.",
+            "focus on dog competitions."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "walking to heel.",
+            "your extended courses.",
+            "guard dog training.",
+            "wilderness training."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "basic rescue techniques.",
+            "simple show skills.",
+            "long sitting times.",
+            "simple instructions."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "this is possible only in April.",
+            "the two class times conflict.",
+            "the start dates are different.",
+            "Basic is not offered at that time."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "get to the afternoon class in time",
+            "take the Sunday afternoon class",
+            "get to your centre by 1PM",
+            "switch to the morning Search and Rescue"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "keep her safe.",
+            "be very well trained.",
+            "participate in shows.",
+            "be very friendly."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "figure out a schedule.",
+            "get course information.",
+            "learn more training techniques.",
+            "ask for a location change."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "It appears that the Canine Intelligence Centre",
+          "options": [
+            "organizes dog shows.",
+            "has one trainer.",
+            "is a part-time operation.",
+            "is fully licensed."
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A: As well as a complex road system for car owners, an important aspect of urban infrastructure is a cost-effective public transit system which is fast and easily available for use by the general public. In Canada, all cities and most major towns utilize a public transportation system. In most areas, networks of buses provide the main mode of public transportation. Although bus services are not as fast as private cars, they are able to carry many passengers and can operate on conventional roads with numerous stops that easily connect to other forms of transit, such as trains and ferries. These services are operated at either a provincial or municipal level; for example, public transit in Metro Vancouver is provided by Translink, whereas other areas of British Columbia are serviced by the provincial agency, BC Transit. B: In densely populated urban areas, the ability to move large numbers of people rapidly becomes even more important. Accordingly, most large cities provide rapid transit lines which facilitate the transport of people across greater distances and in less time than alternative transit systems. These systems, commonly referred to as metros or subways, use rail tracks and are separate from regular traffic. Citywide systems can be found in places such as Montreal (“Metro”), Calgary (“C-Train”), and Edmonton (“LRT”). In addition, some rapid transit systems, such as Vancouver’s Skytrain, span across the sprawling city limits and link to neighbouring municipalities. C: In addition to buses and rapid transit lines, some metropolises also offer other ecologically friendly and economical forms of public transit. These additions to the public transit system supplement the regular bus services and faster train services. For example, the public transit system in Toronto includes a unique system of streetcars or “trolleys” which run along tracks on public streets. These rail vehicles are lighter and shorter than conventional trains, and are classified as “light rail.” In Vancouver, the public transit network includes a “Seabus” (or passenger-only ferry) which provides public transportation across the Burrard Inlet. D: Well-developed public transportation systems have many benefits including efficient transportation for large populations, eco-friendly alternatives to private vehicles, and significant savings for transit users. A much-neglected truth is that the average Canadian driver spends approximately $9,500 per year, while the amount paid for monthly public transit passes in Canada comes to only $740 to $1550 annually. With this cost difference, Canadians who are willing to trade in their cars for public transportation stand to save thousands of dollars a year.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Some city transportation systems connect to nearby urban areas.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Some cities incorporate alternative types of transport into their transit infrastructure",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "New eco-friendly cars cost almost the same as taking public transit.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "A public transit system is a fundamental facility of Canadian cities.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Bus systems in major cities are upgraded every decade to meet commuters’ needs. The corre",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. Global warming has drastically reduced the extent of sea ice in the Canadian high Arctic, whose islands are now navigable in summer without ice-breaking equipment. Recently a Danish coal carrier vessel, the Aurora Borealis, navigated this route from Vancouver, Canada to Pori, Finland. “We’ve proven the Northwest Passage is open to the world as a viable transoceanic shipping route. It shaved four days, 2,000 kilometres, and $200,000 off the Panama Canal route, and its deeper waters let us carry 25% more cargo,” said company spokesman Marcus Lindstrom. Like its Scandinavian and Russian counterparts, the Canadian government considers its arctic passage a national territorial waterway. Deemed “historic internal waters,” the route falls unquestionably under Canadian jurisdiction, explains Northern Development Minister Bruce Anderson. Anderson applauds a new atlas produced by cartographer Adriana Chevrier and Inuit elders, showing Inuit land and sea ice routes dating back centuries and shoring up Canada’s claim to the Arctic archipelago by virtue of the legal principle of long-time use and occupancy. Modern commercial traffic helps, too. As international law professor Zachary Michaels said in a public lecture, “Valuable legal precedents are established every time a foreign vessel makes the crossing while complying with its legal obligation to register with and be monitored by the Canadian Coast Guard.” Beyond that, annual prime ministerial visits and Canadian Forces exercises in the region bolster Canada’s claim. However, Canadian arctic sovereignty is recognized by neither the EU nor the US, the latter due to Republican-backed non-ratification of UNCLOS (the UN Convention on the Law of the Sea). The US considers the Northwest Passage an international waterway, balking at its northern neighbour’s registration and monitoring requirements and once allegedly steering a nuclear-powered submarine through the route without permission. “Recognition of Canadian arctic sovereignty would be detrimental to our economic interests,” said Republican senator Morris Homeniuk, who points out that Canada still owns no reliable modern patrol vessels, often depending on the US Talisman to escort its ageing Canadian icebreaker to safety. “This is not what sovereignty looks like,” says Homeniuk.",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "The Aurora Borealis serves as evidence of the",
+          "options": [
+            "advantage of the Panama Canal over the Northwest Passage.",
+            "beneficial effect of global warming on one industry sector.",
+            "defiance of Canadian shipping laws by a foreign vessel.",
+            "need for military reinforcements in the Canadian Arctic."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "The best title for Michaels’ lecture would be “Arctic Sovereignty",
+          "options": [
+            "A Historical Passage.”",
+            "Maybe This Time: The Impacts of Climate Change.”",
+            "The American Dream.”",
+            "Use It or Lose It.”"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Homeniuk’s opinion rests on his country’s",
+          "options": [
+            "economic strength.",
+            "historical precedents.",
+            "nuclear capability.",
+            "cartographic superiority."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "The controversy will probably be resolved if",
+          "options": [
+            "ageing Canadian icebreakers are retired.",
+            "American senators ratify the convention.",
+            "evidence of use and occupancy is uncovered.",
+            "present polar icecap melting rates continue."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Coast Guard.",
+            "Aurora Borealis.",
+            "Northwest Passage.",
+            "US Talisman."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "bait.",
+            "flags.",
+            "shields.",
+            "weapons."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "the US.",
+            "Denmark.",
+            "the EU.",
+            "Panama."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "historical mapping",
+            "escorted icebreakers",
+            "nuclear submarines",
+            "year-round access"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "health and safety",
+            "legal and military",
+            "moral and ethical",
+            "culture and preservation"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "operation of ice-breaking equipment",
+            "fuel alternatives for northern communities",
+            "negotiation with the US government",
+            "conservation of endangered waterways"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You have borrowed money from your bank. You agreed to repay a fixed amount every month. However, it will be difficult to pay any money back this month.\n\nWrite an email to the bank in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "State the amount of money you borrowed and the repayment schedule.",
+        "Explain why you borrowed the money.",
+        "Explain the reason you cannot pay any money this month and why you will be able to pay next month."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Bank"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Your company has extra money to spend on office upgrades. Your boss wants to build 5 additional parking spaces for the employees. One of your co-workers, though, suggests building 30 bike stands to promote a healthy lifestyle instead. The company asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would prefer to have more parking spaces. I would prefer to have more bike stands. Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "A friend is going to an office party at her new job. Advise her about ways to start conversations with people she doesn’t know."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you did something and then had to do it again. Maybe you can talk about something involving work, a relationship, or a personal hobby. What happened the first time, why did you have to do it again, and what happened differently the second time?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 4 Test B] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
+      "image_url": "https://www.celpiphub.com/storage/pack/4/B/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 4 Test B] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/4/B/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You have known your close friend Lissa since childhood. She is getting married and has invited you to her wedding. Unfortunately, her wedding is right before two of your most difficult final exams. Choose ONE: EITHER Explain to your friend why you cannot be at her wedding. OR Explain to your professors why you would like to reschedule your exams."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think the government should remove public artworks if some people think they are offensive? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You ordered a couch from an online furniture store, but when it was delivered, you found problems with it. You decide to call the furniture store. Describe in detail what the problems are, and how you would like to resolve the situation.",
+      "image_url": "https://www.celpiphub.com/storage/pack/4/B/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

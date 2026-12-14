@@ -1,0 +1,1237 @@
+{
+  "slug": "set-01-a",
+  "set_number": 1,
+  "variant": "A",
+  "title": "CELPIP Mock — Set 1 • Test A",
+  "source_title": "CELPIP Golden — Set 1 Test A",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Stop Step Kids Playground",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: This is the last stop. Watch your step on the way out, ma’am. WOMAN: Thanks, driver! Do you happen to know where the little kids’ playground is? I know it’s in the park somewhere. Too bad I forgot my smartphone. MAN: There are a few playgrounds here . . . Do you mean the one next to the water fountain? WOMAN: No, the one I’m thinking of is just beside a petting zoo. You know, where there’s goats and rabbits? MAN: Hm . . . yeah I know there’s a petting zoo, but I don’t know where it is exactly. Anyway, I’m pretty sure there’s a children’s playground over there, past the restaurant. Maybe you could take a look over that way? WOMAN: Okay, great. Sounds good, thanks very much.",
+          "image_url": "https://www.celpiphub.com/storage/pack/1/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_2.mp3",
+          "transcript": "WOMAN: Oh, it’s you again. What a coincidence. Are you finished work for the day? MAN: No, I wish! I’ve got a half hour break before my next trip, so I thought I’d get out of the bus and get some fresh air. My directions didn’t help, eh? Are you lost? WOMAN: Yes! I’ve been looking but I don’t see any signs or maps posted. MAN: Tell you what. I’ll look up the map on my smartphone. [Pause] Yikes. You’re nowhere near the playground. It’s way on the other side of the park. WOMAN: Oh, no! I have to meet someone there really soon. MAN: Yeah, looks like quite a hike . . . If you walk, you’ll be late. But it says here that a free shuttle bus goes there every 5 minutes. That must be it over there, see? WOMAN: Do you mean that green bus? MAN: That big one? No, that’s a tour bus. The shuttle bus would be the little red one.",
+          "image_url": "https://www.celpiphub.com/storage/pack/1/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_3.mp3",
+          "transcript": "MAN: You’re back! What happened? I thought you were catching the shuttle bus! WOMAN: I tried to, but it was broken down and out of service. There were lots of angry people, I can tell you. MAN: I’m glad you aren’t one of them! Hop on, then . . . you’ve got the bus all to yourself. I’m leaving now. I’ll drop you off at the north gate. WOMAN: Is that near the playground? MAN: Yup. I checked because I don’t want to give bad directions again. Sorry about that! WOMAN: So where should I go when I get off the bus? MAN: Okay, here’s the deal. The north gate is right outside the petting zoo. Walk straight through the petting zoo and you’ll see the playground right behind it. You’ll be there in 5 minutes. WOMAN: So I won’t be late after all.",
+          "image_url": "https://www.celpiphub.com/storage/pack/1/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: This is the last stop. Watch your step on the way out, ma’am. WOMAN: Thanks, driver! Do you happen to know where the little kids’ playground is? I know it’s in the park somewhere. Too bad I forgot my smartphone. MAN: There are a few playgrounds here . . . Do you mean the one next to the water fountain? WOMAN: No, the one I’m thinking of is just beside a petting zoo. You know, where there’s goats and rabbits? MAN: Hm . . . yeah I know there’s a petting zoo, but I don’t know where it is exactly. Anyway, I’m pretty sure there’s a children’s playground over there, past the restaurant. Maybe you could take a look over that way? WOMAN: Okay, great. Sounds good, thanks very much.\n\n[Section 2]\nWOMAN: Oh, it’s you again. What a coincidence. Are you finished work for the day? MAN: No, I wish! I’ve got a half hour break before my next trip, so I thought I’d get out of the bus and get some fresh air. My directions didn’t help, eh? Are you lost? WOMAN: Yes! I’ve been looking but I don’t see any signs or maps posted. MAN: Tell you what. I’ll look up the map on my smartphone. [Pause] Yikes. You’re nowhere near the playground. It’s way on the other side of the park. WOMAN: Oh, no! I have to meet someone there really soon. MAN: Yeah, looks like quite a hike . . . If you walk, you’ll be late. But it says here that a free shuttle bus goes there every 5 minutes. That must be it over there, see? WOMAN: Do you mean that green bus? MAN: That big one? No, that’s a tour bus. The shuttle bus would be the little red one.\n\n[Section 3]\nMAN: You’re back! What happened? I thought you were catching the shuttle bus! WOMAN: I tried to, but it was broken down and out of service. There were lots of angry people, I can tell you. MAN: I’m glad you aren’t one of them! Hop on, then . . . you’ve got the bus all to yourself. I’m leaving now. I’ll drop you off at the north gate. WOMAN: Is that near the playground? MAN: Yup. I checked because I don’t want to give bad directions again. Sorry about that! WOMAN: So where should I go when I get off the bus? MAN: Okay, here’s the deal. The north gate is right outside the petting zoo. Walk straight through the petting zoo and you’ll see the playground right behind it. You’ll be there in 5 minutes. WOMAN: So I won’t be late after all.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/1/A/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/1/A/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/1/A/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/1/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "What is the woman eventually hoping to find?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "He isn’t interested.",
+            "He makes a guess.",
+            "He refuses to help.",
+            "He shows the way."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What best describes the driver’s response?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "ask another passenger",
+            "use her smartphone",
+            "look for the restaurant",
+            "go to the water fountain"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What will the woman probably do next?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "He was taking a walk in the park.",
+            "She was going back to his bus.",
+            "They were both lost in the park.",
+            "They were both looking at a sign."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "How did the woman meet the man again?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "She was looking for her smartphone.",
+            "She walked to the far side of the park.",
+            "He helped her by using a smartphone.",
+            "He spent his break walking with her."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "Which statement is true?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "Follow posted maps and signs.",
+            "Take the green bus in 5 minutes.",
+            "Walk to the far side of the park.",
+            "Get on the little red shuttle bus."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "How should the woman get to the playground?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "because she does not seem angry",
+            "because she didn’t take the red bus",
+            "because his other riders aren’t upset",
+            "because his bus hasn’t broken down"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Why does the bus driver tell the woman he is glad?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "No, she’ll just get another bus home.",
+            "No, she’ll just visit the petting zoo.",
+            "Yes, and she’ll arrive there on time.",
+            "Yes, but she'll arrive there a bit late."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "Will the woman go to the playground?",
+          "segment_index": 2,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Co-workers Having Challenges Finishing",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_4.mp3",
+          "transcript": "You will hear a conversation. The conversation is between two co-workers. The woman is having some challenges finishing a project. MAN: You don’t look so good, Anne. You look pale. Is everything all right with you? WOMAN: I’m OK. I just haven’t slept much lately and I guess it’s starting to show. I’ve been working on a couple of projects and the work is taking much longer than I thought it would. I’ve been up most nights writing the reports that are due the next week. MAN: You should get some more sleep. Why don’t you finish the reports after work, before you go home for the day? WOMAN: I can’t. I have to pick up my son at the daycare right after work, and when I get home I have to fix dinner and watch my son until he falls asleep around 10. MAN: That’s such a late bedtime! WOMAN: I know. He’s 5 months old, and we are still struggling with bedtime. MAN: Can your husband help you? WOMAN: He helps around the house a lot, he takes care of the cleaning, the laundry and cooks breakfast after work every day, but I’m on my own with the bedtime routine unfortunately. MAN: Breakfast after work? WOMAN: Yes! He works the night shift. He gets home around 6:30 in the morning and he cooks us breakfast before he goes to bed. MAN: Sounds like a very stressful situation. Can you ask for an extension on the project? WOMAN: It is pretty stressful, but I can’t really ask for an extension. I’m being considered for a promotion and I’m afraid that if I ask for one, my boss might think I’m not competent to take on more responsibilities. I don’t want to risk my chances, and if I get the promotion my husband will be able to work day shifts again, which would be more convenient for our family. MAN: Is there anything I can do to help you? WOMAN: Not really, but thanks for the offer. My husband is taking Friday off, and my mom is picking up my son for the weekend so I can finish the reports and hopefully get some sleep."
+        }
+      ],
+      "transcript": "You will hear a conversation. The conversation is between two co-workers. The woman is having some challenges finishing a project. MAN: You don’t look so good, Anne. You look pale. Is everything all right with you? WOMAN: I’m OK. I just haven’t slept much lately and I guess it’s starting to show. I’ve been working on a couple of projects and the work is taking much longer than I thought it would. I’ve been up most nights writing the reports that are due the next week. MAN: You should get some more sleep. Why don’t you finish the reports after work, before you go home for the day? WOMAN: I can’t. I have to pick up my son at the daycare right after work, and when I get home I have to fix dinner and watch my son until he falls asleep around 10. MAN: That’s such a late bedtime! WOMAN: I know. He’s 5 months old, and we are still struggling with bedtime. MAN: Can your husband help you? WOMAN: He helps around the house a lot, he takes care of the cleaning, the laundry and cooks breakfast after work every day, but I’m on my own with the bedtime routine unfortunately. MAN: Breakfast after work? WOMAN: Yes! He works the night shift. He gets home around 6:30 in the morning and he cooks us breakfast before he goes to bed. MAN: Sounds like a very stressful situation. Can you ask for an extension on the project? WOMAN: It is pretty stressful, but I can’t really ask for an extension. I’m being considered for a promotion and I’m afraid that if I ask for one, my boss might think I’m not competent to take on more responsibilities. I don’t want to risk my chances, and if I get the promotion my husband will be able to work day shifts again, which would be more convenient for our family. MAN: Is there anything I can do to help you? WOMAN: Not really, but thanks for the offer. My husband is taking Friday off, and my mom is picking up my son for the weekend so I can finish the reports and hopefully get some sleep.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "because the woman looked angry",
+            "because the woman looked unwell",
+            "because the woman looked sad",
+            "because the woman didn’t finish her work"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Why was the man concerned?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "He suggested that the woman stay after work hours.",
+            "He suggested that the woman ask her husband for help.",
+            "He suggested that the woman take her work home.",
+            "He suggested that the woman ask her boss for help."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What did the man suggest?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "because her son doesn’t sleep at night",
+            "because she has to do too much housework",
+            "because her husband doesn’t help her",
+            "because she has to meet a deadline"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why hasn’t the woman slept lately?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "because her boss doesn’t like her",
+            "because she’s not competent",
+            "because she’s hoping to get a promotion",
+            "because she already asked for one"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why can’t the woman ask for an extension?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "He’s taking the son away for the weekend.",
+            "He’s bringing the son to daycare on the weekend.",
+            "He’s working during the day too.",
+            "He’s taking a day off work to look after their son."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What is her husband doing to help her finish the reports?",
+          "segment_index": 0,
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Interviewing Perfectionism Workplace Burns",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_5.mp3",
+          "transcript": "You will hear a conversation. A man is interviewing a woman about perfectionism in the workplace. MAN: Thanks Dr. Burns for speaking to us about perfectionism in the workplace. To get us started, perfection is typically seen as a positive thing. I mean, to be perfect is to make something the best it can be. However, do you think perfectionism is always positive? WOMAN: Well, not always. Although perfectionism is generally associated with success, it can also be very negative. MAN: Can you explain more about that? WOMAN: Our study has found that perfectionists tend to spend much more time on a task than non-perfectionists. MAN: Isn’t the quality of the work better, the longer you spend on a task? WOMAN: Not necessarily. Because perfectionists have such a high standard, they devote too much attention to details. In our study it was common for perfectionists to run out of time and fail to complete their tasks. We also found that perfectionists had difficulties sharing work. Perfectionists tended to do all the work by themselves. MAN: Did that create problems in the workplace? WOMAN: Most definitely. First, we found that perfectionists are having trouble staying employed in large companies. They are seen as less cooperative and less capable. Second, we found that perfectionists feel more socially isolated. This leads me to our third main finding: those who strive for perfection in the workplace are more prone to severe anxiety and even depression. MAN: Is it fair to say that perfectionism causes stress and may even cause depression? WOMAN: No, it’s not a direct cause. We believe time management is the key to this puzzle. Our participants’ anxiety and feelings of depression were often associated with fear of not having enough time to finish the task. MAN: So, if they managed their time better, anxiety and depression could subside? WOMAN: We believe so, and that’s the focus of our next research project. MAN: That is fascinating. Until then, any advice for perfectionists? WOMAN: I’d say to start with a careful and realistic plan, prioritize what is needed to bring a project to completion and not spend too much time on details. I’d also suggest that they try to work in groups, and discuss their difficulties with other people."
+        }
+      ],
+      "transcript": "You will hear a conversation. A man is interviewing a woman about perfectionism in the workplace. MAN: Thanks Dr. Burns for speaking to us about perfectionism in the workplace. To get us started, perfection is typically seen as a positive thing. I mean, to be perfect is to make something the best it can be. However, do you think perfectionism is always positive? WOMAN: Well, not always. Although perfectionism is generally associated with success, it can also be very negative. MAN: Can you explain more about that? WOMAN: Our study has found that perfectionists tend to spend much more time on a task than non-perfectionists. MAN: Isn’t the quality of the work better, the longer you spend on a task? WOMAN: Not necessarily. Because perfectionists have such a high standard, they devote too much attention to details. In our study it was common for perfectionists to run out of time and fail to complete their tasks. We also found that perfectionists had difficulties sharing work. Perfectionists tended to do all the work by themselves. MAN: Did that create problems in the workplace? WOMAN: Most definitely. First, we found that perfectionists are having trouble staying employed in large companies. They are seen as less cooperative and less capable. Second, we found that perfectionists feel more socially isolated. This leads me to our third main finding: those who strive for perfection in the workplace are more prone to severe anxiety and even depression. MAN: Is it fair to say that perfectionism causes stress and may even cause depression? WOMAN: No, it’s not a direct cause. We believe time management is the key to this puzzle. Our participants’ anxiety and feelings of depression were often associated with fear of not having enough time to finish the task. MAN: So, if they managed their time better, anxiety and depression could subside? WOMAN: We believe so, and that’s the focus of our next research project. MAN: That is fascinating. Until then, any advice for perfectionists? WOMAN: I’d say to start with a careful and realistic plan, prioritize what is needed to bring a project to completion and not spend too much time on details. I’d also suggest that they try to work in groups, and discuss their difficulties with other people.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "She is a business manager.",
+            "She is a family doctor.",
+            "She is a researcher.",
+            "She is a journalist."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "What is the woman’s occupation?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "They are always persevering and successful.",
+            "Their work is better because of their high standards.",
+            "They are productive in group environments.",
+            "They often fail to complete tasks at work."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What does the woman say about perfectionists in her study?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "affect job stability and social life",
+            "help people with depression",
+            "help with making friendships",
+            "reduce people’s anxiety"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "According to the woman, what can perfectionism in the workplace do?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "because of the stressful workplace",
+            "because they have insufficient friendships",
+            "because they have poor time management",
+            "because they have incompetent workmates"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why do perfectionists feel anxious?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "time management skills and lowering anxiety",
+            "the role of social isolation on anxiety",
+            "the importance of friendships on anxiety",
+            "the role of incompetence on depression"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "What is the focus of the woman’s next project?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Scientists Bionic Vision Australia",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_6.mp3",
+      "transcript": "You will hear a news item about a unique medical procedure. Scientists from Bionic Vision Australia reported that they were successful at implanting the world’s first artificial eye. This eye is a very small computerized device that allows patients who lost their eyesight to have some vision. Dianne Ashworth, who lost her sight 10 years ago, was the first of three patients to receive the device. Dr. Allen states Dianne’s early results are very promising and expects two more patients will receive the eye by the end of this year. Meanwhile, Dianne Ashworth spoke to reporters about the moment when scientists turned the device on. She described it as an amazing experience, and told reporters she hoped that two other patients will have similar results. Dianne has not regained her full sight yet. She is only able to see shapes, such as the outlines of objects, and to detect movement. According to Dr. Allen, who installed the device, the present device is just a prototype. The prototype will be switched for a much better and clearer artificial eye in three more years.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The news item is about _____",
+          "options": [
+            "an Australian doctor.",
+            "a medical breakthrough.",
+            "an eye disease.",
+            "a computer program."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Before the surgery, Dianne was unable _____",
+          "options": [
+            "to see with either eye.",
+            "to see with one eye.",
+            "to see colour.",
+            "to see black and white."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "With the prototype, Dianne won’t be able to _____",
+          "options": [
+            "see details.",
+            "see movement.",
+            "see shapes.",
+            "see outlines."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "Dianne’s prototype will soon be _____",
+          "options": [
+            "activated.",
+            "re-installed.",
+            "monitored.",
+            "replaced."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The two other patients _____",
+          "options": [
+            "are doing well with their prototypes.",
+            "have not yet received their prototypes.",
+            "cannot afford their prototypes.",
+            "didn’t adapt to the prototypes."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Twenty-four Groups Full House",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/1/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "You will watch a discussion between three people at a cafe. They all belong to a conversation club where some members are improving their English and some are improving their French. MAN 1: Well, that was a good session, eh? All twenty-four members present, eight conversation groups of three—a full house. How did it go for you, Diane? WOMAN: Our group spoke French for more than half the time. 40 minutes of French and 20 minutes of English. But, hey, I’m not complaining! I need all the French I can get. MAN 1: Hey, your French is just as good as mine. Keep practising. A few more weeks and you’ll sound like Nicolas here. MAN 2: And remember, it’s even harder for the allophones here. They’re learning a third language! WOMAN: Allophones? MAN 2: They’re people whose first language isn’t English or French. Like . . . Marta. She’s an allophone. She grew up speaking Ukrainian, then she learned English, and now she’s trying to pick up French. WOMAN: Marta was in my group! She’s amazing! Her French is way better than mine. She said her friend wants to join. MAN 1: Well, that makes six new members who want to join, and they’re all allophones! The problem is . . . we can’t ask people to start bringing their own chairs. Maybe we need to look at a bigger restaurant MAN 2: I think we should just limit the membership to twenty-four. It . . . Can’t we start a waitlist? There’s enough turnover. Colleen and Liam are going back to Germany next week. WOMAN: The thing is, if you put prospective members on a waitlist, they might just join a different club. I know from working at the community centre, waitlists are unreliable. You can have six people on a waitlist, but when you call them, none of them are interested anymore. So, when people ask to join, we should let them in right away. How about meeting at a second location on different nights? MAN 2: Well, if all the new members are allophones, maybe we should change the format. Right now, each conversation group has one native English speaker, one native French speaker, and one allophone. But maybe in the new location, it should just be for allophones. MAN 1: No, we need to mix them in with native speakers like we’re doing now. The allophones kind of . . . inspire the others by their example, and they’re great translators. For the next little while, we’ll just have some groups with three and some groups with four until we get more native speakers in. We’ll need to find a second location for a meet-up on alternate nights. Some people can meet on Tuesdays and Saturdays. The new group could meet Wednesdays and Sundays.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What is the main topic being discussed? _____",
+          "options": [
+            "what to learn",
+            "where to meet",
+            "whether to grow",
+            "whom to invite"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "In the discussion, what were the three speakers mainly doing? _____",
+          "options": [
+            "considering their options",
+            "disputing a decision",
+            "estimating their numbers",
+            "sharing encouragement"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Which saying would the man in the sweater probably agree with? _____",
+          "options": [
+            "Hold hands and stick together.",
+            "Small is beautiful; less is more.",
+            "The more, the merrier; bigger is better.",
+            "Two’s company; three’s a crowd."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "What best describes the woman’s attitude to Marta? _____",
+          "options": [
+            "admiration",
+            "envy",
+            "gratitude",
+            "scorn"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "Who must be the best speaker of French? _____",
+          "options": [
+            "The woman in the video",
+            "The man wearing short sleeves",
+            "The woman they talked about",
+            "The man wearing a sweater"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "What is definitely true of the club’s allophones? _____",
+          "options": [
+            "They are all trying to improve their French.",
+            "They do not like serving as translators.",
+            "They lose interest while on waitlists.",
+            "They outnumber the other two groups."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What do the woman and the man in the sweater disagree on? _____",
+          "options": [
+            "allophone skill levels",
+            "Colleen and Liam",
+            "keeping waitlists",
+            "Marta’s first language"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What does the man wearing short sleeves agree to do? _____",
+          "options": [
+            "form a separate club for allophones",
+            "move the whole group to a bigger restaurant",
+            "organize everyone into groups of four",
+            "start additional meetups at a second location"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Carter Represents Project Called",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/1/A/listening/CE_main_best_7.mp3",
+      "transcript": "You will hear a report about a controversial bill being proposed to reduce jail time for prisoners A new bill proposed by Paul Carter from the New Democratic Party is bound to stir a great deal of controversy. Mr. Carter, who represents a project called Reading for Freedom, proposes a novel way to approach jail terms: some prisoners would be able to shorten their sentences by up to 36 days a year—by reading books. Inmates in provincial prisons in Ontario would receive 3 days off their sentence for each book they finish reading. They could choose from a selection of 12 works of literature, philosophy, science, and classics, such as Shakespeare and Tolstoy. But reading alone would not be sufficient. In order to demonstrate that prisoners have read and comprehended each work, they would be required to write an essay that must make use of paragraphs, proper grammar and spelling. Prisoners’ access to the program would depend on the type of crime they committed and also prisoners’ behavioural record after incarceration. The key purpose of the project is to reduce conflict among prisoners and encourage personal development. Though innovative, the project has already met strong opposition from politicians, law enforcers and the general public. Many wonder how reading novels can genuinely prepare prisoners for real-life after being reintroduced in society. They asked how reading Shakespeare could help the prisoners find jobs after prison. Finally some, like Evelyn Brech, a political science student at University of Toronto, questioned how fair the system would be for those who are already disadvantaged. People who did not have access to proper education in the first place, or are not fluent in the English language, would not be able to read these books. This would be unfair for many Aboriginals and immigrants. According to Evelyn, the program does not give equal opportunities to everyone and could further victimize the ones whom the system has already failed. Chris Kendhi, who directs the library system at penitentiaries in Ontario, is more optimistic about the project and says the main strength of the program is that it can change the prisoners’ viewpoint. He says an inmate can leave prison more bitter and knowledgeable about crime, or enlightened by the world and the meaning of life. He adds that in his 20 years of experience working in prison libraries, he has seen books absolutely change people’s lives and he truly believes this program will do just that. The first reading of the provincial legislature is scheduled for Thursday and the debate will continue in the weeks to come when representatives from the general public and different branches of government are consulted. If the bill passes, it will come into force as early as next year across the province.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "This is a story about a _____",
+          "options": [
+            "law that forces prisoners to read books.",
+            "proposed law to reduce some prisoners’ sentences.",
+            "man who spent 36 days reading books in prison.",
+            "project that teaches prisoners to read and write."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Prisoners’ access to the program would depend on their _____",
+          "options": [
+            "frequency at the prison’s library.",
+            "crime and behaviour in jail.",
+            "knowledge of grammar and spelling.",
+            "previous reading level."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "The purpose of the project is to _____",
+          "options": [
+            "diminish conflict and promote personal growth.",
+            "teach prisoners to read and write better.",
+            "increase prisoners’ level of education.",
+            "help prisoners to find jobs when they leave."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Critics argue that the project _____",
+          "options": [
+            "should focus more on recent literature.",
+            "penalizes those with poor English language skills.",
+            "creates conflict between the educated and uneducated.",
+            "only helps prisoners find jobs if they’ve read Shakespeare."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Chris Kendhi, who’s worked in prison libraries for 20 years, believes the project _____",
+          "options": [
+            "will fail because prisoners are bitter.",
+            "will help prisoners earn more money.",
+            "will transform some prisoners’ lives.",
+            "will make prison administrators optimistic."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "If the bill becomes law, it will _____",
+          "options": [
+            "apply to the whole province.",
+            "apply to the whole country.",
+            "be debated by the general public.",
+            "be discussed by government branches."
+          ],
+          "correct_index": 0
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Hi Mea, I’m sorry for taking so long to reply to your email. As you know, I’ve been very busy this summer with Marco’s university graduation and my family’s visit from Chile. The graduation ceremony was great! Too bad you guys couldn’t make it, but we understand it’s a bit of a drive from Calgary. You were truly missed. My Mum remembers you well from when we were kids. After the celebrations, we took the family sightseeing here in Vancouver. They loved it! They left yesterday for Victoria, and will catch a plane back home from there in three days. Just when we thought things would slow down, Marco broke the news that he had accepted a job offer in Tokyo. He leaves at the end of the month! He was invited to work at a top engineering firm that specializes in rebuilding cities after large disasters. Needless to say Marco is very excited about it. The firm has been really active in the reconstruction efforts following the 2011 earthquake in Japan, and it’s a great first step into his career, not to mention the opportunity to experience a new culture, and learn a new language. He’s a little apprehensive about communicating in Japanese but the firm has a translator and a tutor to help him. Marco is over the moon, but Jack and I are having a tougher time with it. We think he’s so young to be so far away, but we know it’s for the best. Just the other day Jack and I were talking about that trip all of us took to Disneyland when the kids were little, do you remember that? It’s been 20 years! Time flies, doesn’t it? Well, get prepared, Cindy is next! In any event, we are planning a farewell party for friends next weekend, and Marco cannot imagine not having you, Jason and Cindy there. The party will be at his apartment. He really does not want to leave without saying goodbye to you all. We hope you can make it, after all we haven’t seen you since last Christmas. Let me know so I can get the rooms ready. We’ll be in touch, Love, Maria",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Hi Maria, This is such wonderful news! Count us in, we would hate to miss 7. the leaving party. the graduation. the trip. the flight. We’ll leave 8. Vancouver Victoria Chile Calgary at 6 am Saturday morning. We’ll be there by early afternoon. That way if you need any help setting up the 9. trip, party, mov",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "in Chile.",
+            "in Calgary.",
+            "in Vancouver.",
+            "in Victoria."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "graduate from university.",
+            "visit his family in Japan.",
+            "start a new job.",
+            "visit Mea and her family."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "unsure about the job.",
+            "happy about leaving his parents.",
+            "nervous about speaking Japanese.",
+            "sad about moving to Japan."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "not supportive of his inexperience.",
+            "doing little for Marco’s adaptation.",
+            "specialists in town reconstruction.",
+            "inexperienced with disasters."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Marco being in an earthquake.",
+            "Marco not speaking the language.",
+            "never seeing Marco again.",
+            "Marco’s lack of life experience."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Mea and Maria",
+          "options": [
+            "are neighbours.",
+            "are cousins.",
+            "are co-workers.",
+            "are old friends."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "the leaving party.",
+            "the graduation.",
+            "the trip.",
+            "the flight."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Blank #8 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "Vancouver",
+            "Victoria",
+            "Chile",
+            "Calgary"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "trip,",
+            "party,",
+            "move,",
+            "graduation,"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "he can’t use that now.",
+            "it’s too big for the apartment.",
+            "it’s too expensive for us.",
+            "he would prefer a bed."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "graduation ceremony?",
+            "Vancouver apartment?",
+            "move to Tokyo?",
+            "visit to Disneyland?"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Seattle conference presentation To: Janice Wong From: Peter Kull Hi Janice, You will find attached our presentation file. It’s ready! I’ve also done some research on travel. Remember, the conference is a week away and we haven’t decided how to get there yet. Here are our options. Buses are the 1. most desirable most flexible least comfortable least effective because the fleet is old and there are no stopovers. The train seems more relaxed and we have plenty of time to get some work done if needed. It 2. is priced lower costs more is less convenient seems slower than I had expected, especially when compared to airfares. Plus, the 3. airport station parking lot stop is far from the hotel. Flying would save us time, and the airport is close to the hotel and the university in case we want to visit Dr. Kitayama. Lastly, I really wouldn’t mind 4. cabbing. flying. driving. taking the bus. My car is economical and would give us flexibility to 5. commute. go sightseeing. go to the conference. go to the hotel. After all, we have both worked so hard on this project! Best, Peter",
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "most desirable",
+            "most flexible",
+            "least comfortable",
+            "least effective"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "is priced lower",
+            "costs more",
+            "is less convenient",
+            "seems slower"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "airport",
+            "station",
+            "parking lot",
+            "stop"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "cabbing.",
+            "flying.",
+            "driving.",
+            "taking the bus."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "commute.",
+            "go sightseeing.",
+            "go to the conference.",
+            "go to the hotel."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "work together.",
+            "are friends.",
+            "are neighbours.",
+            "live together."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "to attend a business meeting.",
+            "to visit a tourist attraction.",
+            "to speak at a conference.",
+            "to visit a doctor."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "Peter seems",
+          "options": [
+            "sympathetic.",
+            "apathetic.",
+            "cooperative.",
+            "unhelpful."
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. The narwhal is an endangered type of whale found in the frigid waters of the Arctic, extending from Canada through the Norwegian waters to Russia. Narwhal means \"corpse whale,\" and it has earned its name because of its mottled dark grey colour. Narwhals are regularly harvested for meat and ivory in northern Canada and Greenland. Narwhals share physical characteristics with Beluga whales, having similar shape and size. Both species lack dorsal fins, have short beaks, rounded heads and a thick layer of blubber to adapt to glacial conditions.\n\nB. The narwhals’ distinctive characteristic lies in the presence of a long 2.5 meter spiralling tusk that protrudes from the males’ foreheads, resembling a unicorn. The horn-like formation, however, is a long left tooth. The right tooth remains embedded in the skull and measures roughly 30 centimeters. Female tusks have a more regularly defined morphology. They are much shorter, straighter, and do not collect as much algae on the surface, thus appearing whiter.\n\nC. For hundreds of years the purpose of the tusk on the \"unicorn whale\" has puzzled scientists and local aboriginal elders alike. A northern aboriginal legend explains the narwhal’s tusk was created when a woman shooting with a harpoon rope was dragged into the ocean after the harpoon had struck a large narwhal whale. She then was transformed into a narwhal herself, and her hair, which was long and twisted, became the characteristic of the spiral tusk. In academic circles, the tusk remains an evolutionary mystery that defies many of the known principles of mammalian teeth. Preliminary studies suggest the tusk enables whales to determine salinity levels and allows them to detect food in their environment.\n\nD. Narwhal behaviour also intrigues researchers. Males frequently engage in episodes of rubbing their tusks together, or tusking, for as-yet unknown reasons. The same behaviour is not observed in the female counterparts or between females and males. Some studies theorize about the possibility of these being mating behaviours aimed at displaying genetic superiority. Support for such a theory, however, has proved scarce since unlike other mammalian species the behaviour is not aggressive. Narwhals are a migratory species. In an attempt to learn about their migration patterns and social behavior, their populations are being observed and recorded through satellite tracking conducted by scientists in Canada and Greenland.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "There are physical differences between Narwhal males and females.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Narwhals are also referred to as death-like.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "There are aspects of narwhals’ anatomy that remain unexplained.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Narwhals present puzzling social interactions.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Narwhal whales are connected to Canadian aboriginal folklore.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "There is a sound understanding of narwhals’ mating behaviour.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Different countries are documenting narwhal behaviour patterns.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "The narwhal population is in jeopardy.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Narwhals’ physical characteristic",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. Visitors walking through Carleton High School are often surprised when they pass Bradley Gordon’s French class and see students riding on exercise bikes and sitting on yoga balls. Is it a French class, or is it a gym class? Well, it’s a bit of both! Two major concerns in education are childhood obesity and ADHD, or Attention Deficit Hyperactivity Disorder, a disorder that results in restlessness, hyperactivity, and impulsivity. With high rates of obesity and also students struggling with ADHD in classes across the country, Mr. Gordon came up with an innovative intervention to address both. He decided to infuse academic studies with physical activity in his own classroom. The idea came to Gordon after a personal experience in university while working on his bachelor’s degree. I didn’t have time to schedule a separate slot for exercise, and my health deteriorated rapidly,\" said Gordon. \"After feeling sick and fatigued for months, I decided to couple my studying with my workouts. To my surprise it proved incredibly helpful. My grades started improving and so did my overall fitness and health.\" Gordon implemented the approach with his students to great effect last year. Despite the students’ excitement and academic improvement, he met resistance from the school’s principal, Dawn Epstein, who was not convinced that academics and physical exercise should be amalgamated. Although exercise is certainly important, I didn’t think it had any place in academics. I assumed exercise would exacerbate ADHD, Epstein asserted. It turns out Ms. Epstein’s reaction is a common misconception. As Dr. John Ratney, psychiatry professor at Harvard Medical School, explains: Exercise turns the attention system on, and helps with working memory, prioritizing and sustaining attention. Sustained physical exertion causes kids to be less impulsive and more prone to learn. That’s precisely what Mr. Gordon found a year into the intervention. My students’ endurance, both physical and mental, has improved. They are fit, and eager to learn. Even students diagnosed with ADHD have displayed less physical agitation, which has helped them to learn better. So, when you walk by Mr. Gordon’s class and see bikes spinning, know that minds are at work.",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "This article is about",
+          "options": [
+            "a conventional high school teacher with an unconventional idea.",
+            "an ADHD expert teacher in Carleton High School.",
+            "a partnership between a gym and a French teacher.",
+            "a program introduced by Carleton High School’s principal."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Mr. Gordon’s intervention",
+          "options": [
+            "is part of a medical treatment for overweight children with ADHD.",
+            "was inspired by his own successful experience as a student.",
+            "was designed to make students lose weight in one year.",
+            "diminished exercising to focus on academic performance."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "The intervention was not",
+          "options": [
+            "initially well received by the school principal.",
+            "supported by medical research professionals.",
+            "appealing to his high school students.",
+            "conducted in the students’ educational setting."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "According to Dr. Ratney, exercising",
+          "options": [
+            "increases physical agitation and diminishes attention.",
+            "diminishes hyperactivity and increases attention.",
+            "increases ADHD symptoms, especially impulsivity.",
+            "is more important than sustaining attention."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "produced the results Mr. Gordon expected.",
+            "confirmed Ms. Epstein’s initial reaction.",
+            "contradicted Professor Ratney’s expectations.",
+            "yielded undesirable effects on Mr. Gordon’s students."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "reduce the weight of his students.",
+            "bring exercise into the classroom.",
+            "develop a cure for ADHD.",
+            "finish university while teaching."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "was implemented at Harvard for a year,",
+            "was more important than academic study,",
+            "will improve students’ concentration,",
+            "will reduce unpremeditated aggression,"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "are most likely to fade",
+            "are the best students",
+            "will exercise more",
+            "have the best behaviour"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "limit students’ diet",
+            "overwork the students",
+            "provide too many assignments",
+            "distract youths with ADHD"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "are too unfit to focus properly.",
+            "are bouncing around on yoga balls.",
+            "really need to get more exercise.",
+            "don’t have time to do the assignments."
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You recently made reservations for dinner at a very famous and expensive restaurant in town. However, the meal and the service were terrible. The restaurant manager was not available to solve the problem, so you left without a resolution.\n\nWrite an email to the restaurant's manager in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "State what problems you had with the food you ordered.",
+        "Complain about the service.",
+        "Describe how you want the restaurant to resolve the problem to your satisfaction."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Restaurant Manager",
+      "sample_answer": "Dear Restaurant Manager, I hope this message finds you well. I am writing to express my disappointment with my recent dining experience at your restaurant on Saturday evening. As a long-time admirer of your establishment, I had high expectations for both the food and service, but unfortunately, my experience fell short. I ordered a steak, which was overcooked and tough. Additionally, the vegetables were cold, while my companion’s pasta was lukewarm and bland. Such quality is unacceptable, especially given your premium prices. Furthermore, the service was far from satisfactory. Our waiter took an excessive amount of time to take our order and rarely checked on us. When we raised our concerns, we were told that the manager was unavailable, leaving the issue unresolved. To address this situation, I would appreciate a partial refund or a complimentary dinner for two. I also hope you will discuss these issues with your staff to prevent similar experiences in the future. Thank you for your attention. I look forward to your response and a satisfactory resolution. Sincerely, Sarah Anderson"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "City Development Survey You live in a small town of 10,000 people. A large green area in the centre of town is undeveloped. The city has sent out an opinion survey to see what residents would like to have built in that area. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. Shopping Complex: This shopping mall would include restaurants, a large supermarket, and a movie theatre. Recreational Park: This park would include a sports complex, a large green area, and a small petting zoo. Explain the reasons for your choice. Write about 150-200 words.",
+      "sample_answer": "In my opinion, building a recreational park would be far more beneficial for our town than constructing a shopping complex. I believe this option would improve residents' quality of life and create a healthier community. To begin with, a recreational park would encourage people of all ages to stay physically active. With sports facilities, walking paths, and plenty of green space, residents could exercise regularly and enjoy outdoor activities. For example, families could spend their weekends playing sports or having picnics instead of staying indoors. Furthermore, the park would provide a welcoming space for social interaction and community events. The petting zoo would be particularly enjoyable for children, allowing them to interact with animals and learn about nature. These experiences could bring neighbors closer together and create a stronger sense of community. Admittedly, a shopping complex would offer convenient access to restaurants, stores, and entertainment. However, residents can already shop online or visit nearby commercial areas, whereas public green spaces are much harder to replace. All things considered, I strongly support building a recreational park because it would promote healthier lifestyles, protect green space, and benefit residents of all generations."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "A friend is looking for a summer job. Advise him about different ways he can find work for the summer."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a great time you had with a family member or friend. Maybe you can talk about a party, something you did together at school, a time you travelled with a friend, or anything else you can remember. What happened and why was it memorable?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your family is relocating to another area, and you are looking for a new home there. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. New Downtown Townhouse - $250,000 - 3 bedrooms and 1 bathroom - 1,850 square feet - close to public transportation and shopping malls Detached Home in Quiet Neighbourhood - $300,000 - 3 bedrooms and 3 bathrooms - 2,800 square feet - 30 minutes from downtown; 5 minutes from shops",
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "New Downtown Townhouse",
+          "badge": "Option A",
+          "price": "$250,000",
+          "specs": [
+            "$250,000",
+            "3 bedrooms and 1 bathroom",
+            "1,850 square feet",
+            "close to public transportation and shopping malls"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Detached Home in Quiet Neighbourhood",
+          "badge": "Option B",
+          "price": "$300,000",
+          "specs": [
+            "$300,000",
+            "3 bedrooms and 3 bathrooms",
+            "2,800 square feet",
+            "30 minutes from downtown; 5 minutes from shops"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Charming Detached Homeinthe Country",
+        "badge": "Your Family’s Choice",
+        "price": "$210,000",
+        "specs": [
+          "$210,000",
+          "2 bedrooms and 1 bathroom",
+          "1,000 square feet",
+          "45 minutes from city; 25 minutes from shops"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your family is relocating to another area, and you are looking for a new home there. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your family is suggesting another house. Persuade your family member that what you chose is more suitable by comparing the two."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "A close cousin who lives in another country is coming to visit for a year. She tells you that she would like to stay at your place to explore your country’s culture and to spend some time with you. Your roommate does not agree, and says you will have to move out if she comes. Choose ONE: EITHER Talk to your cousin. Explain why she cannot move in for a year. OR Talk to your roommate. Explain why your cousin should be allowed to move in with you for a year."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think that young adults should pay rent to their parents if they do not move out by the age of 21? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are in a furniture store and you see a table you would like to buy, but the store clerk won’t let you take a photo. Phone a member of your family. Provide a full and clear description of the table and ask if you can buy the table.",
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

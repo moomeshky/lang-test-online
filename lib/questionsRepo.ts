@@ -104,8 +104,20 @@ export interface DropdownGap {
 export interface McqItem {
   prompt: string;
   options: string[];
+  option_images?: string[];
+  question_audio_url?: string;
+  question_transcript?: string;
+  segment_index?: number;
   correct_answer: string | string[];
   explanation_fa?: string;
+}
+
+export interface ListeningAudioSegment {
+  index: number;
+  label: string;
+  audio_url: string;
+  transcript?: string;
+  image_url?: string;
 }
 
 export interface QuestionContent {
@@ -114,6 +126,9 @@ export interface QuestionContent {
   document_2?: string;
   audio_script?: string;
   audio_url?: string;
+  video_url?: string;
+  audio_segments?: ListeningAudioSegment[];
+  audio_only_questions?: boolean;
   image_url?: string;
   options?: string[];
   dropdown_gaps?: DropdownGap[];

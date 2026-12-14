@@ -1,0 +1,1245 @@
+{
+  "slug": "set-07-a",
+  "set_number": 7,
+  "variant": "A",
+  "title": "CELPIP Mock — Set 7 • Test A",
+  "source_title": "CELPIP Golden — Set 7 Test A",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Problem Tickets Birthday Tomorrow",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Hello. May I help you? WOMAN: Well, I have a problem with these tickets. I got them for my birthday, and they’re for tomorrow evening, but I can’t come tomorrow. Is there any way I can exchange them? MAN: Of course. That’ll only take a few minutes . . . On which day would you like to see the show? WOMAN: Tuesday or Wednesday of next week would be best. MAN: Unfortunately, the show isn’t being performed on either of those days. It plays the rest of that week and then it closes. WOMAN: Darn, that doesn’t work for me. Too bad. My friend saw the show a few weeks ago and said it was amazing! Could I get a refund then? MAN: I’m sorry, we have a policy of no refunds. Only exchanges. WOMAN: Isn’t there anything you can do? MAN: Well, let me speak to my manager. I’ll be right back. WOMAN: Thanks.",
+          "image_url": "https://www.celpiphub.com/storage/pack/7/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Sorry that took so long. Unfortunately, my manager says we can’t offer you a refund. But you can exchange these tickets for another show in our season, regardless of ticket price. Would that be ok? WOMAN: I guess so. What other shows are playing this year? MAN: Our next play is MacBeth— WOMAN: (hmm) A tragedy? No, I wouldn’t like that. MAN: We also have Blithe Spirit, which is a comedy, and Beauty and the Beast, a musical. WOMAN: I love musicals! I’d like to see that one! MAN: On which day would you like to see the show? It runs the entire month of February. WOMAN: I’ll need a minute—why don’t you help the next person in line.",
+          "image_url": "https://www.celpiphub.com/storage/pack/7/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Hi, I’m back! I’d like tickets for the February 4th performance. MAN: Alright . . . Now let me turn my computer screen around so you can see . . . there. This is our online seating chart. All of the seats in green are currently available, the ones in red are taken. Unfortunately, our balcony will be closed for renovations during February. WOMAN: Let’s see . . . I’d like those two in the fifth row in the middle — no, sorry, I mean at the end. The two at the end. MAN: Okay . . . done! Now, just a reminder that you aren’t allowed to bring cameras into the theatre. Food and drink are also prohibited, but can be enjoyed outside in the lobby. Cell phones are allowed but must be turned off. Anything else I can do for you? WOMAN: Actually, now that I think of it, I’d like to get a third ticket for the same performance. My daughter would love to see it. MAN: No problem . . . that’ll be sixty-eight dollars, then. WOMAN: Here you go. MAN: Thanks! Enjoy the show!",
+          "image_url": "https://www.celpiphub.com/storage/pack/7/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Hello. May I help you? WOMAN: Well, I have a problem with these tickets. I got them for my birthday, and they’re for tomorrow evening, but I can’t come tomorrow. Is there any way I can exchange them? MAN: Of course. That’ll only take a few minutes . . . On which day would you like to see the show? WOMAN: Tuesday or Wednesday of next week would be best. MAN: Unfortunately, the show isn’t being performed on either of those days. It plays the rest of that week and then it closes. WOMAN: Darn, that doesn’t work for me. Too bad. My friend saw the show a few weeks ago and said it was amazing! Could I get a refund then? MAN: I’m sorry, we have a policy of no refunds. Only exchanges. WOMAN: Isn’t there anything you can do? MAN: Well, let me speak to my manager. I’ll be right back. WOMAN: Thanks.\n\n[Section 2]\nMAN: Sorry that took so long. Unfortunately, my manager says we can’t offer you a refund. But you can exchange these tickets for another show in our season, regardless of ticket price. Would that be ok? WOMAN: I guess so. What other shows are playing this year? MAN: Our next play is MacBeth— WOMAN: (hmm) A tragedy? No, I wouldn’t like that. MAN: We also have Blithe Spirit, which is a comedy, and Beauty and the Beast, a musical. WOMAN: I love musicals! I’d like to see that one! MAN: On which day would you like to see the show? It runs the entire month of February. WOMAN: I’ll need a minute—why don’t you help the next person in line.\n\n[Section 3]\nWOMAN: Hi, I’m back! I’d like tickets for the February 4th performance. MAN: Alright . . . Now let me turn my computer screen around so you can see . . . there. This is our online seating chart. All of the seats in green are currently available, the ones in red are taken. Unfortunately, our balcony will be closed for renovations during February. WOMAN: Let’s see . . . I’d like those two in the fifth row in the middle — no, sorry, I mean at the end. The two at the end. MAN: Okay . . . done! Now, just a reminder that you aren’t allowed to bring cameras into the theatre. Food and drink are also prohibited, but can be enjoyed outside in the lobby. Cell phones are allowed but must be turned off. Anything else I can do for you? WOMAN: Actually, now that I think of it, I’d like to get a third ticket for the same performance. My daughter would love to see it. MAN: No problem . . . that’ll be sixty-eight dollars, then. WOMAN: Here you go. MAN: Thanks! Enjoy the show!",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "She wants to purchase tickets.",
+            "She is interested in what shows are on.",
+            "She is unable to use her ticket.",
+            "She wants to complain to the manager."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why is the woman speaking to the ticket seller?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "It has been playing for several weeks.",
+            "It just started playing this week.",
+            "It only plays Tuesdays and Wednesdays.",
+            "It will be playing for several more weeks."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What is most likely true about the show?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "to confirm he can exchange the tickets",
+            "to double-check the show’s last day",
+            "to request the manager speak to the woman",
+            "to ask permission to give a refund"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "Why does the man go speak with his manager?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "to explain which shows are the best",
+            "to tell what is playing in February",
+            "to explain which shows are musicals",
+            "to tell what is playing that season"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "Why does the man give the names of several shows?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "to figure out when she’d like to see the show",
+            "to figure out which show she’d like to see",
+            "to see if she has enough money for the ticket",
+            "to assist someone in line behind her"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "Why does the woman need a minute?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "in the green section",
+            "in the balcony section",
+            "in the red section",
+            "in the middle of a row"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Where does the woman choose to sit?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/7/A/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/7/A/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/7/A/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/7/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "What can the woman bring into the theatre?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "tell her daughter about the show",
+            "give the extra ticket to her friend",
+            "turn off the sound on her cellphone",
+            "purchase a camera for the show"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What is the woman likely to do next?",
+          "segment_index": 2,
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Honey Wine Sale Bought",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_4.mp3",
+          "transcript": "MAN: Hey honey, I’m back! The wine was on sale, so I bought two bottles instead of one. How’s the pizza coming? WOMAN: I just ruined it! I put the oven temperature way too high by accident. The crust is all black and burnt! It’s totally inedible! And Judy and Paul are supposed to arrive any minute now! MAN: Don’t worry, it’s not the end of the world! Do we have anything else to prepare for dinner? Is there any pizza dough left? Maybe we could make the pizza again. WOMAN: I used up all the dough. There’s no more tomato sauce or cheese either. All we have is salad, and a whole frozen chicken, but that won’t thaw fast enough. MAN: Well, we could always go out for pizza! There’s that place a few blocks down the road, Golden Pizza House. WOMAN: Ugh, not that place. We went there before, remember? The pizza was soggy and the sauce was too salty. MAN: Yeah, you’re right. It wasn’t very good. Well, there aren’t that many other restaurants around here, except for sushi. But we have chocolate cheesecake for dessert. Cheesecake doesn’t really go very well with sushi. Hmm . . . We still have vegetables, right? WOMAN: Yeah, there are plenty of vegetables. Isn’t that a bit boring, though? MAN: It’ll be fine. Judy used to be a vegetarian when I first met her in college. In fact, she taught me how to cook quite a few dishes! All I ever ate was beef pasta and canned soup before we became friends. Anyways, let’s see. We can make stuffed zucchini, and cream of mushroom soup. That will go nicely with dessert! WOMAN: Really? You’re such a good cook now! I bet you wouldn’t have burnt the pizza. But you’re right, let’s make the best of it. Stuffed zucchini sounds yummy! And we still have the salad, too! MAN: Exactly. And we have two bottles of wine. See? Dinner isn’t ruined. It’s going to be delicious! Let’s start on the vegetables, before Judy and Paul get here."
+        }
+      ],
+      "transcript": "MAN: Hey honey, I’m back! The wine was on sale, so I bought two bottles instead of one. How’s the pizza coming? WOMAN: I just ruined it! I put the oven temperature way too high by accident. The crust is all black and burnt! It’s totally inedible! And Judy and Paul are supposed to arrive any minute now! MAN: Don’t worry, it’s not the end of the world! Do we have anything else to prepare for dinner? Is there any pizza dough left? Maybe we could make the pizza again. WOMAN: I used up all the dough. There’s no more tomato sauce or cheese either. All we have is salad, and a whole frozen chicken, but that won’t thaw fast enough. MAN: Well, we could always go out for pizza! There’s that place a few blocks down the road, Golden Pizza House. WOMAN: Ugh, not that place. We went there before, remember? The pizza was soggy and the sauce was too salty. MAN: Yeah, you’re right. It wasn’t very good. Well, there aren’t that many other restaurants around here, except for sushi. But we have chocolate cheesecake for dessert. Cheesecake doesn’t really go very well with sushi. Hmm . . . We still have vegetables, right? WOMAN: Yeah, there are plenty of vegetables. Isn’t that a bit boring, though? MAN: It’ll be fine. Judy used to be a vegetarian when I first met her in college. In fact, she taught me how to cook quite a few dishes! All I ever ate was beef pasta and canned soup before we became friends. Anyways, let’s see. We can make stuffed zucchini, and cream of mushroom soup. That will go nicely with dessert! WOMAN: Really? You’re such a good cook now! I bet you wouldn’t have burnt the pizza. But you’re right, let’s make the best of it. Stuffed zucchini sounds yummy! And we still have the salad, too! MAN: Exactly. And we have two bottles of wine. See? Dinner isn’t ruined. It’s going to be delicious! Let’s start on the vegetables, before Judy and Paul get here.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "because she didn't cook dinner",
+            "because she didn't buy the right ingredients",
+            "because her guests will no longer come",
+            "because dinner didn't turn out as expected"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Why is the woman troubled?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "Order some food in.",
+            "Make some sushi.",
+            "Make another pizza.",
+            "Have chicken and salad."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What is the man’s first suggestion?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "because the food wasn't good",
+            "because it's too far away",
+            "because they don't deliver",
+            "because it's far too late"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why did they decide against Golden Pizza House?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "Bake a frozen pizza.",
+            "Cook a vegetarian meal.",
+            "Have sushi and cheesecake.",
+            "Have beef pasta and soup."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What do the couple decide to do?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "They were cooks at a restaurant.",
+            "They went to college together.",
+            "They are co-workers.",
+            "They are roommates."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "How did the man meet one of the guests?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Help Name Anna Howard",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_5.mp3",
+          "transcript": "MAN: Hello, Juicy Apple Orchards, this is Michael speaking! How may I help you? WOMAN: Hi there! My name is Anna Howard. I’ve been backpacking in Canada for the past three months, and I really wanted to experience working on an organic farm this summer! I met another traveler who told me about your farm and that you take volunteers. Is that right? MAN: That’s right! We’ve been offering free accommodation and food in exchange for fruit picking for the last ten years! It’s a great way to have fun, experience what life is like in the Canadian countryside, and meet amazing people from around the world. WOMAN: I would love to do that! How many hours a week is it, and what are the duties to be done? MAN: We ask our volunteers to work 4 to 5 hours a day, and we schedule rotating shifts for people. As we’re primarily an orchard, every shift will involve apple picking. The early morning shift workers also feed the chickens, the noon workers also turn the compost, and the evening workers also feed the goats! WOMAN: That sounds really fun! So how do I start? MAN: You could start anytime! We’ve got quite a few volunteers right now. Still, there are five rooms left in our volunteer guest house! But I have to ask you first, are you over the age of 18, and are you a Canadian resident? WOMAN: I’m 23, and I’m from the States. I’m on a holiday visa. Is that acceptable, or do I need a working visa? MAN: Great! No, you don’t need a working visa to volunteer on Canadian farms as long as you don’t stay longer than four weeks. WOMAN: That works perfectly, as I’m going back home in three weeks anyways! Your farm is in Peachland, right? I’m in Castlegar right now, visiting a friend. It’s Tuesday today . . . would I be able to arrive on Friday? MAN: Yes, we’re in Peachland! Friday sounds good! We’ll prepare a room for you. See you then!"
+        }
+      ],
+      "transcript": "MAN: Hello, Juicy Apple Orchards, this is Michael speaking! How may I help you? WOMAN: Hi there! My name is Anna Howard. I’ve been backpacking in Canada for the past three months, and I really wanted to experience working on an organic farm this summer! I met another traveler who told me about your farm and that you take volunteers. Is that right? MAN: That’s right! We’ve been offering free accommodation and food in exchange for fruit picking for the last ten years! It’s a great way to have fun, experience what life is like in the Canadian countryside, and meet amazing people from around the world. WOMAN: I would love to do that! How many hours a week is it, and what are the duties to be done? MAN: We ask our volunteers to work 4 to 5 hours a day, and we schedule rotating shifts for people. As we’re primarily an orchard, every shift will involve apple picking. The early morning shift workers also feed the chickens, the noon workers also turn the compost, and the evening workers also feed the goats! WOMAN: That sounds really fun! So how do I start? MAN: You could start anytime! We’ve got quite a few volunteers right now. Still, there are five rooms left in our volunteer guest house! But I have to ask you first, are you over the age of 18, and are you a Canadian resident? WOMAN: I’m 23, and I’m from the States. I’m on a holiday visa. Is that acceptable, or do I need a working visa? MAN: Great! No, you don’t need a working visa to volunteer on Canadian farms as long as you don’t stay longer than four weeks. WOMAN: That works perfectly, as I’m going back home in three weeks anyways! Your farm is in Peachland, right? I’m in Castlegar right now, visiting a friend. It’s Tuesday today . . . would I be able to arrive on Friday? MAN: Yes, we’re in Peachland! Friday sounds good! We’ll prepare a room for you. See you then!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "on an organic fruit farm.",
+            "in a food research centre.",
+            "in a countryside guest house.",
+            "in Canadian forest lands."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Where does the woman want to volunteer?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "three months of fun work.",
+            "a visa and free accommodation.",
+            "meals and a place to sleep.",
+            "an opportunity to develop skills."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What does the man offer the woman?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "She is studying organic agriculture.",
+            "She is travelling and visiting friends.",
+            "She is studying and doing research.",
+            "She is finding a place to live."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Why is the woman in Canada?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "She will start work in the early morning.",
+            "She will start work at midday.",
+            "She will start work at different times.",
+            "She will start work after feeding the goats."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "What time will the woman start work each day?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "a big city.",
+            "the United States.",
+            "a small town.",
+            "Castlegar."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Where does the woman come from?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "She thinks it will be a fun experience.",
+            "The work experience will help her career.",
+            "She wants to be with her friend.",
+            "She wants to apply for a work visa."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "Why does the woman want to volunteer?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Residents Living Outskirts Chapel",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_6.mp3",
+      "transcript": "Residents living on the outskirts of Chapel Hill are being asked to put a tight lid on their garbage because of an increase in black bear sightings. Parks and Wildlife Official, Gary Hampton, explained that the recent heat wave has dried up several of the black bears’ natural food sources, such as berry bushes and fishing streams, forcing the bears to seek food near urban areas. Hampton warns residents of Chapel Hill that, “Garbage provides a variety of appetizing foods for a hungry bear and the best way to avoid problems with bears in the backyard is to keep garbage cans in the garage or the house until they can be collected by city workers.” A local resident, Sandra Nelson, complains that keeping her garbage in the house is not an acceptable solution. Yet, what smells bad to most people can be very appetizing to a hungry bear. The aroma of garbage can attract bears from far away. So, if residents must put their garbage outside, Hampton advises them to purchase animal-proof garbage cans. These cans have lids that are difficult for animals to remove. Not only do the cans keep animals away from the garbage, but they also keep the garbage smells from attracting the animals.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "Black bears are _____",
+          "options": [
+            "disrupting traffic in town",
+            "threatening people in parks",
+            "being seen closer to town",
+            "hiding in urban areas"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The current problem is due to _____",
+          "options": [
+            "bears being harassed by people",
+            "bears suffering from garbage poisoning",
+            "heat and lack of food in bear habitat",
+            "city construction in bear habitat"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "According to the wildlife official, residents should _____",
+          "options": [
+            "stay indoors as much as possible.",
+            "keep their garbage indoors or locked.",
+            "attract bears away from their homes.",
+            "call the city to collect their garbage."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "A local resident, Ms. Nelson _____",
+          "options": [
+            "is worried about bear attacks.",
+            "found a novel way to help the bears.",
+            "is concerned about damages to the city.",
+            "is annoyed by the smell of garbage."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The city is providing residents with _____",
+          "options": [
+            "new animal-proof garbage cans",
+            "more frequent garbage collection services",
+            "individual consultations with wildlife officials",
+            "information about how to keep bears away"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Lynn Ivan Chemistry Teaching",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/7/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Lynn: Hello, you must be Ivan! I’m Lynn, Chemistry. Ivan: Hello, Lynn. Yes, Ivan. Math. Reena: And I’m Reena, Biology. Sorry that I’m late — I had a little trouble finding the room! So . . . we’re the new part-time instructors! Congratulations to us! Ivan: Hear! Hear! I think we should all go out and celebrate, once we get this all figured out [gesturing the space]! Lynn: [looking around] I can understand why the Human Resources person wanted us to meet. It’s awfully tight in here, isn’t it? I don’t even think there’s room enough for three desks! [pause] At least there’s window though! Reena: I don’t even think there’s enough room for two desks. Let’s hope that our schedules work out and one person wants to use the office in the mornings, another in the afternoons, and a third in the evenings. This carpet is ancient! I love it! Lynn: Let’s ask for a desk that at least has drawers on both sides. I could use the ones on the left . . . Ivan: And Reena can take the drawers on the right. And I’ll take one of the draws on the filing cabinet. That still leaves one drawer for each of us for our files! I think that should be enough. I would imagine most of us use our laptops for our files. Reena: Sounds good. Do you think then that means we could have three bookcases, one for each of us? Ivan: I’d like that! I don’t mind sharing the desk or a filing cabinet, but I want my own bookcase! Lynn: Me too. If we move the filing cabinet over here and the table over there, maybe there’s room on that wall for three bookcases. Um, we’ll also need a chair for the desk and one for students, for office hours, to go over papers, answer questions . . . And a whiteboard over there? Reena: So much better than a blackboard! I hate getting chalk all over your fingers, and then all over your clothes . . . Ivan: Well . . . I guess I can get used to a whiteboard. I also think we should have a bulletin board over above the desk? For notices, schedules, meetings, what have you. And . . . we’re gonna need some whiteboard markers and thumbtacks . . . Lynn: Good idea. I can bring a coffee maker. A tin of biscuits . . . That table is pretty small but I think it’ll do . . . Reena: I hope your coffee maker is not too big. I’d like to bring a tea kettle, and I’m sure we all have our mugs we want to put there.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What is most probably true of all three people? _____",
+          "options": [
+            "They will be teaching science courses.",
+            "They will be using the same office chair.",
+            "They will meet with Human Resources next.",
+            "They will go out to celebrate afterwards."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "Why are they meeting? _____",
+          "options": [
+            "to choose who will get which piece of office furniture",
+            "to coordinate their schedules so as to share the office",
+            "to decide how best to rearrange the office furniture",
+            "to determine how to share the available office space"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What is good about the room? _____",
+          "options": [
+            "the carpet colour",
+            "the floor layout",
+            "the location",
+            "the natural light"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Where will Ivan put his personal belongings? _____",
+          "options": [
+            "in the desk drawer",
+            "in a filing cabinet",
+            "on a bookcase shelf",
+            "on the table"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What item would they like to avoid sharing? _____",
+          "options": [
+            "the desk",
+            "the filing cabinet",
+            "the bookcase",
+            "the table"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "How does Ivan feel about having a whiteboard? _____",
+          "options": [
+            "He has no real desire for a whiteboard.",
+            "He instead wants only a bulletin board.",
+            "He'd like to start using a whiteboard.",
+            "He'd prefer a traditional blackboard."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What do the women intend to use the small table for? _____",
+          "options": [
+            "refreshments",
+            "office supplies",
+            "books and files",
+            "student visits"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What is most likely true of Reena? _____",
+          "options": [
+            "She collects antique carpets.",
+            "She is allergic to chalk dust.",
+            "She gets lost in large buildings.",
+            "She prefers tea over coffee."
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Multicultural Societies Prevalent Globe",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/7/A/listening/CE_main_best_7.mp3",
+      "transcript": "Multicultural societies are more prevalent around the globe than ever before. Canada is often credited for instigating this movement back in 1971 when Prime Minister, Pierre Elliot Trudeau, declared Canada to be a multicultural nation. Trudeau envisioned a country which recognized and respected the contribution by various ethnic groups to the cultural enrichment of Canada, and he implemented policies to safeguard that contribution. However, the German Chancellor, Angela Merkel, recently declared the policy of multiculturalism a failure. There have been significant demographic changes in many countries over the last decades, unfortunately, in some nations, this has resulted in inter-cultural tensions. Thus, other European countries have also condemned multiculturalism as a passing fad that does not actually promote unity in today’s diverse societies. Sociologist Arlene Brandon argues that these countries cannot condemn a practice that they’ve never really attempted to properly implement. Brandon’s research on the success of multiculturalism has shown a strong correlation between citizenship and multiculturalism. The nations that have most successfully adopted a policy of multiculturalism are those that have allowed immigrants to eventually become citizens, thus creating a strong sense of unity and inclusion. Presently, Canada and Australia are the most multicultural countries and, because of their policies, their demographic changes have generally occurred peacefully and positively. France, Norway, and Germany, on the other hand, have failed to truly adopt multiculturalism since they treat foreigners as temporary labour and not as future citizens. Brandon says these countries should not blame multiculturalism for their problems, but, rather, their poorly designed policies. However, not everyone agrees that Canada’s multiculturalism has been successful. According to controversial author Nora Alkabar, present day multiculturalism, as practiced in Canada, encourages segregation and hyper political correctness. Alkabar argues that multiculturalism and diversity are not the same thing. She says that diversity refers to differences in thoughts, opinions, and viewpoints, whereas multiculturalism involves equality and mutual respect among a population’s cultural groups. She maintains that multiculturalism should mean engaging with others in a meaningful way about their assumptions and goals. Alkabar says that Canadians today are so worried about offending someone or saying the wrong thing that they don’t engage with other cultures or ask questions they may have, which she finds disrespectful. Alkabar claims that a true multicultural society is built on mutual respect and hopes that the next generations engage with each other more honestly. What do you think, Canada? Is it time to have a frank and honest conversation about multiculturalism in our nation? We’d love to hear from you after this commercial break.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "According to the passage, the movement toward creating multicultural societies _____",
+          "options": [
+            "has reached an unprecedented level worldwide.",
+            "is growing in popularity in Germany and France.",
+            "has been rather unsuccessful in North America.",
+            "is a newly adopted trend in Canadian politics."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "German Chancellor Merkel seems to feel that multiculturalism _____",
+          "options": [
+            "has led to improved demographics.",
+            "should be improved upon as a policy.",
+            "will help grow the European population.",
+            "has created more problems than benefits."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Sociologist Arlene Brandon believes multiculturalism is failing in nations that _____",
+          "options": [
+            "have neglected to implement truly inclusive policies.",
+            "are experiencing the greatest demographic changes.",
+            "have opened their doors to new permanent residents.",
+            "are excessively concerned with political correctness."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "The passage implies that in Australia _____",
+          "options": [
+            "there have been few demographic changes.",
+            "immigrants can eventually become citizens.",
+            "multicultural policies resemble those of France.",
+            "there is very little need for temporary labour."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Nora Alkabar would likely encourage people to _____",
+          "options": [
+            "focus more on political correctness than multiculturalism.",
+            "ask honest questions of people from different backgrounds.",
+            "be cautious with words when discussing cultural differences.",
+            "consider immigrants to Europe as potential future citizens."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "The passage was likely part of a _____",
+          "options": [
+            "business person's speech.",
+            "college professor's lecture.",
+            "public radio call-in show.",
+            "documentary-style television show."
+          ],
+          "correct_index": 2
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Dear Mr. Stevens, I am writing in response to your article that appeared in the April 22nd edition of the Vancouver Sun. In your article, you suggested that people do not take public transit to get to work because of infrequent service. You used the example of how, recently, you had to wait 25 minutes for a bus to the downtown area. As a transit operator, I can assure you that incidents such as yours are rarely the fault of the bus service. Perhaps the focus of your frustration should be directed to city planning officials and residents’ commuting habits. Buses depart from their first station at a particular time, and the schedule of stops along the route is approximately calculated to be correct. However, various factors can interfere with the schedule. The bus may be delayed because of exceptionally heavy roadway congestion or accidents. I have been working for the Regional Transit System for 10 years. When I first started, there were not enough buses operating to meet commuter needs. However, things have improved greatly in the past few years. They have increased the number of buses and the frequency of service. As well, they have introduced new bus routes from several Vancouver suburbs into the downtown core. During peak hours (Monday to Friday from 7:30 a.m. to 9:30 a.m. and 4:30 p.m. to 7:00 p.m.), we double the number of buses in operation. In fact, in Greater Vancouver, the typical waiting time for a bus commuter during peak hours now averages 4 to 8 minutes, much lower than other cities such as Calgary and Edmonton. I assure you that the main problem in public transit today is that we are severely outnumbered by single-passengers’ privately-owned vehicles. Despite incentives to encourage public transport, such as affordable prices and free parking lots at the stations, the number of cars on the road suggests the public still finds it more convenient to drive to work. However, if they considered the financial costs of driving, as well as the effect of car exhaust on the environment, they would find that public transit offers a practical and worthwhile alternative, not to mention that it would allow you to arrive to work on time. Sincerely",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "expert opinions.",
+            "a personal experience.",
+            "public interviews.",
+            "a city planning study."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "wrote an article for a local paper.",
+            "works in the city planning department.",
+            "wrote a letter of complaint to Mr. Hooper.",
+            "is one of the city’s transit system experts."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "too much traffic.",
+            "mistakes in bus schedules.",
+            "bad route planning.",
+            "poorly trained bus drivers."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "improved only in suburban areas.",
+            "are learning from other cities.",
+            "are less popular than private cars.",
+            "need more routes to the downtown core."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "it is safer than driving in the winter.",
+            "buses connect the city with the countryside.",
+            "it’s more environmentally friendly.",
+            "the number of commuters has increased greatly."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "reducing the number of bus stops on the route",
+            "making sure buses start the route on time",
+            "reducing the number of cars on the road",
+            "improving the transit service computer systems"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "should take charge",
+            "are often unreliable",
+            "show great promise",
+            "aim to be on time"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "have deteriorated",
+            "are inconvenient",
+            "have gotten better",
+            "are too slow"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "roads",
+            "buses",
+            "accidents",
+            "trains"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "bigger buses",
+            "discounted bus tickets",
+            "car pool programs",
+            "expanded services"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "much more interesting",
+            "less time consuming",
+            "far less costly",
+            "much more convenient"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "To: jjohn@worldmail.com From: gjenson@worldmail.com Subject: Cooking Classes Hi Johanna, Here’s a link to the info on those classes by the chef who’s just been to 1. Morocco Mexico Spain India . I thought it would be fun if we took a class together. If it doesn’t matter to you which one, maybe we should just pick 2. Vegetarian Indian Cuisine Authentic Indian Cuisine Delights of Morocco Spanish Cuisine because we both love cooking with nuts! Of course, I could take the meat curry class while you take the vegetarian version, although the scheduling of these two classes makes me wonder if Chef Lee is actually 3. going to end the class on time planning to cancel April 14th using quality ingredients teaching both of them . In any case, if we went with this plan on February 11th, your class and mine would end 4. in a delicious full course meal at pretty much the same time up costing us the same amount within half an hour of each other . If we wanted something earlier in the year, though, there’s the 5. Moroccan Indian Spanish Vegetarian cooking class which starts a week or two earlier than the others. Over to you, Gina",
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "Morocco",
+            "Mexico",
+            "Spain",
+            "India"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "Vegetarian Indian Cuisine",
+            "Authentic Indian Cuisine",
+            "Delights of Morocco",
+            "Spanish Cuisine"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "going to end the class on time",
+            "planning to cancel April 14th",
+            "using quality ingredients",
+            "teaching both of them"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "in a delicious full course meal",
+            "at pretty much the same time",
+            "up costing us the same amount",
+            "within half an hour of each other"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Moroccan",
+            "Indian",
+            "Spanish",
+            "Vegetarian"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "assistance.",
+            "permission.",
+            "advice.",
+            "input."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "communicate a decision.",
+            "schedule an appointment.",
+            "discuss a possibility.",
+            "express a preference."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "Gina appears to be",
+          "options": [
+            "serious.",
+            "demanding.",
+            "interested.",
+            "reluctant."
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. \"Snowbirds\" are characteristic of, and perhaps even unique to, Canada. The term refers not only to birds who prefer to avoid the frigid weather by migrating south, but to people, most typically retirees, who do the same. Since Canadian citizens are allowed to reside in the United States for a maximum of 182 days during a 12-month period, many take advantage of this every November by heading south until spring. Florida is perhaps the most popular US destination for snowbirds, but others choose to spend the winter months in South Carolina, Georgia, or Arizona.\n\nB. Though seemingly ideal to most Canadians, the main drawback of this lifestyle is the expense of being a snowbird. First, there is the cost of the trip. Snowbirds who drive to sunny US destinations each year must consider the cost of fuel and, due to the distance involved, typically the cost of at least one night in a hotel. Some snowbirds travel by motorhome to avoid hotels, though what is saved in accommodation costs is often made up for in higher gas spending. Snowbirds who prefer to fly must consider the cost of the plane ticket, as well as the added expense of renting a vehicle for the duration of their stay.\n\nC. The second and most considerable expense related to going south is the price of owning or renting a second home. Some snowbirds choose to invest in a motorhome. This is a huge strain on the budget initially, but believed by some to be more economical over the long term. However, most snowbirds either rent or own a condo or house in the United States. Many people believe that this expense will be offset by not using their home back in Canada for the winter, but they still have to pay property taxes during their absence. Furthermore, many need to continue paying for gas and other utilities. Further still, although services such as phone, television, and internet can be suspended, there is often a fee involved.\n\nD. Other expenses, while comparatively nominal, are nonetheless vital. These can include monthly insurance and home-maintenance fees. As Canadian provincial medical coverage does not apply to medical expenses incurred in the United States, snowbirds need to purchase adequate medical coverage on their own. A snowbird’s home-maintenance costs usually include paying someone in Canada to shovel their driveway and periodically check on their property (required to keep up home-insurance coverage), forwarding mail, and so on.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "The United States is often chosen by Canadians as a winter travel destination.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "The highest cost for snowbirds is paying for a place to live in the United States.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "In general, Canadians start to prepare for a snowbird lifestyle in their 40s.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Canada has a special arrangement with the United States concerning temporary residence.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Housing options in the United States can be called expensive overall.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "When in Canada, most snowbirds reside in houses rather than apartments.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "The Canadian post office charges a fee to forward mail to the United States.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. Online social media has become the most popular form of communication amongst students in North America. Students communicate online for as much as 8 hours a day. While the debate continues whether this is a milestone in communication, or a step-back in real human interaction, many are left wondering about the changes in social protocol. Nick Thompson, a science teacher at Grayson Secondary School, recently received \"friend requests\" on his personal Facebook and Twitter pages from several students. Unsure how to proceed, Thompson addressed the issue in a staff meeting and found other teachers to be facing the same dilemma. Consequently, the school’s staff are conferring about whether to implement a policy that prohibits educators connecting with their students online. Annette Curtis, the school’s principal, consulted two experts to facilitate a verdict. Gregory King, educational researcher at Bostwick College, maintains that online relationships with students increase the risk of teacher misconduct. “The surest way to prevent inappropriate conduct is to forbid casual contact on online platforms,” King advises. “Student-teacher relationships after-hours is hardly a requisite for learning, and social media is simply a distraction.” Despite such concerns, other experts contend that such restrictive policies are retrogressive and limit the potential for education outside the classroom. Marissa Lang, professor of instructional technology at Sherman Institute for Technology, argues for the positive contributions that social media can make. “School is a limited geographic space,” Lang explains. “Education, on the other hand, is boundless. Websites generate an important sense of communal learning that continues far beyond classroom walls, allowing students to collaborate with both peers and teachers.” While there is always the risk of misconduct in any school situation, guidelines can prevent such issues. Lang advises that educators use a professional account that is altogether separate from their personal social network. Teachers should get permission from parents to proceed with online communications, and use privacy settings to protect their personal information. \"Using these protocols, along with monitoring what students post, will go a long way to preventing inappropriate behaviour while concurrently utilizing social media to enhance education,\" Lang says. “We live in an age of technology; why not use it to its best advantage?”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Online social media",
+          "options": [
+            "decreased the amount of time students spent studying.",
+            "has diminished social interaction in the student population.",
+            "has become a popular theme in school debate activities.",
+            "has raised questions about acceptable social conduct."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Teachers are",
+          "options": [
+            "concerned about the use of social media in the classrooms.",
+            "worried that social media may cross a professional boundary.",
+            "unwilling to befriend their students in social media.",
+            "confused by the proliferation of complex technological innovations."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "has called on specialists to help advise on the teachers’ conundrum.",
+            "has prohibited after-school interactions between teachers and students.",
+            "considers online social media to be a distraction that should be avoided.",
+            "will consider student-teacher interactions after-hours as misconduct."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "interactions that have been given formal parental consent.",
+            "distributing and explaining educational material.",
+            "interactions occurring on school premises.",
+            "educational and counselling activities approved by the principal."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "broadens educational avenues for learning.",
+            "makes students more socially aware.",
+            "encourages students to study more.",
+            "promotes technological education."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "educationally sound",
+            "entirely inappropriate",
+            "an injustice",
+            "certainly ethical"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "teachers issuing online assignments",
+            "collaboration among students",
+            "teachers liaising with students",
+            "a restrictive educational forum"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "benefits from connecting with",
+            "severe risks being created for",
+            "social inequalities emerging with",
+            "possibilities for corruption of"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "teachers are acting inappropriately",
+            "it’s an educational opportunity",
+            "it’s a sensible thing to do",
+            "students require additional tuition"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "socialize with their clients",
+            "always charge for services",
+            "fraternize with clients",
+            "set limits to their practice"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You were searching on the internet for a used car, and found one that looks like it is in good condition. The seller has posted a photo of the car, but has not provided any other details.\n\nWrite an email to the seller in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Tell the seller how you found out about the car.",
+        "Ask about some specific details about the car.",
+        "Explain how much you are willing to pay for the car.",
+        "Request that the seller meet you so that you can test drive the car."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Used Car Seller"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "A builder wants to buy a popular park in your city. He wants to build two apartment buildings for seniors on the land. You use the park a lot, and your children like the playground and basketballcourt. The city is asking residents to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think the builder should buy the park. I think the park should stay as it is. Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend is travelling to a different country for the first time. Give her advice on what she should do before, during, and after her trip."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you accomplished a goal. Maybe you can talk about when you graduated from school, participated in a competition, or got a new job. What did you do, why did you do it, and how did you feel?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 7 Test A] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 7 Test A] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You work at a toy store. Your boss wants employees to start wearing uniforms. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade your boss that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part. Polo Shirt and Pants - two pieces - professional and tailored - light blue top, black pants Red Waistcoat, White Shirt, White Pants - three pieces - light weight",
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Polo Shirt and Pants",
+          "badge": "Option A",
+          "price": "",
+          "specs": [
+            "two pieces",
+            "professional and tailored",
+            "light blue top, black pants"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Red Waistcoat, White Shirt, White Pants",
+          "badge": "Option B",
+          "price": "",
+          "specs": [
+            "three pieces",
+            "light weight"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Castle Guard Uniform",
+        "badge": "Your Co-Worker’s Choice",
+        "price": "",
+        "specs": [
+          "eight-pieces",
+          "metal helmet",
+          "leather boots made in England"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You work at a toy store. Your boss wants employees to start wearing uniforms. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade your boss that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your boss is suggesting another uniform.Persuade her that the option you chose is more suitable by comparing the two."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You recently borrowed your neighbour’s barbecue and she needs it back today. You cannot access the barbecue on your balcony because you have lost the key to the balcony door. The only way to get it is to go through the backyard and up the fire escape stairs, but your landlord has a strict rule against doing so. Choose ONE: EITHER Talk to your landlord. Tell him why you have to break the rule. OR Talk to your neighbour. Tell her why you can’t return her barbecue today."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: What kind of problems might occur when grandparents, parents, and children all live together? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You work at the Lost and Found desk. A passenger called in asking about a lost blue sweater. You have three similar blue sweaters. Describe the differences in detail and help the passenger identify which one is his.",
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

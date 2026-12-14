@@ -1,0 +1,1140 @@
+{
+  "slug": "set-08-a",
+  "set_number": 8,
+  "variant": "A",
+  "title": "CELPIP Mock — Set 8 • Test A",
+  "source_title": "CELPIP Golden — Set 8 Test A",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Rented Studio Apartment Like",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/8/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Hi, how can I help you today? WOMAN: I just rented a studio apartment, and I’d like to paint the room. MAN: Oh, your landlord will let you do that? WOMAN: Excuse me? MAN: When my brother moved into a rental apartment, he wanted to repaint the place too, but he had to get permission from his landlord first. The good thing was that the landlord paid for it. Usually, they’re responsible for maintenance and repairs. WOMAN: Oh, I didn’t know that. I guess I’d better ask first then. MAN: Might be a good idea. Is there anything in the apartment that you want the paint to match? You could always bring in a chair, but a cushion would be easier! WOMAN: Actually, I’d like the paint to match the curtains. My grandmother made them, so I don’t want to replace them. Great suggestion! Thanks!",
+          "image_url": "https://www.celpiphub.com/storage/pack/8/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: You’re back! With curtains! Oh, I can see why you don’t want to replace them! WOMAN: Do you think we can match this shade of blue? MAN: Yes, but are you sure you want to do that? If the walls are the same colour, you won’t really notice the curtains. WOMAN: Oh, good point. So . . . um . . . how about THAT colour? MAN: The light green? I was thinking you might want white or beige. WOMAN: Ugh—too much like my parents’ house! No, actually, with the light green and blue, the room will look like the ocean, near where I used to live. I miss it a lot, how the bright sun made the water look different shades of blue . . . MAN: Then the light green is a perfect choice! Now you’ll also need a roller, a pan, some masking tape for around the windows, and a brush. You can get those today. Do you need a drop cloth? WOMAN: What’s that? MAN: It’s a big piece of cloth to cover the floor. Your landlord might have one though. He might also have a ladder, so let’s wait until later for that as well.",
+          "image_url": "https://www.celpiphub.com/storage/pack/8/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Hi, my landlord says he does have a drop cloth, but he doesn’t have a step ladder. Actually, he does, but it fell apart. So he told me to buy a new one, and he’ll pay for it. He says he has an account here—Anthony Dillon? MAN: Okay . . . let’s see . . . yes, he does have an account, and it’s all paid up. Good. I’ll have one of our standard six-foot step ladders delivered tomorrow! So you’re all set! WOMAN: Great! He’s happy that I’m going to paint the room. He even said he’d come help if it’s too difficult to do on my own. MAN: I think he should, since technically you’re doing his job for him!",
+          "image_url": "https://www.celpiphub.com/storage/pack/8/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Hi, how can I help you today? WOMAN: I just rented a studio apartment, and I’d like to paint the room. MAN: Oh, your landlord will let you do that? WOMAN: Excuse me? MAN: When my brother moved into a rental apartment, he wanted to repaint the place too, but he had to get permission from his landlord first. The good thing was that the landlord paid for it. Usually, they’re responsible for maintenance and repairs. WOMAN: Oh, I didn’t know that. I guess I’d better ask first then. MAN: Might be a good idea. Is there anything in the apartment that you want the paint to match? You could always bring in a chair, but a cushion would be easier! WOMAN: Actually, I’d like the paint to match the curtains. My grandmother made them, so I don’t want to replace them. Great suggestion! Thanks!\n\n[Section 2]\nMAN: You’re back! With curtains! Oh, I can see why you don’t want to replace them! WOMAN: Do you think we can match this shade of blue? MAN: Yes, but are you sure you want to do that? If the walls are the same colour, you won’t really notice the curtains. WOMAN: Oh, good point. So . . . um . . . how about THAT colour? MAN: The light green? I was thinking you might want white or beige. WOMAN: Ugh—too much like my parents’ house! No, actually, with the light green and blue, the room will look like the ocean, near where I used to live. I miss it a lot, how the bright sun made the water look different shades of blue . . . MAN: Then the light green is a perfect choice! Now you’ll also need a roller, a pan, some masking tape for around the windows, and a brush. You can get those today. Do you need a drop cloth? WOMAN: What’s that? MAN: It’s a big piece of cloth to cover the floor. Your landlord might have one though. He might also have a ladder, so let’s wait until later for that as well.\n\n[Section 3]\nWOMAN: Hi, my landlord says he does have a drop cloth, but he doesn’t have a step ladder. Actually, he does, but it fell apart. So he told me to buy a new one, and he’ll pay for it. He says he has an account here—Anthony Dillon? MAN: Okay . . . let’s see . . . yes, he does have an account, and it’s all paid up. Good. I’ll have one of our standard six-foot step ladders delivered tomorrow! So you’re all set! WOMAN: Great! He’s happy that I’m going to paint the room. He even said he’d come help if it’s too difficult to do on my own. MAN: I think he should, since technically you’re doing his job for him!",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "She is getting supplies for her landlord.",
+            "She wants to redecorate her new place.",
+            "She needs to replace her old curtains.",
+            "She is looking to buy new chair cushions."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why does the woman go to the store?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "the female customer",
+            "the maintenance worker",
+            "the salesman’s brother",
+            "the woman’s landlord"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "Who is probably responsible for maintenance and repairs?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "a chair cover",
+            "some curtains",
+            "a cushion",
+            "some paint"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What will the woman likely bring if she returns?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "He likes them very much.",
+            "He would like to see them.",
+            "They are like his own curtains.",
+            "They will be difficult to match."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What does the man think about the curtains?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "She would prefer to live there.",
+            "She dislikes the colour of its walls.",
+            "She wishes it was near the ocean.",
+            "She thinks it needs more sunlight."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What does the woman think about her parents’ house?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/8/A/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/8/A/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/8/A/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/8/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "What might the woman purchase next time?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "His ladder is broken.",
+            "His ladder isn’t tall enough.",
+            "He doesn’t have a stepladder.",
+            "He wants to have an extra ladder."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Why does her landlord want to buy a new ladder?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "She now has everything that she needs.",
+            "She needs to come back to the store.",
+            "She must get her landlord to visit the store.",
+            "She changes her mind about the project."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "How does the interaction end?",
+          "segment_index": 2,
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Aleya Morning Finishing Monthly",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_4.mp3",
+          "transcript": "MAN: Hey Aleya, how’s your morning going? WOMAN: Not bad. I’m just finishing this monthly report. There’s so much information to gather. MAN: Well, a bunch of us from our department are going out for lunch today. Why don’t you take a break and come with us? It’ll do you good to get out of the office for a bit. WOMAN: Oh, thank you. That sounds wonderful. Where are we going? MAN: Do you like Italian food? There’s a really great place, Mario’s, a couple of blocks from here. They have the best pasta in town, and their garlic bread is amazing. WOMAN: I’ve never been to an Italian restaurant. I don’t eat out very often. The customs and food here are quite different from my home country. Thank you so much for inviting me. I love trying new things. MAN: I hope you like it. Our team eats there at least once a month. There’s also a great sushi place nearby that we go to all the time. You’ll have to come with us next time. WOMAN: It’s so interesting that you go to a restaurant so often. The boss is so kind. My former boss never invited us out for meals. MAN: Just so you know, everybody pays for their own meal. The company would go bankrupt if they paid for all of our lunches all the time! WOMAN: Sorry, I didn’t know. I thought when you invited me that it was paid for. In my home country, the boss pays, or the person who invites pays. I’m a little embarrassed now . . . MAN: Don’t worry about it. In Canada, it’s pretty casual. We always pay for ourselves unless someone specifically says they’ll treat you, and that doesn’t happen very often. Maybe on your birthday, but that’s about it. WOMAN: I’m so glad you told me. I would have felt really bad if I had eaten and then not paid. It’s very different, but I will get used to it."
+        }
+      ],
+      "transcript": "MAN: Hey Aleya, how’s your morning going? WOMAN: Not bad. I’m just finishing this monthly report. There’s so much information to gather. MAN: Well, a bunch of us from our department are going out for lunch today. Why don’t you take a break and come with us? It’ll do you good to get out of the office for a bit. WOMAN: Oh, thank you. That sounds wonderful. Where are we going? MAN: Do you like Italian food? There’s a really great place, Mario’s, a couple of blocks from here. They have the best pasta in town, and their garlic bread is amazing. WOMAN: I’ve never been to an Italian restaurant. I don’t eat out very often. The customs and food here are quite different from my home country. Thank you so much for inviting me. I love trying new things. MAN: I hope you like it. Our team eats there at least once a month. There’s also a great sushi place nearby that we go to all the time. You’ll have to come with us next time. WOMAN: It’s so interesting that you go to a restaurant so often. The boss is so kind. My former boss never invited us out for meals. MAN: Just so you know, everybody pays for their own meal. The company would go bankrupt if they paid for all of our lunches all the time! WOMAN: Sorry, I didn’t know. I thought when you invited me that it was paid for. In my home country, the boss pays, or the person who invites pays. I’m a little embarrassed now . . . MAN: Don’t worry about it. In Canada, it’s pretty casual. We always pay for ourselves unless someone specifically says they’ll treat you, and that doesn’t happen very often. Maybe on your birthday, but that’s about it. WOMAN: I’m so glad you told me. I would have felt really bad if I had eaten and then not paid. It’s very different, but I will get used to it.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "at a nearby restaurant",
+            "at the woman’s desk",
+            "in a coffee shop",
+            "in their boss’s office"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Where are the man and the woman?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "Her birthday is today.",
+            "The boss is treating everyone.",
+            "She forgot to bring her lunch.",
+            "She is part of the team."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why is the woman invited out to lunch?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "She doesn’t like trying new food.",
+            "She has never eaten Italian food.",
+            "She prefers her own ethnic food.",
+            "She prefers sushi to Italian food."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "What is the woman’s opinion of Italian food?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "It’s the company’s monthly event.",
+            "It’s the tradition that she knows.",
+            "The boss promised everyone so.",
+            "The man told her the boss would pay."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why does the woman think the boss will pay for lunch?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "She’ll go if the boss pays.",
+            "She'd prefer to eat in the office.",
+            "She will join them today.",
+            "She will wait for her birthday."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What is the woman’s decision about going for lunch?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Done Jobs Like Painting",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Hi Harry, thanks for coming by. You’ve done great work for us before, and now we have a few more jobs we’d like you to do: painting a wall, replacing floor tiles, and changing cupboard handles. What do you think? MAN: Sounds good. Let’s start with the tiles. Where are they going? WOMAN: In the kitchen. We got a really good deal on these peel-and-stick ones. I love the colour! Do you think these will work on the kitchen floor? MAN: They’re good quality and durable, so you made a good choice. What does the floor surface look like? Can I see it? WOMAN: Sure, follow me. See, there’s some old ripped flooring here. I was hoping you could just put the tiles on top of the old floor here, and match them with the rest of the floor. MAN: That’s going to be a problem. I’ll have to remove that old flooring, or the new tiles won’t join properly with the rest of the floor. The kitchen floor isn’t that big. Why not replace the whole floor with these new tiles? Then it will look really professional. I think you bought enough tiles, but I’ll measure later to check that out. WOMAN: Oh, we didn’t think about that. What a good idea! MAN: Okay, so what do you want me to paint? WOMAN: Just this one wall where I’ve filled the holes. I learned how to do that from my dad who enjoyed repairing walls. Do you think it needs to be sanded before you paint? I’m concerned about the dust because I need to make dinner each night. MAN: Yeah, it definitely needs sanding. My electric sander has a dust catcher, though. Have you already bought the paint? WOMAN: Yes, we picked it up yesterday when we bought the handles. These are the new handles for the cupboard doors. They’re so pretty that I just couldn’t resist buying them! Will they fit these doors OK? MAN: Yeah, they’ll go on just fine. Okay, this should take me two, maybe three days. When would you like me to start? WOMAN: Is tomorrow too soon? I’ll be so glad to finally have this work done! MAN: No problem. I’ll just take those measurements and draw up an estimate. I’ll give it to you in about ten minutes."
+        }
+      ],
+      "transcript": "WOMAN: Hi Harry, thanks for coming by. You’ve done great work for us before, and now we have a few more jobs we’d like you to do: painting a wall, replacing floor tiles, and changing cupboard handles. What do you think? MAN: Sounds good. Let’s start with the tiles. Where are they going? WOMAN: In the kitchen. We got a really good deal on these peel-and-stick ones. I love the colour! Do you think these will work on the kitchen floor? MAN: They’re good quality and durable, so you made a good choice. What does the floor surface look like? Can I see it? WOMAN: Sure, follow me. See, there’s some old ripped flooring here. I was hoping you could just put the tiles on top of the old floor here, and match them with the rest of the floor. MAN: That’s going to be a problem. I’ll have to remove that old flooring, or the new tiles won’t join properly with the rest of the floor. The kitchen floor isn’t that big. Why not replace the whole floor with these new tiles? Then it will look really professional. I think you bought enough tiles, but I’ll measure later to check that out. WOMAN: Oh, we didn’t think about that. What a good idea! MAN: Okay, so what do you want me to paint? WOMAN: Just this one wall where I’ve filled the holes. I learned how to do that from my dad who enjoyed repairing walls. Do you think it needs to be sanded before you paint? I’m concerned about the dust because I need to make dinner each night. MAN: Yeah, it definitely needs sanding. My electric sander has a dust catcher, though. Have you already bought the paint? WOMAN: Yes, we picked it up yesterday when we bought the handles. These are the new handles for the cupboard doors. They’re so pretty that I just couldn’t resist buying them! Will they fit these doors OK? MAN: Yeah, they’ll go on just fine. Okay, this should take me two, maybe three days. When would you like me to start? WOMAN: Is tomorrow too soon? I’ll be so glad to finally have this work done! MAN: No problem. I’ll just take those measurements and draw up an estimate. I’ll give it to you in about ten minutes.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "to show her the repairs he completed",
+            "to learn what work she wants done",
+            "to inquire about working for her",
+            "to teach her how to do her repairs"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why is the man visiting the woman?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "to dust the area after sanding",
+            "to have the work completed soon",
+            "to purchase extra floor tiles",
+            "to start the repairs that day"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What is the woman’s plan?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "bought an electric sander",
+            "cleaned the floor tiles",
+            "repaired the damaged wall",
+            "painted the whole room"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What did the woman do by herself?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "The estimate will be more accurate.",
+            "The new floor would look better.",
+            "The tiles match the cupboard handles.",
+            "The man brought enough tiles."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the man suggest putting new tiles on the whole kitchen floor?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "whether she measured correctly",
+            "being able to make dinner on time",
+            "when he will complete the job",
+            "preparing meals in a dirty area"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "What is the woman worried about?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "by the end of day",
+            "within one week",
+            "just over a week",
+            "in three weeks"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "When will the man be finished?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Past Storms Near Fredericton",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_6.mp3",
+      "transcript": "Over the past few weeks, storms near Fredericton have damaged many homes and other structures. One resident, Jila Amini, had recently installed a large children’s slide in her garden so that her son and daughter could play outside. Jila woke up last Tuesday morning to discover that the rain and mud had carried her slide down her hilly backyard and into the neighbourhood park. After talking to the town council, Jila discovered that the council was already planning on buying a new slide for the park. The council suggested that Jila leave her slide in the park, and they offered to replace Jila’s slide at the council’s expense. Jila agreed. Three nights later, another thunderstorm knocked down an old oak tree in the same park. The tree fell directly on the slide, crushing it beyond repair. The townspeople have decided to make the best of the situation. Led by local artist and wood carver Eddy Galen, a team has started a project to build a new children’s climbing structure in the park using wood from the fallen oak tree. When the project is completed, these terrible storms will have benefitted everyone.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "Heavy rain caused Jila’s slide to _____",
+          "options": [
+            "slip into the neighbour’s yard.",
+            "slip into a park.",
+            "fall over in her yard.",
+            "break into pieces on the hill."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The town council decided to _____",
+          "options": [
+            "buy her a new slide.",
+            "charge her for damage.",
+            "make repairs to the slide.",
+            "remove the slide."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "The council’s decision made Jila _____",
+          "options": [
+            "excited.",
+            "angry.",
+            "pleased.",
+            "upset."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "Several days later another storm _____",
+          "options": [
+            "covered the artist's work in mud.",
+            "damaged the park playground.",
+            "knocked a tree onto the slide.",
+            "destroyed the climbing structure."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "Townspeople hired Eddy Galen to _____",
+          "options": [
+            "build a new climbing structure.",
+            "make a new slide for Jila’s garden.",
+            "create artwork in the park.",
+            "make the playground safer."
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Enjoy Coffee Break Long",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/8/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Tia: Let’s enjoy our coffee break as long as we can. These new changes at work are giving me a headache. Richard: Why are they making the changes? Tia: Management said that business has grown so much in the last year that they had to hire a lot of new staff. I guess we can’t move, so they are making major changes to this old space to accommodate more staff. Alice: The new plan, called office hoteling, isn’t unique to us. As a matter of fact, it’s been proven to work extremely well. If you think of our office like a hotel, the idea might come clearer. We reserve a desk before we come to work, and then we check in when we arrive. Richards: That’s an interesting comparison. But I don’t see how these tiny desks work compare to a spacious, comfortable hotel room. Alice: Well, the idea is that many of us aren’t in the office every day. Therefore, there are temporary space assignments, like people using a hotel. Those working 9–5 in the office every day still keep their desk, like before. I think it’ll be fine, we just need to get used to it. Tia: I heard that very few people have private offices now. Instead, we will need to book a small seminar room if you’re meeting with a client. This will require considerable advanced planning. Richard: So, what do you do if a client drops to consult with you and there’s no seminar rooms available? It’ll take considerable time to adjust our work habits to those kinds of changes. Alice: Well, the other interesting change is that once you check in for a desk, you sign up for a laptop for the rest of the day. We can now access our email on any laptop. Richard: What I don’t like is that these shared desks are basically just bare cubicles. You can’t personalize the space or store your own work files. And what about telephones? I don’t see telephones at each desk. Tia: I don’t understand how this new phone system works, although I know we can’t have a phone at our desk anymore. It’s considered too disruptive to others. But what I will miss most is being together with our team and learning from each other. Alice: Yeah, well, there certainly will be a lot of changes. Maybe having coffee like this together when the three of us are in the office is a good idea. Maybe we should invite some of our other team members to join us—so they can cope, too. Richard: That’s a great idea! Let’s do it. Tia: We’ll do team-texting to set up meetings!",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What change is Tia describing? _____",
+          "options": [
+            "Their company has rented out office space.",
+            "Their workspace has been arranged differently.",
+            "Their team members have been reassigned duties.",
+            "Their office has moved to a new location."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What is Richard's main concern? _____",
+          "options": [
+            "that he will no longer work with the same people",
+            "that the office will be louder than it was before",
+            "that his phone calls will no longer be private",
+            "that meetings will be more difficult to arrange"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Who would NOT be affected by the change? _____",
+          "options": [
+            "those who work in the office every day",
+            "those who have clients visiting the office",
+            "those who need daily telephone access",
+            "those who regularly consult with their team"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "According to Tia, what is an advantage of this change? _____",
+          "options": [
+            "Teams will be able to work together.",
+            "Business will grow more quickly.",
+            "Space will be used more efficiently.",
+            "Noise will be significantly reduced."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What change has recently affected the company? _____",
+          "options": [
+            "It has acquired more business contracts.",
+            "It has moved into a new type of industry.",
+            "It has signed up for a team phone plan.",
+            "It has eliminated a flexible work schedule."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "What most upsets Alice? _____",
+          "options": [
+            "irregular work hours",
+            "difficult phone access",
+            "increased workplace noise",
+            "reduced team discussions"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What seems true about the three speakers? _____",
+          "options": [
+            "They were not working with clients before.",
+            "They spend the entire work day in the office.",
+            "They were not consulted about the changes.",
+            "They have their own private office at work."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "Why do the three people seem happy at the end? _____",
+          "options": [
+            "They've grasped the new system well.",
+            "They've agreed on a workable solution.",
+            "They've decided to challenge the new plan.",
+            "They've recognized many outside opportunities."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Opinion Polls Shown Makes",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/8/A/listening/CE_main_best_7.mp3",
+      "transcript": "As many opinion polls over the years have shown, when asked what makes Canada special, the Canadian health care system is often the most cited reason. For over fifty years, Canada has relied on a system of health care that is government run and free to all Canadians. Private, for-profit health care is only allowed in very few circumstances. When it comes to health care, money will not buy better doctors or a better hospital. Everyone uses the same services. Canada’s health care system is generous, effective, and, most believe, equitable. However, the system is not without its critics. The cost to the government is, of course, huge and this cost is funded by the Canadian people in the form of taxes. While few have argued against the health system itself, arguments against the tax rates required to support the system are not uncommon. The main criticism of the system, however, is not its cost, but its exclusivity. In almost all cases, the only health care services available are government services. Why can’t individuals that can afford to pay for health services go to private clinics? If this were allowed, not only would they get faster, more efficient service, but they would remove themselves from the government system. Everybody would benefit from shorter wait times. Canada is one of the few industrialized countries to effectively ban private medical treatment. Most countries in Europe and Asia support mixed systems where individuals can choose between public and private options. Many in Canada are opposed to a mixed system in which more wealthy citizens receive different—and perhaps—better health care. The fear is that once the wealthy leave the public system, they will be even less motivated to pay the taxes required to maintain the public health care system. Moreover, there is a moral issue at stake: Is it right that some people in society receive better health care than others? Those who support a mixed system also say they see a moral issue. In a free country such as Canada, people should have the right to choose where they go for their health care. Compromise solutions have also been suggested. Perhaps private practices could be allowed for screening, but not for treatment. People could have private medical tests, X-rays or ultrasounds, but they would have to get treatment in the public system. The debate will continue for years to come. However, there is little evidence that the health system will change in the near future. Canadians are proud of their health system and change to that system is likely to be slow in coming.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "Generally speaking, Canadians are _____",
+          "options": [
+            "ambivalent towards the health-care system.",
+            "critical of the health-care system.",
+            "inadequately served by the health-care system.",
+            "quite proud of the health-care system."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Some Canadians argue that _____",
+          "options": [
+            "Canada cannot afford the current health-care system.",
+            "health care generates a heavy tax burden.",
+            "the government should privatize all health services.",
+            "the government needs to improve the training of doctors."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "A criticism of Canadian health care is that _____",
+          "options": [
+            "it monopolizes health service provision.",
+            "it provides inequitable services to citizens.",
+            "the health system spends money inefficiently.",
+            "Canadian services are inferior to European services."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "One argument mentioned for a mixed system is that _____",
+          "options": [
+            "health expenditure will decrease.",
+            "wait-lists will become shorter.",
+            "the tax burden will be eased.",
+            "doctors can choose where to work."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Critics of the current system argue that _____",
+          "options": [
+            "taxation should be proportional to service use.",
+            "citizens are entitled to choose their service providers.",
+            "quality of service should be proportional to taxation.",
+            "the government shouldn’t compromise the current system."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "A compromise solution would allow private clinics to _____",
+          "options": [
+            "treat wealthy patients with specific diseases.",
+            "open only in more affluent neighborhoods.",
+            "offer free health care to those who cannot pay.",
+            "provide health screening and diagnostic services."
+          ],
+          "correct_index": 3
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Dear Maggie and Alex, I saw the news about the terrible storm and flood that hit Spiritwood last week. I was relieved when I received an email from you. It was good to learn that you are both okay but unfortunate to hear that your house was damaged. Still, you were lucky that there were only some broken windows and a little flooding in a few rooms. We realize that many people were less fortunate. The news programs showed pictures of all the horrible destruction that the wind and heavy rains caused—the tragic loss of lives and homes, and the flooding of farmland. Our hearts go out to the flood victims and, as you had requested, Peter and I have put together some relief packages for those who lost their homes and belongings in the storm. With the help of our neighbors, we have collected some basic supplies, blankets, clothing, canned food, and bottled water. A friend of ours, travelling in the direction of Spiritwood in a few days, has offered to drop off the packages. We are now discussing how we could organize a larger food and clothing drive and get the entire town of Gladstone involved. I’ll be meeting with the mayor, Sarah Stanley, as soon as possible to discuss how to organize the relief effort. Because of the doctor shortage in Gladstone, Peter and I have been working really long hours at the clinic lately. Otherwise, we could have provided our medical expertise to the flood victims. Still, our younger son James has volunteered with a group that will help clean up the flooded area. James is finishing his last semester of university next week, so he’ll be flying out right after his classes end on Friday. Please keep us informed of the evolving situation in Spiritwood. If there is anything you need, don’t hesitate to ask. Since we all met in medical school, you have both been like family to Peter and I. We have a guest room that you are more than welcome to stay in for as long as you need to. Our thoughts are with you both, as well as with all the people in the flood-devastated area. Arlene",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Hi Arlene, Thank you so much for your offer of 7. building supplies medical supplies plane tickets to Gladstone a place to stay",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "What is Arlene’s job?",
+          "options": [
+            "a relief worker",
+            "a volunteer",
+            "a doctor",
+            "a government officer"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "asking the mayor of Spiritwood for help.",
+            "renting her guest room to families in need.",
+            "getting help from her community.",
+            "training as an environmental clean-up expert."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "received some minor damage.",
+            "suffered damage to the guest room.",
+            "was very badly damaged.",
+            "was less damaged than their farm."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "planning to visit Maggie and Alex.",
+            "concerned about Maggie and Alex’s health.",
+            "sending useful goods to Spiritwood.",
+            "worried about James’ well-being."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "offer financial help to her friends.",
+            "offer her sympathy and support.",
+            "request assistance in her medical clinic.",
+            "request donations for affected families."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Arlene and Peter’s son will",
+          "options": [
+            "cut short his studies to help.",
+            "deliver medical supplies.",
+            "organize aid in Gladstone.",
+            "travel to Spiritwood."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "building supplies",
+            "medical supplies",
+            "plane tickets to Gladstone",
+            "a place to stay"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "rebuild our house",
+            "stay in our own home",
+            "repair the roof",
+            "clear the broken trees"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "army personnel",
+            "mayor",
+            "medical team",
+            "relief packages"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "our radio",
+            "the internet",
+            "the phone service",
+            "the postal service"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "clothing donations are",
+            "medical supplies are",
+            "team of volunteers is",
+            "university friends are"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. Situated in Lake Nicaragua, Ometepe is a mystical and fascinating island. Its name means “two mountains” in the local Nahuatl language, appropriate since the island is made up of two volcanoes that are connected by a narrow strip of land. This haven is admired by both residents and tourists alike due to its rich history, archaeological background, landscapes, and biodiversity. Life on the island revolves around the two volcanoes, about which many enduring myths and legends have been told and passed from generation to generation.\n\nB. Featuring two volcanoes, Concepcion and Maderas, Ometepe is the world’s largest volcanic island located in fresh water. Concepcion, a perfectly symmetrical and cone-shaped volcano, dominates the northern half of the island. Larger than its counterpart, Concepcion is active and has erupted multiple times since the 1800s. Here one also finds the island’s two most populated villages, Moyogalpa and Altagracia. On the southern part of the island is Maderas, no longer active and a popular spot for ecotourists with its lush rainforests, cloud forests, and a lagoon lake located in its crater.\n\nC. Archaeological evidence suggests that Ometepe was first discovered by indigenous tribes from Mexico who were traveling south in search of a paradise described by prophets. The Nahua were the first to inhabit the island around 2000-500 BC, followed by numerous other tribes. For centuries, Ometepe was a refuge for various societies until it was discovered by pirates in the sixteenth century. The invaders pillaged the local settlements, stealing livestock, harvests, and possessions, thus forcing the inhabitants to move to higher ground. In the late 1500s, Spanish conquistadors colonized Ometepe, converting its residents to Catholicism. Even so, the locals incorporated many of their traditional customs and beliefs into Christianity currently celebrate more religious and folk festivals than any other part of Nicaragua.\n\nD. The island’s economy is fuelled primarily by agriculture, but tourism is also growing. The presence of volcanic ash makes the soil extremely fertile. Farmers can plant the fields continuously, without the need to leave them unseeded for a season. The main crop is plantains, although tobacco and coffee are also produced. Travel to the island has boomed in recent decades and the locals have become known for their warmth, hospitality, and love of the island. Due to rising interest in ecotourism, the majority of visitors go to appreciate the island’s natural beauty; hiking is especially popular. However, other attractions abound. Ometepe is famous for its thousands of rock carvings and stone statues left by ancient civilizations.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Transportation to Ometepe is very expensive.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Art produced by Ometepe’s past cultures also draws visitors.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Locals have passed down traditional stories about the volcanoes through the ages.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "The island was home to a succession of inhabitants over several millennia.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Ometepe’s appearance is dominated by the two volcanoes.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Ometepe’s inhabitants welcome sights",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. Every major drug company conducts extensive research and development to create brand name prescription medicines. In return, a government grants the pharmaceutical company a patent on a new drug, that is, the exclusive right to make and sell it. A patent is temporary, though. After it expires, other companies can copy the brand name drug, producing an inexpensive generic version having similar ingredients and benefits. James Connaught represents the Pharmaceutical Manufacturers Alliance. “We actively lobby the government to endorse agreements that, once made law, would allow pharmaceutical companies to extend the duration of drug patent protections or even make them permanent,” says Connaught. “In developing their products, pharmaceutical companies invest billions of dollars in exhaustive research and testing. Even products verified as safe sometimes incur lawsuits. To absorb all these costs, drug companies must stay profitable—so the government must strengthen patent laws.” Connaught considers generic drug makers akin to parasites. “They don’t do research and development; they don’t take the financial risks involved in launching new drugs; they don’t innovate. They just skim off profits from other companies, without contributing anything of their own.” Heather Weiller of the Affordable Health Alliance (AHA), a consumer advocacy group, has a different perspective. “Big Pharma is a big rip-off. Medications are a necessity, not a luxury, so the government should ensure they’re affordable—that is, friendly to generics. Even with generics nibbling at their profit margins, Big Pharma profits are still astronomical. Private health insurance companies know that, and won’t reimburse consumers for brand names if there’s a cheaper generic available. In that respect, generics are essential. Governments shouldn’t collude with pharmaceutical companies to stall generics or keep them off the market. If anything, drug patent protections should be weakened.” In fact, Weiller credits generic drug makers for saving the lives of millions around the globe. “If not for generic drugs, the governments of some developing countries couldn’t afford basic medications for their citizens at all. In effect, laws that hasten or at least preserve drug patent expiries assist the developing world.”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "The title that best conveys the article’s main point is “Big Pharma Brands: How much",
+          "options": [
+            "globalization can they survive?”",
+            "capital can they truly invest?”",
+            "protection do they deserve?”",
+            "research do they undertake?"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Strongly contrasted opinions on generics are presented in paragraphs",
+          "options": [
+            "one and three.",
+            "two and three.",
+            "three and five.",
+            "four and five."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Connaught’s remarks in paragraph two can be best summed up as",
+          "options": [
+            "“A fool and his money are soon parted.”",
+            "“Health is more important than wealth.”",
+            "“Don’t put all your eggs in one basket.”",
+            "“He who pays the piper calls the tune.”"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Connaught’s attitude toward generics is",
+          "options": [
+            "largely hostile.",
+            "moderately critical.",
+            "guardedly supportive.",
+            "mildly optimistic."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "government involvement in patent regulations.",
+            "life expectancy in economically struggling nations.",
+            "monopolistic tendencies among large drug firms.",
+            "satisfaction among medical insurance companies."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "fairness",
+            "tradition",
+            "efficiency",
+            "precaution"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "disturbing",
+            "substantial",
+            "negligible",
+            "surprising"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "the well-being of their policy holders",
+            "how much profit Big Pharma makes",
+            "the efforts of consumer advocacy groups",
+            "whether generics are sold in other countries"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "branded pharmaceuticals a thing of the past",
+            "elected officials stop listening to pharma firms",
+            "generics arrive sooner on pharmacy shelves",
+            "insurance companies pay for brand name drugs"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "brand name",
+            "generic recall",
+            "insurance policy",
+            "patent expiration"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "In the mail, you received an advertisement about the opening of a new department store. The advertisement said that they have many items at special low prices. However, when you went to the store, you could not find the items.\n\nWrite an email to the department store manager in about 150–200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Explain why you went to the opening.",
+        "Complain about the store not having the items they advertised.",
+        "Describe how you would like the store to fix the problem."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Department Store Manager"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Barbecues on Balconies Survey Your apartment manager is surveying your opinion about people using barbecues on their apartment balconies. The apartment balconies are small. Some residents think that because barbecues can cause smoke and catch fire, they should not be allowed. However, others think that using barbecues should be allowed because people like to enjoy summer food at their home. Your manager asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. Residents should not be allowed to use barbecues on their balconies. \"Residents should be allowed to use barbecues on their balconies. \" Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your 18-year-old friend, Linda, is graduating and wants to buy a gift for her school teacher. Give her advice on what she should and should not get for her teacher."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you played a new game. Maybe you can talk about a board game, a sports game, or a children’s game. Where were you, who was playing with you, and how did you feel about this game?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 8 Test A] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
+      "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 8 Test A] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You work for a clothing company, and your boss wants to advertise the company’s products. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part Advertise in a magazine - full-page colour advertisement - will be seen by over 10,000 frequent readers - $500 per page in each magazine Produce a promotional video - 30-second video - high public exposure to a wide audience - $1,000 to air on TV once a day for a month",
+      "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Advertise in a magazine",
+          "badge": "Option A",
+          "price": "$500 per page",
+          "specs": [
+            "full-page colour advertisement",
+            "will be seen by over 10,000 frequent readers",
+            "$500 per page in each magazine"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Produce a promotional video",
+          "badge": "Option B",
+          "price": "$1,000",
+          "specs": [
+            "30-second video",
+            "high public exposure to a wide audience",
+            "$1,000 to air on TV once a day for a month"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Bus Advertisement",
+        "badge": "Your Co-Worker’s Choice",
+        "price": "$300",
+        "specs": [
+          "viewed by drivers and pedestrians",
+          "easy to see in good weather",
+          "visibility dependent on weather conditions",
+          "only $300 for two weeks of ad space"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You work for a clothing company, and your boss wants to advertise the company’s products. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part",
+      "compare_step2_prompt": "Your co-worker is suggesting another way of advertising. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your family is organizing a party. Your brother wants to invite your cousin James whom he has not seen in a long time. Your sister does not want to invite James because he smokes a lot and she dislikes the smell of smoke. Choose ONE: EITHER Talk to your brother. Explain why your cousin should not be invited. OR Talk to your sister. Explain why your cousin should be invited."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think college students should be required to play sports? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at a tourist site and see some street performers. Call your friend Katia and describe in detail what the performers are doing, and ask her if she would like to see the event.",
+      "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

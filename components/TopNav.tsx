@@ -553,6 +553,33 @@ export default function TopNav() {
                 </Link>
               );
             })}
+            {examKey === "celpip" && (
+              <Link
+                href="/practice/celpip/mocks"
+                className={`group px-3 py-1.5 rounded-xl transition cursor-pointer text-start flex flex-col justify-center shrink-0 border ${
+                  pathname.startsWith("/practice/celpip/mocks")
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                    : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border-indigo-200 dark:border-indigo-800"
+                }`}
+                title="۲۸ آزمون کامل ماک CELPIP (۱۴ سری A و B)"
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs">🎯</span>
+                  <span className="font-en font-bold text-xs whitespace-nowrap">
+                    Full Mocks (28)
+                  </span>
+                </div>
+                <span
+                  className={`text-[10px] leading-tight hidden xl:block ${
+                    pathname.startsWith("/practice/celpip/mocks")
+                      ? "text-white/85"
+                      : "text-indigo-600/80 dark:text-indigo-300/80"
+                  }`}
+                >
+                  آزمون ماک کامل
+                </span>
+              </Link>
+            )}
           </nav>
         )}
 
@@ -828,6 +855,25 @@ export default function TopNav() {
                 </Link>
               );
             })}
+            {examKey === "celpip" && (
+              <Link
+                href="/practice/celpip/mocks"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`col-span-2 p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
+                  pathname.startsWith("/practice/celpip/mocks")
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">🎯</span>
+                  <span className="font-en font-bold text-xs">
+                    CELPIP Full Mock Exams (28 Sets A & B)
+                  </span>
+                </div>
+                <span className="text-[11px] font-bold">آزمون ماک</span>
+              </Link>
+            )}
           </div>
         </div>
       )}

@@ -1,0 +1,1234 @@
+{
+  "slug": "set-14-a",
+  "set_number": 14,
+  "variant": "A",
+  "title": "CELPIP Mock — Set 14 • Test A",
+  "source_title": "CELPIP Golden — Set 14 Test A",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Welcome Computer Anywhere Like",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Welcome to the computer lab. Sit anywhere you like. If you have any questions, please let me know. MAN: Thanks! I’m doing a practice exam for one of my classes today, so I would like a computer in a quiet corner somewhere. WOMAN: The computers next to the bookshelves in the back are a little out-of-the-way, so it should be pretty quiet. MAN: Thanks. I really need to focus on studying. I’m worried about this exam because I’ve missed a lot of classes this past term. WOMAN: Well, you’ve come to the right place. [pause] My name’s Deborah. I’m just filling in at the lab today. Normally, I work down the hall in technical support, so if you have any technical problems, I would be happy to help you. Good luck! MAN: That’s good to know, thanks. How long is the lab open tonight? WOMAN: Until 11. That should give you plenty of time.",
+          "image_url": "https://www.celpiphub.com/storage/pack/14/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_2.mp3",
+          "transcript": "Man: Excuse me, I’m having technical problems. Could you help me? I can’t log in with my username. Woman: Sure, let me take a look. (pause) Oh yes, you need to use your email address as your username and then enter the exam code below it. Man: I did that, but the screen still isn’t loading! I need to finish this today! I think something is wrong with this computer. Woman: Hmm, let’s clear the cache and check the settings. We should also double check your exam code, maybe you made a typo. Man: Ugh… I can’t believe this! [sounding frustrated] My classmates were able to do the exam using the same code! How much more time am I going to waste before starting the test? Woman: Let’s try to relax. I’m sure we can figure this out and get you going soon. Man: I’m sorry, but I don’t have time for this. I’ll just borrow my friend’s computer. One that actually works!",
+          "image_url": "https://www.celpiphub.com/storage/pack/14/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_3.mp3",
+          "transcript": "Woman: Good morning! Welcome to… Oh! Hello again. I thought you were going to use your friend’s computer! What happened? Man: Well, it took me a while to find him. And when I finally found him, his laptop wasn’t working either! He accidentally spilled coffee on the keyboard and it stopped working. Woman: Oh no, that’s too bad! I hope the screen is okay at least. Man: Anyway, can you help me today if I have trouble again? I really need to get some practice in. Now, I’ve only got 24 hours. Woman: Yes. In fact... I’ve already fixed the problem. A system update had changed our settings, that’s why you couldn’t log on earlier. I’ve restored the original settings, so the system works now. Man: Thanks again. You’re a real lifesaver! [sounding grateful",
+          "image_url": "https://www.celpiphub.com/storage/pack/14/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Welcome to the computer lab. Sit anywhere you like. If you have any questions, please let me know. MAN: Thanks! I’m doing a practice exam for one of my classes today, so I would like a computer in a quiet corner somewhere. WOMAN: The computers next to the bookshelves in the back are a little out-of-the-way, so it should be pretty quiet. MAN: Thanks. I really need to focus on studying. I’m worried about this exam because I’ve missed a lot of classes this past term. WOMAN: Well, you’ve come to the right place. [pause] My name’s Deborah. I’m just filling in at the lab today. Normally, I work down the hall in technical support, so if you have any technical problems, I would be happy to help you. Good luck! MAN: That’s good to know, thanks. How long is the lab open tonight? WOMAN: Until 11. That should give you plenty of time.\n\n[Section 2]\nMan: Excuse me, I’m having technical problems. Could you help me? I can’t log in with my username. Woman: Sure, let me take a look. (pause) Oh yes, you need to use your email address as your username and then enter the exam code below it. Man: I did that, but the screen still isn’t loading! I need to finish this today! I think something is wrong with this computer. Woman: Hmm, let’s clear the cache and check the settings. We should also double check your exam code, maybe you made a typo. Man: Ugh… I can’t believe this! [sounding frustrated] My classmates were able to do the exam using the same code! How much more time am I going to waste before starting the test? Woman: Let’s try to relax. I’m sure we can figure this out and get you going soon. Man: I’m sorry, but I don’t have time for this. I’ll just borrow my friend’s computer. One that actually works!\n\n[Section 3]\nWoman: Good morning! Welcome to… Oh! Hello again. I thought you were going to use your friend’s computer! What happened? Man: Well, it took me a while to find him. And when I finally found him, his laptop wasn’t working either! He accidentally spilled coffee on the keyboard and it stopped working. Woman: Oh no, that’s too bad! I hope the screen is okay at least. Man: Anyway, can you help me today if I have trouble again? I really need to get some practice in. Now, I’ve only got 24 hours. Woman: Yes. In fact... I’ve already fixed the problem. A system update had changed our settings, that’s why you couldn’t log on earlier. I’ve restored the original settings, so the system works now. Man: Thanks again. You’re a real lifesaver! [sounding grateful",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "to study for an exam",
+            "to work on a project",
+            "to finish some homework",
+            "to get technical help"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why did the man come to the computer lab?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "He may not have learned all the material.",
+            "He may have to leave the computer lab early.",
+            "He may not have his computer for the exam.",
+            "He may have to ask a friend to tutor him."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What problem does the man expect to have?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "She has worked there for a long time.",
+            "She usually works somewhere else.",
+            "She has little technical knowledge.",
+            "She can provide books for practice."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What is true about the woman?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "The man made a mistake logging on.",
+            "The exam code has expired.",
+            "The computer screen is broken.",
+            "The man requires a new computer."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What does the woman believe?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "His classmates had the same issue.",
+            "The woman can fix his problem.",
+            "He will run out of studying time.",
+            "His friend can repair the computer."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What does the man believe?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "He learned how to solve the problem.",
+            "He needs to work on a new assignment.",
+            "He remembered his system information.",
+            "He was unable to use his friend’s device."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Why has the man returned?",
+          "segment_index": 2,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/14/A/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/14/A/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/14/A/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/14/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "What was the problem with the laptop?",
+          "segment_index": 2,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "The man will leave the computer lab.",
+            "The man will log on to the computer.",
+            "The woman will update the settings.",
+            "The woman will adjust the system."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What will likely happen next?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Clean Leaves Lawn Like",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Hi Robert! You should clean up the leaves on your lawn, like I am. My husband says to let the leaves blow down the street, but I like to get rid of them right away. MAN: That’s a good idea. I’ll take care of them a little later today. Hey, are you going to take your kids to the Parade of Lights this weekend? The weather’s supposed to be really nice on Saturday, so we won’t freeze like last year. WOMAN: We saw the Santa Claus Parade in Toronto, but I haven’t heard about this one. Is it the same thing? Sort of an organized walk on main streets to celebrate a special event? MAN: Yes, but here it’s much smaller. WOMAN: So who’s in this parade? Will all those decorated platform things in the parade be related to Christmas? MAN: Yeah, for the most part these floats have a Christmas theme. Some floats are organized by the Children’s Hospital, or local cultural organizations, or charity groups. The last float is Santa Claus sitting in his sleigh with lots of his helpers giving candy to kids. WOMAN: Well, we certainly enjoyed the one in Toronto, so we should see what this one is like. What time does the parade start? Our kids are too young to stay up very late. MAN: It starts around 6:00pm downtown, and it takes about two hours for it to travel the full distance. Spring Garden Road is the best place to watch because that’s halfway on the route, and you’re close to shops and restaurants. WOMAN: That sounds good, and the parade probably finishes there in an hour. I guess we need lots of time beforehand to find parking, though. It’s going to be busy, right? MAN: Oh yeah, it’ll be busy. We usually take the kids downtown around 4:00 and have dinner somewhere. After that we do a little shopping, then find a place to watch the parade, and then we just wait. WOMAN: We should have dinner together and watch the parade together. The kids would really like that. What do you think? MAN: That’s a great idea! I’ll get Alison to call you and arrange all the details."
+        }
+      ],
+      "transcript": "WOMAN: Hi Robert! You should clean up the leaves on your lawn, like I am. My husband says to let the leaves blow down the street, but I like to get rid of them right away. MAN: That’s a good idea. I’ll take care of them a little later today. Hey, are you going to take your kids to the Parade of Lights this weekend? The weather’s supposed to be really nice on Saturday, so we won’t freeze like last year. WOMAN: We saw the Santa Claus Parade in Toronto, but I haven’t heard about this one. Is it the same thing? Sort of an organized walk on main streets to celebrate a special event? MAN: Yes, but here it’s much smaller. WOMAN: So who’s in this parade? Will all those decorated platform things in the parade be related to Christmas? MAN: Yeah, for the most part these floats have a Christmas theme. Some floats are organized by the Children’s Hospital, or local cultural organizations, or charity groups. The last float is Santa Claus sitting in his sleigh with lots of his helpers giving candy to kids. WOMAN: Well, we certainly enjoyed the one in Toronto, so we should see what this one is like. What time does the parade start? Our kids are too young to stay up very late. MAN: It starts around 6:00pm downtown, and it takes about two hours for it to travel the full distance. Spring Garden Road is the best place to watch because that’s halfway on the route, and you’re close to shops and restaurants. WOMAN: That sounds good, and the parade probably finishes there in an hour. I guess we need lots of time beforehand to find parking, though. It’s going to be busy, right? MAN: Oh yeah, it’ll be busy. We usually take the kids downtown around 4:00 and have dinner somewhere. After that we do a little shopping, then find a place to watch the parade, and then we just wait. WOMAN: We should have dinner together and watch the parade together. The kids would really like that. What do you think? MAN: That’s a great idea! I’ll get Alison to call you and arrange all the details.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "have dinner at the man’s house",
+            "take their families to an event",
+            "go shopping with their families",
+            "clean up the remaining leaves"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What are the man and woman planning to do?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "to find a parking space",
+            "to do some shopping",
+            "to see all of the parade",
+            "to see a special float"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why do the man and woman want to be early?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "She participates in the parade.",
+            "She takes her kids every year.",
+            "She helped with the hospital float.",
+            "She watched one in another city."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why is the woman familiar with this kind of event?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "She thinks it would be easier to travel there together.",
+            "She knows a place for dinner that the kids would like.",
+            "She believes their children would have fun together.",
+            "She feels it will be difficult to find each other at the event."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why does the woman suggest going to the event together?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "She might get lost in the dark.",
+            "She wants to go shopping first.",
+            "Her kids need to be in bed early.",
+            "Her husband likes to be on time."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "Why is the woman worried about the event start time?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Anika Home Early Minute",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_5.mp3",
+          "transcript": "MAN: Hey Anika, you’re home early today! Do you have a minute? I was hoping you could look at my resumé. I’ve used it to apply for tons of jobs, but I haven’t gotten a single response! I could really use your expert opinion. WOMAN: (laughing) Well, “expert opinion” might be an exaggeration—I’m no professional. But, I have helped quite a few people in the past... [pause] Okay, so, taking a quick look, you don’t seem to be showing your strengths with this resumé. MAN: That makes sense. I know I have the qualifications, but it’s been a long time since I’ve had to do a resumé. WOMAN: Well, my first suggestion is to make your resumé stand out in some way. It may seem simple, but some colour and an interesting font can be eye-catching and entice someone to actually take a look at your resumé. You’ll also need to do more than just list your past jobs. MAN: That’s a great idea! I didn’t even think of colour and appearance… For content I thought the whole point was to list the jobs I’ve held over the last 10 years, with a few details about my roles and responsibilities. WOMAN: Well, these days employers often hire people who can show the impact they’ve made in their companies. Since you want to highlight your leadership experience, you should definitely mention the sales and marketing seminars you conducted. Those boosted profits for your previous company 3 years in a row, right? That’s a big deal! MAN: Yes, good point! I hadn’t thought of that. Any other advice? WOMAN: Well, you may want to rearrange your resumé a bit because it’s very chronological. Although it’s good to have an overview of what you’ve done over the years, you should briefly mention your professional skills first. MAN: Do you mean things like project management, budgeting, and business negotiation? WOMAN: Yes, exactly! Not everyone possesses those skills, so you really should put them at the top of your resumé. MAN: These are really useful suggestions! Thanks so much! I’m so glad I asked you. WOMAN: Great! Just a few minor fixes and you’ll be getting those phone calls you’ve been hoping for! Oh, before you go—just let me run inside the house and grab the book you lent me. It was a great read!"
+        }
+      ],
+      "transcript": "MAN: Hey Anika, you’re home early today! Do you have a minute? I was hoping you could look at my resumé. I’ve used it to apply for tons of jobs, but I haven’t gotten a single response! I could really use your expert opinion. WOMAN: (laughing) Well, “expert opinion” might be an exaggeration—I’m no professional. But, I have helped quite a few people in the past... [pause] Okay, so, taking a quick look, you don’t seem to be showing your strengths with this resumé. MAN: That makes sense. I know I have the qualifications, but it’s been a long time since I’ve had to do a resumé. WOMAN: Well, my first suggestion is to make your resumé stand out in some way. It may seem simple, but some colour and an interesting font can be eye-catching and entice someone to actually take a look at your resumé. You’ll also need to do more than just list your past jobs. MAN: That’s a great idea! I didn’t even think of colour and appearance… For content I thought the whole point was to list the jobs I’ve held over the last 10 years, with a few details about my roles and responsibilities. WOMAN: Well, these days employers often hire people who can show the impact they’ve made in their companies. Since you want to highlight your leadership experience, you should definitely mention the sales and marketing seminars you conducted. Those boosted profits for your previous company 3 years in a row, right? That’s a big deal! MAN: Yes, good point! I hadn’t thought of that. Any other advice? WOMAN: Well, you may want to rearrange your resumé a bit because it’s very chronological. Although it’s good to have an overview of what you’ve done over the years, you should briefly mention your professional skills first. MAN: Do you mean things like project management, budgeting, and business negotiation? WOMAN: Yes, exactly! Not everyone possesses those skills, so you really should put them at the top of your resumé. MAN: These are really useful suggestions! Thanks so much! I’m so glad I asked you. WOMAN: Great! Just a few minor fixes and you’ll be getting those phone calls you’ve been hoping for! Oh, before you go—just let me run inside the house and grab the book you lent me. It was a great read!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "She works in an office with the man.",
+            "She has assisted other job-seekers.",
+            "She revises resumés professionally.",
+            "She has a potential job for the man."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "What is probably true about the woman?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "His resumé has misspelled words.",
+            "There are few jobs in his field.",
+            "He lacks necessary qualifications.",
+            "Employers are unaware of his skills."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What is likely causing the man’s problem?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "He helped his company make money.",
+            "He won an award at his workplace.",
+            "He plans to take leadership training.",
+            "He has one year of work experience."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What is true about the man?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "revise a document",
+            "get expert advice",
+            "make a phone call",
+            "seek skills training"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "What will the man’s next step most likely be?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "to read a book the man lent her",
+            "to get an item she borrowed",
+            "to grab a copy of her resumé",
+            "to make an important phone call"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Why did the woman go into her house?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "Have a professional revise it.",
+            "Get rid of excess information.",
+            "Rearrange it into a timeline.",
+            "Focus more on your abilities."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "What was the woman’s main suggestion?",
+          "segment_index": 0,
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Local Went Home Happy",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_6.mp3",
+      "transcript": "A local man went home happy after collecting an award at the city’s annual Houseplant Show, held at the downtown Rhodes Arena this past weekend. Justin Wilson, 53, set a new record for the tallest cactus ever grown indoors. When asked how he managed to grow the 3.5-metre beast, he claimed it was nothing but good fortune. Wilson explains how, nearly a decade ago, he bought the cactus at a local garden centre for a few dollars. After bringing it home, he simply placed it by his large living room window and watered it weekly. Understandably, Wilson was not required to transport the cactus to the Houseplant Show, a popular indoor convention for houseplant enthusiasts. Instead, volunteers from the event met Wilson at his home, where they measured the towering cactus and photographed it for their records. Wilson accepted the award for his oddity from Michael Cole, head organizer of the event and an ecologist at Maplewood University. Cole says that he sees cacti as tall as Wilson’s all the time in the desert, but never in someone’s home.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The Houseplant Show takes place _____",
+          "options": [
+            "in a private home.",
+            "in a public venue.",
+            "at the university.",
+            "at the local desert."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Joe Wilson says he won because he is _____",
+          "options": [
+            "efficient.",
+            "popular.",
+            "skilled.",
+            "lucky."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "People from the Houseplant Show visited Joe to _____",
+          "options": [
+            "confirm his cactus’s size.",
+            "interview him.",
+            "give him an award.",
+            "determine how he grew his cactus."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "In the wild, a cactus becoming this tall is considered _____",
+          "options": [
+            "promising.",
+            "common.",
+            "unlikely.",
+            "dangerous."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The story is mainly about _____",
+          "options": [
+            "an unusual gardening style.",
+            "a surprising visitor.",
+            "a special species of plant.",
+            "an unexpected result."
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Eric Coming Fall Soccer",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/14/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Eric: Thanks for coming today. So, Fall Soccer is just around the corner and we want to make sure online registration goes smoothly. We had a lot of glitches last year—and complaints. Ian: Oh, I remember that. [groaning] I spent hours fixing those issues and calming frenzied parents. I just overhauled the registration section on our website, so I don’t anticipate the same problems this year. Alyssa: I’m glad you were the one dealing with that. You’re the techie! [slight pause] On another note, we’ve had a lot of inquiries about our fees. Can we manage to keep them the same as last year? Eric: Good question. We’re looking at a 5% increase. But we need to stick to our mandate – developing players in the local community. I don’t want cost to become an obstacle. Families are already paying for registration, photography, uniforms, shoes, snacks . . . Ian: Yeah, I’m worried that some kids won’t be able to participate if it strains their family budget. Alyssa: Yeah, with three players in my house, soccer costs add up to a small fortune! Eric: Well, some other clubs offer discounts to parents who volunteer throughout the season. Especially the parents who help out as assistant coaches, they really offset some of the costs. What do you think? Ian: I don’t know about that. We’re fortunate to have enough time to volunteer for this club, but not all parents do. What about a family discount plan? For example, full price for the first child, then ten percent off for the second. And 15 percent off for the third, in families like Alyssa’s. Alyssa: For me personally, that would be great – but it wouldn’t help most of our soccer families at all. [pause] How about a ‘used gear exchange’? Kids outgrow their stuff so quickly. If we set something up on our website, then parents could browse through used items when doing their registration. Eric: That sounds good. We could add a discussion forum to our website where parents and players can arrange to buy, sell and trade their gear. Ian: I’m not so sure about that idea. [not agreeable] From a technical perspective, it’s actually more complicated than it sounds. Alyssa: Well, we could also consider a partnership with a local sports store in the area. For example, players could show their club ID cards to get a markdown on shoes and other gear. Eric: I can look into something like that, but in the meantime, Ian, it would be great if you could research ways to get the online forum going.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What is the main purpose of the meeting? _____",
+          "options": [
+            "to decide how to lower fees",
+            "to change the registration form",
+            "to discuss a website issue",
+            "to plan for the upcoming sign-up"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What seems true about Ian? _____",
+          "options": [
+            "He is in charge of finances.",
+            "He helped with registration last year.",
+            "He has very little time for volunteering.",
+            "He lacks computer skills."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What does Eric say the club needs to focus on? _____",
+          "options": [
+            "keeping soccer accessible to local players",
+            "charging more to cover equipment costs",
+            "encouraging parents to try playing soccer",
+            "using a different registration system"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "What does Eric suggest that parents do? _____",
+          "options": [
+            "pay all soccer fees right away",
+            "create their own online forum",
+            "assist with coaching the teams",
+            "fundraise for the community"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What does Alyssa imply about most soccer club parents? _____",
+          "options": [
+            "They like the online registration process.",
+            "They find participation fees affordable.",
+            "They know where to buy cheap soccer gear.",
+            "They have only one child enrolled in soccer."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "What do Alyssa’s suggestions focus on? _____",
+          "options": [
+            "reducing the club’s registration fees",
+            "helping parents save on equipment",
+            "donating gear to local sport stores",
+            "getting parents to connect online"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What does Ian say about starting an online forum? _____",
+          "options": [
+            "It will not be easy.",
+            "It will not be practical.",
+            "It is not necessary.",
+            "It is not possible."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What does the group decide to focus on? _____",
+          "options": [
+            "selling the club’s used sports gear",
+            "increasing the amount of volunteers",
+            "reducing equipment costs for parents",
+            "offering discounts to families in need"
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Welcome Parents Staff Cederbrook",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/14/A/listening/CE_main_best_7.mp3",
+      "transcript": "Welcome parents and staff of Cederbrook Elementary. I appreciate all of you being here tonight. It is standard practice at our school, indeed, at most schools everywhere, to issue daily homework assignments. Beginning in kindergarten, students are assigned tasks that typically take about 15 minutes to complete. With each grade level, the complexity and quantity of the assignments increases, to a maximum of about 2 hours per night for our grade eight students. Recently, this practice has been called into question. Spearheading this debate is parent and child psychologist Jaime Lee. According to Lee, numerous studies have pointed to the detrimental impacts of daily homework. Indeed, increasingly in her practice, she is seeing these impacts. Many of her younger clients are experiencing high levels of stress, poor physical health, and feelings of isolation, with the long hours of homework after long days at school being the primary cause. According to Lee, these results are not surprising when you consider what children are giving up in order to manage their daily workloads, time with family, time with friends, time for themselves. For Lee, a child’s time after school should be unstructured. She contends daily homework leads to an overemphasis on academics that fails to address all of the developmental needs of children. Arnold Blake, president of Cederbrook Elementary’s parent council, disagrees. For Blake, homework time is quality time with his child. In fact, sitting with his daughter while she does her homework is one of their favourite times of day. He appreciates knowing what his daughter is learning at school, what interests her, and what she finds challenging. Additionally, Blake believes this one-on-one attention, in the comfort of her own home, is crucial to his daughter’s learning. While, initially, his daughter struggled at school, her academic performance has gotten much better since Blake became more involved. He believes that her daily assignments have played a large role in this change. While Blake acknowledges a balance must be maintained, he does not feel his daughter’s development has been adversely impacted. In contrast, he has seen an increase in her confidence, a fact which has benefited all aspects of her life. In consideration of both perspectives, perhaps something we need to consider is the frame of mind of parents and children. If both the parent and child feel positive about the task, I believe homework can be a great way to improve grades and involve parents in their child’s learning. However, if either party feels negative, a fifteen-minute assignment can easily turn into a two-hour disciplinary nightmare. This would clearly be counterproductive. I’ll now open the floor for discussion.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "The homework that Cederbrook Elementary assigns is _____",
+          "options": [
+            "dependent on the grade level.",
+            "determined by school performance.",
+            "meant for advanced classes.",
+            "reserved for struggling students."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "The research cited by Jamie Lee discusses _____",
+          "options": [
+            "a harmful outcome.",
+            "an adaptable solution.",
+            "an optimistic theory.",
+            "a conflict of findings."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Jaime Lee feels it’s more beneficial for children to _____",
+          "options": [
+            "have more freedom.",
+            "be better disciplined.",
+            "receive personal tutoring.",
+            "set a homework schedule."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Arnold Blake’s daughter _____",
+          "options": [
+            "prefers to learn at school.",
+            "improved her grades.",
+            "struggles with assignments.",
+            "increased her class participation."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Blake and Lee both emphasize the importance of _____",
+          "options": [
+            "good research.",
+            "physical health.",
+            "family connection.",
+            "academic success."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "The speaker likely believes that _____",
+          "options": [
+            "homework needs reform.",
+            "discipline can be taught.",
+            "schools are too forgiving.",
+            "attitude is most important."
+          ],
+          "correct_index": 3
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Dear Principal Chaudry, I am writing because I need to withdraw my son, Adam, from the Berry Hill Preschool program. I am requesting a refund of the tuition we prepaid for the period of January to June of next year. We have been very happy with Berry Hill, and Adam has been enjoying his time there. However, we find that living in Vancouver is financially difficult for our family. I have been unable to get permanent work as a teacher for almost 2 years, and I have been looking for employment in other cities which can offer a more stable situation for us. Last week, I accepted a position teaching grade 10 at a high school in Calgary, and we will move in December. My wife and I knew that when we enrolled Adam in the school we would be responsible for paying a full year of tuition, but I respectfully ask that you make an exception in our case due to our circumstances. We will be moving away, and there is simply no way we can afford to pay for our move plus make payments for a school Adam is not even attending. I understand that we still need to forfeit the $400 deposit we made when we initially signed the contract, and that is all right with us. However, I must ask you to consider allowing us to cancel the contract due to our move to Calgary. Unfortunately, even if Berry Hill is unable to release us from the contract, I will still ask the bank to cancel the post-dated cheques we gave you in September, simply because it does not make sense for us to pay. I hope you understand the difficult situation we are in. Again, I want to tell you that we have had a very positive experience with your school. Because he’s so shy, it took Adam a while to get comfortable with everyone at the school, but now he is enjoying the friendly, stimulating environment. Thank you for your time and understanding. Sincerely, Bart Wang",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Mr. Wang, I am 7. sorry to learn delighted to read distraught to hear amazed to find out about your situation here in Vancouver. It has been a pleasure getting to know Adam. It’s good news, though, that your 8. education p",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "to request a reduced tuition fee",
+            "to give thanks for a good experience",
+            "to ask for special consideration",
+            "to excuse an upcoming absence"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "He found a job in the city.",
+            "He has family who live there.",
+            "The cost of living is cheaper.",
+            "The wages for teachers are better."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "He needs his deposit money back.",
+            "His son is leaving the school.",
+            "His wife wants a better school.",
+            "His wife lost her job at the school."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "happy to begin a new grade",
+            "indifferent to the change",
+            "sad to leave his friends",
+            "relieved to get new teachers"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "He demands a meeting with the principal.",
+            "He says his wife recently lost her job.",
+            "He explains he is now working in Calgary.",
+            "He warns that he will cancel his cheques."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "How is this letter best described?",
+          "options": [
+            "threatening",
+            "polite",
+            "difficult",
+            "sympathetic"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "sorry to learn",
+            "delighted to read",
+            "distraught to hear",
+            "amazed to find out"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "education program",
+            "banking commitments",
+            "teaching contract",
+            "money troubles"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "you are moving away from the area",
+            "you have been laid off from work",
+            "your son has specialized learning needs",
+            "your term’s invoices have all been paid"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "your deposit funds",
+            "cancelling your cheques",
+            "Adam’s report cards",
+            "Adam’s letters of reference"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "be read with relief",
+            "arrive before its too late",
+            "encourage you to continue",
+            "save you some time"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Revised Performance Review Date: 04/13/16 To: Andrey Kovalenk From: Steve Nguyen Hi Andrey, Thank you for a productive meeting this morning. Following our discussion, I have made some revisions to your annual performance review document. You will find the final version attached with the revisions indicated in blue. I took into account what you mentioned about 1. showing initiative with ISS1000 participating in safety training keeping accurate records demonstrating leadership and changed your rating in this area accordingly. Please note that two of your ratings 2. are within the top category seem missing from the document fall below our expectations changed after our meeting , but the 3. troubleshooting process sanitation of your desk new ISS1000 product legibility of your logs should clearly be a high priority for you in the year ahead. We simply cannot afford to ignore that any longer. To summarize, your 4. punctuality is 100% this year work is mostly on target tasks will continue to expand first follow-up will be in 2 weeks . On behalf of the technical department, I would like to take this opportunity to thank you for another successful year. The last step in the process is for you to 5. add your comments to the bottom of the document send this document directly to Human Resources sign the document and send it back to me meet with your supervisor to discuss the document . Regards, Steve",
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "showing initiative with ISS1000",
+            "participating in safety training",
+            "keeping accurate records",
+            "demonstrating leadership"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "are within the top category",
+            "seem missing from the document",
+            "fall below our expectations",
+            "changed after our meeting"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "troubleshooting process",
+            "sanitation of your desk",
+            "new ISS1000 product",
+            "legibility of your logs"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "punctuality is 100% this year",
+            "work is mostly on target",
+            "tasks will continue to expand",
+            "first follow-up will be in 2 weeks"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "add your comments to the bottom of the document",
+            "send this document directly to Human Resources",
+            "sign the document and send it back to me",
+            "meet with your supervisor to discuss the document"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "meeting yesterday with Andrey and the technical department.",
+            "revising Andrey’s appraisal as requested by the other boss.",
+            "mentioning Andrey’s training refresher earlier in 2016.",
+            "deciding that Andrey excels in more than just one area."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "pleased with Andrey’s work.",
+            "concerned about safety at work.",
+            "discouraged by Andrey’s bad habits.",
+            "interested in giving high ratings."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "Steve now expects Andrey will?",
+          "options": [
+            "suggest changes to the document.",
+            "provide feedback on the document format.",
+            "forward the document to someone else.",
+            "accept the document as being final."
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. Caribana is an annual summer arts and culture carnival held in Toronto, Ontario. It’s modelled after many such carnivals occurring throughout the Caribbean islands and is now the largest festival of its kind in North America. Every year Caribana draws more than two million people, many of whom come to Canada just for the impressively elaborate event. Thanks to Caribana, about $400 million a year flows into Ontario, about half of which goes to the government in tax revenues.\n\nB. Caribana—the name is intended to suggest both the Caribbean and Canada—started in 1967 as the Caribbean community’s contribution to Canada’s centennial celebrations. It celebrates not only Canada’s centennial, but also Caribbean culture and the African emancipation, when the enslavement of African people in Canada was declared illegal on August 1, 1834. However, since the 1980s, Caribana has included elaborate and impressive contributions from cultural groups in Central America, South America, and Africa, as well.\n\nC. The festival celebrates music with indigenous songs and instrumental music including calypso, soca, reggae, and salsa. The performers’ contributions include not only music but also dance, masquerade, and oral traditions that feature storytellers and comedians performing in ’talk tents.’ Arguably the most significant events in the two-week festival are the steel band street parties. The steel drum, originating from Trinidad and Tobago, is the only non-electric musical instrument invented in the twentieth century. In fact, one notable moment from the first Caribana was a flawless three-piece performance by a steel band during a blackout caused by a rainstorm. In addition to all the entertainment, visitors may indulge in a variety of Caribbean food ranging from the expensive to the economical.\n\nD. The highlight of the festival, however, is the grand parade. Although its route has changed over the years, it continues to be an electrifying spectacle of colour, costumes, music, and dance that covers several miles, dazzling the dense crowds that line both sides of the streets. However, since this parade is carnival style, anyone can join in and contribute in their own way. Parade participants are organized into masquerade groups called ’bands’ (now over a hundred), each of which has a particular theme—historical, political, fantastical—and is led by a ’king’ or ’queen.’ The parade is also a competition, and the bands are judged on elements including energy, creativity, and costumes that are typically quite lavish .\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "The carnival’s title conveys its cross-cultural origins.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Caribana makes a significant contribution to its community.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "In the opening year of the festival, performers overcame a difficult situation.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Each year, Caribana highlights the contributions of a different cultural group.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "The carnival hosts a variety of performance genres.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "The costumes seen at Caribana are impressively elaborate.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "The festival’s crowning moment encourages collaboration with spectators.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. Ever heard of Firmicutes, Bacteroidetes, or Verrucomicrobia? While these names might sound like an alien species from a thriller movie, they are, in fact, microscopic residents within our very own bodies. Indeed, they’re just a few of the many microorganisms which make up the human microbiome, a term which refers to all of the microorganisms within the human body. It turns out that a healthy human body is teeming with a wide variety of microorganisms, including bacteria, fungi, and even viruses, with many human ailments linked to a reduction in this diversity. According to researcher Ellie Kim, her investigations have found correlations between human microbiomes and a diverse array of diseases. “The role that these tiny creatures appear to have on health is profound and will open doors to new kinds of medical treatments,” Kim enthuses. She envisions that correcting microbiome imbalances may soon replace the practice of wiping out entire colonies of microorganisms with antibiotics. Indeed, with antibiotic-resistant bacteria on the rise, our current methods of treating bacterial illnesses are becoming worryingly obsolete. Dietician Carlos Gomez is unconvinced. He contends that it isn’t clear whether the microbiome changes associated with various diseases are the cause of, or simply the secondary effect, of disease. “Studies have found both a decrease in gut diversity and a rise in gastrointestinal illnesses when travellers eat new dishes,” says Gomez. He acknowledges that gut microorganisms typically undergo changes when digesting unfamiliar foods. Gomez emphasizes, “It’s uncertain whether supplementing yourself with a better balance of microorganisms, without an accompanying avoidance of these foods, would impact overall gut health.” Magali Beauchamp, however, is willing to take her chances. Although stomach troubles aren’t a concern for her, Beauchamp struggled with eczema—a skin condition—for years. She tried an array of the usual topical treatments, but to no avail. Under her doctor’s supervision, she resorted to probiotics, which are live microorganisms which can be consumed to balance the body’s microbiome. Within months, she found relief. A now healthy Beauchamp markets probiotic foods to stores across Canada, believing everyone can benefit from a few extra critters.",
+      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. Thank you f",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "The article mainly discusses the",
+          "options": [
+            "impact of diseases on the body.",
+            "considerations against antibiotic use.",
+            "importance of bacterial balance.",
+            "types of microorganisms in the body."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Ellie Kim is excited about",
+          "options": [
+            "new microorganisms.",
+            "bacterial evolution.",
+            "updated antibiotics.",
+            "potential discoveries."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "The author implies that antibiotics might one day be",
+          "options": [
+            "depleted.",
+            "harmful.",
+            "useless.",
+            "impricise."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "According to Carlos Gomez, what is true about gut health?",
+          "options": [
+            "Dietary changes prevent the evolution of gut bacteria.",
+            "Diseases are caused by having unstable gut bacteria.",
+            "Probiotics allow gut bacteria to adapt to new foods.",
+            "Adjustments in what we eat can affect gut bacteria."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "ineffective.",
+            "risky.",
+            "unconventional.",
+            "unapproved."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "fictional",
+            "edible",
+            "dangerous",
+            "extict"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "traditional remedies",
+            "medical findings",
+            "research methods",
+            "microbiome substitutes"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "a natural phenomenon",
+            "an unexpected problem",
+            "an inevitable outcome",
+            "an increasing concern"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "unknown",
+            "predictable",
+            "absent",
+            "direct"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "exercise program",
+            "medicinal research",
+            "dietary solution",
+            "health problem"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You live across from an elementary school where a construction team is working outside. You notice that the construction site does not have a safety fence around it and that it is too noisy during class. You are worried about children getting hurt after school or having difficulty learning in class.\n\nWrite an email to the construction company. Your email should do the following things:",
+      "email_bullets": [
+        "Describe what you have seen",
+        "Explain why you are worried",
+        "Suggest how they could work more safely."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Construction Company",
+      "sample_answer": "**To Whom It May Concern,** I am writing to express my concerns regarding the construction activities that are made these days in this area. Since this operation is done near an elementary school without any safety fence around it, I am worried about its consequences. First of all, it makes too noisy. For example, destroying old buildings during the day makes a lot of noise. As a result, children can't concentrate on their lessons. Another concern is that the children getting hurt because there isn't any safety situation for protection. For instance, students can become near to the construction site without any monitoring. This has caused an increase in the probability of getting hurt for them. Considering these circumstances, I think it is necessary to make a fence around it. Additionally, it would be a good idea to postpone the noisy operations to the weekend. I would appreciate it if you could consult with some experts about solving these issues. Thank you for your consideration. I look forward to hearing from you. Regards,"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "New Airport Survey The city council is considering two empty sites as possible places to build a new airport. All residents are being asked to complete an opinion survey. One is in the downtown area and the other is 10 km away from the city centre. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think the airport should be built in the downtown area. I think the airport should be built far from the downtown area. Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend started a new job and is a very shy person. She would like to get to know her co-workers. Advise her about different ways to make friends at work."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you spoke in front of a group of people. Maybe you can talk about a presentation you gave in class, a report you delivered at work, or a speech you made at a wedding. Where did it happen, what did you say, and how did it make you feel?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 14 Test A] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 14 Test A] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your friend is going to a flower shop to buy a birthday gift for his sister and has asked you to help him choose something. You find two suitable bouquets that you think his sister would like. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Venus Flytrap costs $35 No scent at all Can capture insects Mixed Bouquet costs $35 Strong scent Mix of colourful flowers with green leaves",
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Venus Flytrap costs $35 No scent at all Can capture insects",
+          "badge": "Option A",
+          "price": "$35",
+          "specs": [
+            "Venus Flytrap costs $35 No scent at all Can capture insects"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Mixed Bouquet costs $35 Strong scent Mix of colourful flower",
+          "badge": "Option B",
+          "price": "$35",
+          "specs": [
+            "Mixed Bouquet costs $35 Strong scent Mix of colourful flowers with green leaves"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Iris Bouquet costs $15 Light, subtle scent Purple irises wit",
+        "badge": "Your Friend’s Choice",
+        "price": "$15",
+        "specs": [
+          "Iris Bouquet costs $15 Light, subtle scent Purple irises with long stems"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your friend is going to a flower shop to buy a birthday gift for his sister and has asked you to help him choose something. You find two suitable bouquets that you think his sister would like. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your friend is suggesting the other bouquet. Persuade your friend that the bouquet you chose is more suitable by comparing the two options."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your best friend is visiting your city for 1 week and has asked to stay with you and your roommate. She doesn’t want to stay at a hotel because it is very expensive. Your roommate does not want her to stay at your place because your friend is very messy. Choose ONE: EITHER Talk to your best friend. Explain why you cannot let her stay at your place. OR Talk to your roommate. Explain why you should let your friend stay at your place."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at a shoe store and you see a pair of interesting shoes that your sister, Josie, might like. Call Josie and describe in detail what the shoes look like. Ask her if she would like to buy them.",
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

@@ -1,0 +1,1244 @@
+{
+  "slug": "set-05-a",
+  "set_number": 5,
+  "variant": "A",
+  "title": "CELPIP Mock — Set 5 • Test A",
+  "source_title": "CELPIP Golden — Set 5 Test A",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Adler Seems Problem Main",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Hello, Mr. Adler, you asked me to come over? MAN: Yes, thanks, please come in. WOMAN: What seems to be the problem? MAN: Well, I know it’s sunny outside, but inside it’s so cold! I have both heaters turned on, but I’m still freezing. The house is small and I thought it would be easy to heat, but I see now that the ceilings are high. I turned the ceiling fan on, to push the hot air down, but it’s pulling the hot air up. I can’t figure out how to make it change direction. WOMAN: You can’t. The fan is only for the summer. But this cold weather is very unusual. Normally, it’s warmer than this. MAN: Do you know how long it will last? WOMAN: They say only for a few days. Unfortunately, they’re calling for rain after that. But I can have some firewood delivered, if you like. MAN: Um . . . Could you show me how to use the woodstove first? WOMAN: Of course! MAN: Okay . . . then, yes, I’d like some firewood delivered. WOMAN: All right, but it probably won’t get here until tomorrow. In the meantime, I’ll bring over another heater for you.",
+          "image_url": "https://www.celpiphub.com/storage/pack/5/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_2.mp3",
+          "transcript": "WOMAN: Hello? MAN: Oh, come in. WOMAN: Here’s the extra heater. Where would you like it? MAN: Right here in the living room is perfect. In the corner so I don’t trip over it. WOMAN: Okay, this is the button to turn it on. And this— MAN: —is the button to turn it off, yes, yes. And I see that I can set the temperature. And then it will shut off by itself, right? WOMAN: Yes. Afterwards, when you don’t need it anymore, just put it away in the closet or something. It’ll be good to have an extra heater here. MAN: Okay—and thanks for bringing it over so quickly.",
+          "image_url": "https://www.celpiphub.com/storage/pack/5/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: The wood has been delivered, I see. MAN: Yes, thank you. I asked them to stack it near the door. WOMAN: Good. Okay, now before you light the fire, slide the damper—this handle—to the right to open the chimney. Otherwise, the house will fill with smoke. MAN: Like this? WOMAN: No, to the right. MAN: Ah. And then I put some wood into the stove? WOMAN: No, first, crumple up some newspaper . . . next you put in some small pieces of wood . . . and then you light it. Once there is a nice, small fire, you can put in bigger pieces of wood, one at a time, carefully. Make sure you always close the door though. MAN: And when the fire is completely out, I turn the handle to close the chimney? To the left? WOMAN: Yes, but just in case, I’ll come back later.",
+          "image_url": "https://www.celpiphub.com/storage/pack/5/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Hello, Mr. Adler, you asked me to come over? MAN: Yes, thanks, please come in. WOMAN: What seems to be the problem? MAN: Well, I know it’s sunny outside, but inside it’s so cold! I have both heaters turned on, but I’m still freezing. The house is small and I thought it would be easy to heat, but I see now that the ceilings are high. I turned the ceiling fan on, to push the hot air down, but it’s pulling the hot air up. I can’t figure out how to make it change direction. WOMAN: You can’t. The fan is only for the summer. But this cold weather is very unusual. Normally, it’s warmer than this. MAN: Do you know how long it will last? WOMAN: They say only for a few days. Unfortunately, they’re calling for rain after that. But I can have some firewood delivered, if you like. MAN: Um . . . Could you show me how to use the woodstove first? WOMAN: Of course! MAN: Okay . . . then, yes, I’d like some firewood delivered. WOMAN: All right, but it probably won’t get here until tomorrow. In the meantime, I’ll bring over another heater for you.\n\n[Section 2]\nWOMAN: Hello? MAN: Oh, come in. WOMAN: Here’s the extra heater. Where would you like it? MAN: Right here in the living room is perfect. In the corner so I don’t trip over it. WOMAN: Okay, this is the button to turn it on. And this— MAN: —is the button to turn it off, yes, yes. And I see that I can set the temperature. And then it will shut off by itself, right? WOMAN: Yes. Afterwards, when you don’t need it anymore, just put it away in the closet or something. It’ll be good to have an extra heater here. MAN: Okay—and thanks for bringing it over so quickly.\n\n[Section 3]\nWOMAN: The wood has been delivered, I see. MAN: Yes, thank you. I asked them to stack it near the door. WOMAN: Good. Okay, now before you light the fire, slide the damper—this handle—to the right to open the chimney. Otherwise, the house will fill with smoke. MAN: Like this? WOMAN: No, to the right. MAN: Ah. And then I put some wood into the stove? WOMAN: No, first, crumple up some newspaper . . . next you put in some small pieces of wood . . . and then you light it. Once there is a nice, small fire, you can put in bigger pieces of wood, one at a time, carefully. Make sure you always close the door though. MAN: And when the fire is completely out, I turn the handle to close the chimney? To the left? WOMAN: Yes, but just in case, I’ll come back later.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "The house is too cold.",
+            "The firewood is too wet.",
+            "The heaters won’t turn on.",
+            "The ceiling fan won’t spin."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "What is the man’s main complaint?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "confused",
+            "helpful",
+            "angry",
+            "funny"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "Which word best describes the woman?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "rainy",
+            "sunny",
+            "colder",
+            "warmer"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What is the weather normally like?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "return it to the woman",
+            "store it in the house",
+            "give it to someone else",
+            "leave it in the living room"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What should the man do with the heater later?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "He thinks the extra heater won't work.",
+            "He believes the heater is easy to use.",
+            "He expected a larger heater.",
+            "He won’t use the extra heater."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What is likely true of the man?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "to deliver a stack of firewood",
+            "to help rid the house of smoke",
+            "to explain how to use the stove",
+            "to help the man stack firewood"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "What is the purpose of the woman’s visit?",
+          "segment_index": 2,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "He moved the handle too far.",
+            "He moved the handle too many times.",
+            "He moved the wrong handle.",
+            "He moved the handle in the wrong direction."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "What did the man do wrong when he opened the chimney?",
+          "segment_index": 2,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "The man has asked her to return.",
+            "She wants to make sure all is well.",
+            "The man will pay her for the firewood then.",
+            "She will bring the man something else."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "Why does the woman say she’ll come back later?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Installation Date Survived Apartment",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_4.mp3",
+          "transcript": "MAN: Hi, can I help you? WOMAN: Hi, this is Charlene at CableTron calling. We have an installation date for you. MAN: CableTron! Great, finally! I’ve survived three weeks in my apartment without the internet, and I’m starting to lose my mind. Let me just log into my calendar here . . . hmm . . . Sorry, the internet is a little slow in this coffee shop. WOMAN: It’ll be a lot faster in your home with CableTron. When you placed your service order, you said you were available in the mornings. Our installation technician will come to your house between 7:30 am and 12:00 noon on Thursday, April 10. MAN: Oh no . . . that’s the day I’m supposed to bring my car to the auto shop for a mechanical check. I’m new to this province, and my car needs a safety inspection before I can register it in Ontario. Both have to be done by the 15th. WOMAN: If you can’t take our April 10th appointment, the next available one will be April 18th. I’m sorry, but we’re unbelievably busy this time of year. Can you change your car appointment, by any chance? MAN: Good question. Well, what do you think . . . Which do I need more urgently right now: the internet or my car? WOMAN: I’m afraid you’re asking the wrong person! I’m a computer geek who doesn’t drive and rides her bike everywhere, so I know which one I’d pick. But I’m biased. MAN: I’m guessing the mechanics have a bit more flexibility in their schedule than CableTron, so I’ll go for the internet installation. I’ll call the garage when I get off the phone. I’m pretty sure they can accommodate. WOMAN: I hope so. But if you need to reschedule your CableTron installation, please call us 48 hours in advance. And by the way, welcome to the province of Ontario. MAN: Thank you! I’ll see your technician on the 10th."
+        }
+      ],
+      "transcript": "MAN: Hi, can I help you? WOMAN: Hi, this is Charlene at CableTron calling. We have an installation date for you. MAN: CableTron! Great, finally! I’ve survived three weeks in my apartment without the internet, and I’m starting to lose my mind. Let me just log into my calendar here . . . hmm . . . Sorry, the internet is a little slow in this coffee shop. WOMAN: It’ll be a lot faster in your home with CableTron. When you placed your service order, you said you were available in the mornings. Our installation technician will come to your house between 7:30 am and 12:00 noon on Thursday, April 10. MAN: Oh no . . . that’s the day I’m supposed to bring my car to the auto shop for a mechanical check. I’m new to this province, and my car needs a safety inspection before I can register it in Ontario. Both have to be done by the 15th. WOMAN: If you can’t take our April 10th appointment, the next available one will be April 18th. I’m sorry, but we’re unbelievably busy this time of year. Can you change your car appointment, by any chance? MAN: Good question. Well, what do you think . . . Which do I need more urgently right now: the internet or my car? WOMAN: I’m afraid you’re asking the wrong person! I’m a computer geek who doesn’t drive and rides her bike everywhere, so I know which one I’d pick. But I’m biased. MAN: I’m guessing the mechanics have a bit more flexibility in their schedule than CableTron, so I’ll go for the internet installation. I’ll call the garage when I get off the phone. I’m pretty sure they can accommodate. WOMAN: I hope so. But if you need to reschedule your CableTron installation, please call us 48 hours in advance. And by the way, welcome to the province of Ontario. MAN: Thank you! I’ll see your technician on the 10th.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "a Government of Ontario employee",
+            "an internet company representative",
+            "the man’s personal assistant",
+            "a secretary at an auto garage"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Who is the woman?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "His internet is broken.",
+            "He’s using public Wi-Fi.",
+            "He forgot his password.",
+            "His computer is slow."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why does the man have difficulty logging in?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "tell the man his appointment date",
+            "ask the man when he’s available",
+            "ask the man which date he prefers",
+            "ask the man to re-schedule an appointment"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "What did the woman intend to do with this phone call?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "His calendar is in error.",
+            "His appointments conflict.",
+            "His home internet is slow.",
+            "His car has broken down."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why does the phone conversation frustrate the man?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "ignores the woman’s recommendation",
+            "reschedules his CableTron appointment",
+            "goes along with the woman’s plan",
+            "refuses the woman’s request"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What does the man do in the end?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Looking Start College Club",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Hi! I’m looking to start a college club and I was told that the Student Society office was the right place to ask. MAN: I can definitely help you out with that. What kind of club are you interested in starting? WOMAN: Well, I found a brochure of clubs around campus and I noticed there wasn’t a music club! I play guitar and I sing, and I thought maybe it would be fun to start a club so students could get together and make some music! MAN: That’s awesome! Okay, let’s get you started. You will need ten students who support your club and will sign a petition to launch your club. There’s a special day next week . . . club day . . . where you can set up a table with posters or signs to gain students’ interest in your club. WOMAN: That sounds fun! I’m sure I can get at least ten people interested. Is there funding for the club? MAN: Yes, if you get ten signatures and start your club, the Student Society budgets $40 to new clubs and that money can be used towards anything, such as event planning or food. If you’re looking for additional funding, you could apply for a grant of up to $300. WOMAN: Wow! Maybe in the future we could even put on a concert at the college pub or something. And where do clubs usually meet? Do they book rooms? MAN: Clubs get the privilege of accessing a lot of college space, like any of the rooms or lecture halls. You could even hold club meetings outdoors! The only thing you’d have to be careful about is the noise level, as you’re going to be a music club. I’d recommend the Couch Lounge next to the college pub. You can be loud, and there’s even a piano there. WOMAN: Great! Is there a form I need to fill out? MAN: Ah yes. Are you going to be the president of the club? There can be up to three executives. WOMAN: Just me for now! MAN: Perfect. Fill out the form and get your ten signatures, then we can process your application."
+        }
+      ],
+      "transcript": "WOMAN: Hi! I’m looking to start a college club and I was told that the Student Society office was the right place to ask. MAN: I can definitely help you out with that. What kind of club are you interested in starting? WOMAN: Well, I found a brochure of clubs around campus and I noticed there wasn’t a music club! I play guitar and I sing, and I thought maybe it would be fun to start a club so students could get together and make some music! MAN: That’s awesome! Okay, let’s get you started. You will need ten students who support your club and will sign a petition to launch your club. There’s a special day next week . . . club day . . . where you can set up a table with posters or signs to gain students’ interest in your club. WOMAN: That sounds fun! I’m sure I can get at least ten people interested. Is there funding for the club? MAN: Yes, if you get ten signatures and start your club, the Student Society budgets $40 to new clubs and that money can be used towards anything, such as event planning or food. If you’re looking for additional funding, you could apply for a grant of up to $300. WOMAN: Wow! Maybe in the future we could even put on a concert at the college pub or something. And where do clubs usually meet? Do they book rooms? MAN: Clubs get the privilege of accessing a lot of college space, like any of the rooms or lecture halls. You could even hold club meetings outdoors! The only thing you’d have to be careful about is the noise level, as you’re going to be a music club. I’d recommend the Couch Lounge next to the college pub. You can be loud, and there’s even a piano there. WOMAN: Great! Is there a form I need to fill out? MAN: Ah yes. Are you going to be the president of the club? There can be up to three executives. WOMAN: Just me for now! MAN: Perfect. Fill out the form and get your ten signatures, then we can process your application.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "so more people can hear live music",
+            "so she can help people learn to play music",
+            "so she can practice with her group",
+            "so students can play music together"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why does the woman want to start a music club?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "advertising so people know about them",
+            "cleaning up well after them",
+            "including everyone who comes",
+            "keeping the noise level acceptable"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What must the woman think about when planning their sessions?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "a development plan",
+            "a space to meet",
+            "agreement of 10 people",
+            "a letter from a professor"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What does the woman need to start a club?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "a concert",
+            "a festival",
+            "a course",
+            "a competition"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "What kind of event is the woman thinking of organizing?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "at the Student Centre",
+            "at the local pub",
+            "in empty classrooms",
+            "in student residence"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Where do clubs usually meet?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "the man",
+            "three executives",
+            "the woman",
+            "a group of students"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "Who will lead the club?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Resident Lethbridge Alberta Lost",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_6.mp3",
+      "transcript": "A resident of Lethbridge, Alberta, has lost the use of his backyard due to a family of unexpected guests. Henry Chang says a pair of raccoons gave birth to a litter of baby raccoons in his storage shed, a wooden structure where he keeps his tools. Chang said that he hadn’t renovated the shed yet because it’s old and has a hole in the side. He guessed the raccoons thought it was a good place to raise a family. Chang soon discovered he could not enter his backyard at all, as parent raccoons are fiercely protective and aggressive when raising their young. On the bright side, however, Chang joked that he doesn’t have to tell his children to stop watching T.V. because they’re too busy watching the raccoon family from the living room. Even so, Chang plans to fix the shed after the raccoons leave so that the same problem doesn’t happen again next year. Local wildlife expert James Wade reminds residents that urban raccoons are very common, but certain steps can be taken to keep them out of our houses and backyards. Wade said the best approach was to block holes in places where raccoons may nest.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The raccoons used the shed to _____",
+          "options": [
+            "keep warm.",
+            "sleep at night.",
+            "hide from Mr. Chang.",
+            "have their babies."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "A negative result was that Mr. Chang _____",
+          "options": [
+            "worried about his children.",
+            "began watching too much TV.",
+            "couldn’t use his backyard.",
+            "had to fix the hole."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "A positive result was that Mr. Chang’s _____",
+          "options": [
+            "children could play with the raccoons.",
+            "children liked watching the raccoons.",
+            "shed was large enough for the raccoons.",
+            "shed was put to good use."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "In the future, Mr. Chang will _____",
+          "options": [
+            "repair the shed.",
+            "build a new shed.",
+            "leave holes for raccoons.",
+            "allow raccoons in the yard."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "According to the wildlife expert, raccoons _____",
+          "options": [
+            "are common in cities.",
+            "are afraid of humans.",
+            "are very dangerous.",
+            "make good pets."
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Janet Together Talk Situation",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/5/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Janet: Thanks for getting together today. We need to talk about the situation at the hospital gift shop. We need to understand exactly what’s going on so we can report at the Hospital Auxiliary meeting next week. Jason: What situation? I haven’t heard anything. Alec: Haven’t you noticed that some of the stock has been disappearing more quickly than usual? If you check the sales records, sales haven’t been going up, if anything they’ve been going down lately. Jason: How can that be? Doesn’t everybody know that we’re a volunteer organization and that all the money we raise there goes to buying medical supplies? Alec: Well, you’d think so! I mean certainly, the staff appreciate the work that we do. I’m positive it’s no one from staff involved. Jason: So are you saying that somebody has stolen the stock? One of the volunteers? Or a customer? And that someone is stealing money from the cash register? That would have to be one of the gift shop volunteers, right? Alec: It’s just too dreadful to think about. But we have to decide what we’re going to do about the situation. Janet: I think first we should compare the computer inventory with what we actually have in the store. That way, we can identify what’s missing and how much money has actually been lost. Alec: That’s a good idea. You know, maybe it’s someone from staff who’s just taken something home on approval and forgot to pay for it. I mean, maybe that’s all that’s happening. Jason: Well, there should be a record so that we can tell at a glance what hasn’t been paid for yet and by whom Janet: There is—there’s a notebook. Maybe people have forgotten about it. You know what, we should just get rid of on-approval privilege. It’s always been a nuisance. Jason: Maybe we should install a security camera. That way, if the problem continues, we can know exactly what’s happening, and we can involve the police. I could price some different cameras and then bring up the idea at the next meeting. Alec: I can call all the volunteers who work in the gift shop and let them know to be more to watchful. That way, they’ll know that we are aware there’s a theft problem going on. If it is a volunteer involved, maybe that will resolve the issue. Janet: First, let’s get the inventory done and see how serious the situation actually is. Maybe the shelves just look empty and it’s not as bad as we think it is. I can do it tomorrow morning.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What are the roles of these three people? _____",
+          "options": [
+            "managers of a volunteer organization",
+            "distributors of medical supplies",
+            "trainers of hospital volunteers",
+            "cashiers at the hospital gift shop"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What is the primary purpose of their meeting? _____",
+          "options": [
+            "to investigate a problem",
+            "to take stock of inventory",
+            "to follow up on a meeting",
+            "to discuss volunteer workers"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Why does Jason, the man on the left, ask so many questions? _____",
+          "options": [
+            "He thinks Janet knows what happened.",
+            "He is unaware of the state of affairs.",
+            "He disagrees that there is a problem.",
+            "He wants to attract their attention."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "What is the purpose of the gift shop? _____",
+          "options": [
+            "to collect funds for hospital supplies",
+            "to provide volunteering opportunities",
+            "to raise money for volunteer projects",
+            "to finance the hospital's expansion"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "Why does Alec, the man in the middle, rule out hospital staff as suspects? _____",
+          "options": [
+            "The staff are aware of the security camera.",
+            "The staff reported the missing inventory.",
+            "The staff support the gift shop.",
+            "The staff undergo security checks."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "How does the meeting end? _____",
+          "options": [
+            "They remain conflicted about what to do.",
+            "They have each taken on a specific task.",
+            "They decide to postpone the investigation.",
+            "They have prepared a report for the hospital."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "Why isn’t the on-approval system working? _____",
+          "options": [
+            "People fail to keep track of items taken.",
+            "Volunteers are unaware of the notebook.",
+            "The same items are always being taken.",
+            "Too much time is wasted checking inventory."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What is one possible explanation given for the situation? # _____",
+          "options": [
+            "Customers know the shop lacks proper security.",
+            "The shop's inventory lists are inaccurate.",
+            "Shop workers have reduced stock prices.",
+            "Shop workers have neglected to pay for items."
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Welcome Community Centre Workshop",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/5/A/listening/CE_main_best_7.mp3",
+      "transcript": "Welcome, everyone, to today’s community centre workshop on purchasing a vehicle. Buying a car can certainly seem like a daunting task, but it’s not actually as complicated as it seems. The fact of the matter is, what you need really depends on why you need it. This morning we will explore three options to help you make your decision: buying a used car, buying a new car, and leasing a new car. Business owner Jane Repton prefers to buy a used car because it’s the cheapest option. Not only is the vehicle itself cheap, but insurance for the vehicle will also be low-cost since you’d probably just get the minimum—the insurance required by law. Presumably you wouldn’t get replacement insurance: if the car is damaged beyond repair in an accident, you just get rid of it and buy another one. That being said, buying a used car can be risky because there’s no warranty: you’ll have to pay for any repairs yourself. And even Repton admits that used cars can be unreliable. She admits that she takes the bus to work more often than she’d like. Car salesperson Ron McNab says that if you depend heavily on your vehicle, you should go with a new car. If you lease, there’s a limit of 20,000 kilometers annually, more than that and it’ll cost you. So McNab prefers to buy. Another advantage of buying new is that you know the vehicle’s history from day one, and you’ll be the one managing its long-term condition. McNab always chooses a new car. Yes, they’re more expensive than used cars, but it’s possible to get a car loan with no interest—‘zero-percent financing,’ they call it. Plus, with a new car, you can get up-to-date safety features and the best fuel economy. On the other hand, lawyer Tom Purdy prefers to lease cars. He pays the monthly fee, and when the lease is up, he turns the car in and leases a new one. The reason he prefers to lease is because the company leasing the car looks after everything, including maintenance and repairs. All the driver has to do is get gas and pay the monthly premium. According to Purdy, it’s hassle-free driving. However, Repton and McNab agree that they would never lease, claiming that it takes a lawyer to understand all the legal jargon in the contract.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "One advantage of choosing a used car is _____",
+          "options": [
+            "inexpensive insurance.",
+            "consumer protection laws.",
+            "access to the car’s history.",
+            "a variety of vehicle options."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "For business owner Jane Repton, buying a used car involves _____",
+          "options": [
+            "a compromise.",
+            "a legal ordeal.",
+            "a lot of time.",
+            "a lot of luck."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "It can be inferred that McNab _____",
+          "options": [
+            "doesn’t care how much a car costs him.",
+            "likes all the optional features of new cars.",
+            "drives more than 20,000 kilometers per year.",
+            "values short-term performance of a car."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Car salesperson Ron McNab prefers buying a new car because _____",
+          "options": [
+            "new cars require less paperwork.",
+            "new cars can be much better on gas.",
+            "he doesn’t mind paying monthly fees.",
+            "he thinks they’re the cheapest option."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Lawyer Tom Purdy is most interested in _____",
+          "options": [
+            "status and style.",
+            "convenience.",
+            "a clear contract.",
+            "safety."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "The speaker’s primary purpose is to _____",
+          "options": [
+            "facilitate an academic debate.",
+            "solicit audience participation.",
+            "introduce entertaining guests.",
+            "provide helpful information."
+          ],
+          "correct_index": 3
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Dear Mrs. Johnson, Please accept my application for the position of sales clerk in your department store, as advertised on your website. I have had the pleasure of reviewing your company’s website and am very enthusiastic about the position advertised. I believe that my skills and abilities make me the perfect candidate for this position, and I would be an asset to your sales team. With four years of experience selling footwear, and having worked for two years in a women’s clothing store at a local mall, I have developed effective customer service techniques. I enjoy working with the public, assisting shoppers by inquiring about their needs, and suggesting suitable products to meet their tastes and budget. The management team in the clothing store where I worked recognized my strong customer service skills by choosing me as ‘Employee of the Month’ on more than one occasion. I completed a customer service course at a local college, and attended additional training offered by my employer. As a sales associate, not only did I assist customers, but I also handled cash, credit card, and debit transactions. I processed returns, as well as performed opening and closing procedures in the store. These responsibilities show the level of trust that my employers put in me and my abilities. Finally, the store environment required that the staff work as part of a team, which is one of my strengths. I am also comfortable working on my own. Other important skills I gained in that role include completing sales reports, meeting sales targets, and ordering stock. Please find attached a resume outlining my retail experience, skills, and training. I feel that these qualifications equip me to make a valuable contribution to your retail establishment. I would appreciate the opportunity to discuss the position with you. I will contact you in ten days time to answer any questions you may have and to see if you need any other information from me. Thank you for your consideration. Sincerely, Brenda Ashburn",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Ms. Ashburn, Thank you for your application and interest in our company. I am glad to hear that you are 7. happy to be not tired of sure about excited about working at our store.You mentioned that you worked in a 8. sports store boutique shoe store call centre The correct option",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "reference letter.",
+            "letter of request.",
+            "letter of complaint.",
+            "cover letter."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "employer and job seeker.",
+            "employee and client.",
+            "manager and employee.",
+            "employee and sales rep."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "a letter from a co-worker.",
+            "a memo from an employment centre.",
+            "a job advertisement.",
+            "a personal ad."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "management.",
+            "customer service.",
+            "training others.",
+            "making a budget."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "trust others.",
+            "work as part of a team.",
+            "write cheques.",
+            "run sales meetings."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Because of her skills, experience, and training, Brenda will probably",
+          "options": [
+            "hire Mrs. Johnson.",
+            "be called for an interview.",
+            "get a promotion.",
+            "become ‘Employee of the Month.’"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "happy to be",
+            "not tired of",
+            "sure about",
+            "excited about"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "sports store",
+            "boutique",
+            "shoe store",
+            "call centre"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "the position is for a manager",
+            "we are not hiring anyone",
+            "the opening we have is",
+            "the manager has experience"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "targeting their needs",
+            "finding someone to help them",
+            "selling them expensive items",
+            "giving them a discount"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "winning awards",
+            "processing purchases",
+            "training staff",
+            "opening the store"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Are you free for lunch? To: Anna Smith From: Jeanette LeBlanc Hi Anna, Remember how you mentioned wanting to be more active? Well, I got this flyer in the mail for the recreation centre near our office and thought you might be interested in 1. signing up for a drop-in class trying out a weekend fitness class registering for a free trial class joining their team sports league . I’d only be available evenings though. Since changing departments, I’m at my desk by 7:00 a.m. every day (I miss getting picked up on your way to work!).As far as classes go, I’m hoping to get in shape before summer, meaning I’d like to go as many nights a week as possible. So my preference would be the 2. Beginner Spin Class Circuit Weight Training Intermediate Pilates Yoga for Adults class. Actually, I’m trying to convince my entire family to do the same. However, this place might not be the best for them since 3. children must be over 16 most classes are for women there isn’t a family rate most classes are for adults Anyways, I know you had mentioned wanting to try a bootcamp class, but, unfortunately, it isn’t 4. a drop-in class meant for beginners a challenging workout intended for adults Hopefully one of the other classes will workAlso, if we were to buy the monthly membership 5. our husbands get free memberships we get a reduced rate on classes our first month of classes are free we can attend any class for free .Definitely worth considering! Let me know!! Jeanette",
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "signing up for a drop-in class",
+            "trying out a weekend fitness class",
+            "registering for a free trial class",
+            "joining their team sports league"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "Beginner Spin Class",
+            "Circuit Weight Training",
+            "Intermediate Pilates",
+            "Yoga for Adults"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "children must be over 16",
+            "most classes are for women",
+            "there isn’t a family rate",
+            "most classes are for adults"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "a drop-in class",
+            "meant for beginners",
+            "a challenging workout",
+            "intended for adults"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "our husbands get free memberships",
+            "we get a reduced rate on classes",
+            "our first month of classes are free",
+            "we can attend any class for free"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "client",
+            "friend",
+            "boss",
+            "neighbour"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "She works in the morning.",
+            "She can get a ride with Anna.",
+            "She wants to avoid getting up early.",
+            "She prefers the classes being offered."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "What does Jeanette think about the membership?",
+          "options": [
+            "The family membership would be best.",
+            "It’s a great value for the money.",
+            "The trial membership is a good price.",
+            "It’s not as good as drop-in classes."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. In this age of global connectedness and social networking, it is hard to imagine that lost tribes still exist. However, the Sentinelese tribe of the Andaman Islands are just that. This indigenous group has been living on North Sentinel Island in the Indian Ocean’s Bay of Bengal for thousands of years. Living on a sea route that has been travelled since ancient times, the Sentinelese have impressively managed to avoid influence from outside civilizations. They are the last tribe of the Andaman Islands to maintain their isolation, mainly because of their hostile resistance to outsiders’ attempts at contact. B.Due to lack of access, little is known about the Sentinelese people. What knowledge exists comes either from observation from a distance or is based on comparison with other Andaman tribes. A hunter-gatherer society, the Sentinelese subsist mainly by hunting, fishing, and collecting wild plants, and do not appear to have developed any agricultural practices. The majority of their tools and weapons are made from stone and animal bones; however, there is some evidence that they make use of metal fragments that wash ashore. They use javelins and flatbows as weapons, in addition to a variety of arrows. Canoes, nets, and harpoons serve as fishing gear.\n\nC. Because contact with the Sentinelese tribe is nearly impossible, it is difficult to estimate the size of their population. Based on a limited number of encounters by outsiders and attempts by census officials to infer numbers by counting from a distance, it is estimated that there could be anywhere between 20 and 60 individuals. The island’s inhabitants tend to live in two types of dwellings. There are shelter-style huts that can house a group of three or four people. These huts have no walls, and their floors are covered in palm leaves. Additionally, there are more elaborate communal huts with raised floors and specific areas for fire.\n\nD. Starting in 1967, attempts at peaceful contact were made by the Indian government with the support of anthropologists. During these contact expeditions, gifts of coconuts were left on the shore on several occasions in an effort to diminish the aggressiveness the Sentinelese demonstrated toward strangers. The Indian authorities had limited success before finally discontinuing the expeditions out of concern for the tribe. Due to their isolation from the outside world, it was decided that contact with the tribe only put them at risk of contracting diseases. Since then, the government policy has been to leave the tribe alone.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Sentinelese isolation is surprising because travelers have long known about their island.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "The Indian government used to leave food offerings for the Sentinelese.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "The government is passing a bill to protect the Sentinelese community from modern diseases.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Census data on the Sentinelese have been collected by indirect observation.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "The Indian government stopped visiting the Sentinelese for fear of contagion.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "The Sentinelese aggressively reject any outside technology that washes ashore. The correct op",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. When a small town loses a major employer, the impact is enormous. Consider a community of about 20,000 people where 1,200 are employed at one business that suddenly lays off half of its employees. This happened recently at a Nova Scotia factory, Queenston Paper. The 600 dismissed employees were offered relocation, early retirement, or severance packages. One hundred fifty of the previous employees opted to relocate to another Queenston Paper factory in Nova Scotia. About 200, primarily those having built up a large enough pension, are considering retirement. Many others will receive a severance package of more than half their annual earnings. However, many feel this has little appeal since government taxes will take at least 40 percent. The rest have yet to choose their future. Janice Witherspoon says that she and her husband wanted to enjoy their attractive Queenston salaries for five more years. Feeling secure in working at the 50-year-old factory and with their seniority status, they have been spending instead of saving. Moving isn’t an option, she says. Real estate prices are far higher at the other Queenston Paper town, so the Witherspoons would end up in debt again. She scoffed at the ridiculous severance package. “Three choices”, she says, “but not one is really viable for us at this time of life.” Ginny Rousseau is more optimistic. An immigrant from France, Ginny loves the area. She and her family intend to stay. “It doesn’t cost a lot to live here,” she says, “so we’re going for early retirement. We’re already doing a little farming, a little gardening, and trying to be self-sustainable. It’s very rewarding.” Like Ginny, many Queenston Paper employees are not native to Canada, but they don’t all share her complacency. Without jobs, these relative newcomers have no reason to remain. Quite a few have packed their bags and headed west in search of work. \"It’s unfortunate,\" says David Santos, a Brazilian. \"With the low cost of rent, I have managed to save a lot. I had hoped to eventually save enough to bring my family over from Brazil. This would have been a great place for my kids to grow up. Without work though, there is no point in sticking around.\"",
+      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. It mystifies me why those laid off complain about their",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Which option is least attractive to the laid-off employees?",
+          "options": [
+            "early retirement",
+            "moving reimbursement",
+            "relocation",
+            "severance package"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "What do David and Ginny have in common?",
+          "options": [
+            "outlooks",
+            "backgrounds",
+            "savings",
+            "goals"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "David would agree with Janice that",
+          "options": [
+            "layoffs should be based on seniority.",
+            "housing is affordable in their town.",
+            "relocation is the best choice.",
+            "retirement is an attractive option."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Why are some of the laid-off employees moving away?",
+          "options": [
+            "Getting into farming is easier elsewhere.",
+            "They do not feel welcome in the community.",
+            "They took jobs at another manufacturing plant.",
+            "Industry salaries are higher in Western Canada."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Farming is becoming more common in the area.",
+            "The town is a pleasant place to settle down.",
+            "People need to go where the jobs are.",
+            "It is difficult for newcomers to find work."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "40% of my annual salary",
+            "the opportunity to work elsewhere",
+            "continued pension contributions",
+            "financial help to move"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "pay income taxes",
+            "contribute to their pension",
+            "cover their moving costs",
+            "dip into their savings"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "layoff",
+            "relocation",
+            "retirement",
+            "severance"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "commuting costs",
+            "accommodation costs",
+            "government taxes",
+            "salaries"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "Queenston",
+            "Santos",
+            "Rousseau",
+            "Witherspoon"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Your son has been experiencing some difficulties at his elementary school. He has been unhappy for several weeks. You want to talk to his teacher.\n\nWrite an email to the teacher in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Describe the problems your son is having.",
+        "Suggest some solutions to the problems.",
+        "Make an appointment with the teacher to discuss the problems and your solutions."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Elementary School Teacher"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "The City Manager is surveying the opinion of the community about family picnics held in public parks. On the one hand, public parks are created for people to enjoy nature. On the other hand, large family gatherings can be noisy and occupy a lot of park space. The City Manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. Family picnics should not be allowed in public parks. Family picnics should be allowed in public parks. Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend has just moved into your neighbourhood and wants to know about a good grocery store. Give her advice on which grocery stores are good, which are not good, and why they are good or bad."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you tried a new technology. Maybe you can talk about a new phone, a new computer, or a new GPS. Why did you get it, and how did it change your life?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 5 Test A] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 5 Test A] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You and your business partner are looking for an office to lease—you will be working alone in the office most of the time, but it will also be used for small meetings with two or three people. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your business partner that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Bright Double Office - $1200 per month - two computer work stations - seating for four - large desks Modern Single Office - $1300 per month - one work station - a sofa and a coffee table - shelves and storage space",
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Bright Double Office",
+          "badge": "Option A",
+          "price": "$1200 per month",
+          "specs": [
+            "$1200 per month",
+            "two computer work stations",
+            "seating for four",
+            "large desks"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Modern Single Office",
+          "badge": "Option B",
+          "price": "$1300 per month",
+          "specs": [
+            "$1300 per month",
+            "one work station",
+            "a sofa and a coffee table",
+            "shelves and storage space"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Your Business Partners Choice Your Business Partner’s Choice Original Single Office",
+        "badge": "Alternative Choice",
+        "price": "$1400 per month",
+        "specs": [
+          "$1400 per month",
+          "plenty of room for furniture",
+          "great sound insulation",
+          "natural light from window"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You and your business partner are looking for an office to lease—you will be working alone in the office most of the time, but it will also be used for small meetings with two or three people. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your business partner that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your business partner is suggesting another office. Persuade him that the office you chose is more suitable by comparing the two."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You are the soccer coach at a high school. This year is the first time that your soccer team qualified to compete in the national soccer match, but the competition is in another province. The school principal says that the school cannot afford to pay for the team’s travel and accommodation costs. Choose ONE: EITHER Explain to the school principal why the team should attend the soccer match. OR Explain to the team members why they cannot attend the soccer match."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think that social media such as Facebook, Twitter, and Tumblr should require users to verify their true identity, that is, to provide their real names and other personal information? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You saw an unusual animal by the side of the road. Call the local animal shelter. Provide a full and clear description of the animal and ask if anyone has lost it.",
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

@@ -1,0 +1,1245 @@
+{
+  "slug": "set-06-b",
+  "set_number": 6,
+  "variant": "B",
+  "title": "CELPIP Mock — Set 6 • Test B",
+  "source_title": "CELPIP Golden — Set 6 Test B",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Hoping Help Walk-in Clinic",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Hi. I was hoping you could help me. I’ve never been to this walk-in clinic before. I moved here a few months ago, and I still don’t have a family doctor, but I really need to see one right away. MAN: Sorry, but you’ll have to take a number and wait to be called. There are a couple people ahead of you. It shouldn’t be too long, though. WOMAN: Oh, sorry! I didn’t realize I had to take a number. I assumed that since no one was at the counter when I came in, I could just walk up. Where are the number tickets? MAN: Yeah, it happens all the time. The numbers are just to the left of the door, in the red dispenser. Like I said, it won’t be long. In the meantime, you can take a seat.",
+          "image_url": "https://www.celpiphub.com/storage/pack/6/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Number 47 please! WOMAN: Hi, I’m back. I’d like to see a doctor, please. I’ve been having sharp pains in my stomach for over a week now. MAN: Okay, I’ll just need to see your provincial health card please . . . And since we don’t have your information on file, I’m going to need you to fill out this patient information form. WOMAN: Sure. Oh darn, I don’t have a pen. Do you have one I could borrow? MAN: Yes, here you are. Please bring the form and pen back up when you’re done. WOMAN: Thank you. Oh wow! There are certainly a lot of questions here! MAN: You only need to fill it out for your first appointment and then we keep it on file. You can go and sit down and complete the form. It’ll only take a few minutes. WOMAN: Will it ever!",
+          "image_url": "https://www.celpiphub.com/storage/pack/6/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Okay, I filled out all the information I could. I don’t really know my family’s history of illnesses, so I just left that section blank. MAN: That’s all right. Oh, I see you missed this section on the back of the page—the one about your allergies and medications. WOMAN: Oops, I didn’t realize it was two-sided. Here you go. Do you know how long the wait will be? MAN: Well, it’s hard to say exactly. But at this point, it’s looking like at least one hour. WOMAN: One hour! Seriously? This waiting room is practically empty! MAN: Well, it is flu season. And sometimes people step out for a bit while they’re waiting. There are quite a few names ahead of yours, and only two doctors on duty. WOMAN: Well, I guess I don’t really have a choice. Let’s hope some of the people who have stepped out just decided to leave.",
+          "image_url": "https://www.celpiphub.com/storage/pack/6/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Hi. I was hoping you could help me. I’ve never been to this walk-in clinic before. I moved here a few months ago, and I still don’t have a family doctor, but I really need to see one right away. MAN: Sorry, but you’ll have to take a number and wait to be called. There are a couple people ahead of you. It shouldn’t be too long, though. WOMAN: Oh, sorry! I didn’t realize I had to take a number. I assumed that since no one was at the counter when I came in, I could just walk up. Where are the number tickets? MAN: Yeah, it happens all the time. The numbers are just to the left of the door, in the red dispenser. Like I said, it won’t be long. In the meantime, you can take a seat.\n\n[Section 2]\nMAN: Number 47 please! WOMAN: Hi, I’m back. I’d like to see a doctor, please. I’ve been having sharp pains in my stomach for over a week now. MAN: Okay, I’ll just need to see your provincial health card please . . . And since we don’t have your information on file, I’m going to need you to fill out this patient information form. WOMAN: Sure. Oh darn, I don’t have a pen. Do you have one I could borrow? MAN: Yes, here you are. Please bring the form and pen back up when you’re done. WOMAN: Thank you. Oh wow! There are certainly a lot of questions here! MAN: You only need to fill it out for your first appointment and then we keep it on file. You can go and sit down and complete the form. It’ll only take a few minutes. WOMAN: Will it ever!\n\n[Section 3]\nWOMAN: Okay, I filled out all the information I could. I don’t really know my family’s history of illnesses, so I just left that section blank. MAN: That’s all right. Oh, I see you missed this section on the back of the page—the one about your allergies and medications. WOMAN: Oops, I didn’t realize it was two-sided. Here you go. Do you know how long the wait will be? MAN: Well, it’s hard to say exactly. But at this point, it’s looking like at least one hour. WOMAN: One hour! Seriously? This waiting room is practically empty! MAN: Well, it is flu season. And sometimes people step out for a bit while they’re waiting. There are quite a few names ahead of yours, and only two doctors on duty. WOMAN: Well, I guess I don’t really have a choice. Let’s hope some of the people who have stepped out just decided to leave.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "Her family doctor’s office is closed.",
+            "She is returning for a follow-up visit.",
+            "It was recommended by a friend.",
+            "She doesn’t have a family doctor."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why is the woman at this clinic?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/6/B/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/6/B/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/6/B/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/6/B/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What does the woman need?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "a pen",
+            "her appointment card",
+            "a health card",
+            "her doctor’s name"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What does the man ask the woman for?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "lend him a pen",
+            "fill out some paperwork",
+            "apply for a health card",
+            "ask questions if needed"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What does the man ask the woman to do?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "surprised",
+            "upset",
+            "worried",
+            "confused"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "How does the woman feel about the form?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "annoyed",
+            "worried",
+            "happy",
+            "satisfied"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "How does the woman feel about the wait time?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "The waiting room is quite crowded.",
+            "The doctor is a popular specialist.",
+            "There is only one doctor at the clinic.",
+            "There are many sick people at this time of year."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Why is the wait to see a doctor so long?",
+          "segment_index": 2,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "go to another clinic",
+            "wait to see the doctor",
+            "come back another day",
+            "step out for some food"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What does the woman decide to do at the end?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Friends Wondering Plans Tomorrow",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_4.mp3",
+          "transcript": "You are about to hear a conversation between two people, a man and a woman, who are friends. WOMAN: Hi Andy, how are you? I was wondering . . . do you have any plans for tomorrow? MAN: Not in the morning, no. But in the afternoon, I was going to visit my grandmother at the nursing home. We spend some time together every Saturday. WOMAN: Oh, I hope she’s not ill. You’re such a thoughtful grandson! MAN: I suppose, but I don’t do it to be kind or anything. I genuinely enjoy spending time with her. She’s an amazing person. WOMAN: Then I’d like to meet her some time! Well, since you don’t have plans for the morning, would you like to come with me to pick strawberries? There are two ‘pick your own’ farms nearby, but I go to the one on Carter Road because it has the best strawberries. MAN: What, exactly, is a ‘pick your own’ farm? WOMAN: It’s exactly what it says! You go to the farm and buy an empty basket, unless you have your own. Then they take you out into the field, show you which row is ready to be picked next, and you just make your way along the row, filling your basket. When you’ve got as much as you want, you go back, they weigh what you have, and you pay. MAN: What an excellent idea! I imagine the fruit is cheaper when you pick your own? WOMAN: Usually, but not always. The same goes for the health factor. I incorrectly assumed that none of the ‘pick your own’ farms used pesticides. Now I know, I only go to the farm on Carter Road MAN: Ah. I’ll bet people who make their own strawberry jam get their strawberries at ‘pick your own’ farms, if only because they’d be fresh. WOMAN: That’s certainly true! Often they take their kids and make a day of it. Some farms even have a play area for the kids. MAN: Okay, let’s do it! We can take some fresh strawberries to my grandmother in the afternoon! I’ll introduce you!"
+        }
+      ],
+      "transcript": "You are about to hear a conversation between two people, a man and a woman, who are friends. WOMAN: Hi Andy, how are you? I was wondering . . . do you have any plans for tomorrow? MAN: Not in the morning, no. But in the afternoon, I was going to visit my grandmother at the nursing home. We spend some time together every Saturday. WOMAN: Oh, I hope she’s not ill. You’re such a thoughtful grandson! MAN: I suppose, but I don’t do it to be kind or anything. I genuinely enjoy spending time with her. She’s an amazing person. WOMAN: Then I’d like to meet her some time! Well, since you don’t have plans for the morning, would you like to come with me to pick strawberries? There are two ‘pick your own’ farms nearby, but I go to the one on Carter Road because it has the best strawberries. MAN: What, exactly, is a ‘pick your own’ farm? WOMAN: It’s exactly what it says! You go to the farm and buy an empty basket, unless you have your own. Then they take you out into the field, show you which row is ready to be picked next, and you just make your way along the row, filling your basket. When you’ve got as much as you want, you go back, they weigh what you have, and you pay. MAN: What an excellent idea! I imagine the fruit is cheaper when you pick your own? WOMAN: Usually, but not always. The same goes for the health factor. I incorrectly assumed that none of the ‘pick your own’ farms used pesticides. Now I know, I only go to the farm on Carter Road MAN: Ah. I’ll bet people who make their own strawberry jam get their strawberries at ‘pick your own’ farms, if only because they’d be fresh. WOMAN: That’s certainly true! Often they take their kids and make a day of it. Some farms even have a play area for the kids. MAN: Okay, let’s do it! We can take some fresh strawberries to my grandmother in the afternoon! I’ll introduce you!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "The woman extends an invitation to the man.",
+            "The man questions the woman about gardening.",
+            "The woman wants to meet the man's grandmother.",
+            "The man asks the woman about making jam."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What is the main purpose of the conversation?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "nursing homes",
+            "pick-your-own farms",
+            "directions to Carter Road",
+            "strawberry jam recipe"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What does the woman describe to the man?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "It is closer than the other one.",
+            "It has a playground.",
+            "The baskets are free.",
+            "The strawberries are better."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why does the woman prefer the farm on Carter Road?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "They are always far from the city centre.",
+            "They usually have special areas for children.",
+            "Their fruit is not necessarily free of chemicals.",
+            "Their fruit is cheaper than grocery store fruit."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What is true of pick-your-own farms?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "meeting Andy’s grandmother",
+            "picking strawberries",
+            "playing with children",
+            "making strawberry jam"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What will the woman likely be doing Saturday afternoon?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Welcome Renters Legal Clinic",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_5.mp3",
+          "transcript": "You are about to hear a conversation between a man and a woman. MAN: Welcome to the Renters’ Legal Clinic. What brings you here? WOMAN: Well, when I signed the lease to rent my apartment, my landlord made me pay extra, and I want that money back. MAN: What fees did the landlord charge you, apart from the first month’s rent? WOMAN: Well, the rent is $1,000 a month. In addition to that, he collected an equal amount for a “damage deposit,” which he said he’d repay at the end of the lease if the apartment was left in good condition. But what if he finds some excuse not to pay it back? MAN: Exactly. It’s illegal for landlords to collect damage deposits that are more than half a month’s rent in this province. The landlord should know that. It says so right in the lease agreement. Did you read that part of the contract before you signed it? WOMAN: No! He rushed through and turned that page really fast, so I didn’t even see where it said that! But can I just not pay the rent for the final month of the lease? The rent is $1,000 a month, so not paying for the last month would be the same as him refunding my deposit, right? MAN: Mmm, I wouldn’t recommend withholding rent money because then your landlord might come after you for nonpayment. What you should do is write a letter to your landlord requesting that half of the deposit be returned to you. WOMAN: Ah, so it’s better to be on the offensive? MAN: Right. I’ll dictate a letter for you to type and sign. The letter warns the landlord that the money was collected illegally and demands that if he doesn’t repay it to you in ten days, you’ll appeal to the Rental Board to recover the money. In that case, there’ll be a hearing in court, and the government will collect the money for you. WOMAN: Do I have to pay a lawyer? MAN: Not me—I volunteer my time. You pay the Rental Board. It costs $70 to file a claim—if that becomes necessary. But you’ll get that money back. The landlord will have to pay your deposit, plus the $70 and 6% interest. WOMAN: Sounds fair. MAN: Just be sure you send the letter by Registered Mail. That way you can track the delivery online and know whether or not he actually received it. WOMAN: Okay, let’s get started."
+        }
+      ],
+      "transcript": "You are about to hear a conversation between a man and a woman. MAN: Welcome to the Renters’ Legal Clinic. What brings you here? WOMAN: Well, when I signed the lease to rent my apartment, my landlord made me pay extra, and I want that money back. MAN: What fees did the landlord charge you, apart from the first month’s rent? WOMAN: Well, the rent is $1,000 a month. In addition to that, he collected an equal amount for a “damage deposit,” which he said he’d repay at the end of the lease if the apartment was left in good condition. But what if he finds some excuse not to pay it back? MAN: Exactly. It’s illegal for landlords to collect damage deposits that are more than half a month’s rent in this province. The landlord should know that. It says so right in the lease agreement. Did you read that part of the contract before you signed it? WOMAN: No! He rushed through and turned that page really fast, so I didn’t even see where it said that! But can I just not pay the rent for the final month of the lease? The rent is $1,000 a month, so not paying for the last month would be the same as him refunding my deposit, right? MAN: Mmm, I wouldn’t recommend withholding rent money because then your landlord might come after you for nonpayment. What you should do is write a letter to your landlord requesting that half of the deposit be returned to you. WOMAN: Ah, so it’s better to be on the offensive? MAN: Right. I’ll dictate a letter for you to type and sign. The letter warns the landlord that the money was collected illegally and demands that if he doesn’t repay it to you in ten days, you’ll appeal to the Rental Board to recover the money. In that case, there’ll be a hearing in court, and the government will collect the money for you. WOMAN: Do I have to pay a lawyer? MAN: Not me—I volunteer my time. You pay the Rental Board. It costs $70 to file a claim—if that becomes necessary. But you’ll get that money back. The landlord will have to pay your deposit, plus the $70 and 6% interest. WOMAN: Sounds fair. MAN: Just be sure you send the letter by Registered Mail. That way you can track the delivery online and know whether or not he actually received it. WOMAN: Okay, let’s get started.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "to get legal advice for renters",
+            "to inquire about an apartment",
+            "to get in touch with her landlord",
+            "to review her lease agreement"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why did the woman go see the man?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "It was included in the rental contract.",
+            "It was sent to the wrong rental board.",
+            "She did not receive a receipt for it.",
+            "The landlord collected too much money."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What was the problem with the woman’s damage deposit?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "ask for a receipt",
+            "cancel the last month",
+            "continue to pay it",
+            "pay by cheque"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What does the man say the woman should do about her rent?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "cancel her damage deposit cheque",
+            "contact the provincial rental board",
+            "take her landlord to court",
+            "write a formal letter to her landlord"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "What step will the woman take next?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "6% of the claim",
+            "$70",
+            "$1,000",
+            "nothing"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "What does the man charge for his services?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "by email",
+            "by mail",
+            "by telephone",
+            "in person"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "How should the woman make her request?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Seventeen Shauna Bergman 1000",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_6.mp3",
+      "transcript": "Seventeen year old Shauna Bergman made over $1000 this weekend because of her love of thrift store shopping. Bergman was browsing second hand jewelry at her local thrift store on Friday when she found five silver rings with what looked like different shapes of pretty glass set on the top. Shauna bought the set for ten dollars, thinking she’d give them as gifts. When she returned home, however, her mother suggested the stones might not actually be glass but amber. Amber is fossilized resin from trees that are millions of years old. Shauna did some research on how to recognize genuine amber from fake amber. If real amber is rubbed vigorously on fabric, it becomes electrostatically charged and will visibly attract dust particles. Shauna discovered she’d bought six real amber rings. Because the amber had been melted and pressed, it looked like man-made glass. However, a local jeweler confirmed her conclusion, appraised them to be amber and offered her a handsome price. Shauna decided to use the proceeds to finance a trip to Peru.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "Shauna _____",
+          "options": [
+            "enjoys shopping in bargain stores.",
+            "enjoys shopping in jewelry stores.",
+            "works in a jewelry store.",
+            "works in a bargain store."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "She learned of the rings’ possible value from _____",
+          "options": [
+            "a jewel expert.",
+            "an online magazine.",
+            "her mother.",
+            "the bargain store."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "Shauna tested for genuine amber by _____",
+          "options": [
+            "comparing the rings to real amber.",
+            "looking for fossil marks in the amber.",
+            "polishing the rings to reveal the amber.",
+            "rubbing the amber to attract dust."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "Others did NOT know the rings’ value because _____",
+          "options": [
+            "the amber looked like plain glass.",
+            "the amber was an unusual colour.",
+            "the price for the rings was very low.",
+            "the thrift store did not have a jeweler."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "Shauna decided to _____",
+          "options": [
+            "ask a jeweler to help her sell the rings.",
+            "give two of the rings to her mother.",
+            "keep the rings for the future.",
+            "sell the rings and travel abroad."
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Coming Coffee Morning Problem",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/6/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Nick: Hey guys. Thanks for coming for coffee this morning. Ron: No problem. It’s been a while since we got together. We should do this more often! Claudia: Yeah. It’s really nice to get out of the office once in a while. We work too hard and ignore our breaks! Nick: True enough. Actually, the reason I got us all together was there’s something I wanted to run by the two of you, something that’s been bothering me. It has to do with how devoted we are to our jobs. Claudia: Hmmm, you’ve got me curious. Are you going to suggest that we get raises because of our dedication? Good luck with that! Ron: Hey, some people got raises last year, just not everyone. Didn’t you hear about that? Nick: Yeah, this is actually all connected to what I wanted to talk to you guys about. I’ve been noticing a lot of favouritism lately. Claudia: I agree. Just last week the boss hand-picked two of her favourites to go to the programming conference in Montreal. The same two went last year! I mean, what about the rest of us? I’m more qualified, I even asked if I could pay my own conference fees, and just get paid for two days’ work. She still refused. Ron: Well, we call it favouritism but, according to company policy, it’s perfectly legal. Managers can select anyone they want for any project, even if there’s extra pay or benefits, as long as the length is not more than six months. And managers can pick the same person every time. Nick: But this policy fosters favouritism! I mean, the managers have no accountability for the decisions they make, and the decisions rarely reflect the quality of work. I had to do some revisions for one of the favourites just last week even though I was completely busy with my own work—I didn’t get any extra pay. Her work was terrible. Maybe we should start a workers’ union. Claudia: Well, I don’t think a union is the solution. I mean, it may reduce favouritism, but it can produce a whole other set of problems. I think our communication with management is pretty good overall. Ron: Yeah. I took a risk and talked to the HR manager —he said everything is legal, and that managers would make the best choice. Nick: So I guess we just have to deal with favouritism then? I mean, we might as well just focus our passion and enthusiasm outside the workplace. We can collect our salary and put our heart and souls into something else. Claudia: Actually, that’s what I do. I tutor kids that have difficulty reading at my son’s school. It’s really rewarding. Maybe we could freelance, too, add a little money to that satisfaction. Ron: So I guess it’s decided then. To cope with all this favouritism, we are going to focus our energy outside the workplace. I mean, it’s a sad solution, but I guess it’s going to be the safest one.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "Primarily, what did the co-workers meet to discuss? _____",
+          "options": [
+            "what to do about an unfair salary scale",
+            "what suggestions to bring to HR management",
+            "how to respond to an unpopular policy",
+            "how to balance work with outside interests"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "According to the workers, how did the managers show favouritism? _____",
+          "options": [
+            "hiring whatever personality they liked the best",
+            "providing more paid vacation days to some employees",
+            "granting longer breaks for some employees",
+            "choosing which workers would get a raise in salary"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What was HR’s opinion on the matter being discussed _____",
+          "options": [
+            "Managers are skilled at choosing the best person.",
+            "The workers should consult the legal department.",
+            "Most employees are busy with their own work.",
+            "The quality of the result is good on most projects."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Why was the woman, Claudia, unable to attend the conference? _____",
+          "options": [
+            "The manager had funding for only two delegates.",
+            "The manager said she was not qualified.",
+            "She doesn’t have free time from work.",
+            "She isn’t one of the manager’s favourites."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What do these three employees want from their jobs? _____",
+          "options": [
+            "consultation on corporate policy revisions",
+            "promotion to positions paying higher wages",
+            "recognition for producing quality results",
+            "selection for free skills training programs"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "How does the discussion end? _____",
+          "options": [
+            "They decide to work harder at their jobs.",
+            "They plan to complain to HR together.",
+            "They realize they can’t change the policy.",
+            "They will inform others about favouritism."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "Why does Claudia help out at her son’s school? _____",
+          "options": [
+            "Her son has learning difficulties.",
+            "She feels good about helping out.",
+            "She has lots of free time.",
+            "The school asked her to volunteer."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What will these employees probably do after this meeting? _____",
+          "options": [
+            "ask for a reasonable promotion and wage increase",
+            "distract themselves with activities elsewhere",
+            "research current laws regarding organized labour",
+            "seek more rewarding work with a better company"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Humanities Group Academic Disciplines",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/6/B/listening/CE_main_best_7.mp3",
+      "transcript": "The humanities are a group of academic disciplines that focus on human culture, including subjects like literature, history, and philosophy. A recent Statistics Canada report indicates that 30% of university graduates with a humanities degree are overqualified for the jobs they hold. Many don’t even have jobs. Does this mean that students shouldn’t study the humanities—and universities shouldn’t bother offering humanities degrees? If the purpose of universities is to provide career training, then at a glance the future looks grim for the humanities. After all, university is expensive. Many students—along with their tuition-fee-paying parents—expect to eventually receive a reasonable return on their investment. Such students should probably study accounting and engineering instead of literature and philosophy. But this raises the question, ’What is the purpose of university?’ Many would argue that universities exist in order to provide a broad education, not job training. That education, they’d argue, should include the humanities. Traditionally, the humanities help produce a citizenry that can distinguish between fact and propaganda, a citizenry not susceptible to the manipulative rhetoric of potential demagogues. However, not everyone considers this outcome desirable—because such a populace is cognitively well-equipped to question the distribution of power and hence potentially disrupt the status quo. Even if it is the purpose of the university to make students job-ready, it appears that employers still want their workers to have good critical thinking skills. These skills are learned in the humanities. Most philosophy departments, for example, offer a course in critical thinking skills. They also teach ethics, a branch of philosophy that enables people to make reasoned decisions about right and wrong. And yet, how often do we see an entry-level job ad mentioning a philosophy course as a requirement? Still, when surveyed, today’s employers say they want new hires to have critical thinking skills. However, entry-level workers say that their employers want them to think critically only about certain things. Critical thinking about cost-cutting? Probably. Critical thinking about policies and procedures? Probably not. And as for ethics—workers report that their employers want compliance with the company’s code of ethics . Employers seem to want it both ways: workers who are job ready and who think critically, workers who think critically about some things but not all things. It seems employers want to have their cake and eat it, too—which is, to many critical thinkers, a logical impossibility. Perhaps in the end it is the employers who need the humanities courses.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "The presentation is mainly about the _____",
+          "options": [
+            "cost of getting an education.",
+            "value of the humanities.",
+            "nature of career training.",
+            "popularity of a university education."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "The presentation implies that accounting and engineering students _____",
+          "options": [
+            "are likely to find employment in their fields.",
+            "have harder courses than humanities students.",
+            "are surprisingly overqualified for their first jobs.",
+            "pay higher tuition fees than humanities students."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "It is implied that humanities graduates _____",
+          "options": [
+            "are actually more job-ready than career-program grads.",
+            "help their employers to become more profitable.",
+            "are more reliable than career-program graduates.",
+            "help to uphold modern democratic societies."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "The author seems to agree that employers are looking for _____",
+          "options": [
+            "a broader range of critical-thinking skills.",
+            "employees who respect hierarchy.",
+            "a new code of ethics for the workplace.",
+            "workers who passively accept policies."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "According to the presentation, humanities courses _____",
+          "options": [
+            "are increasingly relevant in the modern workplace.",
+            "lead to having some of the skills employers want.",
+            "are required in many university career programs.",
+            "lead to jobs that pay only the minimum wage."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "The author would likely support _____",
+          "options": [
+            "attending trade school rather than university.",
+            "eliminating some university humanities courses.",
+            "including critical-thinking skills across all subjects.",
+            "giving student loans only to career-program students."
+          ],
+          "correct_index": 2
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Read the following message. From: To: Subject: Requesting Extra Help for French Dear Ms. Wilkes , My name is Sergiy Sychov, and I am Nadia’s father. Although I have driven from work to the school to get Nadia a few times, we have not yet had a chance to formally meet. Nadia has spoken very highly of you since the first day of school. Every evening at dinner, she tells us “a Ms. Wilkes story.” The stories are usually about something funny you told the class or an interesting way you teach, such as having the students sing a song in order to learn one of your math lessons. I think she is your biggest fan! The reason I am writing to you is that I am worried about Nadia keeping up in French class. Our family immigrated to Canada from the Ukraine just last year. Nadia has done very well with learning English since we arrived, but we are concerned about her French. You know what they say—kids are like sponges when it comes to learning languages! But, as French is her third language, I wonder if she is struggling more than the other kids. When we ask her about French class, she usually lowers her head and says she doesn’t want to talk about it. I have called the school’s main office and spoken with someone, but, since I don’t know the French teacher’s name, I’m hoping you can tell me how to get in touch with her. Also, since you are clearly a passionate educator, I would be very grateful if you had any suggestions for us to make sure Nadia doesn’t fall behind. I know that the school year is just getting started, but I don’t want to wait until it is too late for her to catch up. I have heard that some families hire private tutors or sign their kids up for after-school lessons. Would you be able to recommend either a class or a tutor? She could use some help in science as well. Thank you for any help you can give us. If you think it would be a good idea, I would be happy to meet with you or the French teacher sometime this week to talk about Nadia. Sincerely, Sergiy Sychov",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). From: pam.wilkes@dfsb.ca To: s.sychov@email.com Subject: Re: Requesting Extra Help for French Hello Mr. Sychov, I did not realize that Nadia is such 7. a rece",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "both speak highly of each other.",
+            "do not personally know each other.",
+            "have an appointment to meet soon.",
+            "know the girl’s other teachers."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "math.",
+            "English.",
+            "French.",
+            "science."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "The email indicates that Nadia",
+          "options": [
+            "is good at learning mathematics.",
+            "pays attention in Ms. Wilkes’ class.",
+            "can sing funny songs in French.",
+            "wants Ms. Wilkes as a private tutor."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "during the summer holidays.",
+            "at the end of the school year.",
+            "near the December holiday.",
+            "near the start of the school year."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "look forward to French class.",
+            "be uncomfortable about French class.",
+            "participate often in French class.",
+            "talk often about French class."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Sergiy’s main purpose for writing the email is to",
+          "options": [
+            "ask what work Nadia has missed.",
+            "compliment an effective teacher.",
+            "find out why Nadia dislikes French.",
+            "obtain information and advice."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "a recent",
+            "a reluctant",
+            "an unhappy",
+            "an anxious"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "challenging",
+            "fluent",
+            "intermediate",
+            "native"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "change schools",
+            "spend money",
+            "drive some distance",
+            "take time off work"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "not been very helpful",
+            "been closed when you called",
+            "given you the wrong information",
+            "discouraged a meeting"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "bringing to my attention Nadia’s love for music theory",
+            "your kind words about my efforts to engage the class",
+            "sharing Nadia’s recent language test results with me",
+            "your suggestions about teaching through storytelling"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "From: To: Subject: Infographic Hey Kevin, How’s your weekend going? I came across this infographic on a magazine’s website today and thought you might want to take a look. The research revealed 1. changes in junk food consumption patterns in beverage choices options for people worried about their health reasons for growth in beverage sales . I think the fact that 2. coffee is in third place sales of black tea are low sweet drinks are the least popular water consumption is declining really says something about our country’s trend towards healthier choices in general. Another point I found interesting was that three of the beverage choices mention 3. health money caffeine sugar in their explanations. However, I guess that information is more relevant in Professor Talebi’s class!Although the information may be written a little 4. informally seriously sentimentally gloomily , I was wondering if you thought this infographic could be useful for our group presentation next week in Nutrition 101. Do you think it is OK to use something that is based on 5. a survey of individual Canadians an interview with a business expert an approach that ignores historical data a set of assumptions about Canadian habits ? Can you let me know before this Thursday’s class? Thanks, Tie",
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "changes in junk food consumption",
+            "patterns in beverage choices",
+            "options for people worried about their health",
+            "reasons for growth in beverage sales"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "coffee is in third place",
+            "sales of black tea are low",
+            "sweet drinks are the least popular",
+            "water consumption is declining"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "health",
+            "money",
+            "caffeine",
+            "sugar"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "options": [
+            "informally",
+            "seriously",
+            "sentimentally",
+            "gloomily"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "a survey of individual Canadians",
+            "an interview with a business expert",
+            "an approach that ignores historical data",
+            "a set of assumptions about Canadian habits"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "Saturday.",
+            "Wednesday.",
+            "Thursday.",
+            "Friday."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "acceptance.",
+            "permission.",
+            "assistance.",
+            "opinion."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "How does Tie feel about using the infographic in the presentation?",
+          "options": [
+            "excited",
+            "disappointed",
+            "confident",
+            "unsure"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A.The Royal Ontario Museum (ROM), established in 1912 in Toronto, is the largest museum in Canada. Each year, over a million people visit its galleries and participate in its many programs, which include lectures, films, demonstrations, concerts, and dramatic performances. The museum is also Canada’s largest field-research institution, conducting worldwide research and conservation activities. Initially administered by the nearby University of Toronto, the museum is now an independent corporation of the Government of Ontario. B.The museum came to exist largely due to the efforts of Charles Currelly, a minister-turned-archaeologist, and Edmund Walker, a banker with philanthropic interests. The former wanted to establish an archaeological museum in Ontario; the latter wanted to establish an institution in Canada similar to the impressive galleries and museums in New York. Although Walker was initially interested in the natural world—he collected fossils and arranged funding for dinosaur digs in Alberta—he eventually became interested in the cultural world as well. Thus, on his death, he donated a collection of Japanese woodblock prints to the museum. To this day, the museum explores both worlds and is, for that reason, one of a kind among the world’s museums.\n\nC. The museum’s Natural History department holdings include amphibians, reptiles, mammals, birds, and one of the best bat collections on the continent. It also includes world-class collections of minerals, gems, rocks, and meteorites, and a world-renowned collection of dinosaur skeletons. The World Cultures department contains ethnological collections featuring artifacts from the Canadian Northwest Coast, Plains, Inuit, and Woodlands cultures. It also features artifacts from Near Eastern and Asian collections, which include tomb figurines from the Tang dynasty; Canada’s largest textile and costume collection; Greek, Roman, and Byzantine collections; and several European and early Canadian decorative arts collections.\n\nD. Another unique feature of the museum is the Michael Lee-Chin Crystal, which consists of five interlocking prismatic structures at the entrance of the museum. The Crystal’s angled walls do not actually touch the museum’s original building and provide a stark contrast with its Neo-Romanesque architecture. Both harshly criticized andenthusiastically celebrated, the Crystal was but one aspect of the highly successful \"Renaissance\" project, started in 2002 to boost the museum’s ticket sales and capacity. The project also resulted in new and renovated gallery spaces allowing twice as many artifacts and specimens to be displayed, a digital gallery enabling an interactive multimedia experience, and additional restaurant and retail space.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "The museum’s specific collections are very diverse.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "The museum’s collection of assembled dinosaur bones is internationally famous.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "The “Renaissance” project was meant to increase museum attendance.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Musical performances are sometimes presented at the museum",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "The Royal Ontario Museum was at first envisioned as one that would emulate certain America",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. On social media and blogs, many people throw caution to the wind when it comes to privacy—not just their own but that of their family members as well. Social media sites do have community standards, but, except in extreme cases, there’s little consensus on what’s socially appropriate to post and what isn’t. For this reason, many believe that parents should exercise some restraint in order to protect their children from future shame or ridicule stemming from online postings of their toddler pictures. During the last decade, a growing number of proud parents have shared details about their babies and young children on blogs. Amy Smith, a Toronto stay-at-home mother of two-year-old twins, says she blogs because it’s “a way of sharing my worries and getting advice. It’s lonely and scary being a new mom.” She values the virtual connection with moms all over the world in similar situations. Edmontonian Jenn Oakley, a software developer on maternity leave, admits that blogging serves as a familiar activity that offsets the intense challenges of parenthood. “I feel competent doing anything on the computer,” she says, “but I feel like a struggling newbie being a mother.” Blogging may be a refreshing relief from changing diapers and laundering bibs, but Vancouver psychologist Janice Kimmel warns that parents need to stop and think before publicly sharing the details of their children’s lives. “A blog is forever,” she says. “Once they’re adolescents, kids tend to be mortified if they find their baby pictures or toddler misadventure tales online.” Halifax event planner Doris Jones was shocked to learn from her ten-year-old that his friends were mocking him about a picture they’d found on her blog. “It was an innocent picture of my son and his sister in the bathtub when they were toddlers. There are millions of photos like this on the net, but still my son’s been the butt of jokes all year at school.” Janice Kimmel isn’t surprised. “We must respect our children’s privacy,” she cautions. “Before you post, think about your child’s future.”",
+      "secondary_passage": "The following is a comment by a visitor to the websit",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Which statement would Smith and Oakley agree with?",
+          "options": [
+            "Blogging about a baby is harder than raising a baby.",
+            "Blogging helps reduces the stress of sudden lifestyle changes.",
+            "Parents should accept some isolation as unavoidable.",
+            "Parents should keep their parenting stories private."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "What can we most reasonably conclude from the article?",
+          "options": [
+            "Bloggers should use a name that hides their true identity.",
+            "Childcare skills do not come naturally to all women.",
+            "Kids are safer if strangers don’t know about their lives.",
+            "Parents should think before sharing some details online."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Which title best captures the MAIN idea?",
+          "options": [
+            "Blogs Comfort Moms but Risk Kids’ Privacy",
+            "Newbie Parents Dispel Fears by Blogging",
+            "Parental Blogging is a Fast Growing Trend",
+            "Software Developer Turns Mommy Blogger"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Who would be most interested in reading this article?",
+          "options": [
+            "high school students with younger siblings",
+            "first-time stay-at-home mothers",
+            "psychologists specializing in child abuse",
+            "social media application developers"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "benefit to families.",
+            "contentious issue.",
+            "no-win situation.",
+            "threat to toddlers."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "instruct moms in the proper way of",
+            "provide easy entertainment when",
+            "reduce the workload involved in",
+            "relieve some of the stress of"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "feeling capable in",
+            "keeping busy with",
+            "offering advice on",
+            "posting photos of"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "boring to readers",
+            "public and everlasting",
+            "far too time consuming",
+            "too harmful to children"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "amused",
+            "embarrassed",
+            "offended",
+            "unsafe"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "eagerness",
+            "discretion",
+            "modesty",
+            "safety"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You enjoy going to your local coffee shop to work, read, and meet friends. However, every time you go, the seats and tables are dirty and you have to clean them up.\n\nWrite an email to the coffee shop manager in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Describe why you enjoy going to the coffee shop.",
+        "Explain the problems with the coffee shop.",
+        "Suggest how the problems could be solved."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Coffee Shop Manager"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "The mayor’s office asked you to respond to an opinion survey about bookstores. Your neighborhood has 3 old bookstores, but there is a plan to build a new and very large bookstore, which will put the little stores out of business. The mayor is conducting a survey before the construction starts. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think we should keep the old bookstores. I think the big new store is a great idea. Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "A friend is buying her first house. Give her advice on how she should choose a good house to live in. You could advise about the size, number of rooms, location, or anything else you think is important"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you got a new job. Maybe you can talk about a job in an office, at a shop, or on a farm. You can also talk about volunteer work, or you can talk about work you did for family or friends. What was the job, how did you feel when you started, and what did you have to do?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 6 Test B] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 6 Test B] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your co-worker Eddie wants to learn how to play a musical instrument, and has asked for your opinion on which instrument he should learn. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade Eddie that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part. Saxophone -play popular jazz songs -great instrument to play with a - portable and can be played almost anywhere Electric Keyboard - improve two-hand coordination - can play with a singer, or sing to your own song - able to plug in headphones so others will not hear you play",
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Saxophone -play popular jazz songs -great instrument to play with a",
+          "badge": "Option A",
+          "price": "",
+          "specs": [
+            "portable and can be played almost anywhere"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Electric Keyboard",
+          "badge": "Option B",
+          "price": "",
+          "specs": [
+            "improve two-hand coordination",
+            "can play with a singer, or sing to your own song",
+            "able to plug in headphones so others will not hear you play"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Eddie’s Choice Eddie’s Choice Triangle",
+        "badge": "Alternative Choice",
+        "price": "",
+        "specs": [
+          "gives a high-pitched ringing tone",
+          "simple instrument",
+          "must be played with other instruments"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your co-worker Eddie wants to learn how to play a musical instrument, and has asked for your opinion on which instrument he should learn. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade Eddie that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
+      "compare_step2_prompt": "Eddie is suggesting another instrument. Persuade Eddie that the instrument you chose is more suitable by comparing the two."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You work in a retail store. You have a co-worker who always takes a very long lunch break so she can eat with her friend. This means that you always have to take a short lunch break, because the boss has strict rules about what time you must come back Choose ONE: EITHER Talk to your co-worker. Explain the problem and how you would like to resolve it. OR Talk to your boss. Explain what the problem is and what you think your boss should do."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think the government should limit the amount of sugar in drinks and food sold at restaurants and supermarkets to protect people’s health? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are shopping in a furniture store and see an interesting bed. You have a friend, Jerry, who likes unusual furniture. Call Jerry, describe in detail what the bed is like, and ask him if he would like to consider buying it for his home.",
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}

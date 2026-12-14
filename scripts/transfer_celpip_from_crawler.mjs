@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { createClient } from "@supabase/supabase-js";
 
 import { loadW1Curation, parseCleanW1Prompt } from "./lib/celpipW1Parser.mjs";
+import { buildListeningSetsFromCrawler } from "./lib/celpipListeningParser.mjs";
 
 const APP_ROOT = process.cwd();
 const CRAWLER_DIR = process.env.PTE_CRAWLER_DIR || "D:\\AntiGravProj\\pteCrawler";
@@ -391,21 +392,27 @@ async function main() {
 
   const db = new DatabaseSync(CRAWLER_DB_PATH, { readOnly: true });
   let rows;
+  let listeningSets;
   try {
     rows = db
       .prepare("SELECT * FROM questions WHERE exam_type = 'celpip' ORDER BY section, id")
       .all();
+    listeningSets = buildListeningSetsFromCrawler(db);
   } finally {
     db.close();
   }
 
-  console.log(`Scanned ${rows.length} total CELPIP rows from pteCrawler.`);
+  console.log(`Scanned ${rows.length} total CELPIP rows from pteCrawler (${listeningSets.length} grouped Listening sets).`);
 
   const candidates = [];
   const rejectedBySectionReason = {};
   const rejectedSamples = [];
 
   for (const row of rows) {
+    if (row.skill === "listening") {
+      // Listening parts are grouped cleanly via buildListeningSetsFromCrawler(db)
+      continue;
+    }
     const res = validateAndEvaluateRow(row);
     if (!res.ok) {
       const k = `${row.section}::${res.reason}`;
@@ -467,6 +474,11 @@ async function main() {
     if (!isImageOnlyDedup && pKey) seenPromptByTask.add(pKey);
     passedRecords.push(record);
     passedBySection[record.task_code] = (passedBySection[record.task_code] || 0) + 1;
+  }
+
+  for (const ls of listeningSets) {
+    passedRecords.push(ls);
+    passedBySection[ls.task_code] = (passedBySection[ls.task_code] || 0) + 1;
   }
 
   console.log(`Passed strict standard gate: ${passedRecords.length} | Rejected: ${rows.length - passedRecords.length}`);

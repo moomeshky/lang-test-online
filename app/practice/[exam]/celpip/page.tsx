@@ -449,6 +449,38 @@ function CelpipDashboardContent() {
                 </div>
             </div>
 
+            {/* Full-Length 28 CELPIP Mock Exams Banner */}
+            <div
+                dir="rtl"
+                className="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800/80 bg-gradient-to-l from-indigo-50 via-blue-50/70 to-white dark:from-indigo-950/60 dark:via-slate-900 dark:to-slate-900 flex flex-wrap items-center justify-between gap-3 shadow-2xs"
+            >
+                <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs text-lg">
+                        🎯
+                    </div>
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                            <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+                                بخش آزمون‌های کامل ماک CELPIP (۲۸ سری — ۱۴ مجموعه A و B)
+                            </h2>
+                            <span className="px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[10px] font-bold">
+                                Full-Length 4-Skill Mock
+                            </span>
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                            اجرای پیوسته و یکپارچه هر آزمون ماک (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار منبع رسمی
+                        </p>
+                    </div>
+                </div>
+                <Link
+                    href={`/practice/celpip/mocks?mode=${platformMode}`}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition shrink-0"
+                >
+                    <span>ورود به ۲۸ آزمون ماک</span>
+                    <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                </Link>
+            </div>
+
             {/* 1. Sleek Segmented Tab Bar for the 4 Skills */}
             <div className="bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-1.5 select-none">
                 {CELPIP_SKILLS.map((skill) => {

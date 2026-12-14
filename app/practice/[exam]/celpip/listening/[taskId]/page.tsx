@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, Suspense, useMemo } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { Headphones, Check, X, Clock, Eye, EyeOff, RotateCcw, Users, Lock } from "lucide-react";
+import { Headphones, Check, X, Clock, Eye, EyeOff, RotateCcw, Users, Lock, Volume2, Video, Image as ImageIcon } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
@@ -12,6 +12,7 @@ import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
 import { TtsButton } from "@/components/practice/shared";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
+import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 
 const CELPIP_LISTENING_METAS: Record<
     string,
@@ -65,6 +66,10 @@ interface NormalizedMcqItem {
     id: string;
     stem: string;
     options: string[];
+    optionImages?: string[];
+    questionAudioUrl?: string;
+    questionTranscript?: string;
+    segmentIndex?: number;
     correctIndex: number;
     explanationFa: string;
 }
@@ -135,6 +140,8 @@ function CelpipListeningContent() {
     // Multi-question selection state
     const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
     const [revealedItems, setRevealedItems] = useState<Record<string, boolean>>({});
+    const [revealedQuestionText, setRevealedQuestionText] = useState<Record<string, boolean>>({});
+    const [activeSegmentIdx, setActiveSegmentIdx] = useState<number>(0);
     const [showTranscriptInPractice, setShowTranscriptInPractice] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [timeLeft, setTimeLeft] = useState<number>(taskMeta.defaultSeconds);
@@ -143,6 +150,8 @@ function CelpipListeningContent() {
     const resetQuestionState = (q?: ExamQuestion) => {
         setSelectedAnswers({});
         setRevealedItems({});
+        setRevealedQuestionText({});
+        setActiveSegmentIdx(0);
         setShowTranscriptInPractice(false);
         setIsSubmitted(false);
         setIsTimerPaused(false);
@@ -178,6 +187,11 @@ function CelpipListeningContent() {
     const currentQ = questions[currentIndex];
     const audioScript = currentQ?.content?.audio_script || currentQ?.content?.passage_text || "";
     const audioUrl = currentQ?.content?.audio_url || "";
+    const videoUrl = currentQ?.content?.video_url || "";
+    const sceneImageUrl = currentQ?.content?.image_url || "";
+    const audioSegments = currentQ?.content?.audio_segments || [];
+    const hasMultiSegments = audioSegments.length > 1;
+    const isAudioOnlyQuestions = Boolean(currentQ?.content?.audio_only_questions);
     const rawSpeakers = currentQ?.content?.audio_speakers;
     const audioSpeakers: string[] = Array.isArray(rawSpeakers)
         ? rawSpeakers
@@ -190,11 +204,15 @@ function CelpipListeningContent() {
         const rawList = currentQ.content?.mcq_items;
         if (Array.isArray(rawList) && rawList.length > 0) {
             return rawList.map((item, idx) => {
-                const opts = Array.isArray(item.options) && item.options.length > 0 ? item.options : ["A", "B", "C", "D"];
+                const opts = Array.isArray(item.options) && item.options.length > 0 ? item.options : ["Option A", "Option B", "Option C", "Option D"];
                 return {
                     id: (item as any).id || `q-${idx + 1}`,
-                    stem: item.prompt || (item as any).question_stem || `Question ${idx + 1}`,
+                    stem: item.prompt !== undefined ? item.prompt : ((item as any).question_stem || `Question ${idx + 1}`),
                     options: opts,
+                    optionImages: Array.isArray(item.option_images) ? item.option_images : undefined,
+                    questionAudioUrl: item.question_audio_url || undefined,
+                    questionTranscript: item.question_transcript || undefined,
+                    segmentIndex: typeof item.segment_index === "number" ? item.segment_index : undefined,
                     correctIndex: resolveCorrectOptionIndex(opts, item.correct_answer),
                     explanationFa: item.explanation_fa || "پاسخ صحیح بر اساس فایل صوتی رسمی انتخاب شده است.",
                 };
@@ -287,6 +305,19 @@ function CelpipListeningContent() {
             }
         }
     };
+
+    const currentSegment = hasMultiSegments ? audioSegments[activeSegmentIdx] || audioSegments[0] : audioSegments[0];
+    const activeTrackAudioUrl = (hasMultiSegments ? currentSegment?.audio_url : audioUrl) || audioUrl;
+    const activeTrackImageUrl = currentSegment?.image_url || sceneImageUrl;
+    const activeTranscript = (hasMultiSegments && !isSubmitted ? currentSegment?.transcript : "") || audioScript;
+    const visibleMcqEntries = useMemo(() => {
+        return mcqItems
+            .map((item, globalIdx) => ({ item, globalIdx }))
+            .filter(({ item }) => {
+                if (!hasMultiSegments || isSubmitted) return true;
+                return (item.segmentIndex ?? 0) === activeSegmentIdx;
+            });
+    }, [mcqItems, hasMultiSegments, isSubmitted, activeSegmentIdx]);
 
     const answeredCount = Object.keys(selectedAnswers).length;
     const correctCount = mcqItems.reduce(
@@ -434,13 +465,33 @@ function CelpipListeningContent() {
                     <div className="space-y-4">
                         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
                             <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
-                                <Headphones className="w-4 h-4" />
-                                <span>Official Audio Track • Part {taskNum}</span>
+                                {videoUrl ? <Video className="w-4 h-4" /> : <Headphones className="w-4 h-4" />}
+                                <span>
+                                    {videoUrl ? `Official Discussion Video • Part ${taskNum}` : `Official Audio Track • Part ${taskNum}`}
+                                </span>
                             </span>
                             <span className="text-xs text-slate-500 font-mono">
                                 Set #{currentIndex + 1} of {questions.length}
                             </span>
                         </div>
+
+                        {/* Scene Image (Official CELPIP Part 1 pic1.jpg / visual context) */}
+                        {activeTrackImageUrl && (
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                                <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300" dir="rtl">
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <ImageIcon className="w-3.5 h-3.5 text-indigo-500" />
+                                        <span>تصویر صحنه مکالمه (Official Scene)</span>
+                                    </span>
+                                    <span className="text-[11px] font-mono text-slate-400">Part {taskNum}</span>
+                                </div>
+                                <img
+                                    src={activeTrackImageUrl}
+                                    alt={`CELPIP Listening Part ${taskNum} Scene`}
+                                    className="w-full max-h-64 object-contain rounded-lg bg-white dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800"
+                                />
+                            </div>
+                        )}
 
                         {/* Speakers / Context Card */}
                         {audioSpeakers.length > 0 && (
@@ -462,37 +513,95 @@ function CelpipListeningContent() {
                             </div>
                         )}
 
-                        {/* Audio Player Trigger */}
-                        {(audioUrl || audioScript) && (
+                        {/* Multi-Segment Stepper (e.g. Listening Part 1 has 3 sequential conversation parts) */}
+                        {hasMultiSegments && (
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2" dir="rtl">
+                                <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
+                                    <span>بخش‌های صوتی این قسمت ({audioSegments.length} فایل صوتی متوالی):</span>
+                                    {isSimulation && (
+                                        <span className="text-[10px] text-rose-600 dark:text-rose-400">🔒 پیمایش رو به جلو</span>
+                                    )}
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {audioSegments.map((seg, sIdx) => {
+                                        const countInSeg = mcqItems.filter((it) => (it.segmentIndex ?? 0) === sIdx).length;
+                                        const active = sIdx === activeSegmentIdx;
+                                        const disabled = isSimulation && sIdx < activeSegmentIdx;
+                                        return (
+                                            <button
+                                                key={seg.audio_url || sIdx}
+                                                type="button"
+                                                disabled={disabled}
+                                                onClick={() => setActiveSegmentIdx(sIdx)}
+                                                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                                                    active
+                                                        ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                                                        : disabled
+                                                        ? "bg-slate-200/70 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 cursor-not-allowed"
+                                                        : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
+                                                }`}
+                                            >
+                                                بخش {sIdx + 1} ({countInSeg} سوال)
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Video Player (Part 5) OR Real Audio Player OR TTS Fallback */}
+                        {videoUrl ? (
+                            <div className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 space-y-2.5">
+                                <div className="flex items-center justify-between" dir="rtl">
+                                    <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
+                                        ویدیوی رسمی مکالمه کاری (Listening Part 5 Video):
+                                    </span>
+                                    <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                                        {isSimulation ? "🔒 تک‌پخش رسمی (Single-Play)" : "🌱 پخش آزاد"}
+                                    </span>
+                                </div>
+                                <StrictExamVideoPlayer
+                                    key={`${currentQ?.id || currentIndex}-vid`}
+                                    videoSrc={videoUrl}
+                                    isSimulation={isSimulation}
+                                />
+                            </div>
+                        ) : (activeTrackAudioUrl || activeTranscript) && (
                             <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 space-y-3">
                                 <div className="flex items-center justify-between" dir="rtl">
                                     <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
-                                        پخش فایل صوتی مکالمه (Audio Track):
+                                        {hasMultiSegments
+                                            ? `پخش فایل صوتی مکالمه (بخش ${activeSegmentIdx + 1} از ${audioSegments.length}):`
+                                            : "پخش فایل صوتی مکالمه (Audio Track):"}
                                     </span>
                                     <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
                                         {isSimulation ? "🔒 تک‌پخش رسمی (Single-Play)" : "🌱 پخش آزاد + تنظیم سرعت"}
                                     </span>
                                 </div>
-                                {audioUrl ? (
+                                {activeTrackAudioUrl ? (
                                     isSimulation ? (
                                         <StrictExamAudioPlayer
-                                            key={`${currentQ?.id || currentIndex}-sim-audio`}
-                                            audioSrc={audioUrl}
-                                            label="🔊 پخش فایل صوتی رسمی (Listen Once)"
+                                            key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-sim-audio`}
+                                            audioSrc={activeTrackAudioUrl}
+                                            label={
+                                                hasMultiSegments
+                                                    ? `🔊 پخش فایل صوتی بخش ${activeSegmentIdx + 1} (یک‌بار)`
+                                                    : "🔊 پخش فایل صوتی رسمی (Listen Once)"
+                                            }
                                         />
                                     ) : (
                                         <audio
-                                            key={`${currentQ?.id || currentIndex}-prac-audio`}
+                                            key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-prac-audio`}
                                             controls
                                             preload="metadata"
-                                            src={audioUrl}
+                                            src={activeTrackAudioUrl}
                                             className="w-full"
                                         />
                                     )
                                 ) : (
                                     <TtsButton
                                         key={`${currentQ?.id || currentIndex}-${isSimulation ? "sim" : "prac"}`}
-                                        text={audioScript}
+                                        text={activeTranscript}
                                         lang="en-CA"
                                         singlePlay={isSimulation}
                                         hideSpeed={isSimulation}
@@ -507,7 +616,7 @@ function CelpipListeningContent() {
                         )}
 
                         {/* Transcript Visibility Control */}
-                        {audioScript && (isSimulation && !isSubmitted ? (
+                        {activeTranscript && (isSimulation && !isSubmitted ? (
                             <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2" dir="rtl">
                                 <Lock className="w-6 h-6 text-slate-400 mx-auto" />
                                 <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -546,7 +655,7 @@ function CelpipListeningContent() {
                                         <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase mb-2">
                                             Official Audio Transcript:
                                         </p>
-                                        {audioScript}
+                                        {activeTranscript}
                                     </div>
                                 )}
                             </div>
@@ -582,10 +691,15 @@ function CelpipListeningContent() {
                             </div>
                         )}
 
-                        {mcqItems.map((item, qIdx) => {
+                        {visibleMcqEntries.map(({ item, globalIdx }) => {
                             const userChoiceIdx = selectedAnswers[item.id];
                             const isItemRevealed = isSubmitted || (!isSimulation && Boolean(revealedItems[item.id]));
                             const optionLetters = ["A", "B", "C", "D", "E"];
+                            const hasQuestionAudio = Boolean(item.questionAudioUrl);
+                            const showAudioOnlyHeader = isAudioOnlyQuestions || hasQuestionAudio;
+                            const isQTextShown =
+                                isItemRevealed ||
+                                (!isSimulation && Boolean(revealedQuestionText[item.id]));
 
                             return (
                                 <div
@@ -593,12 +707,70 @@ function CelpipListeningContent() {
                                     className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-3"
                                 >
                                     <div className="flex items-start justify-between gap-2" dir="ltr">
-                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
-                                            <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
-                                                Q{qIdx + 1}
-                                            </span>
-                                            {item.stem}
-                                        </h3>
+                                        {showAudioOnlyHeader ? (
+                                            <div className="flex-1 space-y-2">
+                                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                                    <div className="inline-flex items-center gap-2">
+                                                        <span className="inline-block px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
+                                                            Q{globalIdx + 1}
+                                                        </span>
+                                                        <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-200" dir="rtl">
+                                                            <Volume2 className="w-3.5 h-3.5 text-indigo-500" />
+                                                            <span>سوال صوتی (Listen to the Question)</span>
+                                                        </span>
+                                                    </div>
+
+                                                    {!isSimulation && !isSubmitted && item.questionTranscript && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                setRevealedQuestionText((prev) => ({
+                                                                    ...prev,
+                                                                    [item.id]: !prev[item.id],
+                                                                }))
+                                                            }
+                                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-300/70 transition cursor-pointer"
+                                                            dir="rtl"
+                                                        >
+                                                            <Eye className="w-3 h-3" />
+                                                            <span>{isQTextShown ? "مخفی کردن متن سوال" : "نمایش متن سوال"}</span>
+                                                        </button>
+                                                    )}
+                                                </div>
+
+                                                {hasQuestionAudio && (
+                                                    isSimulation ? (
+                                                        <StrictExamAudioPlayer
+                                                            key={`${currentQ?.id || currentIndex}-${item.id}-qsim`}
+                                                            audioSrc={item.questionAudioUrl}
+                                                            label={`🔊 پخش سوال ${globalIdx + 1} (یک‌بار)`}
+                                                        />
+                                                    ) : (
+                                                        <audio
+                                                            key={`${currentQ?.id || currentIndex}-${item.id}-qprac`}
+                                                            controls
+                                                            preload="none"
+                                                            src={item.questionAudioUrl}
+                                                            className="w-full h-9"
+                                                        />
+                                                    )
+                                                )}
+
+                                                {isQTextShown && item.questionTranscript && (
+                                                    <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                                                        {item.questionTranscript}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        ) : (
+                                            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                                                <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
+                                                    Q{globalIdx + 1}
+                                                </span>
+                                                {item.stem}
+                                            </h3>
+                                        )}
+
                                         {!isSimulation && !isSubmitted && (
                                             <button
                                                 type="button"
@@ -617,58 +789,114 @@ function CelpipListeningContent() {
                                         )}
                                     </div>
 
-                                    <div className="space-y-2" dir="ltr">
-                                        {item.options.map((optText, optIdx) => {
-                                            const letter = optionLetters[optIdx] || String(optIdx + 1);
-                                            const isSelected = userChoiceIdx === optIdx;
-                                            const isCorrect = optIdx === item.correctIndex;
-
-                                            let btnStyle =
-                                                "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800/60 text-slate-800 dark:text-slate-200";
-                                            if (isSelected) {
-                                                btnStyle =
-                                                    "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 ring-2 ring-indigo-500/20";
-                                            }
-                                            if (isItemRevealed) {
-                                                if (isCorrect) {
-                                                    btnStyle =
-                                                        "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200";
-                                                } else if (isSelected && !isCorrect) {
-                                                    btnStyle =
-                                                        "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
+                                    {item.optionImages && item.optionImages.length > 0 ? (
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
+                                            {item.optionImages.map((imgUrl, optIdx) => {
+                                                const letter = optionLetters[optIdx] || String(optIdx + 1);
+                                                const isSelected = userChoiceIdx === optIdx;
+                                                const isCorrect = optIdx === item.correctIndex;
+                                                let cardStyle =
+                                                    "border-slate-200 dark:border-slate-700 hover:border-slate-300 bg-white dark:bg-slate-800/60";
+                                                if (isSelected) {
+                                                    cardStyle =
+                                                        "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 ring-2 ring-indigo-500/20";
                                                 }
-                                            }
+                                                if (isItemRevealed) {
+                                                    if (isCorrect) {
+                                                        cardStyle = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60";
+                                                    } else if (isSelected && !isCorrect) {
+                                                        cardStyle = "border-rose-500 bg-rose-50 dark:bg-rose-950/60";
+                                                    }
+                                                }
 
-                                            return (
-                                                <button
-                                                    key={optIdx}
-                                                    type="button"
-                                                    disabled={isSubmitted}
-                                                    onClick={() => handleSelectOption(item.id, optIdx)}
-                                                    className={`w-full p-3 rounded-xl border text-left transition flex items-start gap-2.5 cursor-pointer ${btnStyle}`}
-                                                >
-                                                    <span
-                                                        className={`w-6 h-6 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border ${
-                                                            isSelected
-                                                                ? "bg-indigo-600 text-white border-indigo-600"
-                                                                : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600"
-                                                        }`}
+                                                return (
+                                                    <button
+                                                        key={optIdx}
+                                                        type="button"
+                                                        disabled={isSubmitted}
+                                                        onClick={() => handleSelectOption(item.id, optIdx)}
+                                                        className={`p-2.5 rounded-xl border text-left transition flex flex-col gap-2 cursor-pointer ${cardStyle}`}
                                                     >
-                                                        {letter}
-                                                    </span>
-                                                    <span className="text-xs sm:text-sm leading-relaxed flex-1">
-                                                        {optText}
-                                                    </span>
-                                                    {isItemRevealed && isCorrect && (
-                                                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                                                    )}
-                                                    {isItemRevealed && isSelected && !isCorrect && (
-                                                        <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                                                    )}
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
+                                                        <div className="flex items-center justify-between">
+                                                            <span
+                                                                className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
+                                                                    isSelected
+                                                                        ? "bg-indigo-600 text-white border-indigo-600"
+                                                                        : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600"
+                                                                }`}
+                                                            >
+                                                                Option {letter}
+                                                            </span>
+                                                            {isItemRevealed && isCorrect && (
+                                                                <Check className="w-4 h-4 text-emerald-600" />
+                                                            )}
+                                                            {isItemRevealed && isSelected && !isCorrect && (
+                                                                <X className="w-4 h-4 text-rose-600" />
+                                                            )}
+                                                        </div>
+                                                        <img
+                                                            src={imgUrl}
+                                                            alt={`Option ${letter}`}
+                                                            className="w-full h-36 object-contain rounded-lg bg-white"
+                                                        />
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    ) : (
+                                        <div className="space-y-2" dir="ltr">
+                                            {item.options.map((optText, optIdx) => {
+                                                const letter = optionLetters[optIdx] || String(optIdx + 1);
+                                                const isSelected = userChoiceIdx === optIdx;
+                                                const isCorrect = optIdx === item.correctIndex;
+
+                                                let btnStyle =
+                                                    "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800/60 text-slate-800 dark:text-slate-200";
+                                                if (isSelected) {
+                                                    btnStyle =
+                                                        "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 ring-2 ring-indigo-500/20";
+                                                }
+                                                if (isItemRevealed) {
+                                                    if (isCorrect) {
+                                                        btnStyle =
+                                                            "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200";
+                                                    } else if (isSelected && !isCorrect) {
+                                                        btnStyle =
+                                                            "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
+                                                    }
+                                                }
+
+                                                return (
+                                                    <button
+                                                        key={optIdx}
+                                                        type="button"
+                                                        disabled={isSubmitted}
+                                                        onClick={() => handleSelectOption(item.id, optIdx)}
+                                                        className={`w-full p-3 rounded-xl border text-left transition flex items-start gap-2.5 cursor-pointer ${btnStyle}`}
+                                                    >
+                                                        <span
+                                                            className={`w-6 h-6 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border ${
+                                                                isSelected
+                                                                    ? "bg-indigo-600 text-white border-indigo-600"
+                                                                    : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600"
+                                                            }`}
+                                                        >
+                                                            {letter}
+                                                        </span>
+                                                        <span className="text-xs sm:text-sm leading-relaxed flex-1">
+                                                            {optText}
+                                                        </span>
+                                                        {isItemRevealed && isCorrect && (
+                                                            <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                                                        )}
+                                                        {isItemRevealed && isSelected && !isCorrect && (
+                                                            <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                                                        )}
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
 
                                     {isItemRevealed && (
                                         <div
@@ -691,7 +919,7 @@ function CelpipListeningContent() {
                         })}
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <button
                             type="button"
                             onClick={handleBackToList}
@@ -699,20 +927,31 @@ function CelpipListeningContent() {
                         >
                             ← فهرست سوالات
                         </button>
-                        <button
-                            type="button"
-                            disabled={answeredCount === 0 || isSubmitted}
-                            onClick={handleSubmitPart}
-                            className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
-                                answeredCount === 0 || isSubmitted
-                                    ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
-                                    : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
-                            }`}
-                        >
-                            {isSubmitted
-                                ? "پاسخ‌های این بخش ثبت شد"
-                                : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
-                        </button>
+                        <div className="flex items-center gap-2">
+                            {hasMultiSegments && !isSubmitted && activeSegmentIdx < audioSegments.length - 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveSegmentIdx((s) => Math.min(audioSegments.length - 1, s + 1))}
+                                    className="px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition cursor-pointer"
+                                >
+                                    ادامه به بخش بعدی مکالمه ({activeSegmentIdx + 2}/{audioSegments.length}) ←
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                disabled={answeredCount === 0 || isSubmitted}
+                                onClick={handleSubmitPart}
+                                className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
+                                    answeredCount === 0 || isSubmitted
+                                        ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
+                                        : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                                }`}
+                            >
+                                {isSubmitted
+                                    ? "پاسخ‌های این بخش ثبت شد"
+                                    : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

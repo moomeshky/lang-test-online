@@ -1,0 +1,1133 @@
+{
+  "slug": "set-12-a",
+  "set_number": 12,
+  "variant": "A",
+  "title": "CELPIP Mock — Set 12 • Test A",
+  "source_title": "CELPIP Golden — Set 12 Test A",
+  "duration_minutes": 180,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Help Moved Area House",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://www.celpiphub.com/storage/pack/12/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Hi! How can I help you? MAN: Hi! I’ve just moved into the area. The house I bought is a beautiful old home—maybe built about a century ago—but the tiles have probably been there for a few decades at least! WOMAN: Ah yes . . . these old houses! Is it the tiles in the bathroom, or the kitchen tiles? MAN: Well, the ones in the bathroom need work right away—several of them are cracked or broken. The ones in the kitchen just have a very old-fashioned style, so maybe I’ll do those later. WOMAN: OK. So, it sounds like we know which room to start with then. Do you have the measurements? MAN: It’s about—well—it’s a small bathroom. Maybe average-sized. WOMAN: Well, could you come back, maybe tomorrow, with the precise details? Those will help us narrow down our options. We ‘re open from 9:00 a.m. to 5:00 p.m. every day.",
+          "image_url": "https://www.celpiphub.com/storage/pack/12/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Hi again! Here are the measurements. WOMAN: Great! These will help us choose the right sizes and quantities. So, over here, we have wall tiles, and on the other side of the store, we have our selection of floor tiles MAN: Well, I’d like my whole bathroom to look the same. Why don’t I try these white tiles? They look nice and plain. I could just use them for everything. WOMAN: Well, those are nice, but many people would be worried about safety. Floor tiles—in the kitchen, and especially in the bathroom—generally have a rough, bumpy texture. You know, so you don’t slip on a wet floor. How about those ones over there? MAN: Whoa! I don’t like that pattern on the tiles at all! WOMAN: Right. Well, how about those flowered ones? MAN: You know, if I’m using these white ones for the wall, probably those ones—below the flowered ones—will be best for the floor. Those will give me a similar look throughout the room.",
+          "image_url": "https://www.celpiphub.com/storage/pack/12/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Hello again! How are the white tiles working out? Are you happy with them? MAN: They look great so far! I really appreciate your advice. But I seem to have run out. WOMAN: Oh no! In the middle of your project! That’s too bad. MAN: Yes. It’s completely my fault—I must have made a mistake when measuring. WOMAN: OK. I’m just gonna look up the inventory in our database. Hmm . . . it looks like we are out of stock for both. Should I order them from the manufacturer for you? MAN: Yes, please put in the order. Since I’m here, I’ll take a look at the kitchen tile section WOMAN: That’s right! You said the kitchen is your next project!",
+          "image_url": "https://www.celpiphub.com/storage/pack/12/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Hi! How can I help you? MAN: Hi! I’ve just moved into the area. The house I bought is a beautiful old home—maybe built about a century ago—but the tiles have probably been there for a few decades at least! WOMAN: Ah yes . . . these old houses! Is it the tiles in the bathroom, or the kitchen tiles? MAN: Well, the ones in the bathroom need work right away—several of them are cracked or broken. The ones in the kitchen just have a very old-fashioned style, so maybe I’ll do those later. WOMAN: OK. So, it sounds like we know which room to start with then. Do you have the measurements? MAN: It’s about—well—it’s a small bathroom. Maybe average-sized. WOMAN: Well, could you come back, maybe tomorrow, with the precise details? Those will help us narrow down our options. We ‘re open from 9:00 a.m. to 5:00 p.m. every day.\n\n[Section 2]\nMAN: Hi again! Here are the measurements. WOMAN: Great! These will help us choose the right sizes and quantities. So, over here, we have wall tiles, and on the other side of the store, we have our selection of floor tiles MAN: Well, I’d like my whole bathroom to look the same. Why don’t I try these white tiles? They look nice and plain. I could just use them for everything. WOMAN: Well, those are nice, but many people would be worried about safety. Floor tiles—in the kitchen, and especially in the bathroom—generally have a rough, bumpy texture. You know, so you don’t slip on a wet floor. How about those ones over there? MAN: Whoa! I don’t like that pattern on the tiles at all! WOMAN: Right. Well, how about those flowered ones? MAN: You know, if I’m using these white ones for the wall, probably those ones—below the flowered ones—will be best for the floor. Those will give me a similar look throughout the room.\n\n[Section 3]\nWOMAN: Hello again! How are the white tiles working out? Are you happy with them? MAN: They look great so far! I really appreciate your advice. But I seem to have run out. WOMAN: Oh no! In the middle of your project! That’s too bad. MAN: Yes. It’s completely my fault—I must have made a mistake when measuring. WOMAN: OK. I’m just gonna look up the inventory in our database. Hmm . . . it looks like we are out of stock for both. Should I order them from the manufacturer for you? MAN: Yes, please put in the order. Since I’m here, I’ll take a look at the kitchen tile section WOMAN: That’s right! You said the kitchen is your next project!",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "Try to find more kitchen tiles.",
+            "Perform a repair in his bathroom.",
+            "Update his kitchen appliances.",
+            "Expand his small bathroom."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "What is the man planning to do?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "She is unfamiliar with older homes.",
+            "She doesn’t have the right tiles.",
+            "She is closing the store for the day.",
+            "She doesn’t have enough information."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "Why is the woman unable to help the man right now?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "Buy the same tiles for his bathroom floor and walls.",
+            "Put the same tiles in his kitchen and bathroom.",
+            "Use tiles with a flowered pattern in his bathroom.",
+            "Get a few different tiles to try out at home."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What did the man want to do?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "The tile colour may be too dark.",
+            "The tile texture may be too smooth.",
+            "The tile size may not be correct.",
+            "The tile pattern may not look nice."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What problem does the woman see with the man’s tile choice?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://www.celpiphub.com/storage/pack/12/A/listening/images/CE_option_1.jpg",
+            "https://www.celpiphub.com/storage/pack/12/A/listening/images/CE_option_2.jpg",
+            "https://www.celpiphub.com/storage/pack/12/A/listening/images/CE_option_3.jpg",
+            "https://www.celpiphub.com/storage/pack/12/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "Which floor tiles will the man probably buy?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "To complain about the look of the tiles.",
+            "To thank the woman for her help.",
+            "To purchase more bathroom tiles.",
+            "To order the same tiles for his kitchen."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Why has the man returned to the store?",
+          "segment_index": 2,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "She is sorry about her mistake.",
+            "She feels badly about the man’s problem.",
+            "She is confused about the man’s problem.",
+            "She gives advice about measuring tiles."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "How does the woman respond to the man?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "More tile styles in the store.",
+            "The same tiles in current stock.",
+            "Similar tiles in their other location.",
+            "to meet Josh’s classmates"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What does the woman look for?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Bunch Stuff Split Meet",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Okay, so you have a bunch of stuff you want to buy, and I have a bunch of stuff I want to buy . . . Shall we just split up and meet back at the food court for lunch? In, say, an hour? MAN: Actually, I was hoping you might come with me at least to the framing store. You have a much better eye for that kind of thing. I know what sort of poster I want to buy for Michael, but I have no idea what kind of frame it will look good in. WOMAN: But the person at the store should be able to help you with that. MAN: “Should” is the key word. I’ve noticed more and more that the people who work in stores don’t have any special expertise about the stuff sold in that store. I tried to buy a pair of shoes the other day, and I swear the person didn’t know a shoelace from a buckle. WOMAN: You know, you’re right: I had the same experience when I tried to buy a toaster. So okay, I’ll come with you to the framing store, but I’d really like to go to my favourite store first. They have a sale on sweatshirts, and I want to get there before they’re sold out of the colour and size I want. MAN: Fair enough. But since I’m not thrilled about going into clothing stores, I’ll just wait outside, okay? WOMAN: No problem. Actually, I think that’s where the fountain is, with all the benches. MAN: Perfect. After that, I don’t mind splitting up. Will it really take you just an hour? It’s Saturday—this place is crowded! WOMAN: Good point. Better make it two hours. Maybe by then, the food court won’t be as busy. MAN: That would be nice. I hate being jostled when I’ve got a full tray of food. And I’m planning to get exactly that at the new Thai restaurant that’s opened up. They have a buffet. WOMAN: Really? I didn’t know that. Guess who else will be getting a full tray of food!"
+        }
+      ],
+      "transcript": "WOMAN: Okay, so you have a bunch of stuff you want to buy, and I have a bunch of stuff I want to buy . . . Shall we just split up and meet back at the food court for lunch? In, say, an hour? MAN: Actually, I was hoping you might come with me at least to the framing store. You have a much better eye for that kind of thing. I know what sort of poster I want to buy for Michael, but I have no idea what kind of frame it will look good in. WOMAN: But the person at the store should be able to help you with that. MAN: “Should” is the key word. I’ve noticed more and more that the people who work in stores don’t have any special expertise about the stuff sold in that store. I tried to buy a pair of shoes the other day, and I swear the person didn’t know a shoelace from a buckle. WOMAN: You know, you’re right: I had the same experience when I tried to buy a toaster. So okay, I’ll come with you to the framing store, but I’d really like to go to my favourite store first. They have a sale on sweatshirts, and I want to get there before they’re sold out of the colour and size I want. MAN: Fair enough. But since I’m not thrilled about going into clothing stores, I’ll just wait outside, okay? WOMAN: No problem. Actually, I think that’s where the fountain is, with all the benches. MAN: Perfect. After that, I don’t mind splitting up. Will it really take you just an hour? It’s Saturday—this place is crowded! WOMAN: Good point. Better make it two hours. Maybe by then, the food court won’t be as busy. MAN: That would be nice. I hate being jostled when I’ve got a full tray of food. And I’m planning to get exactly that at the new Thai restaurant that’s opened up. They have a buffet. WOMAN: Really? I didn’t know that. Guess who else will be getting a full tray of food!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "Who goes where, and when.",
+            "Where to have lunch.",
+            "Where to meet Michael.",
+            "What they will buy, and where."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What are they trying to figure out?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "He doesn’t know where the framing store is.",
+            "He values her judgement about picture frames.",
+            "He wants to show her the poster he purchased.",
+            "He wants her to meet his friend Michael."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why does the man want the woman to come with him to the framing store?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "They were out of the kind she wanted.",
+            "The one she wanted was no longer on sale.",
+            "She was unable to get informed advice.",
+            "There was no one in the store to help."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "What likely happened when the woman tried to buy a toaster?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "Show off her new sweatshirt.",
+            "Sit down for 2 full hours.",
+            "Wait for her brother at the fountain.",
+            "Buy a lot of food from a new restaurant."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What does the woman plan to do at the food court?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "busy",
+            "dirty",
+            "small",
+            "new"
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What word best describes the mall?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Northwest Hydro Constance Speaking",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Good morning. Northwest Hydro. Constance speaking. How can I help you? MAN: You can help me feel less confused, I hope. I live at 743 Rosemount Avenue, Apartment 5. WOMAN: OK. One moment please while I bring up your account. Perfect. How can I help you today, sir? MAN: I’ve been living here almost four months, since December. Yesterday my landlord told me I should’ve phoned you to set up my hydro account and arrange to make payments. Here it is late March. I haven’t received a single hydro bill, and I haven’t paid Northwest Hydro one cent. The electricity bill for this apartment must be three months overdue. WOMAN: Well . . . actually, it appears that someone’s been paying the costs for you. MAN: Seriously? Who? WOMAN: I’m afraid I’m not allowed to disclose that information. MAN: Was it the last tenant who lived here? I know she moved to Beijing. Didn’t she notify you that she’d moved out and cancelled her hydro account? WOMAN: I’m afraid I can’t disclose that personal information. But I can tell you that we will register you as responsible for this account, and we’ll send you a hydro bill for a total of $240, covering December 1st through March 31st. Any person or organization who was paying your hydro bill will be reimbursed. MAN: No problem. I’m responsible for the bill, and I want to pay. I was worried that my electricity would be cut off for nonpayment. WOMAN: Actually, Northwest Hydro has a policy of not cutting off people’s electricity during the winter months. It’s 20 below zero outside. People . . . well, they depend on us to survive. But . . . if an account goes unpaid for three months in the summer, then we do cut off the power. MAN: That’s a good policy! Not that I’m the type of person who doesn’t pay my bills, but it’s good to know. , sounds good! Would you be able to show me where I could get all these things? WOMAN: Well, we’re happy to help. MAN: Thank goodness it’s winter! I LOVE winter!"
+        }
+      ],
+      "transcript": "WOMAN: Good morning. Northwest Hydro. Constance speaking. How can I help you? MAN: You can help me feel less confused, I hope. I live at 743 Rosemount Avenue, Apartment 5. WOMAN: OK. One moment please while I bring up your account. Perfect. How can I help you today, sir? MAN: I’ve been living here almost four months, since December. Yesterday my landlord told me I should’ve phoned you to set up my hydro account and arrange to make payments. Here it is late March. I haven’t received a single hydro bill, and I haven’t paid Northwest Hydro one cent. The electricity bill for this apartment must be three months overdue. WOMAN: Well . . . actually, it appears that someone’s been paying the costs for you. MAN: Seriously? Who? WOMAN: I’m afraid I’m not allowed to disclose that information. MAN: Was it the last tenant who lived here? I know she moved to Beijing. Didn’t she notify you that she’d moved out and cancelled her hydro account? WOMAN: I’m afraid I can’t disclose that personal information. But I can tell you that we will register you as responsible for this account, and we’ll send you a hydro bill for a total of $240, covering December 1st through March 31st. Any person or organization who was paying your hydro bill will be reimbursed. MAN: No problem. I’m responsible for the bill, and I want to pay. I was worried that my electricity would be cut off for nonpayment. WOMAN: Actually, Northwest Hydro has a policy of not cutting off people’s electricity during the winter months. It’s 20 below zero outside. People . . . well, they depend on us to survive. But . . . if an account goes unpaid for three months in the summer, then we do cut off the power. MAN: That’s a good policy! Not that I’m the type of person who doesn’t pay my bills, but it’s good to know. , sounds good! Would you be able to show me where I could get all these things? WOMAN: Well, we’re happy to help. MAN: Thank goodness it’s winter! I LOVE winter!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "To cancel his hydro account.",
+            "To have his power turned on.",
+            "To pay his summer power bill.",
+            "To start a new power account."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why did the man call the woman?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "His landlord explained his responsibility.",
+            "He wants to move into a new apartment.",
+            "His power has been cut off in the winter.",
+            "He received his first electricity bill."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "Why is the man asking about the situation now?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "He is curious about the payment.",
+            "He wants to be reimbursed.",
+            "He wants her to cancel the power.",
+            "He wants to thank her in person."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Why does the man want information about the former tenant?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "It is included in his rent.",
+            "Someone else is paying for him.",
+            "Payment is not due until April.",
+            "Power is free in the winter."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the man now have power in his apartment?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "People can be reimbursed for payments.",
+            "Personal information is kept confidential.",
+            "Power is kept on during the winter.",
+            "Others can pay his hydro bill."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Which power company policy is the man happy with?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "Bill him for this month only.",
+            "Contact the landlord for payment.",
+            "Send him a four-month power bill.",
+            "Tell him who was paying his power."
+          ],
+          "question_audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "What will the woman do after the phone call?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Seven-year-old Dustin Sandoval Both",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_6.mp3",
+      "transcript": "Seven-year-old Dustin Sandoval got both a scolding and a hero’s applause earlier this week when his mischievous antics lead him to save another child’s life. Dustin, who loves leaving prank messages on his home answering machine, pocketed his mother’s cellphone without her knowledge, and went to play at the park in their townhouse complex. He intended to make another prank call while his mother was gardening in their yard. This time, however, Dustin’s antics saved the day. In the park, he saw a child lying on the ground unconscious. Dustin immediately called 911 with his mother’s cellphone, and an ambulance arrived within minutes. Paramedics discovered that the nine-year-old victim, James Soong, had been stung by a bee and needed treatment for anaphylaxis, a potentially fatal allergic reaction. The boy recovered quickly in the hospital. Dustin’s mother was exasperated to discover her son had taken her phone, and sternly warned him not to do so again. However, she was happy to learn something positive came out of it. James’s father presented Dustin with a cellphone as a thank you for saving his son. Since the incident, Dustin’s mother hasn’t received any more prank calls.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "Dustin’s mother was _____",
+          "options": [
+            "delighted by Dustin.",
+            "relieved to get her phone.",
+            "annoyed with James.",
+            "frustrated with Dustin."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Dustin took the phone in order to _____",
+          "options": [
+            "call his friend.",
+            "do a good deed.",
+            "play a trick.",
+            "call an ambulance."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "Dustin called 911 because _____",
+          "options": [
+            "he had an allergic reaction.",
+            "his friend was badly hurt.",
+            "he saw an accident occur.",
+            "he found someone in danger."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "Dustin’s own phone was _____",
+          "options": [
+            "found by paramedics.",
+            "given to him as a gift.",
+            "loaned to his mother.",
+            "borrowed by James."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "James _____",
+          "options": [
+            "was in hospital for a long time.",
+            "nearly died in the playground.",
+            "called Dustin’s mother immediately.",
+            "loved to play tricks on Dustin."
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Josh Ryan Nadine Friends",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://www.celpiphub.com/storage/pack/12/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "You will watch a conversation among three people. There are two men, Josh and Ryan, and one woman, Nadine. They are friends who have run into each other in a neighborhood coffee shop. Nadine: ... That’s a great idea, let’s do that! Ryan: Yeah! Nadine: Hey Josh! Josh: Oh, hey Nadine, hey Ryan. I didn’t see you guys there! What are you up to? Nadine: We’re going to get iced coffees—it’s so warm out today! What are you up to? Josh: I was just doing some reading, waiting for the bus to take me up to the campus. Did you guys see this article on the new program they’re making for the homeless in our neighbourhood? Apparently, they’re going to be creating an “Extreme Weather Centre” for when the temperature drops below -2. Ryan: Oh, I heard about this. Somebody at work was talking about it. It’s that church up the street. They offer a variety of services, but the main one is they have a place for up to 15 people to sleep when it’s cold outside. I think that’s fantastic. Nadine: You do? I don’t know . . . I mean, it kind of scares me to have all those people so close to our house. And they’re always leaving trash everywhere. You know, when they put that homeless centre next to my brother’s house, his got his car broken into. Josh: Really? That’s awful. But I mean, I don’t really see this causing a spike in crime. I think it’s mainly just for the people that are already living on the street in the neighbourhood. Like, you know that guy Clarence who comes in here all the time for coffee? I think I’d feel better knowing that he has a place to sleep at night. Ryan: I agree. I’ve been thinking about volunteering at this place. I mean, they need help making dinners sometimes. What do you think, Nadine? Nadine: I don’t know. To be honest, Clarence kinda scares me. I mean, he can be really loud when he comes in here sometimes. But I know he needs a place to sleep when it’s cold out, and he’s not the only one. Maybe I should volunteer, too. Ryan: I think so! I mean, it would be a great opportunity for us to learn more about the neighbourhood. I just don’t know what we do to sign up. Josh: Well, it says here that there’s an information meeting on volunteering, tomorrow night at the church at six o’clock. If you guys are going, I’ll come too. Maybe I could even invite some of my classmates. Nadine: Well, I have wanted to do some more work with the community. I mean, I’ve just never volunteered for anything before. I would be fun if you two were there. OK, let’s do it. Ryan: Sounds great.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What is the main purpose of the new program? _____",
+          "options": [
+            "to provide safe shelter in the community",
+            "to encourage residents to volunteer",
+            "to predict extreme weather conditions",
+            "to prepare meals for people in need"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "When will the shelter be open? _____",
+          "options": [
+            "after dinner time",
+            "when it’s freezing outdoors",
+            "tomorrow at 6 p.m.",
+            "when the new church opens"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What does the program need volunteers to do? _____",
+          "options": [
+            "make coffee",
+            "prepare meals",
+            "clean streets",
+            "make beds"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Why is the woman (Nadine) unsure about the new program? _____",
+          "options": [
+            "She is worried that it will be poorly organized.",
+            "She is anxious about her brother’s car.",
+            "She is concerned about personal safety.",
+            "She has never volunteered before."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What is the younger man’s (Josh’s) attitude toward the program? _____",
+          "options": [
+            "concerned",
+            "critical",
+            "excited",
+            "approving"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Who is the man, Clarence, whom they are discussing? _____",
+          "options": [
+            "a man without a residence",
+            "a volunteer from the church",
+            "an employee of the coffee shop",
+            "a coordinator for the shelter"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What is Josh’s occupation? _____",
+          "options": [
+            "social worker",
+            "college student",
+            "newspaper reporter",
+            "coffee shop employee"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "Why are the three speakers meeting tomorrow? _____",
+          "options": [
+            "to prepare meals together",
+            "to volunteer for the shelter",
+            "to join the information session",
+            "to join the information session"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Addition Bike Lanes Densely",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://www.celpiphub.com/storage/pack/12/A/listening/CE_main_best_7.mp3",
+      "transcript": "The addition of bike lanes in densely populated urban areas throughout major Canadian cities is on the rise, creating tension between cyclists and car drivers. Shannon Tulu, an avid biker and campaigner for city cycling in Toronto, says that bike lanes have been absent for too long in city planning. She believes it is the long wait that has created a culture of car drivers that are now irrationally annoyed at having to accommodate for different modes of transport. The municipal government, meanwhile, is hesitant to support cyclists over drivers. And yet, had major bike lanes been around twenty years ago, Tulu suggests, the bike culture would have grown since then, and no one would be batting an eye now. She points to cities such as Amsterdam, where 40% of commuting is done by bike and the infrastructure has been in place for decades. For Tulu, the main need for bike lanes is safety. Having been in two serious bike accidents in which no bike lane was available, Tulu understands the need for a designated cyclist roadway. Tulu says statistics show that less bike accidents occur when cyclists have their own lane. Fred Morris is the chair of the Provincial Mountain Biking Association. His passion for cycling does not, however, place him in the same camp as Tulu. On the contrary, Morris counters that while recreational bicycling is wonderful, bikes have no place in city traffic. Five years ago, he was in an accident in which he was cycling in a designated lane. Morris argues bike lanes create the illusion of safety because cyclists assume drivers are looking out for them. He says bike lanes actually increase the chance of car drivers hitting cyclists when they accidentally turn in front of them. Morris criticized cyclists for being aggressive. They don’t want to lose their momentum and come to a full stop at intersections and so they take chances to maintain speed. Morris agrees with Tulu that if more city bike lanes had been built in Toronto decades ago, things would be much different. More bike lanes then would have meant a much stronger bike culture now, and car drivers would be more accepting and aware. But Morris says it’s much too late to try and add bike lanes into already dense, populated areas. Doing so, he says, will just cause more aggression on both sides. Tulu disagrees. In a time when cities are trying to reduce fossil fuel emissions and encourage environmentally friendly ways of living, she argues, developing a generation of bicycle commuters is crucial to the health of our cities and our planet.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "Why are some cities better for cyclists? _____",
+          "options": [
+            "They have more public transportation options.",
+            "Cycling traffic had been integrated decades ago.",
+            "They have wider roads and more bike lanes.",
+            "The cyclists are better educated and trained."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Tulu differs from Morris because she believes _____",
+          "options": [
+            "cyclists are much more careful than car drivers.",
+            "cycling is good exercise for all ages.",
+            "it’s too late to promote city cycling in many cities.",
+            "bike lanes improve the safety of city cyclists."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Morris and Tulu are both _____",
+          "options": [
+            "advocates for cyclists’ interests.",
+            "optimistic about city cycling.",
+            "campaigners for city cycling.",
+            "worried about government policy."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Morris would recommend that cyclists _____",
+          "options": [
+            "be more assertive when cycling in city traffic.",
+            "cycle in parks or sparsely populated areas.",
+            "demand city planning that accommodates cycling.",
+            "only cycle on roads with properly built bike lanes."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "In Toronto, _____",
+          "options": [
+            "there is resistance to integrating bicycle traffic.",
+            "car drivers tend to be more aggressive than cyclists.",
+            "cyclists are a politically influential group.",
+            "there’s been a compromise between cyclists and drivers."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "Morris criticizes cyclists for _____",
+          "options": [
+            "cycling on roads without bike lanes.",
+            "ignoring traffic rules when cycling.",
+            "cycling on the sidewalks of busy streets.",
+            "being too timid when cycling in cities."
+          ],
+          "correct_index": 1
+        }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Read the following message. Dear Joan, I enjoyed receiving your postcards with the glowing descriptions of your recent trip to Europe. Of course, when I told Benny about your trip, he wanted to revisit Paris immediately, especially after an unusual dining experience we had here last week. Being the food critic for the Winnipeg Daily News for ten years now, Benny thought that he’d seen and tasted everything. Well, that was until last Friday night. We went to a new restaurant called Le French, on the corner of Davis Street and Park Avenue. Imagine our surprise when we discovered that this restaurant specializes in Italian cuisine. When Benny asked the waiter why the owners decided to name an Italian restaurant Le French, he simply said, “Don’t ask me!” Then a little while later, this same waiter knocked over Benny’s wine glass, spilling red wine onto Benny’s pants. The waiter merely said, “Oops, sorry!” and left us to fend for ourselves. After finding some extra napkins and cleaning up the wine, Benny fleetingly thought of leaving, but, being a consummate professional reviewer and hoping that the food might surpass the service, we stayed. Was that ever a mistake! I ordered spaghetti with tomato sauce—that’s about as simple a meal as you can get—and Benny decided to try the restaurant specialty, lasagna. Well, my spaghetti was not fully cooked, and the tomato sauce tasted like the canned sauces you would find on a supermarket shelf. Benny’s lasagna was inedible—full of dry cheese and very little sauce. Fortunately, the fresh bread eased our hunger somewhat, although the butter was cold and much too hard to spread, which didn’t improve our mood. As we were about to leave, the restaurant owner apologized for ruining Benny’s pants and said that Benny didn’t have to pay for his meal. However, he did not offer to compensate Benny for his ruined trousers. Benny wants to give Le French a special award for the worst culinary experience he’s ever had, but I’m trying to calm him down a bit before he writes a highly critical review. Give us a call before you come to town next month and we’ll arrange to go somewhere special to celebrate your birthday—but rest assured that it won’t be Le French. Cheers,",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Question 1",
+          "options": [
+            "is a professional chef.",
+            "writes reports on restaurants.",
+            "was in Paris last week.",
+            "dislikes Italian food."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Question 2",
+          "options": [
+            "they had seen advertised in the newspaper.",
+            "had been recommended by a friend.",
+            "they both soon regretted visiting.",
+            "was well established in the neighborhood."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Question 3",
+          "options": [
+            "the waiter didn’t apologize.",
+            "the owner offered to pay for the cleaning costs.",
+            "the waiter brought Benny an extra napkin.",
+            "the waiter didn’t help to clean up."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "was much better than Benny’s lasagna.",
+            "was much worse than Benny’s lasagna.",
+            "was no better than Benny’s lasagna.",
+            "was almost as good as Benny’s lasagna."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Benny would like to",
+          "options": [
+            "write a negative review of Le French.",
+            "write to the owner asking for compensation.",
+            "write to the owner and suggest an award.",
+            "write to Joan about visiting Paris for her birthday."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "celebrate Joan’s birthday at Le French.",
+            "see Joan when she gets back from France.",
+            "take Joan to a French restaurant.",
+            "visit Joan before she comes home."
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "disappointing",
+            "awesome",
+            "delightful",
+            "terrifying"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "fall short of",
+            "are better than",
+            "are comparable to",
+            "are for more expensive than"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "takes me there for my birthday",
+            "calls the owner about his pants",
+            "writes a really bad review",
+            "visits Paris"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "owner",
+            "spagetti",
+            "wine",
+            "service"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "go to a different restaurant",
+            "eat in my Paris apartment",
+            "avoid drinking the wine",
+            "try Le French again"
+          ],
+          "correct_index": null
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. Although crying is universal to almost all human beings, this natural bodily function has received little attention from researchers, who know much more about how and in what ways we cry than why we cry. As a bodily process, crying involves the secretion of a salty, protein-rich fluid that is produced by both the tarsal and the lachrymal glands, located on the underside of our eyelids. Together these glands are responsible for the tear production process.\n\nB. The tarsal glands constantly produce oily, nutrient-rich basal tears—up to 10 ounces a day—in order to lubricate and nourish our eyes during both our waking and sleeping hours. In contrast, reflex tears are produced by the lachrymal glands, primarily in order to flush out foreign particles in the eyes and to protect our eyes from irritants such as chemicals, allergens, or even vapours from raw onions. The glands that produce reflex tears are also responsible for emotional tears.\n\nC. Of the three types of tears that humans produce, emotional tears puzzle scientists the most. Human beings seem to be the only animals that shed emotional tears. What mystifies experts is the question of whether or not there is a biological benefit to these tears and, if there isn’t, why they were not weeded out in the process of evolution. As infants, it is advantageous for us to cry so that we will get fed or receive care if we are in pain. Why, though, do we continue to cry as adults? Some researchers argue that crying might be a sort of vestigial behaviour, persisting after infancy because it still serves to manipulate others into giving us what we want. Yet this theory does not account for why we cry in situations where we apparently have nothing to gain by doing so, such as at sad movies.\n\nD. It is possible that emotional tears are a communication method of last resort—the only thing left when words fail us. Whether or not this is the case, emotional tears are associated with certain health advantages. Studies have shown that those who weep from time to time seem to have lower rates of ulcers, migraine headaches, heart problems, and other diseases. Perhaps, then, tears are the body’s way of ridding itself of emotional toxins. Whether or not this is true, it seems reason enough to let go once in a while and have a \" good cry.\"\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Researchers are unable to explain the purpose of tears in some contexts.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Crying rinses dust and dirt from the eyes.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Scientists know a lot about tear production.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Adults cry less when they are sick.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Salt and protein intake may have an effect on tear production.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Crying may actually have positive health benefits.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "The connection between tears and feelings is uniquely human.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Eye-cleansing tears have the same biological origin as emotion-purging tears.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "In non-human, primate species, crying serves a communicative purpose.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Read the following article from a website. A recent study of 500 Canadian companies having 50 or more employees found that firms with predominantly female senior management have a higher return on investment than companies whose top tier is comprised of less than 45% women. Yet, overall, women occupy only 24% of the upper echelons. The study, says its author Peyton Zoldy, raises the question of why workplace gender imbalance still exists and how it’s best addressed. “It’s significant,” says Zoldy, “because in twenty-first century Canada, people tend to believe, rightly or wrongly, that advancement is based on achievements, not chromosomes.” Lesley Ortlieb, who teaches organizational behaviour at the University of Manitoba, thinks the imbalance stems from women’s reluctance to lobby for promotion. While men tend to jump at the chance to advance to senior positions, says Ortlieb, women hold back until they’re sure they’re ready. \" Women often view self - promotion as somehow distasteful or dicey, \" Ortlieb says. “Risk aversion often holds them back. Ironically, this is a quality needed in upper management roles.\" Dalhousie University business professor Cassidy Novak believes that breaking through the so - called glass ceiling into top management roles is up to women, who should promote themselves more.\"Women are usually better educated than men\", Novak says, \"yet they’re less able to visualize themselves in senior positions. Historically, business culture has stereotypically represented male talent, not female talent. It’s up to women themselves to aspire to top positions and be more strategic about how to get there.\" Nevertheless, Kris Starowitz, human resources professional at consulting firm Taylor Moreau, thinks gender diversity isn’t the responsibility of women.\"Women have lofty goals, but many companies don’t recognize them. Senior managers need to take an active role in achieving workplace gender balance.” For Starowitz, striving for gender balance is part of a good business strategy. \" Companies must actively create an environment where women feel comfortable discussing their accomplishments and goals, because, ultimately, what’s good for women is good for the company.In successful companies, what you see at all levels, including the top, is diversity.Talent is genderless.”",
+      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I own a highly successful Toronto engineering company. My entire se",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Cassidy Novak says women need more",
+          "options": [
+            "training.",
+            "expertise.",
+            "boldness.",
+            "seniority."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Which two experts have opposing views ?",
+          "options": [
+            "Zoldy and Ortlieb",
+            "Novak and Starowitz",
+            "Ortlieb and Novak",
+            "Starowitz and Zoldy"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Novak and Starowitz would likely agree that companies should",
+          "options": [
+            "consider other types of diversity.",
+            "minimize workplace competition.",
+            "encourage tactful self-promotion.",
+            "promote the most educated employees."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "What would Starowitz most likely support?",
+          "options": [
+            "transparent decision making",
+            "increased autocratic management",
+            "leadership workshops for women",
+            "gender-based hiring quotas"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Historic Perspectives\"",
+            "An Even Playing Field At Last\"",
+            "The Origin of Stereotypes\"",
+            "Causes and Solutions\""
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "am skeptical of",
+            "can acknowledge",
+            "felt validated by",
+            "took offense at"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "women may be more talented",
+            "equity is valuable for organizations",
+            "all people need a goal at work",
+            "gender determines a person’s success"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "support further education",
+            "discourage their promotion",
+            "consider changing positions",
+            "deny public acknowledgement"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "skeptical",
+            "introverted",
+            "cautious",
+            "fearless"
+          ],
+          "correct_index": null
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "pre-hiring personality profiling",
+            "gender discrimination counselling",
+            "mentoring by top executives",
+            "ongoing assertiveness training"
+          ],
+          "correct_index": null
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You and your teenage daughter visited the local library last weekend to find books for her school project. After searching for some time, you realized that the library did not have any books on the subject. This is not the first time that the library did not have something you need.\n\nWrite an email to the librarian in about 150–200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Describe what you were trying to find.",
+        "Explain why you needed the book and how you tried to find it.",
+        "Suggest what the library can do to help you find the information you need."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Librarian"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Work Schedule Survey You work part-time at a company. Your manager is surveying all part-time staff about a new work schedule. One option is working Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m. The other option is working Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would prefer to work Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m. I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m. Explain the reasons for your choice. Write about 150-200 words."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend would like to get a pet. She lives in an apartment building with a roommate. Give her advice on things to do when getting a pet in her situation."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you received a special letter or email. Maybe you received an email from a friend with good news, a letter of acceptance from a school or club, or even a postcard from another country. Who sent it, what was the message about, and why was it so memorable?"
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 12 Test A] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_pic_S_1.jpg"
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "[CELPIP Golden — Set 12 Test A] In this picture, what do you think will most probably happen ?",
+      "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You and a friend are taking a weekend trip to a popular beach town 100 kilometres away, and you need to decide what type of transportation to use. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. you do not choose an option, the computer will choose one for you. You do not need to speak for this part. speaking message Speed Train • round trip ticket: $70 • 1-hour trip each way • snacks and drinks available for purchase • washroom, Wi-Fi, and air conditioning on board Fast Bus • round trip ticket: $40 • 2-hour trip each way • makes a stop for snacks and drinks • washroom and air conditioning on board",
+      "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Speed Train • round trip ticket: $70 •",
+          "badge": "Option A",
+          "price": "$70",
+          "specs": [
+            "1-hour trip each way • snacks and drinks available for purchase • washroom, Wi-Fi, and air conditioning on board"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Fast Bus • round trip ticket: $40 •",
+          "badge": "Option B",
+          "price": "$40",
+          "specs": [
+            "2-hour trip each way • makes a stop for snacks and drinks • washroom and air conditioning on board"
+          ],
+          "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Retro Rental Car • $100 per day plus the cost of gas •",
+        "badge": "Your Family’s Choice",
+        "price": "$100 per day",
+        "specs": [
+          "3-hour trip one-way • no radio or air conditioning • need to pay for parking"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You and a friend are taking a weekend trip to a popular beach town 100 kilometres away, and you need to decide what type of transportation to use. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. you do not choose an option, the computer will choose one for you. You do not need to speak for this part. speaking message",
+      "compare_step2_prompt": "Your friend is suggesting another type of transportation. Persuade your friend that the transportation option you chose is more suitable by comparing the two."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "A co-worker would like to trade shifts with you so that she can attend a concert. She has been waiting for years for the opportunity to see this concert. If you agree to trade shifts with your co-worker, you will miss your friend’s birthday party. Choose ONE: EITHER Talk to your co-worker. Explain why you cannot trade shifts with her. OR Talk to your friend. Explain why you won’t be able to attend her birthday party."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think that police officers should have the right to read people’s cellphone messages when conducting investigations? Explain your reasons."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at a restaurant ordering takeout food for dinner, and you see a kids’ meal that your two younger brothers might like. Call your brothers, who are at home. Describe in detail what the kids’ meal looks like, and ask your brothers if they’d like you to order them each a kids’ meal.",
+      "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_pic_S_3.jpg"
+    }
+  ]
+}
