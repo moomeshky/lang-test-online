@@ -21,7 +21,7 @@ import type { ExamType } from "@/components/PlatformContext";
  * Avoids retrieving heavy text columns ('passage', full 'content' JSONB) in list queries.
  */
 export const CATALOG_COLUMNS_EXAM_QUESTIONS =
-  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, content, metadata, created_at";
+  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, content, created_at";
 
 export const CATALOG_COLUMNS_QUESTIONS =
   "id, exam, skill, task_id, title, curation_tier, status, content, metadata";
@@ -1428,8 +1428,8 @@ function deriveCleanShortTitle(
 
   const prefix = taskCode ? `${taskCode.toUpperCase()} — ` : "";
 
-  // اگر عنوان فعلی کوتاه و معنادار است (بین ۲ تا ۷ کلمه)، همان را با پیشوند استاندارد برگردان
-  if (!isGenericPlaceholder && cleanRaw.split(/\s+/).length <= 7) {
+  // اگر عنوان فعلی کوتاه و معنادار است (تا ۱۲ کلمه و ۹۵ کاراکتر)، همان را با پیشوند استاندارد برگردان
+  if (!isGenericPlaceholder && cleanRaw.split(/\s+/).length <= 12 && cleanRaw.length <= 95) {
     return `${prefix}${cleanRaw}`;
   }
 
@@ -1615,36 +1615,47 @@ export async function fetchRemoteQuestions(options?: {
 
   if (sb) {
     try {
-      let query = sb.from("exam_questions").select(projection);
-      if (options?.exam) {
-        query = query.eq("exam_type", options.exam.toLowerCase());
+      const collected: ExamQuestion[] = [];
+      let hadError = false;
+      for (let from = 0; from < 5000; from += 1000) {
+        let query = sb
+          .from("exam_questions")
+          .select(projection)
+          .or("status.is.null,status.eq.published");
+        if (options?.exam) {
+          query = query.eq("exam_type", options.exam.toLowerCase());
+        }
+        if (options?.skill) {
+          query = query.eq("skill", options.skill.toLowerCase());
+        }
+        if (options?.taskCode) {
+          const alt = options.taskCode.includes("_")
+            ? options.taskCode.replace(/_/g, "-")
+            : options.taskCode.replace(/-/g, "_");
+          query = query.in("task_code", [
+            options.taskCode,
+            alt,
+            options.taskCode.toLowerCase(),
+          ]);
+        }
+        const { data, error } = await query.range(from, from + 999);
+        if (error) {
+          console.warn("[questionsRepo] Supabase query notice:", error.message);
+          lastSupabaseError = {
+            code: error.code,
+            message: error.message,
+            hint: error.hint ? error.hint : undefined,
+          };
+          hadError = true;
+          break;
+        }
+        const batch = (data as unknown as ExamQuestion[]) || [];
+        collected.push(...batch);
+        if (batch.length < 1000) break;
       }
-      if (options?.skill) {
-        query = query.eq("skill", options.skill.toLowerCase());
-      }
-      if (options?.taskCode) {
-        const alt = options.taskCode.includes("_")
-          ? options.taskCode.replace(/_/g, "-")
-          : options.taskCode.replace(/-/g, "_");
-        query = query.in("task_code", [
-          options.taskCode,
-          alt,
-          options.taskCode.toLowerCase(),
-        ]);
-      }
-      const { data, error } = await query.range(0, 4999);
-      if (error) {
-        console.warn("[questionsRepo] Supabase query notice:", error.message);
-        lastSupabaseError = {
-          code: error.code,
-          message: error.message,
-          hint: error.hint ? error.hint : undefined,
-        };
-      } else if (data && data.length > 0) {
+      if (!hadError && collected.length > 0) {
         lastSupabaseError = null;
-        questions = (data as unknown as ExamQuestion[]).map(
-          normalizeExamQuestion
-        );
+        questions = collected.map(normalizeExamQuestion);
         return questions;
       }
     } catch (err: unknown) {
@@ -2003,6 +2014,67 @@ export function getQuestionCountForTask(
     }
   }
   return Math.max(count, 1);
+}
+
+export async function fetchRemoteTaskCounts(
+  exam: string
+): Promise<Record<string, number>> {
+  const normExam = (canonicalExamKey(exam) || exam).toLowerCase();
+  const counts: Record<string, number> = {};
+  const sb = getSupabaseClient();
+
+  if (sb) {
+    try {
+      let hadError = false;
+      for (let from = 0; from < 5000; from += 1000) {
+        const { data, error } = await sb
+          .from("exam_questions")
+          .select("task_code")
+          .eq("exam_type", normExam)
+          .or("status.is.null,status.eq.published")
+          .range(from, from + 999);
+        if (error) {
+          hadError = true;
+          break;
+        }
+        const rows = (data as Array<{ task_code?: string | null }>) || [];
+        for (const row of rows) {
+          if (!row.task_code) continue;
+          const key = normTaskCode(row.task_code);
+          counts[key] = (counts[key] || 0) + 1;
+        }
+        if (rows.length < 1000) break;
+      }
+      if (!hadError && Object.keys(counts).length > 0) {
+        return counts;
+      }
+    } catch {
+      // fall through to /api/exam-questions
+    }
+  }
+
+  if (typeof window !== "undefined") {
+    try {
+      const res = await fetch(
+        `/api/exam-questions?exam=${encodeURIComponent(normExam)}&countsOnly=true`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        const json = await res.json();
+        const rawCounts = (json?.counts || {}) as Record<string, number>;
+        const normalized: Record<string, number> = {};
+        for (const [tc, cnt] of Object.entries(rawCounts)) {
+          const key = normTaskCode(tc);
+          normalized[key] = (normalized[key] || 0) + Number(cnt || 0);
+        }
+        return normalized;
+      }
+    } catch {
+      // ignore network fallback failure
+    }
+  }
+
+  return counts;
 }
 
 export async function getQuestionById(

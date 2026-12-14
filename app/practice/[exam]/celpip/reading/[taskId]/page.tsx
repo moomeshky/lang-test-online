@@ -56,13 +56,18 @@ interface NormalizedMcqItem {
 function resolveCorrectOptionIndex(options: string[], correctRaw: string | string[] | undefined): number {
     const rawStr = Array.isArray(correctRaw) ? correctRaw[0] : correctRaw;
     if (!rawStr) return 0;
-    const trimmed = rawStr.trim();
+    const trimmed = String(rawStr).trim();
     // Direct full-text match
     const exactIdx = options.findIndex((o) => o.trim() === trimmed);
     if (exactIdx !== -1) return exactIdx;
     // Case-insensitive match
     const lowerIdx = options.findIndex((o) => o.trim().toLowerCase() === trimmed.toLowerCase());
     if (lowerIdx !== -1) return lowerIdx;
+    // 1-based numeric index ("1" -> 0, "2" -> 1, ...)
+    if (/^\d+$/.test(trimmed)) {
+        const numIdx = parseInt(trimmed, 10) - 1;
+        if (numIdx >= 0 && numIdx < options.length) return numIdx;
+    }
     // Letter key match ("A", "B", "C", "D", "E")
     const upper = trimmed.toUpperCase();
     const letterPos = ["A", "B", "C", "D", "E"].indexOf(upper);

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase";
 
 export const CATALOG_COLS =
-  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, created_at";
+  "id, exam_type, skill, task_code, task_title, question_number, title, difficulty, is_prediction, status, curation_tier, quality_score, prep_seconds, duration_seconds, min_words, max_words, content, created_at";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -12,6 +12,7 @@ export async function GET(req: NextRequest) {
   const id = searchParams.get("id");
   const view = searchParams.get("view");
   const columnsParam = searchParams.get("columns");
+  const includeAll = searchParams.get("includeAll") === "true";
   const limit = Math.min(Math.max(parseInt(searchParams.get("limit") || "1000", 10), 1), 5000);
   const offset = Math.max(parseInt(searchParams.get("offset") || "0", 10), 0);
 
@@ -76,6 +77,61 @@ export async function GET(req: NextRequest) {
       });
     }
 
+    // 1b. Fast aggregated task counts (paginates in 1000-row chunks past PostgREST cap)
+    if (searchParams.get("countsOnly") === "true") {
+      const counts: Record<string, number> = {};
+      let total = 0;
+      for (let chunkOffset = 0; chunkOffset < 10000; chunkOffset += 1000) {
+        let cQuery = supabase.from("exam_questions").select("task_code");
+        if (!includeAll) {
+          cQuery = cQuery.or("status.is.null,status.eq.published");
+        }
+        if (exam) {
+          cQuery = cQuery.eq("exam_type", exam.toLowerCase());
+        }
+        if (skill) {
+          cQuery = cQuery.eq("skill", skill.toLowerCase());
+        }
+        const { data: rows, error: cErr } = await cQuery.range(
+          chunkOffset,
+          chunkOffset + 999
+        );
+        if (cErr) {
+          return NextResponse.json(
+            {
+              success: false,
+              counts: {},
+              total: 0,
+              error: {
+                code: cErr.code,
+                message: cErr.message,
+                hint:
+                  cErr.hint ||
+                  (cErr.code === "42501"
+                    ? "Run GRANT ALL ON TABLE public.exam_questions TO anon, authenticated; in Supabase SQL Editor"
+                    : undefined),
+              },
+            },
+            { status: 200 }
+          );
+        }
+        const batch = (rows as Array<{ task_code?: string | null }>) || [];
+        for (const row of batch) {
+          const tc = (row.task_code || "").trim().toLowerCase();
+          if (!tc) continue;
+          counts[tc] = (counts[tc] || 0) + 1;
+          total++;
+        }
+        if (batch.length < 1000) break;
+      }
+      return NextResponse.json({
+        success: true,
+        counts,
+        total,
+        error: null,
+      });
+    }
+
     // 2. Projection: List/Catalog queries select lightweight columns
     // Avoids fetching heavy 'passage' or full test content until the candidate enters a question.
     let selectFields = "*";
@@ -86,6 +142,10 @@ export async function GET(req: NextRequest) {
     }
 
     let query = supabase.from("exam_questions").select(selectFields, { count: "exact" });
+
+    if (!includeAll) {
+      query = query.or("status.is.null,status.eq.published");
+    }
 
     if (exam) {
       query = query.eq("exam_type", exam.toLowerCase());

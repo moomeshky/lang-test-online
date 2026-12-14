@@ -1,0 +1,545 @@
+{
+  "generated_at": "2026-12-14T20:06:40.399Z",
+  "source_db": "D:\\AntiGravProj\\pteCrawler\\data\\pte_core.db",
+  "total_scanned": 1771,
+  "total_passed_and_published": 431,
+  "total_rejected_excluded": 1340,
+  "upserted_count": 431,
+  "deleted_from_supabase_count": 3,
+  "deleted_by_task_code": {
+    "celpip_s1": 3
+  },
+  "kept_total_in_supabase": 433,
+  "kept_by_task_code": {
+    "celpip_s6": 58,
+    "celpip_s7": 57,
+    "celpip_s8": 60,
+    "celpip_s2": 54,
+    "celpip_w2": 27,
+    "celpip_s1": 61,
+    "celpip_s5": 57,
+    "celpip_w1": 1,
+    "celpip_s3": 28,
+    "celpip_s4": 30
+  },
+  "passed_by_task_code": {
+    "celpip_w2": 27,
+    "celpip_s1": 60,
+    "celpip_s2": 54,
+    "celpip_s3": 28,
+    "celpip_s4": 30,
+    "celpip_s5": 57,
+    "celpip_s6": 58,
+    "celpip_s7": 57,
+    "celpip_s8": 60
+  },
+  "rejected_by_section_reason": {
+    "celpip_l_part1::listening_question_clip_only_no_conversation_audio": 207,
+    "celpip_l_part1::scraped_ui_or_html_or_answer_leak": 145,
+    "celpip_l_part2::listening_question_clip_only_no_conversation_audio": 124,
+    "celpip_l_part2::scraped_ui_or_html_or_answer_leak": 95,
+    "celpip_l_part3::listening_question_clip_only_no_conversation_audio": 155,
+    "celpip_l_part3::scraped_ui_or_html_or_answer_leak": 114,
+    "celpip_l_part4::scraped_ui_or_html_or_answer_leak": 47,
+    "celpip_l_part5::scraped_ui_or_html_or_answer_leak": 41,
+    "celpip_l_part6::scraped_ui_or_html_or_answer_leak": 46,
+    "celpip_r_part1::scraped_ui_or_html_or_answer_leak": 52,
+    "celpip_r_part1::missing_answer_key": 3,
+    "celpip_r_part2::scraped_ui_or_html_or_answer_leak": 41,
+    "celpip_r_part3::scraped_ui_or_html_or_answer_leak": 56,
+    "celpip_r_part3::missing_answer_key": 2,
+    "celpip_r_part4::scraped_ui_or_html_or_answer_leak": 51,
+    "celpip_r_part4::missing_answer_key": 6,
+    "celpip_s_task2::scraped_ui_or_html_or_answer_leak": 1,
+    "celpip_s_task3::s3_stub_or_too_short": 2,
+    "celpip_s_task4::s4_stub_or_too_short": 1,
+    "celpip_s_task5::s5_incomplete_second_screen_only": 56,
+    "celpip_s_task6::scraped_ui_or_html_or_answer_leak": 2,
+    "celpip_s_task7::scraped_ui_or_html_or_answer_leak": 2,
+    "celpip_w_task1::scraped_ui_or_html_or_answer_leak": 62,
+    "celpip_w_task2::scraped_ui_or_html_or_answer_leak": 28,
+    "celpip_s_task3::duplicate_image_or_prompt": 1
+  },
+  "sample_rejected_items": [
+    {
+      "crawler_id": 3571,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q7"
+    },
+    {
+      "crawler_id": 3575,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q8"
+    },
+    {
+      "crawler_id": 3576,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q9"
+    },
+    {
+      "crawler_id": 3577,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q12"
+    },
+    {
+      "crawler_id": 3578,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q13"
+    },
+    {
+      "crawler_id": 3579,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q14"
+    },
+    {
+      "crawler_id": 3580,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q17"
+    },
+    {
+      "crawler_id": 3581,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test A — Q18"
+    },
+    {
+      "crawler_id": 3601,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q7"
+    },
+    {
+      "crawler_id": 3604,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q8"
+    },
+    {
+      "crawler_id": 3609,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q11"
+    },
+    {
+      "crawler_id": 3610,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q12"
+    },
+    {
+      "crawler_id": 3611,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q13"
+    },
+    {
+      "crawler_id": 3612,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q16"
+    },
+    {
+      "crawler_id": 3613,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q17"
+    },
+    {
+      "crawler_id": 3614,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 1 Test B — Q18"
+    },
+    {
+      "crawler_id": 3634,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test A — Q11"
+    },
+    {
+      "crawler_id": 3639,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test A — Q12"
+    },
+    {
+      "crawler_id": 3640,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test A — Q13"
+    },
+    {
+      "crawler_id": 3641,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test A — Q16"
+    },
+    {
+      "crawler_id": 3642,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test A — Q17"
+    },
+    {
+      "crawler_id": 3643,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test A — Q18"
+    },
+    {
+      "crawler_id": 3675,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q7"
+    },
+    {
+      "crawler_id": 3676,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q8"
+    },
+    {
+      "crawler_id": 3677,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q11"
+    },
+    {
+      "crawler_id": 3678,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q12"
+    },
+    {
+      "crawler_id": 3679,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q13"
+    },
+    {
+      "crawler_id": 3680,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q16"
+    },
+    {
+      "crawler_id": 3681,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 2 Test B — Q17"
+    },
+    {
+      "crawler_id": 3701,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q7"
+    },
+    {
+      "crawler_id": 3702,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q8"
+    },
+    {
+      "crawler_id": 3704,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q11"
+    },
+    {
+      "crawler_id": 3708,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q12"
+    },
+    {
+      "crawler_id": 3710,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q13"
+    },
+    {
+      "crawler_id": 3711,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q16"
+    },
+    {
+      "crawler_id": 3712,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q17"
+    },
+    {
+      "crawler_id": 3713,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test A — Q18"
+    },
+    {
+      "crawler_id": 3731,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q7"
+    },
+    {
+      "crawler_id": 3732,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q8"
+    },
+    {
+      "crawler_id": 3733,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q9"
+    },
+    {
+      "crawler_id": 3735,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q12"
+    },
+    {
+      "crawler_id": 3739,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q13"
+    },
+    {
+      "crawler_id": 3741,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q14"
+    },
+    {
+      "crawler_id": 3742,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q17"
+    },
+    {
+      "crawler_id": 3743,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 3 Test B — Q18"
+    },
+    {
+      "crawler_id": 3778,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q7"
+    },
+    {
+      "crawler_id": 3783,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q8"
+    },
+    {
+      "crawler_id": 3785,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q9"
+    },
+    {
+      "crawler_id": 3786,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q12"
+    },
+    {
+      "crawler_id": 3787,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q13"
+    },
+    {
+      "crawler_id": 3788,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q14"
+    },
+    {
+      "crawler_id": 3789,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q17"
+    },
+    {
+      "crawler_id": 3790,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test A — Q18"
+    },
+    {
+      "crawler_id": 3813,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q7"
+    },
+    {
+      "crawler_id": 3817,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q8"
+    },
+    {
+      "crawler_id": 3818,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q11"
+    },
+    {
+      "crawler_id": 3819,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q12"
+    },
+    {
+      "crawler_id": 3820,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q13"
+    },
+    {
+      "crawler_id": 3821,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q16"
+    },
+    {
+      "crawler_id": 3822,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q17"
+    },
+    {
+      "crawler_id": 3823,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 4 Test B — Q18"
+    },
+    {
+      "crawler_id": 3846,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q7"
+    },
+    {
+      "crawler_id": 3847,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q8"
+    },
+    {
+      "crawler_id": 3848,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q9"
+    },
+    {
+      "crawler_id": 3849,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q12"
+    },
+    {
+      "crawler_id": 3851,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q13"
+    },
+    {
+      "crawler_id": 3855,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q16"
+    },
+    {
+      "crawler_id": 3856,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q17"
+    },
+    {
+      "crawler_id": 3858,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test A — Q18"
+    },
+    {
+      "crawler_id": 3879,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q7"
+    },
+    {
+      "crawler_id": 3880,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q8"
+    },
+    {
+      "crawler_id": 3882,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q9"
+    },
+    {
+      "crawler_id": 3883,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q12"
+    },
+    {
+      "crawler_id": 3884,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q13"
+    },
+    {
+      "crawler_id": 3885,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q16"
+    },
+    {
+      "crawler_id": 3886,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q17"
+    },
+    {
+      "crawler_id": 3887,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 5 Test B — Q18"
+    },
+    {
+      "crawler_id": 3910,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 6 Test A — Q7"
+    },
+    {
+      "crawler_id": 3915,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 6 Test A — Q8"
+    },
+    {
+      "crawler_id": 3917,
+      "section": "celpip_l_part1",
+      "reason": "listening_question_clip_only_no_conversation_audio",
+      "title": "[L1] CELPIP Golden — Set 6 Test A — Q9"
+    }
+  ]
+}

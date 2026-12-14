@@ -11,6 +11,7 @@ import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
 import { TtsButton } from "@/components/practice/shared";
+import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 
 const CELPIP_LISTENING_METAS: Record<
     string,
@@ -71,11 +72,16 @@ interface NormalizedMcqItem {
 function resolveCorrectOptionIndex(options: string[], correctRaw: string | string[] | undefined): number {
     const rawStr = Array.isArray(correctRaw) ? correctRaw[0] : correctRaw;
     if (!rawStr) return 0;
-    const trimmed = rawStr.trim();
+    const trimmed = String(rawStr).trim();
     const exactIdx = options.findIndex((o) => o.trim() === trimmed);
     if (exactIdx !== -1) return exactIdx;
     const lowerIdx = options.findIndex((o) => o.trim().toLowerCase() === trimmed.toLowerCase());
     if (lowerIdx !== -1) return lowerIdx;
+    // 1-based numeric index ("1" -> 0, "2" -> 1, ...)
+    if (/^\d+$/.test(trimmed)) {
+        const numIdx = parseInt(trimmed, 10) - 1;
+        if (numIdx >= 0 && numIdx < options.length) return numIdx;
+    }
     const upper = trimmed.toUpperCase();
     const letterPos = ["A", "B", "C", "D", "E"].indexOf(upper);
     if (letterPos !== -1 && letterPos < options.length) return letterPos;
@@ -169,6 +175,7 @@ function CelpipListeningContent() {
 
     const currentQ = questions[currentIndex];
     const audioScript = currentQ?.content?.audio_script || currentQ?.content?.passage_text || "";
+    const audioUrl = currentQ?.content?.audio_url || "";
     const rawSpeakers = currentQ?.content?.audio_speakers;
     const audioSpeakers: string[] = Array.isArray(rawSpeakers)
         ? rawSpeakers
@@ -454,7 +461,7 @@ function CelpipListeningContent() {
                         )}
 
                         {/* Audio Player Trigger */}
-                        {audioScript && (
+                        {(audioUrl || audioScript) && (
                             <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 space-y-3">
                                 <div className="flex items-center justify-between" dir="rtl">
                                     <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
@@ -464,23 +471,41 @@ function CelpipListeningContent() {
                                         {isSimulation ? "🔒 تک‌پخش رسمی (Single-Play)" : "🌱 پخش آزاد + تنظیم سرعت"}
                                     </span>
                                 </div>
-                                <TtsButton
-                                    key={`${currentQ?.id || currentIndex}-${isSimulation ? "sim" : "prac"}`}
-                                    text={audioScript}
-                                    lang="en-CA"
-                                    singlePlay={isSimulation}
-                                    hideSpeed={isSimulation}
-                                    label={
-                                        isSimulation
-                                            ? "🔊 پخش فایل صوتی رسمی (Listen Once)"
-                                            : "🔊 پخش فایل صوتی مکالمه (Practice Audio)"
-                                    }
-                                />
+                                {audioUrl ? (
+                                    isSimulation ? (
+                                        <StrictExamAudioPlayer
+                                            key={`${currentQ?.id || currentIndex}-sim-audio`}
+                                            audioSrc={audioUrl}
+                                            label="🔊 پخش فایل صوتی رسمی (Listen Once)"
+                                        />
+                                    ) : (
+                                        <audio
+                                            key={`${currentQ?.id || currentIndex}-prac-audio`}
+                                            controls
+                                            preload="metadata"
+                                            src={audioUrl}
+                                            className="w-full"
+                                        />
+                                    )
+                                ) : (
+                                    <TtsButton
+                                        key={`${currentQ?.id || currentIndex}-${isSimulation ? "sim" : "prac"}`}
+                                        text={audioScript}
+                                        lang="en-CA"
+                                        singlePlay={isSimulation}
+                                        hideSpeed={isSimulation}
+                                        label={
+                                            isSimulation
+                                                ? "🔊 پخش فایل صوتی رسمی (Listen Once)"
+                                                : "🔊 پخش فایل صوتی مکالمه (Practice Audio)"
+                                        }
+                                    />
+                                )}
                             </div>
                         )}
 
                         {/* Transcript Visibility Control */}
-                        {isSimulation && !isSubmitted ? (
+                        {audioScript && (isSimulation && !isSubmitted ? (
                             <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2" dir="rtl">
                                 <Lock className="w-6 h-6 text-slate-400 mx-auto" />
                                 <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -523,7 +548,7 @@ function CelpipListeningContent() {
                                     </div>
                                 )}
                             </div>
-                        )}
+                        ))}
                     </div>
                 </div>
 

@@ -7,7 +7,12 @@ import { Mic, PenTool, BookOpen, Headphones, ChevronRight, Clock, ShieldCheck, S
 import { usePlatform } from "@/components/PlatformContext";
 import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
 import AutoGrid from "@/components/common/AutoGrid";
-import { getQuestionCountForTask } from "@/lib/questionsRepo";
+import {
+    getQuestionCountForTask,
+    fetchRemoteTaskCounts,
+    canonicalTaskCode,
+    normTaskCode,
+} from "@/lib/questionsRepo";
 
 interface CelpipTask {
     id: string;
@@ -312,6 +317,19 @@ function CelpipDashboardContent() {
     const isSimulation = practiceMode === "simulator" || examMode === "simulation";
     const platformMode: "practice" | "simulator" = isSimulation ? "simulator" : "practice";
     const [activeSkill, setActiveSkill] = useState<"speaking" | "writing" | "reading" | "listening">("speaking");
+    const [liveCounts, setLiveCounts] = useState<Record<string, number> | null>(null);
+
+    useEffect(() => {
+        let alive = true;
+        fetchRemoteTaskCounts("celpip").then((counts) => {
+            if (alive && counts && Object.keys(counts).length > 0) {
+                setLiveCounts(counts);
+            }
+        });
+        return () => {
+            alive = false;
+        };
+    }, []);
 
     useEffect(() => {
         setActiveExam("CELPIP");
@@ -490,7 +508,12 @@ function CelpipDashboardContent() {
             {/* 2. Consistent Uniform Task Grid */}
             <AutoGrid minItemWidth="280px" gap="3">
                 {currentSection.tasks.map((task) => {
-                    const questionCount = getQuestionCountForTask("celpip", currentSection.id, task.id);
+                    const canonical = canonicalTaskCode(task.id, "celpip", currentSection.id);
+                    const liveCount = liveCounts ? (liveCounts[normTaskCode(canonical)] ?? 0) : 0;
+                    const questionCount =
+                        liveCount > 0
+                            ? liveCount
+                            : getQuestionCountForTask("celpip", currentSection.id, task.id);
                     return (
                     <div
                         key={task.id}
