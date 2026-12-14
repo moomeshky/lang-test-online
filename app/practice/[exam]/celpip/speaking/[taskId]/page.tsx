@@ -294,7 +294,9 @@ function CelpipSpeakingContent() {
     const switchMode = (targetMode: "simulator" | "practice") => {
         setPracticeMode(targetMode);
         setExamMode(targetMode === "simulator" ? "simulation" : "practice");
-        const nextParams = new URLSearchParams(searchParams.toString());
+        const nextParams = new URLSearchParams(
+            typeof window !== "undefined" ? window.location.search : searchParams.toString()
+        );
         nextParams.set("mode", targetMode);
         router.replace(`/practice/celpip/speaking/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
     };
@@ -428,6 +430,10 @@ function CelpipSpeakingContent() {
     const shablons = currentQ?.content?.shablons || [];
     const suggestedVocab = currentQ?.content?.suggested_vocab || [];
     const compareOptions = currentQ?.content?.compare_options || [];
+    const compareCounterOption = currentQ?.content?.compare_counter_option || null;
+    const compareStep1Prompt = currentQ?.content?.compare_step1_prompt || "";
+    const compareStep2Prompt = currentQ?.content?.compare_step2_prompt || "";
+    const hasStructuredTask5 = isTask5 && compareOptions.length >= 2;
     const visualType = currentQ?.content?.visual_type || (currentQ as any)?.visualType;
 
     const isSceneParkTask =
@@ -507,10 +513,11 @@ function CelpipSpeakingContent() {
 
             // Build contextual prompt for Task 5 comparison options if present
             let effectivePromptText = promptText;
-            if (isTask5 && compareOptions.length >= 2) {
+            if (hasStructuredTask5) {
                 const chosenOpt = compareOptions[selectedCompareIdx] || compareOptions[0];
-                const otherOpt = compareOptions[selectedCompareIdx === 0 ? 1 : 0] || compareOptions[1];
-                effectivePromptText = `${promptText}\n\nCandidate's Selected Option (${chosenOpt.name} - ${chosenOpt.price}): ${(chosenOpt.specs || []).join("; ")}\nOther Option Not Chosen (${otherOpt.name} - ${otherOpt.price}): ${(otherOpt.specs || []).join("; ")}`;
+                const altOpt = compareCounterOption || compareOptions[selectedCompareIdx === 0 ? 1 : 0] || compareOptions[1];
+                const step2Intro = compareStep2Prompt || promptText;
+                effectivePromptText = `${step2Intro}\n\nCandidate's Selected Option (${chosenOpt.name}${chosenOpt.price ? ` - ${chosenOpt.price}` : ""}): ${(chosenOpt.specs || []).join("; ")}\nThird Alternative Option (${altOpt.name}${altOpt.price ? ` - ${altOpt.price}` : ""}): ${(altOpt.specs || []).join("; ")}`;
             }
 
             // 3. Multi-dimensional Speaking Evaluation
@@ -793,75 +800,224 @@ function CelpipSpeakingContent() {
             {/* صورت سوال و دستورالعمل */}
             <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-xs">
                 <div className="space-y-4">
-                    {/* Task 5 Official Side-by-Side Comparison Cards */}
-                    {isTask5 && compareOptions.length >= 2 && (
-                        <div className="space-y-3" dir="ltr">
-                            <div className="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/70 dark:bg-indigo-950/40 px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800">
-                                <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200">
-                                    {phase === "select"
-                                        ? "Step 1 (Selection Phase - 60s): Click on the option you prefer to persuade your listener."
-                                        : `Step 2 (${phase === "prep" ? "Preparation Phase" : "Recording Phase"}): Compare your choice (${compareOptions[selectedCompareIdx]?.name || "Option A"}) with the other option.`}
-                                </span>
-                                <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300" dir="rtl">
-                                    گزینه انتخابی شما: {compareOptions[selectedCompareIdx]?.name}
-                                </span>
+                    {/* Task 5 Official 2-Stage Visual Comparison Flow (Step 1: Choose 1 of 2 images -> Step 2: Chosen image vs 3rd Counter-Option image) */}
+                    {hasStructuredTask5 && (
+                        <div className="space-y-4" dir="ltr">
+                            {/* Stage Header Banner */}
+                            <div className="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/80 dark:bg-indigo-950/40 px-4 py-3 rounded-xl border border-indigo-200 dark:border-indigo-800">
+                                <div className="space-y-0.5">
+                                    <div className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">
+                                        {phase === "select"
+                                            ? "Step 1 of 2 — Selection Phase (60s • No Speaking)"
+                                            : `Step 2 of 2 — ${phase === "prep" ? "Preparation Phase (60s)" : phase === "recording" ? "Recording & Persuading (60s)" : "Completed"}: Compare Your Choice vs. 3rd Option`}
+                                    </div>
+                                    <div className="text-[11px] text-indigo-700 dark:text-indigo-300" dir="rtl">
+                                        {phase === "select"
+                                            ? "مرحله ۱: یکی از دو تصویر/گزینه زیر را انتخاب کنید (در این مرحله نیازی به صحبت کردن نیست)."
+                                            : `مرحله ۲: تصویر و مشخصات انتخاب شما (${compareOptions[selectedCompareIdx]?.name}) در کنار پیشنهاد سوم قرار گرفته است؛ با مقایسه این دو، طرف مقابل را متقاعد کنید.`}
+                                    </div>
+                                </div>
+                                {phase !== "select" && !isSimulation && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setPhase("select");
+                                            setSelectSeconds(60);
+                                        }}
+                                        className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition cursor-pointer shrink-0"
+                                        dir="rtl"
+                                    >
+                                        ← بازگشت به مرحله ۱ و تغییر انتخاب
+                                    </button>
+                                )}
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {compareOptions.map((opt, idx) => {
-                                    const isSelected = selectedCompareIdx === idx;
-                                    const canSelect = phase === "select" || !isSimulation;
-                                    return (
-                                        <div
-                                            key={idx}
-                                            onClick={() => {
-                                                if (canSelect) setSelectedCompareIdx(idx);
-                                            }}
-                                            className={`relative rounded-2xl p-4 border-2 transition-all ${
-                                                canSelect ? "cursor-pointer" : "cursor-default"
-                                            } ${
-                                                isSelected
-                                                    ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md"
-                                                    : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-slate-300"
-                                            }`}
-                                        >
-                                            <div className="flex items-start justify-between gap-2 mb-2">
-                                                <div>
-                                                    <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 mb-1">
-                                                        {opt.badge || `Option ${idx === 0 ? "A" : "B"}`}
-                                                    </span>
-                                                    <h3 className="text-sm font-black text-slate-900 dark:text-white">
-                                                        {opt.name}
-                                                    </h3>
-                                                </div>
-                                                <div className="text-right">
-                                                    <span className="text-sm font-black text-emerald-700 dark:text-emerald-400">
-                                                        {opt.price}
-                                                    </span>
-                                                    {isSelected && (
-                                                        <div className="flex items-center gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">
-                                                            <CheckCircle2 className="w-3.5 h-3.5" />
-                                                            <span>Your Choice</span>
+                            {/* Active Stage Prompt Instruction */}
+                            <div className="flex items-start gap-3 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm leading-relaxed">
+                                <HelpCircle className="w-5 h-5 text-[var(--theme-primary)] shrink-0 mt-0.5" />
+                                <div className="flex-1 text-left">
+                                    <p className="font-semibold text-slate-900 dark:text-white mb-1">
+                                        {phase === "select" ? "Step 1 Instructions:" : "Step 2 Persuasion Prompt:"}
+                                    </p>
+                                    <p className="whitespace-pre-line leading-relaxed">
+                                        {phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)}
+                                    </p>
+                                    {!isSimulation && (
+                                        <div className="mt-3 flex justify-start">
+                                            <NaturalAudioPlayer
+                                                key={`${currentQ?.id || currentIndex}-${phase === "select" ? "s1" : "s2"}`}
+                                                text={phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)}
+                                                voice="en-CA-LiamNeural"
+                                                label="Listen to Prompt (Practice Mode)"
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            {phase === "select" ? (
+                                /* STAGE 1: 2 Options Side-by-Side (Image 1 vs Image 2) */
+                                <>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        {compareOptions.slice(0, 2).map((opt, idx) => {
+                                            const isSelected = selectedCompareIdx === idx;
+                                            return (
+                                                <div
+                                                    key={opt.id || idx}
+                                                    onClick={() => setSelectedCompareIdx(idx)}
+                                                    className={`relative rounded-2xl p-4 border-2 transition-all cursor-pointer flex flex-col gap-3 ${
+                                                        isSelected
+                                                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md ring-2 ring-indigo-500/20"
+                                                            : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-300"
+                                                    }`}
+                                                >
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div>
+                                                            <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 mb-1">
+                                                                {opt.badge || `Option ${idx === 0 ? "A" : "B"}`}
+                                                            </span>
+                                                            <h3 className="text-sm font-black text-slate-900 dark:text-white leading-snug">
+                                                                {opt.name}
+                                                            </h3>
+                                                        </div>
+                                                        <div className="text-right shrink-0">
+                                                            {opt.price && (
+                                                                <span className="text-sm font-black text-emerald-700 dark:text-emerald-400">
+                                                                    {opt.price}
+                                                                </span>
+                                                            )}
+                                                            {isSelected && (
+                                                                <div className="flex items-center justify-end gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">
+                                                                    <CheckCircle2 className="w-3.5 h-3.5" />
+                                                                    <span>Your Choice</span>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    </div>
+
+                                                    {opt.image_url && (
+                                                        <div className="w-full h-48 sm:h-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center overflow-hidden p-2">
+                                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                            <img
+                                                                src={opt.image_url}
+                                                                alt={opt.name}
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    setZoomImageUrl(opt.image_url!);
+                                                                }}
+                                                                className="max-h-full max-w-full object-contain cursor-zoom-in rounded-lg"
+                                                                loading="eager"
+                                                            />
                                                         </div>
                                                     )}
+
+                                                    <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
+                                                        {(opt.specs || []).map((spec, sIdx) => (
+                                                            <li key={sIdx} className="leading-relaxed">
+                                                                {spec}
+                                                            </li>
+                                                        ))}
+                                                    </ul>
                                                 </div>
+                                            );
+                                        })}
+                                    </div>
+
+                                    <div className="flex justify-center pt-1" dir="rtl">
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setSelectSeconds(0);
+                                                setPhase("prep");
+                                            }}
+                                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+                                        >
+                                            <span>تأیید انتخاب و رفتن به مرحله مقایسه با گزینه سوم (Next)</span>
+                                            <span>⬅</span>
+                                        </button>
+                                    </div>
+                                </>
+                            ) : (
+                                /* STAGE 2/3: Chosen Option Image vs. 3rd Counter-Option Image Side-by-Side */
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {(() => {
+                                        const chosenOpt = compareOptions[selectedCompareIdx] || compareOptions[0];
+                                        const altOpt =
+                                            compareCounterOption ||
+                                            compareOptions[selectedCompareIdx === 0 ? 1 : 0] ||
+                                            compareOptions[1];
+                                        const pair = [
+                                            {
+                                                opt: chosenOpt,
+                                                roleTitle: "Your Choice",
+                                                roleFa: "انتخاب شما",
+                                                cardClass: "border-emerald-500 dark:border-emerald-400 bg-emerald-50/40 dark:bg-emerald-950/30 shadow-md",
+                                                badgeClass: "bg-emerald-600 text-white",
+                                            },
+                                            {
+                                                opt: altOpt,
+                                                roleTitle: altOpt?.badge || "Alternative Suggestion",
+                                                roleFa: "گزینه و تصویر سوم (پیشنهاد طرف مقابل)",
+                                                cardClass: "border-amber-500 dark:border-amber-400 bg-amber-50/40 dark:bg-amber-950/30 shadow-md",
+                                                badgeClass: "bg-amber-600 text-white",
+                                            },
+                                        ];
+                                        return pair.map((slot, sIdx) => (
+                                            <div
+                                                key={slot.opt?.id || sIdx}
+                                                className={`rounded-2xl p-4 border-2 flex flex-col gap-3 ${slot.cardClass}`}
+                                            >
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <div>
+                                                        <div className="flex items-center gap-2 flex-wrap mb-1">
+                                                            <span className={`inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${slot.badgeClass}`}>
+                                                                {slot.roleTitle}
+                                                            </span>
+                                                            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300" dir="rtl">
+                                                                {slot.roleFa}
+                                                            </span>
+                                                        </div>
+                                                        <h3 className="text-sm font-black text-slate-900 dark:text-white leading-snug">
+                                                            {slot.opt?.name}
+                                                        </h3>
+                                                    </div>
+                                                    {slot.opt?.price && (
+                                                        <span className="text-sm font-black text-slate-900 dark:text-white shrink-0">
+                                                            {slot.opt.price}
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                {slot.opt?.image_url && (
+                                                    <div className="w-full h-48 sm:h-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center overflow-hidden p-2">
+                                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                        <img
+                                                            src={slot.opt.image_url}
+                                                            alt={slot.opt.name || "Comparison Option"}
+                                                            onClick={() => setZoomImageUrl(slot.opt.image_url!)}
+                                                            className="max-h-full max-w-full object-contain cursor-zoom-in rounded-lg"
+                                                            loading="eager"
+                                                        />
+                                                    </div>
+                                                )}
+
+                                                <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
+                                                    {(slot.opt?.specs || []).map((spec, spIdx) => (
+                                                        <li key={spIdx} className="leading-relaxed">
+                                                            {spec}
+                                                        </li>
+                                                    ))}
+                                                </ul>
                                             </div>
-                                            <ul className="space-y-1.5 mt-3 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
-                                                {(opt.specs || []).map((spec, sIdx) => (
-                                                    <li key={sIdx} className="leading-relaxed">
-                                                        {spec}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    );
-                                })}
-                            </div>
+                                        ));
+                                    })()}
+                                </div>
+                            )}
                         </div>
                     )}
 
                     {/* Scene Illustration if image URL exists, Task 3/4 Park Scene, or Task 8 Unusual Item */}
-                    {imageUrl ? (
+                    {!hasStructuredTask5 && (imageUrl ? (
                         <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 sm:p-4 shadow-xs space-y-2">
                             <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
                                 <span className="flex items-center gap-1.5 text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">
@@ -913,8 +1069,9 @@ function CelpipSpeakingContent() {
                                 <SceneParkSvg />
                             </div>
                         </div>
-                    ) : null}
+                    ) : null)}
 
+                    {!hasStructuredTask5 && (
                     <div className="flex items-start gap-3 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm leading-relaxed" dir="ltr">
                         <HelpCircle className="w-5 h-5 text-[var(--theme-primary)] shrink-0 mt-0.5" />
                         <div className="flex-1 text-left">
@@ -935,6 +1092,7 @@ function CelpipSpeakingContent() {
                             )}
                         </div>
                     </div>
+                    )}
 
                     {/* بخش راهنمای تمرین آزاد، شابلون‌های CLB 9+، لغات و نمونه پاسخ (فقط در حالت تمرین آزاد) */}
                     {!isSimulation && (
@@ -1020,6 +1178,11 @@ function CelpipSpeakingContent() {
                 </div>
 
                 {/* Enregistreur audio en direct avec analyseur d'ondes */}
+                {phase === "select" ? (
+                    <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400" dir="rtl">
+                        در مرحله انتخاب گزینه، نیازی به ضبط صدا نیست. پس از کلیک روی گزینه مورد نظر و زدن دکمه «تأیید انتخاب»، وارد مرحله آماده‌سازی و مقایسه با گزینه سوم خواهید شد.
+                    </div>
+                ) : (
                 <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
                     <ExamAudioRecorder
                         key={currentQ?.id || currentIndex}
@@ -1034,7 +1197,6 @@ function CelpipSpeakingContent() {
                         }}
                     />
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 font-medium">
-                        {phase === "select" && "Choose Option A or Option B above (60s Selection Time)..."}
                         {phase === "prep" && "Read the prompt and prepare your response..."}
                         {phase === "recording" && "Microphone is recording... Speak clearly into your mic."}
                         {phase === "finished" && !recordedBlob && "Response completed. Ready to submit."}
@@ -1089,6 +1251,7 @@ function CelpipSpeakingContent() {
                         </div>
                     )}
                 </div>
+                )}
             </div>
 
             {/* Speaking Feedback Card Modal/Section */}

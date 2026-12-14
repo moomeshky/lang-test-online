@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { usePlatform, type ExamMode } from "@/components/PlatformContext";
 import { BookOpen, Trophy, Sparkles, ShieldCheck } from "lucide-react";
 import ExamGuideModal from "@/components/common/ExamGuideModal";
@@ -39,6 +39,7 @@ export default function ExamModeSwitcher({
       : "celpip");
 
   const pathname = usePathname() || "";
+  const router = useRouter();
   const isWritingPage = pathname.includes("/writing");
   const isReadingPage = pathname.includes("/reading");
 
@@ -53,6 +54,13 @@ export default function ExamModeSwitcher({
       localStorage.setItem("lang_exam_mode", mode);
       localStorage.setItem("lang_practice_mode", nextPracticeMode);
     } catch {}
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("mode")) {
+        params.set("mode", nextPracticeMode);
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+      }
+    }
     onChange?.(mode);
   };
 
@@ -73,7 +81,7 @@ export default function ExamModeSwitcher({
           onClick={() => handleSelect("practice")}
           className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             !isSimulation
-              ? "bg-primary text-white shadow-2xs"
+              ? "bg-emerald-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isSimulation}
@@ -88,7 +96,7 @@ export default function ExamModeSwitcher({
           onClick={() => handleSelect("simulation")}
           className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
             isSimulation
-              ? "bg-primary text-white shadow-2xs"
+              ? "bg-rose-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={isSimulation}

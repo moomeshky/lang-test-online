@@ -102,6 +102,17 @@ export default function TopNav() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
 
+  const handleModeSwitch = (nextMode: "simulator" | "practice") => {
+    setPracticeMode(nextMode);
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("mode")) {
+        params.set("mode", nextMode);
+        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+      }
+    }
+  };
+
   useEffect(() => {
     let isMounted = true;
 
@@ -555,10 +566,10 @@ export default function TopNav() {
             >
               <button
                 type="button"
-                onClick={() => setPracticeMode("simulator")}
+                onClick={() => handleModeSwitch("simulator")}
                 className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   practiceMode === "simulator"
-                    ? "bg-primary text-white shadow-2xs"
+                    ? "bg-rose-600 text-white shadow-2xs"
                     : "text-text-muted hover:text-text-main"
                 }`}
                 title="شبیه‌ساز رسمی: زمان‌بندی دقیق، بدون پاسخ آنی"
@@ -568,10 +579,10 @@ export default function TopNav() {
               </button>
               <button
                 type="button"
-                onClick={() => setPracticeMode("practice")}
+                onClick={() => handleModeSwitch("practice")}
                 className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   practiceMode === "practice"
-                    ? "bg-primary text-white shadow-2xs"
+                    ? "bg-emerald-600 text-white shadow-2xs"
                     : "text-text-muted hover:text-text-main"
                 }`}
                 title="مود تمرینی: زمان آزاد، با تحلیل و پاسخ‌های نمونه"
@@ -759,10 +770,10 @@ export default function TopNav() {
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => setPracticeMode("simulator")}
+              onClick={() => handleModeSwitch("simulator")}
               className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
                 practiceMode === "simulator"
-                  ? "bg-primary text-white border-primary"
+                  ? "bg-rose-600 text-white border-rose-600"
                   : "bg-surface text-text-main border-card-border"
               }`}
             >
@@ -771,10 +782,10 @@ export default function TopNav() {
             </button>
             <button
               type="button"
-              onClick={() => setPracticeMode("practice")}
+              onClick={() => handleModeSwitch("practice")}
               className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
                 practiceMode === "practice"
-                  ? "bg-primary text-white border-primary"
+                  ? "bg-emerald-600 text-white border-emerald-600"
                   : "bg-surface text-text-main border-card-border"
               }`}
             >

@@ -4,6 +4,7 @@ import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { usePlatform } from "@/components/PlatformContext";
+import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import WritingEngine from "@/components/practice/WritingEngine";
 import SpeakingEngine from "@/components/practice/SpeakingEngine";
 import FibEngine from "@/components/practice/FibEngine";
@@ -55,9 +56,8 @@ function WorkspaceInner() {
   const id = decodeURIComponent(params?.questionId ?? "");
   const normExam = canonicalExamKey(exam) || (exam.toLowerCase() as any);
 
-  const urlMode = search.get("mode");
-  const effectiveMode =
-    urlMode === "simulator" || urlMode === "practice" ? urlMode : practiceMode;
+  const isSim = useIsOfficialSimulator();
+  const effectiveMode = isSim ? "simulator" : "practice";
 
   useEffect(() => {
     if (isExamKey(normExam)) {

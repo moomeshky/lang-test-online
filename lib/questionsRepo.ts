@@ -129,6 +129,9 @@ export interface QuestionContent {
   email_bullets?: string[];
   mcq_items?: McqItem[]; // multi-question reading/listening sets
   compare_options?: CompareOptionCard[];
+  compare_counter_option?: CompareOptionCard;
+  compare_step1_prompt?: string;
+  compare_step2_prompt?: string;
   shablons?: { label: string; phrase: string; fa: string }[];
   suggested_vocab?: { word: string; fa: string }[];
   examiner_replies?: { questionTopic: string; examinerResponse: string; faTranslation: string }[];

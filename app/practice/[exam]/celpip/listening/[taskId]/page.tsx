@@ -118,7 +118,9 @@ function CelpipListeningContent() {
     const switchMode = (targetMode: "simulator" | "practice") => {
         setPracticeMode(targetMode);
         setExamMode(targetMode === "simulator" ? "simulation" : "practice");
-        const nextParams = new URLSearchParams(searchParams.toString());
+        const nextParams = new URLSearchParams(
+            typeof window !== "undefined" ? window.location.search : searchParams.toString()
+        );
         nextParams.set("mode", targetMode);
         router.replace(`/practice/celpip/listening/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
     };

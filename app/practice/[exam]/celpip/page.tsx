@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Mic, PenTool, BookOpen, Headphones, ChevronRight, Clock, ShieldCheck, Sparkles, Award } from "lucide-react";
@@ -318,6 +318,7 @@ function CelpipDashboardContent() {
     const platformMode: "practice" | "simulator" = isSimulation ? "simulator" : "practice";
     const [activeSkill, setActiveSkill] = useState<"speaking" | "writing" | "reading" | "listening">("speaking");
     const [liveCounts, setLiveCounts] = useState<Record<string, number> | null>(null);
+    const lastSyncedUrlModeRef = useRef<string | null>(null);
 
     useEffect(() => {
         let alive = true;
@@ -344,6 +345,8 @@ function CelpipDashboardContent() {
         }
 
         const queryMode = searchParams?.get("mode");
+        if (!queryMode || queryMode === lastSyncedUrlModeRef.current) return;
+        lastSyncedUrlModeRef.current = queryMode;
         if (queryMode === "simulator" || queryMode === "simulation") {
             setPracticeMode("simulator");
             setExamMode("simulation");
@@ -401,12 +404,12 @@ function CelpipDashboardContent() {
             <div
                 className={`p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
                     isSimulation
-                        ? "bg-slate-900 text-white border-slate-700 shadow-sm"
-                        : "bg-blue-50/70 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800 text-slate-800 dark:text-slate-100"
+                        ? "bg-rose-950/90 text-rose-100 border-rose-800 shadow-sm"
+                        : "bg-emerald-50/85 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800 text-slate-800 dark:text-emerald-100"
                 }`}
             >
                 <div className="flex items-center gap-2.5 text-xs sm:text-sm" dir="rtl">
-                    <span className="text-lg">{isSimulation ? "⏱️" : "💡"}</span>
+                    <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
                     <div>
                         <span className="font-extrabold">
                             {isSimulation
@@ -426,22 +429,22 @@ function CelpipDashboardContent() {
                         onClick={() => handleModeSwitch("practice")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
                             !isSimulation
-                                ? "bg-[var(--theme-primary)] text-white shadow-xs"
+                                ? "bg-emerald-600 text-white shadow-xs"
                                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                         }`}
                     >
-                        💡 تمرین آزاد (Practice)
+                        🌱 تمرین آزاد (Practice)
                     </button>
                     <button
                         type="button"
                         onClick={() => handleModeSwitch("simulator")}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
                             isSimulation
-                                ? "bg-amber-500 text-slate-950 shadow-xs"
+                                ? "bg-rose-600 text-white shadow-xs"
                                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                         }`}
                     >
-                        ⏱️ شبیه‌ساز آزمون (Simulator)
+                        🔒 شبیه‌ساز آزمون (Simulator)
                     </button>
                 </div>
             </div>

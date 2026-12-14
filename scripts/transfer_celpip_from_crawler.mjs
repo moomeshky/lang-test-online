@@ -9,20 +9,22 @@ const CRAWLER_DB_PATH = path.join(CRAWLER_DIR, "data", "pte_core.db");
 const CRAWLER_MEDIA_DIR = path.join(CRAWLER_DIR, "data", "media");
 const AUDIT_REPORT_PATH = path.join(APP_ROOT, "data", "celpip_crawler_audit_report.json");
 const GENERATED_TITLES_PATH = path.join(APP_ROOT, "data", "celpip_generated_titles.json");
+const S5_ENRICHED_PATH = path.join(APP_ROOT, "data", "celpip_s5_enriched.json");
 
-function loadGeneratedTitles() {
+function loadJsonCache(filePath) {
   try {
-    if (fs.existsSync(GENERATED_TITLES_PATH)) {
-      const parsed = JSON.parse(fs.readFileSync(GENERATED_TITLES_PATH, "utf-8"));
+    if (fs.existsSync(filePath)) {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf-8"));
       if (parsed && typeof parsed === "object") return parsed;
     }
   } catch {
-    // ignore invalid cache and fall back to row.title
+    // ignore invalid cache and fall back
   }
   return {};
 }
 
-const GENERATED_TITLES = loadGeneratedTitles();
+const GENERATED_TITLES = loadJsonCache(GENERATED_TITLES_PATH);
+const S5_ENRICHED = loadJsonCache(S5_ENRICHED_PATH);
 
 const STRICT_GARBAGE_RE =
   /Reset Test|Show Answer|The correct option is:|Time remaining:|Click .NEXT.|Answer key|This playbar|\*NOTE:|<\/?(?:br|ul|li|div|p|span|b|strong)\b|Word Count|AI \(\d+ Seconds\)|Reading Instructional|I designed these|In this book|Sentence Model|\bNEXT\b.*\bBack\b|\bBack\s*$|Writing Part \d+:|Preparation Time|Recording Time|Response Time/i;
@@ -250,6 +252,14 @@ function buildCanonicalRecord(row, evalResult) {
 
   if (row.explanation) {
     content.explanation_fa = row.explanation;
+  }
+
+  if (meta.task_code === "celpip_s5" && S5_ENRICHED[canonicalId]) {
+    const s5 = S5_ENRICHED[canonicalId];
+    if (s5.compare_options) content.compare_options = s5.compare_options;
+    if (s5.compare_counter_option) content.compare_counter_option = s5.compare_counter_option;
+    if (s5.compare_step1_prompt) content.compare_step1_prompt = s5.compare_step1_prompt;
+    if (s5.compare_step2_prompt) content.compare_step2_prompt = s5.compare_step2_prompt;
   }
 
   content.crawler_meta = {

@@ -1,0 +1,2442 @@
+{
+  "crawler_003a03db77b6512c": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Industrial District",
+        "badge": "Option A",
+        "price": "$10,000 per month",
+        "specs": [
+          "built in 1910",
+          "10,000 square feet",
+          "rent: $10,000 per month",
+          "free parking for employees"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/1/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Downtown Business Centre",
+        "badge": "Option B",
+        "price": "$15,000 per month",
+        "specs": [
+          "built in 2012",
+          "12,000 square feet",
+          "rent: $15,000 per month",
+          "close to bus and train stations"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/1/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Outside the City",
+      "badge": "Your boss choice",
+      "price": "$8,000 per month",
+      "specs": [
+        "built in 1930",
+        "6,000 square feet",
+        "rent: $8,000 per month",
+        "2 hours drive from the city"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/1/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your company is planning to move to a new office soon, and your boss has asked you to help find a new location. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your boss that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "your boss is suggesting another office. Persuade her that the office you chose is more suitable by comparing the two."
+  },
+  "crawler_00bd70d089666a26": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Train Ride",
+        "badge": "Option A",
+        "price": "$5 per child",
+        "specs": [
+          "Ride a 100-year-old train",
+          "Learn about the history and future of railway transportation",
+          "$5 per child"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/7/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Aquarium Explorer",
+        "badge": "Option B",
+        "price": "$10 per child",
+        "specs": [
+          "Just opened in your city last month",
+          "Learn about sea creatures and marine ecosystems",
+          "$10 per child, includes lunch"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/7/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "City Hall Tour",
+      "badge": "Your co-worker’s Choice",
+      "price": "",
+      "specs": [
+        "See government officers at work",
+        "Sit and watch a city council meeting",
+        "Free for everyone"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/7/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You are a teacher at the local elementary school. You need to plan a field trip for the kids. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade a co-worker that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker is suggesting another field trip.Persuade her that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_040b35afad9d1fa5": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Venus Flytrap costs $35 No scent at all Can capture insects",
+        "badge": "Option A",
+        "price": "$35",
+        "specs": [
+          "Venus Flytrap costs $35 No scent at all Can capture insects"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Mixed Bouquet costs $35 Strong scent Mix of colourful flower",
+        "badge": "Option B",
+        "price": "$35",
+        "specs": [
+          "Mixed Bouquet costs $35 Strong scent Mix of colourful flowers with green leaves"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Iris Bouquet costs $15 Light, subtle scent Purple irises wit",
+      "badge": "Your Friend’s Choice",
+      "price": "$15",
+      "specs": [
+        "Iris Bouquet costs $15 Light, subtle scent Purple irises with long stems"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your friend is going to a flower shop to buy a birthday gift for his sister and has asked you to help him choose something. You find two suitable bouquets that you think his sister would like. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your friend is suggesting the other bouquet. Persuade your friend that the bouquet you chose is more suitable by comparing the two options."
+  },
+  "crawler_0b2c37f4ad57c721": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Cyber Acoustic",
+        "badge": "Option A",
+        "price": "$169",
+        "specs": [
+          "Voice-matched, 2 satellite speakers",
+          "Easy to install",
+          "Brackets for wall mounting",
+          "Weight: 13.8 kg",
+          "No warranty",
+          "Price: $169"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/11/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "GPX HT",
+        "badge": "Option B",
+        "price": "$158",
+        "specs": [
+          "5.2",
+          "Consists of 5 speakers",
+          "Requires no install",
+          "plug and play",
+          "Weight: 14.5 kg",
+          "High-quality sound with Clearaudio+",
+          "Connects with a variety of media sets",
+          "One year warranty",
+          "Price: $158"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/11/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "BeFree Sound System",
+      "badge": "Your Uncle’s Choice",
+      "price": "$149",
+      "specs": [
+        "HT342",
+        "5 wireless rear speakers",
+        "Help from our installation experts",
+        "Wonderful 3D experience",
+        "Built-in Wifi for wireless connection",
+        "No warranty",
+        "Price: $149"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/11/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of buying a home theatre system. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your family member that your choice is the better choice.",
+    "compare_step2_prompt": "Your uncle is suggesting another model. Persuade your family member that what you chose is more suitable by comparing the two."
+  },
+  "crawler_0f456a8ff402cb17": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Shimano Home-trend Swing",
+        "badge": "Option A",
+        "price": "$280",
+        "specs": [
+          "Price $280",
+          "Two-person swing",
+          "Comfortable seat and back cushions",
+          "Powder-coated and rust resistant"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/13/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Vivel Hammock Reef",
+        "badge": "Option B",
+        "price": "$180",
+        "specs": [
+          "Price $180",
+          "One-person swing",
+          "High quality cotton",
+          "Strong steel frame"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/13/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Reliable Old-Fashioned RV",
+      "badge": "Your Mother’s Choice",
+      "price": "$250",
+      "specs": [
+        "Price $250",
+        "Spacious",
+        "3 seats",
+        "Easy to clean",
+        "Powder-coated steel frame"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/13/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your mother is planning to refurbish the backyard. She has got everything done and now she wants to install a patio swing. Using the pictures and information, choose the swing that you prefer. In the part, you will persuade your mother that this is the best choice.",
+    "compare_step2_prompt": "Your mother is suggesting another swing. Persuade your mother that what you chose is more suitable by comparing the two."
+  },
+  "crawler_1027971fe01c74d2": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "CYBER PHONE",
+        "badge": "Option A",
+        "price": "$625",
+        "specs": [
+          "Price: $625",
+          "4 GB RAM",
+          "Full HD Display",
+          "Dual Camera"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/6/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "TEL PHONE",
+        "badge": "Option B",
+        "price": "$700",
+        "specs": [
+          "Price: $700",
+          "6 GB RAM",
+          "Full HD AMOLED Display",
+          "Dual Camera"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/6/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Comparing and Persuading CONNECTALL PHONE",
+      "badge": "Alternative Choice",
+      "price": "$600",
+      "specs": [
+        "Price: $600",
+        "4GB RAM",
+        "Full HD Display",
+        "Quadri Camera"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/6/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your colleague wants to buy a new phone and has asked you to help. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade him that your choice is the better choice.",
+    "compare_step2_prompt": "Your colleague is suggesting another phone. Persuade your colleague that what you chose is more suitable by comparing the two."
+  },
+  "crawler_196897e1549e6bea": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Saxophone -play popular jazz songs -great instrument to play with a",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "portable and can be played almost anywhere"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Electric Keyboard",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "improve two-hand coordination",
+          "can play with a singer, or sing to your own song",
+          "able to plug in headphones so others will not hear you play"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Eddie’s Choice Eddie’s Choice Triangle",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [
+        "gives a high-pitched ringing tone",
+        "simple instrument",
+        "must be played with other instruments"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your co-worker Eddie wants to learn how to play a musical instrument, and has asked for your opinion on which instrument he should learn. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade Eddie that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
+    "compare_step2_prompt": "Eddie is suggesting another instrument. Persuade Eddie that the instrument you chose is more suitable by comparing the two."
+  },
+  "crawler_1b12677e3ba39a76": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "DarkFruit Mobile Phone",
+        "badge": "Option A",
+        "price": "$10 per month",
+        "specs": [
+          "$10 per month with 1 year contract",
+          "unlimited texting",
+          "camera"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/3/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "BlueFly Smart Phone",
+        "badge": "Option B",
+        "price": "$20 per month",
+        "specs": [
+          "$20 per month with 1 year contract",
+          "thousands of free apps through the BlueFly store",
+          "built-in GPS"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/3/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Crumble Mobile Phone",
+      "badge": "Your Boss’s Choice",
+      "price": "",
+      "specs": [
+        "free with 1 year contract",
+        "tough and waterproof",
+        "two ring tones"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/3/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your boss has asked you to buy new cellphones for some staff in your company. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your boss that your choice is the better choice.If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your boss is suggesting another cellphone. Persuade your boss that what you chose is more suitable by comparing the two."
+  },
+  "crawler_1f4e0b8663d55360": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$300",
+        "specs": [
+          "Cost: $300",
+          "Purpose: cardio",
+          "Warranty: 1 years",
+          "Features: timer, calorie counter"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/13/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$100",
+        "specs": [
+          "Cost: $100",
+          "Purpose: building muscle Lifetime warranty",
+          "Features: 5lb, 10lb, 25lb weights"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/13/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$400/yr",
+      "specs": [
+        "Cost: $400/yr Full gym Swimming pool and sauna 15 minute drive from home"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/13/5.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking about buying some exercise equipment. Choose the option you prefer.",
+    "compare_step2_prompt": "Your family is suggesting getting a gym pass instead."
+  },
+  "crawler_22755f3b47bdbd46": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Birthday Clowns costs $100 for",
+        "badge": "Option A",
+        "price": "$100",
+        "specs": [
+          "2 hours children can watch comedy shows children can be involved in the show and each child receives a balloon shaped like an animal of their choice"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/13/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Pottery Making costs $120 per eight children paint and decor",
+        "badge": "Option B",
+        "price": "$120 per eight",
+        "specs": [
+          "Pottery Making costs $120 per eight children paint and decorate the pottery learn to make bowls, plates, or mugs, and children can take home their own creations"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/13/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Comparing and Persuading Your Family Member’s Choice Eating",
+      "badge": "Alternative Choice",
+      "price": "$300",
+      "specs": [
+        "Comparing and Persuading Your Family Member’s Choice Eating Competition costs $300 for a variety of food children can take leftovers home children can eat as much as they want which includes hamburgers, ice cream, onions, doughnuts, and spaghetti"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/13/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your niece is turning 9 years old and your family has asked you to plan her birthday party. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "A family member is suggesting that you host an eating competition for the birthday party. Persuade your family member that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_24eb96e33aa5fb4d": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Canon",
+        "badge": "Option A",
+        "price": "$400",
+        "specs": [
+          "DSLR",
+          "18.0 megapixel",
+          "CMOS image sensor/high performance",
+          "Wi-Fi/NFC connectivity",
+          "Price: $400"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/18/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Instax Mini 9",
+        "badge": "Option B",
+        "price": "$250",
+        "specs": [
+          "Instant Film Camera",
+          "Selfie mirror/close-up lens shoot",
+          "Brightness adjustment",
+          "Instant photos (35cm*50cm)",
+          "Price: $250"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/18/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Nikon",
+      "badge": "Your Sibling’s Choice",
+      "price": "$350",
+      "specs": [
+        "Coolpix (point & shoot camera)",
+        "16.1 megapixel",
+        "5*optimal zoom Nikkor glass lens",
+        "2.7 inch large, bright LCD display",
+        "Price: $350"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/18/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of buying a camera. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.",
+    "compare_step2_prompt": "Your sibling is suggesting another model. Persuade him/her that what you chose is more suitable by comparing the two. Comparing and Persuading \""
+  },
+  "crawler_28e2c147761e7ee3": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$30,000",
+        "specs": [
+          "Cost: $30,000",
+          "Purpose: driving in the mountains",
+          "Number of seats: 4",
+          "Good fuel economy"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/8/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$40,000",
+        "specs": [
+          "Cost: $40,000",
+          "Purpose: going on road trips",
+          "Number of seats: 7 Bad fuel economy"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/8/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$70,000",
+      "specs": [
+        "Cost: $70,000",
+        "Purpose: fishing Capacity: 10 people Fuel economy: extremely bad"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/8/5.jpg"
+    },
+    "compare_step1_prompt": "Your family inherited money from your grandpa. You are considering buying a new vehicle. Choose the option you prefer and persuade your family to agree with your choice.",
+    "compare_step2_prompt": "Your family is recommending a boat."
+  },
+  "crawler_3082de5e80e2aab1": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "is better.",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "She has suddenly taken an interest in photography.",
+          "Convince her that"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/1/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "is better. Online study",
+        "badge": "Option B",
+        "price": "$10,000",
+        "specs": [
+          "Program cost: $10,000",
+          "Duration: 9 months",
+          "Salary after graduation: $30,000 Morning classes",
+          "Tuition cost: $20,000",
+          "Duration: 1 year",
+          "Salary after graduation: $45,000"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/1/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/1/5.jpg"
+    },
+    "compare_step1_prompt": "Your sister is trying to decide what to study in college. She has narrowed down her options and wants your advice. Choose the option you think would be best for her and convince her that your choice is the best for her. Evening classes Tuition cost: $30,000 Duration: 2 years Salary after graduation: $60,000 Morning classes Tuition cost: $20,000 Duration: 1 year Salary after graduation: $45,000",
+    "compare_step2_prompt": "She has suddenly taken an interest in photography. Convince her that"
+  },
+  "crawler_3212eb015b16dad5": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$50/person",
+        "specs": [
+          "Cost: $50/person",
+          "Location: Close to home",
+          "Unlimited food and drinks Live music"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/3/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$20/person",
+        "specs": [
+          "Cost: $20/person",
+          "Location:",
+          "2 hour drive away",
+          "Everyone brings food to share",
+          "Free canoeing at the lake"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/3/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$60/person",
+      "specs": [
+        "Cost: $60/person",
+        "Location: 30 min. drive away",
+        "Unlimited access to rides",
+        "Go to a pub afterwards for some drinks"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/3/5.jpg"
+    },
+    "compare_step1_prompt": "Your best friend is moving to another country. You are in charge of planning a farewell party. You are considering several options.",
+    "compare_step2_prompt": "Your friends are suggesting going to a theme park. Convince them that your option is better."
+  },
+  "crawler_3c2053a45d3fb778": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Leaf and circle design",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "green vines symbolize connection to nature",
+          "elegant lines",
+          "can fit in different image formats"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/8/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Lightbulb design",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "creative image",
+          "lightbulb is one of the company’s products",
+          "background colour can be changed"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/8/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Pyramid design",
+      "badge": "Your co-worker’s Choice",
+      "price": "",
+      "specs": [
+        "simple design",
+        "easily recognizable by customers",
+        "abstract and open to interpretation"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/8/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You work for a technology company that makes environmentally friendly home appliances, and your boss wants to create a new logo for the company. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker is suggesting another logo. Persuade her that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_3dfbccfceac11881": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "is the better choice. Your boss's choice Your Sister’s Choice Reading and writing day camp",
+        "badge": "Option A",
+        "price": "$200",
+        "specs": [
+          "learn about creative writing techniques",
+          "read each other’s stories and share ideas",
+          "$200 for two weeks, 8 hours a day"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/2/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Music camp",
+        "badge": "Option B",
+        "price": "$150",
+        "specs": [
+          "teaches children basic music symbols and rhythm",
+          "offers basic lessons for guitar, flute, and piano based on their preferences",
+          "practice simple songs together",
+          "$150 for 10 days Track and field camp",
+          "learn about healthy living and safe exercise techniques",
+          "helps children stay in shape during the holiday",
+          "$20 per three-hour day, for a maximum of 8 days",
+          "choose which days you want to attend"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/2/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [],
+      "image_url": "https://www.celpiphub.com/storage/pack/2/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your niece has a two-week break from school, and to keep her entertained, you are looking at summer camps you could suggest to her. You find two suitable options. Using the pictures and information below, choose the option that you prefer.",
+    "compare_step2_prompt": "Your niece has a two-week break from school, and to keep her entertained, you are looking at summer camps you could suggest to her. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your niece’s mother that"
+  },
+  "crawler_3e7df8b3352505fd": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Park",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "picnic at the park",
+          "game of tug of war",
+          "shelter available in case of rain"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/6/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Beach",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "lunch at the beach",
+          "game of beach volleyball",
+          "food provided by Cambo’s Italian Restaurant"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/6/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Pool",
+      "badge": "Your Co-Worker’s Choice",
+      "price": "",
+      "specs": [
+        "day at the swimming pool",
+        "learn synchronized swimming",
+        "hotdogs available at pool"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/6/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You work in an office, and you have to organize a team-building activity for everyone in the office. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a colleague that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
+    "compare_step2_prompt": "A young co-worker is suggesting another team-building activity. Persuade is co-worker that the activity you chose is more suitable bye comparing the two."
+  },
+  "crawler_479c9660de4ca692": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Breed: Beagle",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "Expected life span: 12-15 years",
+          "Temperament: Even tempered, amiable, determined, intelligent, excitable, gentle",
+          "Average weight: 22-26 pounds- Height: 1-1.3 feet"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/2/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Breed: Golden Labrador",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "Expected life span: 10-14 years",
+          "Temperament: Kind, outgoing, agile, intelligent, trusting, even tempered, gentle",
+          "Average weight: 55-79 pounds- Height: 1.8-2 feet"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/2/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Comparing and Persuading Spouse’s choice Breed: St. Bernard",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [
+        "Expected life span: 8-10 years",
+        "Temperament: Lively, friendly, watchful, gentle, calm",
+        "Average weight: 141-264 pounds",
+        "Height: 2.1-2.9 feet"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/2/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of getting a pet dog. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your spouse is suggesting another breed. Persuade him/her that the breed you chose is more suitable by comparing the two."
+  },
+  "crawler_49253e1f6bc17a49": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "is better.",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "Your brother is recommending a tablet.",
+          "Convince him that"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/5/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "is better.",
+        "badge": "Option B",
+        "price": "$700",
+        "specs": [
+          "Cost: $700",
+          "Warranty: 6 months",
+          "Small screen size",
+          "Excellent battery life",
+          "Cost: $1000",
+          "Warranty: 1 year",
+          "Medium screen size",
+          "Good for doing schoolwork"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/5/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/5/5.jpg"
+    },
+    "compare_step1_prompt": "Your family wants to buy a new computer. You are trying to decide between a desktop or a laptop. Choose the option you prefer and persuade your family that your choice is better. Cost: $1500 Warranty: 2 years Large screen size Good for watching movies Cost: $1000 Warranty: 1 year Medium screen size Good for doing schoolwork",
+    "compare_step2_prompt": "Your brother is recommending a tablet. Convince him that"
+  },
+  "crawler_500520edb9477699": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Kale Salad",
+        "badge": "Option A",
+        "price": "$11.99",
+        "specs": [
+          "price: $11.99 -made with tomatoes, cucumbers, and kale with a light dressing",
+          "very nutritious -low in fat and calories"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/11/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Protein Bowl -price: $11.99 -made with quinoa, avocado, chicken, and tomatoes -very filling and delicious",
+        "badge": "Option B",
+        "price": "$11.99",
+        "specs": [
+          "good balance of protein and healthy fats"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/11/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Burger and Fries",
+      "badge": "Your Co-Worker’s Suggestion",
+      "price": "$15.99",
+      "specs": [
+        "price: $15.99",
+        "made with processed meat and minimal vegetables",
+        "high in fat and calories",
+        "low in nutrients"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/11/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You and a co-worker, John, are going out for lunch. Another co-worker, Lisa, asked you to bring back a healthy lunch for her. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade John that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker, John, is suggesting another lunch to bring back for Lisa. Persuade John that the lunch you chose is more suitable by comparing the two."
+  },
+  "crawler_557e1c0fdc31cfac": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Carnival Party",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "Cost: 250$ Inclusions: -Clowns -Bouncing castle -Circus themed cake -Balloon pop -Bottle toss"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/17/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Camp Party",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "Cost: 450$ Inclusions: -Camp themed snacks -Treasure hunt -Tug of war"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/17/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Your family member’s choice Barnyard Party",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [
+        "Cost: 300$ Inclusions:",
+        "Meeting small farm animals",
+        "Egg hunt",
+        "Sack race"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/17/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your sister is planning her son’s 5th birthday party and is having trouble deciding the theme of the party. Out of the two options given below choose one. You don’t need to speak for this section. In the section you will have to convince a family member why your choice is better by comparing your choice with theirs.",
+    "compare_step2_prompt": "\"A family member is suggesting another theme. Persuade your family member that what you chose is more suitable by comparing the two.\" Comparing and Persuading"
+  },
+  "crawler_55b5d9f7b062b86c": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Epson Inkjet Multifunction Printer",
+        "badge": "Option A",
+        "price": "$100",
+        "specs": [
+          "Wireless/ultra compact",
+          "5760 X 1440 Dpi print",
+          "1200 Dpi optical scan",
+          "2 years on-site warranty",
+          "Price $100"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/8/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "HP Office Inkjet Multifunction Printer",
+        "badge": "Option B",
+        "price": "$85",
+        "specs": [
+          "Wireless",
+          "600X1200 Dpi print",
+          "1100 Dpi optical scan",
+          "1 year on-site warranty",
+          "Price $85"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/8/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Brother",
+      "badge": "Your Father’s Choice",
+      "price": "$180",
+      "specs": [
+        "MFC Inkjet Multi-function Printer",
+        "Wireless/Ultra Compact",
+        "6000 X 1250 Dpi print",
+        "1600 Dpi Optical scan",
+        "3 years warranty",
+        "Price $180"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/8/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of buying a printer. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your family that your choice is the better choice.",
+    "compare_step2_prompt": "Your father is suggesting another printer. Persuade your father that what you chose is more suitable by comparing the two."
+  },
+  "crawler_618c1377630f53e1": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Planting a Hedge",
+        "badge": "Option A",
+        "price": "$3,000",
+        "specs": [
+          "environmentally friendly",
+          "looks green and appealing",
+          "costs approximately $3,000",
+          "takes 5 years to grow high enough to block noise"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/9/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Building a Brick Wall",
+        "badge": "Option B",
+        "price": "$6,000",
+        "specs": [
+          "takes 6 months to build",
+          "costs approximately $6,000",
+          "will block noise immediately",
+          "gives apartment residents more privacy"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/9/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Buying Everyone Earplugs",
+      "badge": "Your Colleague’s Choice",
+      "price": "$20",
+      "specs": [
+        "softens traffic noise",
+        "comes in many colours",
+        "costs $20 for a pack of 200",
+        "portable, easy to use and replace"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/9/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "The people in your apartment building are upset with the traffic noise from the street, and as a member of your apartment’s council, you need to solve the problem. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your colleague that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your colleague is suggesting another option. Persuade her that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_64a2dcd3fafbd8b3": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Advertise in a magazine",
+        "badge": "Option A",
+        "price": "$500 per page",
+        "specs": [
+          "full-page colour advertisement",
+          "will be seen by over 10,000 frequent readers",
+          "$500 per page in each magazine"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Produce a promotional video",
+        "badge": "Option B",
+        "price": "$1,000",
+        "specs": [
+          "30-second video",
+          "high public exposure to a wide audience",
+          "$1,000 to air on TV once a day for a month"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Bus Advertisement",
+      "badge": "Your Co-Worker’s Choice",
+      "price": "$300",
+      "specs": [
+        "viewed by drivers and pedestrians",
+        "easy to see in good weather",
+        "visibility dependent on weather conditions",
+        "only $300 for two weeks of ad space"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/8/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You work for a clothing company, and your boss wants to advertise the company’s products. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part",
+    "compare_step2_prompt": "Your co-worker is suggesting another way of advertising. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_750ce7374ce54bc9": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$1000",
+        "specs": [
+          "Cost: $1000",
+          "Distance to rink: 2kms",
+          "2 games per week Season length: 4 months"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/7/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$1500",
+        "specs": [
+          "Cost: $1500",
+          "Distance to ski hill: 100kms Go every weekend Season length: 6 months"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/7/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$400",
+      "specs": [
+        "Cost: $400",
+        "Distance to rink: 4kms",
+        "3 games per week Season length: 5 months"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/7/5.jpg"
+    },
+    "compare_step1_prompt": "Your family is considering taking up a winter activity. Choose an option and persuade your family that your choice is better.",
+    "compare_step2_prompt": "Your family is recommending curling."
+  },
+  "crawler_7e7c0e5a2fcaf2ea": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Open Garden Family Restaurant",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "Dinner: Buffet style",
+          "Served between: 7:30 pm",
+          "10:30 pm",
+          "Cuisine type: Italian and Continental",
+          "Entertainment: Live music show"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/16/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Poolside Family Restaurant",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "Dinner: Silver service",
+          "Served between: 8:00 pm",
+          "11 pm",
+          "Cuisine type: French and Japanese",
+          "Entertainment: Live Jazz performance"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/16/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Open Kitchen Family Restaurant",
+      "badge": "Your Family’s Choice",
+      "price": "",
+      "specs": [
+        "Dinner: Fine dining",
+        "Served between: 8:30 pm – 10:30 pm",
+        "Cuisine type: French and Continental",
+        "Entertainment: Live orchestra"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/16/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is planning to have dinner outside, and you are looking for a newly opened restaurant to visit. You found two suitable options. Using the pictures below, choose the option that you prefer. In the section, you need to persuade a family member that your choice is a better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your family is suggesting another restaurant. Persuade your family member that what you chose is more suitable by comparing the two. Comparing and Persuading \""
+  },
+  "crawler_83512b7c0f45c2dd": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "10-hour hike Amazing view from the summit",
+          "Natural hot springs on the way",
+          "Chance to see bighorn sheep"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/4/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "4 hour walk",
+          "Easy path to follow Nice spot for a picnic lunch Lots of birds and deer nearby"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/4/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/4/5.jpg"
+    },
+    "compare_step1_prompt": "You are camping with your friends and you are discussing your plans for tomorrow. Choose the option you prefer and convince your friends that your idea is best.",
+    "compare_step2_prompt": "Your friends are recommending something else. speaking message Your friends are recommending something else. speaking message All afternoon Relaxing in the sun Chance to catch some fish BBQ beside the lake"
+  },
+  "crawler_8c142f86f4a2f101": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$80,000",
+        "specs": [
+          "Cost: $80,000",
+          "Profit: $20,000/year",
+          "Location: near a university Can fit 20 customers"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/11/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$60,000",
+        "specs": [
+          "Cost: $60,000",
+          "Profit: $13,000/year",
+          "Location: near a subway stop Can fit 15 customers"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/11/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$10,000",
+      "specs": [
+        "Cost: $10,000",
+        "Profit: $6,000/year",
+        "Location: moveable Can serve 20 customers per hour"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/11/5.jpg"
+    },
+    "compare_step1_prompt": "You and your business partner are considering buying a new business. Choose the option you prefer and persuade your business partner that your choice is better.",
+    "compare_step2_prompt": "Your business partner is suggesting a hotdog stand."
+  },
+  "crawler_8fd04a336afb18a6": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Coffee machine:",
+        "badge": "Option A",
+        "price": "$300",
+        "specs": [
+          "Two types of coffee",
+          "Cost $300",
+          "Annual cost of maintenance $25",
+          "Warranty of 2 years",
+          "Can be mounted on the wall"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/14/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Cereal dispenser:",
+        "badge": "Option B",
+        "price": "$450",
+        "specs": [
+          "Five types of cereals",
+          "Cost $450",
+          "Annual cost of maintenance $35",
+          "1.5 years warranty",
+          "Can be mounted on the wall"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/14/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Vending machine:",
+      "badge": "Your Colleague’s Choice",
+      "price": "$690",
+      "specs": [
+        "All types of packaged snacks and drinks available",
+        "Cost $690",
+        "Annual cost of maintenance $80",
+        "Warranty 3 years",
+        "Cannot be mounted on the wall"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/14/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You have been given the task to make an addition to your office break room and have come up with two options. Using the pictures and information given below choose the option that you prefer. In the section, you will need to persuade a colleague that this is the best choice. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your colleague is suggesting another option. Persuade your colleague that what you chose is more suitable by comparing the two."
+  },
+  "crawler_97dc2f11b9f6f2a0": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$120",
+        "specs": [
+          "Cost: $120 Two",
+          "free pots",
+          "Location: 1hr. drive away",
+          "Duration:",
+          "4 hours"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/12/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$70",
+        "specs": [
+          "Cost: $70",
+          "Free three-course meal",
+          "Location: local college Duration",
+          "3 hours"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/12/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$50",
+      "specs": [
+        "Cost: $50 One",
+        "free basket",
+        "Location: instructor comes to your house",
+        "2 hour class"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/12/5.jpg"
+    },
+    "compare_step1_prompt": "Your friends want to do a weekend workshop together. Choose the option you prefer and persuade your friends to agree with your choice.",
+    "compare_step2_prompt": "Your friends are suggesting basketweaving."
+  },
+  "crawler_98ed67c198b2a1e6": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$20",
+        "specs": [
+          "Cost: $20",
+          "Free hotdog Game takes 2.",
+          "5 hours Seats in last row"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/10/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$40",
+        "specs": [
+          "Cost: $40",
+          "Free beer Match takes",
+          "1 hour Seats in first row"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/10/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$10",
+      "specs": [
+        "Cost: $10",
+        "Free pizza Game takes 1.",
+        "5 hours No seats"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/10/5.jpg"
+    },
+    "compare_step1_prompt": "Your friends want to go to a sporting event this weekend. Choose the option you prefer and persuade your friends that your choice is the best.",
+    "compare_step2_prompt": "Your friends are suggesting a soccer match."
+  },
+  "crawler_9a7ab2d2db9f8302": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Defeat Wireless HD Security Camera",
+        "badge": "Option A",
+        "price": "$120",
+        "specs": [
+          "Wireless technology",
+          "ClearVu smart signal",
+          "1080p wide angle camera",
+          "130ft clear footage with infrared vision",
+          "Price $120"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/9/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Swann 1080p Outdoor Security Camera",
+        "badge": "Option B",
+        "price": "$80",
+        "specs": [
+          "Cable technology",
+          "True detect PIR motion sensors",
+          "1000p wide angle camera",
+          "80 ft clear footage with infrared vision",
+          "Price $80"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/9/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Defender Digital Wireless Security System",
+      "badge": "Your Father’s Choice",
+      "price": "$110",
+      "specs": [
+        "Wireless technology",
+        "Security detect MPR motion sensors",
+        "1080p wide angle cameras",
+        "100ft clear footage with infrared vision",
+        "Price",
+        "$110"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/9/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of installing a security camera at home. You have found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.",
+    "compare_step2_prompt": "Your father is suggesting buying another security camera. Persuade him that what you chose is more suitable by comparing the two."
+  },
+  "crawler_9ae30ec5a9c0c7bb": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Beach wedding",
+        "badge": "Option A",
+        "price": "$2500",
+        "specs": [
+          "Reason: A chance to renew their vows",
+          "Cost: $2500 -Features: Includes a special customized cake, wedding band and champagne"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/4/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Car",
+        "badge": "Option B",
+        "price": "$7000",
+        "specs": [
+          "Reason: Dad’s dream car",
+          "Cost: $7000",
+          "Features: Luxury car, fully automatic with modern interiors"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/4/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Trip to London",
+      "badge": "Your Sibling’s Choice",
+      "price": "$3500",
+      "specs": [
+        "Reason: Mom’s favourite city",
+        "Cost: $3500",
+        "Features: A guided tour around the city covering the most famous tourist spots"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/4/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "It’s your parents’ 50th anniversary and you have to decide what to gift them. You have two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your sibling is suggesting another gift. Persuade your sibling that what you chose is more suitable by comparing the two."
+  },
+  "crawler_9e23afdf71b752c3": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "High Back Executive Chair",
+        "badge": "Option A",
+        "price": "$150",
+        "specs": [
+          "$150",
+          "leather seat",
+          "wooden arm rests",
+          "five ways to adjust for comfort"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/3/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Ergonomic Comfort Office Chair",
+        "badge": "Option B",
+        "price": "$110",
+        "specs": [
+          "$110",
+          "vinyl and plastic",
+          "excellent back support",
+          "four ways to adjust for comfort"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/3/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Economy Task Chair",
+      "badge": "Your Boss’s Choice",
+      "price": "$40",
+      "specs": [
+        "$40",
+        "fabric seat",
+        "two ways to adjust for comfort"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/3/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your boss has asked you to buy new office chairs. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your boss that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
+    "compare_step2_prompt": "Your boss is suggesting another chair. Persuade your boss that what you chose is more suitable by comparing the two."
+  },
+  "crawler_a1623759cfd0cfd0": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "All-in-One Playground Set",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "suitable for ages 5 to 12",
+          "a fixed design of three slides and climbers",
+          "accommodates up to twenty children at a time"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/10/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Component Playground Set",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "flexible arrangement",
+          "suitable for ages 2 to 8",
+          "small and large sizes are available for each component"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/10/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Classic Swing Set",
+      "badge": "Your Co-Worker’s Suggestion",
+      "price": "",
+      "specs": [
+        "easy to maintain",
+        "sits up to two people",
+        "comparatively inexpensive"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/10/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You work at a community development office, and you are in charge of choosing playground equipment for a new park. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker is suggesting another piece of equipment. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_a2808b5be6c6c8fb": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Fashion Plus Sunglasses",
+        "badge": "Option A",
+        "price": "$150",
+        "specs": [
+          "Wayfarer sunglasses",
+          "UV Protection",
+          "Plastic frame",
+          "Price $150"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/3/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Aviator Zone",
+        "badge": "Option B",
+        "price": "$200",
+        "specs": [
+          "Aviator sunglasses",
+          "Black tint with 100% UV Protection",
+          "Metallic Frame",
+          "Price $200"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/3/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Eye Frames Sunglasses",
+      "badge": "Your friend’s choice",
+      "price": "$250",
+      "specs": [
+        "Oval shaped frame",
+        "Light blue tint",
+        "Perfect for driving- Price $250"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/3/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You want to buy a new pair of sunglasses. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better one.",
+    "compare_step2_prompt": "Your friend is suggesting another option. Persuade her that what you chose is more suitable by comparing the two."
+  },
+  "crawler_a385a7bcc114995b": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Mountain Explorer Red Tent",
+        "badge": "Option A",
+        "price": "$250",
+        "specs": [
+          "$250",
+          "strong fabric to protect you from the weather",
+          "ideal for wilderness camping year round",
+          "sleeps four people"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/11/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Sunrise Blue Tent",
+        "badge": "Option B",
+        "price": "$350",
+        "specs": [
+          "$350",
+          "mesh roof lets you see the stars from your sleeping bag",
+          "ideal for summer camping",
+          "sleeps six people"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/11/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Your Family Member’s Choice Classic 1950s Tent",
+      "badge": "Your Family’s Choice",
+      "price": "$400",
+      "specs": [
+        "$400",
+        "made from heavy, smelly canvas",
+        "hot in summer and cold in winter",
+        "sleeps up to ten people"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/11/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You are going on a camping trip with your family and need to purchase a tent. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "A family member is suggesting another choice. Persuade your family member that the tent you chose is more suitable by comparing the two."
+  },
+  "crawler_af1c5fee78d1bea4": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "is better.",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "Your friend is recommending flying between cities.",
+          "Convince your friend that"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/2/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "is better.",
+        "badge": "Option B",
+        "price": "$1500",
+        "specs": [
+          "Cost: $1500",
+          "Length of trip: 15 days",
+          "Accommodations: Hotels ($1000)",
+          "Agenda: Visiting all major parts of Europe (East, West, North, South) Rail pass: $500",
+          "Length of trip: 12 days",
+          "Accommodations: Hostels ($600)",
+          "Agenda: Visiting major cities and tourist attractions."
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/2/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/2/5.jpg"
+    },
+    "compare_step1_prompt": "You are going on a trip to Europe with your friend. You want to visit several countries and are debating whether to rent a car or buy a train pass. Choose the option you prefer.",
+    "compare_step2_prompt": "Your friend is recommending flying between cities. Convince your friend that"
+  },
+  "crawler_b229c26d1be4e446": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Sailing the Lake",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "three exciting hours sailing around the lake on an old-fashioned boat",
+          "open buffet all afternoon",
+          "accommodates up to 50 people"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/2/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Heritage Cultural Night",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "stroll around the city’s heritage area and enjoy authentic food",
+          "appreciate art and crafts from different cultures",
+          "enjoy live music performances"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/2/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Street Hot Dogs",
+      "badge": "Your Co-worker’s Choice",
+      "price": "",
+      "specs": [
+        "eat different types of hot dogs and drink soda",
+        "stroll on busy downtown streets or sit in public parks",
+        "affordable prices"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/2/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your supervisor at work is planning a summer activity for all staff in the company to join. It will be a fun event that everyone can enjoy. There are two options. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade a co-worker that this is the best choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "A co-worker suggests eating hot dogs from a street food vendor. Persuade this co-worker that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_b565934c91f23a4a": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "New Downtown Townhouse",
+        "badge": "Option A",
+        "price": "$250,000",
+        "specs": [
+          "$250,000",
+          "3 bedrooms and 1 bathroom",
+          "1,850 square feet",
+          "close to public transportation and shopping malls"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Detached Home in Quiet Neighbourhood",
+        "badge": "Option B",
+        "price": "$300,000",
+        "specs": [
+          "$300,000",
+          "3 bedrooms and 3 bathrooms",
+          "2,800 square feet",
+          "30 minutes from downtown; 5 minutes from shops"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Charming Detached Homeinthe Country",
+      "badge": "Your Family’s Choice",
+      "price": "$210,000",
+      "specs": [
+        "$210,000",
+        "2 bedrooms and 1 bathroom",
+        "1,000 square feet",
+        "45 minutes from city; 25 minutes from shops"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is relocating to another area, and you are looking for a new home there. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your family is suggesting another house. Persuade your family member that what you chose is more suitable by comparing the two."
+  },
+  "crawler_bc6ee077367379d6": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "is better. Comparing and Persuading Your Colleague’s Choice Crab Plate",
+        "badge": "Option A",
+        "price": "$54 per person",
+        "specs": [
+          "1 hour drive from office",
+          "No valet parking",
+          "Buffet price $54 per person",
+          "Only crabs, shrimp and fish available",
+          "No complimentary drink",
+          "2 desserts"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/15/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Bontemps",
+        "badge": "Option B",
+        "price": "$49.99 per person",
+        "specs": [
+          "30 minute drive from office",
+          "Free valet parking",
+          "Buffet price $49.99 per person",
+          "All types of seafood and other meat available",
+          "One complimentary drink per person",
+          "No dessert Portside Grill",
+          "45 minute drive from office",
+          "$5 valet charges",
+          "Buffet price $42.99 per person",
+          "All types of seafood available",
+          "One complimentary drink plus one refill available",
+          "1 dessert"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/15/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "",
+      "specs": [],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/15/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You have been given the task to arrange a company dinner at a seafood restaurant. You have come up with two choices. Using the pictures and information given below choose the option that you prefer.",
+    "compare_step2_prompt": "Your colleague is suggesting another option. Persuade them that"
+  },
+  "crawler_c0476e3a565da3f0": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Pure Guardian",
+        "badge": "Option A",
+        "price": "$180",
+        "specs": [
+          "Price $180",
+          "Smart mist ultrasonic humidifier",
+          "Extension wands to disperse even mist",
+          "Water tank capacity",
+          "1.32 gallon"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/7/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Elite Heaven Fresh",
+        "badge": "Option B",
+        "price": "$160",
+        "specs": [
+          "Price $160",
+          "Touch control",
+          "Dual jets broader spray",
+          "Water tank capacity",
+          "1.6 gallon"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/7/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Cost Way Ultrasonic Humidifier",
+      "badge": "Your Brother’s Choice",
+      "price": "$100",
+      "specs": [
+        "Price $100",
+        "Rotating humidifier",
+        "3 USB ports for charging",
+        "Water tank capacity",
+        "1 gallon"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/7/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of buying a new air humidifier. You have found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.",
+    "compare_step2_prompt": "Your brother is suggesting another model. Persuade him that what you chose is more suitable by comparing the two."
+  },
+  "crawler_c3554755e6bd8fe4": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Bright Double Office",
+        "badge": "Option A",
+        "price": "$1200 per month",
+        "specs": [
+          "$1200 per month",
+          "two computer work stations",
+          "seating for four",
+          "large desks"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Modern Single Office",
+        "badge": "Option B",
+        "price": "$1300 per month",
+        "specs": [
+          "$1300 per month",
+          "one work station",
+          "a sofa and a coffee table",
+          "shelves and storage space"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Your Business Partners Choice Your Business Partner’s Choice Original Single Office",
+      "badge": "Alternative Choice",
+      "price": "$1400 per month",
+      "specs": [
+        "$1400 per month",
+        "plenty of room for furniture",
+        "great sound insulation",
+        "natural light from window"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/5/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You and your business partner are looking for an office to lease—you will be working alone in the office most of the time, but it will also be used for small meetings with two or three people. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your business partner that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your business partner is suggesting another office. Persuade him that the office you chose is more suitable by comparing the two."
+  },
+  "crawler_caa99c838864654f": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$4000",
+        "specs": [
+          "Cost: $4000 New paint and carpets Length of project: 1 month Do it yourself"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/9/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$7000",
+        "specs": [
+          "Cost: $7000 New windows and floor Length of project: 2 weeks Hire professionals"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/9/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$10,000",
+      "specs": [
+        "Cost: $10,000 New cupboards and counters Length of project: 1 week Your uncles will help"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/9/5.jpg"
+    },
+    "compare_step1_prompt": "You and your spouse have decided to renovate one room of the house this summer. Which room do you think it should be? Persuade your spouse that your choice is better.",
+    "compare_step2_prompt": "Your spouse is recommending the kitchen. speaking message"
+  },
+  "crawler_cef3e8037d0f5482": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Skating in the Park",
+        "badge": "Option A",
+        "price": "$10",
+        "specs": [
+          "socialize and get outdoor exercise at the same time",
+          "rent skates ($10) or bring your own",
+          "light refreshments at the cafe"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/9/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Bowling",
+        "badge": "Option B",
+        "price": "$5",
+        "specs": [
+          "work with your team to win against other teams, or just play for fun",
+          "rent shoes ($5) at the bowling alley",
+          "full menu available at the restaurant"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/9/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Ice swimming",
+      "badge": "Your friend’s Choice",
+      "price": "$15",
+      "specs": [
+        "swim in icy water",
+        "free towel provided after the swim",
+        "$15 for all-day pool access"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/9/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your friends want to do something fun together on the weekend, and they asked you to choose an activity. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Another friend is suggesting a different activity. Persuade her that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_d22e54a2a93a4dff": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Edmonton Skydive",
+        "badge": "Option A",
+        "price": "$580 per person",
+        "specs": [
+          "Price: $580 per person",
+          "Jumping from 13,000 ft",
+          "Gives an expansive view of Edmonton",
+          "One-day training required"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/1/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Whistler Bungee",
+        "badge": "Option B",
+        "price": "$260 per person",
+        "specs": [
+          "Price: $260 per person",
+          "Gives thrill seekers an unforgettable experience",
+          "Jumping 160ft (50 metres) over the glacial -fed Cheakamus River",
+          "One-hour training required"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/1/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "River Canoeing/Kayaking- Price",
+      "badge": "Your Friend’s Choice",
+      "price": "$200 per person",
+      "specs": [
+        "$200 per person- Famous for the Virginia falls- The falls proudly drop 90 metres down- 30-minutes training required"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/1/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your friends are planning to go on an adventure sport. You found two suitable choices. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friends that your choice is the better choice.",
+    "compare_step2_prompt": "Your friend is suggesting another adventure sport. Persuade him that what you chose is more suitable by comparing the two."
+  },
+  "crawler_d883e1d4ee60d563": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Backyard BBQ",
+        "badge": "Option A",
+        "price": "$280",
+        "specs": [
+          "Price: $280",
+          "Propane gas grill",
+          "3 burners",
+          "Warranty: Limited 1 year"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/12/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Gymax Barbeque",
+        "badge": "Option B",
+        "price": "$160",
+        "specs": [
+          "Price: $160",
+          "Charcoal grill",
+          "Height adjustable cooker smoker stove",
+          "Warranty: 2 years"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/12/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Pit Boss BBQ",
+      "badge": "Your Father’s Choice",
+      "price": "$200",
+      "specs": [
+        "Price: $200",
+        "Portable gas grill",
+        "Single burner",
+        "Warranty: 1 year"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/12/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is planning to buy a barbeque grill. You have found two suitable choices. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.",
+    "compare_step2_prompt": "Your father is suggesting buying another barbeque grill. Persuade your father that what you chose is more suitable by comparing the two."
+  },
+  "crawler_e0413ad89645b818": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Children’s Farm",
+        "badge": "Option A",
+        "price": "$10 per person",
+        "specs": [
+          "$10 per person",
+          "feed the chickens",
+          "watch the cows being milked"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/4/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Ice skating",
+        "badge": "Option B",
+        "price": "$13 per person",
+        "specs": [
+          "$13 per person including skate rental",
+          "great exercise for all ages",
+          "hockey sticks and pucks available"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/4/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Paintball",
+      "badge": "The Other Parent’s Choice",
+      "price": "",
+      "specs": [
+        "use the most powerful paintball gun",
+        "boys and girls welcome",
+        "age restrictions apply"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/4/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "The children’s club you volunteer at is planning a field trip for the children aged 8 to 10, and you must help choose where they will go. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade another parent of the club that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Another parent in the club is suggesting another activity for the fieldtrip. Persuade them that the activity you chose is more suitable by comparing the two."
+  },
+  "crawler_e0c4eb26077b2301": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Option A",
+        "badge": "Option A",
+        "price": "$17/hr",
+        "specs": [
+          "Working hours: 9am-5pm",
+          "Wage: $17/hr",
+          "Vacation time: 2 weeks",
+          "Benefits: dental and vision"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/6/3.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Option B",
+        "badge": "Option B",
+        "price": "$23/hr",
+        "specs": [
+          "Working hours: 2pm-10pm",
+          "Wage: $23/hr",
+          "Vacation time: 1 week",
+          "Benefits: massage therapy"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/6/4.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Alternative Option",
+      "badge": "Alternative Choice",
+      "price": "$30/hr",
+      "specs": [
+        "Working hours: weekends only 10am-10pm",
+        "Wage: $30/hr No vacation time",
+        "Benefits:",
+        "free ice cream for family"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packMad/speaking/image/6/5.jpg"
+    },
+    "compare_step1_prompt": "You have received two job offers. Choose the one you prefer and persuade your family to support your preference.",
+    "compare_step2_prompt": "You suddenly receive another job offer to work as an ice cream truck driver. Your family wants you to take this job."
+  },
+  "crawler_e357c8a0a198f08d": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Nest Protect (Battery) 2nd Generation",
+        "badge": "Option A",
+        "price": "$145",
+        "specs": [
+          "White",
+          "Smoke and carbon monoxide alarm",
+          "Alerts on your phone",
+          "Wireless interconnect",
+          "Up to 5 years warranty",
+          "Price: $145"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/10/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Samson Smart Things Multipurpose Sensor",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "Monitors door and windows",
+          "Detects smoke and carbon monoxide",
+          "Wireless & compatible",
+          "Up to 8 years warranty",
+          "Price: $ 120"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/packTcy/10/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Yosoo GSM Alarm",
+      "badge": "Your Uncle’s Choice",
+      "price": "$200",
+      "specs": [
+        "Infrared detector",
+        "Monitors doors, windows, smoke",
+        "Wireless edition",
+        "Up to 6 years warranty",
+        "Price: $200"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/packTcy/10/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your family is thinking of installing a home sensor. You have found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.",
+    "compare_step2_prompt": "Your uncle is suggesting purchasing another sensor. Persuade your uncle that what you chose is more suitable by comparing the two."
+  },
+  "crawler_e78efb05f8f98655": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Black BX-40 $79.99 easy to see large numbers easy to use vol",
+        "badge": "Option A",
+        "price": "$79.99",
+        "specs": [
+          "Black BX-40 $79.99 easy to see large numbers easy to use volume control"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/13/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Classic DP-20 $99.99 display is easy to read five different",
+        "badge": "Option B",
+        "price": "$99.99",
+        "specs": [
+          "Classic DP-20 $99.99 display is easy to read five different features, including voice control"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/13/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Grey AT-100 $40.00 portable, heavy, and sturdy 30-minute bat",
+      "badge": "Your Friend’s Choice",
+      "price": "$40.00",
+      "specs": [
+        "Grey AT-100 $40.00 portable, heavy, and sturdy 30-minute battery life"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/13/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You are shopping for a telephone for a relative who has difficulty hearing and cannot see very well. You have two options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your friend is suggesting another telephone. Persuade him that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_e905c1e26263d484": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Modern Coffee Shop",
+        "badge": "Option A",
+        "price": "$7 per coffee",
+        "specs": [
+          "$7 per coffee",
+          "free internet",
+          "modern interior with air conditioning",
+          "specializes in coffee, sweets, and baked goods"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/10/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Cozy Smoothie Shop",
+        "badge": "Option B",
+        "price": "$5 per smoothie",
+        "specs": [
+          "$5 per smoothie",
+          "outdoor seats available",
+          "cozy and friendly atmosphere",
+          "specializes in a variety of mixed fruit and vegetable drinks"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/10/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Family Lemonade Stand",
+      "badge": "Your Colleague’s Choice",
+      "price": "$3 per lemonade",
+      "specs": [
+        "fast service",
+        "$3 per lemonade",
+        "uses fresh, organic lemons",
+        "sidewalk seats available"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/10/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You and your friend Daniel are looking for a place to sit down and enjoy a drink. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade Daniel that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Daniel is suggesting a nearby lemonade stand. Persuade him that the location you chose is more suitable by comparing the two."
+  },
+  "crawler_f1e24292c0bc40bc": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Urban Grocery Store Gift Card $40 for in-stor purchases",
+        "badge": "Option A",
+        "price": "$40",
+        "specs": [
+          "no expiry date",
+          "also accepted by the small coffee shop within the grocery store"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/5/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Top Style Hair Salon Gift Card $45",
+        "badge": "Option B",
+        "price": "$45",
+        "specs": [
+          "Haircut",
+          "can be used at any location in the city",
+          "can be used for buying shampoo and conditioner"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/5/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Co-Worker's Suggested Gift Card",
+      "badge": "Co-Worker's Choice",
+      "price": "",
+      "specs": [
+        "Compare your selected gift card with the alternative option shown in the image and persuade your co-worker why your choice is better."
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/5/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your boss wants to congratulate everyone on the company’s anniversary by giving gift cards to all employees. You find two suitable options.Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker is suggesting another gift card. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_f37a2fa586abad9c": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "The Elegant Look • $60 per plant • grows about 5 cm a year •",
+        "badge": "Option A",
+        "price": "$60 per plant",
+        "specs": [
+          "The Elegant Look • $60 per plant • grows about 5 cm a year • sturdy tall wooden floor planters • needs lots of natural light but little water"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/12/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "The Natural Look • $50 per plant • easy to move around • pla",
+        "badge": "Option B",
+        "price": "$50 per plant",
+        "specs": [
+          "The Natural Look • $50 per plant • easy to move around • plastic plant pots on wheels • needs to be trimmed every 2 weeks"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/12/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "The Pot Look • $15 per plant • small plastic plant pot • nee",
+      "badge": "Your Family’s Choice",
+      "price": "$15 per plant",
+      "specs": [
+        "The Pot Look • $15 per plant • small plastic plant pot • needs to be replanted every month • needs natural light and lots of water"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/12/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "Your office manager has asked you to help choose office plants for the reception area. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker is suggesting another office plant. Persuade them that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_f7cfea5d59888708": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Jim’s Guitar School $40 an hour New instructor each lesson Lessons available on Wednesdays only",
+        "badge": "Option A",
+        "price": "$40",
+        "specs": [
+          "1-hour drive from your workplace"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/14/B/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Beautiful Music $25 an hour Lessons available every day of t",
+        "badge": "Option B",
+        "price": "$25",
+        "specs": [
+          "Beautiful Music $25 an hour Lessons available every day of the week Walking distance from your workplace"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/14/B/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Comparing and Persuading North End Guitar Workshop Grey AT-1",
+      "badge": "Alternative Choice",
+      "price": "$20",
+      "specs": [
+        "Comparing and Persuading North End Guitar Workshop Grey AT-100 $20 an hour Instructors are self-taught Lessons available Monday – Friday 10-minute drive from your workplace"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/14/B/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You and a co-worker have decided to take guitar lessons in the evenings after work, so you are searching for a suitable music school. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your co-worker is suggesting another music school. Persuade your co-worker that the music school you chose is more suitable by comparing the two."
+  },
+  "crawler_f920906e38ab7051": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Polo Shirt and Pants",
+        "badge": "Option A",
+        "price": "",
+        "specs": [
+          "two pieces",
+          "professional and tailored",
+          "light blue top, black pants"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Red Waistcoat, White Shirt, White Pants",
+        "badge": "Option B",
+        "price": "",
+        "specs": [
+          "three pieces",
+          "light weight"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Castle Guard Uniform",
+      "badge": "Your Co-Worker’s Choice",
+      "price": "",
+      "specs": [
+        "eight-pieces",
+        "metal helmet",
+        "leather boots made in England"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You work at a toy store. Your boss wants employees to start wearing uniforms. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade your boss that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+    "compare_step2_prompt": "Your boss is suggesting another uniform.Persuade her that the option you chose is more suitable by comparing the two."
+  },
+  "crawler_fa176659b2487de2": {
+    "compare_options": [
+      {
+        "id": "opt-a",
+        "name": "Speed Train • round trip ticket: $70 •",
+        "badge": "Option A",
+        "price": "$70",
+        "specs": [
+          "1-hour trip each way • snacks and drinks available for purchase • washroom, Wi-Fi, and air conditioning on board"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_1.jpg"
+      },
+      {
+        "id": "opt-b",
+        "name": "Fast Bus • round trip ticket: $40 •",
+        "badge": "Option B",
+        "price": "$40",
+        "specs": [
+          "2-hour trip each way • makes a stop for snacks and drinks • washroom and air conditioning on board"
+        ],
+        "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_2.jpg"
+      }
+    ],
+    "compare_counter_option": {
+      "id": "opt-c",
+      "name": "Retro Rental Car • $100 per day plus the cost of gas •",
+      "badge": "Your Family’s Choice",
+      "price": "$100 per day",
+      "specs": [
+        "3-hour trip one-way • no radio or air conditioning • need to pay for parking"
+      ],
+      "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_S_compare_3.jpg"
+    },
+    "compare_step1_prompt": "You and a friend are taking a weekend trip to a popular beach town 100 kilometres away, and you need to decide what type of transportation to use. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. you do not choose an option, the computer will choose one for you. You do not need to speak for this part. speaking message",
+    "compare_step2_prompt": "Your friend is suggesting another type of transportation. Persuade your friend that the transportation option you chose is more suitable by comparing the two."
+  }
+}

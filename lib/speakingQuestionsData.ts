@@ -14,6 +14,7 @@ export interface CompareOptionCard {
   badge: string;
   price: string;
   specs: string[];
+  image_url?: string;
 }
 
 export interface SpeakingQuestion {
