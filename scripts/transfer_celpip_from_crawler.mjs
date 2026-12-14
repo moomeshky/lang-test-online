@@ -8,6 +8,21 @@ const CRAWLER_DIR = process.env.PTE_CRAWLER_DIR || "D:\\AntiGravProj\\pteCrawler
 const CRAWLER_DB_PATH = path.join(CRAWLER_DIR, "data", "pte_core.db");
 const CRAWLER_MEDIA_DIR = path.join(CRAWLER_DIR, "data", "media");
 const AUDIT_REPORT_PATH = path.join(APP_ROOT, "data", "celpip_crawler_audit_report.json");
+const GENERATED_TITLES_PATH = path.join(APP_ROOT, "data", "celpip_generated_titles.json");
+
+function loadGeneratedTitles() {
+  try {
+    if (fs.existsSync(GENERATED_TITLES_PATH)) {
+      const parsed = JSON.parse(fs.readFileSync(GENERATED_TITLES_PATH, "utf-8"));
+      if (parsed && typeof parsed === "object") return parsed;
+    }
+  } catch {
+    // ignore invalid cache and fall back to row.title
+  }
+  return {};
+}
+
+const GENERATED_TITLES = loadGeneratedTitles();
 
 const STRICT_GARBAGE_RE =
   /Reset Test|Show Answer|The correct option is:|Time remaining:|Click .NEXT.|Answer key|This playbar|\*NOTE:|<\/?(?:br|ul|li|div|p|span|b|strong)\b|Word Count|AI \(\d+ Seconds\)|Reading Instructional|I designed these|In this book|Sentence Model|\bNEXT\b.*\bBack\b|\bBack\s*$|Writing Part \d+:|Preparation Time|Recording Time|Response Time/i;
@@ -261,7 +276,7 @@ function buildCanonicalRecord(row, evalResult) {
     task_code: meta.task_code,
     task_title: meta.task_title,
     question_number: `#CR-${row.id}`,
-    title: row.title,
+    title: GENERATED_TITLES[canonicalId] || row.title,
     difficulty,
     is_prediction: false,
     status: "published",

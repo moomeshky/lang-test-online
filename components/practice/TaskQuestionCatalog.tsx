@@ -14,8 +14,15 @@ import {
   ChevronRight,
   ArrowUpDown,
   RotateCcw,
+  LayoutGrid,
+  Check,
 } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
+import {
+  classifyCelpipQuestion,
+  getCelpipCategoriesForTask,
+  type CelpipTopicCategory,
+} from "@/lib/celpipTopicCategories";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import {
   getLocalQuestionStatsMap,
@@ -68,6 +75,7 @@ export default function TaskQuestionCatalog({
   onStartPractice,
 }: TaskQuestionCatalogProps) {
   const isPte = exam === "pte-core" ? true : exam === "pte";
+  const isCelpip = exam.toLowerCase().includes("celpip");
   const resolvedTaskTitle = taskTitle
     ? taskTitle
     : taskTitleEn
@@ -151,14 +159,21 @@ export default function TaskQuestionCatalog({
 
   const PAGE_SIZE = 15;
   const [currentPage, setCurrentPage] = useState<number>(1);
+  const [showTopicPanel, setShowTopicPanel] = useState<boolean>(false);
+  const [selectedTopicId, setSelectedTopicId] = useState<string>("all");
 
   const publishedQuestions = useMemo(() => {
     return questions.filter((q) => (!q.status ? true : q.status === "published"));
   }, [questions]);
 
   useEffect(() => {
+    setSelectedTopicId("all");
+    setShowTopicPanel(false);
+  }, [taskId, skill]);
+
+  useEffect(() => {
     setCurrentPage(1);
-  }, [taskId, searchQuery, activeTab, diffFilter, scoreSort]);
+  }, [taskId, searchQuery, activeTab, diffFilter, scoreSort, selectedTopicId]);
 
   const { statsMap: remoteStatsMap, resetStatsMap } = useQuestionAttemptHistory(
     exam,
@@ -270,6 +285,37 @@ export default function TaskQuestionCatalog({
     }).length;
   }, [publishedQuestions, mergedStatsMap, solvedSet]);
 
+  const questionTopicMap = useMemo(() => {
+    const map: Record<string, CelpipTopicCategory> = {};
+    if (!isCelpip) return map;
+    publishedQuestions.forEach((item) => {
+      map[item.id] = classifyCelpipQuestion(item, skill, taskId);
+    });
+    return map;
+  }, [isCelpip, publishedQuestions, skill, taskId]);
+
+  const topicCategoryStats = useMemo(() => {
+    if (!isCelpip) return [];
+    const cats = getCelpipCategoriesForTask(skill, taskId);
+    return cats
+      .map((category) => {
+        const items = publishedQuestions.filter(
+          (item) => questionTopicMap[item.id]?.id === category.id
+        );
+        const solvedInCat = items.filter((item) => {
+          const stats = mergedStatsMap[item.id];
+          return (stats && stats.attempts_count > 0) ? true : solvedSet.has(item.id);
+        }).length;
+        return { category, count: items.length, solvedCount: solvedInCat };
+      })
+      .filter((entry) => entry.count > 0);
+  }, [isCelpip, skill, taskId, publishedQuestions, questionTopicMap, mergedStatsMap, solvedSet]);
+
+  const selectedTopicObj = useMemo(() => {
+    if (!isCelpip || selectedTopicId === "all") return null;
+    return topicCategoryStats.find((e) => e.category.id === selectedTopicId)?.category || null;
+  }, [isCelpip, selectedTopicId, topicCategoryStats]);
+
   const filteredQuestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = publishedQuestions.filter((item) => {
@@ -293,6 +339,14 @@ export default function TaskQuestionCatalog({
         return false;
       }
       if (activeTab === "needs_improvement" && !stats?.needs_improvement) {
+        return false;
+      }
+
+      if (
+        isCelpip &&
+        selectedTopicId !== "all" &&
+        questionTopicMap[item.id]?.id !== selectedTopicId
+      ) {
         return false;
       }
 
@@ -333,6 +387,9 @@ export default function TaskQuestionCatalog({
     solvedSet,
     mergedStatsMap,
     isPte,
+    isCelpip,
+    selectedTopicId,
+    questionTopicMap,
   ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
@@ -494,7 +551,130 @@ export default function TaskQuestionCatalog({
               </button>
             );
           })}
+
+          {isCelpip && topicCategoryStats.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowTopicPanel((prev) => !prev)}
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none shrink-0 border ${
+                showTopicPanel || selectedTopicId !== "all"
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
+                  : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/70"
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+              <span className="whitespace-nowrap">
+                {selectedTopicObj
+                  ? `موضوع: ${selectedTopicObj.labelFa}`
+                  : "دسته‌بندی موضوعی"}
+              </span>
+              <span
+                dir="ltr"
+                className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
+                  showTopicPanel || selectedTopicId !== "all"
+                    ? "bg-white/20 text-white"
+                    : "bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300"
+                }`}
+              >
+                {topicCategoryStats.length}
+              </span>
+            </button>
+          )}
         </div>
+
+        {isCelpip && showTopicPanel && topicCategoryStats.length > 0 && (
+          <div className="p-3.5 rounded-xl bg-surface/80 border border-indigo-200/80 dark:border-indigo-900/70 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-extrabold text-text-main">
+                <LayoutGrid className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <span>انتخاب دسته‌بندی موضوعی تمرین‌ها</span>
+                <span className="text-[11px] font-normal text-text-muted hidden sm:inline">
+                  — موضوع مورد نظر خود را انتخاب کنید تا فقط تمرین‌های مرتبط نمایش داده شوند
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowTopicPanel(false)}
+                className="p-1 rounded-lg text-text-muted hover:text-text-main hover:bg-card transition cursor-pointer"
+                aria-label="بستن پنل دسته‌بندی موضوعی"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedTopicId("all");
+                }}
+                className={`flex items-center justify-between gap-2 p-3 rounded-xl border text-right transition cursor-pointer ${
+                  selectedTopicId === "all"
+                    ? "border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 shadow-2xs"
+                    : "border-card-border bg-card hover:border-indigo-300 dark:hover:border-indigo-700"
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-text-main">
+                    <span>📚</span>
+                    <span className="truncate">همه موضوعات</span>
+                  </div>
+                  <div className="text-[11px] text-text-muted font-en mt-0.5 truncate" dir="ltr">
+                    All Topics
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-surface text-text-main border border-card-border">
+                    {publishedQuestions.length} تمرین
+                  </span>
+                  {selectedTopicId === "all" && (
+                    <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  )}
+                </div>
+              </button>
+
+              {topicCategoryStats.map(({ category, count, solvedCount: catSolved }) => {
+                const isSelected = selectedTopicId === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedTopicId(category.id);
+                    }}
+                    className={`flex items-center justify-between gap-2 p-3 rounded-xl border text-right transition cursor-pointer ${
+                      isSelected
+                        ? "border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 shadow-2xs"
+                        : "border-card-border bg-card hover:border-indigo-300 dark:hover:border-indigo-700"
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-text-main">
+                        <span>{category.emoji}</span>
+                        <span className="truncate">{category.labelFa}</span>
+                      </div>
+                      <div className="text-[11px] text-text-muted font-en mt-0.5 truncate" dir="ltr">
+                        {category.labelEn}
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${category.accentClass}`}
+                      >
+                        {count} تمرین
+                      </span>
+                      {catSolved > 0 && (
+                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                          {catSolved} انجام‌شده
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2.5 border-t border-card-border">
           <div className="flex-1 min-w-[200px] relative">
@@ -544,6 +724,26 @@ export default function TaskQuestionCatalog({
         </div>
       </div>
 
+      {/* بنر نمایش دسته موضوعی انتخاب‌شده */}
+      {isCelpip && selectedTopicObj && (
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs">
+          <div className="flex items-center gap-2 font-bold text-indigo-900 dark:text-indigo-200">
+            <span>{selectedTopicObj.emoji}</span>
+            <span>دسته انتخاب‌شده: {selectedTopicObj.labelFa}</span>
+            <span className="font-normal opacity-75 font-en" dir="ltr">
+              ({selectedTopicObj.labelEn})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSelectedTopicId("all")}
+            className="text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:underline cursor-pointer"
+          >
+            نمایش همه موضوعات ✕
+          </button>
+        </div>
+      )}
+
       {/* ۳. جدول سوالات به سبک APEUni (با هدر Done X, Found Y Questions | My Score | Reset Prac Status) */}
       {isLoading ? (
         <div className="p-12 text-center rounded-2xl ui-card border border-card-border space-y-3">
@@ -567,6 +767,7 @@ export default function TaskQuestionCatalog({
               setSearchQuery("");
               setActiveTab("all");
               setDiffFilter("all");
+              setSelectedTopicId("all");
             }}
             className="text-xs font-bold text-primary hover:opacity-80 cursor-pointer"
           >
@@ -650,6 +851,8 @@ export default function TaskQuestionCatalog({
                   displayNumber={displayNumber}
                   stats={stats}
                   isSolvedFallback={solvedSet.has(q.id)}
+                  topicBadge={isCelpip ? questionTopicMap[q.id]?.labelFa : undefined}
+                  topicAccentClass={isCelpip ? questionTopicMap[q.id]?.accentClass : undefined}
                   onLaunch={(idx, targetQ) => handleLaunch(idx, targetQ)}
                 />
               );

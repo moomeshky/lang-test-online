@@ -13,6 +13,8 @@ export interface TaskQuestionCardProps {
   isSolvedFallback?: boolean;
   onLaunch: (index: number, question: ExamQuestion) => void;
   exam?: string;
+  topicBadge?: string;
+  topicAccentClass?: string;
   className?: string;
 }
 
@@ -31,6 +33,8 @@ export default function TaskQuestionCard({
   isSolvedFallback = false,
   onLaunch,
   exam,
+  topicBadge,
+  topicAccentClass,
   className = "",
 }: TaskQuestionCardProps) {
   const isPte =
@@ -107,6 +111,7 @@ export default function TaskQuestionCard({
         ""
       )
       .replace(/^#?\d+\s*[—–\-:]?\s*/, "")
+      .replace(/^[—–\-:\s]+/, "")
       .trim();
 
     const isUglySlug =
@@ -163,6 +168,18 @@ export default function TaskQuestionCard({
         >
           {diffLabelEn}
         </span>
+
+        {topicBadge && (
+          <span
+            dir="rtl"
+            className={`hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${
+              topicAccentClass ||
+              "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800"
+            }`}
+          >
+            {topicBadge}
+          </span>
+        )}
 
         {isCoreP && (
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-orange-500/10 text-orange-600 dark:text-orange-400 font-bold border border-orange-500/25 text-[11px] shrink-0">

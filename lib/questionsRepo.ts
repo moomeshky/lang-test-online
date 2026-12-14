@@ -1426,7 +1426,8 @@ function deriveCleanShortTitle(
     lowerRaw === "read aloud" ||
     cleanRaw.length <= 2;
 
-  const prefix = taskCode ? `${taskCode.toUpperCase()} — ` : "";
+  const isCelpipTask = (taskCode || "").toLowerCase().startsWith("celpip");
+  const prefix = taskCode && !isCelpipTask ? `${taskCode.toUpperCase()} — ` : "";
 
   // اگر عنوان فعلی کوتاه و معنادار است (تا ۱۲ کلمه و ۹۵ کاراکتر)، همان را با پیشوند استاندارد برگردان
   if (!isGenericPlaceholder && cleanRaw.split(/\s+/).length <= 12 && cleanRaw.length <= 95) {
