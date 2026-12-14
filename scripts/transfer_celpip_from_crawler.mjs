@@ -3,6 +3,8 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createClient } from "@supabase/supabase-js";
 
+import { loadW1Curation, parseCleanW1Prompt } from "./lib/celpipW1Parser.mjs";
+
 const APP_ROOT = process.cwd();
 const CRAWLER_DIR = process.env.PTE_CRAWLER_DIR || "D:\\AntiGravProj\\pteCrawler";
 const CRAWLER_DB_PATH = path.join(CRAWLER_DIR, "data", "pte_core.db");
@@ -25,6 +27,7 @@ function loadJsonCache(filePath) {
 
 const GENERATED_TITLES = loadJsonCache(GENERATED_TITLES_PATH);
 const S5_ENRICHED = loadJsonCache(S5_ENRICHED_PATH);
+const W1_CURATION = loadW1Curation();
 
 const STRICT_GARBAGE_RE =
   /Reset Test|Show Answer|The correct option is:|Time remaining:|Click .NEXT.|Answer key|This playbar|\*NOTE:|<\/?(?:br|ul|li|div|p|span|b|strong)\b|Word Count|AI \(\d+ Seconds\)|Reading Instructional|I designed these|In this book|Sentence Model|\bNEXT\b.*\bBack\b|\bBack\s*$|Writing Part \d+:|Preparation Time|Recording Time|Response Time/i;
@@ -113,6 +116,31 @@ function copyLocalMediaToPublic(localPath, taskCode) {
 function validateAndEvaluateRow(row) {
   const meta = TASK_META[row.section];
   if (!meta) return { ok: false, reason: "unknown_section" };
+
+  if (row.section === "celpip_w_task1") {
+    const w1Meta = W1_CURATION[String(row.id)];
+    if (!w1Meta) {
+      return { ok: false, reason: "w1_excluded_non_question_or_corrupted" };
+    }
+    try {
+      const parsedW1 = parseCleanW1Prompt(row.prompt_text, row.id);
+      const ans = safeJsonParse(row.answer_key_json);
+      return {
+        ok: true,
+        meta,
+        opts: null,
+        ans,
+        localImg: null,
+        localAud: null,
+        hasHttpImg: false,
+        hasHttpAud: false,
+        parsedW1,
+        w1Meta,
+      };
+    } catch {
+      return { ok: false, reason: "w1_parse_failed" };
+    }
+  }
 
   const promptRaw = row.prompt_text ?? "";
   const promptTrimmed = promptRaw.trim();
@@ -233,7 +261,11 @@ function buildCanonicalRecord(row, evalResult) {
 
   // Keep every text field 100% verbatim
   const content = {
-    prompt_text: row.prompt_text,
+    prompt_text: evalResult.parsedW1 ? evalResult.parsedW1.prompt_text : row.prompt_text,
+    ...(evalResult.parsedW1 ? { email_bullets: evalResult.parsedW1.email_bullets } : {}),
+    ...(evalResult.w1Meta
+      ? { email_tone: evalResult.w1Meta.email_tone, email_recipient: evalResult.w1Meta.email_recipient }
+      : {}),
     ...(row.transcript ? { audio_script: row.transcript } : {}),
     ...(imageUrl ? { image_url: imageUrl } : {}),
     ...(audioUrl ? { audio_url: audioUrl } : {}),
@@ -286,7 +318,7 @@ function buildCanonicalRecord(row, evalResult) {
     task_code: meta.task_code,
     task_title: meta.task_title,
     question_number: `#CR-${row.id}`,
-    title: GENERATED_TITLES[canonicalId] || row.title,
+    title: evalResult.w1Meta?.title || GENERATED_TITLES[canonicalId] || row.title,
     difficulty,
     is_prediction: false,
     status: "published",

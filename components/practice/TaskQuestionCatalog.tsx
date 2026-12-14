@@ -21,6 +21,8 @@ import type { ExamQuestion } from "@/lib/questionsRepo";
 import {
   classifyCelpipQuestion,
   getCelpipCategoriesForTask,
+  resolveCelpipCanonicalTask,
+  resolveCelpipEmailTone,
   type CelpipTopicCategory,
 } from "@/lib/celpipTopicCategories";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
@@ -161,6 +163,8 @@ export default function TaskQuestionCatalog({
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [showTopicPanel, setShowTopicPanel] = useState<boolean>(false);
   const [selectedTopicId, setSelectedTopicId] = useState<string>("all");
+  const isCelpipW1 = isCelpip && resolveCelpipCanonicalTask(skill, taskId) === "celpip_w1";
+  const [emailToneFilter, setEmailToneFilter] = useState<"all" | "formal" | "informal">("all");
 
   const publishedQuestions = useMemo(() => {
     return questions.filter((q) => (!q.status ? true : q.status === "published"));
@@ -169,11 +173,12 @@ export default function TaskQuestionCatalog({
   useEffect(() => {
     setSelectedTopicId("all");
     setShowTopicPanel(false);
+    setEmailToneFilter("all");
   }, [taskId, skill]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [taskId, searchQuery, activeTab, diffFilter, scoreSort, selectedTopicId]);
+  }, [taskId, searchQuery, activeTab, diffFilter, scoreSort, selectedTopicId, emailToneFilter]);
 
   const { statsMap: remoteStatsMap, resetStatsMap } = useQuestionAttemptHistory(
     exam,
@@ -316,6 +321,17 @@ export default function TaskQuestionCatalog({
     return topicCategoryStats.find((e) => e.category.id === selectedTopicId)?.category || null;
   }, [isCelpip, selectedTopicId, topicCategoryStats]);
 
+  const emailToneCounts = useMemo(() => {
+    if (!isCelpipW1) return { all: 0, formal: 0, informal: 0 };
+    let formal = 0;
+    let informal = 0;
+    publishedQuestions.forEach((item) => {
+      if (resolveCelpipEmailTone(item) === "informal") informal++;
+      else formal++;
+    });
+    return { all: publishedQuestions.length, formal, informal };
+  }, [isCelpipW1, publishedQuestions]);
+
   const filteredQuestions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = publishedQuestions.filter((item) => {
@@ -346,6 +362,14 @@ export default function TaskQuestionCatalog({
         isCelpip &&
         selectedTopicId !== "all" &&
         questionTopicMap[item.id]?.id !== selectedTopicId
+      ) {
+        return false;
+      }
+
+      if (
+        isCelpipW1 &&
+        emailToneFilter !== "all" &&
+        resolveCelpipEmailTone(item) !== emailToneFilter
       ) {
         return false;
       }
@@ -388,6 +412,8 @@ export default function TaskQuestionCatalog({
     mergedStatsMap,
     isPte,
     isCelpip,
+    isCelpipW1,
+    emailToneFilter,
     selectedTopicId,
     questionTopicMap,
   ]);
@@ -582,6 +608,47 @@ export default function TaskQuestionCatalog({
           )}
         </div>
 
+        {isCelpipW1 && (
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <span className="text-[11px] font-bold text-text-muted">نوع ایمیل:</span>
+            {(
+              [
+                { key: "all", label: "همه ایمیل‌ها", count: emailToneCounts.all },
+                { key: "formal", label: "🏛️ ایمیل رسمی (Formal)", count: emailToneCounts.formal },
+                { key: "informal", label: "💬 ایمیل غیررسمی (Informal)", count: emailToneCounts.informal },
+              ] as const
+            ).map((opt) => {
+              const active = emailToneFilter === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setEmailToneFilter(opt.key)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    active
+                      ? opt.key === "informal"
+                        ? "bg-fuchsia-600 text-white border-fuchsia-600 shadow-2xs"
+                        : opt.key === "formal"
+                        ? "bg-sky-600 text-white border-sky-600 shadow-2xs"
+                        : "bg-primary text-white border-primary shadow-2xs"
+                      : "bg-surface text-text-muted hover:text-text-main border-card-border"
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  <span
+                    dir="ltr"
+                    className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                      active ? "bg-white/20 text-white" : "bg-background text-text-main"
+                    }`}
+                  >
+                    {opt.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {isCelpip && showTopicPanel && topicCategoryStats.length > 0 && (
           <div className="p-3.5 rounded-xl bg-surface/80 border border-indigo-200/80 dark:border-indigo-900/70 space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -768,6 +835,7 @@ export default function TaskQuestionCatalog({
               setActiveTab("all");
               setDiffFilter("all");
               setSelectedTopicId("all");
+              setEmailToneFilter("all");
             }}
             className="text-xs font-bold text-primary hover:opacity-80 cursor-pointer"
           >
@@ -853,6 +921,7 @@ export default function TaskQuestionCatalog({
                   isSolvedFallback={solvedSet.has(q.id)}
                   topicBadge={isCelpip ? questionTopicMap[q.id]?.labelFa : undefined}
                   topicAccentClass={isCelpip ? questionTopicMap[q.id]?.accentClass : undefined}
+                  emailTone={isCelpipW1 ? resolveCelpipEmailTone(q) : undefined}
                   onLaunch={(idx, targetQ) => handleLaunch(idx, targetQ)}
                 />
               );

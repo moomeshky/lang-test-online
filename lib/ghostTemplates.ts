@@ -35,7 +35,7 @@ export const BUILTIN_GHOST_TEMPLATES: Record<string, Record<"standard" | "advanc
         exam: "celpip",
         taskId: "1",
         level: "standard",
-        title: "Standard Email Blueprint (CLB 7-8)",
+        title: "Standard Formal Email Blueprint (CLB 7-8)",
         templateText: `Dear Mr. Smith,
 
 I am writing this email to bring to your attention a problem regarding our apartment maintenance. Over the past week, the heating system in unit 402 has not been working properly, causing uncomfortable temperatures.
@@ -55,7 +55,7 @@ Alex Taylor`,
         exam: "celpip",
         taskId: "1",
         level: "standard",
-        title: "Standard Workplace Request (CLB 7-8)",
+        title: "Standard Formal Workplace Request (CLB 7-8)",
         templateText: `Dear Ms. Davis,
 
 I am writing to formally request approval to adjust my working hours for the upcoming fall semester. As part of my professional development, I have enrolled in an evening project management certification course.
@@ -70,6 +70,26 @@ Best regards,
 Jordan Lee`,
         wordCount: 121,
       },
+      {
+        id: "celpip_w1_std_informal_1",
+        exam: "celpip",
+        taskId: "1",
+        level: "standard",
+        title: "Standard Informal Email Blueprint (CLB 7-8)",
+        templateText: `Hi Alex,
+
+I hope things are going well with you! I'm writing because I heard you're still looking for a great weekend getaway for your family gathering, and I thought of a spot you'd really love.
+
+Have you ever checked out Pinewood Lake Cabins? My family stayed there last summer, and it honestly exceeded all our expectations. We spent most of our mornings kayaking across the calm water and our evenings grilling around the fire pit while the kids played board games on the porch.
+
+There is something for every age group there—from easy forest walking trails for your parents to a safe sandy beach for the little ones. The cabins also come with full kitchens, which makes cooking big group meals super easy and relaxing.
+
+Let me know if you'd like me to send you the booking link or share a few photos from our trip!
+
+Take care,
+Sam`,
+        wordCount: 154,
+      },
     ],
     advanced: [
       {
@@ -77,7 +97,7 @@ Jordan Lee`,
         exam: "celpip",
         taskId: "1",
         level: "advanced",
-        title: "Official Band 9+ Exemplary Email (CLB 9-10)",
+        title: "Official Band 9+ Formal Email (CLB 9-10)",
         templateText: `Dear Property Management Team,
 
 I am writing to register an urgent complaint regarding the persistent failure of our central heating infrastructure in building 45 Maple Avenue. Despite previous verbal assurances from the on-site superintendent, the ambient temperature in unit 1204 has repeatedly dropped below acceptable municipal standards over the preceding fortnight.
@@ -97,7 +117,7 @@ Marcus Vance`,
         exam: "celpip",
         taskId: "1",
         level: "advanced",
-        title: "Official Band 9+ Workplace Dilemma (CLB 9-10)",
+        title: "Official Band 9+ Formal Workplace Dilemma (CLB 9-10)",
         templateText: `Dear Ms. Henderson,
 
 I am writing to formally propose an operational update to our current hybrid work policy. Following extensive consultations with senior team members across product development, it has become evident that our current fixed three-day in-office requirement is inadvertently impeding productivity and employee retention.
@@ -111,6 +131,26 @@ Thank you for your receptive leadership and continuous support of team wellness.
 Warm regards,
 Elena Rostova`,
         wordCount: 151,
+      },
+      {
+        id: "celpip_w1_adv_informal_1",
+        exam: "celpip",
+        taskId: "1",
+        level: "advanced",
+        title: "Official Band 9+ Informal Email (CLB 9-10)",
+        templateText: `Hey Jordan,
+
+Hope you're having a fantastic week so far! I wanted to reach out right away after hearing the exciting news about your university scholarship offer—congratulations, that is truly well deserved.
+
+Honestly, I completely understand why taking on a student loan feels daunting right now, especially with the cost of living climbing. However, having watched several close friends wrestle with that exact dilemma, I'm convinced that earning an accredited degree opens far more doors over the long haul. It doesn't just bump up your starting salary; it gives you specialized skills and a professional network you simply can't replicate in an entry-level job.
+
+Think of a modest student loan as an investment in your future rather than a burden. Since government-backed loans usually keep interest low until after graduation, pairing this generous scholarship with part-time summer work will keep your debt surprisingly manageable.
+
+Feel free to give me a call tonight if you'd like to talk it through over coffee!
+
+Warmly,
+Taylor`,
+        wordCount: 171,
       },
     ],
   },

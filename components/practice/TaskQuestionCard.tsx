@@ -15,6 +15,7 @@ export interface TaskQuestionCardProps {
   exam?: string;
   topicBadge?: string;
   topicAccentClass?: string;
+  emailTone?: "formal" | "informal";
   className?: string;
 }
 
@@ -35,6 +36,7 @@ export default function TaskQuestionCard({
   exam,
   topicBadge,
   topicAccentClass,
+  emailTone,
   className = "",
 }: TaskQuestionCardProps) {
   const isPte =
@@ -168,6 +170,19 @@ export default function TaskQuestionCard({
         >
           {diffLabelEn}
         </span>
+
+        {emailTone && (
+          <span
+            dir="rtl"
+            className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${
+              emailTone === "informal"
+                ? "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/40 dark:text-fuchsia-300 dark:border-fuchsia-800"
+                : "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800"
+            }`}
+          >
+            {emailTone === "informal" ? "💬 غیررسمی (Informal)" : "🏛️ رسمی (Formal)"}
+          </span>
+        )}
 
         {topicBadge && (
           <span

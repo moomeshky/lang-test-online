@@ -16,6 +16,7 @@ import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { getWritingSpec } from "@/lib/scoring/officialWritingSpecs";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
+import { resolveCelpipEmailTone } from "@/lib/celpipTopicCategories";
 import {
     loadQuestionsByTask,
     findTask,
@@ -26,9 +27,9 @@ import {
 const CELPIP_WRITING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
         title: "Writing an Email",
-        faTitle: "نگارش ایمیل رسمی / نیمه‌رسمی",
+        faTitle: "نگارش ایمیل (رسمی و غیررسمی)",
         duration: "27 mins • 150–200 words",
-        desc: "Write an email to an organization, manager, or service provider covering all bullet points clearly.",
+        desc: "Write a formal or informal email to an organization, manager, friend, or family member covering all bullet points clearly.",
     },
     "2": {
         title: "Responding to Survey Questions",
@@ -168,6 +169,8 @@ function CelpipWritingContent() {
     const faTranslation = currentQ?.content?.fa_translation || "";
     const keyPoints = currentQ?.content?.key_points || [];
     const sampleAnswer = currentQ?.content?.sample_answer || "";
+    const emailTone = !isSurvey && currentQ ? resolveCelpipEmailTone(currentQ) : null;
+    const emailRecipient = currentQ?.content?.email_recipient || "";
 
     // Dynamically extract Option A & Option B from topicText for Task 2 Survey
     const optAMatch = topicText.match(/Option\s*A\s*[:\-–]\s*([^\n]+)/i);
@@ -231,7 +234,10 @@ function CelpipWritingContent() {
                     exam: "celpip",
                     question_id: currentQ?.id ? String(currentQ.id) : undefined,
                     task_id: rawTaskId,
-                    task_type: `CELPIP Writing Task ${taskNum}: ${taskMeta.title}`,
+                    task_type:
+                        !isSurvey && emailTone
+                            ? `CELPIP Writing Task 1: Writing a ${emailTone === "informal" ? "Informal" : "Formal"} Email`
+                            : `CELPIP Writing Task ${taskNum}: ${taskMeta.title}`,
                     prompt_text: effectivePromptText,
                     user_response: text,
                     user_id: userId,
@@ -364,13 +370,35 @@ function CelpipWritingContent() {
                 {/* ستون چپ: صورت سوال و گزینه‌ها */}
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
                     <div className="space-y-4">
-                        <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
-                            <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
-                                Writing Task {taskNum} of 2
-                            </span>
-                            <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                                {currentQ?.task_title || taskMeta.title}
-                            </h2>
+                        <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
+                                    Writing Task {taskNum} of 2
+                                </span>
+                                <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
+                                    {currentQ?.task_title || taskMeta.title}
+                                </h2>
+                            </div>
+                            {!isSurvey && !isSimulation && emailTone && (
+                                <div dir="rtl" className="flex flex-wrap items-center gap-1.5">
+                                    <span
+                                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
+                                            emailTone === "informal"
+                                                ? "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/40 dark:text-fuchsia-300 dark:border-fuchsia-800"
+                                                : "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800"
+                                        }`}
+                                    >
+                                        {emailTone === "informal"
+                                            ? "💬 ایمیل غیررسمی (Informal Email)"
+                                            : "🏛️ ایمیل رسمی (Formal Email)"}
+                                    </span>
+                                    {emailRecipient && (
+                                        <span className="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                            مخاطب: {emailRecipient}
+                                        </span>
+                                    )}
+                                </div>
+                            )}
                         </div>
 
                         <div className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
@@ -380,9 +408,11 @@ function CelpipWritingContent() {
                             {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
                             {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
                                 <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
-                                    <p className="font-semibold text-slate-900 dark:text-white mb-1.5 text-xs">
-                                        In about 150–200 words, write an email. Your email should do the following things:
-                                    </p>
+                                    {!/:\s*$/.test(topicText.trim()) && (
+                                        <p className="font-semibold text-slate-900 dark:text-white mb-1.5 text-xs">
+                                            In about 150–200 words, write an email. Your email should do the following things:
+                                        </p>
+                                    )}
                                     <ul className="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-slate-300">
                                         {emailBullets.map((b, idx) => (
                                             <li key={idx}>{b}</li>
@@ -447,6 +477,37 @@ function CelpipWritingContent() {
                                 </button>
                                 {showPracticeHelper && (
                                     <div className="p-3.5 border-t border-emerald-200 dark:border-emerald-800/60 space-y-3 text-xs">
+                                        {!isSurvey && emailTone && (
+                                            <div
+                                                className={`p-3 rounded-lg border ${
+                                                    emailTone === "informal"
+                                                        ? "bg-fuchsia-50/70 dark:bg-fuchsia-950/30 border-fuchsia-200 dark:border-fuchsia-800"
+                                                        : "bg-sky-50/70 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800"
+                                                }`}
+                                            >
+                                                <div className="font-bold text-slate-900 dark:text-white mb-1.5">
+                                                    {emailTone === "informal"
+                                                        ? "🎭 راهنمای لحن و ساختار این ایمیل: غیررسمی (Informal)"
+                                                        : "🎭 راهنمای لحن و ساختار این ایمیل: رسمی (Formal)"}
+                                                </div>
+                                                <ul className="list-disc pr-4 space-y-1 text-slate-700 dark:text-slate-300 text-[11px]">
+                                                    {emailTone === "informal" ? (
+                                                        <>
+                                                            <li><strong>شروع (Greeting):</strong> صمیمی و مستقیم با نام کوچک مخاطب مثل <span dir="ltr" className="font-mono">Hi Alex,</span> یا <span dir="ltr" className="font-mono">Dear Grandma & Grandpa,</span></li>
+                                                            <li><strong>لحن (Tone):</strong> دوستانه، گرم و محاوره‌ایِ محترمانه؛ استفاده از شکل‌های کوتاه (Contractions مثل <span dir="ltr" className="font-mono">I&apos;m, you&apos;ll</span>) کاملاً طبیعی است.</li>
+                                                            <li><strong>پایان‌بندی (Sign-off):</strong> صمیمی مثل <span dir="ltr" className="font-mono">Best, / Take care, / Warmly,</span> همراه با نام کوچک شما.</li>
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <li><strong>شروع (Greeting):</strong> رسمی و حرفه‌ای مثل <span dir="ltr" className="font-mono">Dear Manager, / Dear Sir or Madam, / To Whom It May Concern,</span></li>
+                                                            <li><strong>لحن (Tone):</strong> مؤدبانه، واضح و حرفه‌ای؛ بدون اختصارات خودمانی (<span dir="ltr" className="font-mono">I am writing to...</span> به‌جای <span dir="ltr" className="font-mono">I&apos;m...</span>) و با جملات ساختارمند.</li>
+                                                            <li><strong>پایان‌بندی (Sign-off):</strong> رسمی مثل <span dir="ltr" className="font-mono">Sincerely, / Best regards,</span> همراه با نام کامل شما.</li>
+                                                        </>
+                                                    )}
+                                                </ul>
+                                            </div>
+                                        )}
+
                                         {faTranslation && (
                                             <div className="bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-800">
                                                 <div className="font-bold text-emerald-700 dark:text-emerald-400 mb-1">🇮🇷 ترجمه فارسی صورت سوال:</div>

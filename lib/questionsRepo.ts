@@ -127,6 +127,8 @@ export interface QuestionContent {
   chart_data?: PteDescribeImageChartData;
   reorder_items?: string[]; // paragraphs in the CORRECT order
   email_bullets?: string[];
+  email_tone?: "formal" | "informal";
+  email_recipient?: string;
   mcq_items?: McqItem[]; // multi-question reading/listening sets
   compare_options?: CompareOptionCard[];
   compare_counter_option?: CompareOptionCard;

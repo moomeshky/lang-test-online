@@ -558,20 +558,64 @@ export const CELPIP_TASK_CATEGORIES: Record<string, CelpipTopicCategory[]> = {
 
   celpip_w1: [
     {
-      id: "housing_neighborhood",
-      labelFa: "مسکن، آپارتمان و همسایگی",
-      labelEn: "Housing & Neighborhood",
-      emoji: "🏠",
-      accentClass: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800",
-      keywords: [/\b(apartment|landlord|repair|rented|housing|neighbour)\b/i],
+      id: "family_social",
+      labelFa: "خانواده، همسایگی و روابط فردی",
+      labelEn: "Family, Neighbours & Personal",
+      emoji: "🤝",
+      accentClass: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800",
+      keywords: [
+        /\b(grandparents|cousin|uncle|sister|neighbour|neighbor|driveway|co-worker|book|recommend|graduating student|son's struggles|hospital meals)\b/i,
+      ],
     },
     {
-      id: "city_community",
-      labelFa: "شهر، حمل‌ونقل و خدمات عمومی",
-      labelEn: "City, Transit & Public Services",
-      emoji: "🚌",
+      id: "shopping_dining",
+      labelFa: "خرید، فروشگاه، رستوران و هتل",
+      labelEn: "Shopping, Dining & Hospitality",
+      emoji: "🛍️",
+      accentClass: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800",
+      keywords: [
+        /\b(restaurant|coffee shop|hotel|store|mall|supermarket|garden centre|glasses|eyeglasses|hair dryer|tea cups|used car|refund|defective|online product|advertised sale|customer care)\b/i,
+      ],
+    },
+    {
+      id: "work_business",
+      labelFa: "کار، محیط اداری و کسب‌وکار",
+      labelEn: "Work, Office & Business",
+      emoji: "💼",
+      accentClass: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800",
+      keywords: [
+        /\b(manager|human resources|cafeteria|conference hall|team-building|reception desk|company|business cards|magazine|coat style|feedback survey|employees)\b/i,
+      ],
+    },
+    {
+      id: "housing_utilities",
+      labelFa: "مسکن، اجاره و خدمات شهری/اینترنت",
+      labelEn: "Housing, Rent & Utilities",
+      emoji: "🏠",
+      accentClass: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800",
+      keywords: [
+        /\b(apartment|landlord|real estate|renting a room|housing|repair|building maintenance|internet|telephone bill|bus|suitcase|transit)\b/i,
+      ],
+    },
+    {
+      id: "community_civic",
+      labelFa: "جامعه، شهرداری، پلیس و رویدادها",
+      labelEn: "Civic, Police & Community Events",
+      emoji: "🏛️",
       accentClass: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800",
-      keywords: [/\b(bus|transit|commuter|service|municipal|customer)\b/i],
+      keywords: [
+        /\b(city council|local government|police|car accident|restaurant fight|jazz festival|picnic|potluck|pigeons|local newspaper|tv show|construction|fallen tree|noisy teenagers gathering)\b/i,
+      ],
+    },
+    {
+      id: "education_finance",
+      labelFa: "تحصیل، کتابخانه و امور بانکی",
+      labelEn: "Education, Library & Banking",
+      emoji: "🎓",
+      accentClass: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800",
+      keywords: [
+        /\b(bank|loan|credit card|library|librarian|professor|teacher|college|tuition award|reference letter|class culture|elementary school)\b/i,
+      ],
     },
   ],
 
@@ -618,6 +662,23 @@ export const CELPIP_TASK_CATEGORIES: Record<string, CelpipTopicCategory[]> = {
     },
   ],
 };
+
+export function resolveCelpipEmailTone(
+  question: ExamQuestion
+): "formal" | "informal" {
+  const tagged = question.content?.email_tone;
+  if (tagged === "formal" || tagged === "informal") return tagged;
+
+  const combined = `${question.title || ""} ${question.content?.prompt_text || ""}`;
+  if (
+    /\b(write\s+(?:an\s+email\s+)?to\s+(?:a\s+|your\s+)?(?:friend|co-worker|coworker|colleague|neighbour|neighbor|classmate|cousin|uncle|aunt|grandparents|parents|brother|sister|roommate|this\s+student)|write\s+(?:him|her|them)\s+an\s+email)\b/i.test(
+      combined
+    )
+  ) {
+    return "informal";
+  }
+  return "formal";
+}
 
 export function getCelpipCategoriesForTask(
   skill: string,

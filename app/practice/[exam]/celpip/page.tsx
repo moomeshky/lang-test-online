@@ -152,12 +152,12 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
             {
                 id: "w1",
                 title: "Writing an Email",
-                faTitle: "نگارش ایمیل رسمی / کاری",
+                faTitle: "نگارش ایمیل (رسمی و غیررسمی)",
                 badge: "Task 1 of 2",
                 faBadge: "تسک ۱ از ۲",
                 duration: "27 min • 150–200 words",
-                description: "Draft a formal or semi-formal email addressing a landlord, manager, or civic official.",
-                faDesc: "نگارش ایمیل رسمی در پاسخ به ۳ پرسش مشخص (تعداد کلمات ایده‌آل: ۱۵۰ الی ۲۰۰ کلمه).",
+                description: "Write a formal or informal email addressing a manager, organization, friend, or family member.",
+                faDesc: "نگارش ایمیل رسمی یا غیررسمی در پاسخ به ۳ خواسته مشخص با لحن متناسب با مخاطب (۱۵۰ تا ۲۰۰ کلمه).",
                 href: "/practice/celpip/writing/1",
             },
             {
