@@ -50,7 +50,9 @@ export default function RootLayout({
           <div className="flex-1 flex flex-col">
             <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
           </div>
-          <SiteFooter />
+          <Suspense fallback={null}>
+            <SiteFooter />
+          </Suspense>
         </PlatformProvider>
       </body>
     </html>

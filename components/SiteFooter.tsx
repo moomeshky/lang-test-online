@@ -131,7 +131,7 @@ export default function SiteFooter() {
         {/* Bottom Copyright & Disclaimer Bar */}
         <div className="mt-8 pt-6 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-text-muted">
           <p>
-            © {new Date().getFullYear()} <span className="font-en font-bold text-text-main">LinguaPrep AI</span> — تمامی حقوق محفوظ است.
+            © 2026 <span className="font-en font-bold text-text-main">LinguaPrep AI</span> — تمامی حقوق محفوظ است.
           </p>
           <p className="text-center sm:text-end opacity-80">
             طراحی‌شده برای آمادگی استاندارد آزمون‌های زبان کانادا (IRCC)
