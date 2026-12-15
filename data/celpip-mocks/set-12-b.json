@@ -2,7 +2,7 @@
   "slug": "set-12-b",
   "set_number": 12,
   "variant": "B",
-  "title": "CELPIP Mock — Set 12 • Test B",
+  "title": "CELPIP Mock Test 24",
   "source_title": "CELPIP Golden — Set 12 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1238,5 +1238,6 @@
       "prompt_text": "You are at a mall and you see a store that you think your sister, Katherine, might like. Call Katherine and describe in detail what the store looks like. Ask her if she would like to go there.",
       "image_url": "https://www.celpiphub.com/storage/pack/12/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 24
 }

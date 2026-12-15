@@ -2,7 +2,7 @@
   "slug": "set-13-a",
   "set_number": 13,
   "variant": "A",
-  "title": "CELPIP Mock — Set 13 • Test A",
+  "title": "CELPIP Mock Test 25",
   "source_title": "CELPIP Golden — Set 13 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -1240,5 +1240,6 @@
       "prompt_text": "Your friend, Kathy, is moving to Canada with her family and has asked you to help her find a place to live. You see an interesting house that she and her family might like to live in. Call Kathy and describe in detail what the house looks like, and ask her if she’d like to live in the house.",
       "image_url": "https://www.celpiphub.com/storage/pack/13/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 25
 }

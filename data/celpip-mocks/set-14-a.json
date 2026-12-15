@@ -2,7 +2,7 @@
   "slug": "set-14-a",
   "set_number": 14,
   "variant": "A",
-  "title": "CELPIP Mock — Set 14 • Test A",
+  "title": "CELPIP Mock Test 27",
   "source_title": "CELPIP Golden — Set 14 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -1233,5 +1233,6 @@
       "prompt_text": "You are at a shoe store and you see a pair of interesting shoes that your sister, Josie, might like. Call Josie and describe in detail what the shoes look like. Ask her if she would like to buy them.",
       "image_url": "https://www.celpiphub.com/storage/pack/14/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 27
 }

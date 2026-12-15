@@ -2,7 +2,7 @@
   "slug": "set-02-b",
   "set_number": 2,
   "variant": "B",
-  "title": "CELPIP Mock — Set 2 • Test B",
+  "title": "CELPIP Mock Test 4",
   "source_title": "CELPIP Golden — Set 2 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1218,5 +1218,6 @@
       "prompt_text": "You are walking in the fashion district when you see a lady wearing unusual shoes. Your friend Katherine knows a lot about shoes Call her, describe what you see, and ask her if she knows where you could buy them.",
       "image_url": "https://www.celpiphub.com/storage/pack/2/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 4
 }

@@ -2,7 +2,7 @@
   "slug": "set-07-a",
   "set_number": 7,
   "variant": "A",
-  "title": "CELPIP Mock — Set 7 • Test A",
+  "title": "CELPIP Mock Test 13",
   "source_title": "CELPIP Golden — Set 7 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -1244,5 +1244,6 @@
       "prompt_text": "You work at the Lost and Found desk. A passenger called in asking about a lost blue sweater. You have three similar blue sweaters. Describe the differences in detail and help the passenger identify which one is his.",
       "image_url": "https://www.celpiphub.com/storage/pack/7/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 13
 }

@@ -2,7 +2,7 @@
   "slug": "set-05-b",
   "set_number": 5,
   "variant": "B",
-  "title": "CELPIP Mock — Set 5 • Test B",
+  "title": "CELPIP Mock Test 10",
   "source_title": "CELPIP Golden — Set 5 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1245,5 +1245,6 @@
       "prompt_text": "Some teenagers in your neighbour’s backyard are doing something a little strange. You decide to call your friend and tell her about what you are seeing. Explain in detail what you think the teenagers are doing and why it’s strange.",
       "image_url": "https://www.celpiphub.com/storage/pack/5/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 10
 }

@@ -2,7 +2,7 @@
   "slug": "set-04-b",
   "set_number": 4,
   "variant": "B",
-  "title": "CELPIP Mock — Set 4 • Test B",
+  "title": "CELPIP Mock Test 8",
   "source_title": "CELPIP Golden — Set 4 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1197,5 +1197,6 @@
       "prompt_text": "You ordered a couch from an online furniture store, but when it was delivered, you found problems with it. You decide to call the furniture store. Describe in detail what the problems are, and how you would like to resolve the situation.",
       "image_url": "https://www.celpiphub.com/storage/pack/4/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 8
 }

@@ -2,7 +2,7 @@
   "slug": "set-09-b",
   "set_number": 9,
   "variant": "B",
-  "title": "CELPIP Mock — Set 9 • Test B",
+  "title": "CELPIP Mock Test 18",
   "source_title": "CELPIP Golden — Set 9 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -745,6 +745,114 @@
       ]
     },
     {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "Subject: College Admission Process\nTo: Stacy Miller\nFrom: Amelia Parker Hello Stacy, How are you? I’m super excited because, finally, the best time of the year is here! It’s time for Summer Camp! I just got the schedule from the club and the activities are so interesting. I’m really looking forward to the [[BLANK:1]] that will be organized both on Tuesday and Thursday. It’ll be my chance to exhibit my hidden acting talent. Aren’t you excited about who the [[BLANK:2]] would be on Thursday? I hope it’s some famous actor, dancer or performer. You know about my love for acting and performing on stage. It would be amazing to hear about the experiences of showbiz from the horse’s mouth! I am also really interested in learning something new from the [[BLANK:3]] . I wonder why they have scheduled only one session of that. We could have benefited a lot by learning a few skills.And, the good news is that they have loads of activities centred on arts and crafts. We will either be doing Crafts or Paper Crafting on all the days, except [[BLANK:4]] . You’ll love it! What seems to be the cherry on the cake is the [[BLANK:5]] which would wrap the week long event full of fun, frolic, learning and adventure! I can’t wait for the Summer Camp to start. Love, Amelia",
+      "image_url": "https://www.celpiphub.com/storage/packTcy/5/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "Skit Class",
+            "Dance Class",
+            "Paper Crafting Class",
+            "Confidence Class"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "Sports Instructor",
+            "Special Guest",
+            "Activity Host",
+            "Party Planner"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "Leadership Activity",
+            "Team Activity",
+            "Scavenger Hunt",
+            "Crafts Class"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "Monday",
+            "Thursday",
+            "Friday",
+            "Tuesday"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "party",
+            "camp show",
+            "free time",
+            "aerobics"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Stacy and Amelia are",
+          "options": [
+            "friends.",
+            "business partners.",
+            "strangers.",
+            "parents."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Amelia seems to be",
+          "options": [
+            "thrilled.",
+            "skeptical.",
+            "frantic.",
+            "restless."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Stacy seems to be",
+          "options": [
+            "most interested in dance.",
+            "keen to learn leadership skills.",
+            "interested in crafts.",
+            "excited to meet the special guest."
+          ],
+          "correct_index": 2
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: College Admission Process To: Stacy Miller From: Amelia Parker Hello Stacy, How are you? I’m super excited because, finally, the best time of the year is here! It’s time for Summer Camp! I just got the schedule from the club and the activities are so interesting. I’m really looking forward to the [1 _____] that will be organized both on Tuesday and Thursday. It’ll be my chance to exhibit my hidden acting talent. Aren’t you excited about who the [2 _____] would be on Thursday? I hope it’s some famous actor, dancer or performer. You know about my love for acting and performing on stage. It would be amazing to hear about the experiences of showbiz from the horse’s mouth! I am also really interested in learning something new from the [3 _____] . I wonder why they have scheduled only one session of that. We could have benefited a lot by learning a few skills.And, the good news is that they have loads of activities centred on arts and crafts. We will either be doing Crafts or Paper Crafting on all the days, except [4 _____] . You’ll love it! What seems to be the cherry on the cake is the [5 _____] which would wrap the week long event full of fun, frolic, learning and adventure! I can’t wait for the Summer Camp to start. Love, Amelia"
+    },
+    {
       "part_number": 3,
       "section": "celpip_r_part3",
       "title": "Part 3: Reading for Information",
@@ -1142,5 +1250,6 @@
       "prompt_text": "You are at a circus with your friend, John, but the two of you got separated. You look around for a place where John can meet you and you find an interesting tree. Call John and describe in detail what the tree looks like, and ask John to meet you here.",
       "image_url": "https://www.celpiphub.com/storage/pack/9/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 18
 }

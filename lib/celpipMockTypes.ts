@@ -92,6 +92,7 @@ export interface CelpipMockTest {
 
 export interface CelpipMockSummary {
   slug: string;
+  mock_number?: number;
   set_number: number;
   variant: "A" | "B";
   title: string;

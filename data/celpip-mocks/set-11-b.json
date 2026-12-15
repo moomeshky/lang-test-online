@@ -2,7 +2,7 @@
   "slug": "set-11-b",
   "set_number": 11,
   "variant": "B",
-  "title": "CELPIP Mock — Set 11 • Test B",
+  "title": "CELPIP Mock Test 22",
   "source_title": "CELPIP Golden — Set 11 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1251,5 +1251,6 @@
       "prompt_text": "You just bought a designer phone from a company online. When it’s delivered, you see some problems. Call the customer service department of the phone company and describe in detail what the problems are. Ask if they can deliver a new phone to you, or refund your money if you prefer.",
       "image_url": "https://www.celpiphub.com/storage/pack/11/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 22
 }

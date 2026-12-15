@@ -2,7 +2,7 @@
   "slug": "set-02-a",
   "set_number": 2,
   "variant": "A",
-  "title": "CELPIP Mock — Set 2 • Test A",
+  "title": "CELPIP Mock Test 3",
   "source_title": "CELPIP Golden — Set 2 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -1235,5 +1235,6 @@
       "prompt_text": "While driving, you see a car that you think is unsafe. You call 911 (you have a hands-free phone), and the police answer your call. Now describe in detail what you see, and explain why you think it is unsafe.",
       "image_url": "https://www.celpiphub.com/storage/pack/2/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 3
 }

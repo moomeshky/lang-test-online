@@ -2,7 +2,7 @@
   "slug": "set-04-a",
   "set_number": 4,
   "variant": "A",
-  "title": "CELPIP Mock — Set 4 • Test A",
+  "title": "CELPIP Mock Test 7",
   "source_title": "CELPIP Golden — Set 4 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -1240,5 +1240,6 @@
       "prompt_text": "You want to purchase this rug, but the store won’t let you take a photo. Call a family member. Provide a full and clear description of the rug you wish to buy, and ask your family member if you can buy the rug.",
       "image_url": "https://www.celpiphub.com/storage/pack/4/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 7
 }

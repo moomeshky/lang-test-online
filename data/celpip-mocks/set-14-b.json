@@ -2,7 +2,7 @@
   "slug": "set-14-b",
   "set_number": 14,
   "variant": "B",
-  "title": "CELPIP Mock — Set 14 • Test B",
+  "title": "CELPIP Mock Test 28",
   "source_title": "CELPIP Golden — Set 14 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -743,6 +743,90 @@
       ]
     },
     {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "To: Jane Lynn\nFrom: Roger Lynn\nSubject: Questions about preparing coffee Hey Mom, How are you? I really miss you and dad. Life here is different and to keep up I have to be good at everything. Honestly, I really had no idea that [[BLANK:1]] would be such a hard task for me until I had to do it on my own. Thank you for the amazing coffee making method that you sent me last weekend. It was really helpful and I did try making it yesterday. You would be surprised that I did manage to get the [[BLANK:2]] perfect as you do despite using an electric grinder. I was following each of the instructions but I only realized it later that I had skipped the part of [[BLANK:3]] as done in espresso. However, the rim was clean and I managed to make coffee _____ . But mom, you forgot that I don’t have a stove here. I had to seek the help of the internet to know",
+      "image_url": "https://www.celpiphub.com/storage/packTcy/10/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "living here",
+            "making coffee",
+            "finding coffee",
+            "learning things"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "the brew",
+            "the water measurement",
+            "the grind size",
+            "the chamber pressure"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "not packing the grounds",
+            "using ground coffee",
+            "not using a filter-funnel",
+            "brewing coffee at the right temperature"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "the exact pressure the exact timings and pressure the exact timings the exact timings and heat",
+          "options": [
+            "helpful.",
+            "irrational.",
+            "irritated.",
+            "confused."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "What should Jane write in her reply?",
+          "options": [
+            "Her disappointment in her son",
+            "An appreciation note for her son",
+            "A new recipe to make coffee",
+            "Her plans to visit her son"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The coffee raises in the",
+          "options": [
+            "funnel.",
+            "boiler chamber.",
+            "collector chamber.",
+            "top chamber."
+          ],
+          "correct_index": 2
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "To: Jane Lynn From: Roger Lynn Subject: Questions about preparing coffee Hey Mom, How are you? I really miss you and dad. Life here is different and to keep up I have to be good at everything. Honestly, I really had no idea that [1 _____] would be such a hard task for me until I had to do it on my own. Thank you for the amazing coffee making method that you sent me last weekend. It was really helpful and I did try making it yesterday. You would be surprised that I did manage to get the [2 _____] perfect as you do despite using an electric grinder. I was following each of the instructions but I only realized it later that I had skipped the part of [3 _____] as done in espresso. However, the rim was clean and I managed to make coffee _____ . But mom, you forgot that I don’t have a stove here. I had to seek the help of the internet to know"
+    },
+    {
       "part_number": 3,
       "section": "celpip_r_part3",
       "title": "Part 3: Reading for Information",
@@ -1130,5 +1214,6 @@
       "prompt_text": "You are at a park and you see an interesting sight. Call your friend Liz and describe what you see. Ask her if she would like to meet you at the park.",
       "image_url": "https://www.celpiphub.com/storage/pack/14/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 28
 }

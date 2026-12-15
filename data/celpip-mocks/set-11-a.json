@@ -2,7 +2,7 @@
   "slug": "set-11-a",
   "set_number": 11,
   "variant": "A",
-  "title": "CELPIP Mock — Set 11 • Test A",
+  "title": "CELPIP Mock Test 21",
   "source_title": "CELPIP Golden — Set 11 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -743,6 +743,114 @@
       ]
     },
     {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "Subject: Electric Cars\nFrom: Jackson Grey\nTo: Harry Lin\nHi Harry, I’m quite excited about the idea of buying an electric car. I think it’s a great way to contribute towards pollution-free surroundings. I was searching for options online and I think four of them are really worth considering. Firstly, the 2014 Tesla Model S is a long-range battery electric vehicle that uses a single charge to cover around 265 miles. In addition, it takes [[BLANK:1]] compared to other options. However, the 2014 Nissan Leaf is not that costly, though [[BLANK:2]] . I must tell you that it’s not suitable for a long journey, which makes it an inappropriate deal. The next two alternatives have the facility of running on fuel as well. In this league, the 2014 Chevrolet Volt is a popular choice among hybrid options. Interestingly, 3.. it produces no emission it is the most environment-friendly it incurs no maintenance cost it has the highest speed as long as it is run on battery though the range is mere 38 miles. However, an internal engine ensures 4.. smooth functioning of its system that less maintenance cost is incurred that the battery is used efficiently the recharging and extending of the range . The final option is the 2014 Toyota Plug-in Prius that runs for just 6 miles on battery but it has a considerable range of covering 540 miles if run otherwise. Although the all-electric range of this car is quite smaller than the average daily US driving distance, it can be easily 5.. charged from an electric grid bought in monthly installments learnt by the new drivers used for longer journeys Anyway, let me know what you prefer and what will suit our requirements the best. Speak to you soon, Jackson",
+      "image_url": "https://www.celpiphub.com/storage/packTcy/6/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "more time for recharging",
+            "much less cost of maintenance",
+            "much less time to get charged again",
+            "hardly any time to get recharged"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it has a higher maintenance cost",
+            "it has a relatively small-sized battery",
+            "it has more additional costs to meet",
+            "it is more difficult to control"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it produces no emission",
+            "it is the most environment-friendly",
+            "it incurs no maintenance cost",
+            "it has the highest speed"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "smooth functioning of its system",
+            "that less maintenance cost is incurred",
+            "that the battery is used efficiently",
+            "the recharging and extending of the range"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "charged from an electric grid",
+            "bought in monthly installments",
+            "learnt by the new drivers",
+            "used for longer journeys"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Jackson wants to buy electric cars because he supports 6.",
+          "options": [
+            "pollution-free environment.",
+            "efficient use of fuel.",
+            "driving hybrid cars.",
+            "spending less on buying cars."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The option termed as unsuitable by Jackson is 7.",
+          "options": [
+            "2014 Tesla Model S.",
+            "2014 Chevrolet Volt.",
+            "2014 Nissan Leaf.",
+            "2014 Toyota plug-in Prius."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Jackson appears to be 8.",
+          "options": [
+            "helpful.",
+            "miser.",
+            "adventurous.",
+            "considerate."
+          ],
+          "correct_index": 3
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Electric Cars From: Jackson Grey To: Harry Lin Hi Harry, I’m quite excited about the idea of buying an electric car. I think it’s a great way to contribute towards pollution-free surroundings. I was searching for options online and I think four of them are really worth considering. Firstly, the 2014 Tesla Model S is a long-range battery electric vehicle that uses a single charge to cover around 265 miles. In addition, it takes [1 _____] compared to other options. However, the 2014 Nissan Leaf is not that costly, though [2 _____] . I must tell you that it’s not suitable for a long journey, which makes it an inappropriate deal. The next two alternatives have the facility of running on fuel as well. In this league, the 2014 Chevrolet Volt is a popular choice among hybrid options. Interestingly, 3.. it produces no emission it is the most environment-friendly it incurs no maintenance cost it has the highest speed as long as it is run on battery though the range is mere 38 miles. However, an internal engine ensures 4.. smooth functioning of its system that less maintenance cost is incurred that the battery is used efficiently the recharging and extending of the range . The final option is the 2014 Toyota Plug-in Prius that runs for just 6 miles on battery but it has a considerable range of covering 540 miles if run otherwise. Although the all-electric range of this car is quite smaller than the average daily US driving distance, it can be easily 5.. charged from an electric grid bought in monthly installments learnt by the new drivers used for longer journeys Anyway, let me know what you prefer and what will suit our requirements the best. Speak to you soon, Jackson"
+    },
+    {
       "part_number": 3,
       "section": "celpip_r_part3",
       "title": "Part 3: Reading for Information",
@@ -1134,5 +1242,6 @@
       "prompt_text": "You are visiting your friend Mary at her house, and you really like her newly renovated kitchen shown in the picture. Your other friend, Saida, is currently looking for a new kitchen style for her house. Call Saida and describe in detail what Mary’s kitchen looks like, and ask Saida if she would like to use the same style.",
       "image_url": "https://www.celpiphub.com/storage/pack/11/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 21
 }

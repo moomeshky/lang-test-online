@@ -164,11 +164,17 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("popstate", syncThemeExam);
   }, [activeExam]);
 
-  // Bind data-exam and dark mode class to documentElement & body for global theme cascade
+  // Bind data-exam, data-mode, and dark mode class to documentElement & body for global theme cascade
   useEffect(() => {
     if (typeof document !== "undefined") {
+      const resolvedMode =
+        practiceMode === "simulator" || examMode === "simulation"
+          ? "simulator"
+          : "practice";
       document.documentElement.setAttribute("data-exam", currentExamSlug);
       document.body.setAttribute("data-exam", currentExamSlug);
+      document.documentElement.setAttribute("data-mode", resolvedMode);
+      document.body.setAttribute("data-mode", resolvedMode);
       if (isDarkMode) {
         document.documentElement.classList.add("dark");
         document.body.classList.add("dark");
@@ -177,7 +183,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         document.body.classList.remove("dark");
       }
     }
-  }, [currentExamSlug, isDarkMode]);
+  }, [currentExamSlug, isDarkMode, practiceMode, examMode]);
 
   const openAuthModal = useCallback((reason: AuthTriggerReason = "save_report") => {
     setAuthModalReason(reason);

@@ -2,7 +2,7 @@
   "slug": "set-01-a",
   "set_number": 1,
   "variant": "A",
-  "title": "CELPIP Mock — Set 1 • Test A",
+  "title": "CELPIP Mock Test 1",
   "source_title": "CELPIP Golden — Set 1 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -1237,5 +1237,6 @@
       "prompt_text": "You are in a furniture store and you see a table you would like to buy, but the store clerk won’t let you take a photo. Phone a member of your family. Provide a full and clear description of the table and ask if you can buy the table.",
       "image_url": "https://www.celpiphub.com/storage/pack/1/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 1
 }

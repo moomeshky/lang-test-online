@@ -418,7 +418,7 @@ function CelpipListeningContent() {
                         : "bg-emerald-950/90 text-emerald-100 border-emerald-800 shadow-sm"
                 }`}
             >
-                <div className="flex items-center gap-2.5 text-xs">
+                    <div className="flex items-center gap-2.5 text-xs">
                     <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
                     <div>
                         <span className="font-black text-white">
@@ -432,30 +432,6 @@ function CelpipListeningContent() {
                                 : "پخش نامحدود فایل صوتی با تنظیم سرعت (0.85x / 1x / 1.15x) • دکمه نمایش/مخفی کردن متن مکالمه در هر لحظه • امکان توقف تایمر و بررسی تکی سوالات"}
                         </p>
                     </div>
-                </div>
-                <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-700 self-end sm:self-auto shrink-0">
-                    <button
-                        type="button"
-                        onClick={() => switchMode("practice")}
-                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                            !isSimulation
-                                ? "bg-emerald-600 text-white shadow-xs"
-                                : "text-slate-300 hover:text-white"
-                        }`}
-                    >
-                        🌱 تمرین آزاد
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => switchMode("simulator")}
-                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                            isSimulation
-                                ? "bg-rose-600 text-white shadow-xs"
-                                : "text-slate-300 hover:text-white"
-                        }`}
-                    >
-                        🔒 شبیه‌ساز آزمون
-                    </button>
                 </div>
             </div>
 
@@ -521,7 +497,7 @@ function CelpipListeningContent() {
                 </div>
             </div>
 
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
+            <div dir="ltr" className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
                 {/* Left Column: Audio Player, Speakers & Transcript */}
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
                     <div className="space-y-4">

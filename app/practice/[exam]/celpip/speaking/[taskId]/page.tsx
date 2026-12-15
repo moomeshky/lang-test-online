@@ -658,30 +658,6 @@ function CelpipSpeakingContent() {
                         </p>
                     </div>
                 </div>
-                <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-700 self-end sm:self-auto shrink-0">
-                    <button
-                        type="button"
-                        onClick={() => switchMode("practice")}
-                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                            !isSimulation
-                                ? "bg-emerald-600 text-white shadow-xs"
-                                : "text-slate-300 hover:text-white"
-                        }`}
-                    >
-                        🌱 تمرین آزاد
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => switchMode("simulator")}
-                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                            isSimulation
-                                ? "bg-rose-600 text-white shadow-xs"
-                                : "text-slate-300 hover:text-white"
-                        }`}
-                    >
-                        🔒 شبیه‌ساز آزمون
-                    </button>
-                </div>
             </div>
 
             {/* Question Navigator Carousel with Back to List Button */}

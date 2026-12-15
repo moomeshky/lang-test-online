@@ -2,7 +2,7 @@
   "slug": "set-06-b",
   "set_number": 6,
   "variant": "B",
-  "title": "CELPIP Mock — Set 6 • Test B",
+  "title": "CELPIP Mock Test 12",
   "source_title": "CELPIP Golden — Set 6 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1242,5 +1242,6 @@
       "prompt_text": "You are shopping in a furniture store and see an interesting bed. You have a friend, Jerry, who likes unusual furniture. Call Jerry, describe in detail what the bed is like, and ask him if he would like to consider buying it for his home.",
       "image_url": "https://www.celpiphub.com/storage/pack/6/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 12
 }

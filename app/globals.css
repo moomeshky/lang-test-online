@@ -79,6 +79,33 @@
   --theme-surface: #2e1065;
 }
 
+/* تم رنگی پویا بر اساس حالت تمرین (سبز زمردی) در برابر شبیه‌ساز رسمی آزمون (قرمز زرشکی) */
+[data-mode="practice"],
+[data-mode="practice"] [data-exam] {
+  --theme-primary: #059669;
+  --theme-accent: #10b981;
+  --theme-surface: #ecfdf5;
+}
+.dark[data-mode="practice"],
+.dark [data-mode="practice"],
+.dark[data-mode="practice"] [data-exam],
+.dark [data-mode="practice"] [data-exam] {
+  --theme-surface: #022c22;
+}
+
+[data-mode="simulator"],
+[data-mode="simulator"] [data-exam] {
+  --theme-primary: #be123c;
+  --theme-accent: #f43f5e;
+  --theme-surface: #fff1f2;
+}
+.dark[data-mode="simulator"],
+.dark [data-mode="simulator"],
+.dark[data-mode="simulator"] [data-exam],
+.dark [data-mode="simulator"] [data-exam] {
+  --theme-surface: #4c0519;
+}
+
 /* تعریف توکن‌های رنگی و فونت‌ها در موتور Tailwind v4 */
 @theme inline {
   --color-background: var(--background);

@@ -18,6 +18,7 @@ import {
   isSkillKey,
   canonicalExamKey,
   loadAllQuestions,
+  fetchRemoteTaskCounts,
   deleteQuestion,
   examTypeFromKey,
   getSkillMeta,
@@ -52,11 +53,25 @@ function HubInner() {
   const [statusFilter, setStatusFilter] = useState<"all" | "solved" | "unsolved">("all");
   const [solvedSet, setSolvedSet] = useState<Set<string>>(new Set());
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [liveTaskCounts, setLiveTaskCounts] = useState<Record<string, number>>({});
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!valid || !normExam) return;
+    let alive = true;
+    fetchRemoteTaskCounts(normExam).then((counts) => {
+      if (alive && counts && Object.keys(counts).length > 0) {
+        setLiveTaskCounts(counts);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [valid, normExam]);
 
   useEffect(() => {
     setSolvedSet(getSolvedQuestionIds());
@@ -128,12 +143,18 @@ function HubInner() {
     const map: Record<string, number> = {};
     for (const t of tasks) {
       const codeNorm = normTaskCode(t.code);
-      map[t.code] = scoped.filter(
+      const localCount = scoped.filter(
         (q) => normTaskCode(q.task_code) === codeNorm
       ).length;
+      const remoteCount =
+        liveTaskCounts[t.code] ??
+        liveTaskCounts[t.code.toLowerCase()] ??
+        liveTaskCounts[codeNorm] ??
+        0;
+      map[t.code] = Math.max(localCount, remoteCount);
     }
     return map;
-  }, [tasks, scoped]);
+  }, [tasks, scoped, liveTaskCounts]);
 
   // Filtered by Active Task, Query, Prediction (PTE only), and Difficulty
   const list = useMemo(() => {

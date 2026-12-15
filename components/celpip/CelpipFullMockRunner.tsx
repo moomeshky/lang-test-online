@@ -806,7 +806,7 @@ export default function CelpipFullMockRunner({
         };
 
         return (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Left: Media */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
@@ -1219,7 +1219,7 @@ export default function CelpipFullMockRunner({
         const isPart3 = part.part_number === 3;
 
         return (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {/* Left: Reading Passage & Diagram */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 overflow-y-auto max-h-[82vh]">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
@@ -1382,7 +1382,7 @@ export default function CelpipFullMockRunner({
         const wc = val.trim() ? val.trim().split(/\s+/).filter(Boolean).length : 0;
 
         return (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
                 <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">

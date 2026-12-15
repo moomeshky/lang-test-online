@@ -317,6 +317,9 @@ export default function TopNav() {
   }
 
   const isRoot = pathname === "/";
+  const hasUniversalModeBar =
+    (pathname.startsWith("/practice") || pathname.startsWith("/pte")) &&
+    !pathname.includes("/mode-select");
   const pathExamKey = parseExamKeyFromPath(pathname);
   const examKey: ExamKey = pathExamKey ?? examKeyFromType(activeExam);
   const examHubBase = EXAM_ROOT_HUBS[examKey] ?? `/practice/${examKey}`;
@@ -347,6 +350,7 @@ export default function TopNav() {
   return (
     <header
       data-exam={activeBrand.dataExam}
+      data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
       className="sticky top-0 z-40 bg-card/90 backdrop-blur-md text-text-main border-b border-card-border shadow-2xs select-none w-full transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 min-h-16 flex flex-wrap items-center justify-between gap-2 sm:gap-3 py-1.5 sm:py-0">
@@ -561,7 +565,7 @@ export default function TopNav() {
                     ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
                     : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border-indigo-200 dark:border-indigo-800"
                 }`}
-                title="۲۸ آزمون کامل ماک CELPIP (۱۴ سری A و B)"
+                title="۲۸ آزمون کامل ماک CELPIP (شماره ۱ تا ۲۸)"
               >
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs">🎯</span>
@@ -585,7 +589,7 @@ export default function TopNav() {
 
         {/* ۳. چپ: تغییر حالت آزمون، پلنر، ادمین، پروفایل و دارک‌مود */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {!isRoot && (
+          {!isRoot && !hasUniversalModeBar && (
             <div
               className="hidden xl:inline-flex items-center bg-surface p-0.5 rounded-xl border border-card-border text-xs shrink-0"
               role="radiogroup"
@@ -868,7 +872,7 @@ export default function TopNav() {
                 <div className="flex items-center gap-2">
                   <span className="text-sm">🎯</span>
                   <span className="font-en font-bold text-xs">
-                    CELPIP Full Mock Exams (28 Sets A & B)
+                    CELPIP Full Mock Exams (Tests 1–28)
                   </span>
                 </div>
                 <span className="text-[11px] font-bold">آزمون ماک</span>

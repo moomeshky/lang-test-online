@@ -2,7 +2,7 @@
   "slug": "set-12-a",
   "set_number": 12,
   "variant": "A",
-  "title": "CELPIP Mock — Set 12 • Test A",
+  "title": "CELPIP Mock Test 23",
   "source_title": "CELPIP Golden — Set 12 Test A",
   "duration_minutes": 180,
   "listening": [
@@ -743,6 +743,114 @@
       ]
     },
     {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "Subject: Vaccuum Cleaners\nTo: Jeffery Lawson\nFrom: Tim Dahmer\nDear Jeff, I’ve tried to look for some viable options of vacuum cleaners for our apartment. I observed that brand Dyson offers a wide range of very decently priced equipment. The five that I’ve picked seem to be the best options available. First, the Handheld type caught my attention as [[BLANK:1]] . As the name suggests, it has no cord that’d make it convenient to use anywhere in the apartment and can be carried outside to clean the car. Second, Cylinder vacuums offer greater control while they efficiently [[BLANK:2]] . But, these days Robot vacuums are very popular and Dyson boasts to offer one with the most powerful suction. Interestingly, it works on the [[BLANK:3]] , supplemented by a digital motor and a 360-degree vision system. However, if we consider cleaning sofas, I think Upright vacuums seem to be a good alternative as these specialize in [[BLANK:4]] . I also found out that other brands of this type are deprived of this technology. Cord-free vacuums are also amazingly transformable. You can use them as a stick or in the hand-held form to [[BLANK:5]] and everywhere else. Let me know what you think would be the best deal! Talk to you soon, Tim",
+      "image_url": "https://www.celpiphub.com/storage/packTcy/7/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it is light yet robust",
+            "it is efficient and cord-free",
+            "it is easy to maintain",
+            "it is specialized in car-cleaning"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "work as per the guidelines",
+            "remove dirt from all the floors",
+            "facilitate the user",
+            "can be purchased at nominal price"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "unique operational procedures",
+            "least amount of energy",
+            "special areas to be cleaned",
+            "patented cyclone technology"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "using cyclone technology",
+            "using cyclone technology",
+            "removing tiny dust particles",
+            "reducing dirt uniformly"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "reach elevated areas",
+            "clean inaccessible areas",
+            "remove dirt from corners",
+            "carry while travelling to office"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Jeff and Tim are",
+          "options": [
+            "colleagues.",
+            "flatmates.",
+            "neighbours.",
+            "siblings."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The vacuum cleaner type that offers specialized utility is",
+          "options": [
+            "Cord-free.",
+            "Robot.",
+            "Upright.",
+            "Cylinder."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The type which can be conveniently used to clean room ceilings is",
+          "options": [
+            "Cord-free.",
+            "Upright.",
+            "Handheld.",
+            "Robot."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Vaccuum Cleaners To: Jeffery Lawson From: Tim Dahmer Dear Jeff, I’ve tried to look for some viable options of vacuum cleaners for our apartment. I observed that brand Dyson offers a wide range of very decently priced equipment. The five that I’ve picked seem to be the best options available. First, the Handheld type caught my attention as [1 _____] . As the name suggests, it has no cord that’d make it convenient to use anywhere in the apartment and can be carried outside to clean the car. Second, Cylinder vacuums offer greater control while they efficiently [2 _____] . But, these days Robot vacuums are very popular and Dyson boasts to offer one with the most powerful suction. Interestingly, it works on the [3 _____] , supplemented by a digital motor and a 360-degree vision system. However, if we consider cleaning sofas, I think Upright vacuums seem to be a good alternative as these specialize in [4 _____] . I also found out that other brands of this type are deprived of this technology. Cord-free vacuums are also amazingly transformable. You can use them as a stick or in the hand-held form to [5 _____] and everywhere else. Let me know what you think would be the best deal! Talk to you soon, Tim"
+    },
+    {
       "part_number": 3,
       "section": "celpip_r_part3",
       "title": "Part 3: Reading for Information",
@@ -1130,5 +1238,6 @@
       "prompt_text": "You are at a restaurant ordering takeout food for dinner, and you see a kids’ meal that your two younger brothers might like. Call your brothers, who are at home. Describe in detail what the kids’ meal looks like, and ask your brothers if they’d like you to order them each a kids’ meal.",
       "image_url": "https://www.celpiphub.com/storage/pack/12/A/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 23
 }

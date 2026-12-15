@@ -337,30 +337,6 @@ function CelpipWritingContent() {
                         </p>
                     </div>
                 </div>
-                <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-700 self-end sm:self-auto shrink-0">
-                    <button
-                        type="button"
-                        onClick={() => switchMode("practice")}
-                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                            !isSimulation
-                                ? "bg-emerald-600 text-white shadow-xs"
-                                : "text-slate-300 hover:text-white"
-                        }`}
-                    >
-                        🌱 تمرین آزاد
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => switchMode("simulator")}
-                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                            isSimulation
-                                ? "bg-rose-600 text-white shadow-xs"
-                                : "text-slate-300 hover:text-white"
-                        }`}
-                    >
-                        🔒 شبیه‌ساز آزمون
-                    </button>
-                </div>
             </div>
 
             {/* Question Navigator Carousel with Back to List Button */}
@@ -378,7 +354,7 @@ function CelpipWritingContent() {
                 />
             )}
 
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
+            <div dir="ltr" className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
                 {/* ستون چپ: صورت سوال و گزینه‌ها */}
                 <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
                     <div className="space-y-4">

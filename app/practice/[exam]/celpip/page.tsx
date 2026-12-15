@@ -423,30 +423,6 @@ function CelpipDashboardContent() {
                         </p>
                     </div>
                 </div>
-                <div className="inline-flex p-1 rounded-xl bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 gap-1">
-                    <button
-                        type="button"
-                        onClick={() => handleModeSwitch("practice")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-                            !isSimulation
-                                ? "bg-emerald-600 text-white shadow-xs"
-                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
-                        }`}
-                    >
-                        🌱 تمرین آزاد (Practice)
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => handleModeSwitch("simulator")}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-                            isSimulation
-                                ? "bg-rose-600 text-white shadow-xs"
-                                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
-                        }`}
-                    >
-                        🔒 شبیه‌ساز آزمون (Simulator)
-                    </button>
-                </div>
             </div>
 
             {/* Full-Length 28 CELPIP Mock Exams Banner */}
@@ -461,7 +437,7 @@ function CelpipDashboardContent() {
                     <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                             <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                                بخش آزمون‌های کامل ماک CELPIP (۲۸ سری — ۱۴ مجموعه A و B)
+                                بخش آزمون‌های کامل ماک CELPIP (۲۸ آزمون — شماره ۱ تا ۲۸)
                             </h2>
                             <span className="px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[10px] font-bold">
                                 Full-Length 4-Skill Mock

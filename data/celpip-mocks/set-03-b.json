@@ -2,7 +2,7 @@
   "slug": "set-03-b",
   "set_number": 3,
   "variant": "B",
-  "title": "CELPIP Mock — Set 3 • Test B",
+  "title": "CELPIP Mock Test 6",
   "source_title": "CELPIP Golden — Set 3 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1248,5 +1248,6 @@
       "prompt_text": "You found a lost pet in the park. Call the local animal shelter. Provide a full and clear description of the animal and ask if anyone has lost it.",
       "image_url": "https://www.celpiphub.com/storage/pack/3/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 6
 }

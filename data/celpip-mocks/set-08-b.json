@@ -2,7 +2,7 @@
   "slug": "set-08-b",
   "set_number": 8,
   "variant": "B",
-  "title": "CELPIP Mock — Set 8 • Test B",
+  "title": "CELPIP Mock Test 16",
   "source_title": "CELPIP Golden — Set 8 Test B",
   "duration_minutes": 180,
   "listening": [
@@ -1238,5 +1238,6 @@
       "prompt_text": "You are at an amusement park with your nephew. You are inside an interesting bus, touring the park. Call your niece Beca and describe in detail what the bus looks like, and ask if she would like to come to the park weekend.",
       "image_url": "https://www.celpiphub.com/storage/pack/8/B/speaking/images/CE_pic_S_3.jpg"
     }
-  ]
+  ],
+  "mock_number": 16
 }

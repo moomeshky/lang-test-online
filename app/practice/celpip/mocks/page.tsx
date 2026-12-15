@@ -95,28 +95,26 @@ function CelpipMocksHubContent() {
     }
   };
 
-  // Group into 14 paired Set objects (Set 1..14, each containing Test A & Test B)
-  const pairedSets = useMemo(() => {
+  // Flat ordered list of Mock Tests 1..28 (no A/B letters)
+  const filteredMocks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    const map = new Map<number, { setNumber: number; testA?: CelpipMockSummary; testB?: CelpipMockSummary }>();
-
-    for (const m of mocks) {
-      const completed = Boolean(progressMap[m.slug]);
-      if (filterTab === "todo" && completed) continue;
-      if (filterTab === "completed" && !completed) continue;
-      if (q) {
-        const hay = `${m.title} set ${m.set_number} test ${m.variant} ${m.slug}`.toLowerCase();
-        if (!hay.includes(q)) continue;
-      }
-      if (!map.has(m.set_number)) {
-        map.set(m.set_number, { setNumber: m.set_number });
-      }
-      const entry = map.get(m.set_number)!;
-      if (m.variant === "A") entry.testA = m;
-      else entry.testB = m;
-    }
-
-    return [...map.values()].sort((a, b) => a.setNumber - b.setNumber);
+    return mocks
+      .map((m, i) => ({
+        ...m,
+        displayNumber: m.mock_number ?? (m.set_number - 1) * 2 + (m.variant === "B" ? 2 : 1),
+        fallbackOrder: i + 1,
+      }))
+      .filter((m) => {
+        const completed = Boolean(progressMap[m.slug]);
+        if (filterTab === "todo" && completed) return false;
+        if (filterTab === "completed" && !completed) return false;
+        if (q) {
+          const hay = `mock test ${m.displayNumber} آزمون ماک ${m.displayNumber} ${m.title}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => a.displayNumber - b.displayNumber);
   }, [mocks, progressMap, filterTab, searchQuery]);
 
   const completedCount = useMemo(() => {
@@ -130,35 +128,29 @@ function CelpipMocksHubContent() {
     return (sum / records.length).toFixed(1);
   }, [mocks, progressMap]);
 
-  const renderMockTestCard = (mock?: CelpipMockSummary) => {
-    if (!mock) {
-      return (
-        <div className="p-4 rounded-xl border border-dashed border-card-border bg-surface/40 flex items-center justify-center text-xs text-text-muted">
-          موجود نیست
-        </div>
-      );
-    }
-
+  const renderMockTestCard = (mock: CelpipMockSummary & { displayNumber: number }) => {
     const attempt = progressMap[mock.slug];
     const startHref = `/practice/celpip/mocks/${mock.slug}?mode=${modeParam}`;
 
     return (
-      <div className="p-4 rounded-xl border border-card-border bg-surface/60 hover:border-[var(--theme-accent)] transition flex flex-col justify-between gap-3">
+      <div
+        key={mock.slug}
+        className="p-4 rounded-2xl ui-card border border-card-border hover:border-[var(--theme-accent)] transition flex flex-col justify-between gap-3 shadow-2xs"
+      >
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2" dir="rtl">
-            <div className="flex items-center gap-2">
-              <span
-                className={`px-2.5 py-0.5 rounded-lg text-xs font-black font-en ${
-                  mock.variant === "A"
-                    ? "bg-indigo-600 text-white"
-                    : "bg-teal-600 text-white"
-                }`}
-              >
-                Test {mock.variant}
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-xl bg-[var(--theme-primary)] text-white text-xs font-black font-en flex items-center justify-center shrink-0">
+                #{mock.displayNumber}
               </span>
-              <span className="text-xs font-extrabold text-text-main">
-                سری {mock.set_number} — نسخه {mock.variant}
-              </span>
+              <div>
+                <div className="text-sm font-extrabold text-text-main">
+                  آزمون ماک شماره {mock.displayNumber}
+                </div>
+                <div className="text-[11px] font-en text-text-muted" dir="ltr">
+                  CELPIP Mock Test {mock.displayNumber}
+                </div>
+              </div>
             </div>
 
             {attempt ? (
@@ -256,7 +248,7 @@ function CelpipMocksHubContent() {
             </Link>
             <div>
               <h1 className="text-base sm:text-xl font-black text-text-main flex items-center gap-2">
-                <span>🎯 آزمون‌های کامل ماک CELPIP (۲۸ سری — ۱۴ مجموعه A و B)</span>
+                <span>🎯 آزمون‌های کامل ماک CELPIP (آزمون ۱ تا ۲۸)</span>
               </h1>
               <p className="text-xs text-text-muted mt-0.5">
                 شبیه‌سازی یکپارچه و پیوسته ۴ مهارت (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار منبع CELPIP Golden با کارنامه کامل در پایان آزمون
@@ -303,31 +295,6 @@ function CelpipMocksHubContent() {
               </p>
             </div>
           </div>
-
-          <div className="inline-flex p-1 rounded-xl bg-white/90 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 gap-1">
-            <button
-              type="button"
-              onClick={() => handleModeSwitch("practice")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-                !isSimulation
-                  ? "bg-emerald-600 text-white shadow-xs"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
-              }`}
-            >
-              🌱 تمرین آزاد
-            </button>
-            <button
-              type="button"
-              onClick={() => handleModeSwitch("simulator")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${
-                isSimulation
-                  ? "bg-rose-600 text-white shadow-xs"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
-              }`}
-            >
-              🔒 شبیه‌ساز آزمون
-            </button>
-          </div>
         </div>
 
         {/* Filters */}
@@ -361,20 +328,20 @@ function CelpipMocksHubContent() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جستجو (مثلاً Set 5 یا 12)..."
+              placeholder="جستجو (مثلاً 5 یا 18)..."
               className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-card-border bg-surface text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
         </div>
       </div>
 
-      {/* 14 Paired Sets Grid */}
+      {/* 28 Mock Tests Grid (Mock Test 1..28) */}
       {isLoading ? (
         <div className="p-12 text-center ui-card rounded-2xl border border-card-border space-y-3">
           <div className="w-8 h-8 border-3 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-text-muted">در حال بارگذاری ۲۸ سری آزمون ماک CELPIP...</p>
+          <p className="text-xs text-text-muted">در حال بارگذاری ۲۸ آزمون ماک CELPIP...</p>
         </div>
-      ) : pairedSets.length === 0 ? (
+      ) : filteredMocks.length === 0 ? (
         <div className="p-12 text-center ui-card rounded-2xl border border-card-border space-y-3">
           <p className="text-sm font-bold text-text-main">هیچ آزمون ماکی با این فیلتر یافت نشد.</p>
           <button
@@ -389,37 +356,8 @@ function CelpipMocksHubContent() {
           </button>
         </div>
       ) : (
-        <div className="space-y-4">
-          {pairedSets.map(({ setNumber, testA, testB }) => (
-            <div
-              key={setNumber}
-              className="p-4 sm:p-5 rounded-2xl ui-card border border-card-border shadow-2xs space-y-3"
-            >
-              <div className="flex items-center justify-between border-b border-card-border pb-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-8 h-8 rounded-xl bg-[var(--theme-primary)] text-white font-black text-xs flex items-center justify-center font-en">
-                    #{setNumber}
-                  </span>
-                  <div>
-                    <h2 className="text-sm sm:text-base font-extrabold text-text-main font-en" dir="ltr">
-                      CELPIP Practice Pack • Set {setNumber} (Tests A & B)
-                    </h2>
-                    <p className="text-[11px] text-text-muted">
-                      مجموعه {setNumber} از ۱۴ — شامل دو آزمون کامل و مستقل A و B
-                    </p>
-                  </div>
-                </div>
-                <span className="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-surface border border-card-border text-[11px] font-bold text-text-muted">
-                  ۲ آزمون کامل
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {renderMockTestCard(testA)}
-                {renderMockTestCard(testB)}
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filteredMocks.map((mock) => renderMockTestCard(mock))}
         </div>
       )}
     </div>
