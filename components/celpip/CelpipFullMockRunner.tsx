@@ -34,17 +34,30 @@ import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
 import {
+  clearCelpipMockCheckpoint,
   estimateCelpipClb,
+  getCelpipMockCheckpoint,
   saveCelpipMockAttempt,
+  saveCelpipMockCheckpoint,
   type CelpipMockTest,
+  type MockInProgressCheckpoint,
   type MockListeningPart,
   type MockReadingPart,
   type MockSpeakingTask,
   type MockWritingTask,
 } from "@/lib/celpipMockTypes";
+import {
+  CELPIP_LISTENING_PRACTICE_TASK,
+  CELPIP_OFFICIAL_SKILL_INSTRUCTIONS,
+  CELPIP_READING_PRACTICE_TASK,
+  CELPIP_SPEAKING_PRACTICE_TASK,
+  type CelpipSkillKey,
+} from "@/lib/celpipOfficialInstructions";
 
 type MockStep =
   | { kind: "intro" }
+  | { kind: "skill_instructions"; skill: CelpipSkillKey }
+  | { kind: "practice_task"; skill: "listening" | "reading" | "speaking" }
   | { kind: "listening"; part: MockListeningPart; index: number }
   | { kind: "reading"; part: MockReadingPart; index: number }
   | { kind: "writing"; task: MockWritingTask; index: number }
@@ -66,62 +79,56 @@ function formatClock(sec: number): string {
 
 export default function CelpipFullMockRunner({
   mock,
-  initialModule = "",
 }: CelpipFullMockRunnerProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const isSimulation = useIsOfficialSimulator();
   const { setPracticeMode, setExamMode } = usePlatform();
-  const lastSyncedUrlModeRef = useRef<string | null>(null);
 
-  const modeParam: "simulator" | "practice" = isSimulation ? "simulator" : "practice";
+  // Full Mock Exams run STRICTLY in Official Exam Simulator mode (no Practice Mode)
+  const isSimulation = true;
+  const modeParam: "simulator" = "simulator";
 
   useEffect(() => {
-    const queryMode = searchParams?.get("mode");
-    if (!queryMode || queryMode === lastSyncedUrlModeRef.current) return;
-    lastSyncedUrlModeRef.current = queryMode;
-    if (queryMode === "simulator" || queryMode === "simulation") {
-      setPracticeMode("simulator");
-      setExamMode("simulation");
-    } else if (queryMode === "practice") {
-      setPracticeMode("practice");
-      setExamMode("practice");
-    }
-  }, [searchParams, setPracticeMode, setExamMode]);
+    setPracticeMode("simulator");
+    setExamMode("simulation");
+  }, [setPracticeMode, setExamMode]);
 
-  const switchMode = (target: "simulator" | "practice") => {
-    setPracticeMode(target);
-    setExamMode(target === "simulator" ? "simulation" : "practice");
-    try {
-      localStorage.setItem("celpip_platform_mode", target);
-    } catch {}
-    if (pathname) {
-      const next = new URLSearchParams(searchParams?.toString() || "");
-      next.set("mode", target);
-      router.replace(`${pathname}?${next.toString()}`, { scroll: false });
-    }
-  };
-
-  // Build ordered timeline of steps
+  // Build ordered official CELPIP timeline:
+  // Intro -> [Skill Instructions -> (Mic Check for Speaking) -> Unscored Practice Task -> Scored Parts/Tasks] x 4 -> Score Report
   const steps: MockStep[] = useMemo(() => {
     const arr: MockStep[] = [{ kind: "intro" }];
-    mock.listening.forEach((part, index) => arr.push({ kind: "listening", part, index }));
-    mock.reading.forEach((part, index) => arr.push({ kind: "reading", part, index }));
-    mock.writing.forEach((task, index) => arr.push({ kind: "writing", task, index }));
-    if (mock.speaking.length > 0) arr.push({ kind: "mic_check" });
-    mock.speaking.forEach((task, index) => arr.push({ kind: "speaking", task, index }));
+    if (mock.listening.length > 0) {
+      arr.push({ kind: "skill_instructions", skill: "listening" });
+      arr.push({ kind: "practice_task", skill: "listening" });
+      mock.listening.forEach((part, index) => arr.push({ kind: "listening", part, index }));
+    }
+    if (mock.reading.length > 0) {
+      arr.push({ kind: "skill_instructions", skill: "reading" });
+      arr.push({ kind: "practice_task", skill: "reading" });
+      mock.reading.forEach((part, index) => arr.push({ kind: "reading", part, index }));
+    }
+    if (mock.writing.length > 0) {
+      arr.push({ kind: "skill_instructions", skill: "writing" });
+      mock.writing.forEach((task, index) => arr.push({ kind: "writing", task, index }));
+    }
+    if (mock.speaking.length > 0) {
+      arr.push({ kind: "skill_instructions", skill: "speaking" });
+      arr.push({ kind: "mic_check" });
+      arr.push({ kind: "practice_task", skill: "speaking" });
+      mock.speaking.forEach((task, index) => arr.push({ kind: "speaking", task, index }));
+    }
     arr.push({ kind: "report" });
     return arr;
   }, [mock]);
 
-  const [stepIdx, setStepIdx] = useState<number>(() => {
-    if (!initialModule) return 0;
-    const norm = initialModule.toLowerCase();
-    const targetKind = norm === "speaking" ? "mic_check" : norm;
-    const found = steps.findIndex((s) => s.kind === targetKind);
-    return found > 0 ? found : 0;
-  });
+  const [stepIdx, setStepIdx] = useState<number>(0);
+  const [savedCheckpoint, setSavedCheckpoint] = useState<MockInProgressCheckpoint | null>(null);
+  const [practiceListeningChoice, setPracticeListeningChoice] = useState<number | undefined>(undefined);
+  const [practiceReadingChoice, setPracticeReadingChoice] = useState<number | undefined>(undefined);
+  const [practiceSpeakingPhase, setPracticeSpeakingPhase] = useState<"prep" | "recording" | "done">("prep");
+  const [practiceSpeakingSec, setPracticeSpeakingSec] = useState<number>(CELPIP_SPEAKING_PRACTICE_TASK.prepSeconds);
+
+  useEffect(() => {
+    setSavedCheckpoint(getCelpipMockCheckpoint(mock.slug));
+  }, [mock.slug]);
 
   const currentStep = steps[stepIdx] || steps[0];
 
@@ -193,6 +200,9 @@ export default function CelpipFullMockRunner({
       }
     } else if (s.kind === "writing") {
       setStepTimerLeft(s.task.duration_seconds || 1560);
+    } else if (s.kind === "practice_task" && s.skill === "speaking") {
+      setPracticeSpeakingPhase("prep");
+      setPracticeSpeakingSec(CELPIP_SPEAKING_PRACTICE_TASK.prepSeconds);
     } else if (s.kind === "speaking") {
       const hasS5Cards =
         s.task.task_number === 5 &&
@@ -344,10 +354,12 @@ export default function CelpipFullMockRunner({
   useEffect(() => {
     if (currentStep.kind === "report" && savedReportSlug !== mock.slug) {
       setSavedReportSlug(mock.slug);
+      clearCelpipMockCheckpoint(mock.slug);
+      setSavedCheckpoint(null);
       saveCelpipMockAttempt(mock.slug, {
         slug: mock.slug,
         completed_at: new Date().toISOString(),
-        mode: modeParam,
+        mode: "simulator",
         listening_correct: scoreSummary.lCorrect,
         listening_total: scoreSummary.lTotal,
         listening_clb: scoreSummary.lClb,
@@ -360,7 +372,89 @@ export default function CelpipFullMockRunner({
         average_objective_clb: scoreSummary.avgClb,
       });
     }
-  }, [currentStep.kind, savedReportSlug, mock.slug, modeParam, scoreSummary]);
+  }, [currentStep.kind, savedReportSlug, mock.slug, scoreSummary]);
+
+  // Auto-save in-progress checkpoint (NEVER scores incomplete mocks!)
+  useEffect(() => {
+    if (stepIdx <= 0 || currentStep.kind === "intro" || currentStep.kind === "report") {
+      return;
+    }
+    const stepLabel =
+      currentStep.kind === "skill_instructions"
+        ? `${currentStep.skill.toUpperCase()} Instructions`
+        : currentStep.kind === "practice_task"
+        ? `${currentStep.skill.toUpperCase()} Practice Task`
+        : currentStep.kind === "listening"
+        ? `Listening Part ${currentStep.part.part_number}`
+        : currentStep.kind === "reading"
+        ? `Reading Part ${currentStep.part.part_number}`
+        : currentStep.kind === "writing"
+        ? `Writing Task ${currentStep.task.task_number}`
+        : currentStep.kind === "mic_check"
+        ? "Speaking Mic Check"
+        : `Speaking Task ${currentStep.task.task_number}`;
+
+    saveCelpipMockCheckpoint(mock.slug, {
+      slug: mock.slug,
+      stepIdx,
+      stepLabel,
+      stepTimerLeft,
+      listeningAnswers,
+      readingAnswers,
+      writingTexts,
+      writingSurveyChoice,
+      savedAt: new Date().toISOString(),
+    });
+  }, [
+    mock.slug,
+    stepIdx,
+    currentStep,
+    listeningAnswers,
+    readingAnswers,
+    writingTexts,
+    writingSurveyChoice,
+    // intentionally omit stepTimerLeft from deps to avoid writing every second
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  ]);
+
+  // Speaking Practice Task countdown
+  useEffect(() => {
+    if (currentStep.kind !== "practice_task" || currentStep.skill !== "speaking") return;
+    if (practiceSpeakingPhase === "done") return;
+    if (practiceSpeakingSec <= 0) {
+      if (practiceSpeakingPhase === "prep") {
+        setPracticeSpeakingPhase("recording");
+        setPracticeSpeakingSec(CELPIP_SPEAKING_PRACTICE_TASK.recordSeconds);
+      } else {
+        setPracticeSpeakingPhase("done");
+      }
+      return;
+    }
+    const id = setInterval(() => {
+      setPracticeSpeakingSec((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [currentStep, practiceSpeakingPhase, practiceSpeakingSec]);
+
+  const handleResumeFromCheckpoint = () => {
+    if (!savedCheckpoint) return;
+    setListeningAnswers(savedCheckpoint.listeningAnswers || {});
+    setReadingAnswers(savedCheckpoint.readingAnswers || {});
+    setWritingTexts(savedCheckpoint.writingTexts || {});
+    setWritingSurveyChoice(savedCheckpoint.writingSurveyChoice || "A");
+    const safeIdx = Math.min(Math.max(1, savedCheckpoint.stepIdx), steps.length - 2);
+    setStepIdx(safeIdx);
+  };
+
+  const handleStartFresh = () => {
+    clearCelpipMockCheckpoint(mock.slug);
+    setSavedCheckpoint(null);
+    setListeningAnswers({});
+    setReadingAnswers({});
+    setWritingTexts({});
+    setWritingSurveyChoice("A");
+    setStepIdx(1);
+  };
 
   const handleEvaluateWritingInReport = async (task: MockWritingTask) => {
     const text = (writingTexts[task.section] || "").trim();
@@ -484,7 +578,11 @@ export default function CelpipFullMockRunner({
   }, [currentStep, isSimulation, listeningSegByPart, listeningSimSegDone, listeningSimQPos, listeningSimQTimer]);
 
   const moduleProgressLabel = () => {
-    if (currentStep.kind === "intro") return "معرفی آزمون کامل ماک";
+    if (currentStep.kind === "intro") return "معرفی و دستورالعمل کل آزمون";
+    if (currentStep.kind === "skill_instructions")
+      return CELPIP_OFFICIAL_SKILL_INSTRUCTIONS[currentStep.skill].titleEn;
+    if (currentStep.kind === "practice_task")
+      return `${currentStep.skill.charAt(0).toUpperCase() + currentStep.skill.slice(1)} • Practice Task (Unscored)`;
     if (currentStep.kind === "listening")
       return `Listening • Part ${currentStep.part.part_number} of ${mock.listening.length}`;
     if (currentStep.kind === "reading")
@@ -511,8 +609,8 @@ export default function CelpipFullMockRunner({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Link
-              href={`/practice/celpip/mocks?mode=${modeParam}`}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900/70 hover:bg-slate-900 text-xs font-bold text-white border border-slate-700"
+              href="/practice/celpip/mocks"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-xs font-bold text-white border border-rose-700/80"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               <span>لیست ۲۸ ماک</span>
@@ -527,9 +625,7 @@ export default function CelpipFullMockRunner({
                 </span>
               </div>
               <p className="text-[11px] opacity-85 mt-0.5">
-                {isSimulation
-                  ? "🔒 شبیه‌ساز رسمی ماک: حرکت فقط رو به جلو • تک‌پخش صوت و ویدیو • بدون توقف تایمر"
-                  : "🌱 تمرین آزاد ماک: جابه‌جایی آزاد بین ۴ مهارت • پخش چندباره • نمایش اختیاری پاسخ و متن"}
+                🔒 آزمون رسمی ماک CELPIP (~۱۶۰ دقیقه) • حرکت متوالی • تک‌پخش صوت و ویدیو • ذخیره خودکار محل توقف
               </p>
             </div>
           </div>
@@ -538,50 +634,18 @@ export default function CelpipFullMockRunner({
             {(currentStep.kind === "listening" ||
               currentStep.kind === "reading" ||
               currentStep.kind === "writing") && (
-              <div className="flex items-center gap-1.5">
-                {!isSimulation && (
-                  <button
-                    type="button"
-                    onClick={() => setIsTimerPaused((p) => !p)}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-900/70 text-xs font-bold text-white border border-slate-700 cursor-pointer"
-                  >
-                    {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
-                  </button>
-                )}
-                <div
-                  dir="ltr"
-                  className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 border ${
-                    stepTimerLeft <= 60
-                      ? "bg-rose-600 text-white border-rose-400 animate-pulse"
-                      : "bg-slate-900/80 text-white border-slate-700"
-                  }`}
-                >
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{formatClock(stepTimerLeft)}</span>
-                </div>
+              <div
+                dir="ltr"
+                className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 border ${
+                  stepTimerLeft <= 60
+                    ? "bg-rose-600 text-white border-rose-400 animate-pulse"
+                    : "bg-slate-900/80 text-white border-slate-700"
+                }`}
+              >
+                <Clock className="w-3.5 h-3.5" />
+                <span>{formatClock(stepTimerLeft)}</span>
               </div>
             )}
-
-            <div className="inline-flex bg-slate-900/80 p-1 rounded-xl border border-slate-700 gap-1">
-              <button
-                type="button"
-                onClick={() => switchMode("practice")}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
-                  !isSimulation ? "bg-emerald-600 text-white" : "text-slate-300"
-                }`}
-              >
-                🌱 تمرین
-              </button>
-              <button
-                type="button"
-                onClick={() => switchMode("simulator")}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
-                  isSimulation ? "bg-rose-600 text-white" : "text-slate-300"
-                }`}
-              >
-                🔒 شبیه‌ساز
-              </button>
-            </div>
           </div>
         </div>
 
@@ -745,15 +809,287 @@ export default function CelpipFullMockRunner({
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-card-border">
             <div className="text-xs text-text-muted">
-              مدت استاندارد کل آزمون: حدود ۱۸۰ دقیقه • ارزیابی خودکار CLB برای Listening و Reading
+              مدت استاندارد کل آزمون: حدود ۱۶۰ دقیقه • شامل دستورالعمل رسمی و سوال دستگرمی قبل از هر مهارت • ثبت نمره فقط پس از اتمام کامل
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {savedCheckpoint && (
+                <button
+                  type="button"
+                  onClick={handleResumeFromCheckpoint}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-md cursor-pointer transition"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>ادامه از مرحله قبل ({savedCheckpoint.stepLabel})</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleStartFresh}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-sm font-bold shadow-md cursor-pointer transition"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>{savedCheckpoint ? "شروع مجدد از ابتدا" : "شروع رسمی آزمون (Listening Instructions)"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ================= STEP: OFFICIAL SKILL INSTRUCTIONS ================= */}
+      {currentStep.kind === "skill_instructions" && (() => {
+        const info = CELPIP_OFFICIAL_SKILL_INSTRUCTIONS[currentStep.skill];
+        return (
+          <div className="p-6 rounded-2xl ui-card border border-rose-200 dark:border-rose-900/70 shadow-sm space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-4" dir="ltr">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                  Official CELPIP-General
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-text-main font-en mt-2">
+                  {info.titleEn}
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300 mt-0.5" dir="rtl">
+                  {info.titleFa}
+                </p>
+              </div>
+              <div className="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-900 dark:text-rose-200 font-en">
+                ⏱ {info.approxTimeEn}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3" dir="ltr">
+              <p className="text-sm font-bold text-slate-900 dark:text-white">
+                {info.partsSummaryEn}
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                {info.bulletsEn.map((b, idx) => (
+                  <li key={idx}>{b}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60 space-y-2" dir="rtl">
+              <div className="text-xs font-extrabold text-rose-900 dark:text-rose-200">
+                خلاصه راهنمای فارسی ({info.approxTimeFa}):
+              </div>
+              <ul className="list-disc pr-5 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                {info.bulletsFa.map((b, idx) => (
+                  <li key={idx}>{b}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex justify-end pt-2 border-t border-card-border">
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-sm font-bold shadow-md cursor-pointer transition"
+              >
+                <span>
+                  {info.hasPracticeTask
+                    ? currentStep.skill === "speaking"
+                      ? "ادامه به تست میکروفون و سوال دستگرمی (Next)"
+                      : "ادامه به سوال دستگرمی (Practice Task)"
+                    : "شروع تسک ۱ نگارش (Start Writing)"}
+                </span>
+                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ================= STEP: UNSCORED PRACTICE TASK ================= */}
+      {currentStep.kind === "practice_task" && currentStep.skill === "listening" && (
+        <div className="p-6 rounded-2xl ui-card border border-amber-300 dark:border-amber-800 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3" dir="ltr">
+            <div>
+              <span className="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-[11px] font-black uppercase">
+                Practice Task • Not Scored
+              </span>
+              <h2 className="text-lg font-black text-text-main font-en mt-1">
+                {CELPIP_LISTENING_PRACTICE_TASK.title}
+              </h2>
+            </div>
+            <span className="text-xs font-bold text-amber-700 dark:text-amber-300" dir="rtl">
+              سوال دستگرمی بدون نمره (آشنایی با پخش صوت)
+            </span>
+          </div>
+
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium">
+                {CELPIP_LISTENING_PRACTICE_TASK.instruction}
+              </p>
+              <StrictExamAudioPlayer
+                key="listening-practice-task"
+                textPrompt={CELPIP_LISTENING_PRACTICE_TASK.audioScript}
+                lang="en"
+                label="Play Practice Audio"
+              />
+            </div>
+
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                {CELPIP_LISTENING_PRACTICE_TASK.question}
+              </h3>
+              <div className="space-y-2">
+                {CELPIP_LISTENING_PRACTICE_TASK.options.map((opt, idx) => {
+                  const chosen = practiceListeningChoice === idx;
+                  const isCorrect = idx === CELPIP_LISTENING_PRACTICE_TASK.correctIndex;
+                  const showResult = practiceListeningChoice !== undefined;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setPracticeListeningChoice(idx)}
+                      className={`w-full p-2.5 rounded-xl border text-left text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
+                        showResult && isCorrect
+                          ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold"
+                          : chosen && !isCorrect
+                          ? "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200"
+                          : "border-slate-200 dark:border-slate-700 hover:border-rose-400"
+                      }`}
+                    >
+                      <span className="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold flex items-center justify-center">
+                        {optionLetters[idx]}
+                      </span>
+                      <span>{opt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end pt-3 border-t border-card-border">
+            <button
+              type="button"
+              onClick={handleNextStep}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer transition"
+            >
+              <span>شروع بخش ۱ رسمی Listening (Start Part 1)</span>
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {currentStep.kind === "practice_task" && currentStep.skill === "reading" && (
+        <div className="p-6 rounded-2xl ui-card border border-amber-300 dark:border-amber-800 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3" dir="ltr">
+            <div>
+              <span className="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-[11px] font-black uppercase">
+                Practice Task • Not Scored
+              </span>
+              <h2 className="text-lg font-black text-text-main font-en mt-1">
+                {CELPIP_READING_PRACTICE_TASK.title}
+              </h2>
+            </div>
+            <span className="text-xs font-bold text-amber-700 dark:text-amber-300" dir="rtl">
+              سوال دستگرمی بدون نمره (آشنایی با منوی کشویی)
+            </span>
+          </div>
+
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line font-sans">
+              {CELPIP_READING_PRACTICE_TASK.passage}
+            </div>
+
+            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-4">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {CELPIP_READING_PRACTICE_TASK.instruction}
+              </p>
+              <div className="text-sm font-semibold text-slate-900 dark:text-white leading-9">
+                <span>{CELPIP_READING_PRACTICE_TASK.statementPrefix} </span>
+                <CelpipInlineDropdown
+                  value={practiceReadingChoice}
+                  options={CELPIP_READING_PRACTICE_TASK.options}
+                  isRevealed={practiceReadingChoice !== undefined}
+                  correctIndex={CELPIP_READING_PRACTICE_TASK.correctIndex}
+                  onChange={(idx) => setPracticeReadingChoice(idx)}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end pt-3 border-t border-card-border">
+            <button
+              type="button"
+              onClick={handleNextStep}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer transition"
+            >
+              <span>شروع بخش ۱ رسمی Reading (Start Part 1)</span>
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {currentStep.kind === "practice_task" && currentStep.skill === "speaking" && (
+        <div className="p-6 rounded-2xl ui-card border border-amber-300 dark:border-amber-800 shadow-sm space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3" dir="ltr">
+            <div>
+              <span className="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-[11px] font-black uppercase">
+                Practice Task • Not Scored
+              </span>
+              <h2 className="text-lg font-black text-text-main font-en mt-1">
+                {CELPIP_SPEAKING_PRACTICE_TASK.title}
+              </h2>
+            </div>
+            <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              {practiceSpeakingPhase === "prep"
+                ? `Preparation: 00:${String(practiceSpeakingSec).padStart(2, "0")}`
+                : practiceSpeakingPhase === "recording"
+                ? `🔴 Speaking: 00:${String(practiceSpeakingSec).padStart(2, "0")}`
+                : "✓ Practice Complete"}
+            </span>
+          </div>
+
+          <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2" dir="ltr">
+            <div className="text-xs font-bold uppercase text-slate-500">
+              Preparation: 30 seconds • Recording: 60 seconds
+            </div>
+            <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              {CELPIP_SPEAKING_PRACTICE_TASK.prompt}
+            </p>
+          </div>
+
+          <p className="text-xs text-slate-600 dark:text-slate-300" dir="rtl">
+            {CELPIP_SPEAKING_PRACTICE_TASK.tipsFa}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-card-border">
+            <div className="flex items-center gap-2">
+              {practiceSpeakingPhase === "prep" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPracticeSpeakingPhase("recording");
+                    setPracticeSpeakingSec(CELPIP_SPEAKING_PRACTICE_TASK.recordSeconds);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  شروع فوری صحبت کردن
+                </button>
+              )}
+              {practiceSpeakingPhase === "recording" && (
+                <button
+                  type="button"
+                  onClick={() => setPracticeSpeakingPhase("done")}
+                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
+                >
+                  پایان تمرین دستگرمی
+                </button>
+              )}
             </div>
             <button
               type="button"
               onClick={handleNextStep}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-bold shadow-md cursor-pointer transition"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer transition"
             >
-              <Play className="w-4 h-4 fill-current" />
-              <span>شروع رسمی آزمون (بخش ۱: Listening)</span>
+              <span>شروع تسک ۱ رسمی Speaking (Start Task 1)</span>
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
             </button>
           </div>
         </div>

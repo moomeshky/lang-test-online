@@ -476,7 +476,7 @@ function main() {
         variant,
         title: `CELPIP Mock — Set ${setNum} • Test ${variant}`,
         source_title: `CELPIP Golden — Set ${setNum} Test ${variant}`,
-        duration_minutes: 180,
+        duration_minutes: 160,
         listening: lParts,
         reading: rParts,
         writing: wTasks,
@@ -496,7 +496,7 @@ function main() {
         set_number: setNum,
         variant,
         title: mockObj.title,
-        duration_minutes: 180,
+        duration_minutes: 160,
         counts: {
           listening_parts: lParts.length,
           listening_questions: lParts.reduce((a, p) => a + p.items.length, 0),

@@ -4,7 +4,7 @@
     "set_number": 1,
     "variant": "A",
     "title": "CELPIP Mock Test 1",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 37,
@@ -20,7 +20,7 @@
     "set_number": 1,
     "variant": "B",
     "title": "CELPIP Mock Test 2",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -36,7 +36,7 @@
     "set_number": 2,
     "variant": "A",
     "title": "CELPIP Mock Test 3",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -52,7 +52,7 @@
     "set_number": 2,
     "variant": "B",
     "title": "CELPIP Mock Test 4",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 36,
@@ -68,7 +68,7 @@
     "set_number": 3,
     "variant": "A",
     "title": "CELPIP Mock Test 5",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -84,7 +84,7 @@
     "set_number": 3,
     "variant": "B",
     "title": "CELPIP Mock Test 6",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -100,7 +100,7 @@
     "set_number": 4,
     "variant": "A",
     "title": "CELPIP Mock Test 7",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -116,7 +116,7 @@
     "set_number": 4,
     "variant": "B",
     "title": "CELPIP Mock Test 8",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -132,7 +132,7 @@
     "set_number": 5,
     "variant": "A",
     "title": "CELPIP Mock Test 9",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -148,7 +148,7 @@
     "set_number": 5,
     "variant": "B",
     "title": "CELPIP Mock Test 10",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -164,7 +164,7 @@
     "set_number": 6,
     "variant": "A",
     "title": "CELPIP Mock Test 11",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -180,7 +180,7 @@
     "set_number": 6,
     "variant": "B",
     "title": "CELPIP Mock Test 12",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -196,7 +196,7 @@
     "set_number": 7,
     "variant": "A",
     "title": "CELPIP Mock Test 13",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -212,7 +212,7 @@
     "set_number": 7,
     "variant": "B",
     "title": "CELPIP Mock Test 14",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -228,7 +228,7 @@
     "set_number": 8,
     "variant": "A",
     "title": "CELPIP Mock Test 15",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -244,7 +244,7 @@
     "set_number": 8,
     "variant": "B",
     "title": "CELPIP Mock Test 16",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -260,7 +260,7 @@
     "set_number": 9,
     "variant": "A",
     "title": "CELPIP Mock Test 17",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -276,7 +276,7 @@
     "set_number": 9,
     "variant": "B",
     "title": "CELPIP Mock Test 18",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -292,7 +292,7 @@
     "set_number": 10,
     "variant": "A",
     "title": "CELPIP Mock Test 19",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -308,7 +308,7 @@
     "set_number": 10,
     "variant": "B",
     "title": "CELPIP Mock Test 20",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -324,7 +324,7 @@
     "set_number": 11,
     "variant": "A",
     "title": "CELPIP Mock Test 21",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -340,7 +340,7 @@
     "set_number": 11,
     "variant": "B",
     "title": "CELPIP Mock Test 22",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -356,7 +356,7 @@
     "set_number": 12,
     "variant": "A",
     "title": "CELPIP Mock Test 23",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -372,7 +372,7 @@
     "set_number": 12,
     "variant": "B",
     "title": "CELPIP Mock Test 24",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -388,7 +388,7 @@
     "set_number": 13,
     "variant": "A",
     "title": "CELPIP Mock Test 25",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -404,7 +404,7 @@
     "set_number": 13,
     "variant": "B",
     "title": "CELPIP Mock Test 26",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -420,7 +420,7 @@
     "set_number": 14,
     "variant": "A",
     "title": "CELPIP Mock Test 27",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,
@@ -436,7 +436,7 @@
     "set_number": 14,
     "variant": "B",
     "title": "CELPIP Mock Test 28",
-    "duration_minutes": 180,
+    "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
       "listening_questions": 38,

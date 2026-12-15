@@ -124,6 +124,65 @@ export interface MockAttemptRecord {
 }
 
 const STORAGE_KEY = "celpip_mock_progress_v1";
+const CHECKPOINT_STORAGE_KEY = "celpip_mock_in_progress_v1";
+
+export interface MockInProgressCheckpoint {
+  slug: string;
+  stepIdx: number;
+  stepLabel: string;
+  stepTimerLeft: number;
+  listeningAnswers: Record<string, Record<string, number>>;
+  readingAnswers: Record<string, Record<string, number>>;
+  writingTexts: Record<string, string>;
+  writingSurveyChoice: "A" | "B";
+  savedAt: string;
+}
+
+export function getCelpipMockCheckpointMap(): Record<string, MockInProgressCheckpoint> {
+  if (typeof window === "undefined") return {};
+  try {
+    const raw = localStorage.getItem(CHECKPOINT_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function getCelpipMockCheckpoint(slug: string): MockInProgressCheckpoint | null {
+  const map = getCelpipMockCheckpointMap();
+  return map[slug] || null;
+}
+
+export function saveCelpipMockCheckpoint(
+  slug: string,
+  checkpoint: MockInProgressCheckpoint
+): void {
+  if (typeof window === "undefined") return;
+  try {
+    const map = getCelpipMockCheckpointMap();
+    map[slug] = checkpoint;
+    localStorage.setItem(CHECKPOINT_STORAGE_KEY, JSON.stringify(map));
+    window.dispatchEvent(new CustomEvent("celpip_mock_updated", { detail: { slug } }));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function clearCelpipMockCheckpoint(slug: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    const map = getCelpipMockCheckpointMap();
+    if (slug in map) {
+      delete map[slug];
+      localStorage.setItem(CHECKPOINT_STORAGE_KEY, JSON.stringify(map));
+      window.dispatchEvent(new CustomEvent("celpip_mock_updated", { detail: { slug } }));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
 
 export function estimateCelpipClb(correct: number, total: number): number {
   if (!total || total <= 0) return 4;

@@ -21,8 +21,10 @@ import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import {
   getCelpipMockProgressMap,
+  getCelpipMockCheckpointMap,
   type CelpipMockSummary,
   type MockAttemptRecord,
+  type MockInProgressCheckpoint,
 } from "@/lib/celpipMockTypes";
 
 function CelpipMocksHubContent() {
@@ -36,6 +38,7 @@ function CelpipMocksHubContent() {
   const [mocks, setMocks] = useState<CelpipMockSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [progressMap, setProgressMap] = useState<Record<string, MockAttemptRecord>>({});
+  const [checkpointMap, setCheckpointMap] = useState<Record<string, MockInProgressCheckpoint>>({});
   const [filterTab, setFilterTab] = useState<"all" | "todo" | "completed">("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -72,7 +75,11 @@ function CelpipMocksHubContent() {
       });
 
     setProgressMap(getCelpipMockProgressMap());
-    const syncProgress = () => setProgressMap(getCelpipMockProgressMap());
+    setCheckpointMap(getCelpipMockCheckpointMap());
+    const syncProgress = () => {
+      setProgressMap(getCelpipMockProgressMap());
+      setCheckpointMap(getCelpipMockCheckpointMap());
+    };
     window.addEventListener("celpip_mock_updated", syncProgress);
     window.addEventListener("focus", syncProgress);
     return () => {
@@ -130,7 +137,8 @@ function CelpipMocksHubContent() {
 
   const renderMockTestCard = (mock: CelpipMockSummary & { displayNumber: number }) => {
     const attempt = progressMap[mock.slug];
-    const startHref = `/practice/celpip/mocks/${mock.slug}?mode=${modeParam}`;
+    const checkpoint = checkpointMap[mock.slug];
+    const startHref = `/practice/celpip/mocks/${mock.slug}`;
 
     return (
       <div
@@ -158,10 +166,14 @@ function CelpipMocksHubContent() {
                 <CheckCircle2 className="w-3 h-3" />
                 <span>CLB {attempt.average_objective_clb}</span>
               </span>
+            ) : checkpoint ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-[11px] font-bold">
+                <span>⏸ ناتمام</span>
+              </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-[11px] font-mono text-text-muted" dir="ltr">
                 <Clock className="w-3 h-3" />
-                <span>~{mock.duration_minutes}m</span>
+                <span>~{mock.duration_minutes || 160}m</span>
               </span>
             )}
           </div>
@@ -201,23 +213,13 @@ function CelpipMocksHubContent() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-card-border">
-          {!isSimulation ? (
-            <div className="flex items-center gap-1 text-[10px] font-bold" dir="ltr">
-              <span className="text-text-muted mr-0.5" dir="rtl">شروع از:</span>
-              {(["listening", "reading", "writing", "speaking"] as const).map((mod) => (
-                <Link
-                  key={mod}
-                  href={`${startHref}&start=${mod}`}
-                  className="px-1.5 py-0.5 rounded bg-card border border-card-border hover:border-[var(--theme-accent)] text-text-main uppercase transition"
-                  title={`شروع از بخش ${mod}`}
-                >
-                  {mod.charAt(0)}
-                </Link>
-              ))}
-            </div>
+          {checkpoint ? (
+            <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold truncate max-w-[190px]" title={checkpoint.stepLabel}>
+              ⏸ توقف در: {checkpoint.stepLabel}
+            </span>
           ) : (
-            <span className="text-[11px] text-rose-600 dark:text-rose-400 font-semibold">
-              🔒 آزمون کامل متوالی
+            <span className="text-[11px] text-rose-800 dark:text-rose-300 font-semibold">
+              🔒 آزمون کامل متوالی (۱۶۰ دقیقه)
             </span>
           )}
 
@@ -226,7 +228,13 @@ function CelpipMocksHubContent() {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span>{attempt ? "اجرای مجدد ماک" : "شروع آزمون کامل ماک"}</span>
+            <span>
+              {checkpoint
+                ? "ادامه آزمون ماک"
+                : attempt
+                ? "اجرای مجدد ماک"
+                : "شروع آزمون کامل ماک"}
+            </span>
           </Link>
         </div>
       </div>
@@ -272,29 +280,12 @@ function CelpipMocksHubContent() {
           </div>
         </div>
 
-        {/* Mode Banner */}
-        <div
-          className={`p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
-            isSimulation
-              ? "bg-rose-950/90 text-rose-100 border-rose-800"
-              : "bg-emerald-50/85 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800 text-slate-800 dark:text-emerald-100"
-          }`}
-        >
-          <div className="flex items-center gap-2.5 text-xs">
-            {isSimulation ? <ShieldCheck className="w-5 h-5 text-rose-300 shrink-0" /> : <Sparkles className="w-5 h-5 text-emerald-600 shrink-0" />}
-            <div>
-              <span className="font-extrabold">
-                {isSimulation
-                  ? "حالت شبیه‌ساز رسمی آزمون ماک (Strict Simulator)"
-                  : "حالت تمرین آزاد آزمون ماک (Flexible Mock Practice)"}
-              </span>
-              <p className="text-[11px] opacity-85 mt-0.5">
-                {isSimulation
-                  ? "ترتیب اجباری ۴ مهارت (فقط رو به جلو) • تک‌پخش صوت و ویدیوی Part 5 • سوالات شنیداری تماماً صوتی • تایمر غیرقابل توقف تا پایان ماک"
-                  : "امکان جابه‌جایی آزاد بین بخش‌ها، توقف تایمر، پخش چندباره صوت/ویدیو، بررسی فوری پاسخ‌ها و مشاهده متن مکالمات"}
-              </p>
-            </div>
-          </div>
+        {/* Official Mock Exam Info Note (No Practice Mode in Full Mocks) */}
+        <div className="p-3 rounded-xl border border-rose-700/70 bg-rose-950/60 text-rose-100 flex items-center gap-2.5 text-xs">
+          <ShieldCheck className="w-5 h-5 text-rose-300 shrink-0" />
+          <p className="leading-relaxed">
+            آزمون‌های ماک فقط در قالب <strong>شبیه‌ساز رسمی متوالی (~۱۶۰ دقیقه)</strong> اجرا می‌شوند (همراه با دستورالعمل رسمی و سوال دستگرمی قبل از هر مهارت). در صورت خروج پیش از پایان، نمره‌ای ثبت نمی‌شود و محل توقف شما برای ادامه بعدی ذخیره می‌گردد.
+          </p>
         </div>
 
         {/* Filters */}
