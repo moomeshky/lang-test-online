@@ -3,7 +3,7 @@
 import React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { usePlatform, type ExamMode } from "@/components/PlatformContext";
-import { BookOpen, Trophy, Sparkles, ShieldCheck } from "lucide-react";
+import { BookOpen, Trophy, Sparkles, ShieldCheck, Target } from "lucide-react";
 import ExamGuideModal from "@/components/common/ExamGuideModal";
 
 export interface ExamModeSwitcherProps {
@@ -42,6 +42,7 @@ export default function ExamModeSwitcher({
   const router = useRouter();
   const isWritingPage = pathname.includes("/writing");
   const isReadingPage = pathname.includes("/reading");
+  const isMocksPage = pathname.startsWith("/practice/celpip/mocks");
 
   const isSimulation =
     examMode === "simulation" || practiceMode === "simulator";
@@ -54,7 +55,9 @@ export default function ExamModeSwitcher({
       localStorage.setItem("lang_exam_mode", mode);
       localStorage.setItem("lang_practice_mode", nextPracticeMode);
     } catch {}
-    if (typeof window !== "undefined") {
+    if (isMocksPage) {
+      router.push(`/practice/celpip?mode=${nextPracticeMode}`);
+    } else if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.has("mode")) {
         params.set("mode", nextPracticeMode);
@@ -64,15 +67,21 @@ export default function ExamModeSwitcher({
     onChange?.(mode);
   };
 
+  const handleSelectMock = () => {
+    setExamMode("simulation");
+    setPracticeMode("simulator");
+    router.push("/practice/celpip/mocks");
+  };
+
   return (
     <div
       dir="rtl"
       data-exam={resolvedExamKey}
       className={`w-full min-h-[44px] py-1 flex flex-col md:flex-row items-center justify-between gap-3 select-none transition-colors ${className}`}
     >
-      {/* 1. Right Side (RTL): Segmented Mode Switcher */}
+      {/* 1. Right Side (RTL): Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
       <div
-        className="bg-surface p-1 rounded-xl border border-card-border inline-flex items-center shrink-0 w-full md:w-auto"
+        className="bg-surface p-1 rounded-xl border border-card-border inline-flex items-center gap-0.5 shrink-0 w-full md:w-auto"
         role="radiogroup"
         aria-label="انتخاب حالت آزمون"
       >
@@ -80,11 +89,11 @@ export default function ExamModeSwitcher({
           type="button"
           onClick={() => handleSelect("practice")}
           className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            !isSimulation
+            !isMocksPage && !isSimulation
               ? "bg-emerald-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
           }`}
-          aria-checked={!isSimulation}
+          aria-checked={!isMocksPage && !isSimulation}
           role="radio"
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -95,21 +104,45 @@ export default function ExamModeSwitcher({
           type="button"
           onClick={() => handleSelect("simulation")}
           className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-            isSimulation
+            !isMocksPage && isSimulation
               ? "bg-rose-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
           }`}
-          aria-checked={isSimulation}
+          aria-checked={!isMocksPage && isSimulation}
           role="radio"
         >
           <Trophy className="w-3.5 h-3.5 shrink-0" />
           <span>شبیه‌ساز رسمی</span>
         </button>
+
+        {resolvedExamKey === "celpip" && (
+          <button
+            type="button"
+            onClick={handleSelectMock}
+            className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              isMocksPage
+                ? "bg-rose-900 text-white shadow-2xs"
+                : "text-rose-800 dark:text-rose-300 hover:bg-rose-900/10"
+            }`}
+            aria-checked={isMocksPage}
+            role="radio"
+          >
+            <Target className="w-3.5 h-3.5 shrink-0" />
+            <span>آزمون ماک (۲۸)</span>
+          </button>
+        )}
       </div>
 
       {/* 2. Center: Dynamic Persian Status Text */}
       <div className="flex-1 flex items-center justify-center min-w-0 px-2 text-center">
-        {isSimulation ? (
+        {isMocksPage ? (
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-rose-900 dark:text-rose-200">
+            <Target className="w-4 h-4 text-rose-800 dark:text-rose-300 shrink-0 hidden sm:inline" />
+            <span className="leading-snug">
+              ۲۸ آزمون کامل ۴ مهارته CELPIP (~۱۶۰ دقیقه) همراه با دستورالعمل رسمی و کارنامه CLB
+            </span>
+          </div>
+        ) : isSimulation ? (
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-text-main">
             <ShieldCheck className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
             <span className="leading-snug">

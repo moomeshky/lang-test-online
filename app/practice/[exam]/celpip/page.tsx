@@ -425,38 +425,6 @@ function CelpipDashboardContent() {
                 </div>
             </div>
 
-            {/* Full-Length 28 CELPIP Mock Exams Banner (Deep Crimson Exam Theme) */}
-            <div
-                dir="rtl"
-                className="p-4 rounded-2xl border border-rose-800/80 bg-gradient-to-l from-rose-950 via-rose-900 to-red-950 text-white flex flex-wrap items-center justify-between gap-3 shadow-md"
-            >
-                <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-rose-800/90 border border-rose-600/60 text-white flex items-center justify-center shrink-0 shadow-xs text-lg">
-                        🎯
-                    </div>
-                    <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                            <h2 className="text-sm sm:text-base font-black text-white">
-                                بخش آزمون‌های کامل ماک CELPIP (آزمون ۱ تا ۲۸)
-                            </h2>
-                            <span className="px-2 py-0.5 rounded-full bg-rose-800/90 text-rose-100 border border-rose-600/50 text-[10px] font-bold">
-                                Full-Length 4-Skill Mock
-                            </span>
-                        </div>
-                        <p className="text-xs text-rose-200/90 mt-0.5">
-                            اجرای پیوسته و یکپارچه هر آزمون ماک (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار آزمون رسمی
-                        </p>
-                    </div>
-                </div>
-                <Link
-                    href={`/practice/celpip/mocks?mode=${platformMode}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-950 text-xs font-extrabold shadow-xs transition shrink-0"
-                >
-                    <span>ورود به ۲۸ آزمون ماک</span>
-                    <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-                </Link>
-            </div>
-
             {/* 1. Sleek Segmented Tab Bar for the 4 Skills */}
             <div className="bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-1.5 select-none">
                 {CELPIP_SKILLS.map((skill) => {

@@ -102,7 +102,6 @@ export default function CelpipFullMockRunner({
     }
     if (mock.reading.length > 0) {
       arr.push({ kind: "skill_instructions", skill: "reading" });
-      arr.push({ kind: "practice_task", skill: "reading" });
       mock.reading.forEach((part, index) => arr.push({ kind: "reading", part, index }));
     }
     if (mock.writing.length > 0) {
@@ -890,7 +889,9 @@ export default function CelpipFullMockRunner({
                     ? currentStep.skill === "speaking"
                       ? "ادامه به تست میکروفون و سوال دستگرمی (Next)"
                       : "ادامه به سوال دستگرمی (Practice Task)"
-                    : "شروع تسک ۱ نگارش (Start Writing)"}
+                    : currentStep.skill === "reading"
+                    ? "شروع بخش ۱ درک مطلب (Start Reading Part 1)"
+                    : "شروع تسک ۱ نگارش (Start Writing Task 1)"}
                 </span>
                 <ChevronRight className="w-4 h-4 rtl:rotate-180" />
               </button>

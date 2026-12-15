@@ -25,11 +25,9 @@ function UniversalPracticeBar() {
 
   const effectivePath = pathname || currentPath;
 
-  // عدم نمایش نوار در صفحه انتخاب حالت آزمون و بخش آزمون‌های کامل ماک (ماک فقط حالت آزمون رسمی دارد)
-  if (
-    effectivePath.includes("/mode-select") ||
-    effectivePath.startsWith("/practice/celpip/mocks")
-  ) {
+  // عدم نمایش نوار در صفحه انتخاب حالت آزمون و داخل محیط فعال اجرای یک آزمون ماک (ولی در لیست ماک‌ها نمایش داده می‌شود)
+  const isInsideActiveMockRunner = /^\/practice\/celpip\/mocks\/[^/]+/.test(effectivePath);
+  if (effectivePath.includes("/mode-select") || isInsideActiveMockRunner) {
     return null;
   }
 

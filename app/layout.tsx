@@ -6,6 +6,7 @@ import { PlatformProvider } from "@/components/PlatformContext";
 import ClientLayoutWrapper from "@/components/ClientLayoutWrapper";
 import TopNav from "@/components/TopNav";
 import SelectionToolbar from "@/components/SelectionToolbar";
+import SiteFooter from "@/components/SiteFooter";
 
 const vazir = Vazirmatn({
   subsets: ["arabic"],
@@ -46,7 +47,10 @@ export default function RootLayout({
             <TopNav />
           </Suspense>
           <SelectionToolbar />
-          <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
+          <div className="flex-1 flex flex-col">
+            <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
+          </div>
+          <SiteFooter />
         </PlatformProvider>
       </body>
     </html>

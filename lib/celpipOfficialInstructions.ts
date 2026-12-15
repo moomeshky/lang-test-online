@@ -43,24 +43,23 @@ export const CELPIP_OFFICIAL_SKILL_INSTRUCTIONS: Record<
     skill: "reading",
     titleEn: "Reading Test Instructions",
     titleFa: "دستورالعمل رسمی بخش درک مطلب (Reading)",
-    approxTimeEn: "55 minutes • 4 Parts + 1 Practice Task",
-    approxTimeFa: "حدود ۵۵ دقیقه • ۴ بخش رسمی + ۱ سوال دستگرمی",
+    approxTimeEn: "55 minutes • 4 Scored Parts",
+    approxTimeFa: "حدود ۵۵ دقیقه • ۴ بخش رسمی",
     partsSummaryEn:
       "Read the passage or diagram on the LEFT and select the best answer from the drop-down menus on the RIGHT.",
     bulletsEn: [
-      "The Reading Test begins with 1 unscored Practice Task to familiarize you with the split-screen and drop-down format.",
       "There are 4 scored parts: Part 1 (Correspondence), Part 2 (Apply a Diagram), Part 3 (Information A–E), and Part 4 (Viewpoints).",
       "The reading passage, email, or visual diagram is displayed on the LEFT; all questions and drop-down menus appear on the RIGHT.",
       "Each part has its own countdown timer. When time runs out, the test advances automatically to the next part.",
       "You may change your answers within the current part until you click NEXT or the timer expires.",
     ],
     bulletsFa: [
-      "بخش Reading با ۱ سوال دستگرمی (Practice Task) بدون نمره آغاز می‌شود تا با صفحه دوتایی و منوهای کشویی آشنا شوید.",
-      "این مهارت شامل ۴ بخش نمره‌دار است: مکاتبات (Part 1)، تطبیق بروشور/دیاگرام (Part 2)، تطبیق پاراگراف A–E (Part 3) و دیدگاه‌ها (Part 4).",
+      "بخش Reading پس از این دستورالعمل مستقیماً با Part 1 آغاز می‌شود (مطابق آزمون رسمی CELPIP، بخش Reading سوال دستگرمی جداگانه ندارد).",
+      "این مهارت شامل ۴ بخش است: مکاتبات (Part 1)، تطبیق بروشور/دیاگرام (Part 2)، تطبیق پاراگراف A–E (Part 3) و دیدگاه‌ها (Part 4).",
       "متن یا دیاگرام همیشه در سمت چپ و سوالات کشویی در سمت راست نمایش داده می‌شوند.",
       "هر بخش تایمر مستقل دارد و پس از اتمام زمان به‌صورت خودکار به بخش بعد منتقل می‌شوید.",
     ],
-    hasPracticeTask: true,
+    hasPracticeTask: false,
   },
   writing: {
     skill: "writing",
@@ -109,15 +108,15 @@ export const CELPIP_OFFICIAL_SKILL_INSTRUCTIONS: Record<
 export const CELPIP_LISTENING_PRACTICE_TASK = {
   title: "Listening Practice Task (Unscored)",
   instruction:
-    "Listen to the short conversation below and answer the sample question. This task is NOT scored.",
+    "You will hear a short statement about attending a concert. Listen carefully and choose the sentence that is closest in meaning to the statement. This task is NOT scored.",
   audioScript:
-    "Woman: Excuse me, is this the bus stop for Route 14 going downtown? Man: Oh, Route 14 was temporarily moved one block east to Maple Street because of road construction this week. Woman: Thanks so much! I would have waited here forever.",
-  question: "Where should the woman go to catch Route 14?",
+    "I really wanted to go to the concert tonight, but I had to stay late at the office to finish a report.",
+  question: "Choose the sentence that is closest in meaning to the statement you heard:",
   options: [
-    "One block east to Maple Street",
-    "Across the street from the library",
-    "Two blocks west to Oak Avenue",
-    "Inside the central train station",
+    "He wasn't able to attend the concert.",
+    "He enjoyed the concert very much.",
+    "He arrived at the concert on time.",
+    "He went to the concert with a coworker.",
   ],
   correctIndex: 0,
 };
