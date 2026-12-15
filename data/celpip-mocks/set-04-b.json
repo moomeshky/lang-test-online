@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Jack, I have the most incredible news! Of course, it would be so much better if I could tell you in person, but since I’m near bursting with the excitement of it all, waiting until you get back from Chicago is simply out of the question. If you can believe it, I’ve been offered a promotion! To be honest I think I might still be in shock. I really didn’t think this day would ever come. Thankfully, I listened to you and all your wisdom, honey, when it came to sticking things out. I was convinced I’d be stuck in that cubicle writing boring memos for the rest of my life, but you assured me, if I just had patience, something great would come out of it all. Now, after five long years, something great has finally arrived; I’ve been promoted to Manager of International Accounts! Of course, I know what you’re probably thinking: the title doesn’t sound too glamorous, and it’s a long way off from my dream job as a travel writer. However, although I won’t be doing any writing in this position, I will be getting paid to travel all over the world—so at least the travel bug inside of me will be content. Also, there would be a significant salary increase with this position, meaning we would be able to afford that beautiful two-bedroom condo we’ve had our eye on. Imagine, soon we might actually be able to say we own a little piece of Toronto! I am, of course, getting ahead of myself and before I officially accept the position, there are some important things to consider. For one, as excited as I am about all the travel involved, it would mean delaying having children for another few years; something I’m not sure we want to do. Also, the workload will be pretty intense. In fact, I could see it being the case that although I’ll get to travel to beautiful places like Thailand, I won’t actually have the time to see any of them. Anyways, I’m anxious to hear what you think. If you have time after the conference today, write me back! Katy",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Katy, That is amazing! I knew that with a bit of time they’d see how lucky they are to have you as 7. a mother. an intern. a manager. a friend. It sounds like an incredible opportunity and with all the travelling",
+      "passage_text": "Dear Jack, I have the most incredible news! Of course, it would be so much better if I could tell you in person, but since I’m near bursting with the excitement of it all, waiting until you get back from Chicago is simply out of the question. If you can believe it, I’ve been offered a promotion! To be honest I think I might still be in shock. I really didn’t think this day would ever come. Thankfully, I listened to you and all your wisdom, honey, when it came to sticking things out. I was convinced I’d be stuck in that cubicle writing boring memos for the rest of my life, but you assured me, if I just had patience, something great would come out of it all. Now, after five long years, something great has finally arrived; I’ve been promoted to Manager of International Accounts! Of course, I know what you’re probably thinking: the title doesn’t sound too glamorous, and it’s a long way off from my dream job as a travel writer. However, although I won’t be doing any writing in this position, I will be getting paid to travel all over the world—so at least the travel bug inside of me will be content. Also, there would be a significant salary increase with this position, meaning we would be able to afford that beautiful two-bedroom condo we’ve had our eye on. Imagine, soon we might actually be able to say we own a little piece of Toronto! I am, of course, getting ahead of myself and before I officially accept the position, there are some important things to consider. For one, as excited as I am about all the travel involved, it would mean delaying having children for another few years; something I’m not sure we want to do. Also, the workload will be pretty intense. In fact, I could see it being the case that although I’ll get to travel to beautiful places like Thailand, I won’t actually have the time to see any of them. Anyways, I’m anxious to hear what you think. If you have time after the conference today, write me back! Katy",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Katy, That is amazing! I knew that with a bit of time they’d see how lucky they are to have you as [7 _____] It sounds like an incredible opportunity and with all the travelling",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Katy, That is amazing! I knew that with a bit of time they’d see how lucky they are to have you as [[BLANK:7]] It sounds like an incredible opportunity and with all the travelling",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Jack is",
           "options": [
             "staying with friends in Toronto.",
             "working temporarily in Chicago.",
             "attending a conference in Toronto.",
             "visiting his children in Chicago."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Katy has worked",
           "options": [
             "at the same place for five years.",
             "in international journalism.",
             "in many different countries.",
             "for several different employers."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Katy has written Jack to tell him",
           "options": [
             "about an exciting job offer.",
             "how well her interview went.",
             "about a real estate opportunity.",
             "how her new job is going."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Katy",
           "options": [
             "likes travelling to other countries.",
             "doesn’t want to have children.",
             "owns a condo in Toronto.",
             "finds her current job interesting."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Manager of International Accounts is a job that Katy",
           "options": [
             "will apply for.",
             "currently holds.",
             "only dreams of.",
             "might accept."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q6",
@@ -748,14 +749,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Obedience Classes Inquiry To: George Masters From: Michelle O’Brien Hello George, I am the owner of a one-year-old golden retriever, and I see you have many classes that 1. provide intensive training. encourage child participation. are offered all year round. focus on dog competitions. I want to give Nellie lots of training. However, she’s too gentle for 2. walking to heel. your extended courses. guard dog training. wilderness training. Also, Nellie’s already had obedience training elsewhere. Still, she’d actually learn from your Basic class since she is still mastering 3. basic rescue techniques. simple show skills. long sitting times. simple instructions. Ideally, I had hoped that Saturdays in January, Nellie could take obedience in the morning, followed immediately by Show Dogs in the afternoon, but I see that 4. this is possible only in April. the two class times conflict. the start dates are different. Basic is not offered at that time. I see, though, that in April I could sequence back-to-back classes in BasicObedience and Search and Rescue (which would be good exercise for both of us). Is it possible to 5. get to the afternoon class in time take the Sunday afternoon class get to your centre by 1PM switch to the morning Search and Rescue ? Cheers Michelle O’Brien",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Obedience Classes Inquiry To: George Masters From: Michelle O’Brien Hello George, I am the owner of a one-year-old golden retriever, and I see you have many classes that [1 _____] I want to give Nellie lots of training. However, she’s too gentle for [2 _____] Also, Nellie’s already had obedience training elsewhere. Still, she’d actually learn from your Basic class since she is still mastering [3 _____] Ideally, I had hoped that Saturdays in January, Nellie could take obedience in the morning, followed immediately by Show Dogs in the afternoon, but I see that [4 _____] I see, though, that in April I could sequence back-to-back classes in BasicObedience and Search and Rescue (which would be good exercise for both of us). Is it possible to [5 _____] ? Cheers Michelle O’Brien",
+      "inline_cloze_text": "Subject: Obedience Classes Inquiry\nTo: George Masters\nFrom: Michelle O’Brien Hello George, I am the owner of a one-year-old golden retriever, and I see you have many classes that [[BLANK:1]] I want to give Nellie lots of training. However, she’s too gentle for [[BLANK:2]] Also, Nellie’s already had obedience training elsewhere. Still, she’d actually learn from your Basic class since she is still mastering [[BLANK:3]] Ideally, I had hoped that Saturdays in January, Nellie could take obedience in the morning, followed immediately by Show Dogs in the afternoon, but I see that [[BLANK:4]] I see, though, that in April I could sequence back-to-back classes in BasicObedience and Search and Rescue (which would be good exercise for both of us). Is it possible to [[BLANK:5]] ? Cheers Michelle O’Brien",
       "image_url": "https://www.celpiphub.com/storage/pack/4/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "provide intensive training.",
             "encourage child participation.",
@@ -767,7 +769,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "walking to heel.",
             "your extended courses.",
@@ -779,7 +781,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "basic rescue techniques.",
             "simple show skills.",
@@ -791,7 +793,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "this is possible only in April.",
             "the two class times conflict.",
@@ -803,38 +805,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "get to the afternoon class in time",
             "take the Sunday afternoon class",
             "get to your centre by 1PM",
             "switch to the morning Search and Rescue"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Michelle wants Nellie to",
           "options": [
             "keep her safe.",
             "be very well trained.",
             "participate in shows.",
             "be very friendly."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "In this message, Michelle is trying to",
           "options": [
             "figure out a schedule.",
             "get course information.",
             "learn more training techniques.",
             "ask for a location change."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q8",
@@ -981,7 +983,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Global warming has drastically reduced the extent of sea ice in the Canadian high Arctic, whose islands are now navigable in summer without ice-breaking equipment. Recently a Danish coal carrier vessel, the Aurora Borealis, navigated this route from Vancouver, Canada to Pori, Finland. “We’ve proven the Northwest Passage is open to the world as a viable transoceanic shipping route. It shaved four days, 2,000 kilometres, and $200,000 off the Panama Canal route, and its deeper waters let us carry 25% more cargo,” said company spokesman Marcus Lindstrom. Like its Scandinavian and Russian counterparts, the Canadian government considers its arctic passage a national territorial waterway. Deemed “historic internal waters,” the route falls unquestionably under Canadian jurisdiction, explains Northern Development Minister Bruce Anderson. Anderson applauds a new atlas produced by cartographer Adriana Chevrier and Inuit elders, showing Inuit land and sea ice routes dating back centuries and shoring up Canada’s claim to the Arctic archipelago by virtue of the legal principle of long-time use and occupancy. Modern commercial traffic helps, too. As international law professor Zachary Michaels said in a public lecture, “Valuable legal precedents are established every time a foreign vessel makes the crossing while complying with its legal obligation to register with and be monitored by the Canadian Coast Guard.” Beyond that, annual prime ministerial visits and Canadian Forces exercises in the region bolster Canada’s claim. However, Canadian arctic sovereignty is recognized by neither the EU nor the US, the latter due to Republican-backed non-ratification of UNCLOS (the UN Convention on the Law of the Sea). The US considers the Northwest Passage an international waterway, balking at its northern neighbour’s registration and monitoring requirements and once allegedly steering a nuclear-powered submarine through the route without permission. “Recognition of Canadian arctic sovereignty would be detrimental to our economic interests,” said Republican senator Morris Homeniuk, who points out that Canada still owns no reliable modern patrol vessels, often depending on the US Talisman to escort its ageing Canadian icebreaker to safety. “This is not what sovereignty looks like,” says Homeniuk.",
+      "passage_text": "Global warming has drastically reduced the extent of sea ice in the Canadian high Arctic, whose islands are now navigable in summer without ice-breaking equipment. Recently a Danish coal carrier vessel, the Aurora Borealis, navigated this route from Vancouver, Canada to Pori, Finland. “We’ve proven the Northwest Passage is open to the world as a viable transoceanic shipping route. It shaved four days, 2,000 kilometres, and $200,000 off the Panama Canal route, and its deeper waters let us carry 25% more cargo,” said company spokesman Marcus Lindstrom. Like its Scandinavian and Russian counterparts, the Canadian government considers its arctic passage a national territorial waterway. Deemed “historic internal waters,” the route falls unquestionably under Canadian jurisdiction, explains Northern Development Minister Bruce Anderson. Anderson applauds a new atlas produced by cartographer Adriana Chevrier and Inuit elders, showing Inuit land and sea ice routes dating back centuries and shoring up Canada’s claim to the Arctic archipelago by virtue of the legal principle of long-time use and occupancy. Modern commercial traffic helps, too. As international law professor Zachary Michaels said in a public lecture, “Valuable legal precedents are established every time a foreign vessel makes the crossing while complying with its legal obligation to register with and be monitored by the Canadian Coast Guard.” Beyond that, annual prime ministerial visits and Canadian Forces exercises in the region bolster Canada’s claim. However, Canadian arctic sovereignty is recognized by neither the EU nor the US, the latter due to Republican-backed non-ratification of UNCLOS (the UN Convention on the Law of the Sea). The US considers the Northwest Passage an international waterway, balking at its northern neighbour’s registration and monitoring requirements and once allegedly steering a nuclear-powered submarine through the route without permission. “Recognition of Canadian arctic sovereignty would be detrimental to our economic interests,” said Republican senator Morris Homeniuk, who points out that Canada still owns no reliable modern patrol vessels, often depending on the US Talisman to escort its ageing Canadian icebreaker to safety. “This is not what sovereignty looks like,” says Homeniuk.",
       "items": [
         {
           "id": "r4-q1",
@@ -1130,7 +1132,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Your company has extra money to spend on office upgrades. Your boss wants to build 5 additional parking spaces for the employees. One of your co-workers, though, suggests building 30 bike stands to promote a healthy lifestyle instead. The company asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would prefer to have more parking spaces. I would prefer to have more bike stands. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Your company has extra money to spend on office upgrades. Your boss wants to build 5 additional parking spaces for the employees. One of your co-workers, though, suggests building 30 bike stands to promote a healthy lifestyle instead. The company asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to have more parking spaces.\nOption B: I would prefer to have more bike stands.",
+      "option_a": "I would prefer to have more parking spaces.",
+      "option_b": "I would prefer to have more bike stands."
     }
   ],
   "speaking": [

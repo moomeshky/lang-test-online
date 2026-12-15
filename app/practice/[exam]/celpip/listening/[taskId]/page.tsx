@@ -13,6 +13,7 @@ import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
 import { TtsButton } from "@/components/practice/shared";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
+import { CelpipInlineDropdown } from "@/components/celpip/CelpipInlineDropdown";
 
 const CELPIP_LISTENING_METAS: Record<
     string,
@@ -49,8 +50,8 @@ const CELPIP_LISTENING_METAS: Record<
     "5": {
         title: "Part 5: Listening to a Discussion",
         faTitle: "بخش ۵: مکالمه و جلسه کاری سه نفره",
-        duration: "6 mins • 8 questions",
-        defaultSeconds: 360,
+        duration: "8 mins • 8 questions",
+        defaultSeconds: 480,
         desc: "Watch/listen to a workplace discussion between three colleagues debating an office or project plan.",
     },
     "6": {
@@ -142,16 +143,25 @@ function CelpipListeningContent() {
     const [revealedItems, setRevealedItems] = useState<Record<string, boolean>>({});
     const [revealedQuestionText, setRevealedQuestionText] = useState<Record<string, boolean>>({});
     const [activeSegmentIdx, setActiveSegmentIdx] = useState<number>(0);
+    const [simSegDone, setSimSegDone] = useState<Record<number, boolean>>({});
+    const [simQPosInSeg, setSimQPosInSeg] = useState<number>(0);
+    const [simQTimer, setSimQTimer] = useState<number>(30);
     const [showTranscriptInPractice, setShowTranscriptInPractice] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [timeLeft, setTimeLeft] = useState<number>(taskMeta.defaultSeconds);
     const [isTimerPaused, setIsTimerPaused] = useState(false);
+
+    const isPart456 = taskNum === "4" || taskNum === "5" || taskNum === "6";
+    const isPart123 = taskNum === "1" || taskNum === "2" || taskNum === "3";
 
     const resetQuestionState = (q?: ExamQuestion) => {
         setSelectedAnswers({});
         setRevealedItems({});
         setRevealedQuestionText({});
         setActiveSegmentIdx(0);
+        setSimSegDone({});
+        setSimQPosInSeg(0);
+        setSimQTimer(30);
         setShowTranscriptInPractice(false);
         setIsSubmitted(false);
         setIsTimerPaused(false);
@@ -310,7 +320,11 @@ function CelpipListeningContent() {
     const activeTrackAudioUrl = (hasMultiSegments ? currentSegment?.audio_url : audioUrl) || audioUrl;
     const activeTrackImageUrl = currentSegment?.image_url || sceneImageUrl;
     const activeTranscript = (hasMultiSegments && !isSubmitted ? currentSegment?.transcript : "") || audioScript;
-    const visibleMcqEntries = useMemo(() => {
+
+    const hasMediaToWait = Boolean(videoUrl || activeTrackAudioUrl);
+    const isSimMediaFinished = !hasMediaToWait || Boolean(simSegDone[activeSegmentIdx]);
+
+    const segMcqEntries = useMemo(() => {
         return mcqItems
             .map((item, globalIdx) => ({ item, globalIdx }))
             .filter(({ item }) => {
@@ -318,6 +332,44 @@ function CelpipListeningContent() {
                 return (item.segmentIndex ?? 0) === activeSegmentIdx;
             });
     }, [mcqItems, hasMultiSegments, isSubmitted, activeSegmentIdx]);
+
+    const visibleMcqEntries = useMemo(() => {
+        if (isSubmitted) return mcqItems.map((item, globalIdx) => ({ item, globalIdx }));
+        if (isSimulation && isPart123) {
+            if (!isSimMediaFinished) return [];
+            const single = segMcqEntries[simQPosInSeg];
+            return single ? [single] : [];
+        }
+        return segMcqEntries;
+    }, [isSubmitted, isSimulation, isPart123, isSimMediaFinished, segMcqEntries, simQPosInSeg, mcqItems]);
+
+    const advanceSimQuestion = () => {
+        if (simQPosInSeg < segMcqEntries.length - 1) {
+            setSimQPosInSeg((p) => p + 1);
+            setSimQTimer(30);
+        } else if (hasMultiSegments && activeSegmentIdx < audioSegments.length - 1) {
+            setActiveSegmentIdx((s) => s + 1);
+            setSimQPosInSeg(0);
+            setSimQTimer(30);
+        } else {
+            handleSubmitPart();
+        }
+    };
+
+    // Per-question 30s countdown during Parts 1-3 Simulator question phase
+    useEffect(() => {
+        if (view !== "runner" || isSubmitted) return;
+        if (!isSimulation || !isPart123 || !isSimMediaFinished) return;
+        if (simQTimer <= 0) {
+            advanceSimQuestion();
+            return;
+        }
+        const t = setInterval(() => {
+            setSimQTimer((prev) => Math.max(0, prev - 1));
+        }, 1000);
+        return () => clearInterval(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [view, isSubmitted, isSimulation, isPart123, isSimMediaFinished, simQTimer, simQPosInSeg, activeSegmentIdx]);
 
     const answeredCount = Object.keys(selectedAnswers).length;
     const correctCount = mcqItems.reduce(
@@ -564,6 +616,9 @@ function CelpipListeningContent() {
                                     key={`${currentQ?.id || currentIndex}-vid`}
                                     videoSrc={videoUrl}
                                     isSimulation={isSimulation}
+                                    onPlaybackComplete={() =>
+                                        setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
+                                    }
                                 />
                             </div>
                         ) : (activeTrackAudioUrl || activeTranscript) && (
@@ -587,6 +642,9 @@ function CelpipListeningContent() {
                                                 hasMultiSegments
                                                     ? `🔊 پخش فایل صوتی بخش ${activeSegmentIdx + 1} (یک‌بار)`
                                                     : "🔊 پخش فایل صوتی رسمی (Listen Once)"
+                                            }
+                                            onPlaybackComplete={() =>
+                                                setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
                                             }
                                         />
                                     ) : (
@@ -691,7 +749,47 @@ function CelpipListeningContent() {
                             </div>
                         )}
 
-                        {visibleMcqEntries.map(({ item, globalIdx }) => {
+                        {/* Simulator Audio-First Lock Card: hide questions while media hasn't completed in Simulator */}
+                        {isSimulation && !isSubmitted && !isSimMediaFinished ? (
+                            <div
+                                dir="rtl"
+                                className="p-8 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/25 text-center space-y-3"
+                            >
+                                <Lock className="w-8 h-8 text-indigo-500 mx-auto" />
+                                <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+                                    {isPart123
+                                        ? "گوش دادن به فایل صوتی مکالمه (مرحله ۱)"
+                                        : videoUrl
+                                        ? "تماشای ویدیوی جلسه کاری (مرحله ۱)"
+                                        : "گوش دادن به فایل صوتی (مرحله ۱)"}
+                                </h3>
+                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
+                                    {isPart123
+                                        ? "مطابق ساختار رسمی آزمون CELPIP، ابتدا فایل صوتی مکالمه را از ستون سمت چپ پخش کنید. بلافاصله پس از اتمام صوت، سوالات یکی‌یکی روی صفحه ظاهر می‌شوند."
+                                        : "مطابق ساختار رسمی آزمون CELPIP، پس از اتمام پخش کامل فایل صوتی/ویدیویی، منوهای کشویی (Drop-down) سوالات فعال خواهند شد."}
+                                </p>
+                            </div>
+                        ) : null}
+
+                        {!(isSimulation && !isSubmitted && !isSimMediaFinished) &&
+                            isSimulation &&
+                            isPart123 &&
+                            !isSubmitted &&
+                            visibleMcqEntries.length > 0 && (
+                                <div
+                                    dir="rtl"
+                                    className="px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200"
+                                >
+                                    <span>
+                                        سوال {simQPosInSeg + 1} از {segMcqEntries.length} این بخش (تک‌پخش صوت سوال بدون بازگشت)
+                                    </span>
+                                    <span dir="ltr" className="font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700">
+                                        00:{String(simQTimer).padStart(2, "0")}
+                                    </span>
+                                </div>
+                            )}
+
+                        {!(isSimulation && !isSubmitted && !isSimMediaFinished) && visibleMcqEntries.map(({ item, globalIdx }) => {
                             const userChoiceIdx = selectedAnswers[item.id];
                             const isItemRevealed = isSubmitted || (!isSimulation && Boolean(revealedItems[item.id]));
                             const optionLetters = ["A", "B", "C", "D", "E"];
@@ -700,6 +798,7 @@ function CelpipListeningContent() {
                             const isQTextShown =
                                 isItemRevealed ||
                                 (!isSimulation && Boolean(revealedQuestionText[item.id]));
+                            const hasInlineBlank = isPart456 && item.stem.includes("_____");
 
                             return (
                                 <div
@@ -762,8 +861,30 @@ function CelpipListeningContent() {
                                                     </div>
                                                 )}
                                             </div>
+                                        ) : hasInlineBlank ? (
+                                            <div className="text-sm font-semibold text-slate-900 dark:text-white leading-8 flex-1">
+                                                <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
+                                                    Q{globalIdx + 1}
+                                                </span>
+                                                {item.stem.split(/(_____)/).map((partStr, pIdx) =>
+                                                    partStr === "_____" ? (
+                                                        <CelpipInlineDropdown
+                                                            key={pIdx}
+                                                            value={userChoiceIdx}
+                                                            options={item.options}
+                                                            disabled={isSubmitted}
+                                                            isRevealed={isItemRevealed}
+                                                            correctIndex={item.correctIndex}
+                                                            onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                            className="mx-1"
+                                                        />
+                                                    ) : (
+                                                        <React.Fragment key={pIdx}>{partStr}</React.Fragment>
+                                                    )
+                                                )}
+                                            </div>
                                         ) : (
-                                            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                                            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
                                                 <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
                                                     Q{globalIdx + 1}
                                                 </span>
@@ -789,7 +910,21 @@ function CelpipListeningContent() {
                                         )}
                                     </div>
 
-                                    {item.optionImages && item.optionImages.length > 0 ? (
+                                    {isPart456 ? (
+                                        !hasInlineBlank && (
+                                            <div dir="ltr">
+                                                <CelpipInlineDropdown
+                                                    value={userChoiceIdx}
+                                                    options={item.options}
+                                                    disabled={isSubmitted}
+                                                    isRevealed={isItemRevealed}
+                                                    correctIndex={item.correctIndex}
+                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                    className="w-full"
+                                                />
+                                            </div>
+                                        )
+                                    ) : item.optionImages && item.optionImages.length > 0 ? (
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
                                             {item.optionImages.map((imgUrl, optIdx) => {
                                                 const letter = optionLetters[optIdx] || String(optIdx + 1);
@@ -928,7 +1063,20 @@ function CelpipListeningContent() {
                             ← فهرست سوالات
                         </button>
                         <div className="flex items-center gap-2">
-                            {hasMultiSegments && !isSubmitted && activeSegmentIdx < audioSegments.length - 1 && (
+                            {isSimulation && isPart123 && !isSubmitted && isSimMediaFinished && (
+                                <button
+                                    type="button"
+                                    onClick={advanceSimQuestion}
+                                    className="px-5 py-2.5 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer shadow-sm"
+                                >
+                                    {simQPosInSeg < segMcqEntries.length - 1
+                                        ? `سوال بعدی (${simQPosInSeg + 2}/${segMcqEntries.length}) ←`
+                                        : hasMultiSegments && activeSegmentIdx < audioSegments.length - 1
+                                        ? `ادامه به بخش صوتی ${activeSegmentIdx + 2} ←`
+                                        : "ثبت نهایی بخش و مشاهده کارنامه"}
+                                </button>
+                            )}
+                            {(!isSimulation || isPart456 || isSubmitted) && hasMultiSegments && !isSubmitted && activeSegmentIdx < audioSegments.length - 1 && (
                                 <button
                                     type="button"
                                     onClick={() => setActiveSegmentIdx((s) => Math.min(audioSegments.length - 1, s + 1))}
@@ -937,20 +1085,22 @@ function CelpipListeningContent() {
                                     ادامه به بخش بعدی مکالمه ({activeSegmentIdx + 2}/{audioSegments.length}) ←
                                 </button>
                             )}
-                            <button
-                                type="button"
-                                disabled={answeredCount === 0 || isSubmitted}
-                                onClick={handleSubmitPart}
-                                className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
-                                    answeredCount === 0 || isSubmitted
-                                        ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
-                                        : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
-                                }`}
-                            >
-                                {isSubmitted
-                                    ? "پاسخ‌های این بخش ثبت شد"
-                                    : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
-                            </button>
+                            {(!isSimulation || isPart456 || isSubmitted) && (
+                                <button
+                                    type="button"
+                                    disabled={(isSimulation && !isSimMediaFinished) || answeredCount === 0 || isSubmitted}
+                                    onClick={handleSubmitPart}
+                                    className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
+                                        (isSimulation && !isSimMediaFinished) || answeredCount === 0 || isSubmitted
+                                            ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
+                                            : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
+                                    }`}
+                                >
+                                    {isSubmitted
+                                        ? "پاسخ‌های این بخش ثبت شد"
+                                        : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
+                                </button>
+                            )}
                         </div>
                     </div>
                 </div>

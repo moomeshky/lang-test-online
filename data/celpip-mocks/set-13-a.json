@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Ms. Alvarez, I am interested in enrolling in Spanish language classes at your school and would like a bit more information. Having reviewed the course information on your website, I’m excited about the variety of special activities offered in your classes and would like to enroll for the next semester. However, I’d like your advice as to which course and level would be most suitable for me. I have been studying Spanish at another local language school for the past three months, but I find that the teaching style is ineffective for my learning preferences. We are required to do a lot of self-study and are expected to teach ourselves the content before attending class. This is a real challenge because I have a full-time job and don’t have time to complete the four hours of homework assigned each week. As a result, I often feel lost in the class because I haven’t properly understood the content and the teacher doesn’t explain it well. The manner in which the courses are taught at my current school is not working for me. The main reason I chose to take Spanish classes was for fun, but so far my experience has been stressful. However, I think that the curriculum at your school looks really fun and interesting, especially the practical exercises such as cooking, dancing, and watching Spanish movies. I would appreciate your advice on course options. I’m looking for a class that focuses specifically on listening and speaking skills so that I am comfortable using the language when traveling. I have already studied the basics such as introductions and greetings, describing daily routines, and giving directions. After looking at your curriculum, I can’t decide whether your Beginner Level 2 or 3 class would be most appropriate. I would really appreciate your advice. Oh, perhaps we could arrange an interview by telephone so that you could suggest an appropriate level for me. You can reach me by email at this address or by phone at 902-244-4444 in the evenings after 6 p.m. I look forward to hearing from you! Regards, Erin LeBlanc",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Ms. LeBlanc, I hope your experiences have 7. not lessened your interest in encouraged",
+      "passage_text": "Dear Ms. Alvarez, I am interested in enrolling in Spanish language classes at your school and would like a bit more information. Having reviewed the course information on your website, I’m excited about the variety of special activities offered in your classes and would like to enroll for the next semester. However, I’d like your advice as to which course and level would be most suitable for me. I have been studying Spanish at another local language school for the past three months, but I find that the teaching style is ineffective for my learning preferences. We are required to do a lot of self-study and are expected to teach ourselves the content before attending class. This is a real challenge because I have a full-time job and don’t have time to complete the four hours of homework assigned each week. As a result, I often feel lost in the class because I haven’t properly understood the content and the teacher doesn’t explain it well. The manner in which the courses are taught at my current school is not working for me. The main reason I chose to take Spanish classes was for fun, but so far my experience has been stressful. However, I think that the curriculum at your school looks really fun and interesting, especially the practical exercises such as cooking, dancing, and watching Spanish movies. I would appreciate your advice on course options. I’m looking for a class that focuses specifically on listening and speaking skills so that I am comfortable using the language when traveling. I have already studied the basics such as introductions and greetings, describing daily routines, and giving directions. After looking at your curriculum, I can’t decide whether your Beginner Level 2 or 3 class would be most appropriate. I would really appreciate your advice. Oh, perhaps we could arrange an interview by telephone so that you could suggest an appropriate level for me. You can reach me by email at this address or by phone at 902-244-4444 in the evenings after 6 p.m. I look forward to hearing from you! Regards, Erin LeBlanc",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Ms. LeBlanc, I hope your experiences have [7 _____]",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Ms. LeBlanc, I hope your experiences have [[BLANK:7]]",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Erin is looking for",
           "options": [
             "an enjoyable conversation course.",
             "a more challenging course.",
             "a way to study more by herself.",
             "a way to learn Spanish cooking."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Erin is asking about",
           "options": [
             "which class she should take.",
             "the style of teaching at the school.",
             "how difficult Spanish is to learn.",
             "ways to make the classes more fun."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Most likely, Ms. Alvarez will",
           "options": [
             "be upset by the complaint.",
             "be sorry to see Erin leave.",
             "be happy to advise on a school.",
             "be glad to suggest a course."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Erin feels anxious in class because",
           "options": [
             "the course is boring.",
             "she cannot keep up.",
             "she needs more practice.",
             "the teacher is strict."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Erin would do better in her class if she",
           "options": [
             "liked the teacher more.",
             "was not working full-time.",
             "spent more time in class.",
             "received more homework."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -748,14 +749,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Course Schedule To: Peter Aikens; From: Kayla Valen; Dear Mr. Aikens, I see that I need 1. to meet with you about to select classes for your suggestions for my parents’ input on my course schedule. In the meantime, here are some of my questions and concerns. I realize that you tried to 2. give me the classes that I want enrol me in the easiest classes focus my courses in one subject assign only course requirements , but I’ve been given three different 3. history courses language courses literature courses science courses . I intend to major in languages, so I’d prefer to take Spanish. I don’t see a need for Computing Science as I’ve been working on computers since I was a little kid. For the same reason, I question the need for all 4. those required materials those suggested materials that recommended software those optional textbooks . If instead I could use my laptop in class, I could save a lot of trees. Lastly, regarding non-academic topics, are the activities and clubs 5. every week day every lunch break in the mornings also on weekends ? Is participation in these required? I take music lessons and swimming at the same times. Thanks! Kayla",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Course Schedule To: Peter Aikens; From: Kayla Valen; Dear Mr. Aikens, I see that I need [1 _____] my course schedule. In the meantime, here are some of my questions and concerns. I realize that you tried to [2 _____] , but I’ve been given three different [3 _____] . I intend to major in languages, so I’d prefer to take Spanish. I don’t see a need for Computing Science as I’ve been working on computers since I was a little kid. For the same reason, I question the need for all [4 _____] . If instead I could use my laptop in class, I could save a lot of trees. Lastly, regarding non-academic topics, are the activities and clubs [5 _____] ? Is participation in these required? I take music lessons and swimming at the same times. Thanks! Kayla",
+      "inline_cloze_text": "Subject: Course Schedule\nTo: Peter Aikens;\nFrom: Kayla Valen;\nDear Mr. Aikens, I see that I need [[BLANK:1]] my course schedule. In the meantime, here are some of my questions and concerns. I realize that you tried to [[BLANK:2]] , but I’ve been given three different [[BLANK:3]] . I intend to major in languages, so I’d prefer to take Spanish. I don’t see a need for Computing Science as I’ve been working on computers since I was a little kid. For the same reason, I question the need for all [[BLANK:4]] . If instead I could use my laptop in class, I could save a lot of trees. Lastly, regarding non-academic topics, are the activities and clubs [[BLANK:5]] ? Is participation in these required? I take music lessons and swimming at the same times. Thanks! Kayla",
       "image_url": "https://www.celpiphub.com/storage/pack/13/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "to meet with you about",
             "to select classes for",
@@ -767,7 +769,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "give me the classes that I want",
             "enrol me in the easiest classes",
@@ -779,7 +781,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "history courses",
             "language courses",
@@ -791,7 +793,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "those required materials",
             "those suggested materials",
@@ -803,38 +805,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "every week day",
             "every lunch break",
             "in the mornings",
             "also on weekends"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "What are the roles of Mr. Aikens and Kayla?",
           "options": [
             "counsellor and student",
             "counsellor and teacher",
             "teacher and student",
             "two students"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Why is Kayla concerned about the schedule?",
           "options": [
             "She prefers classes other than science.",
             "She wants courses related to her major.",
             "She’s worried about being bored.",
             "There are too many difficult courses."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q8",
@@ -981,7 +983,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Following the advice of experts, more and more health-conscious consumers are consuming fish at least twice a week for the heart-healthy benefit of essential omega-3 fatty acids. Nutritionist Andy Veinot not only urges consumers to ensure their fish choices contain sufficient levels of omega-3 fatty acids, but also to verify that the fish is free of contaminants. Veinot adds that the latter is usually not applicable to Canada due to federal regulations. Aquaculture, or fish farming, produces about one third of the world’s seafood. Most of the shrimp, salmon, and tilapia found in grocery stores is farmed. “If we didn’t have aquaculture, we wouldn’t have so much fish available,” says Maria Cordova, who prepares fish for her family three times a week. “Farmed fish is more reasonably priced than wild fish and is on hand at the market every day.” Catching farmed fish doesn’t depend on the weather or on government-set quotas, both of which affect fishing in the wild. Department of Aquaculture representative Marcus DeSilva argues that aquaculture helps preserve the ecology of the wild species; thus, overfishing and the endangerment of fish species are less prevalent. “Wild fish may have greater flavour, better appearance, and better nutrition, but farmed fish is more accessible and more ecology-minded,” he says. Critics of aquaculture are primarily concerned about contaminants. Fishermen control the diets of farmed fish and insert additives in the food. Veinot points out that this is where problems can arise. “The components of the food may not be healthy,” he says. Angela Crispino, president of the Council for Aquaculture Reform, carries the argument further. “The fish farm environment of tightly massed-together fish in the pens causes greater susceptibility to disease and, consequently, the administration of high doses of antibiotics. This is harmful to consumers.” Crispino adds that the water is usually contaminated, either from the fish themselves or from other environmental factors. Nonetheless, medical professionals and nutritionists maintain that many foods contain additives nowadays, but the benefits of eating fish far outweigh any perceived disadvantages.",
+      "passage_text": "Following the advice of experts, more and more health-conscious consumers are consuming fish at least twice a week for the heart-healthy benefit of essential omega-3 fatty acids. Nutritionist Andy Veinot not only urges consumers to ensure their fish choices contain sufficient levels of omega-3 fatty acids, but also to verify that the fish is free of contaminants. Veinot adds that the latter is usually not applicable to Canada due to federal regulations. Aquaculture, or fish farming, produces about one third of the world’s seafood. Most of the shrimp, salmon, and tilapia found in grocery stores is farmed. “If we didn’t have aquaculture, we wouldn’t have so much fish available,” says Maria Cordova, who prepares fish for her family three times a week. “Farmed fish is more reasonably priced than wild fish and is on hand at the market every day.” Catching farmed fish doesn’t depend on the weather or on government-set quotas, both of which affect fishing in the wild. Department of Aquaculture representative Marcus DeSilva argues that aquaculture helps preserve the ecology of the wild species; thus, overfishing and the endangerment of fish species are less prevalent. “Wild fish may have greater flavour, better appearance, and better nutrition, but farmed fish is more accessible and more ecology-minded,” he says. Critics of aquaculture are primarily concerned about contaminants. Fishermen control the diets of farmed fish and insert additives in the food. Veinot points out that this is where problems can arise. “The components of the food may not be healthy,” he says. Angela Crispino, president of the Council for Aquaculture Reform, carries the argument further. “The fish farm environment of tightly massed-together fish in the pens causes greater susceptibility to disease and, consequently, the administration of high doses of antibiotics. This is harmful to consumers.” Crispino adds that the water is usually contaminated, either from the fish themselves or from other environmental factors. Nonetheless, medical professionals and nutritionists maintain that many foods contain additives nowadays, but the benefits of eating fish far outweigh any perceived disadvantages.",
       "items": [
         {
           "id": "r4-q1",
@@ -1130,7 +1132,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Library or Playground There are plans to improve your city. Two different ideas are being discussed. One is to build a bigger library with more computers and more books. The other is to build a new playground. The playground in your neighborhood now is very small and old. The city planners want to ask the public for their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think the city should build a bigger library. I think the city should build a new playground. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Library or Playground There are plans to improve your city. Two different ideas are being discussed. One is to build a bigger library with more computers and more books. The other is to build a new playground. The playground in your neighborhood now is very small and old. The city planners want to ask the public for their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the city should build a bigger library.\nOption B: I think the city should build a new playground.",
+      "option_a": "I think the city should build a bigger library.",
+      "option_b": "I think the city should build a new playground."
     }
   ],
   "speaking": [

@@ -32,6 +32,7 @@ import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
+import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
 import {
   estimateCelpipClb,
   saveCelpipMockAttempt,
@@ -47,6 +48,7 @@ type MockStep =
   | { kind: "listening"; part: MockListeningPart; index: number }
   | { kind: "reading"; part: MockReadingPart; index: number }
   | { kind: "writing"; task: MockWritingTask; index: number }
+  | { kind: "mic_check" }
   | { kind: "speaking"; task: MockSpeakingTask; index: number }
   | { kind: "report" };
 
@@ -107,6 +109,7 @@ export default function CelpipFullMockRunner({
     mock.listening.forEach((part, index) => arr.push({ kind: "listening", part, index }));
     mock.reading.forEach((part, index) => arr.push({ kind: "reading", part, index }));
     mock.writing.forEach((task, index) => arr.push({ kind: "writing", task, index }));
+    if (mock.speaking.length > 0) arr.push({ kind: "mic_check" });
     mock.speaking.forEach((task, index) => arr.push({ kind: "speaking", task, index }));
     arr.push({ kind: "report" });
     return arr;
@@ -115,7 +118,8 @@ export default function CelpipFullMockRunner({
   const [stepIdx, setStepIdx] = useState<number>(() => {
     if (!initialModule) return 0;
     const norm = initialModule.toLowerCase();
-    const found = steps.findIndex((s) => s.kind === norm);
+    const targetKind = norm === "speaking" ? "mic_check" : norm;
+    const found = steps.findIndex((s) => s.kind === targetKind);
     return found > 0 ? found : 0;
   });
 
@@ -124,9 +128,14 @@ export default function CelpipFullMockRunner({
   // Persistent exam-wide state
   const [listeningAnswers, setListeningAnswers] = useState<Record<string, Record<string, number>>>({});
   const [listeningSegByPart, setListeningSegByPart] = useState<Record<string, number>>({});
+  const [listeningSimSegDone, setListeningSimSegDone] = useState<Record<string, Record<number, boolean>>>({});
+  const [listeningSimQPos, setListeningSimQPos] = useState<Record<string, number>>({});
+  const [listeningSimQTimer, setListeningSimQTimer] = useState<number>(30);
   const [listeningChecked, setListeningChecked] = useState<Record<string, boolean>>({});
   const [showListeningTranscript, setShowListeningTranscript] = useState(false);
   const [revealedQText, setRevealedQText] = useState<Record<string, boolean>>({});
+  const [micCheckUrl, setMicCheckUrl] = useState<string | null>(null);
+  const [isMicCheckRecording, setIsMicCheckRecording] = useState<boolean>(false);
 
   const [readingAnswers, setReadingAnswers] = useState<Record<string, Record<string, number>>>({});
   const [readingChecked, setReadingChecked] = useState<Record<string, boolean>>({});
@@ -179,6 +188,9 @@ export default function CelpipFullMockRunner({
     if (!s) return;
     if (s.kind === "listening" || s.kind === "reading") {
       setStepTimerLeft(s.part.duration_seconds || 480);
+      if (s.kind === "listening") {
+        setListeningSimQTimer(30);
+      }
     } else if (s.kind === "writing") {
       setStepTimerLeft(s.task.duration_seconds || 1560);
     } else if (s.kind === "speaking") {
@@ -404,6 +416,73 @@ export default function CelpipFullMockRunner({
   const optionLetters = ["A", "B", "C", "D", "E"];
   const activeModuleOrder = ["listening", "reading", "writing", "speaking"] as const;
 
+  const runMicCheckRecord = async () => {
+    setMicError(null);
+    setMicCheckUrl(null);
+    if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setMicError("مرورگر شما از ضبط میکروفون پشتیبانی نمی‌کند.");
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks: Blob[] = [];
+      const rec = new MediaRecorder(stream);
+      setIsMicCheckRecording(true);
+      rec.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+      };
+      rec.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setIsMicCheckRecording(false);
+        const blob = new Blob(chunks, { type: "audio/webm" });
+        setMicCheckUrl(URL.createObjectURL(blob));
+      };
+      rec.start();
+      setTimeout(() => {
+        if (rec.state !== "inactive") rec.stop();
+      }, 4500);
+    } catch {
+      setIsMicCheckRecording(false);
+      setMicError("دسترسی میکروفون مسدود شد — لطفاً مجوز میکروفون مرورگر را فعال کنید.");
+    }
+  };
+
+  // Per-question 30s countdown during Listening Parts 1-3 Simulator mode
+  useEffect(() => {
+    if (currentStep.kind !== "listening" || !isSimulation) return;
+    const part = currentStep.part;
+    if (part.part_number > 3) return;
+    const segments = part.audio_segments || [];
+    const segIdx = listeningSegByPart[part.section] ?? 0;
+    const segDone = Boolean(listeningSimSegDone[part.section]?.[segIdx]);
+    if (!segDone) return;
+
+    const segItems = part.items.filter((it) =>
+      segments.length > 1 ? (it.segment_index ?? 0) === segIdx : true
+    );
+    const qPos = listeningSimQPos[part.section] ?? 0;
+
+    if (listeningSimQTimer <= 0) {
+      if (qPos < segItems.length - 1) {
+        setListeningSimQPos((prev) => ({ ...prev, [part.section]: qPos + 1 }));
+        setListeningSimQTimer(30);
+      } else if (segments.length > 1 && segIdx < segments.length - 1) {
+        setListeningSegByPart((prev) => ({ ...prev, [part.section]: segIdx + 1 }));
+        setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
+        setListeningSimQTimer(30);
+      } else {
+        handleNextStep();
+      }
+      return;
+    }
+
+    const t = setInterval(() => {
+      setListeningSimQTimer((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStep, isSimulation, listeningSegByPart, listeningSimSegDone, listeningSimQPos, listeningSimQTimer]);
+
   const moduleProgressLabel = () => {
     if (currentStep.kind === "intro") return "معرفی آزمون کامل ماک";
     if (currentStep.kind === "listening")
@@ -412,6 +491,7 @@ export default function CelpipFullMockRunner({
       return `Reading • Part ${currentStep.part.part_number} of ${mock.reading.length}`;
     if (currentStep.kind === "writing")
       return `Writing • Task ${currentStep.task.task_number} of ${mock.writing.length}`;
+    if (currentStep.kind === "mic_check") return "Speaking • Microphone Check";
     if (currentStep.kind === "speaking")
       return `Speaking • Task ${currentStep.task.task_number} of ${mock.speaking.length}`;
     return "کارنامه و تحلیل ۴ مهارت (Score Report)";
@@ -574,6 +654,8 @@ export default function CelpipFullMockRunner({
                   ? `R${s.part.part_number}`
                   : s.kind === "writing"
                   ? `W${s.task.task_number}`
+                  : s.kind === "mic_check"
+                  ? "Mic"
                   : s.kind === "speaking"
                   ? `S${s.task.task_number}`
                   : "Report";
@@ -682,6 +764,8 @@ export default function CelpipFullMockRunner({
         const part = currentStep.part;
         const segments = part.audio_segments || [];
         const hasMultiSeg = segments.length > 1;
+        const isPart456 = part.part_number >= 4;
+        const isPart123 = part.part_number <= 3;
         const activeSegIdx = listeningSegByPart[part.section] ?? 0;
         const currentSeg = hasMultiSeg ? segments[activeSegIdx] || segments[0] : segments[0];
         const activeAudioUrl = (hasMultiSeg ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
@@ -690,12 +774,36 @@ export default function CelpipFullMockRunner({
         const partAnsMap = listeningAnswers[part.section] || {};
         const isPartChecked = !isSimulation && Boolean(listeningChecked[part.section]);
 
-        const visibleItems = part.items
+        const hasMedia = Boolean(part.video_url || activeAudioUrl);
+        const isSimMediaDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+
+        const segEntries = part.items
           .map((item, idx) => ({ item, idx }))
           .filter(({ item }) => {
             if (!hasMultiSeg || isPartChecked) return true;
             return (item.segment_index ?? 0) === activeSegIdx;
           });
+
+        const simQPos = listeningSimQPos[part.section] ?? 0;
+        const visibleItems =
+          isSimulation && isPart123
+            ? isSimMediaDone && segEntries[simQPos]
+              ? [segEntries[simQPos]]
+              : []
+            : segEntries;
+
+        const handleSimAdvanceP123 = () => {
+          if (simQPos < segEntries.length - 1) {
+            setListeningSimQPos((prev) => ({ ...prev, [part.section]: simQPos + 1 }));
+            setListeningSimQTimer(30);
+          } else if (hasMultiSeg && activeSegIdx < segments.length - 1) {
+            setListeningSegByPart((prev) => ({ ...prev, [part.section]: activeSegIdx + 1 }));
+            setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
+            setListeningSimQTimer(30);
+          } else {
+            handleNextStep();
+          }
+        };
 
         return (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -728,7 +836,7 @@ export default function CelpipFullMockRunner({
               {hasMultiSeg && (
                 <div className="flex flex-wrap gap-1.5" dir="rtl">
                   {segments.map((seg, sIdx) => {
-                    const disabled = isSimulation && sIdx < activeSegIdx;
+                    const disabled = isSimulation && sIdx !== activeSegIdx;
                     return (
                       <button
                         key={seg.audio_url || sIdx}
@@ -757,6 +865,12 @@ export default function CelpipFullMockRunner({
                   key={`${mock.slug}-${part.section}-vid`}
                   videoSrc={part.video_url}
                   isSimulation={isSimulation}
+                  onPlaybackComplete={() =>
+                    setListeningSimSegDone((prev) => ({
+                      ...prev,
+                      [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: true },
+                    }))
+                  }
                 />
               ) : activeAudioUrl ? (
                 <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800 space-y-2">
@@ -768,6 +882,12 @@ export default function CelpipFullMockRunner({
                       key={`${mock.slug}-${part.section}-seg${activeSegIdx}-sim`}
                       audioSrc={activeAudioUrl}
                       label="🔊 پخش فایل صوتی رسمی (یک‌بار)"
+                      onPlaybackComplete={() =>
+                        setListeningSimSegDone((prev) => ({
+                          ...prev,
+                          [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: true },
+                        }))
+                      }
                     />
                   ) : (
                     <audio
@@ -812,9 +932,37 @@ export default function CelpipFullMockRunner({
 
             {/* Right: Questions */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-              {visibleItems.map(({ item, idx }) => {
+              {isSimulation && !isSimMediaDone && (
+                <div dir="rtl" className="p-8 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/25 text-center space-y-2">
+                  <Lock className="w-7 h-7 text-indigo-500 mx-auto" />
+                  <div className="text-sm font-black text-slate-900 dark:text-white">
+                    {isPart123
+                      ? "مرحله ۱: گوش دادن به فایل صوتی مکالمه"
+                      : part.video_url
+                      ? "مرحله ۱: تماشای ویدیوی جلسه کاری"
+                      : "مرحله ۱: گوش دادن به فایل صوتی"}
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {isPart123
+                      ? "ابتدا فایل صوتی را پخش کنید؛ بلافاصله پس از اتمام، سوالات صوتی یکی‌یکی نمایش داده می‌شوند."
+                      : "پس از پایان پخش فایل صوتی/ویدیویی، منوهای کشویی (Drop-down) سوالات فعال خواهند شد."}
+                  </p>
+                </div>
+              )}
+
+              {isSimulation && isPart123 && isSimMediaDone && visibleItems.length > 0 && (
+                <div dir="rtl" className="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200">
+                  <span>سوال {simQPos + 1} از {segEntries.length}</span>
+                  <span dir="ltr" className="font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700">
+                    00:{String(listeningSimQTimer).padStart(2, "0")}
+                  </span>
+                </div>
+              )}
+
+              {(!isSimulation || isSimMediaDone) && visibleItems.map(({ item, idx }) => {
                 const selected = partAnsMap[item.id];
                 const isQTextOpen = !isSimulation && Boolean(revealedQText[item.id]);
+                const hasInlineBlank = isPart456 && item.prompt.includes("_____");
 
                 return (
                   <div
@@ -867,6 +1015,32 @@ export default function CelpipFullMockRunner({
                           </p>
                         )}
                       </div>
+                    ) : hasInlineBlank ? (
+                      <div className="text-sm font-semibold text-slate-900 dark:text-white leading-8" dir="ltr">
+                        <span className="px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
+                          Q{idx + 1}
+                        </span>
+                        {item.prompt.split(/(_____)/).map((partStr, pIdx) =>
+                          partStr === "_____" ? (
+                            <CelpipInlineDropdown
+                              key={pIdx}
+                              value={selected}
+                              options={item.options}
+                              isRevealed={isPartChecked}
+                              correctIndex={item.correct_index}
+                              onChange={(optIdx) =>
+                                setListeningAnswers((prev) => ({
+                                  ...prev,
+                                  [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                                }))
+                              }
+                              className="mx-1"
+                            />
+                          ) : (
+                            <React.Fragment key={pIdx}>{partStr}</React.Fragment>
+                          )
+                        )}
+                      </div>
                     ) : (
                       <h3 className="text-sm font-bold text-slate-900 dark:text-white" dir="ltr">
                         <span className="px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
@@ -876,7 +1050,25 @@ export default function CelpipFullMockRunner({
                       </h3>
                     )}
 
-                    {item.option_images && item.option_images.length > 0 ? (
+                    {isPart456 ? (
+                      !hasInlineBlank && (
+                        <div dir="ltr">
+                          <CelpipInlineDropdown
+                            value={selected}
+                            options={item.options}
+                            isRevealed={isPartChecked}
+                            correctIndex={item.correct_index}
+                            onChange={(optIdx) =>
+                              setListeningAnswers((prev) => ({
+                                ...prev,
+                                [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                              }))
+                            }
+                            className="w-full"
+                          />
+                        </div>
+                      )
+                    ) : item.option_images && item.option_images.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" dir="ltr">
                         {item.option_images.map((imgUrl, optIdx) => {
                           const letter = optionLetters[optIdx] || String(optIdx + 1);
@@ -953,7 +1145,24 @@ export default function CelpipFullMockRunner({
                 )}
 
                 <div className="flex items-center gap-2 mr-auto">
-                  {hasMultiSeg && activeSegIdx < segments.length - 1 ? (
+                  {isSimulation && isPart123 ? (
+                    isSimMediaDone && (
+                      <button
+                        type="button"
+                        onClick={handleSimAdvanceP123}
+                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm"
+                      >
+                        <span>
+                          {simQPos < segEntries.length - 1
+                            ? `سوال بعدی (${simQPos + 2}/${segEntries.length})`
+                            : hasMultiSeg && activeSegIdx < segments.length - 1
+                            ? `بخش صوتی ${activeSegIdx + 2}`
+                            : "بخش بعدی (NEXT)"}
+                        </span>
+                        <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                      </button>
+                    )
+                  ) : hasMultiSeg && activeSegIdx < segments.length - 1 ? (
                     <button
                       type="button"
                       onClick={() =>
@@ -966,8 +1175,13 @@ export default function CelpipFullMockRunner({
                   ) : (
                     <button
                       type="button"
+                      disabled={isSimulation && !isSimMediaDone}
                       onClick={handleNextStep}
-                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold cursor-pointer shadow-sm"
+                      className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-xs font-bold shadow-sm ${
+                        isSimulation && !isSimMediaDone
+                          ? "bg-slate-400 cursor-not-allowed"
+                          : "bg-[var(--theme-primary)] hover:opacity-90 cursor-pointer"
+                      }`}
                     >
                       <span>مرحله بعدی (NEXT)</span>
                       <ChevronRight className="w-4 h-4 rtl:rotate-180" />
@@ -985,6 +1199,24 @@ export default function CelpipFullMockRunner({
         const part = currentStep.part;
         const ansMap = readingAnswers[part.section] || {};
         const isPartChecked = !isSimulation && Boolean(readingChecked[part.section]);
+        const inlineCloze = part.inline_cloze_text || "";
+        const clozeBlankSet = new Set<number>();
+        for (const m of inlineCloze.matchAll(/\[\[BLANK:(\d+)\]\]/g)) {
+          clozeBlankSet.add(parseInt(m[1], 10));
+        }
+        const itemsByNum: Record<number, CelpipClozeItemRef> = {};
+        part.items.forEach((it) => {
+          itemsByNum[it.number] = {
+            id: it.id,
+            options: it.options,
+            correctIndex: it.correct_index,
+          };
+        });
+        const standaloneItems =
+          inlineCloze && clozeBlankSet.size > 0
+            ? part.items.filter((it) => !clozeBlankSet.has(it.number))
+            : part.items;
+        const isPart3 = part.part_number === 3;
 
         return (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1014,7 +1246,7 @@ export default function CelpipFullMockRunner({
                 </div>
               )}
 
-              {part.secondary_passage && (
+              {!inlineCloze && part.secondary_passage && (
                 <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-amber-50/50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200/70 dark:border-amber-800/50" dir="ltr">
                   <div className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1.5">
                     Response / Companion Text:
@@ -1024,57 +1256,100 @@ export default function CelpipFullMockRunner({
               )}
             </div>
 
-            {/* Right: Questions */}
+            {/* Right: Questions + Inline Drop-downs */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 overflow-y-auto max-h-[82vh]">
-              {part.items.map((item) => {
+              {inlineCloze && part.part_number === 2 && (
+                <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2">
+                  <div className="text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
+                    🔽 تکمیل ایمیل با منوهای کشویی داخل متن (Drop-down Menus):
+                  </div>
+                  <CelpipClozeText
+                    text={inlineCloze}
+                    itemsByNumber={itemsByNum}
+                    selectedAnswers={ansMap}
+                    isRevealed={isPartChecked}
+                    onSelect={(itemId, optIdx) =>
+                      setReadingAnswers((prev) => ({
+                        ...prev,
+                        [part.section]: { ...(prev[part.section] || {}), [itemId]: optIdx },
+                      }))
+                    }
+                  />
+                </div>
+              )}
+
+              {standaloneItems.map((item) => {
                 const selected = ansMap[item.id];
                 return (
                   <div
                     key={item.id}
                     className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-2.5"
                   >
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug" dir="ltr">
-                      <span className="px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
-                        Q{item.number}
-                      </span>
-                      {item.prompt}
-                    </h3>
-
-                    <div className="space-y-1.5" dir="ltr">
-                      {item.options.map((opt, optIdx) => {
-                        const letter = optionLetters[optIdx] || String(optIdx + 1);
-                        const isSel = selected === optIdx;
-                        const isCorr = item.correct_index !== null && optIdx === item.correct_index;
-                        let cls = "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 text-slate-800 dark:text-slate-200";
-                        if (isSel) cls = "border-amber-600 bg-amber-50/70 dark:bg-amber-950/50 text-amber-950 dark:text-amber-100";
-                        if (isPartChecked && item.correct_index !== null) {
-                          if (isCorr) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200";
-                          else if (isSel && !isCorr) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
-                        }
-
-                        return (
-                          <button
-                            key={optIdx}
-                            type="button"
-                            onClick={() =>
-                              setReadingAnswers((prev) => ({
-                                ...prev,
-                                [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                              }))
-                            }
-                            className={`w-full p-2.5 rounded-xl border text-left flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer ${cls}`}
-                          >
-                            <span className={`w-6 h-6 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border ${isSel ? "bg-amber-600 text-white border-amber-600" : "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600"}`}>
-                              {letter}
-                            </span>
-                            <span className="flex-1">{opt}</span>
-                          </button>
-                        );
-                      })}
+                    <div className="flex items-start justify-between gap-2" dir="ltr">
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
+                        <span className="px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
+                          Q{item.number}
+                        </span>
+                        {item.prompt}
+                      </h3>
+                      {isPart3 && (
+                        <CelpipInlineDropdown
+                          compact
+                          value={selected}
+                          options={item.options}
+                          isRevealed={isPartChecked}
+                          correctIndex={item.correct_index}
+                          onChange={(optIdx) =>
+                            setReadingAnswers((prev) => ({
+                              ...prev,
+                              [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                            }))
+                          }
+                          placeholder="A–E"
+                        />
+                      )}
                     </div>
+
+                    {!isPart3 && (
+                      <div dir="ltr">
+                        <CelpipInlineDropdown
+                          value={selected}
+                          options={item.options}
+                          isRevealed={isPartChecked}
+                          correctIndex={item.correct_index}
+                          onChange={(optIdx) =>
+                            setReadingAnswers((prev) => ({
+                              ...prev,
+                              [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                            }))
+                          }
+                          className="w-full"
+                        />
+                      </div>
+                    )}
                   </div>
                 );
               })}
+
+              {inlineCloze && part.part_number !== 2 && (
+                <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2">
+                  <div className="text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
+                    🔽 تکمیل متن پاسخ / نظر با منوهای کشویی (Drop-down Menus):
+                  </div>
+                  <CelpipClozeText
+                    text={inlineCloze}
+                    itemsByNumber={itemsByNum}
+                    selectedAnswers={ansMap}
+                    isRevealed={isPartChecked}
+                    onSelect={(itemId, optIdx) =>
+                      setReadingAnswers((prev) => ({
+                        ...prev,
+                        [part.section]: { ...(prev[part.section] || {}), [itemId]: optIdx },
+                      }))
+                    }
+                  />
+                </div>
+              )}
 
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2" dir="rtl">
                 {!isSimulation && (
@@ -1141,22 +1416,31 @@ export default function CelpipFullMockRunner({
 
               {task.task_number === 2 && (
                 <div className="space-y-2" dir="ltr">
-                  <div className="text-xs font-bold text-slate-600 dark:text-slate-300">Selected Survey Choice:</div>
-                  <div className="flex gap-2">
-                    {(["A", "B"] as const).map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setWritingSurveyChoice(opt)}
-                        className={`px-4 py-2 rounded-xl border text-xs font-bold cursor-pointer ${
-                          writingSurveyChoice === opt
-                            ? "bg-indigo-600 text-white border-indigo-600"
-                            : "bg-surface text-text-main border-card-border"
-                        }`}
-                      >
-                        Option {opt}
-                      </button>
-                    ))}
+                  <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                    Choose ONE Survey Option:
+                  </div>
+                  <div className="space-y-2">
+                    {(["A", "B"] as const).map((opt) => {
+                      const desc =
+                        opt === "A"
+                          ? task.option_a || "Option A as described in the survey prompt."
+                          : task.option_b || "Option B as described in the survey prompt.";
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setWritingSurveyChoice(opt)}
+                          className={`w-full p-3 rounded-xl border-2 text-left text-xs transition cursor-pointer ${
+                            writingSurveyChoice === opt
+                              ? "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-100 border-indigo-600"
+                              : "bg-surface text-text-main border-card-border hover:border-indigo-300"
+                          }`}
+                        >
+                          <span className="font-black mr-1.5">Option {opt}:</span>
+                          <span>{desc}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -1207,6 +1491,60 @@ export default function CelpipFullMockRunner({
           </div>
         );
       })()}
+
+      {/* ================= STEP: SPEAKING MIC CHECK ================= */}
+      {currentStep.kind === "mic_check" && (
+        <div className="p-6 rounded-2xl ui-card border border-card-border shadow-xs space-y-4" dir="rtl">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <Mic className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-black text-text-main">
+                تست میکروفون پیش از شروع Speaking (Practice Microphone Check)
+              </h2>
+              <p className="text-xs text-text-muted mt-0.5">
+                مطابق بخش Practice پیش از آزمون رسمی Speaking، می‌توانید ۴ ثانیه صدای خود را برای اطمینان از کارکرد میکروفون ضبط و پخش کنید.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              disabled={isMicCheckRecording}
+              onClick={runMicCheckRecord}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer transition ${
+                isMicCheckRecording ? "bg-rose-600 animate-pulse" : "bg-blue-600 hover:bg-blue-700"
+              }`}
+            >
+              <Mic className="w-4 h-4" />
+              <span>{isMicCheckRecording ? "🔴 در حال ضبط تست ۴ ثانیه‌ای..." : "ضبط تست میکروفون (۴ ثانیه)"}</span>
+            </button>
+
+            {micCheckUrl && (
+              <audio controls src={micCheckUrl} className="h-10 max-w-xs" />
+            )}
+          </div>
+
+          {micError && (
+            <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-semibold text-amber-800 dark:text-amber-200">
+              {micError}
+            </div>
+          )}
+
+          <div className="pt-3 border-t border-card-border flex justify-end">
+            <button
+              type="button"
+              onClick={handleNextStep}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold cursor-pointer shadow-sm"
+            >
+              <span>شروع Speaking Task 1</span>
+              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ================= STEP: SPEAKING ================= */}
       {currentStep.kind === "speaking" && (() => {
@@ -1267,10 +1605,24 @@ export default function CelpipFullMockRunner({
                             : "border-card-border bg-surface hover:border-blue-300"
                         }`}
                       >
-                        <div className="text-xs font-bold text-text-main">
-                          Option {oi === 0 ? "A" : "B"}: {opt.name}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-text-main">
+                            Option {oi === 0 ? "A" : "B"}: {opt.name}
+                          </span>
+                          {opt.price && (
+                            <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-200 text-[11px] font-bold">
+                              {opt.price}
+                            </span>
+                          )}
                         </div>
                         <img src={opt.image_url} alt={opt.name} className="w-full h-44 object-contain rounded-lg bg-white" />
+                        {Array.isArray(opt.specs) && opt.specs.length > 0 && (
+                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-text-muted">
+                            {opt.specs.map((sp, si) => (
+                              <li key={si}>{sp}</li>
+                            ))}
+                          </ul>
+                        )}
                       </button>
                     ))}
                   </div>
@@ -1283,18 +1635,46 @@ export default function CelpipFullMockRunner({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {chosenCard && (
                       <div className="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-2">
-                        <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                          ✓ Your Choice: {chosenCard.name}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                            ✓ Your Choice: {chosenCard.name}
+                          </span>
+                          {chosenCard.price && (
+                            <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold">
+                              {chosenCard.price}
+                            </span>
+                          )}
                         </div>
                         <img src={chosenCard.image_url} alt={chosenCard.name} className="w-full h-44 object-contain rounded-lg bg-white" />
+                        {Array.isArray(chosenCard.specs) && chosenCard.specs.length > 0 && (
+                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-text-muted">
+                            {chosenCard.specs.map((sp, si) => (
+                              <li key={si}>{sp}</li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     )}
                     {task.compare_counter_option && (
                       <div className="p-3 rounded-xl border border-card-border bg-surface space-y-2">
-                        <div className="text-xs font-bold text-text-muted">
-                          Counter Option: {task.compare_counter_option.name}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-text-muted">
+                            Counter Option: {task.compare_counter_option.name}
+                          </span>
+                          {task.compare_counter_option.price && (
+                            <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold">
+                              {task.compare_counter_option.price}
+                            </span>
+                          )}
                         </div>
                         <img src={task.compare_counter_option.image_url} alt={task.compare_counter_option.name} className="w-full h-44 object-contain rounded-lg bg-white" />
+                        {Array.isArray(task.compare_counter_option.specs) && task.compare_counter_option.specs.length > 0 && (
+                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-text-muted">
+                            {task.compare_counter_option.specs.map((sp, si) => (
+                              <li key={si}>{sp}</li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     )}
                   </div>

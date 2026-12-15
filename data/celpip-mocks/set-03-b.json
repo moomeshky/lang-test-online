@@ -606,68 +606,67 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Mr. Meyer, I am writing about the new driving restrictions your government department is suggesting for new drivers in the province. I definitely agree that certain restrictions are necessary to ensure road safety. However, I disagree with one major point. Your department is proposing a “single passenger” restriction that allows a novice driver to have one passenger, unless the passengers are immediate family members. Your logic is simply that novice drivers are usually teenagers, and a car full of teenagers is distracting to the driver. You state that this rule has done much to reduce the incidence of crashes in other provinces. There is simply no conclusive evidence to support this claim. In fact, there’s a major reason why the “one-passenger” rule might actually lead to more accidents on the road. Take for example a situation that happened last Saturday. My 16-year-old son, John, who recently got his novice driver’s license, needed to work on a school project with five of his classmates. They were making a short film for their history class, which required them to drive around the city visiting various museums. John has use of my van, which seats six people. Under the current law, he can drive his friends. He is a safe driver and no accidents happened. Under the proposed restriction, John would be legally allowed to drive only one passenger. His friends, who are also new drivers, would then have to take two other vehicles. Therefore, the “one-passenger” rule would actually triple the possibility of a crash by requiring the use of three cars, when only one was needed! Where’s the safety in that? Because most novice drivers are teenagers, the proposal for the “one-passenger” rule will lead to more inexperienced teenage drivers being on the road at one time. Where two or three teenagers are following each other in separate cars, they may act foolishly by driving too fast or passing dangerously. I recognize the good intention behind your proposal, but I wonder if it will actually be effective. Sincerely, James Brandt",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice fo",
+      "passage_text": "Dear Mr. Meyer, I am writing about the new driving restrictions your government department is suggesting for new drivers in the province. I definitely agree that certain restrictions are necessary to ensure road safety. However, I disagree with one major point. Your department is proposing a “single passenger” restriction that allows a novice driver to have one passenger, unless the passengers are immediate family members. Your logic is simply that novice drivers are usually teenagers, and a car full of teenagers is distracting to the driver. You state that this rule has done much to reduce the incidence of crashes in other provinces. There is simply no conclusive evidence to support this claim. In fact, there’s a major reason why the “one-passenger” rule might actually lead to more accidents on the road. Take for example a situation that happened last Saturday. My 16-year-old son, John, who recently got his novice driver’s license, needed to work on a school project with five of his classmates. They were making a short film for their history class, which required them to drive around the city visiting various museums. John has use of my van, which seats six people. Under the current law, he can drive his friends. He is a safe driver and no accidents happened. Under the proposed restriction, John would be legally allowed to drive only one passenger. His friends, who are also new drivers, would then have to take two other vehicles. Therefore, the “one-passenger” rule would actually triple the possibility of a crash by requiring the use of three cars, when only one was needed! Where’s the safety in that? Because most novice drivers are teenagers, the proposal for the “one-passenger” rule will lead to more inexperienced teenage drivers being on the road at one time. Where two or three teenagers are following each other in separate cars, they may act foolishly by driving too fast or passing dangerously. I recognize the good intention behind your proposal, but I wonder if it will actually be effective. Sincerely, James Brandt",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "James Brandt is a",
           "options": [
             "teenage driver.",
             "driving instructor.",
             "new driver’s parent.",
             "novice driver."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "The proposed rule will prohibit new drivers from carrying",
           "options": [
             "more than one non-family passenger.",
             "teenagers as passengers.",
             "non-family members as passengers.",
             "other new drivers as passengers."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "According to James, the proposed rule",
           "options": [
             "may reduce accidents by new drivers.",
             "is based on a careful study of the facts.",
             "is unfair for the parents of new drivers.",
             "may increase the risk of accidents."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "If the proposed rule becomes law, John",
           "options": [
             "can’t drive his 5 classmates.",
             "can drive a van with 5 passengers.",
             "can drive without his parent’s knowledge.",
             "can’t drive his family members."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "John",
           "options": [
             "acted irresponsibly with his passengers.",
             "didn’t take any passengers.",
             "knows his responsibilities as a driver.",
             "was pressured to drive foolishly and dangerously."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q6",
@@ -748,14 +747,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: English as a Second Language Summer Camp To: Ray Carly From: Aries Singler Hi Ray, Sarah and I met this morning to finalize the Summer Camp schedule but we need your input before we make it official, and inform the teachers about their 1. class times. students’ names. schedule changes. work benefits. Last year, a couple of teachers had to rush through the material, do you think that 2. allowing students to get more sleep in the morning giving students opportunities to socialize outside campus making the material more appealing for teachers starting the day at 9 a.m. instead of 9:35 a.m. would resolve the problem? You will see that this year 3. there is only one social activity per day. all classes are concentrated before lunch. there are no social activities in the morning. students will not leave the campus everyday. Also, neither of us knows whether we are providing all meals or just breakfast and supper like last year. We only know that the 4. outings lessons books accommodation are included in the tuition under social activities. Finally, we need to make a final decision about 5. who’s chaperoning the students to the transportation to and from how long we’ll be staying at the facilities we’ll have access to at the campsite after the ferry ride to Victoria Island. Sarah suggested we charter a bus to pick us up at the ferry station but I thought this year’s campsite was only accessible by boat. Please let us know, Aries",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: English as a Second Language Summer Camp To: Ray Carly From: Aries Singler Hi Ray, Sarah and I met this morning to finalize the Summer Camp schedule but we need your input before we make it official, and inform the teachers about their [1 _____] Last year, a couple of teachers had to rush through the material, do you think that [2 _____] would resolve the problem? You will see that this year [3 _____] Also, neither of us knows whether we are providing all meals or just breakfast and supper like last year. We only know that the [4 _____] are included in the tuition under social activities. Finally, we need to make a final decision about [5 _____] the campsite after the ferry ride to Victoria Island. Sarah suggested we charter a bus to pick us up at the ferry station but I thought this year’s campsite was only accessible by boat. Please let us know, Aries",
+      "inline_cloze_text": "Subject: English as a Second Language Summer Camp\nTo: Ray Carly\nFrom: Aries Singler\nHi Ray, Sarah and I met this morning to finalize the Summer Camp schedule but we need your input before we make it official, and inform the teachers about their [[BLANK:1]] Last year, a couple of teachers had to rush through the material, do you think that [[BLANK:2]] would resolve the problem? You will see that this year [[BLANK:3]] Also, neither of us knows whether we are providing all meals or just breakfast and supper like last year. We only know that the [[BLANK:4]] are included in the tuition under social activities. Finally, we need to make a final decision about [[BLANK:5]] the campsite after the ferry ride to Victoria Island. Sarah suggested we charter a bus to pick us up at the ferry station but I thought this year’s campsite was only accessible by boat. Please let us know, Aries",
       "image_url": "https://www.celpiphub.com/storage/pack/3/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "class times.",
             "students’ names.",
@@ -767,7 +767,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "allowing students to get more sleep in the morning",
             "giving students opportunities to socialize outside campus",
@@ -779,7 +779,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "there is only one social activity per day.",
             "all classes are concentrated before lunch.",
@@ -791,7 +791,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "outings",
             "lessons",
@@ -803,38 +803,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "who’s chaperoning the students to",
             "the transportation to and from",
             "how long we’ll be staying at",
             "the facilities we’ll have access to at"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Aries is emailing Ray",
           "options": [
             "to make a complaint.",
             "to ask for advice.",
             "to request changes.",
             "to relieve him of duties."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Last year’s camp",
           "options": [
             "did not take students on a camping trip.",
             "provided students with all meals.",
             "focused exclusively on academic activities.",
             "featured social activities in the morning."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q8",
@@ -981,8 +981,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. BC’s Annual School Report released today has officials, teachers, parents, and students lined up on both sides of the debate over province-wide standardized testing of grade 4 and 7 students. No one was surprised to hear students slander the five-hour battery of reading, writing, and math exams, but most interviewed parents supported the yearly assessment, whose results are used to publicly rank schools based on students’ overall scores. Sophie Bloom, mother of a Whitesands Elementary School kindergartener, applauds the test—and heeds the rankings. \"As a taxpayer and parent, I expect access to this kind of information. I want my child at the top school. Whitesands doesn’t measure up. I’m considering Oceanview.\" Oceanview School principal Christine Shelley admits she has mixed feelings about compelling teachers to administer the provincially mandated tests but agrees parents have every right to expect statistics on school outcomes, provided they don’t use them to unfairly compare public and private schools. \"Standardized tests hold teachers and schools appropriately answerable to their stakeholders. Without statistics on learning outcomes, how could we ensure schools are doing what they’re publicly funded and mandated to do?\" Adam Birch, who teaches Grade Four at Forestgrove Elementary, is skeptical of the assessments but grudgingly complies. \"Standardized testing reinforces the social myth that if we’re not competing, we’re unproductive,\" says Birch. \"It overlooks many forms of intelligence and mostly rewards test-taking ability. Many gifted students fail these tests. And the tests are like a snapshot; they tell us nothing about a student’s improvement.\" At Valleyside Middle School, grade seven teacher Gilles Legault is on the brink of mutiny. \"Every classroom hour I spend on ‘test prep’ is one hour stolen from an actually beneficial learning activity.\" Legault, whose school outperformed both Oceanview and Forestgrove, concedes the tests provide relevant comparative data but thinks such comparisons merely confirm what we already know: schools in affluent neighborhoods do better. \"For this common knowledge,\" Legault says, \"standardized testing squanders 15 million dollars of provincial funds annually. Instead, why not hire more teachers, reduce class sizes, improve services?\"",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. While I have genuine sympathy for the teachers’ opinions, I hope none",
+      "passage_text": "BC’s Annual School Report released today has officials, teachers, parents, and students lined up on both sides of the debate over province-wide standardized testing of grade 4 and 7 students. No one was surprised to hear students slander the five-hour battery of reading, writing, and math exams, but most interviewed parents supported the yearly assessment, whose results are used to publicly rank schools based on students’ overall scores. Sophie Bloom, mother of a Whitesands Elementary School kindergartener, applauds the test—and heeds the rankings. \"As a taxpayer and parent, I expect access to this kind of information. I want my child at the top school. Whitesands doesn’t measure up. I’m considering Oceanview.\" Oceanview School principal Christine Shelley admits she has mixed feelings about compelling teachers to administer the provincially mandated tests but agrees parents have every right to expect statistics on school outcomes, provided they don’t use them to unfairly compare public and private schools. \"Standardized tests hold teachers and schools appropriately answerable to their stakeholders. Without statistics on learning outcomes, how could we ensure schools are doing what they’re publicly funded and mandated to do?\" Adam Birch, who teaches Grade Four at Forestgrove Elementary, is skeptical of the assessments but grudgingly complies. \"Standardized testing reinforces the social myth that if we’re not competing, we’re unproductive,\" says Birch. \"It overlooks many forms of intelligence and mostly rewards test-taking ability. Many gifted students fail these tests. And the tests are like a snapshot; they tell us nothing about a student’s improvement.\" At Valleyside Middle School, grade seven teacher Gilles Legault is on the brink of mutiny. \"Every classroom hour I spend on ‘test prep’ is one hour stolen from an actually beneficial learning activity.\" Legault, whose school outperformed both Oceanview and Forestgrove, concedes the tests provide relevant comparative data but thinks such comparisons merely confirm what we already know: schools in affluent neighborhoods do better. \"For this common knowledge,\" Legault says, \"standardized testing squanders 15 million dollars of provincial funds annually. Instead, why not hire more teachers, reduce class sizes, improve services?\"",
       "items": [
         {
           "id": "r4-q1",
@@ -1132,7 +1131,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Your community centre is surveying your opinion on a new event happening every Saturday in the park near your home. There are two events being considered. One suggestion is a vegetable and fruit market. The other suggestion is a second-hand furniture and appliance market. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would like to have a vegetable and fruit market every Saturday in the park. I would like to have a second-hand furniture and appliance market every Saturday in the park. Explain the reasons for your choice. Write about 150-200 words.",
+      "prompt_text": "Your community centre is surveying your opinion on a new event happening every Saturday in the park near your home. There are two events being considered. One suggestion is a vegetable and fruit market. The other suggestion is a second-hand furniture and appliance market. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like to have a vegetable and fruit market every Saturday in the park.\nOption B: I would like to have a second-hand furniture and appliance market every Saturday in the park.",
+      "option_a": "I would like to have a vegetable and fruit market every Saturday in the park.",
+      "option_b": "I would like to have a second-hand furniture and appliance market every Saturday in the park.",
       "sample_answer": "In my opinion, having a vegetable and fruit market every Saturday in the local park would be a much better choice. I believe it would encourage healthier eating habits and create a stronger sense of community. To begin with, a weekly farmers' market would give residents easy access to fresh, locally grown produce. People could purchase seasonal fruits and vegetables directly from local farmers, often at reasonable prices. For example, families could buy fresh ingredients for their weekly meals while supporting small businesses in the area. This would also encourage people to eat more nutritious food and make healthier lifestyle choices. Furthermore, the market would create a pleasant social atmosphere in the neighborhood. Residents could meet their neighbors, interact with local vendors, and enjoy spending time outdoors. It could also become a popular weekend activity for families. Admittedly, a second-hand furniture and appliance market would help people find affordable household items and reduce waste. However, such purchases are less frequent, whereas fresh produce is something most households need every week. All things considered, I strongly support having a vegetable and fruit market because it promotes healthy living, supports local farmers, and brings the community together."
     }
   ],

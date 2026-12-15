@@ -42,6 +42,7 @@ export interface MockReadingPart {
   duration_seconds: number;
   passage_text: string;
   secondary_passage?: string;
+  inline_cloze_text?: string;
   image_url?: string;
   items: MockReadingItem[];
 }

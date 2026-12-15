@@ -606,8 +606,9 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Maggie and Alex, I saw the news about the terrible storm and flood that hit Spiritwood last week. I was relieved when I received an email from you. It was good to learn that you are both okay but unfortunate to hear that your house was damaged. Still, you were lucky that there were only some broken windows and a little flooding in a few rooms. We realize that many people were less fortunate. The news programs showed pictures of all the horrible destruction that the wind and heavy rains caused—the tragic loss of lives and homes, and the flooding of farmland. Our hearts go out to the flood victims and, as you had requested, Peter and I have put together some relief packages for those who lost their homes and belongings in the storm. With the help of our neighbors, we have collected some basic supplies, blankets, clothing, canned food, and bottled water. A friend of ours, travelling in the direction of Spiritwood in a few days, has offered to drop off the packages. We are now discussing how we could organize a larger food and clothing drive and get the entire town of Gladstone involved. I’ll be meeting with the mayor, Sarah Stanley, as soon as possible to discuss how to organize the relief effort. Because of the doctor shortage in Gladstone, Peter and I have been working really long hours at the clinic lately. Otherwise, we could have provided our medical expertise to the flood victims. Still, our younger son James has volunteered with a group that will help clean up the flooded area. James is finishing his last semester of university next week, so he’ll be flying out right after his classes end on Friday. Please keep us informed of the evolving situation in Spiritwood. If there is anything you need, don’t hesitate to ask. Since we all met in medical school, you have both been like family to Peter and I. We have a guest room that you are more than welcome to stay in for as long as you need to. Our thoughts are with you both, as well as with all the people in the flood-devastated area. Arlene",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Hi Arlene, Thank you so much for your offer of 7. building supplies medical supplies plane tickets to Gladstone a place to stay",
+      "passage_text": "Dear Maggie and Alex, I saw the news about the terrible storm and flood that hit Spiritwood last week. I was relieved when I received an email from you. It was good to learn that you are both okay but unfortunate to hear that your house was damaged. Still, you were lucky that there were only some broken windows and a little flooding in a few rooms. We realize that many people were less fortunate. The news programs showed pictures of all the horrible destruction that the wind and heavy rains caused—the tragic loss of lives and homes, and the flooding of farmland. Our hearts go out to the flood victims and, as you had requested, Peter and I have put together some relief packages for those who lost their homes and belongings in the storm. With the help of our neighbors, we have collected some basic supplies, blankets, clothing, canned food, and bottled water. A friend of ours, travelling in the direction of Spiritwood in a few days, has offered to drop off the packages. We are now discussing how we could organize a larger food and clothing drive and get the entire town of Gladstone involved. I’ll be meeting with the mayor, Sarah Stanley, as soon as possible to discuss how to organize the relief effort. Because of the doctor shortage in Gladstone, Peter and I have been working really long hours at the clinic lately. Otherwise, we could have provided our medical expertise to the flood victims. Still, our younger son James has volunteered with a group that will help clean up the flooded area. James is finishing his last semester of university next week, so he’ll be flying out right after his classes end on Friday. Please keep us informed of the evolving situation in Spiritwood. If there is anything you need, don’t hesitate to ask. Since we all met in medical school, you have both been like family to Peter and I. We have a guest room that you are more than welcome to stay in for as long as you need to. Our thoughts are with you both, as well as with all the people in the flood-devastated area. Arlene",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Hi Arlene, Thank you so much for your offer of [7 _____]",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nHi Arlene, Thank you so much for your offer of [[BLANK:7]]",
       "items": [
         {
           "id": "r1-q1",
@@ -624,50 +625,50 @@
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Arlene is",
           "options": [
             "asking the mayor of Spiritwood for help.",
             "renting her guest room to families in need.",
             "getting help from her community.",
             "training as an environmental clean-up expert."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Maggie and Alex’s house",
           "options": [
             "received some minor damage.",
             "suffered damage to the guest room.",
             "was very badly damaged.",
             "was less damaged than their farm."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Arlene is",
           "options": [
             "planning to visit Maggie and Alex.",
             "concerned about Maggie and Alex’s health.",
             "sending useful goods to Spiritwood.",
             "worried about James’ well-being."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Arlene is writing to",
           "options": [
             "offer financial help to her friends.",
             "offer her sympathy and support.",
             "request assistance in her medical clinic.",
             "request donations for affected families."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -874,7 +875,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Every major drug company conducts extensive research and development to create brand name prescription medicines. In return, a government grants the pharmaceutical company a patent on a new drug, that is, the exclusive right to make and sell it. A patent is temporary, though. After it expires, other companies can copy the brand name drug, producing an inexpensive generic version having similar ingredients and benefits. James Connaught represents the Pharmaceutical Manufacturers Alliance. “We actively lobby the government to endorse agreements that, once made law, would allow pharmaceutical companies to extend the duration of drug patent protections or even make them permanent,” says Connaught. “In developing their products, pharmaceutical companies invest billions of dollars in exhaustive research and testing. Even products verified as safe sometimes incur lawsuits. To absorb all these costs, drug companies must stay profitable—so the government must strengthen patent laws.” Connaught considers generic drug makers akin to parasites. “They don’t do research and development; they don’t take the financial risks involved in launching new drugs; they don’t innovate. They just skim off profits from other companies, without contributing anything of their own.” Heather Weiller of the Affordable Health Alliance (AHA), a consumer advocacy group, has a different perspective. “Big Pharma is a big rip-off. Medications are a necessity, not a luxury, so the government should ensure they’re affordable—that is, friendly to generics. Even with generics nibbling at their profit margins, Big Pharma profits are still astronomical. Private health insurance companies know that, and won’t reimburse consumers for brand names if there’s a cheaper generic available. In that respect, generics are essential. Governments shouldn’t collude with pharmaceutical companies to stall generics or keep them off the market. If anything, drug patent protections should be weakened.” In fact, Weiller credits generic drug makers for saving the lives of millions around the globe. “If not for generic drugs, the governments of some developing countries couldn’t afford basic medications for their citizens at all. In effect, laws that hasten or at least preserve drug patent expiries assist the developing world.”",
+      "passage_text": "Every major drug company conducts extensive research and development to create brand name prescription medicines. In return, a government grants the pharmaceutical company a patent on a new drug, that is, the exclusive right to make and sell it. A patent is temporary, though. After it expires, other companies can copy the brand name drug, producing an inexpensive generic version having similar ingredients and benefits. James Connaught represents the Pharmaceutical Manufacturers Alliance. “We actively lobby the government to endorse agreements that, once made law, would allow pharmaceutical companies to extend the duration of drug patent protections or even make them permanent,” says Connaught. “In developing their products, pharmaceutical companies invest billions of dollars in exhaustive research and testing. Even products verified as safe sometimes incur lawsuits. To absorb all these costs, drug companies must stay profitable—so the government must strengthen patent laws.” Connaught considers generic drug makers akin to parasites. “They don’t do research and development; they don’t take the financial risks involved in launching new drugs; they don’t innovate. They just skim off profits from other companies, without contributing anything of their own.” Heather Weiller of the Affordable Health Alliance (AHA), a consumer advocacy group, has a different perspective. “Big Pharma is a big rip-off. Medications are a necessity, not a luxury, so the government should ensure they’re affordable—that is, friendly to generics. Even with generics nibbling at their profit margins, Big Pharma profits are still astronomical. Private health insurance companies know that, and won’t reimburse consumers for brand names if there’s a cheaper generic available. In that respect, generics are essential. Governments shouldn’t collude with pharmaceutical companies to stall generics or keep them off the market. If anything, drug patent protections should be weakened.” In fact, Weiller credits generic drug makers for saving the lives of millions around the globe. “If not for generic drugs, the governments of some developing countries couldn’t afford basic medications for their citizens at all. In effect, laws that hasten or at least preserve drug patent expiries assist the developing world.”",
       "items": [
         {
           "id": "r4-q1",
@@ -1023,7 +1024,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Barbecues on Balconies Survey Your apartment manager is surveying your opinion about people using barbecues on their apartment balconies. The apartment balconies are small. Some residents think that because barbecues can cause smoke and catch fire, they should not be allowed. However, others think that using barbecues should be allowed because people like to enjoy summer food at their home. Your manager asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. Residents should not be allowed to use barbecues on their balconies. \"Residents should be allowed to use barbecues on their balconies. \" Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Barbecues on Balconies Survey Your apartment manager is surveying your opinion about people using barbecues on their apartment balconies. The apartment balconies are small. Some residents think that because barbecues can cause smoke and catch fire, they should not be allowed. However, others think that using barbecues should be allowed because people like to enjoy summer food at their home. Your manager asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Residents should not be allowed to use barbecues on their balconies.\nOption B: Residents should be allowed to use barbecues on their balconies.",
+      "option_a": "Residents should not be allowed to use barbecues on their balconies.",
+      "option_b": "Residents should be allowed to use barbecues on their balconies."
     }
   ],
   "speaking": [

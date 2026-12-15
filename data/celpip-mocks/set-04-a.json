@@ -600,68 +600,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Mrs. Smith, I am writing in response to your reservation request for the “Blue Oasis” vacation property. I sincerely appreciate your choosing my rental property for your family’s Christmas holidays; however, I regret to inform you that the home you’ve chosen has already been booked. The good news is that in the same neighbourhood I own another property which is larger - “Seaside Escape.” It has a pool and is desirably situated closer to the ocean. I think this house would be an excellent choice for a family with kids, such as yours, as the amenities include high speed wireless internet, video game consoles, and a four-player table tennis set, not to mention a home theatre system. Although I usually rent it at a higher rate than the slightly less roomy “Blue Oasis,” I am willing to offer it to you for the same price. The available house is more spacious and luxurious than your original choice. This three-level villa offers a total of 4 bedrooms and 4 bathrooms that are spread out over two floors and can sleep up to 8 people comfortably. On the main level is a large living room and a formal dining room off the open gourmet kitchen. Beside the kitchen is a recreation room and a separate entertainment room with a large-screen TV. There is also a stunning outdoor pool which has a waterfall on one side and is completely surrounded by tropical landscaping to maintain privacy. Just off the pool is a large seating area with an outside shower and a large barbecue. The home’s wrap-around decks overlook the elegant pool, ocean and dock. There are also many other attractions in the neighborhood, such as restaurants, movie theatres, an amusement park, and a shopping mall. If you are interested in taking me up on this offer, please let me know by September 21st. As previously mentioned, I am willing to rent you this property for a reduced rate of $1200 a week. Please be advised that a $450 deposit must be made at the time of the reservation, and the remainder must be paid by October 31st. I look forward to hearing from you regarding your decision. Sincerely, Sandro Cavalli",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Mr. Cavalli, Many thanks for your message concerning the alternate property. You’ve given me a thorough 7. apology confirmation description contract of the residence,which, on one level at least, would seem an appealing substitute for my own more 8. modest private coastal expensive initial selection. Obviously your pricing is",
+      "passage_text": "Dear Mrs. Smith, I am writing in response to your reservation request for the “Blue Oasis” vacation property. I sincerely appreciate your choosing my rental property for your family’s Christmas holidays; however, I regret to inform you that the home you’ve chosen has already been booked. The good news is that in the same neighbourhood I own another property which is larger - “Seaside Escape.” It has a pool and is desirably situated closer to the ocean. I think this house would be an excellent choice for a family with kids, such as yours, as the amenities include high speed wireless internet, video game consoles, and a four-player table tennis set, not to mention a home theatre system. Although I usually rent it at a higher rate than the slightly less roomy “Blue Oasis,” I am willing to offer it to you for the same price. The available house is more spacious and luxurious than your original choice. This three-level villa offers a total of 4 bedrooms and 4 bathrooms that are spread out over two floors and can sleep up to 8 people comfortably. On the main level is a large living room and a formal dining room off the open gourmet kitchen. Beside the kitchen is a recreation room and a separate entertainment room with a large-screen TV. There is also a stunning outdoor pool which has a waterfall on one side and is completely surrounded by tropical landscaping to maintain privacy. Just off the pool is a large seating area with an outside shower and a large barbecue. The home’s wrap-around decks overlook the elegant pool, ocean and dock. There are also many other attractions in the neighborhood, such as restaurants, movie theatres, an amusement park, and a shopping mall. If you are interested in taking me up on this offer, please let me know by September 21st. As previously mentioned, I am willing to rent you this property for a reduced rate of $1200 a week. Please be advised that a $450 deposit must be made at the time of the reservation, and the remainder must be paid by October 31st. I look forward to hearing from you regarding your decision. Sincerely, Sandro Cavalli",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Mr. Cavalli, Many thanks for your message concerning the alternate property. You’ve given me a thorough [7 _____] of the residence,which, on one level at least, would seem an appealing substitute for my own more [8 _____] initial selection. Obviously your pricing is",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Mr. Cavalli, Many thanks for your message concerning the alternate property. You’ve given me a thorough [[BLANK:7]] of the residence,which, on one level at least, would seem an appealing substitute for my own more [[BLANK:8]] initial selection. Obviously your pricing is",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "What kind of letter is this?",
           "options": [
             "offer",
             "advice",
             "apology",
             "agreement"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Who is Mr. Cavalli?",
           "options": [
             "a seller",
             "a parent",
             "an agent",
             "a landlord"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "“Blue Oasis” is",
           "options": [
             "taken.",
             "sold.",
             "roomy.",
             "vacant."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Compared to Blue Oasis, “Seaside Escape” has",
           "options": [
             "more flexible payment terms.",
             "more convenient beach access.",
             "higher quality kitchen appliances.",
             "fewer entertainment options."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "What does Sandro suggest the children will enjoy?",
           "options": [
             "the gourmet kitchen",
             "mall shopping",
             "game playing",
             "outdoor swimming"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q6",
@@ -678,7 +679,7 @@
         {
           "id": "r1-q7",
           "number": 7,
-          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #7 — Choose the best word or phrase to complete the text.",
           "options": [
             "apology",
             "confirmation",
@@ -742,14 +743,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Are you free for lunch? To: Alina Lee From: Janet Foster Hey Alina, How are you enjoying the 1. workshop conference presentation celebration so far? Listen, since you’re going to be 2. leaving early meeting new people late for lunch sharing your ideas because of your presentation, I can order lunch for you and save you a seat at our table. Management wants us to meet up with our teams at lunch to discuss the morning workshops. I saw the 3. menu schedule recipes advertisement when I passed the dining hall this morning. The selections sound pretty good. There’s cream of asparagus soup or 4. chicken wraps french fries lettuce and tomatoes Mediterranean salad to start. For the main course, there’s a wrap. Which would you prefer: vegetarian, chicken, beef, or pork? They all come with fresh veggies and 5. black olives roasted red pepper mayo a hint of lemon white wine vinaigrette with your choice of side. There are some really interesting desserts as well. I know sweets aren’t your cup of tea, but they come with fresh berries and look delicious. Let me know, and I’ll see you at lunch, Janet",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Are you free for lunch? To: Alina Lee From: Janet Foster Hey Alina, How are you enjoying the [1 _____] so far? Listen, since you’re going to be [2 _____] because of your presentation, I can order lunch for you and save you a seat at our table. Management wants us to meet up with our teams at lunch to discuss the morning workshops. I saw the [3 _____] when I passed the dining hall this morning. The selections sound pretty good. There’s cream of asparagus soup or [4 _____] to start. For the main course, there’s a wrap. Which would you prefer: vegetarian, chicken, beef, or pork? They all come with fresh veggies and [5 _____] with your choice of side. There are some really interesting desserts as well. I know sweets aren’t your cup of tea, but they come with fresh berries and look delicious. Let me know, and I’ll see you at lunch, Janet",
+      "inline_cloze_text": "Subject: Are you free for lunch?\nTo: Alina Lee\nFrom: Janet Foster Hey Alina, How are you enjoying the [[BLANK:1]] so far? Listen, since you’re going to be [[BLANK:2]] because of your presentation, I can order lunch for you and save you a seat at our table. Management wants us to meet up with our teams at lunch to discuss the morning workshops. I saw the [[BLANK:3]] when I passed the dining hall this morning. The selections sound pretty good. There’s cream of asparagus soup or [[BLANK:4]] to start. For the main course, there’s a wrap. Which would you prefer: vegetarian, chicken, beef, or pork? They all come with fresh veggies and [[BLANK:5]] with your choice of side. There are some really interesting desserts as well. I know sweets aren’t your cup of tea, but they come with fresh berries and look delicious. Let me know, and I’ll see you at lunch, Janet",
       "image_url": "https://www.celpiphub.com/storage/pack/4/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "workshop",
             "conference",
@@ -761,7 +763,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "leaving early",
             "meeting new people",
@@ -773,7 +775,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "menu",
             "schedule",
@@ -785,7 +787,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "chicken wraps",
             "french fries",
@@ -797,38 +799,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "black olives",
             "roasted red pepper mayo",
             "a hint of lemon",
             "white wine vinaigrette"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Janet and Alina know each other because",
           "options": [
             "Janet is Alina’s boss.",
             "they are both managers.",
             "they met at the morning workshop.",
             "they work together."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Janet and Alina are planning to eat lunch together to",
           "options": [
             "share what they learned.",
             "decide which workshops to attend.",
             "present topics from the conference.",
             "introduce ideas to management."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q8",
@@ -975,7 +977,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Valhalla Air is continuing to fly its Fortuna 3000 Intercontinental jet, touted by the airline’s CEO Goran Pekarchuk as “the world’s best commercial aircraft,” despite its having been grounded in 2014 after several engine failures. For still-unknown reasons, the turbine engine’s ultra-lightweight carbon fibre blades crack and break in midflight. This disrupts engine flow and requires engine shutdown. Some suspect that the company responsible for manufacturing these parts, Mexico’s Power Tech Corporation, is trying to save time and cut costs at the expense of quality. Racing against European rival Nimbus Air to bring its new product to the skies, the 3000’s manufacturer, Fortuna Aeronautics, hastily reinforced the blades on affected aircraft; conducted quick, semi-scientific tests convincing the US Federal Aviation Administration (FAA) the blade was safe; and acquired that regulator’s approval to re-launch the 3000. This all occurred before the National Transportation Safety Board (NTSB) had finished its incident investigation. The NTSB responded with a stern letter urging more guidance from independent experts and more stringent and standardized verification procedures for aircraft components. Despite the band-aid solution, the 3000 Intercontinental is applauded by environmentalists like Eveline Ryall, who praises its enhanced fuel efficiency and reduced carbon emissions. “In a world where three to six percent of greenhouse gases come from jet exhaust, the 3000 Intercontinental is a step in the right direction.” Interviewed London-Toronto passengers, like Hamida Barzun, gushed over the 3000’s in-flight entertainment system and interior design while dismissing safety concerns. “If there were problems, Transport Canada would have intervened.” Valhalla Air has welcomed the latest addition to its fleet with an extravagant marketing campaign. In one video, First Officer Andre Pierre says 3000 Intercontinental passengers “just go, Wow.” (“They’ll say the same thing when flames start shooting from the turbines over the Atlantic,” quipped the Globe and Mail’s Sheldon Blumfeld, who lambasted the ads and dubbed the Fortuna aircraft “the Misfortuna.”) Marketing professor Caitlin Harwood labels the 3000 Intercontinental “a flawed product, flawlessly marketed.” She notes how Valhalla Air’s videos shrewdly ignore overseas outsourcing while emphasizing its made-in-Canada components. “It’s a case study in the triumph of marketing over matter.”",
+      "passage_text": "Valhalla Air is continuing to fly its Fortuna 3000 Intercontinental jet, touted by the airline’s CEO Goran Pekarchuk as “the world’s best commercial aircraft,” despite its having been grounded in 2014 after several engine failures. For still-unknown reasons, the turbine engine’s ultra-lightweight carbon fibre blades crack and break in midflight. This disrupts engine flow and requires engine shutdown. Some suspect that the company responsible for manufacturing these parts, Mexico’s Power Tech Corporation, is trying to save time and cut costs at the expense of quality. Racing against European rival Nimbus Air to bring its new product to the skies, the 3000’s manufacturer, Fortuna Aeronautics, hastily reinforced the blades on affected aircraft; conducted quick, semi-scientific tests convincing the US Federal Aviation Administration (FAA) the blade was safe; and acquired that regulator’s approval to re-launch the 3000. This all occurred before the National Transportation Safety Board (NTSB) had finished its incident investigation. The NTSB responded with a stern letter urging more guidance from independent experts and more stringent and standardized verification procedures for aircraft components. Despite the band-aid solution, the 3000 Intercontinental is applauded by environmentalists like Eveline Ryall, who praises its enhanced fuel efficiency and reduced carbon emissions. “In a world where three to six percent of greenhouse gases come from jet exhaust, the 3000 Intercontinental is a step in the right direction.” Interviewed London-Toronto passengers, like Hamida Barzun, gushed over the 3000’s in-flight entertainment system and interior design while dismissing safety concerns. “If there were problems, Transport Canada would have intervened.” Valhalla Air has welcomed the latest addition to its fleet with an extravagant marketing campaign. In one video, First Officer Andre Pierre says 3000 Intercontinental passengers “just go, Wow.” (“They’ll say the same thing when flames start shooting from the turbines over the Atlantic,” quipped the Globe and Mail’s Sheldon Blumfeld, who lambasted the ads and dubbed the Fortuna aircraft “the Misfortuna.”) Marketing professor Caitlin Harwood labels the 3000 Intercontinental “a flawed product, flawlessly marketed.” She notes how Valhalla Air’s videos shrewdly ignore overseas outsourcing while emphasizing its made-in-Canada components. “It’s a case study in the triumph of marketing over matter.”",
       "items": [
         {
           "id": "r4-q1",
@@ -1124,7 +1126,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Your children’s school provides free school lunches. Usually the lunch is a hamburger, hotdog, or pizza. The children really enjoy the lunches. Some parents want to change the lunches so that the children eat salad or vegetables every day. The school asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words I would prefer the lunches stayed the same. I would prefer they changed the lunches. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Your children’s school provides free school lunches. Usually the lunch is a hamburger, hotdog, or pizza. The children really enjoy the lunches. Some parents want to change the lunches so that the children eat salad or vegetables every day. The school asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words\n\nOption A: I would prefer the lunches stayed the same.\nOption B: I would prefer they changed the lunches.",
+      "option_a": "I would prefer the lunches stayed the same.",
+      "option_b": "I would prefer they changed the lunches."
     }
   ],
   "speaking": [

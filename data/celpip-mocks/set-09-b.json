@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Gemma, It was a pleasure meeting you at Parents’ Night last week at the school. It’s great that you and your children, Jack and Beth, will join us for our Fun Day at Wet World Amusement Park. In terms of the number of attractions available to enjoy, Wet World is the largest park of its kind in our province. As of today, we have a dozen parents and an equal number of children planning to attend. That includes you three! We will meet at 8:00 a.m. at Red Oaks School. The bus will pick us up and take us all to Wet World Amusement Park—just under an hour from the school to the park gate. All the children should wear yellow T-shirts and red baseball caps. This way they will be easier to see, especially if the older ones want to go off and explore on their own! I’ve bought all the admission tickets to the park. The tickets don’t include food but do give the children admission to the rides and water park. Park safety rules state that children under 12 years old cannot ride the large roller coaster and some of the other rides. Certain optional special events are available for children under 12 at a reduced cost. They can enjoy activities designed just for their age group: watching cartoons in a theatre, or attending a 1-hour magic show in the afternoon. The older children and teens can visit the science centre to see robots and a fossil display. Or they can just take it easy by the wave pool before heading back to the roller coaster! We’ll meet at the Parkside Restaurant in the food area for lunch at half past noon. You can join us there if you’d like. The park also allows bringing in packed lunches from home. Wet World has several different kinds of restaurants, but you may have to wait for a place to sit. Like most amusement parks, their food prices are probably a bit high. Finally, I’ve heard we will see a record high temperature on Saturday, so please pack accordingly! I look forward to seeing you and your kids on Saturday, Gemma! Best wishes, Moira",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Moira, Thanks for the information about the Fun Day this Saturday. It sounds like it’s going to be a super time, and it’s good to hear that there will be 7. twelve parents attending twenty-four children in all the same number a",
+      "passage_text": "Dear Gemma, It was a pleasure meeting you at Parents’ Night last week at the school. It’s great that you and your children, Jack and Beth, will join us for our Fun Day at Wet World Amusement Park. In terms of the number of attractions available to enjoy, Wet World is the largest park of its kind in our province. As of today, we have a dozen parents and an equal number of children planning to attend. That includes you three! We will meet at 8:00 a.m. at Red Oaks School. The bus will pick us up and take us all to Wet World Amusement Park—just under an hour from the school to the park gate. All the children should wear yellow T-shirts and red baseball caps. This way they will be easier to see, especially if the older ones want to go off and explore on their own! I’ve bought all the admission tickets to the park. The tickets don’t include food but do give the children admission to the rides and water park. Park safety rules state that children under 12 years old cannot ride the large roller coaster and some of the other rides. Certain optional special events are available for children under 12 at a reduced cost. They can enjoy activities designed just for their age group: watching cartoons in a theatre, or attending a 1-hour magic show in the afternoon. The older children and teens can visit the science centre to see robots and a fossil display. Or they can just take it easy by the wave pool before heading back to the roller coaster! We’ll meet at the Parkside Restaurant in the food area for lunch at half past noon. You can join us there if you’d like. The park also allows bringing in packed lunches from home. Wet World has several different kinds of restaurants, but you may have to wait for a place to sit. Like most amusement parks, their food prices are probably a bit high. Finally, I’ve heard we will see a record high temperature on Saturday, so please pack accordingly! I look forward to seeing you and your kids on Saturday, Gemma! Best wishes, Moira",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Moira, Thanks for the information about the Fun Day this Saturday. It sounds like it’s going to be a super time, and it’s good to hear that there will be [7 _____]",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Moira, Thanks for the information about the Fun Day this Saturday. It sounds like it’s going to be a super time, and it’s good to hear that there will be [[BLANK:7]]",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Why is Moira writing to Gemma?",
           "options": [
             "to invite her children to an event",
             "to share details about a school trip",
             "to ask her to be a volunteer",
             "to get her opinion about an idea"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "What must all the children do?",
           "options": [
             "stay with their parents",
             "bring money for lunch",
             "wear red and yellow",
             "pay at the park gate"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "What has Moira done already?",
           "options": [
             "bought magic show tickets",
             "paid the park entrance fee",
             "purchased yellow T-shirts",
             "ordered lunch for the kids"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "What can the younger children do at the park?",
           "options": [
             "view the magic show",
             "ride the roller coaster",
             "look at the robot display",
             "go to the science centre"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "For older children, there is",
           "options": [
             "a cheaper price.",
             "a special theatre.",
             "a magic display.",
             "an exciting ride."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q6",
@@ -874,7 +875,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Producing graduates who are prepared for science, technology, engineering, and mathematics (STEM) careers has been a major concern for international corporations and government agencies. However, the belief that this focus could harm the creativity required to train STEM grads who can think outside the box is becoming increasingly common. Business analyst Eduardo Gomez contends that without a liberal arts education, an essential component for advancement would be lost. According to Gomez, many of today’s students are under intense pressure from parents opposed to the liberal arts. These “helicopter parents” go so far as to determine their children’s choice of school, program, and future STEM career. Some young people respond to this authoritative behaviour through pre-professionalism—learning elements of their future profession as early as secondary school. “I believe that a STEM degree on its own is an insufficient tool to access one’s capacity for innovation,” says Gomez. “It should be mandatory for STEM grads to complete a predetermined number of hours in the liberal arts stream.” Financial advisor Naomi Yukawa is skeptical of Gomez’s approach. “Extra credit hours are costly and can result in students missing the economic boat as they enter the workforce with insurmountable debt. She cites cautionary statistics from the Canada Student Loans Program of graduates with an average of over $25,000 in debt last year, and pleads for students to treat their current undergraduate years as a future economic investment by minimizing debt accumulation. Fears of falling off the economic ladder—often perpetuated by well-meaning family members—mean that students often dismiss career exploration through double majors as an unaffordable luxury. Victor Klein, an advisor at an innovative university focused on the cultivation of broad knowledge, wants to quell this financial anxiety. “Advance University is Canada’s first independent university and offers only one type of degree: a Bachelor of Arts and Sciences.” Klein insists employers are searching for candidates with the ability to think critically and analyze logically—the exact qualities that a liberal arts education is meant to develop.",
+      "passage_text": "Producing graduates who are prepared for science, technology, engineering, and mathematics (STEM) careers has been a major concern for international corporations and government agencies. However, the belief that this focus could harm the creativity required to train STEM grads who can think outside the box is becoming increasingly common. Business analyst Eduardo Gomez contends that without a liberal arts education, an essential component for advancement would be lost. According to Gomez, many of today’s students are under intense pressure from parents opposed to the liberal arts. These “helicopter parents” go so far as to determine their children’s choice of school, program, and future STEM career. Some young people respond to this authoritative behaviour through pre-professionalism—learning elements of their future profession as early as secondary school. “I believe that a STEM degree on its own is an insufficient tool to access one’s capacity for innovation,” says Gomez. “It should be mandatory for STEM grads to complete a predetermined number of hours in the liberal arts stream.” Financial advisor Naomi Yukawa is skeptical of Gomez’s approach. “Extra credit hours are costly and can result in students missing the economic boat as they enter the workforce with insurmountable debt. She cites cautionary statistics from the Canada Student Loans Program of graduates with an average of over $25,000 in debt last year, and pleads for students to treat their current undergraduate years as a future economic investment by minimizing debt accumulation. Fears of falling off the economic ladder—often perpetuated by well-meaning family members—mean that students often dismiss career exploration through double majors as an unaffordable luxury. Victor Klein, an advisor at an innovative university focused on the cultivation of broad knowledge, wants to quell this financial anxiety. “Advance University is Canada’s first independent university and offers only one type of degree: a Bachelor of Arts and Sciences.” Klein insists employers are searching for candidates with the ability to think critically and analyze logically—the exact qualities that a liberal arts education is meant to develop.",
       "items": [
         {
           "id": "r4-q1",
@@ -1024,7 +1025,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "\"Printer Survey Your boss thinks paper is unnecessary because everyone has a computer and access to the internet. Your boss wants to take away all the printers so that people use much less paper. Other people think that this will be very inconvenient. Your boss asked you to respond to an opinion survey about whether to keep the printers.\" Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think we should keep the printers in the office. I think we should have a paperless office with no printers. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "\"Printer Survey Your boss thinks paper is unnecessary because everyone has a computer and access to the internet. Your boss wants to take away all the printers so that people use much less paper. Other people think that this will be very inconvenient. Your boss asked you to respond to an opinion survey about whether to keep the printers.\" Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think we should keep the printers in the office.\nOption B: I think we should have a paperless office with no printers.",
+      "option_a": "I think we should keep the printers in the office.",
+      "option_b": "I think we should have a paperless office with no printers."
     }
   ],
   "speaking": [

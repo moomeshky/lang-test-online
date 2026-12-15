@@ -606,68 +606,67 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Hi Mom and Dad, I’m happy to report that I have arrived safely in Mozambique. After an exhausting flight, I was met at the airport by the volunteer coordinator for Global Habitat Organization, who drove me to the village of Nahino, where the school-building project that I’m working on is taking place. You wouldn’t believe the weather here. Last week was so hot that a few of the other volunteers became ill. Our supervisor said that this heat wave was really extreme and that he was not surprised to see some people were affected by it. Apparently, the weather is back to normal now, but it still feels pretty hot and humid to me. Despite the hot weather, we’ve made impressive progress. The frame of the school is completed, and we’ll start on the roof next week. This organization has extensive experience getting volunteers and local people to work together efficiently, and, while most of us are completely untrained when it comes to building, we’re all willing to learn and to work hard. The local construction workers know all about the best types of structures and materials to use in this climate. I’m learning a lot about how their ventilation systems work. We’re confident that the school will be open by September. Sixty students from the village have already enrolled, and two full-time teachers have been hired. It’s so exciting to see the kids who will be attending the school come by almost every day to watch our progress and help in any way they can. It’s fantastic to be working on a project that will help so many people, and I’m already thinking of volunteering for another project next summer. Yesterday, we took a break from the project and went into the city for some entertainment. We sampled the local cuisine at a restaurant, and, afterwards, we went dancing, so I had an opportunity to meet some local people and get to know some of the other volunteers better. Bill and Katie have become two of my friends here, and we’re planning a short excursion to see more of this fabulous country before returning home. After this experience, we’re all somewhat reluctant to return to our dull classes in the fall. Hope you’re having a good summer, Mike",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop",
+      "passage_text": "Hi Mom and Dad, I’m happy to report that I have arrived safely in Mozambique. After an exhausting flight, I was met at the airport by the volunteer coordinator for Global Habitat Organization, who drove me to the village of Nahino, where the school-building project that I’m working on is taking place. You wouldn’t believe the weather here. Last week was so hot that a few of the other volunteers became ill. Our supervisor said that this heat wave was really extreme and that he was not surprised to see some people were affected by it. Apparently, the weather is back to normal now, but it still feels pretty hot and humid to me. Despite the hot weather, we’ve made impressive progress. The frame of the school is completed, and we’ll start on the roof next week. This organization has extensive experience getting volunteers and local people to work together efficiently, and, while most of us are completely untrained when it comes to building, we’re all willing to learn and to work hard. The local construction workers know all about the best types of structures and materials to use in this climate. I’m learning a lot about how their ventilation systems work. We’re confident that the school will be open by September. Sixty students from the village have already enrolled, and two full-time teachers have been hired. It’s so exciting to see the kids who will be attending the school come by almost every day to watch our progress and help in any way they can. It’s fantastic to be working on a project that will help so many people, and I’m already thinking of volunteering for another project next summer. Yesterday, we took a break from the project and went into the city for some entertainment. We sampled the local cuisine at a restaurant, and, afterwards, we went dancing, so I had an opportunity to meet some local people and get to know some of the other volunteers better. Bill and Katie have become two of my friends here, and we’re planning a short excursion to see more of this fabulous country before returning home. After this experience, we’re all somewhat reluctant to return to our dull classes in the fall. Hope you’re having a good summer, Mike",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Mike is in Mozambique",
           "options": [
             "for a school exchange program.",
             "to do some volunteering.",
             "as a project coordinator.",
             "to study engineering."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "The weather",
           "options": [
             "halted the progress of activities.",
             "improved as the project went along.",
             "caused high tidal waves.",
             "didn’t bother Mike at all."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Local workers on the project",
           "options": [
             "resent foreign intervention.",
             "rely on foreign building expertise.",
             "do not interact with volunteers much.",
             "direct much of the building activities."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Mike is contemplating",
           "options": [
             "participating in similar projects in the future.",
             "teaching at the school he’s working on.",
             "working with the children in the village.",
             "returning in the summer for the opening."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Bill and Katie",
           "options": [
             "have been Mike’s long-time friends.",
             "are Mike’s classmates.",
             "met Mike during the project.",
             "met at a local restaurant."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q6",
@@ -748,14 +747,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Garbage Collection To: Mr. Boudreau From: Ella Fineberg Dear Mr. Boudreau, Thank you for your inquiry about the Oakridge Waste Program, and welcome to the city. I’ve attached an information flyer that should answer your questions. Your cooperation would be greatly appreciated in order to help our waste program 1. meet its garbage reduction target increase drop-offs to the dump educate the public about hazardous waste develop a more convenient pick-up schedule The collection schedule shows that your area, Oakridge Centre, has pick-up on Tuesdays and Fridays. Please note that there’s no pick-up on Wednesdays in any neighbourhood, but you have the option of 2. changing collection schedules arranging a special pick-up requesting Thursdays instead taking trash to the landfill , if necessary.Cardboard of all sizes is recyclable, whereas small boxboard used in products like 3. egg cartons food boxes beverage cartons shipping boxes goes in your organic green bin. Regarding plants that were sprayed with pesticides, the dead plants go into organics, but the empty pesticide container 4. cannot go in the trash goes into the recycling isn’t dangerous waste should go in the dump . Finally, any item that cannot be recycled or is not considered organic waste should be",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Garbage Collection To: Mr. Boudreau From: Ella Fineberg Dear Mr. Boudreau, Thank you for your inquiry about the Oakridge Waste Program, and welcome to the city. I’ve attached an information flyer that should answer your questions. Your cooperation would be greatly appreciated in order to help our waste program [1 _____] The collection schedule shows that your area, Oakridge Centre, has pick-up on Tuesdays and Fridays. Please note that there’s no pick-up on Wednesdays in any neighbourhood, but you have the option of [2 _____] , if necessary.Cardboard of all sizes is recyclable, whereas small boxboard used in products like [3 _____] goes in your organic green bin. Regarding plants that were sprayed with pesticides, the dead plants go into organics, but the empty pesticide container [4 _____] . Finally, any item that cannot be recycled or is not considered organic waste should be",
+      "inline_cloze_text": "Subject: Garbage Collection\nTo: Mr. Boudreau\nFrom: Ella Fineberg\nDear Mr. Boudreau, Thank you for your inquiry about the Oakridge Waste Program, and welcome to the city. I’ve attached an information flyer that should answer your questions. Your cooperation would be greatly appreciated in order to help our waste program [[BLANK:1]] The collection schedule shows that your area, Oakridge Centre, has pick-up on Tuesdays and Fridays. Please note that there’s no pick-up on Wednesdays in any neighbourhood, but you have the option of [[BLANK:2]] , if necessary.Cardboard of all sizes is recyclable, whereas small boxboard used in products like [[BLANK:3]] goes in your organic green bin. Regarding plants that were sprayed with pesticides, the dead plants go into organics, but the empty pesticide container [[BLANK:4]] . Finally, any item that cannot be recycled or is not considered organic waste should be",
       "image_url": "https://www.celpiphub.com/storage/pack/12/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "meet its garbage reduction target",
             "increase drop-offs to the dump",
@@ -767,7 +767,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "changing collection schedules",
             "arranging a special pick-up",
@@ -779,7 +779,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "egg cartons",
             "food boxes",
@@ -815,14 +815,14 @@
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "reused if possible disposed of safely placed in the garbage picked up separately",
           "options": [
             "His pick-up schedule has changed.",
             "He would like stricter regulations.",
             "He is a new resident of the city.",
             "He was fined for not sorting his waste."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r2-q7",
@@ -981,8 +981,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Account aggregators are apps that let you see and track all your savings and expenditures together in one place. One example is Florida-based Wealth.com, which collects a whopping 7 years’ worth of transactions from your bank accounts, credit cards, and investments and serves it up in tantalizing pie charts. “Wealth.com lets me analyze my spending patterns,” says customer Adrienne Hyslop. “It showed me how much I was spending on lattes and banking fees. It helped me stick to a budget, be thrifty, and save for my kids’ college education.” But finance columnist Elsa Balka counsels caution. “Read your banking contract,” she says. “Using an aggregator involves disclosing your client number and password to a third party. That puts you in default of your online banking agreement. By voluntarily sharing this data with a party other than the bank, you void the bank’s guarantee that it will insure your investments against any possible fraudulent use.” Ms. Balka adds that account aggregators are typically US companies, storing your data across the border where it’s not subject to Canadian laws. Consumer ombudsman Laurelei Reynolds has investigated the convenient “in-house” aggregators provided by the big banks themselves, such as Hexagon Bank’s quick-and-easy MoneyViewer app, integrated into the financial giant’s online banking platform. Customers who click the MoneyViewer link automatically launch an aggregator whose use is covered by a separate section of the online banking contract. There, Reynolds finds complex stipulations that compromise the consumer’s legal right to compensation if data or identity theft occurs. “Yes, MoneyViewer is bank-friendly, not ‘third-party,’” she concedes. “Still, bear in mind, if a consumer must breach her contract in order to use the product or service that the contract promises to provide, then the contract is unfair.” That’s welcome news to Roald Weiss, CEO of Wealth.com. “Our security protocols are state-of-the-art,” Weiss says. “We use the same encryption techniques as the army. The real reason the big banks don’t want you using our product is that we reveal their hidden fees. We show you what they’re actually charging.”",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by c",
+      "passage_text": "Account aggregators are apps that let you see and track all your savings and expenditures together in one place. One example is Florida-based Wealth.com, which collects a whopping 7 years’ worth of transactions from your bank accounts, credit cards, and investments and serves it up in tantalizing pie charts. “Wealth.com lets me analyze my spending patterns,” says customer Adrienne Hyslop. “It showed me how much I was spending on lattes and banking fees. It helped me stick to a budget, be thrifty, and save for my kids’ college education.” But finance columnist Elsa Balka counsels caution. “Read your banking contract,” she says. “Using an aggregator involves disclosing your client number and password to a third party. That puts you in default of your online banking agreement. By voluntarily sharing this data with a party other than the bank, you void the bank’s guarantee that it will insure your investments against any possible fraudulent use.” Ms. Balka adds that account aggregators are typically US companies, storing your data across the border where it’s not subject to Canadian laws. Consumer ombudsman Laurelei Reynolds has investigated the convenient “in-house” aggregators provided by the big banks themselves, such as Hexagon Bank’s quick-and-easy MoneyViewer app, integrated into the financial giant’s online banking platform. Customers who click the MoneyViewer link automatically launch an aggregator whose use is covered by a separate section of the online banking contract. There, Reynolds finds complex stipulations that compromise the consumer’s legal right to compensation if data or identity theft occurs. “Yes, MoneyViewer is bank-friendly, not ‘third-party,’” she concedes. “Still, bear in mind, if a consumer must breach her contract in order to use the product or service that the contract promises to provide, then the contract is unfair.” That’s welcome news to Roald Weiss, CEO of Wealth.com. “Our security protocols are state-of-the-art,” Weiss says. “We use the same encryption techniques as the army. The real reason the big banks don’t want you using our product is that we reveal their hidden fees. We show you what they’re actually charging.”",
       "items": [
         {
           "id": "r4-q1",
@@ -1131,7 +1130,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Community Library Survey Your local library is surveying the community on ways to raise funds so that the library can remain open 7 days a week. There are two options being considered. One option is to increase fines for overdue books. The other option is to charge library members a small annual fee. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words. I prefer an increase in the fines for overdue books. I prefer to pay the library an annual membership fee. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Community Library Survey Your local library is surveying the community on ways to raise funds so that the library can remain open 7 days a week. There are two options being considered. One option is to increase fines for overdue books. The other option is to charge library members a small annual fee. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer an increase in the fines for overdue books.\nOption B: I prefer to pay the library an annual membership fee.",
+      "option_a": "I prefer an increase in the fines for overdue books.",
+      "option_b": "I prefer to pay the library an annual membership fee."
     }
   ],
   "speaking": [

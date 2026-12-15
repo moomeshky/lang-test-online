@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Principal Chaudry, I am writing because I need to withdraw my son, Adam, from the Berry Hill Preschool program. I am requesting a refund of the tuition we prepaid for the period of January to June of next year. We have been very happy with Berry Hill, and Adam has been enjoying his time there. However, we find that living in Vancouver is financially difficult for our family. I have been unable to get permanent work as a teacher for almost 2 years, and I have been looking for employment in other cities which can offer a more stable situation for us. Last week, I accepted a position teaching grade 10 at a high school in Calgary, and we will move in December. My wife and I knew that when we enrolled Adam in the school we would be responsible for paying a full year of tuition, but I respectfully ask that you make an exception in our case due to our circumstances. We will be moving away, and there is simply no way we can afford to pay for our move plus make payments for a school Adam is not even attending. I understand that we still need to forfeit the $400 deposit we made when we initially signed the contract, and that is all right with us. However, I must ask you to consider allowing us to cancel the contract due to our move to Calgary. Unfortunately, even if Berry Hill is unable to release us from the contract, I will still ask the bank to cancel the post-dated cheques we gave you in September, simply because it does not make sense for us to pay. I hope you understand the difficult situation we are in. Again, I want to tell you that we have had a very positive experience with your school. Because he’s so shy, it took Adam a while to get comfortable with everyone at the school, but now he is enjoying the friendly, stimulating environment. Thank you for your time and understanding. Sincerely, Bart Wang",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Mr. Wang, I am 7. sorry to learn delighted to read distraught to hear amazed to find out about your situation here in Vancouver. It has been a pleasure getting to know Adam. It’s good news, though, that your 8. education p",
+      "passage_text": "Dear Principal Chaudry, I am writing because I need to withdraw my son, Adam, from the Berry Hill Preschool program. I am requesting a refund of the tuition we prepaid for the period of January to June of next year. We have been very happy with Berry Hill, and Adam has been enjoying his time there. However, we find that living in Vancouver is financially difficult for our family. I have been unable to get permanent work as a teacher for almost 2 years, and I have been looking for employment in other cities which can offer a more stable situation for us. Last week, I accepted a position teaching grade 10 at a high school in Calgary, and we will move in December. My wife and I knew that when we enrolled Adam in the school we would be responsible for paying a full year of tuition, but I respectfully ask that you make an exception in our case due to our circumstances. We will be moving away, and there is simply no way we can afford to pay for our move plus make payments for a school Adam is not even attending. I understand that we still need to forfeit the $400 deposit we made when we initially signed the contract, and that is all right with us. However, I must ask you to consider allowing us to cancel the contract due to our move to Calgary. Unfortunately, even if Berry Hill is unable to release us from the contract, I will still ask the bank to cancel the post-dated cheques we gave you in September, simply because it does not make sense for us to pay. I hope you understand the difficult situation we are in. Again, I want to tell you that we have had a very positive experience with your school. Because he’s so shy, it took Adam a while to get comfortable with everyone at the school, but now he is enjoying the friendly, stimulating environment. Thank you for your time and understanding. Sincerely, Bart Wang",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Mr. Wang, I am [7 _____] about your situation here in Vancouver. It has been a pleasure getting to know Adam. It’s good news, though, that your 8. education p",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Mr. Wang, I am [[BLANK:7]] about your situation here in Vancouver. It has been a pleasure getting to know Adam. It’s good news, though, that your 8. education p",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "What is the purpose of this letter?",
           "options": [
             "to request a reduced tuition fee",
             "to give thanks for a good experience",
             "to ask for special consideration",
             "to excuse an upcoming absence"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Why is Mr. Wang interested in Calgary?",
           "options": [
             "He found a job in the city.",
             "He has family who live there.",
             "The cost of living is cheaper.",
             "The wages for teachers are better."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Why does Mr. Wang make his request?",
           "options": [
             "He needs his deposit money back.",
             "His son is leaving the school.",
             "His wife wants a better school.",
             "His wife lost her job at the school."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "How will Adam likely feel about the change?",
           "options": [
             "happy to begin a new grade",
             "indifferent to the change",
             "sad to leave his friends",
             "relieved to get new teachers"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "What does Mr. Wang say to stress the importance of his message?",
           "options": [
             "He demands a meeting with the principal.",
             "He says his wife recently lost her job.",
             "He explains he is now working in Calgary.",
             "He warns that he will cancel his cheques."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q6",
@@ -684,7 +685,7 @@
         {
           "id": "r1-q7",
           "number": 7,
-          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #7 — Choose the best word or phrase to complete the text.",
           "options": [
             "sorry to learn",
             "delighted to read",
@@ -748,14 +749,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Revised Performance Review Date: 04/13/16 To: Andrey Kovalenk From: Steve Nguyen Hi Andrey, Thank you for a productive meeting this morning. Following our discussion, I have made some revisions to your annual performance review document. You will find the final version attached with the revisions indicated in blue. I took into account what you mentioned about 1. showing initiative with ISS1000 participating in safety training keeping accurate records demonstrating leadership and changed your rating in this area accordingly. Please note that two of your ratings 2. are within the top category seem missing from the document fall below our expectations changed after our meeting , but the 3. troubleshooting process sanitation of your desk new ISS1000 product legibility of your logs should clearly be a high priority for you in the year ahead. We simply cannot afford to ignore that any longer. To summarize, your 4. punctuality is 100% this year work is mostly on target tasks will continue to expand first follow-up will be in 2 weeks . On behalf of the technical department, I would like to take this opportunity to thank you for another successful year. The last step in the process is for you to 5. add your comments to the bottom of the document send this document directly to Human Resources sign the document and send it back to me meet with your supervisor to discuss the document . Regards, Steve",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Revised Performance Review Date: 04/13/16 To: Andrey Kovalenk From: Steve Nguyen Hi Andrey, Thank you for a productive meeting this morning. Following our discussion, I have made some revisions to your annual performance review document. You will find the final version attached with the revisions indicated in blue. I took into account what you mentioned about [1 _____] and changed your rating in this area accordingly. Please note that two of your ratings [2 _____] , but the [3 _____] should clearly be a high priority for you in the year ahead. We simply cannot afford to ignore that any longer. To summarize, your [4 _____] . On behalf of the technical department, I would like to take this opportunity to thank you for another successful year. The last step in the process is for you to [5 _____] . Regards, Steve",
+      "inline_cloze_text": "Subject: Revised Performance Review Date: 04/13/16\nTo: Andrey Kovalenk\nFrom: Steve Nguyen\nHi Andrey, Thank you for a productive meeting this morning. Following our discussion, I have made some revisions to your annual performance review document. You will find the final version attached with the revisions indicated in blue. I took into account what you mentioned about [[BLANK:1]] and changed your rating in this area accordingly. Please note that two of your ratings [[BLANK:2]] , but the [[BLANK:3]] should clearly be a high priority for you in the year ahead. We simply cannot afford to ignore that any longer. To summarize, your [[BLANK:4]] . On behalf of the technical department, I would like to take this opportunity to thank you for another successful year. The last step in the process is for you to [[BLANK:5]] . Regards, Steve",
       "image_url": "https://www.celpiphub.com/storage/pack/14/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "showing initiative with ISS1000",
             "participating in safety training",
@@ -767,7 +769,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "are within the top category",
             "seem missing from the document",
@@ -779,7 +781,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "troubleshooting process",
             "sanitation of your desk",
@@ -791,7 +793,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "punctuality is 100% this year",
             "work is mostly on target",
@@ -803,38 +805,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "add your comments to the bottom of the document",
             "send this document directly to Human Resources",
             "sign the document and send it back to me",
             "meet with your supervisor to discuss the document"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Steve is sending this email after?",
           "options": [
             "meeting yesterday with Andrey and the technical department.",
             "revising Andrey’s appraisal as requested by the other boss.",
             "mentioning Andrey’s training refresher earlier in 2016.",
             "deciding that Andrey excels in more than just one area."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Steve’s email shows that he is mostly?",
           "options": [
             "pleased with Andrey’s work.",
             "concerned about safety at work.",
             "discouraged by Andrey’s bad habits.",
             "interested in giving high ratings."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q8",
@@ -981,8 +983,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Ever heard of Firmicutes, Bacteroidetes, or Verrucomicrobia? While these names might sound like an alien species from a thriller movie, they are, in fact, microscopic residents within our very own bodies. Indeed, they’re just a few of the many microorganisms which make up the human microbiome, a term which refers to all of the microorganisms within the human body. It turns out that a healthy human body is teeming with a wide variety of microorganisms, including bacteria, fungi, and even viruses, with many human ailments linked to a reduction in this diversity. According to researcher Ellie Kim, her investigations have found correlations between human microbiomes and a diverse array of diseases. “The role that these tiny creatures appear to have on health is profound and will open doors to new kinds of medical treatments,” Kim enthuses. She envisions that correcting microbiome imbalances may soon replace the practice of wiping out entire colonies of microorganisms with antibiotics. Indeed, with antibiotic-resistant bacteria on the rise, our current methods of treating bacterial illnesses are becoming worryingly obsolete. Dietician Carlos Gomez is unconvinced. He contends that it isn’t clear whether the microbiome changes associated with various diseases are the cause of, or simply the secondary effect, of disease. “Studies have found both a decrease in gut diversity and a rise in gastrointestinal illnesses when travellers eat new dishes,” says Gomez. He acknowledges that gut microorganisms typically undergo changes when digesting unfamiliar foods. Gomez emphasizes, “It’s uncertain whether supplementing yourself with a better balance of microorganisms, without an accompanying avoidance of these foods, would impact overall gut health.” Magali Beauchamp, however, is willing to take her chances. Although stomach troubles aren’t a concern for her, Beauchamp struggled with eczema—a skin condition—for years. She tried an array of the usual topical treatments, but to no avail. Under her doctor’s supervision, she resorted to probiotics, which are live microorganisms which can be consumed to balance the body’s microbiome. Within months, she found relief. A now healthy Beauchamp markets probiotic foods to stores across Canada, believing everyone can benefit from a few extra critters.",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. Thank you f",
+      "passage_text": "Ever heard of Firmicutes, Bacteroidetes, or Verrucomicrobia? While these names might sound like an alien species from a thriller movie, they are, in fact, microscopic residents within our very own bodies. Indeed, they’re just a few of the many microorganisms which make up the human microbiome, a term which refers to all of the microorganisms within the human body. It turns out that a healthy human body is teeming with a wide variety of microorganisms, including bacteria, fungi, and even viruses, with many human ailments linked to a reduction in this diversity. According to researcher Ellie Kim, her investigations have found correlations between human microbiomes and a diverse array of diseases. “The role that these tiny creatures appear to have on health is profound and will open doors to new kinds of medical treatments,” Kim enthuses. She envisions that correcting microbiome imbalances may soon replace the practice of wiping out entire colonies of microorganisms with antibiotics. Indeed, with antibiotic-resistant bacteria on the rise, our current methods of treating bacterial illnesses are becoming worryingly obsolete. Dietician Carlos Gomez is unconvinced. He contends that it isn’t clear whether the microbiome changes associated with various diseases are the cause of, or simply the secondary effect, of disease. “Studies have found both a decrease in gut diversity and a rise in gastrointestinal illnesses when travellers eat new dishes,” says Gomez. He acknowledges that gut microorganisms typically undergo changes when digesting unfamiliar foods. Gomez emphasizes, “It’s uncertain whether supplementing yourself with a better balance of microorganisms, without an accompanying avoidance of these foods, would impact overall gut health.” Magali Beauchamp, however, is willing to take her chances. Although stomach troubles aren’t a concern for her, Beauchamp struggled with eczema—a skin condition—for years. She tried an array of the usual topical treatments, but to no avail. Under her doctor’s supervision, she resorted to probiotics, which are live microorganisms which can be consumed to balance the body’s microbiome. Within months, she found relief. A now healthy Beauchamp markets probiotic foods to stores across Canada, believing everyone can benefit from a few extra critters.",
       "items": [
         {
           "id": "r4-q1",
@@ -1132,7 +1133,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "New Airport Survey The city council is considering two empty sites as possible places to build a new airport. All residents are being asked to complete an opinion survey. One is in the downtown area and the other is 10 km away from the city centre. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think the airport should be built in the downtown area. I think the airport should be built far from the downtown area. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "New Airport Survey The city council is considering two empty sites as possible places to build a new airport. All residents are being asked to complete an opinion survey. One is in the downtown area and the other is 10 km away from the city centre. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the airport should be built in the downtown area.\nOption B: I think the airport should be built far from the downtown area.",
+      "option_a": "I think the airport should be built in the downtown area.",
+      "option_b": "I think the airport should be built far from the downtown area."
     }
   ],
   "speaking": [

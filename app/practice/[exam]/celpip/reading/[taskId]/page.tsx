@@ -10,6 +10,7 @@ import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
+import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
 
 const CELPIP_READING_METAS: Record<
     string,
@@ -47,6 +48,7 @@ const CELPIP_READING_METAS: Record<
 
 interface NormalizedMcqItem {
     id: string;
+    number: number;
     stem: string;
     options: string[];
     correctIndex: number;
@@ -170,8 +172,11 @@ function CelpipReadingContent() {
         if (Array.isArray(rawList) && rawList.length > 0) {
             return rawList.map((item, idx) => {
                 const opts = Array.isArray(item.options) && item.options.length > 0 ? item.options : ["A", "B", "C", "D"];
+                const rawId = (item as any).id || `q-${idx + 1}`;
+                const numMatch = String(rawId).match(/q(\d+)/i);
                 return {
-                    id: (item as any).id || `q-${idx + 1}`,
+                    id: rawId,
+                    number: numMatch ? parseInt(numMatch[1], 10) : idx + 1,
                     stem: item.prompt || (item as any).question_stem || `Question ${idx + 1}`,
                     options: opts,
                     correctIndex: resolveCorrectOptionIndex(opts, item.correct_answer),
@@ -184,6 +189,7 @@ function CelpipReadingContent() {
         return [
             {
                 id: "q-1",
+                number: 1,
                 stem: currentQ.content?.prompt_text || currentQ.title || "Choose the best option based on the text.",
                 options: fallbackOpts,
                 correctIndex: resolveCorrectOptionIndex(fallbackOpts, currentQ.content?.correct_answer),
@@ -191,6 +197,31 @@ function CelpipReadingContent() {
             },
         ];
     }, [currentQ]);
+
+    const inlineClozeText = currentQ?.content?.inline_cloze_text || "";
+    const clozeBlankNums = useMemo(() => {
+        const set = new Set<number>();
+        const matches = inlineClozeText.matchAll(/\[\[BLANK:(\d+)\]\]/g);
+        for (const m of matches) set.add(parseInt(m[1], 10));
+        return set;
+    }, [inlineClozeText]);
+
+    const clozeItemsByNumber = useMemo(() => {
+        const rec: Record<number, CelpipClozeItemRef> = {};
+        mcqItems.forEach((it) => {
+            rec[it.number] = {
+                id: it.id,
+                options: it.options,
+                correctIndex: it.correctIndex,
+            };
+        });
+        return rec;
+    }, [mcqItems]);
+
+    const standaloneItems = useMemo(() => {
+        if (!inlineClozeText || clozeBlankNums.size === 0) return mcqItems;
+        return mcqItems.filter((it) => !clozeBlankNums.has(it.number));
+    }, [mcqItems, inlineClozeText, clozeBlankNums]);
 
     // Countdown timer
     useEffect(() => {
@@ -485,7 +516,7 @@ function CelpipReadingContent() {
                             </div>
                         )}
 
-                        {!diagramTable && currentQ?.content?.document_2 && (
+                        {!diagramTable && !inlineClozeText && currentQ?.content?.document_2 && (
                             <div className="text-xs font-mono text-slate-800 dark:text-slate-100 leading-relaxed bg-amber-50/40 dark:bg-slate-800/60 p-4 rounded-xl border border-amber-200 dark:border-slate-700 whitespace-pre-line" dir="ltr">
                                 {currentQ.content.document_2}
                             </div>
@@ -521,10 +552,28 @@ function CelpipReadingContent() {
                             </div>
                         )}
 
-                        {mcqItems.map((item, qIdx) => {
+                        {/* Official CELPIP Part 2 (Q1-5) inline cloze precedes Q6-8 */}
+                        {inlineClozeText && taskNum === "2" && (
+                            <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2.5">
+                                <div className="flex items-center justify-between text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
+                                    <span>🔽 تکمیل متن ایمیل با منوهای کشویی (Drop-down Menus):</span>
+                                </div>
+                                <CelpipClozeText
+                                    text={inlineClozeText}
+                                    itemsByNumber={clozeItemsByNumber}
+                                    selectedAnswers={selectedAnswers}
+                                    disabled={isSubmitted}
+                                    isRevealed={isSubmitted}
+                                    onSelect={handleSelectOption}
+                                />
+                            </div>
+                        )}
+
+                        {standaloneItems.map((item) => {
                             const userChoiceIdx = selectedAnswers[item.id];
                             const isItemRevealed = isSubmitted || (!isSimulation && Boolean(revealedItems[item.id]));
                             const optionLetters = ["A", "B", "C", "D", "E"];
+                            const isPart3 = taskNum === "3";
 
                             return (
                                 <div
@@ -532,12 +581,24 @@ function CelpipReadingContent() {
                                     className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-3"
                                 >
                                     <div className="flex items-start justify-between gap-2" dir="ltr">
-                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
                                             <span className="inline-block px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
-                                                Q{qIdx + 1}
+                                                Q{item.number}
                                             </span>
                                             {item.stem}
                                         </h3>
+                                        {isPart3 && (
+                                            <CelpipInlineDropdown
+                                                compact
+                                                value={userChoiceIdx}
+                                                options={item.options}
+                                                disabled={isSubmitted}
+                                                isRevealed={isItemRevealed}
+                                                correctIndex={item.correctIndex}
+                                                onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                placeholder="A–E"
+                                            />
+                                        )}
                                         {!isSimulation && !isSubmitted && (
                                             <button
                                                 type="button"
@@ -556,58 +617,19 @@ function CelpipReadingContent() {
                                         )}
                                     </div>
 
-                                    <div className="space-y-2" dir="ltr">
-                                        {item.options.map((optText, optIdx) => {
-                                            const letter = optionLetters[optIdx] || String(optIdx + 1);
-                                            const isSelected = userChoiceIdx === optIdx;
-                                            const isCorrect = optIdx === item.correctIndex;
-
-                                            let btnStyle =
-                                                "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800/60 text-slate-800 dark:text-slate-200";
-                                            if (isSelected) {
-                                                btnStyle =
-                                                    "border-blue-600 bg-blue-50/70 dark:bg-blue-950/50 text-blue-950 dark:text-blue-100 ring-2 ring-blue-500/20";
-                                            }
-                                            if (isItemRevealed) {
-                                                if (isCorrect) {
-                                                    btnStyle =
-                                                        "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200";
-                                                } else if (isSelected && !isCorrect) {
-                                                    btnStyle =
-                                                        "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
-                                                }
-                                            }
-
-                                            return (
-                                                <button
-                                                    key={optIdx}
-                                                    type="button"
-                                                    disabled={isSubmitted}
-                                                    onClick={() => handleSelectOption(item.id, optIdx)}
-                                                    className={`w-full p-3 rounded-xl border text-left transition flex items-start gap-2.5 cursor-pointer ${btnStyle}`}
-                                                >
-                                                    <span
-                                                        className={`w-6 h-6 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border ${
-                                                            isSelected
-                                                                ? "bg-blue-600 text-white border-blue-600"
-                                                                : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600"
-                                                        }`}
-                                                    >
-                                                        {letter}
-                                                    </span>
-                                                    <span className="text-xs sm:text-sm leading-relaxed flex-1">
-                                                        {optText}
-                                                    </span>
-                                                    {isItemRevealed && isCorrect && (
-                                                        <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                                                    )}
-                                                    {isItemRevealed && isSelected && !isCorrect && (
-                                                        <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                                                    )}
-                                                </button>
-                                            );
-                                        })}
-                                    </div>
+                                    {!isPart3 && (
+                                        <div dir="ltr">
+                                            <CelpipInlineDropdown
+                                                value={userChoiceIdx}
+                                                options={item.options}
+                                                disabled={isSubmitted}
+                                                isRevealed={isItemRevealed}
+                                                correctIndex={item.correctIndex}
+                                                onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                className="w-full"
+                                            />
+                                        </div>
+                                    )}
 
                                     {isItemRevealed && (
                                         <div
@@ -628,6 +650,23 @@ function CelpipReadingContent() {
                                 </div>
                             );
                         })}
+
+                        {/* Official CELPIP Part 1 (Q7-11) & Part 4 (Q6-10) inline reply/comment drop-downs */}
+                        {inlineClozeText && taskNum !== "2" && (
+                            <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2.5">
+                                <div className="flex items-center justify-between text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
+                                    <span>🔽 تکمیل پاسخ / نظر با منوهای کشویی داخل متن (Drop-down Menus):</span>
+                                </div>
+                                <CelpipClozeText
+                                    text={inlineClozeText}
+                                    itemsByNumber={clozeItemsByNumber}
+                                    selectedAnswers={selectedAnswers}
+                                    disabled={isSubmitted}
+                                    isRevealed={isSubmitted}
+                                    onSelect={handleSelectOption}
+                                />
+                            </div>
+                        )}
                     </div>
 
                     <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">

@@ -606,32 +606,31 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Read the following message. From: To: Subject: Requesting Extra Help for French Dear Ms. Wilkes , My name is Sergiy Sychov, and I am Nadia’s father. Although I have driven from work to the school to get Nadia a few times, we have not yet had a chance to formally meet. Nadia has spoken very highly of you since the first day of school. Every evening at dinner, she tells us “a Ms. Wilkes story.” The stories are usually about something funny you told the class or an interesting way you teach, such as having the students sing a song in order to learn one of your math lessons. I think she is your biggest fan! The reason I am writing to you is that I am worried about Nadia keeping up in French class. Our family immigrated to Canada from the Ukraine just last year. Nadia has done very well with learning English since we arrived, but we are concerned about her French. You know what they say—kids are like sponges when it comes to learning languages! But, as French is her third language, I wonder if she is struggling more than the other kids. When we ask her about French class, she usually lowers her head and says she doesn’t want to talk about it. I have called the school’s main office and spoken with someone, but, since I don’t know the French teacher’s name, I’m hoping you can tell me how to get in touch with her. Also, since you are clearly a passionate educator, I would be very grateful if you had any suggestions for us to make sure Nadia doesn’t fall behind. I know that the school year is just getting started, but I don’t want to wait until it is too late for her to catch up. I have heard that some families hire private tutors or sign their kids up for after-school lessons. Would you be able to recommend either a class or a tutor? She could use some help in science as well. Thank you for any help you can give us. If you think it would be a good idea, I would be happy to meet with you or the French teacher sometime this week to talk about Nadia. Sincerely, Sergiy Sychov",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). From: pam.wilkes@dfsb.ca To: s.sychov@email.com Subject: Re: Requesting Extra Help for French Hello Mr. Sychov, I did not realize that Nadia is such 7. a rece",
+      "passage_text": "Read the following message. From: To: Subject: Requesting Extra Help for French Dear Ms. Wilkes , My name is Sergiy Sychov, and I am Nadia’s father. Although I have driven from work to the school to get Nadia a few times, we have not yet had a chance to formally meet. Nadia has spoken very highly of you since the first day of school. Every evening at dinner, she tells us “a Ms. Wilkes story.” The stories are usually about something funny you told the class or an interesting way you teach, such as having the students sing a song in order to learn one of your math lessons. I think she is your biggest fan! The reason I am writing to you is that I am worried about Nadia keeping up in French class. Our family immigrated to Canada from the Ukraine just last year. Nadia has done very well with learning English since we arrived, but we are concerned about her French. You know what they say—kids are like sponges when it comes to learning languages! But, as French is her third language, I wonder if she is struggling more than the other kids. When we ask her about French class, she usually lowers her head and says she doesn’t want to talk about it. I have called the school’s main office and spoken with someone, but, since I don’t know the French teacher’s name, I’m hoping you can tell me how to get in touch with her. Also, since you are clearly a passionate educator, I would be very grateful if you had any suggestions for us to make sure Nadia doesn’t fall behind. I know that the school year is just getting started, but I don’t want to wait until it is too late for her to catch up. I have heard that some families hire private tutors or sign their kids up for after-school lessons. Would you be able to recommend either a class or a tutor? She could use some help in science as well. Thank you for any help you can give us. If you think it would be a good idea, I would be happy to meet with you or the French teacher sometime this week to talk about Nadia. Sincerely, Sergiy Sychov",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Sergiy and Ms. Wilkes",
           "options": [
             "both speak highly of each other.",
             "do not personally know each other.",
             "have an appointment to meet soon.",
             "know the girl’s other teachers."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "We know for sure that Ms. Wilkes teaches",
           "options": [
             "math.",
             "English.",
             "French.",
             "science."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
@@ -648,26 +647,26 @@
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Sergiy is likely writing this email",
           "options": [
             "during the summer holidays.",
             "at the end of the school year.",
             "near the December holiday.",
             "near the start of the school year."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Nadia seems to",
           "options": [
             "look forward to French class.",
             "be uncomfortable about French class.",
             "participate often in French class.",
             "talk often about French class."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -748,14 +747,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "From: To: Subject: Infographic Hey Kevin, How’s your weekend going? I came across this infographic on a magazine’s website today and thought you might want to take a look. The research revealed 1. changes in junk food consumption patterns in beverage choices options for people worried about their health reasons for growth in beverage sales . I think the fact that 2. coffee is in third place sales of black tea are low sweet drinks are the least popular water consumption is declining really says something about our country’s trend towards healthier choices in general. Another point I found interesting was that three of the beverage choices mention 3. health money caffeine sugar in their explanations. However, I guess that information is more relevant in Professor Talebi’s class!Although the information may be written a little 4. informally seriously sentimentally gloomily , I was wondering if you thought this infographic could be useful for our group presentation next week in Nutrition 101. Do you think it is OK to use something that is based on 5. a survey of individual Canadians an interview with a business expert an approach that ignores historical data a set of assumptions about Canadian habits ? Can you let me know before this Thursday’s class? Thanks, Tie",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "From: To: Subject: Infographic Hey Kevin, How’s your weekend going? I came across this infographic on a magazine’s website today and thought you might want to take a look. The research revealed [1 _____] . I think the fact that [2 _____] really says something about our country’s trend towards healthier choices in general. Another point I found interesting was that three of the beverage choices mention [3 _____] in their explanations. However, I guess that information is more relevant in Professor Talebi’s class!Although the information may be written a little [4 _____] , I was wondering if you thought this infographic could be useful for our group presentation next week in Nutrition 101. Do you think it is OK to use something that is based on [5 _____] ? Can you let me know before this Thursday’s class? Thanks, Tie",
+      "inline_cloze_text": "From:\nTo:\nSubject: Infographic Hey Kevin, How’s your weekend going? I came across this infographic on a magazine’s website today and thought you might want to take a look. The research revealed [[BLANK:1]] . I think the fact that [[BLANK:2]] really says something about our country’s trend towards healthier choices in general. Another point I found interesting was that three of the beverage choices mention [[BLANK:3]] in their explanations. However, I guess that information is more relevant in Professor Talebi’s class!Although the information may be written a little [[BLANK:4]] , I was wondering if you thought this infographic could be useful for our group presentation next week in Nutrition 101. Do you think it is OK to use something that is based on [[BLANK:5]] ? Can you let me know before this Thursday’s class? Thanks, Tie",
       "image_url": "https://www.celpiphub.com/storage/pack/6/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "changes in junk food consumption",
             "patterns in beverage choices",
@@ -767,7 +767,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "coffee is in third place",
             "sales of black tea are low",
@@ -779,7 +779,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "health",
             "money",
@@ -791,7 +791,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "informally",
             "seriously",
@@ -803,38 +803,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "a survey of individual Canadians",
             "an interview with a business expert",
             "an approach that ignores historical data",
             "a set of assumptions about Canadian habits"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Tie most likely wrote this email on a",
           "options": [
             "Saturday.",
             "Wednesday.",
             "Thursday.",
             "Friday."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Tie would like Kevin’s",
           "options": [
             "acceptance.",
             "permission.",
             "assistance.",
             "opinion."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q8",
@@ -981,8 +981,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. On social media and blogs, many people throw caution to the wind when it comes to privacy—not just their own but that of their family members as well. Social media sites do have community standards, but, except in extreme cases, there’s little consensus on what’s socially appropriate to post and what isn’t. For this reason, many believe that parents should exercise some restraint in order to protect their children from future shame or ridicule stemming from online postings of their toddler pictures. During the last decade, a growing number of proud parents have shared details about their babies and young children on blogs. Amy Smith, a Toronto stay-at-home mother of two-year-old twins, says she blogs because it’s “a way of sharing my worries and getting advice. It’s lonely and scary being a new mom.” She values the virtual connection with moms all over the world in similar situations. Edmontonian Jenn Oakley, a software developer on maternity leave, admits that blogging serves as a familiar activity that offsets the intense challenges of parenthood. “I feel competent doing anything on the computer,” she says, “but I feel like a struggling newbie being a mother.” Blogging may be a refreshing relief from changing diapers and laundering bibs, but Vancouver psychologist Janice Kimmel warns that parents need to stop and think before publicly sharing the details of their children’s lives. “A blog is forever,” she says. “Once they’re adolescents, kids tend to be mortified if they find their baby pictures or toddler misadventure tales online.” Halifax event planner Doris Jones was shocked to learn from her ten-year-old that his friends were mocking him about a picture they’d found on her blog. “It was an innocent picture of my son and his sister in the bathtub when they were toddlers. There are millions of photos like this on the net, but still my son’s been the butt of jokes all year at school.” Janice Kimmel isn’t surprised. “We must respect our children’s privacy,” she cautions. “Before you post, think about your child’s future.”",
-      "secondary_passage": "The following is a comment by a visitor to the websit",
+      "passage_text": "On social media and blogs, many people throw caution to the wind when it comes to privacy—not just their own but that of their family members as well. Social media sites do have community standards, but, except in extreme cases, there’s little consensus on what’s socially appropriate to post and what isn’t. For this reason, many believe that parents should exercise some restraint in order to protect their children from future shame or ridicule stemming from online postings of their toddler pictures. During the last decade, a growing number of proud parents have shared details about their babies and young children on blogs. Amy Smith, a Toronto stay-at-home mother of two-year-old twins, says she blogs because it’s “a way of sharing my worries and getting advice. It’s lonely and scary being a new mom.” She values the virtual connection with moms all over the world in similar situations. Edmontonian Jenn Oakley, a software developer on maternity leave, admits that blogging serves as a familiar activity that offsets the intense challenges of parenthood. “I feel competent doing anything on the computer,” she says, “but I feel like a struggling newbie being a mother.” Blogging may be a refreshing relief from changing diapers and laundering bibs, but Vancouver psychologist Janice Kimmel warns that parents need to stop and think before publicly sharing the details of their children’s lives. “A blog is forever,” she says. “Once they’re adolescents, kids tend to be mortified if they find their baby pictures or toddler misadventure tales online.” Halifax event planner Doris Jones was shocked to learn from her ten-year-old that his friends were mocking him about a picture they’d found on her blog. “It was an innocent picture of my son and his sister in the bathtub when they were toddlers. There are millions of photos like this on the net, but still my son’s been the butt of jokes all year at school.” Janice Kimmel isn’t surprised. “We must respect our children’s privacy,” she cautions. “Before you post, think about your child’s future.”",
       "items": [
         {
           "id": "r4-q1",
@@ -1131,7 +1130,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "The mayor’s office asked you to respond to an opinion survey about bookstores. Your neighborhood has 3 old bookstores, but there is a plan to build a new and very large bookstore, which will put the little stores out of business. The mayor is conducting a survey before the construction starts. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think we should keep the old bookstores. I think the big new store is a great idea. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "The mayor’s office asked you to respond to an opinion survey about bookstores. Your neighborhood has 3 old bookstores, but there is a plan to build a new and very large bookstore, which will put the little stores out of business. The mayor is conducting a survey before the construction starts. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think we should keep the old bookstores.\nOption B: I think the big new store is a great idea.",
+      "option_a": "I think we should keep the old bookstores.",
+      "option_b": "I think the big new store is a great idea."
     }
   ],
   "speaking": [

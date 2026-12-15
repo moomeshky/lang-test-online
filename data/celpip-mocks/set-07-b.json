@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Ms. Green, I am sorry to bother you, as I know you are very busy, but I would like to change my vacation time request. I asked to take the first 2 weeks of July off, but now, if it is okay, I would like the first 2 weeks of August instead. The rule is that no changes may be made once requests have been submitted in writing, but I think that requiring requests to be made in January is a little unreasonable. It is difficult for some people to know, 6 months in advance, what their summer plans will be. I understand that time is needed to hire temporary replacements to take care of things while people are away. I am also aware that everyone needs to coordinate their vacation plans in a way that ensures no single department is understaffed. However, I believe 2 or 3 months’ notice should be sufficient. According to my friends, that’s the amount of notice required by other places of employment here in Canada. The reason I am changing my request is that I had originally planned to take a trip to Japan during the first 2 weeks of July. However, I have now decided to go to Africa instead, and that tour is scheduled for the first 2 weeks of August. My husband and his retired parents have already made a non-refundable deposit for the trip to Africa for the four of us, and they are really looking forward to it. In fact, my husband, who will be taking a solo business trip to Mexico afterwards, bought six suitcases yesterday and has already started planning everything. I do not want to disappoint my family with news that I cannot get the time off. As I am still giving 5 months’ notice, I hope it will be sufficient. Please let me know at your earliest convenience whether I can change my vacation time to the first 2 weeks of August, as I will need to either finalize the booking with Global Travel Agency or try to get our non-refundable deposit back! Thank you, Else Birch",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Else, Thank you for your recent email asking me to 7. change the dates you’ll be away confirm your travel insurance give you extra time off work revise our vacation policy I would like to assure you that I very much appreciate your comments about our policy. You are certainly not the first employee here at The Fabulous Furniture Company to 8. have difficu",
+      "passage_text": "Dear Ms. Green, I am sorry to bother you, as I know you are very busy, but I would like to change my vacation time request. I asked to take the first 2 weeks of July off, but now, if it is okay, I would like the first 2 weeks of August instead. The rule is that no changes may be made once requests have been submitted in writing, but I think that requiring requests to be made in January is a little unreasonable. It is difficult for some people to know, 6 months in advance, what their summer plans will be. I understand that time is needed to hire temporary replacements to take care of things while people are away. I am also aware that everyone needs to coordinate their vacation plans in a way that ensures no single department is understaffed. However, I believe 2 or 3 months’ notice should be sufficient. According to my friends, that’s the amount of notice required by other places of employment here in Canada. The reason I am changing my request is that I had originally planned to take a trip to Japan during the first 2 weeks of July. However, I have now decided to go to Africa instead, and that tour is scheduled for the first 2 weeks of August. My husband and his retired parents have already made a non-refundable deposit for the trip to Africa for the four of us, and they are really looking forward to it. In fact, my husband, who will be taking a solo business trip to Mexico afterwards, bought six suitcases yesterday and has already started planning everything. I do not want to disappoint my family with news that I cannot get the time off. As I am still giving 5 months’ notice, I hope it will be sufficient. Please let me know at your earliest convenience whether I can change my vacation time to the first 2 weeks of August, as I will need to either finalize the booking with Global Travel Agency or try to get our non-refundable deposit back! Thank you, Else Birch",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Else, Thank you for your recent email asking me to [7 _____] I would like to assure you that I very much appreciate your comments about our policy. You are certainly not the first employee here at The Fabulous Furniture Company to 8. have difficu",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Else, Thank you for your recent email asking me to [[BLANK:7]] I would like to assure you that I very much appreciate your comments about our policy. You are certainly not the first employee here at The Fabulous Furniture Company to 8. have difficu",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "It was unnecessary for the writer to mention the",
           "options": [
             "date of her initial request.",
             "expected period of absence.",
             "name of the travel agency.",
             "type of deposit she made."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Mrs. Birch accepts that",
           "options": [
             "advance notice of vacation is required.",
             "most departments are understaffed.",
             "replacement workers are unavailable.",
             "6 months’ notice is the minimum."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Mrs. Birch disagrees with the",
           "options": [
             "changes not allowed\" rule.",
             "no other employment\" rule.",
             "requests must be in writing\" rule.",
             "6 months’ notice\" rule."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "The trip to Africa",
           "options": [
             "is offered only in the summer.",
             "occurs when July is over.",
             "takes 4 weeks in total.",
             "will depart from Japan."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Mrs. Birch’s travel plans include",
           "options": [
             "family members.",
             "her closest friends.",
             "only her husband.",
             "her co-workers."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q6",
@@ -684,7 +685,7 @@
         {
           "id": "r1-q7",
           "number": 7,
-          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #7 — Choose the best word or phrase to complete the text.",
           "options": [
             "change the dates you’ll be away",
             "confirm your travel insurance",
@@ -748,14 +749,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "From: amalane@redmail.com To: llance@greenmail.com Subject: Gardening Hey Lucy, Any interest in planting a vegetable garden? It’d be a great way to get cheap, nutritious food. I know you’re not a fan of dirt, but it could be fun! Check out the brochure! Since we’re first time gardeners, I’d suggest starting with something simple. Obviously, we’d want to avoid growing 1. watermelon peas tomatoes carrots . Also, our yard is very sunny, so it could be difficult to grow 2. spinach peas watermelon carrots . Of course, we’d definitely need to plant pumpkin, since, as you know, I love pumpkin pies. We could work something out even though they require 3. plenty of space warm and dry soil lots of shade specialized seed compost For fresh pies, I accept the challenge!Let’s check out the gardening centre after dinner. It sounds like the 4. most helpful busiest largest most popular place in town. Also, I’ll stop by the library for a gardening guide since the brochure doesn’t provide complete information for each plant. The brochure mentions harvest time for only 5. carrots and spinach watermelon and peas spinach and tomatoes pumpkin and carrots . That’s something we’d definitely need to know! Best, Alan",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "From: amalane@redmail.com To: llance@greenmail.com Subject: Gardening Hey Lucy, Any interest in planting a vegetable garden? It’d be a great way to get cheap, nutritious food. I know you’re not a fan of dirt, but it could be fun! Check out the brochure! Since we’re first time gardeners, I’d suggest starting with something simple. Obviously, we’d want to avoid growing [1 _____] . Also, our yard is very sunny, so it could be difficult to grow [2 _____] . Of course, we’d definitely need to plant pumpkin, since, as you know, I love pumpkin pies. We could work something out even though they require [3 _____] For fresh pies, I accept the challenge!Let’s check out the gardening centre after dinner. It sounds like the [4 _____] place in town. Also, I’ll stop by the library for a gardening guide since the brochure doesn’t provide complete information for each plant. The brochure mentions harvest time for only [5 _____] . That’s something we’d definitely need to know! Best, Alan",
+      "inline_cloze_text": "From: amalane@redmail.com\nTo: llance@greenmail.com\nSubject: Gardening Hey Lucy, Any interest in planting a vegetable garden? It’d be a great way to get cheap, nutritious food. I know you’re not a fan of dirt, but it could be fun! Check out the brochure! Since we’re first time gardeners, I’d suggest starting with something simple. Obviously, we’d want to avoid growing [[BLANK:1]] . Also, our yard is very sunny, so it could be difficult to grow [[BLANK:2]] . Of course, we’d definitely need to plant pumpkin, since, as you know, I love pumpkin pies. We could work something out even though they require [[BLANK:3]] For fresh pies, I accept the challenge!Let’s check out the gardening centre after dinner. It sounds like the [[BLANK:4]] place in town. Also, I’ll stop by the library for a gardening guide since the brochure doesn’t provide complete information for each plant. The brochure mentions harvest time for only [[BLANK:5]] . That’s something we’d definitely need to know! Best, Alan",
       "image_url": "https://www.celpiphub.com/storage/pack/7/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "watermelon",
             "peas",
@@ -767,7 +769,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "spinach",
             "peas",
@@ -779,7 +781,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "plenty of space",
             "warm and dry soil",
@@ -791,7 +793,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "most helpful",
             "busiest",
@@ -803,38 +805,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "carrots and spinach",
             "watermelon and peas",
             "spinach and tomatoes",
             "pumpkin and carrots"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "What does Alan want Lucy to do?",
           "options": [
             "call the garden centre for information",
             "research the harvest time of each plant",
             "make a pumpkin pie for dinner",
             "plant a vegetable garden with him"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Why does Alan think a garden is a good idea?",
           "options": [
             "He knows Lucy would enjoy it.",
             "It is an affordable way to eat healthy food.",
             "It will fill empty space in their yard.",
             "He feels they don’t eat enough healthy food."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q8",
@@ -981,7 +983,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Language Decline The numbers are in, and they’re grim: Three thousand of the world’s seven thousand languages are in decline and expected to perish by around 2100. While the most prevalent languages are taking a firmer hold across the globe, the extinction rate for languages is 25 per year. Charting language demise, UNESCO ranks dwindling languages on a scale ranging from “vulnerable” to “critically endangered.” The question is how, or whether, UNESCO or sovereign governments should intervene? Concerned language preservation organizations include the Canadian Association for Language Diversity (CALD), a charity whose goal is to prevent language extinctions. IALD spokesperson Norman Reideger says all endangered languages should be saved. “For individuals, language fosters a sense of personal identity. Language extinction means loss of priceless, irreplaceable cultural knowledge—the grammar, music, narratives, and even medical knowledge embedded in a language. A linguistically diverse planet is a healthy planet.” Concordia University linguistics professor Marianne Houseman deplores such use of biodiversity rhetoric in linguistics discourse. “Life is life, and language is language,” she clarifies. Houseman is skeptical about whether speakers of endangered languages benefit from linguistic preservation, noting that those who abandon their language may be acting in their own best interests by adapting to a naturally evolving socio-economic climate. “Whose needs are served by government-funded social—or socio-linguistic—engineering schemes?” asks Houseman, “Their proponents are typically nationalist regimes advancing their own territorial, political and economic agendas.” Annalisa Ducharme, a Memorial University doctoral candidate, points out that a confounding factor is variation within a language. “One language can have multiple dialects—regional varieties,” says Ducharme, “If an endangered language is to be artificially propped up with government funded schools and preschools, as they do with some First Nation languages in Canada, then which—whose—version of the language should be deemed “essential” and therefore worth saving?”As well as First Nation languages, Duchenne points to French, which “has many dialects worth sustaining. Globally, France, Louisiana, and Africa have their own versions. In New Brunswick, French dialects include Quebecois, Acadian, and Chiac, a sub-dialect that blends Acadian French, English, and [aboriginal] Mi’kmaq.”",
+      "passage_text": "Language Decline The numbers are in, and they’re grim: Three thousand of the world’s seven thousand languages are in decline and expected to perish by around 2100. While the most prevalent languages are taking a firmer hold across the globe, the extinction rate for languages is 25 per year. Charting language demise, UNESCO ranks dwindling languages on a scale ranging from “vulnerable” to “critically endangered.” The question is how, or whether, UNESCO or sovereign governments should intervene? Concerned language preservation organizations include the Canadian Association for Language Diversity (CALD), a charity whose goal is to prevent language extinctions. IALD spokesperson Norman Reideger says all endangered languages should be saved. “For individuals, language fosters a sense of personal identity. Language extinction means loss of priceless, irreplaceable cultural knowledge—the grammar, music, narratives, and even medical knowledge embedded in a language. A linguistically diverse planet is a healthy planet.” Concordia University linguistics professor Marianne Houseman deplores such use of biodiversity rhetoric in linguistics discourse. “Life is life, and language is language,” she clarifies. Houseman is skeptical about whether speakers of endangered languages benefit from linguistic preservation, noting that those who abandon their language may be acting in their own best interests by adapting to a naturally evolving socio-economic climate. “Whose needs are served by government-funded social—or socio-linguistic—engineering schemes?” asks Houseman, “Their proponents are typically nationalist regimes advancing their own territorial, political and economic agendas.” Annalisa Ducharme, a Memorial University doctoral candidate, points out that a confounding factor is variation within a language. “One language can have multiple dialects—regional varieties,” says Ducharme, “If an endangered language is to be artificially propped up with government funded schools and preschools, as they do with some First Nation languages in Canada, then which—whose—version of the language should be deemed “essential” and therefore worth saving?”As well as First Nation languages, Duchenne points to French, which “has many dialects worth sustaining. Globally, France, Louisiana, and Africa have their own versions. In New Brunswick, French dialects include Quebecois, Acadian, and Chiac, a sub-dialect that blends Acadian French, English, and [aboriginal] Mi’kmaq.”",
       "items": [
         {
           "id": "r4-q1",
@@ -1130,7 +1132,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Your English instructor has assigned a final project. It will involve doing online research and presenting a 15-minute speech to the class. This project can be done either individually or in groups of three. Your instructor has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I want to work by myself on the final project. I want to do the project in a group of three. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Your English instructor has assigned a final project. It will involve doing online research and presenting a 15-minute speech to the class. This project can be done either individually or in groups of three. Your instructor has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to work by myself on the final project.\nOption B: I want to do the project in a group of three.",
+      "option_a": "I want to work by myself on the final project.",
+      "option_b": "I want to do the project in a group of three."
     }
   ],
   "speaking": [

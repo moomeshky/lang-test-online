@@ -172,13 +172,16 @@ function CelpipWritingContent() {
     const emailTone = !isSurvey && currentQ ? resolveCelpipEmailTone(currentQ) : null;
     const emailRecipient = currentQ?.content?.email_recipient || "";
 
-    // Dynamically extract Option A & Option B from topicText for Task 2 Survey
+    // Dynamically resolve Option A & Option B from structured survey_options or prompt_text
+    const surveyOptions = currentQ?.content?.survey_options;
     const optAMatch = topicText.match(/Option\s*A\s*[:\-–]\s*([^\n]+)/i);
     const optBMatch = topicText.match(/Option\s*B\s*[:\-–]\s*([^\n]+)/i);
     const optionAText =
+        (Array.isArray(surveyOptions) && surveyOptions[0]?.trim()) ||
         optAMatch?.[1]?.trim() ||
         "Option A as described in the survey prompt.";
     const optionBText =
+        (Array.isArray(surveyOptions) && surveyOptions[1]?.trim()) ||
         optBMatch?.[1]?.trim() ||
         "Option B as described in the survey prompt.";
 

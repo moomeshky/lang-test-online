@@ -600,68 +600,67 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Scott, Has everyone adjusted to their new city yet? I know moving to Vancouver might have been difficult on your family, but you made the right choice. You would have been crazy to pass up such an amazing opportunity. That being said, the office sure isn’t the same without you! Anyways, you’d been asking if I had plans for the “big anniversary,” so I had to write and tell what happened. Since Kelly loves the outdoors, I had the brilliant idea of hiking in Algonquin Park. I say “brilliant” because, as you know, I’m not a nature guy—a fact which might explain why my romantic gesture went so wrong. We decided to bring Sparky, figuring he’d love running around off-leash. Big mistake! We’d been hiking for about 2 hours when Sparky, having spotted something interesting, suddenly tore off into the bush. Worried he’d get lost, we went chasing after him. Apparently, however, we should’ve been more worried about ourselves getting lost. By the time we’d caught up with him, the trail was nowhere in sight and we had no idea where we were. While Sparky sat wagging his tail, thinking this was the best game ever, Kelly and I panicked. Since we hadn’t told anyone where we were going, it made no sense to stay put and wait for help. So we decided to keep walking, hoping we’d picked the right direction. Five hours later, with no sight of the trail and a darkening sky, we had our doubts. Amazingly, just as we started to think all was lost, we stumbled across an abandoned ranger cabin. There wasn’t much inside, but it had the essentials: a map, a compass, a few cans of beans, and a bed. Having eaten the last of our food hours ago, we quickly dug into the beans. Then, exhausted, we collapsed into bed. The next morning we used the map and compass to lead us out of the woods. It turns out we’d only been a few kilometres from our car! Needless to say, I have no intention of venturing back into the woods any time soon. Make sure to be careful if you do any hiking out there. It’s easier to get lost than you think! Cheers,",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the be",
+      "passage_text": "Dear Scott, Has everyone adjusted to their new city yet? I know moving to Vancouver might have been difficult on your family, but you made the right choice. You would have been crazy to pass up such an amazing opportunity. That being said, the office sure isn’t the same without you! Anyways, you’d been asking if I had plans for the “big anniversary,” so I had to write and tell what happened. Since Kelly loves the outdoors, I had the brilliant idea of hiking in Algonquin Park. I say “brilliant” because, as you know, I’m not a nature guy—a fact which might explain why my romantic gesture went so wrong. We decided to bring Sparky, figuring he’d love running around off-leash. Big mistake! We’d been hiking for about 2 hours when Sparky, having spotted something interesting, suddenly tore off into the bush. Worried he’d get lost, we went chasing after him. Apparently, however, we should’ve been more worried about ourselves getting lost. By the time we’d caught up with him, the trail was nowhere in sight and we had no idea where we were. While Sparky sat wagging his tail, thinking this was the best game ever, Kelly and I panicked. Since we hadn’t told anyone where we were going, it made no sense to stay put and wait for help. So we decided to keep walking, hoping we’d picked the right direction. Five hours later, with no sight of the trail and a darkening sky, we had our doubts. Amazingly, just as we started to think all was lost, we stumbled across an abandoned ranger cabin. There wasn’t much inside, but it had the essentials: a map, a compass, a few cans of beans, and a bed. Having eaten the last of our food hours ago, we quickly dug into the beans. Then, exhausted, we collapsed into bed. The next morning we used the map and compass to lead us out of the woods. It turns out we’d only been a few kilometres from our car! Needless to say, I have no intention of venturing back into the woods any time soon. Make sure to be careful if you do any hiking out there. It’s easier to get lost than you think! Cheers,",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Scott and his family",
           "options": [
             "have lived in Vancouver for many years.",
             "will soon be moving to Vancouver.",
             "no longer live in Vancouver",
             "recently moved to Vancouver."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Jim and Kelly went hiking because",
           "options": [
             "they both love the outdoors.",
             "it is something Kelly enjoys.",
             "Sparky likes to run off-leash.",
             "Jim loves spending time in nature."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Jim wrote Scott to",
           "options": [
             "ask about his new job in Vancouver.",
             "warn him about hiking around Vancouver.",
             "answer a question about his anniversary.",
             "tell how Sparky saved a bad hiking trip."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Jim and Kelly’s recent anniversary",
           "options": [
             "included staying at a cabin they had reserved.",
             "did not turn out as they had planned.",
             "was one of their favorite anniversaries ever.",
             "involved a lot of driving in the car."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "The trouble began when Jim and Kelly",
           "options": [
             "realized they had forgotten their map.",
             "ran out of all their food and water.",
             "went running into the woods after Sparky.",
             "decided to bring Sparky to the park."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q6",
@@ -742,14 +741,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Language Courses To: Charlie Veui From: Gerry Nalen Hi Charlie, Remember how we always wanted to learn another language? Well, today I picked up a brochure for the language school down the street from our place. Let’s take a course and travel at the end of the semester! The courses offered are all for learners with 1. little experience intermediate abilities strong speaking skills cultural knowledge . The French course 2. seems more demanding has larger class sizes focuses on more skills requires less time than the others, but they promise that our language will get better fast. Or perhaps you’d prefer German? You’ve always wanted to see Germany, and this course 3. is the most intensive option includes cultural activities has the most frequent classes teaches functional language . According to the brochure, 4. it has the smallest classes many people like it it requires a lot of study enrollment is quite low . Or we could think about future job opportunities and take American Sign Language. If we took it in the evening, it wouldn’t affect our summer jobs. But when the fall semester starts, 5. there are only morning classes it may be too much work the course will be finished there is a final assessment . On second thought, I’d rather take something useful for traveling. Oh, I just noticed that the brochure doesn’t mention the price of the courses. I’ll call them. Talk soon, Gerry",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Language Courses To: Charlie Veui From: Gerry Nalen Hi Charlie, Remember how we always wanted to learn another language? Well, today I picked up a brochure for the language school down the street from our place. Let’s take a course and travel at the end of the semester! The courses offered are all for learners with [1 _____] . The French course [2 _____] than the others, but they promise that our language will get better fast. Or perhaps you’d prefer German? You’ve always wanted to see Germany, and this course [3 _____] . According to the brochure, [4 _____] . Or we could think about future job opportunities and take American Sign Language. If we took it in the evening, it wouldn’t affect our summer jobs. But when the fall semester starts, [5 _____] . On second thought, I’d rather take something useful for traveling. Oh, I just noticed that the brochure doesn’t mention the price of the courses. I’ll call them. Talk soon, Gerry",
+      "inline_cloze_text": "Subject: Language Courses\nTo: Charlie Veui\nFrom: Gerry Nalen\nHi Charlie, Remember how we always wanted to learn another language? Well, today I picked up a brochure for the language school down the street from our place. Let’s take a course and travel at the end of the semester! The courses offered are all for learners with [[BLANK:1]] . The French course [[BLANK:2]] than the others, but they promise that our language will get better fast. Or perhaps you’d prefer German? You’ve always wanted to see Germany, and this course [[BLANK:3]] . According to the brochure, [[BLANK:4]] . Or we could think about future job opportunities and take American Sign Language. If we took it in the evening, it wouldn’t affect our summer jobs. But when the fall semester starts, [[BLANK:5]] . On second thought, I’d rather take something useful for traveling. Oh, I just noticed that the brochure doesn’t mention the price of the courses. I’ll call them. Talk soon, Gerry",
       "image_url": "https://www.celpiphub.com/storage/pack/8/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "little experience",
             "intermediate abilities",
@@ -761,7 +761,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "seems more demanding",
             "has larger class sizes",
@@ -773,7 +773,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "is the most intensive option",
             "includes cultural activities",
@@ -785,7 +785,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "it has the smallest classes",
             "many people like it",
@@ -797,38 +797,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "there are only morning classes",
             "it may be too much work",
             "the course will be finished",
             "there is a final assessment"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "What is Gerry’s relationship to Charlie?",
           "options": [
             "roommate",
             "employee",
             "teacher",
             "counselor"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "What are Gerry and Charlie doing in September?",
           "options": [
             "getting part-time jobs",
             "returning to school",
             "traveling to visit a friend",
             "taking a trip to Europe"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q8",
@@ -975,8 +975,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. A recent visit to Canada by Turks and Caicos Premier, Rufus Ewing, resparked interest in Canada’s annexation of the country. Turks and Caicos, a Caribbean archipelago of 40 islands, has been a point of interest in Canada’s history. This most recent debate marks the third time in the last century that Ottawa politicians have pushed to make the territory Canada’s eleventh province. With over 300 kilometres of beaches, the tropical paradise would certainly be a welcome asset. Ewing hailed Canada as a role model of fiscal responsibility from which his country could learn, accolades that resounded in Ottawa on the foreign leader’s recent diplomatic junket to spur bilateral trade and tourism. When asked about the possibility of Turks and Caicos becoming a Canadian province, the Premier skirted the issue. He said he would not dismiss the idea completely, but he also offered us a glimmer of hope with the tantalizing observation that “there is no marriage without some kind of relationship first.” Liberal politician Peter Goldring is spearheading the latest campaign for the annexation and feels that much of the legwork has already been done. According to Goldring, “Canada has the greatest proportion of foreign investment in Turks and Caicos, and the second highest number of tourists to the country. Annexation would permit further growth in these areas.” Goldring also argues that the island could serve as a gateway to Latin America. “The location would be ideal for military support from Ottawa and particularly for disaster relief,” he adds. Disappointingly, Conservative politician Janice Bloom calls the whole idea a pipe dream. “Canada is not in the business of annexing tropical islands,” she claims. “Annexation would be extremely complicated since it would involve changes to the islands’ tax and health care systems.” Bloom contends that the government has more pressing matters. Yet, according to a recent poll, the majority of the islands’ residents support the proposal. Cab driver Ron Douglas says he’d love the opportunity to work in Alberta’s oil industry. However, he admits the primary concern of many locals is that Canada’s rules are too strict. “They go against the laid-back attitude of us islanders.”",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in ea",
+      "passage_text": "A recent visit to Canada by Turks and Caicos Premier, Rufus Ewing, resparked interest in Canada’s annexation of the country. Turks and Caicos, a Caribbean archipelago of 40 islands, has been a point of interest in Canada’s history. This most recent debate marks the third time in the last century that Ottawa politicians have pushed to make the territory Canada’s eleventh province. With over 300 kilometres of beaches, the tropical paradise would certainly be a welcome asset. Ewing hailed Canada as a role model of fiscal responsibility from which his country could learn, accolades that resounded in Ottawa on the foreign leader’s recent diplomatic junket to spur bilateral trade and tourism. When asked about the possibility of Turks and Caicos becoming a Canadian province, the Premier skirted the issue. He said he would not dismiss the idea completely, but he also offered us a glimmer of hope with the tantalizing observation that “there is no marriage without some kind of relationship first.” Liberal politician Peter Goldring is spearheading the latest campaign for the annexation and feels that much of the legwork has already been done. According to Goldring, “Canada has the greatest proportion of foreign investment in Turks and Caicos, and the second highest number of tourists to the country. Annexation would permit further growth in these areas.” Goldring also argues that the island could serve as a gateway to Latin America. “The location would be ideal for military support from Ottawa and particularly for disaster relief,” he adds. Disappointingly, Conservative politician Janice Bloom calls the whole idea a pipe dream. “Canada is not in the business of annexing tropical islands,” she claims. “Annexation would be extremely complicated since it would involve changes to the islands’ tax and health care systems.” Bloom contends that the government has more pressing matters. Yet, according to a recent poll, the majority of the islands’ residents support the proposal. Cab driver Ron Douglas says he’d love the opportunity to work in Alberta’s oil industry. However, he admits the primary concern of many locals is that Canada’s rules are too strict. “They go against the laid-back attitude of us islanders.”",
       "items": [
         {
           "id": "r4-q1",
@@ -1125,7 +1124,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Workplace Commuter Survey Your manager is surveying employees' opinions about commuting preferences. It is the company’s 10th year anniversary and your manager would like to offer a gift to all employees. She would like to know if the staff would prefer to receive a free underground parking pass for one year or a free public transit pass for one year. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would like the one-year underground parking pass. I would like the one-year public transit pass. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Workplace Commuter Survey Your manager is surveying employees' opinions about commuting preferences. It is the company’s 10th year anniversary and your manager would like to offer a gift to all employees. She would like to know if the staff would prefer to receive a free underground parking pass for one year or a free public transit pass for one year. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like the one-year underground parking pass.\nOption B: I would like the one-year public transit pass.",
+      "option_a": "I would like the one-year underground parking pass.",
+      "option_b": "I would like the one-year public transit pass."
     }
   ],
   "speaking": [

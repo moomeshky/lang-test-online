@@ -600,68 +600,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Mrs. Johnson, Please accept my application for the position of sales clerk in your department store, as advertised on your website. I have had the pleasure of reviewing your company’s website and am very enthusiastic about the position advertised. I believe that my skills and abilities make me the perfect candidate for this position, and I would be an asset to your sales team. With four years of experience selling footwear, and having worked for two years in a women’s clothing store at a local mall, I have developed effective customer service techniques. I enjoy working with the public, assisting shoppers by inquiring about their needs, and suggesting suitable products to meet their tastes and budget. The management team in the clothing store where I worked recognized my strong customer service skills by choosing me as ‘Employee of the Month’ on more than one occasion. I completed a customer service course at a local college, and attended additional training offered by my employer. As a sales associate, not only did I assist customers, but I also handled cash, credit card, and debit transactions. I processed returns, as well as performed opening and closing procedures in the store. These responsibilities show the level of trust that my employers put in me and my abilities. Finally, the store environment required that the staff work as part of a team, which is one of my strengths. I am also comfortable working on my own. Other important skills I gained in that role include completing sales reports, meeting sales targets, and ordering stock. Please find attached a resume outlining my retail experience, skills, and training. I feel that these qualifications equip me to make a valuable contribution to your retail establishment. I would appreciate the opportunity to discuss the position with you. I will contact you in ten days time to answer any questions you may have and to see if you need any other information from me. Thank you for your consideration. Sincerely, Brenda Ashburn",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Ms. Ashburn, Thank you for your application and interest in our company. I am glad to hear that you are 7. happy to be not tired of sure about excited about working at our store.You mentioned that you worked in a 8. sports store boutique shoe store call centre The correct option",
+      "passage_text": "Dear Mrs. Johnson, Please accept my application for the position of sales clerk in your department store, as advertised on your website. I have had the pleasure of reviewing your company’s website and am very enthusiastic about the position advertised. I believe that my skills and abilities make me the perfect candidate for this position, and I would be an asset to your sales team. With four years of experience selling footwear, and having worked for two years in a women’s clothing store at a local mall, I have developed effective customer service techniques. I enjoy working with the public, assisting shoppers by inquiring about their needs, and suggesting suitable products to meet their tastes and budget. The management team in the clothing store where I worked recognized my strong customer service skills by choosing me as ‘Employee of the Month’ on more than one occasion. I completed a customer service course at a local college, and attended additional training offered by my employer. As a sales associate, not only did I assist customers, but I also handled cash, credit card, and debit transactions. I processed returns, as well as performed opening and closing procedures in the store. These responsibilities show the level of trust that my employers put in me and my abilities. Finally, the store environment required that the staff work as part of a team, which is one of my strengths. I am also comfortable working on my own. Other important skills I gained in that role include completing sales reports, meeting sales targets, and ordering stock. Please find attached a resume outlining my retail experience, skills, and training. I feel that these qualifications equip me to make a valuable contribution to your retail establishment. I would appreciate the opportunity to discuss the position with you. I will contact you in ten days time to answer any questions you may have and to see if you need any other information from me. Thank you for your consideration. Sincerely, Brenda Ashburn",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Ms. Ashburn, Thank you for your application and interest in our company. I am glad to hear that you are [7 _____] working at our store.You mentioned that you worked in a [8 _____]The correct option",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Ms. Ashburn, Thank you for your application and interest in our company. I am glad to hear that you are [[BLANK:7]] working at our store.You mentioned that you worked in a [[BLANK:8]]The correct option",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Brenda wrote Mrs. Johnson a",
           "options": [
             "reference letter.",
             "letter of request.",
             "letter of complaint.",
             "cover letter."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Mrs. Johnson and Brenda are",
           "options": [
             "employer and job seeker.",
             "employee and client.",
             "manager and employee.",
             "employee and sales rep."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Brenda is responding to",
           "options": [
             "a letter from a co-worker.",
             "a memo from an employment centre.",
             "a job advertisement.",
             "a personal ad."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Brenda has shown she is good at",
           "options": [
             "management.",
             "customer service.",
             "training others.",
             "making a budget."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "By working in retail, Brenda learned how to",
           "options": [
             "trust others.",
             "work as part of a team.",
             "write cheques.",
             "run sales meetings."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -678,7 +679,7 @@
         {
           "id": "r1-q7",
           "number": 7,
-          "prompt": "Blank #7 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #7 — Choose the best word or phrase to complete the text.",
           "options": [
             "happy to be",
             "not tired of",
@@ -742,14 +743,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Are you free for lunch? To: Anna Smith From: Jeanette LeBlanc Hi Anna, Remember how you mentioned wanting to be more active? Well, I got this flyer in the mail for the recreation centre near our office and thought you might be interested in 1. signing up for a drop-in class trying out a weekend fitness class registering for a free trial class joining their team sports league . I’d only be available evenings though. Since changing departments, I’m at my desk by 7:00 a.m. every day (I miss getting picked up on your way to work!).As far as classes go, I’m hoping to get in shape before summer, meaning I’d like to go as many nights a week as possible. So my preference would be the 2. Beginner Spin Class Circuit Weight Training Intermediate Pilates Yoga for Adults class. Actually, I’m trying to convince my entire family to do the same. However, this place might not be the best for them since 3. children must be over 16 most classes are for women there isn’t a family rate most classes are for adults Anyways, I know you had mentioned wanting to try a bootcamp class, but, unfortunately, it isn’t 4. a drop-in class meant for beginners a challenging workout intended for adults Hopefully one of the other classes will workAlso, if we were to buy the monthly membership 5. our husbands get free memberships we get a reduced rate on classes our first month of classes are free we can attend any class for free .Definitely worth considering! Let me know!! Jeanette",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Are you free for lunch? To: Anna Smith From: Jeanette LeBlanc Hi Anna, Remember how you mentioned wanting to be more active? Well, I got this flyer in the mail for the recreation centre near our office and thought you might be interested in [1 _____] . I’d only be available evenings though. Since changing departments, I’m at my desk by 7:00 a.m. every day (I miss getting picked up on your way to work!).As far as classes go, I’m hoping to get in shape before summer, meaning I’d like to go as many nights a week as possible. So my preference would be the [2 _____] class. Actually, I’m trying to convince my entire family to do the same. However, this place might not be the best for them since [3 _____] Anyways, I know you had mentioned wanting to try a bootcamp class, but, unfortunately, it isn’t [4 _____] Hopefully one of the other classes will workAlso, if we were to buy the monthly membership [5 _____] .Definitely worth considering! Let me know!! Jeanette",
+      "inline_cloze_text": "Subject: Are you free for lunch?\nTo: Anna Smith\nFrom: Jeanette LeBlanc\nHi Anna, Remember how you mentioned wanting to be more active? Well, I got this flyer in the mail for the recreation centre near our office and thought you might be interested in [[BLANK:1]] . I’d only be available evenings though. Since changing departments, I’m at my desk by 7:00 a.m. every day (I miss getting picked up on your way to work!).As far as classes go, I’m hoping to get in shape before summer, meaning I’d like to go as many nights a week as possible. So my preference would be the [[BLANK:2]] class. Actually, I’m trying to convince my entire family to do the same. However, this place might not be the best for them since [[BLANK:3]] Anyways, I know you had mentioned wanting to try a bootcamp class, but, unfortunately, it isn’t [[BLANK:4]] Hopefully one of the other classes will workAlso, if we were to buy the monthly membership [[BLANK:5]] .Definitely worth considering! Let me know!! Jeanette",
       "image_url": "https://www.celpiphub.com/storage/pack/5/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "signing up for a drop-in class",
             "trying out a weekend fitness class",
@@ -761,7 +763,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "Beginner Spin Class",
             "Circuit Weight Training",
@@ -773,7 +775,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "children must be over 16",
             "most classes are for women",
@@ -785,7 +787,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "a drop-in class",
             "meant for beginners",
@@ -797,38 +799,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "our husbands get free memberships",
             "we get a reduced rate on classes",
             "our first month of classes are free",
             "we can attend any class for free"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "What is Jeanette’s relationship to Anna?",
           "options": [
             "client",
             "friend",
             "boss",
             "neighbour"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Why does Jeanette want to take evening classes?",
           "options": [
             "She works in the morning.",
             "She can get a ride with Anna.",
             "She wants to avoid getting up early.",
             "She prefers the classes being offered."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q8",
@@ -975,8 +977,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. When a small town loses a major employer, the impact is enormous. Consider a community of about 20,000 people where 1,200 are employed at one business that suddenly lays off half of its employees. This happened recently at a Nova Scotia factory, Queenston Paper. The 600 dismissed employees were offered relocation, early retirement, or severance packages. One hundred fifty of the previous employees opted to relocate to another Queenston Paper factory in Nova Scotia. About 200, primarily those having built up a large enough pension, are considering retirement. Many others will receive a severance package of more than half their annual earnings. However, many feel this has little appeal since government taxes will take at least 40 percent. The rest have yet to choose their future. Janice Witherspoon says that she and her husband wanted to enjoy their attractive Queenston salaries for five more years. Feeling secure in working at the 50-year-old factory and with their seniority status, they have been spending instead of saving. Moving isn’t an option, she says. Real estate prices are far higher at the other Queenston Paper town, so the Witherspoons would end up in debt again. She scoffed at the ridiculous severance package. “Three choices”, she says, “but not one is really viable for us at this time of life.” Ginny Rousseau is more optimistic. An immigrant from France, Ginny loves the area. She and her family intend to stay. “It doesn’t cost a lot to live here,” she says, “so we’re going for early retirement. We’re already doing a little farming, a little gardening, and trying to be self-sustainable. It’s very rewarding.” Like Ginny, many Queenston Paper employees are not native to Canada, but they don’t all share her complacency. Without jobs, these relative newcomers have no reason to remain. Quite a few have packed their bags and headed west in search of work. \"It’s unfortunate,\" says David Santos, a Brazilian. \"With the low cost of rent, I have managed to save a lot. I had hoped to eventually save enough to bring my family over from Brazil. This would have been a great place for my kids to grow up. Without work though, there is no point in sticking around.\"",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. It mystifies me why those laid off complain about their",
+      "passage_text": "When a small town loses a major employer, the impact is enormous. Consider a community of about 20,000 people where 1,200 are employed at one business that suddenly lays off half of its employees. This happened recently at a Nova Scotia factory, Queenston Paper. The 600 dismissed employees were offered relocation, early retirement, or severance packages. One hundred fifty of the previous employees opted to relocate to another Queenston Paper factory in Nova Scotia. About 200, primarily those having built up a large enough pension, are considering retirement. Many others will receive a severance package of more than half their annual earnings. However, many feel this has little appeal since government taxes will take at least 40 percent. The rest have yet to choose their future. Janice Witherspoon says that she and her husband wanted to enjoy their attractive Queenston salaries for five more years. Feeling secure in working at the 50-year-old factory and with their seniority status, they have been spending instead of saving. Moving isn’t an option, she says. Real estate prices are far higher at the other Queenston Paper town, so the Witherspoons would end up in debt again. She scoffed at the ridiculous severance package. “Three choices”, she says, “but not one is really viable for us at this time of life.” Ginny Rousseau is more optimistic. An immigrant from France, Ginny loves the area. She and her family intend to stay. “It doesn’t cost a lot to live here,” she says, “so we’re going for early retirement. We’re already doing a little farming, a little gardening, and trying to be self-sustainable. It’s very rewarding.” Like Ginny, many Queenston Paper employees are not native to Canada, but they don’t all share her complacency. Without jobs, these relative newcomers have no reason to remain. Quite a few have packed their bags and headed west in search of work. \"It’s unfortunate,\" says David Santos, a Brazilian. \"With the low cost of rent, I have managed to save a lot. I had hoped to eventually save enough to bring my family over from Brazil. This would have been a great place for my kids to grow up. Without work though, there is no point in sticking around.\"",
       "items": [
         {
           "id": "r4-q1",
@@ -1125,7 +1126,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "The City Manager is surveying the opinion of the community about family picnics held in public parks. On the one hand, public parks are created for people to enjoy nature. On the other hand, large family gatherings can be noisy and occupy a lot of park space. The City Manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. Family picnics should not be allowed in public parks. Family picnics should be allowed in public parks. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "The City Manager is surveying the opinion of the community about family picnics held in public parks. On the one hand, public parks are created for people to enjoy nature. On the other hand, large family gatherings can be noisy and occupy a lot of park space. The City Manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Family picnics should not be allowed in public parks.\nOption B: Family picnics should be allowed in public parks.",
+      "option_a": "Family picnics should not be allowed in public parks.",
+      "option_b": "Family picnics should be allowed in public parks."
     }
   ],
   "speaking": [

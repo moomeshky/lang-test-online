@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Peter, I feel bad about not being there for my little brother’s big day today—you’re finally sixteen! At last you can learn to drive! You’ll soon be receiving a package in the mail that will hopefully make up for my absence. I won’t ruin the surprise, but it’s something to do with music. I found it during my travels in South America. Speaking of music, Mom and Dad said you’re getting really good at guitar! I guess those lessons paid off. I always wanted to learn as well, but I was never as passionate about music as you. You’ll have to teach me some chords when I get back home next month. As for me, traveling has been incredible. I’ve just spent the past week exploring the Ecuadorian Amazon with local guides. The rainforest grows on you. At first, I found it a bit intimidating with the deadly insects and intense weather changes. But soon I started seeing the beauty of it all; I could peer under a leaf and come across rainbow-coloured insects, and, when looking overhead, I could see a flock of beautiful, colourful parrots passing by. Everything has been great so far, except when I was bitten by a black ant the size of my thumb. Apparently it’s called a Bullet Ant because being bitten feels like getting shot! It certainly was the worst pain I’ve ever experienced. Still, I took a picture of it anyway and also one of my swollen arm. I’m fine now and ready for more adventures. I’m currently in Quito, the capital city of Ecuador and also my final stop. It was only a 20-minute plane ride from the rainforest. The weather is pleasantly different: dry and cool. The people are amazing! Everyone is very welcoming and helpful. When I first got here, I didn’t have a map, so I walked into a store and asked the shop owner where my hostel was. She couldn’t really speak English, so she locked up her shop and took me all the way there, which was 2 kilometres away! Amazing! If only people were like that back home! I can’t wait to see you. I promise we’ll celebrate your birthday properly when I return! Susie",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Hey Susie,You’re right that I 7. want to visit Ecuador am learning guitar can learn to drive am celebrating my birthday now. The trouble is that it’s really expensiv",
+      "passage_text": "Dear Peter, I feel bad about not being there for my little brother’s big day today—you’re finally sixteen! At last you can learn to drive! You’ll soon be receiving a package in the mail that will hopefully make up for my absence. I won’t ruin the surprise, but it’s something to do with music. I found it during my travels in South America. Speaking of music, Mom and Dad said you’re getting really good at guitar! I guess those lessons paid off. I always wanted to learn as well, but I was never as passionate about music as you. You’ll have to teach me some chords when I get back home next month. As for me, traveling has been incredible. I’ve just spent the past week exploring the Ecuadorian Amazon with local guides. The rainforest grows on you. At first, I found it a bit intimidating with the deadly insects and intense weather changes. But soon I started seeing the beauty of it all; I could peer under a leaf and come across rainbow-coloured insects, and, when looking overhead, I could see a flock of beautiful, colourful parrots passing by. Everything has been great so far, except when I was bitten by a black ant the size of my thumb. Apparently it’s called a Bullet Ant because being bitten feels like getting shot! It certainly was the worst pain I’ve ever experienced. Still, I took a picture of it anyway and also one of my swollen arm. I’m fine now and ready for more adventures. I’m currently in Quito, the capital city of Ecuador and also my final stop. It was only a 20-minute plane ride from the rainforest. The weather is pleasantly different: dry and cool. The people are amazing! Everyone is very welcoming and helpful. When I first got here, I didn’t have a map, so I walked into a store and asked the shop owner where my hostel was. She couldn’t really speak English, so she locked up her shop and took me all the way there, which was 2 kilometres away! Amazing! If only people were like that back home! I can’t wait to see you. I promise we’ll celebrate your birthday properly when I return! Susie",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Hey Susie,You’re right that I [7 _____] now. The trouble is that it’s really expensiv",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks. Hey Susie,You’re right that I [[BLANK:7]] now. The trouble is that it’s really expensiv",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Susie",
           "options": [
             "will be back for Peter’s birthday.",
             "sent Peter a birthday gift.",
             "will travel to South America.",
             "forgot Peter’s birthday."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Peter",
           "options": [
             "has had some guitar lessons.",
             "is teaching guitar lessons.",
             "hopes to play the guitar.",
             "got a guitar from his parents."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Susie",
           "options": [
             "visited the jungle with Ecuadorian guides.",
             "is traveling with friends to the local jungle.",
             "enjoyed the warm jungle weather.",
             "was shot during her trip to the rainforest."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Susie",
           "options": [
             "fell instantly in love with the rainforest.",
             "enjoyed the rainforest’s weather.",
             "delighted in the sounds of the rainforest.",
             "began to enjoy the rainforest."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Susie is now",
           "options": [
             "packing to return home.",
             "enjoying the last part of her trip.",
             "flying to the capital city.",
             "exploring the Ecuadorian jungle."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -748,14 +749,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Job Application To: Michael Jenson From: Alfonso Copelli Dear Michael, It was a pleasure to meet you yesterday. Thank you for dropping off your 1. contact invitation application advertisement for the position of cashier at Alfonso’s Groceries. Based on your prior 2. customer service employee training sales marketing active volunteering experience, I’d like to invite you for an interview. My company will soon be opening two more locations, and I need to increase my team. I’m seeking an employee who is already familiar with 3. cash registers commercial policies grocery stock imported products is a quick learner, and has good interpersonal skills. I am also looking for people who are good at 4. additional languages managing others marketing reports using computers , which may come in handy when greeting customers. Could you please provide the name and contact information for your current supervisor at 5. City Foods Drumwood High FoodSafe Willow Video for a reference? I will be holding interviews next Tuesday afternoon between 1:00 p.m. - 6:00 p.m. Please let me know what time is most convenient for you. The interview will likely last 30 to 45 minutes. Kind regards, Alfonso Copelli",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Job Application To: Michael Jenson From: Alfonso Copelli Dear Michael, It was a pleasure to meet you yesterday. Thank you for dropping off your [1 _____] for the position of cashier at Alfonso’s Groceries. Based on your prior [2 _____] experience, I’d like to invite you for an interview. My company will soon be opening two more locations, and I need to increase my team. I’m seeking an employee who is already familiar with [3 _____] is a quick learner, and has good interpersonal skills. I am also looking for people who are good at [4 _____] , which may come in handy when greeting customers. Could you please provide the name and contact information for your current supervisor at [5 _____] for a reference? I will be holding interviews next Tuesday afternoon between 1:00 p.m. - 6:00 p.m. Please let me know what time is most convenient for you. The interview will likely last 30 to 45 minutes. Kind regards, Alfonso Copelli",
+      "inline_cloze_text": "Subject: Job Application\nTo: Michael Jenson\nFrom: Alfonso Copelli\nDear Michael, It was a pleasure to meet you yesterday. Thank you for dropping off your [[BLANK:1]] for the position of cashier at Alfonso’s Groceries. Based on your prior [[BLANK:2]] experience, I’d like to invite you for an interview. My company will soon be opening two more locations, and I need to increase my team. I’m seeking an employee who is already familiar with [[BLANK:3]] is a quick learner, and has good interpersonal skills. I am also looking for people who are good at [[BLANK:4]] , which may come in handy when greeting customers. Could you please provide the name and contact information for your current supervisor at [[BLANK:5]] for a reference? I will be holding interviews next Tuesday afternoon between 1:00 p.m. - 6:00 p.m. Please let me know what time is most convenient for you. The interview will likely last 30 to 45 minutes. Kind regards, Alfonso Copelli",
       "image_url": "https://www.celpiphub.com/storage/pack/5/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "contact",
             "invitation",
@@ -767,7 +769,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "customer service",
             "employee training",
@@ -779,7 +781,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "cash registers",
             "commercial policies",
@@ -791,7 +793,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "additional languages",
             "managing others",
@@ -803,38 +805,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "City Foods",
             "Drumwood High",
             "FoodSafe",
             "Willow Video"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Michael applied for the job",
           "options": [
             "in person.",
             "online.",
             "through a friend.",
             "through a recruiter."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Alfonso’s Groceries is",
           "options": [
             "reorganizing.",
             "expanding.",
             "relocating.",
             "downsizing."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q8",
@@ -981,8 +983,9 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. It’s a tradition. Thousands of Canadian children don skates and train in minor hockey leagues, some from the time they learn to walk. Good sportsmanship and teamwork are supposed to be the main lessons learned, but they’ve recently been overshadowed by the drive to win at any cost. Nowadays, belligerent parents, sometimes captured on YouTube, yell at their offspring to “hit harder” on the ice while they fight amongst themselves in the stands. Parents exchange insults, shoves, punches, slaps, and threats. Homicides have even occurred. Only a small fraction of parents are guilty of this hockey madness, but their actions carry broad repercussions, including costly litigation, wasted resources, and damage to the reputation of a time-honoured sport. Now minor hockey organizations in most provinces try to safeguard players’ enthusiasm by making parents pass a “respect in sports” course before their kids hit the ice. At a recent community awareness event hosted by Sports4Kids, most parents interviewed bemoaned the current state of minor hockey, insisting that problems caused by a few were ruining things for everyone. Fredericton parent Janis Fanshaw said both her sons started playing at age 5, burned out after multiple injuries, and now, to her disappointment, shun all team sports. She blames her sons’ injuries on “hockey parents who bullied their kids to bully mine.” Former hockey parent Meg Nakamura felt her daughter had a milder experience with bullies, but a fair bit of peer pressure. “She eventually turned to soccer instead,” Nakamura recalled. Addressing the 100 attendees, Sports4Kids director Luigi Pubnico offered this advice to parents: “Let kids choose their own sports. They’ll not only get off the couch and get moving, they’ll excel at doing what they love. Just don’t let them develop big egos—they’re a lifelong hindrance.” In the subsequent open-mic discussion, one parent, Jose Aldana, insisted that even reluctantly playing any competitive sport will give kids the self-discipline they need to succeed in life. However, self-described “recovering hockey dad” Steve Kosinski said, “Organized sports destroy a kid’s spirit and bring out the worst in parents. Just forget organized sports entirely until your kid’s at least eighteen.”",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke 6. argued in support of felt frustrated with regretted their ro",
+      "passage_text": "It’s a tradition. Thousands of Canadian children don skates and train in minor hockey leagues, some from the time they learn to walk. Good sportsmanship and teamwork are supposed to be the main lessons learned, but they’ve recently been overshadowed by the drive to win at any cost. Nowadays, belligerent parents, sometimes captured on YouTube, yell at their offspring to “hit harder” on the ice while they fight amongst themselves in the stands. Parents exchange insults, shoves, punches, slaps, and threats. Homicides have even occurred. Only a small fraction of parents are guilty of this hockey madness, but their actions carry broad repercussions, including costly litigation, wasted resources, and damage to the reputation of a time-honoured sport. Now minor hockey organizations in most provinces try to safeguard players’ enthusiasm by making parents pass a “respect in sports” course before their kids hit the ice. At a recent community awareness event hosted by Sports4Kids, most parents interviewed bemoaned the current state of minor hockey, insisting that problems caused by a few were ruining things for everyone. Fredericton parent Janis Fanshaw said both her sons started playing at age 5, burned out after multiple injuries, and now, to her disappointment, shun all team sports. She blames her sons’ injuries on “hockey parents who bullied their kids to bully mine.” Former hockey parent Meg Nakamura felt her daughter had a milder experience with bullies, but a fair bit of peer pressure. “She eventually turned to soccer instead,” Nakamura recalled. Addressing the 100 attendees, Sports4Kids director Luigi Pubnico offered this advice to parents: “Let kids choose their own sports. They’ll not only get off the couch and get moving, they’ll excel at doing what they love. Just don’t let them develop big egos—they’re a lifelong hindrance.” In the subsequent open-mic discussion, one parent, Jose Aldana, insisted that even reluctantly playing any competitive sport will give kids the self-discipline they need to succeed in life. However, self-described “recovering hockey dad” Steve Kosinski said, “Organized sports destroy a kid’s spirit and bring out the worst in parents. Just forget organized sports entirely until your kid’s at least eighteen.”",
+      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke [6 _____]",
+      "inline_cloze_text": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke [[BLANK:6]]",
       "items": [
         {
           "id": "r4-q1",
@@ -1131,7 +1134,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "You live in an apartment building. The apartment management wants to improve the security of the building. One option is to install a new lock in each apartment, the other option is to install more security cameras in the building. The management is surveying your opinion on these security improvement plans. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I choose to have a new lock for my apartment. I choose to have more cameras in the building. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "You live in an apartment building. The apartment management wants to improve the security of the building. One option is to install a new lock in each apartment, the other option is to install more security cameras in the building. The management is surveying your opinion on these security improvement plans. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I choose to have a new lock for my apartment.\nOption B: I choose to have more cameras in the building.",
+      "option_a": "I choose to have a new lock for my apartment.",
+      "option_b": "I choose to have more cameras in the building."
     }
   ],
   "speaking": [

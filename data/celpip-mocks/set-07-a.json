@@ -606,67 +606,67 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Mr. Stevens, I am writing in response to your article that appeared in the April 22nd edition of the Vancouver Sun. In your article, you suggested that people do not take public transit to get to work because of infrequent service. You used the example of how, recently, you had to wait 25 minutes for a bus to the downtown area. As a transit operator, I can assure you that incidents such as yours are rarely the fault of the bus service. Perhaps the focus of your frustration should be directed to city planning officials and residents’ commuting habits. Buses depart from their first station at a particular time, and the schedule of stops along the route is approximately calculated to be correct. However, various factors can interfere with the schedule. The bus may be delayed because of exceptionally heavy roadway congestion or accidents. I have been working for the Regional Transit System for 10 years. When I first started, there were not enough buses operating to meet commuter needs. However, things have improved greatly in the past few years. They have increased the number of buses and the frequency of service. As well, they have introduced new bus routes from several Vancouver suburbs into the downtown core. During peak hours (Monday to Friday from 7:30 a.m. to 9:30 a.m. and 4:30 p.m. to 7:00 p.m.), we double the number of buses in operation. In fact, in Greater Vancouver, the typical waiting time for a bus commuter during peak hours now averages 4 to 8 minutes, much lower than other cities such as Calgary and Edmonton. I assure you that the main problem in public transit today is that we are severely outnumbered by single-passengers’ privately-owned vehicles. Despite incentives to encourage public transport, such as affordable prices and free parking lots at the stations, the number of cars on the road suggests the public still finds it more convenient to drive to work. However, if they considered the financial costs of driving, as well as the effect of car exhaust on the environment, they would find that public transit offers a practical and worthwhile alternative, not to mention that it would allow you to arrive to work on time. Sincerely",
+      "passage_text": "Dear Mr. Stevens, I am writing in response to your article that appeared in the April 22nd edition of the Vancouver Sun. In your article, you suggested that people do not take public transit to get to work because of infrequent service. You used the example of how, recently, you had to wait 25 minutes for a bus to the downtown area. As a transit operator, I can assure you that incidents such as yours are rarely the fault of the bus service. Perhaps the focus of your frustration should be directed to city planning officials and residents’ commuting habits. Buses depart from their first station at a particular time, and the schedule of stops along the route is approximately calculated to be correct. However, various factors can interfere with the schedule. The bus may be delayed because of exceptionally heavy roadway congestion or accidents. I have been working for the Regional Transit System for 10 years. When I first started, there were not enough buses operating to meet commuter needs. However, things have improved greatly in the past few years. They have increased the number of buses and the frequency of service. As well, they have introduced new bus routes from several Vancouver suburbs into the downtown core. During peak hours (Monday to Friday from 7:30 a.m. to 9:30 a.m. and 4:30 p.m. to 7:00 p.m.), we double the number of buses in operation. In fact, in Greater Vancouver, the typical waiting time for a bus commuter during peak hours now averages 4 to 8 minutes, much lower than other cities such as Calgary and Edmonton. I assure you that the main problem in public transit today is that we are severely outnumbered by single-passengers’ privately-owned vehicles. Despite incentives to encourage public transport, such as affordable prices and free parking lots at the stations, the number of cars on the road suggests the public still finds it more convenient to drive to work. However, if they considered the financial costs of driving, as well as the effect of car exhaust on the environment, they would find that public transit offers a practical and worthwhile alternative, not to mention that it would allow you to arrive to work on time. Sincerely",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Mr. Stevens’ opinion was based on",
           "options": [
             "expert opinions.",
             "a personal experience.",
             "public interviews.",
             "a city planning study."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Mr. Stevens received this letter because he",
           "options": [
             "wrote an article for a local paper.",
             "works in the city planning department.",
             "wrote a letter of complaint to Mr. Hooper.",
             "is one of the city’s transit system experts."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Ed Hooper believes late buses are caused by",
           "options": [
             "too much traffic.",
             "mistakes in bus schedules.",
             "bad route planning.",
             "poorly trained bus drivers."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "According to Ed, transit services",
           "options": [
             "improved only in suburban areas.",
             "are learning from other cities.",
             "are less popular than private cars.",
             "need more routes to the downtown core."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Mr. Hooper thinks public transport is better because",
           "options": [
             "it is safer than driving in the winter.",
             "buses connect the city with the countryside.",
             "it’s more environmentally friendly.",
             "the number of commuters has increased greatly."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q6",
@@ -747,14 +747,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "To: jjohn@worldmail.com From: gjenson@worldmail.com Subject: Cooking Classes Hi Johanna, Here’s a link to the info on those classes by the chef who’s just been to 1. Morocco Mexico Spain India . I thought it would be fun if we took a class together. If it doesn’t matter to you which one, maybe we should just pick 2. Vegetarian Indian Cuisine Authentic Indian Cuisine Delights of Morocco Spanish Cuisine because we both love cooking with nuts! Of course, I could take the meat curry class while you take the vegetarian version, although the scheduling of these two classes makes me wonder if Chef Lee is actually 3. going to end the class on time planning to cancel April 14th using quality ingredients teaching both of them . In any case, if we went with this plan on February 11th, your class and mine would end 4. in a delicious full course meal at pretty much the same time up costing us the same amount within half an hour of each other . If we wanted something earlier in the year, though, there’s the 5. Moroccan Indian Spanish Vegetarian cooking class which starts a week or two earlier than the others. Over to you, Gina",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "To: jjohn@worldmail.com From: gjenson@worldmail.com Subject: Cooking Classes Hi Johanna, Here’s a link to the info on those classes by the chef who’s just been to [1 _____] . I thought it would be fun if we took a class together. If it doesn’t matter to you which one, maybe we should just pick [2 _____] because we both love cooking with nuts! Of course, I could take the meat curry class while you take the vegetarian version, although the scheduling of these two classes makes me wonder if Chef Lee is actually [3 _____] . In any case, if we went with this plan on February 11th, your class and mine would end [4 _____] . If we wanted something earlier in the year, though, there’s the [5 _____] cooking class which starts a week or two earlier than the others. Over to you, Gina",
+      "inline_cloze_text": "To: jjohn@worldmail.com\nFrom: gjenson@worldmail.com\nSubject: Cooking Classes\nHi Johanna, Here’s a link to the info on those classes by the chef who’s just been to [[BLANK:1]] . I thought it would be fun if we took a class together. If it doesn’t matter to you which one, maybe we should just pick [[BLANK:2]] because we both love cooking with nuts! Of course, I could take the meat curry class while you take the vegetarian version, although the scheduling of these two classes makes me wonder if Chef Lee is actually [[BLANK:3]] . In any case, if we went with this plan on February 11th, your class and mine would end [[BLANK:4]] . If we wanted something earlier in the year, though, there’s the [[BLANK:5]] cooking class which starts a week or two earlier than the others. Over to you, Gina",
       "image_url": "https://www.celpiphub.com/storage/pack/7/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "Morocco",
             "Mexico",
@@ -766,7 +767,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "Vegetarian Indian Cuisine",
             "Authentic Indian Cuisine",
@@ -778,7 +779,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "going to end the class on time",
             "planning to cancel April 14th",
@@ -790,7 +791,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "in a delicious full course meal",
             "at pretty much the same time",
@@ -802,38 +803,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "Moroccan",
             "Indian",
             "Spanish",
             "Vegetarian"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Gina seeks Johanna's",
           "options": [
             "assistance.",
             "permission.",
             "advice.",
             "input."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "The overall goal of the message is to",
           "options": [
             "communicate a decision.",
             "schedule an appointment.",
             "discuss a possibility.",
             "express a preference."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r2-q8",
@@ -980,7 +981,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Online social media has become the most popular form of communication amongst students in North America. Students communicate online for as much as 8 hours a day. While the debate continues whether this is a milestone in communication, or a step-back in real human interaction, many are left wondering about the changes in social protocol. Nick Thompson, a science teacher at Grayson Secondary School, recently received \"friend requests\" on his personal Facebook and Twitter pages from several students. Unsure how to proceed, Thompson addressed the issue in a staff meeting and found other teachers to be facing the same dilemma. Consequently, the school’s staff are conferring about whether to implement a policy that prohibits educators connecting with their students online. Annette Curtis, the school’s principal, consulted two experts to facilitate a verdict. Gregory King, educational researcher at Bostwick College, maintains that online relationships with students increase the risk of teacher misconduct. “The surest way to prevent inappropriate conduct is to forbid casual contact on online platforms,” King advises. “Student-teacher relationships after-hours is hardly a requisite for learning, and social media is simply a distraction.” Despite such concerns, other experts contend that such restrictive policies are retrogressive and limit the potential for education outside the classroom. Marissa Lang, professor of instructional technology at Sherman Institute for Technology, argues for the positive contributions that social media can make. “School is a limited geographic space,” Lang explains. “Education, on the other hand, is boundless. Websites generate an important sense of communal learning that continues far beyond classroom walls, allowing students to collaborate with both peers and teachers.” While there is always the risk of misconduct in any school situation, guidelines can prevent such issues. Lang advises that educators use a professional account that is altogether separate from their personal social network. Teachers should get permission from parents to proceed with online communications, and use privacy settings to protect their personal information. \"Using these protocols, along with monitoring what students post, will go a long way to preventing inappropriate behaviour while concurrently utilizing social media to enhance education,\" Lang says. “We live in an age of technology; why not use it to its best advantage?”",
+      "passage_text": "Online social media has become the most popular form of communication amongst students in North America. Students communicate online for as much as 8 hours a day. While the debate continues whether this is a milestone in communication, or a step-back in real human interaction, many are left wondering about the changes in social protocol. Nick Thompson, a science teacher at Grayson Secondary School, recently received \"friend requests\" on his personal Facebook and Twitter pages from several students. Unsure how to proceed, Thompson addressed the issue in a staff meeting and found other teachers to be facing the same dilemma. Consequently, the school’s staff are conferring about whether to implement a policy that prohibits educators connecting with their students online. Annette Curtis, the school’s principal, consulted two experts to facilitate a verdict. Gregory King, educational researcher at Bostwick College, maintains that online relationships with students increase the risk of teacher misconduct. “The surest way to prevent inappropriate conduct is to forbid casual contact on online platforms,” King advises. “Student-teacher relationships after-hours is hardly a requisite for learning, and social media is simply a distraction.” Despite such concerns, other experts contend that such restrictive policies are retrogressive and limit the potential for education outside the classroom. Marissa Lang, professor of instructional technology at Sherman Institute for Technology, argues for the positive contributions that social media can make. “School is a limited geographic space,” Lang explains. “Education, on the other hand, is boundless. Websites generate an important sense of communal learning that continues far beyond classroom walls, allowing students to collaborate with both peers and teachers.” While there is always the risk of misconduct in any school situation, guidelines can prevent such issues. Lang advises that educators use a professional account that is altogether separate from their personal social network. Teachers should get permission from parents to proceed with online communications, and use privacy settings to protect their personal information. \"Using these protocols, along with monitoring what students post, will go a long way to preventing inappropriate behaviour while concurrently utilizing social media to enhance education,\" Lang says. “We live in an age of technology; why not use it to its best advantage?”",
       "items": [
         {
           "id": "r4-q1",
@@ -1130,7 +1131,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "A builder wants to buy a popular park in your city. He wants to build two apartment buildings for seniors on the land. You use the park a lot, and your children like the playground and basketballcourt. The city is asking residents to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I think the builder should buy the park. I think the park should stay as it is. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "A builder wants to buy a popular park in your city. He wants to build two apartment buildings for seniors on the land. You use the park a lot, and your children like the playground and basketballcourt. The city is asking residents to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the builder should buy the park.\nOption B: I think the park should stay as it is.",
+      "option_a": "I think the builder should buy the park.",
+      "option_b": "I think the park should stay as it is."
     }
   ],
   "speaking": [

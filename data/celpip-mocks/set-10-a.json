@@ -606,68 +606,67 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Ara, Thank you for submitting your insurance claim to our office. I have finished reviewing it, including your photos of the water-damaged items and the original purchase receipts for them. I appreciated the itemized spreadsheet you included. You have claimed the cost of replacing your desktop computer, which was for personal use only and damaged in the flood. The computer cannot be repaired, so the cost of replacing it is approved. However, your spreadsheet also itemizes the cost of a 3-year extended warranty, purchased along with the computer. Since the computer is 7 years old, the warranty coverage has expired. We cannot pay for the expired warranty portion of your computer costs. You have also claimed the cost of the goods and services tax (GST) on the original purchase price of items that were damaged. Unfortunately, we pay this cost only on items that have been purchased as replacements. Therefore, for any replacement item you purchase, please submit the receipt to us. Note that interest on credit card purchases is not covered. Regarding the wool carpet samples, you indicated that these are the property of the flooring company you work for. Our policy covers only property owned and used by you personally, so, I’m sorry, but we cannot cover the cost of the damaged carpet samples. When it’s time for you to renew your policy with us next spring, we recommend that you purchase additional insurance for items stored in your home but owned by or used in your business. This would protect you not only against the type of loss you recently experienced, but also against other risks such as fire. Your adjusted total is $16,400. Our accounting department will issue you a cheque on the 15th of this month. If you would prefer to pick it up rather than receive it by mail, please let me know by this Wednesday at the latest. As a valued long-time client, please accept warmest wishes from our family of companies. We wish you every success in recovering from your losses this past August, and we are pleased to have been able to assist you. Regards, Nelson Lowe",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Nelson, Thank you",
+      "passage_text": "Dear Ara, Thank you for submitting your insurance claim to our office. I have finished reviewing it, including your photos of the water-damaged items and the original purchase receipts for them. I appreciated the itemized spreadsheet you included. You have claimed the cost of replacing your desktop computer, which was for personal use only and damaged in the flood. The computer cannot be repaired, so the cost of replacing it is approved. However, your spreadsheet also itemizes the cost of a 3-year extended warranty, purchased along with the computer. Since the computer is 7 years old, the warranty coverage has expired. We cannot pay for the expired warranty portion of your computer costs. You have also claimed the cost of the goods and services tax (GST) on the original purchase price of items that were damaged. Unfortunately, we pay this cost only on items that have been purchased as replacements. Therefore, for any replacement item you purchase, please submit the receipt to us. Note that interest on credit card purchases is not covered. Regarding the wool carpet samples, you indicated that these are the property of the flooring company you work for. Our policy covers only property owned and used by you personally, so, I’m sorry, but we cannot cover the cost of the damaged carpet samples. When it’s time for you to renew your policy with us next spring, we recommend that you purchase additional insurance for items stored in your home but owned by or used in your business. This would protect you not only against the type of loss you recently experienced, but also against other risks such as fire. Your adjusted total is $16,400. Our accounting department will issue you a cheque on the 15th of this month. If you would prefer to pick it up rather than receive it by mail, please let me know by this Wednesday at the latest. As a valued long-time client, please accept warmest wishes from our family of companies. We wish you every success in recovering from your losses this past August, and we are pleased to have been able to assist you. Regards, Nelson Lowe",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "What caused Ara’s situation?",
           "options": [
             "an accident at home",
             "an error on a tax form",
             "an expired insurance policy",
             "an incorrect charge at a store"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Nelson approved",
           "options": [
             "interest fees on credit card purchases.",
             "the remaining warranty on the computer.",
             "replacement costs for the carpet samples.",
             "the cost of a new desktop computer."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "What is Ara most likely to do next?",
           "options": [
             "have her damaged personal computer repaired",
             "decide whether to call Nelson about the cheque",
             "use the gift card that Nelson enclosed",
             "send Nelson the full amount owing on the bill"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Nelson wants Ara to",
           "options": [
             "insure business items separately.",
             "purchase a longer computer warranty.",
             "eliminate household fire hazards.",
             "remove her water-damaged carpeting."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Nelson probably works",
           "options": [
             "for a furniture repair shop.",
             "for a large corporation.",
             "as a small business owner.",
             "as Ara’s business partner."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -748,14 +747,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Chocolates To: Roger Neufeld From: Vincent Mathijs Good morning Roger, Hope you had a great weekend. As promised, here’s my draft of the concept for our next product line. The concept is to simplify and logically group our range of chocolate confections. Customers still have plenty of options—but there won’t be any 1. leaf-shaped marzipan praline rose blossoms globe-shaped truffles star-shaped fudge . Informal market research showed that the most popular item among the available options was the marzipan in the 2. long rectangle swirling spiral ringed planet tulip blossom shape.One strategy behind the product range is to stand out from our competitors by 3. focusing just on rich dark chocolate having a clearly organized collection lightly dusting all the treats with sugar offering twenty different kinds of nuts . Another strategy was to follow the consumer trend toward healthier options that limit the intake of particular ingredients. The 4. fudge ganache praline truffle products are specifically designed to fill this need.Well, those are my ponderings on this concept. What are yours? If I could have your feedback before next Friday, I’d really appreciate it.Thanks in advance for your input. Vincent Mathijs 5. Accounts Receivable Officer. Founder and International CEO. Product Development Specialist. Shipping and Receiving Manager.",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Chocolates To: Roger Neufeld From: Vincent Mathijs Good morning Roger, Hope you had a great weekend. As promised, here’s my draft of the concept for our next product line. The concept is to simplify and logically group our range of chocolate confections. Customers still have plenty of options—but there won’t be any [1 _____] . Informal market research showed that the most popular item among the available options was the marzipan in the [2 _____] shape.One strategy behind the product range is to stand out from our competitors by [3 _____] . Another strategy was to follow the consumer trend toward healthier options that limit the intake of particular ingredients. The [4 _____] products are specifically designed to fill this need.Well, those are my ponderings on this concept. What are yours? If I could have your feedback before next Friday, I’d really appreciate it.Thanks in advance for your input. Vincent Mathijs [5 _____]",
+      "inline_cloze_text": "Subject: Chocolates\nTo: Roger Neufeld\nFrom: Vincent Mathijs Good morning Roger, Hope you had a great weekend. As promised, here’s my draft of the concept for our next product line. The concept is to simplify and logically group our range of chocolate confections. Customers still have plenty of options—but there won’t be any [[BLANK:1]] . Informal market research showed that the most popular item among the available options was the marzipan in the [[BLANK:2]] shape.One strategy behind the product range is to stand out from our competitors by [[BLANK:3]] . Another strategy was to follow the consumer trend toward healthier options that limit the intake of particular ingredients. The [[BLANK:4]] products are specifically designed to fill this need.Well, those are my ponderings on this concept. What are yours? If I could have your feedback before next Friday, I’d really appreciate it.Thanks in advance for your input. Vincent Mathijs [[BLANK:5]]",
       "image_url": "https://www.celpiphub.com/storage/pack/10/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "leaf-shaped marzipan",
             "praline rose blossoms",
@@ -767,7 +767,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "long rectangle",
             "swirling spiral",
@@ -779,7 +779,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "focusing just on rich dark chocolate",
             "having a clearly organized collection",
@@ -791,7 +791,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "fudge",
             "ganache",
@@ -803,38 +803,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "Accounts Receivable Officer.",
             "Founder and International CEO.",
             "Product Development Specialist.",
             "Shipping and Receiving Manager."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "If you want to avoid almonds, what are your only options?",
           "options": [
             "chocolates in geometric shapes",
             "dark milk chocolate products",
             "just the costliest products",
             "truffles, ganache, and fudge"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "What do we know for sure about Vincent and Roger?",
           "options": [
             "Vincent and Roger work in the same department.",
             "Roger must receive the chocolates before Friday.",
             "Vincent is Roger’s supervisor at a chocolate factory.",
             "Roger had been expecting Vincent’s message."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q8",
@@ -981,7 +981,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Smartphones and other technological paraphernalia have invaded our lives. We are now surrounded by people eschewing social etiquette by compulsively checking their phones, drawn automatically to the incessant \"ding\" of their notifications. The ubiquity and nature of this modern technology have made concentrating on anything for more than a moment feel like a Herculean task. Young children are particularly at risk, since their neurological development is not yet complete. The impression that children are negatively affected by personal computing devices is reflected in anecdotal evidence from classrooms, where teachers increasingly report shortened attention spans in pupils. Lisa Cranberg, a veteran elementary school teacher, believes that “exposure to technology is rewiring our kids’ brains.” For her, “children spending extended periods of time interacting solely with their smartphones is showing diminished self-awareness, emotional intelligence, and focus.” In essence, she believes that overstimulation is making it difficult for students to concentrate in a traditional lecture-centric classroom. Not everyone is as anxious, however, about technological advances. Dr. Clara Hughes of the University of Waterloo agrees that shifts in stimuli are resulting in cerebral rewiring, with ramifications that might include shorter attention spans. However, she claims that developing these mechanisms that allow us to partake in rapid-fire attention shifting is actually “beneficial to creative types whose job is to amalgamate disparate ideas.” She surmises that our brains are simply adapting to the level of stimulation inherent to our environment. In fact, while technology can be harmful to concentration, a new wave of research is unearthing a whole slew of unforeseen beneficial effects. “Modern technology is bettering our ability to multitask and concentrate in short bursts,” according to neuropsychologist Dr. Mark Levinson. This means that “we get a better sense of what deserves our attention, and there is an improved selection of the information we commit to memory.” Dr. Hughes is more moderate in her analysis, saying that “overexposure and gadget addiction do have a demonstrably negative effect on many cognitive behaviours.” Nevertheless, she concurs with Dr. Levinson’s overall beneficial assessment of the neurological side-effects of our interactions with digital technologies.",
+      "passage_text": "Smartphones and other technological paraphernalia have invaded our lives. We are now surrounded by people eschewing social etiquette by compulsively checking their phones, drawn automatically to the incessant \"ding\" of their notifications. The ubiquity and nature of this modern technology have made concentrating on anything for more than a moment feel like a Herculean task. Young children are particularly at risk, since their neurological development is not yet complete. The impression that children are negatively affected by personal computing devices is reflected in anecdotal evidence from classrooms, where teachers increasingly report shortened attention spans in pupils. Lisa Cranberg, a veteran elementary school teacher, believes that “exposure to technology is rewiring our kids’ brains.” For her, “children spending extended periods of time interacting solely with their smartphones is showing diminished self-awareness, emotional intelligence, and focus.” In essence, she believes that overstimulation is making it difficult for students to concentrate in a traditional lecture-centric classroom. Not everyone is as anxious, however, about technological advances. Dr. Clara Hughes of the University of Waterloo agrees that shifts in stimuli are resulting in cerebral rewiring, with ramifications that might include shorter attention spans. However, she claims that developing these mechanisms that allow us to partake in rapid-fire attention shifting is actually “beneficial to creative types whose job is to amalgamate disparate ideas.” She surmises that our brains are simply adapting to the level of stimulation inherent to our environment. In fact, while technology can be harmful to concentration, a new wave of research is unearthing a whole slew of unforeseen beneficial effects. “Modern technology is bettering our ability to multitask and concentrate in short bursts,” according to neuropsychologist Dr. Mark Levinson. This means that “we get a better sense of what deserves our attention, and there is an improved selection of the information we commit to memory.” Dr. Hughes is more moderate in her analysis, saying that “overexposure and gadget addiction do have a demonstrably negative effect on many cognitive behaviours.” Nevertheless, she concurs with Dr. Levinson’s overall beneficial assessment of the neurological side-effects of our interactions with digital technologies.",
       "items": [
         {
           "id": "r4-q1",
@@ -1130,7 +1130,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Apartment Swimming Pool Survey Your apartment manager is surveying your opinion about the swimming pool in your building. Currently, your building has a swimming pool, but it is really old and needs to be renovated. Some tenants prefer to have a small gym instead of a pool. The apartment manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would like to keep the swimming pool. I would like to have a gym. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Apartment Swimming Pool Survey Your apartment manager is surveying your opinion about the swimming pool in your building. Currently, your building has a swimming pool, but it is really old and needs to be renovated. Some tenants prefer to have a small gym instead of a pool. The apartment manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like to keep the swimming pool.\nOption B: I would like to have a gym.",
+      "option_a": "I would like to keep the swimming pool.",
+      "option_b": "I would like to have a gym."
     }
   ],
   "speaking": [

@@ -144,6 +144,8 @@ export interface QuestionContent {
   email_bullets?: string[];
   email_tone?: "formal" | "informal";
   email_recipient?: string;
+  inline_cloze_text?: string;
+  survey_options?: [string, string];
   mcq_items?: McqItem[]; // multi-question reading/listening sets
   compare_options?: CompareOptionCard[];
   compare_counter_option?: CompareOptionCard;

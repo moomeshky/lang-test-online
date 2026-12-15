@@ -606,14 +606,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "To: Angie Mills From: Bob Graves Subject: Your Flyer Tips Hello Angie, I received your flyer in my mailbox and the timing was perfect. Now that our kids are old enough for pet maintenance, we’d like to add a furry four-legged member to our family. Most pet owners seem to prefer having 1. cats dogs multiple pets pets in cages . However, our kids, as usual, want to do things differently! With the category “other pets,” I’m wondering 2. whether they need special food whether any can be trained why they are not as popular why there are no positive points . It would be great to have more details about this group, like your points about cats and dogs, especially regarding their 3. training ability medical needs food requirements overall popularity I guess dogs are popular because, as you’ve mentioned, they 4. share their affection can run in the wild can adapt to indoor living look very attractive . My best friends say spending time playing and walking with them relieves stress from work too. However, as you suggest, even a rabbit or a ferret can be 5. easily trained very hard easily fed very affectionate , and I think either of those would be great for beginner pet-owners. Do you have any additional information about those that you could share with us? Thanks, Bob",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "To: Angie Mills From: Bob Graves Subject: Your Flyer Tips Hello Angie, I received your flyer in my mailbox and the timing was perfect. Now that our kids are old enough for pet maintenance, we’d like to add a furry four-legged member to our family. Most pet owners seem to prefer having [1 _____] . However, our kids, as usual, want to do things differently! With the category “other pets,” I’m wondering [2 _____] . It would be great to have more details about this group, like your points about cats and dogs, especially regarding their [3 _____] I guess dogs are popular because, as you’ve mentioned, they [4 _____] . My best friends say spending time playing and walking with them relieves stress from work too. However, as you suggest, even a rabbit or a ferret can be [5 _____] , and I think either of those would be great for beginner pet-owners. Do you have any additional information about those that you could share with us? Thanks, Bob",
+      "inline_cloze_text": "To: Angie Mills\nFrom: Bob Graves\nSubject: Your Flyer Tips Hello Angie, I received your flyer in my mailbox and the timing was perfect. Now that our kids are old enough for pet maintenance, we’d like to add a furry four-legged member to our family. Most pet owners seem to prefer having [[BLANK:1]] . However, our kids, as usual, want to do things differently! With the category “other pets,” I’m wondering [[BLANK:2]] . It would be great to have more details about this group, like your points about cats and dogs, especially regarding their [[BLANK:3]] I guess dogs are popular because, as you’ve mentioned, they [[BLANK:4]] . My best friends say spending time playing and walking with them relieves stress from work too. However, as you suggest, even a rabbit or a ferret can be [[BLANK:5]] , and I think either of those would be great for beginner pet-owners. Do you have any additional information about those that you could share with us? Thanks, Bob",
       "image_url": "https://www.celpiphub.com/storage/pack/10/B/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "cats",
             "dogs",
@@ -625,7 +626,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "whether they need special food",
             "whether any can be trained",
@@ -637,7 +638,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "training ability",
             "medical needs",
@@ -649,7 +650,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "share their affection",
             "can run in the wild",
@@ -661,38 +662,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "easily trained",
             "very hard",
             "easily fed",
             "very affectionate"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "What does Bob mainly want advice about?",
           "options": [
             "adding a second pet to his family",
             "the most suitable dog breed for kids",
             "the benefits of fish and birds as pets",
             "caring for pet rabbits and ferrets"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "What does Bob suggest about his kids?",
           "options": [
             "They need to get more exercise.",
             "They prefer not to follow traditions.",
             "They are very young children.",
             "They are not very responsible."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q8",
@@ -839,8 +840,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. A Performance Improvement Plan (PIP) is a constructive means for an employer to provide an underperforming employee with the opportunity to regain good standing in the company. A PIP outlines measurable criteria for improved performance and sets deadlines for meeting said criteria. It also presents actions the employer will take to support the employee in reaching the PIP targets. Nonetheless, not everyone views PIPs as well-intentioned. According to David Brown, HR manager at a leading recruiting agency, “PIPs might as well be called ‘first step toward firing plans.’ Employers use PIPs as a tool to initiate an employee’s dismissal. In effect, companies shield themselves from liability by creating a paper trail of evidence that can be used against an employee in the case of termination. If you have been given a PIP, the company has made up its mind. It’s time to polish your resumé and start job hunting.” Jane Doris, a seasoned corporate manager, disagrees, emphasizing that PIPs clearly demonstrate a company’s commitment to an employee. “If your management has grounds for terminating your contract, they usually simply carry out that decision. If instead they invest their time in a PIP, they likely want to give you a chance.” In some cases, the problem is caused by the individual’s lack of training or by a lack of transparency regarding the employer’s expectations. Doris goes on to say that this is where the solution lies. “By simply clarifying performance requirements, employees on PIPs are given time to prove themselves.” Those who are determined to succeed after a PIP may want to heed the advice of Demi Vazquez, CEO of KC Hiring Solutions: “At the outset, you should make sure your PIP goals are transparent and free of any ambiguity. Then, ask about resources like coaching or literature that could help you achieve your PIP goals. You might also consider asking your overachieving colleagues about their secrets for acing their daily responsibilities. Finally, track your progress daily and share it with your manager in regularly scheduled meetings.”",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. Unlike David Brown, I firmly believe that employe",
+      "passage_text": "A Performance Improvement Plan (PIP) is a constructive means for an employer to provide an underperforming employee with the opportunity to regain good standing in the company. A PIP outlines measurable criteria for improved performance and sets deadlines for meeting said criteria. It also presents actions the employer will take to support the employee in reaching the PIP targets. Nonetheless, not everyone views PIPs as well-intentioned. According to David Brown, HR manager at a leading recruiting agency, “PIPs might as well be called ‘first step toward firing plans.’ Employers use PIPs as a tool to initiate an employee’s dismissal. In effect, companies shield themselves from liability by creating a paper trail of evidence that can be used against an employee in the case of termination. If you have been given a PIP, the company has made up its mind. It’s time to polish your resumé and start job hunting.” Jane Doris, a seasoned corporate manager, disagrees, emphasizing that PIPs clearly demonstrate a company’s commitment to an employee. “If your management has grounds for terminating your contract, they usually simply carry out that decision. If instead they invest their time in a PIP, they likely want to give you a chance.” In some cases, the problem is caused by the individual’s lack of training or by a lack of transparency regarding the employer’s expectations. Doris goes on to say that this is where the solution lies. “By simply clarifying performance requirements, employees on PIPs are given time to prove themselves.” Those who are determined to succeed after a PIP may want to heed the advice of Demi Vazquez, CEO of KC Hiring Solutions: “At the outset, you should make sure your PIP goals are transparent and free of any ambiguity. Then, ask about resources like coaching or literature that could help you achieve your PIP goals. You might also consider asking your overachieving colleagues about their secrets for acing their daily responsibilities. Finally, track your progress daily and share it with your manager in regularly scheduled meetings.”",
       "items": [
         {
           "id": "r4-q1",
@@ -990,7 +990,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Class Schedule Survey Your college is surveying your opinion about evening class schedules. Currently, evening classes are offered once per week, 3 hours each class. The college is considering changing the schedule to two evenings per week, 1.5 hours each class. The college has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I want to keep my current schedule of 3-hour classes, once per week. I want to change my schedule to 1.5-hour classes, twice per week. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Class Schedule Survey Your college is surveying your opinion about evening class schedules. Currently, evening classes are offered once per week, 3 hours each class. The college is considering changing the schedule to two evenings per week, 1.5 hours each class. The college has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to keep my current schedule of 3-hour classes, once per week.\nOption B: I want to change my schedule to 1.5-hour classes, twice per week.",
+      "option_a": "I want to keep my current schedule of 3-hour classes, once per week.",
+      "option_b": "I want to change my schedule to 1.5-hour classes, twice per week."
     }
   ],
   "speaking": [

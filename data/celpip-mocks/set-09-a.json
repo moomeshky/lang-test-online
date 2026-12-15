@@ -606,32 +606,33 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. To whom it may concern, My name is Janet White and I am a tenant at your residential rental property, Garden Plaza, at 257 Pine Street, Apartment 502. I am writing to bring your attention to an ongoing issue regarding a broken heater in my rental unit. Unfortunately, even after numerous complaints, the problem has yet to be solved. As you can imagine, I am feeling very frustrated by the whole ordeal. To recap, the heater in the living room of my apartment is broken. The average temperature in this room is between 15–17⁰C during the day and even lower at night. This is unacceptable as the local bylaw states that the landlord must keep the heat in rental apartments at a minimum of 20⁰C from October to April. I often work from home and find it hard to accomplish anything when I am freezing cold. I have had to purchase a small electric heater to keep myself warm which costs me money on my electricity bill. This is unfair because heat is supposed to be included in the rent I pay. In addition to my frustration with insufficient heat, there has been a lack of communication on your end about what has been done to solve the issue. The superintendent has never contacted me to let me know whether anyone has come to check out the heater. I had to call the head office on Tuesday, January 3rd, to find if there had been any attempt to rectify the problem. I was upset to find out that nothing had been done, even after submitting three complaint forms and leaving multiple voicemail messages about the issue. At this point I am extremely disgruntled with the situation and the poor service I have received from your company. It has been over 3 weeks that I’ve been trying to deal with this problem. I feel that the manner in which this issue is being handled is completely unacceptable. I would like this situation to be resolved as soon as possible. I would also like to be contacted by your manager or supervisor at Johnson Realty Management to discuss what can be done to make up for the time, money, and frustration this issue has caused me. Sincerely, Janet White",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Ms. White, My staff passed on to me your message regarding 7. the temperature in your apartment the complaint about your electricity bill your purchased electric",
+      "passage_text": "To whom it may concern, My name is Janet White and I am a tenant at your residential rental property, Garden Plaza, at 257 Pine Street, Apartment 502. I am writing to bring your attention to an ongoing issue regarding a broken heater in my rental unit. Unfortunately, even after numerous complaints, the problem has yet to be solved. As you can imagine, I am feeling very frustrated by the whole ordeal. To recap, the heater in the living room of my apartment is broken. The average temperature in this room is between 15–17⁰C during the day and even lower at night. This is unacceptable as the local bylaw states that the landlord must keep the heat in rental apartments at a minimum of 20⁰C from October to April. I often work from home and find it hard to accomplish anything when I am freezing cold. I have had to purchase a small electric heater to keep myself warm which costs me money on my electricity bill. This is unfair because heat is supposed to be included in the rent I pay. In addition to my frustration with insufficient heat, there has been a lack of communication on your end about what has been done to solve the issue. The superintendent has never contacted me to let me know whether anyone has come to check out the heater. I had to call the head office on Tuesday, January 3rd, to find if there had been any attempt to rectify the problem. I was upset to find out that nothing had been done, even after submitting three complaint forms and leaving multiple voicemail messages about the issue. At this point I am extremely disgruntled with the situation and the poor service I have received from your company. It has been over 3 weeks that I’ve been trying to deal with this problem. I feel that the manner in which this issue is being handled is completely unacceptable. I would like this situation to be resolved as soon as possible. I would also like to be contacted by your manager or supervisor at Johnson Realty Management to discuss what can be done to make up for the time, money, and frustration this issue has caused me. Sincerely, Janet White",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Ms. White, My staff passed on to me your message regarding [7 _____]",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Ms. White, My staff passed on to me your message regarding [[BLANK:7]]",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Janet wrote this letter because",
           "options": [
             "her apartment doesn’t have heat.",
             "her heater hasn’t been fixed.",
             "she had to buy a small heater.",
             "her apartment is overheated."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Janet mentions the local bylaw to",
           "options": [
             "show that she’s a lawyer.",
             "prove that her rent is too high.",
             "get paid for her heater purchase.",
             "support her complaint."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q3",
@@ -648,26 +649,26 @@
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Janet wrote this letter to",
           "options": [
             "someone at Johnson Realty Management.",
             "someone at Garden Plaza.",
             "the superintendent of Garden Plaza.",
             "the supervisor of Jefferson Realty Management."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "After Janet’s earlier complaints, the superintendent",
           "options": [
             "called management.",
             "left messages on Janet’s phone.",
             "tried to make repairs.",
             "did nothing."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q6",
@@ -874,8 +875,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. In our digitally mediated age, many people seeking direct communion with fellow human beings have joined outdoor running groups, yours truly among them. Interestingly, it seems that the type of running terrain has an impact on fostering genuine human fellowship, among other benefits. The Canadian Association of Sports and Movement claims the choice of terrain, be it dirt trail or hard pavement, is immaterial. But sports trainer David Rogers points out that hip and knee joints that routinely pound on dirt trails sustain less compression and, therefore, fewer injuries than those routinely subjected to unyielding asphalt. Granted, habitual pavement pounders may, on their first mountain trail runs, be humbled by the agility and concentration required to navigate around rocks and tree roots. Trail running has its challenges, but it is a healthier pursuit than road running. Away from urban automobile exhaust, a trail’s lush greenery, stunning scenery, and boosted oxygen levels are exhilarating and psychologically restorative. I’m partial to what’s known as the biophilia hypothesis: the desire to affiliate with nature is innate. I think we need to tell that to search and rescue coordinator Simon Erholz, who is on public record as wishing more runners had an affinity for pavement. Erholz has publicly castigated the many novice trail runners who’ve fallen or lost their way and called for rescue. In this regard, it’s understandable why so many marathoners opt to train on asphalt. “It’s not that I don’t want to admire Mother Nature while I’m running; I just want to put in my daily 10 kilometres with minimal chance of a face plant,” says marathoner Nita Gill. “Also, running near my downtown condo gives me a sense I’m being monitored in a good way.” Memo to Nita: Safety, like beauty, is in the eye of the beholder. If you fall in a road race, participants will hop over you, single-mindedly fixated on the finish line. But in a trail race, they’ll stop and carry you to the nearest first aid station. To me, if that’s not soul-restoring communion with humanity, I don’t know what is.",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Com",
+      "passage_text": "In our digitally mediated age, many people seeking direct communion with fellow human beings have joined outdoor running groups, yours truly among them. Interestingly, it seems that the type of running terrain has an impact on fostering genuine human fellowship, among other benefits. The Canadian Association of Sports and Movement claims the choice of terrain, be it dirt trail or hard pavement, is immaterial. But sports trainer David Rogers points out that hip and knee joints that routinely pound on dirt trails sustain less compression and, therefore, fewer injuries than those routinely subjected to unyielding asphalt. Granted, habitual pavement pounders may, on their first mountain trail runs, be humbled by the agility and concentration required to navigate around rocks and tree roots. Trail running has its challenges, but it is a healthier pursuit than road running. Away from urban automobile exhaust, a trail’s lush greenery, stunning scenery, and boosted oxygen levels are exhilarating and psychologically restorative. I’m partial to what’s known as the biophilia hypothesis: the desire to affiliate with nature is innate. I think we need to tell that to search and rescue coordinator Simon Erholz, who is on public record as wishing more runners had an affinity for pavement. Erholz has publicly castigated the many novice trail runners who’ve fallen or lost their way and called for rescue. In this regard, it’s understandable why so many marathoners opt to train on asphalt. “It’s not that I don’t want to admire Mother Nature while I’m running; I just want to put in my daily 10 kilometres with minimal chance of a face plant,” says marathoner Nita Gill. “Also, running near my downtown condo gives me a sense I’m being monitored in a good way.” Memo to Nita: Safety, like beauty, is in the eye of the beholder. If you fall in a road race, participants will hop over you, single-mindedly fixated on the finish line. But in a trail race, they’ll stop and carry you to the nearest first aid station. To me, if that’s not soul-restoring communion with humanity, I don’t know what is.",
       "items": [
         {
           "id": "r4-q1",
@@ -1025,7 +1025,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Scent-Free Workplace Survey Your manager is surveying your opinion about a scent-free workplace where perfumes and strong smells are not allowed. Many other workplaces in the city already have this policy. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. The workplace should have a scent-free policy. The workplace should allow people to wear scents. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Scent-Free Workplace Survey Your manager is surveying your opinion about a scent-free workplace where perfumes and strong smells are not allowed. Many other workplaces in the city already have this policy. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: The workplace should have a scent-free policy.\nOption B: The workplace should allow people to wear scents.",
+      "option_a": "The workplace should have a scent-free policy.",
+      "option_b": "The workplace should allow people to wear scents."
     }
   ],
   "speaking": [

@@ -4,7 +4,9 @@ import { DatabaseSync } from "node:sqlite";
 import { createClient } from "@supabase/supabase-js";
 
 import { loadW1Curation, parseCleanW1Prompt } from "./lib/celpipW1Parser.mjs";
+import { parseCleanW2Prompt } from "./lib/celpipW2Parser.mjs";
 import { buildListeningSetsFromCrawler } from "./lib/celpipListeningParser.mjs";
+import { buildReadingSetsFromCrawler } from "./lib/celpipReadingParser.mjs";
 
 const APP_ROOT = process.cwd();
 const CRAWLER_DIR = process.env.PTE_CRAWLER_DIR || "D:\\AntiGravProj\\pteCrawler";
@@ -143,6 +145,27 @@ function validateAndEvaluateRow(row) {
     }
   }
 
+  if (row.section === "celpip_w_task2") {
+    try {
+      const parsedW2 = parseCleanW2Prompt(row.prompt_text, row.id);
+      if (!parsedW2) return { ok: false, reason: "w2_excluded_tutorial" };
+      const ans = safeJsonParse(row.answer_key_json);
+      return {
+        ok: true,
+        meta,
+        opts: null,
+        ans,
+        localImg: null,
+        localAud: null,
+        hasHttpImg: false,
+        hasHttpAud: false,
+        parsedW2,
+      };
+    } catch {
+      return { ok: false, reason: "w2_parse_failed" };
+    }
+  }
+
   const promptRaw = row.prompt_text ?? "";
   const promptTrimmed = promptRaw.trim();
 
@@ -262,8 +285,13 @@ function buildCanonicalRecord(row, evalResult) {
 
   // Keep every text field 100% verbatim
   const content = {
-    prompt_text: evalResult.parsedW1 ? evalResult.parsedW1.prompt_text : row.prompt_text,
+    prompt_text: evalResult.parsedW1
+      ? evalResult.parsedW1.prompt_text
+      : evalResult.parsedW2
+      ? evalResult.parsedW2.prompt_text
+      : row.prompt_text,
     ...(evalResult.parsedW1 ? { email_bullets: evalResult.parsedW1.email_bullets } : {}),
+    ...(evalResult.parsedW2 ? { survey_options: evalResult.parsedW2.survey_options } : {}),
     ...(evalResult.w1Meta
       ? { email_tone: evalResult.w1Meta.email_tone, email_recipient: evalResult.w1Meta.email_recipient }
       : {}),
@@ -393,24 +421,26 @@ async function main() {
   const db = new DatabaseSync(CRAWLER_DB_PATH, { readOnly: true });
   let rows;
   let listeningSets;
+  let readingSets;
   try {
     rows = db
       .prepare("SELECT * FROM questions WHERE exam_type = 'celpip' ORDER BY section, id")
       .all();
     listeningSets = buildListeningSetsFromCrawler(db);
+    readingSets = buildReadingSetsFromCrawler(db);
   } finally {
     db.close();
   }
 
-  console.log(`Scanned ${rows.length} total CELPIP rows from pteCrawler (${listeningSets.length} grouped Listening sets).`);
+  console.log(`Scanned ${rows.length} total CELPIP rows from pteCrawler (${listeningSets.length} Listening sets, ${readingSets.length} Reading sets).`);
 
   const candidates = [];
   const rejectedBySectionReason = {};
   const rejectedSamples = [];
 
   for (const row of rows) {
-    if (row.skill === "listening") {
-      // Listening parts are grouped cleanly via buildListeningSetsFromCrawler(db)
+    if (row.skill === "listening" || row.skill === "reading") {
+      // Listening & Reading are cleanly built via buildListeningSetsFromCrawler / buildReadingSetsFromCrawler
       continue;
     }
     const res = validateAndEvaluateRow(row);
@@ -479,6 +509,10 @@ async function main() {
   for (const ls of listeningSets) {
     passedRecords.push(ls);
     passedBySection[ls.task_code] = (passedBySection[ls.task_code] || 0) + 1;
+  }
+  for (const rs of readingSets) {
+    passedRecords.push(rs);
+    passedBySection[rs.task_code] = (passedBySection[rs.task_code] || 0) + 1;
   }
 
   console.log(`Passed strict standard gate: ${passedRecords.length} | Rejected: ${rows.length - passedRecords.length}`);

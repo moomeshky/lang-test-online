@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { loadW1Curation, parseCleanW1Prompt } from "./lib/celpipW1Parser.mjs";
+import { parseCleanW2Prompt } from "./lib/celpipW2Parser.mjs";
 import { buildListeningSetsFromCrawler } from "./lib/celpipListeningParser.mjs";
+import { parseReadingPartRow } from "./lib/celpipReadingParser.mjs";
 
 const APP_ROOT = process.cwd();
 const CRAWLER_DB_PATH = process.env.PTE_CRAWLER_DB || "D:\\AntiGravProj\\pteCrawler\\data\\pte_core.db";
@@ -282,16 +284,17 @@ function parseWritingTask1(row, w1Curation) {
 }
 
 function parseWritingTask2(row) {
-  const raw = cleanText(row.prompt_text || "")
+  let parsed = null;
+  try {
+    parsed = parseCleanW2Prompt(row.prompt_text, row.id);
+  } catch {
+    parsed = null;
+  }
+  const ans = safeJsonParse(row.answer_key_json);
+  const fallbackPrompt = cleanText(row.prompt_text || "")
     .replace(/\s*\*NOTE:[\s\S]*$/i, "")
     .replace(/\s*Words:\s*$/i, "")
     .trim();
-  const ans = safeJsonParse(row.answer_key_json);
-
-  // Clean duplicated tail in W2 if present
-  const head = raw.slice(0, 45).trim();
-  const dupIdx = head.length >= 25 ? raw.indexOf(head, 35) : -1;
-  const cleanPrompt = dupIdx >= 0 ? raw.slice(0, dupIdx).trim() : raw;
 
   return {
     task_number: 2,
@@ -300,7 +303,8 @@ function parseWritingTask2(row) {
     duration_seconds: 1560,
     min_words: 150,
     max_words: 200,
-    prompt_text: cleanPrompt,
+    prompt_text: parsed?.prompt_text || fallbackPrompt,
+    ...(parsed?.survey_options ? { option_a: parsed.survey_options[0], option_b: parsed.survey_options[1] } : {}),
     ...(typeof ans === "string" && ans.trim().length > 40 ? { sample_answer: ans.trim() } : {}),
   };
 }
@@ -451,7 +455,8 @@ function main() {
       for (const rr of rRows) {
         const p = parseInt(rr.section.replace(/\D/g, ""), 10);
         if (p >= 1 && p <= 4 && !rByPart.has(p)) {
-          rByPart.set(p, parseReadingPart(rr));
+          const parsedR = parseReadingPartRow(rr, { keepUngraded: true });
+          if (parsedR) rByPart.set(p, parsedR);
         }
       }
       const rParts = [...rByPart.values()].sort((a, b) => a.part_number - b.part_number);

@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Good afternoon, I am writing to you regarding the new violin teacher that my daughter has been assigned. My daughter, who is eight years old, has been studying violin at your music school since she was three. As you know, Tara, my daughter’s teacher over this five-year span, recently became seriously ill and had to stop teaching. This was a great disappointment to both my daughter and me, as Tara was truly exceptional at her job. We sincerely hope that she recovers soon. Neither my daughter nor I have been impressed with the teacher chosen to take over Tara’s students. At first I thought the problem was one of adjustment and that it would resolve itself once the teacher was used to the new school and students. However, after 2 months, nothing has improved, and I have come to realize that the teacher is simply unprofessional and poorly qualified. She has been late for almost every one of my daughter’s lessons. While I can understand occasionally being held up in traffic, this problem has become habitual. Since my daughter’s lessons are only 30 minutes long, the 5 to 10 minutes she loses each week due to her teacher’s tardiness are significant. Furthermore, I seriously question whether this teacher should be teaching young children. She has very little patience and frequently loses her temper when my daughter makes a mistake. In addition, my daughter is sent home from each lesson with more pieces than any 8-year-old should be expected to learn in a week. Music is supposed to be her hobby, not her job. Since beginning with this new teacher, I have noticed both my daughter’s confidence and interest in playing the violin have declined significantly, a fact which likely led to the lower-than-usual mark she received on her recent music exam. Therefore, effective immediately, I would ask you to assign her to an alternate instructor. I have been very impressed with your school until now, but if you are unable to find a suitable replacement for this teacher, I will have no other choice but to cancel all of my daughter’s future lessons. Sincerely, Mario Perez",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Mr. Perez, Thank you for your letter. I am very sorry to hear that your 7. daughter failed her recent music exam expec",
+      "passage_text": "Good afternoon, I am writing to you regarding the new violin teacher that my daughter has been assigned. My daughter, who is eight years old, has been studying violin at your music school since she was three. As you know, Tara, my daughter’s teacher over this five-year span, recently became seriously ill and had to stop teaching. This was a great disappointment to both my daughter and me, as Tara was truly exceptional at her job. We sincerely hope that she recovers soon. Neither my daughter nor I have been impressed with the teacher chosen to take over Tara’s students. At first I thought the problem was one of adjustment and that it would resolve itself once the teacher was used to the new school and students. However, after 2 months, nothing has improved, and I have come to realize that the teacher is simply unprofessional and poorly qualified. She has been late for almost every one of my daughter’s lessons. While I can understand occasionally being held up in traffic, this problem has become habitual. Since my daughter’s lessons are only 30 minutes long, the 5 to 10 minutes she loses each week due to her teacher’s tardiness are significant. Furthermore, I seriously question whether this teacher should be teaching young children. She has very little patience and frequently loses her temper when my daughter makes a mistake. In addition, my daughter is sent home from each lesson with more pieces than any 8-year-old should be expected to learn in a week. Music is supposed to be her hobby, not her job. Since beginning with this new teacher, I have noticed both my daughter’s confidence and interest in playing the violin have declined significantly, a fact which likely led to the lower-than-usual mark she received on her recent music exam. Therefore, effective immediately, I would ask you to assign her to an alternate instructor. I have been very impressed with your school until now, but if you are unable to find a suitable replacement for this teacher, I will have no other choice but to cancel all of my daughter’s future lessons. Sincerely, Mario Perez",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Mr. Perez, Thank you for your letter. I am very sorry to hear that your [7 _____]",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Mr. Perez, Thank you for your letter. I am very sorry to hear that your [[BLANK:7]]",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "The daughter has studied music for",
           "options": [
             "2 years.",
             "3 years.",
             "5 years.",
             "8 years."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "The current music teacher",
           "options": [
             "drives to work most days of the week.",
             "frequently shows up 30 minutes late.",
             "gives the daughter a lot of work.",
             "is generally on time for her lessons."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "The current music teacher has",
           "options": [
             "never taught music to children before.",
             "recently recovered from a serious illness.",
             "recently started working at the school.",
             "taught at the school for many years."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "The father thinks his daughter should",
           "options": [
             "enjoy learning to play the violin.",
             "have more patience with herself.",
             "make few mistakes when playing.",
             "practice more than she does."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "The primary purpose of the letter is to",
           "options": [
             "ask for a different teacher.",
             "cancel upcoming music lessons.",
             "express concern and sympathy.",
             "request that someone be fired."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q6",
@@ -874,7 +875,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. A recent surge of high-profile data breaches has prompted renewed interest in cybersecurity. At issue is the security and confidentiality of thousands of terabytes of business and government data. Some experts are now warning that, unless drastic steps are taken to strengthen cybersecurity, the entire process of digitalization could be threatened. The past few months have been really unnerving for a lot of decision-makers. People read the news and they realize that breaches could happen to their company, often jeopardizing years of work, if not their organization’s very survival,” said Mona Jackman, a federal government policy analyst. “It’s gotten to the point where people are questioning the whole digital revolution. I can’t really say I blame them. When you look at the scale of the leaks and the strength of the organizations that were hacked, you have to feel vulnerable. If you are a small business owner who depends on proprietary information, isn’t it better to leave everything offline and stick with pen and paper methods? Those who say that hacking could somehow harm the IT industry don’t understand the long-term technological forces that are at work. Solutions are being found as more cash is infused into the system,” opined Cassandra Black, an IT industry analyst. “Security consultants make thousands of dollars installing firewalls, authentication software, and cyberactivity monitoring systems. Cybersecurity companies have been flourishing; these high-profile hacking cases are like free publicity for them. However, not everyone believes that more costly, sophisticated systems are the answer to modern cybersecurity threats. “When dealing with hackers, the best tool we have in our arsenal is education,” weighs in Mark Levinstein, Chief Information Officer at a large Canadian engineering consulting firm. “Most of these large leaks were the results of very simple phishing scams, whereby hackers were unwittingly given network access by employees. I don’t worry for the IT industry, because these are basic issues that can be resolved at a low cost, but we need proper training and coordination across the sector.",
+      "passage_text": "A recent surge of high-profile data breaches has prompted renewed interest in cybersecurity. At issue is the security and confidentiality of thousands of terabytes of business and government data. Some experts are now warning that, unless drastic steps are taken to strengthen cybersecurity, the entire process of digitalization could be threatened. The past few months have been really unnerving for a lot of decision-makers. People read the news and they realize that breaches could happen to their company, often jeopardizing years of work, if not their organization’s very survival,” said Mona Jackman, a federal government policy analyst. “It’s gotten to the point where people are questioning the whole digital revolution. I can’t really say I blame them. When you look at the scale of the leaks and the strength of the organizations that were hacked, you have to feel vulnerable. If you are a small business owner who depends on proprietary information, isn’t it better to leave everything offline and stick with pen and paper methods? Those who say that hacking could somehow harm the IT industry don’t understand the long-term technological forces that are at work. Solutions are being found as more cash is infused into the system,” opined Cassandra Black, an IT industry analyst. “Security consultants make thousands of dollars installing firewalls, authentication software, and cyberactivity monitoring systems. Cybersecurity companies have been flourishing; these high-profile hacking cases are like free publicity for them. However, not everyone believes that more costly, sophisticated systems are the answer to modern cybersecurity threats. “When dealing with hackers, the best tool we have in our arsenal is education,” weighs in Mark Levinstein, Chief Information Officer at a large Canadian engineering consulting firm. “Most of these large leaks were the results of very simple phishing scams, whereby hackers were unwittingly given network access by employees. I don’t worry for the IT industry, because these are basic issues that can be resolved at a low cost, but we need proper training and coordination across the sector.",
       "items": [
         {
           "id": "r4-q1",
@@ -1022,7 +1023,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "General Interest Courses The local community college is asking students what general interest courses they would like offered at the college. The college wants to offer either a basic cooking course or an introductory piano course. You have been asked to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would prefer to take a basic cooking course. I would prefer to take an introductory piano course. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "General Interest Courses The local community college is asking students what general interest courses they would like offered at the college. The college wants to offer either a basic cooking course or an introductory piano course. You have been asked to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to take a basic cooking course.\nOption B: I would prefer to take an introductory piano course.",
+      "option_a": "I would prefer to take a basic cooking course.",
+      "option_b": "I would prefer to take an introductory piano course."
     }
   ],
   "speaking": [

@@ -606,68 +606,67 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Grandpa, Thank you so much! I was surprised and delighted to receive your parcel and open your thoughtful present. A two-person camping tent is just what I needed. I’ve used it already; my friend Ryan and I spent a week camping in the Kootenay region of BC. We just got back. I was going to use our old family tent, but it’s not only too big, it is also getting pretty worn out, so your gift was perfect. We planned on camping at various locations in the Kootenay region, but we ended up staying at our first campsite for the whole trip. The campground, located on the east side of Arrow Lake, was called McDonald Creek Provincial Park. We were looking forward to the white sand beach, but when we arrived, the park ranger informed us that all the recent rainfall had caused the lake to flood a couple metres higher than normal. The beach was completely submerged. We still had a great time, though, hiking in the beautiful wilderness. We drove a different route to get home so we could pass through the city of Nelson. It looks different from the last time I was there, but that’s not too surprising; I was there just a couple times as a kid. Last time we were there, Dad showed me the house where he had been born, and also your old clothing store. I drove around and I couldn’t find your old house, Grandpa; however, I did find your old store! It’s a cafe now, but they kept your old shop sign as a decoration in the cafe. I got pretty emotional when I saw it. I felt really proud of our family history. Now I’m back in Calgary, but the trip to Nelson made me realize how much I miss you. So, I was thinking that maybe I should fly over to visit you. I have 2 weeks before college starts, so I could come for a week or so. I have enough money saved up from my summer job to pay for the ticket to Montreal. How does that sound? Perhaps the two of us can go camping like in the old days. We haven’t done that since you moved east. I’ll bring the new tent! Love, Greg",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Greg, It goes without sayi",
+      "passage_text": "Dear Grandpa, Thank you so much! I was surprised and delighted to receive your parcel and open your thoughtful present. A two-person camping tent is just what I needed. I’ve used it already; my friend Ryan and I spent a week camping in the Kootenay region of BC. We just got back. I was going to use our old family tent, but it’s not only too big, it is also getting pretty worn out, so your gift was perfect. We planned on camping at various locations in the Kootenay region, but we ended up staying at our first campsite for the whole trip. The campground, located on the east side of Arrow Lake, was called McDonald Creek Provincial Park. We were looking forward to the white sand beach, but when we arrived, the park ranger informed us that all the recent rainfall had caused the lake to flood a couple metres higher than normal. The beach was completely submerged. We still had a great time, though, hiking in the beautiful wilderness. We drove a different route to get home so we could pass through the city of Nelson. It looks different from the last time I was there, but that’s not too surprising; I was there just a couple times as a kid. Last time we were there, Dad showed me the house where he had been born, and also your old clothing store. I drove around and I couldn’t find your old house, Grandpa; however, I did find your old store! It’s a cafe now, but they kept your old shop sign as a decoration in the cafe. I got pretty emotional when I saw it. I felt really proud of our family history. Now I’m back in Calgary, but the trip to Nelson made me realize how much I miss you. So, I was thinking that maybe I should fly over to visit you. I have 2 weeks before college starts, so I could come for a week or so. I have enough money saved up from my summer job to pay for the ticket to Montreal. How does that sound? Perhaps the two of us can go camping like in the old days. We haven’t done that since you moved east. I’ll bring the new tent! Love, Greg",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Greg",
           "options": [
             "got used to his old family tent.",
             "got a new tent in the mail.",
             "needs a new tent for his trip.",
             "bought a new tent."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Greg and Ryan",
           "options": [
             "toured several campsites in the Kootenay region.",
             "enjoyed the provincial park’s white sand beaches.",
             "were surprised by the water level at the lake.",
             "were unable to tour and camp because of the rainfall."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Greg took an alternative way back because",
           "options": [
             "he wanted to revisit his dad’s hometown.",
             "his grandpa still owns a shop there.",
             "he wanted to pay his father a visit.",
             "he used to live there as a child."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Greg became emotional when",
           "options": [
             "he found out his grandpa’s business had shut down.",
             "his father told him stories about his childhood.",
             "he saw the house where his father grew up.",
             "he saw something that belonged to his grandfather."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Greg is hoping to",
           "options": [
             "use the tent for the first time.",
             "travel to Montreal very soon.",
             "be accepted in college this year.",
             "get a summer job before starting school."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q6",
@@ -748,14 +747,15 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "passage_text": "Examine the diagram / schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Kids Activities To: Mary S From: Sandy Rockton Hi Mary, It was a pleasure meeting you and the kids at the park on Sunday. I hope you’re settling into our neighborhood. You said you were looking for 1. some after school activities for your kids. some helpful educational websites. babysitting services for your children. online classes for your son. I saw a few possibilities in the latest Burnaby Parks and Recreation brochure. I remember you saying that Alex is contemplative 2. Trimble Studio hellomath.ca A1 Math and Chess Eastburn Soccer seems a great choice for thinkers like Alex. He will get to think hard and learn some additional math skills. You said Melissa is quite scared of math, in which case you could check out 3. Eastburn Soccer. Trimble Studio. Karate. the hellomath.ca website. They may help her feel better about her schoolwork.Speaking of Melissa, she may want to join my daughter Cindy in the young teens’ soccer league. This is quite a commitment as there is 4. a boys and girls soccer league. training in the week and a weekend game. a website where you can get information. a week long summer training session. If that’s a problem, she could try karate. I’m not sure about the class times 5. there’s no website. they are not well established. there’s no contact information. I don’t know where they practice. You’ll have to call and ask. Cheers, Sandy",
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Kids Activities To: Mary S From: Sandy Rockton Hi Mary, It was a pleasure meeting you and the kids at the park on Sunday. I hope you’re settling into our neighborhood. You said you were looking for [1 _____] I saw a few possibilities in the latest Burnaby Parks and Recreation brochure. I remember you saying that Alex is contemplative [2 _____] seems a great choice for thinkers like Alex. He will get to think hard and learn some additional math skills. You said Melissa is quite scared of math, in which case you could check out [3 _____] They may help her feel better about her schoolwork.Speaking of Melissa, she may want to join my daughter Cindy in the young teens’ soccer league. This is quite a commitment as there is [4 _____] If that’s a problem, she could try karate. I’m not sure about the class times [5 _____] You’ll have to call and ask. Cheers, Sandy",
+      "inline_cloze_text": "Subject: Kids Activities\nTo: Mary S\nFrom: Sandy Rockton\nHi Mary, It was a pleasure meeting you and the kids at the park on Sunday. I hope you’re settling into our neighborhood. You said you were looking for [[BLANK:1]] I saw a few possibilities in the latest Burnaby Parks and Recreation brochure. I remember you saying that Alex is contemplative [[BLANK:2]] seems a great choice for thinkers like Alex. He will get to think hard and learn some additional math skills. You said Melissa is quite scared of math, in which case you could check out [[BLANK:3]] They may help her feel better about her schoolwork.Speaking of Melissa, she may want to join my daughter Cindy in the young teens’ soccer league. This is quite a commitment as there is [[BLANK:4]] If that’s a problem, she could try karate. I’m not sure about the class times [[BLANK:5]] You’ll have to call and ask. Cheers, Sandy",
       "image_url": "https://www.celpiphub.com/storage/pack/2/A/reading/images/diagram1.jpg",
       "items": [
         {
           "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "some after school activities for your kids.",
             "some helpful educational websites.",
@@ -767,7 +767,7 @@
         {
           "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
             "Trimble Studio",
             "hellomath.ca",
@@ -779,7 +779,7 @@
         {
           "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "Eastburn Soccer.",
             "Trimble Studio.",
@@ -791,7 +791,7 @@
         {
           "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete this sentence.",
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "a boys and girls soccer league.",
             "training in the week and a weekend game.",
@@ -803,38 +803,38 @@
         {
           "id": "r2-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "there’s no website.",
             "they are not well established.",
             "there’s no contact information.",
             "I don’t know where they practice."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r2-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Mary and Sandy",
           "options": [
             "have been friends for a long time.",
             "met at their kids’ soccer practice.",
             "now live in the same area.",
             "were neighbours in the past."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r2-q7",
           "number": 7,
-          "prompt": "Question 7",
+          "prompt": "Sandy",
           "options": [
             "is looking for activities for her own children.",
             "is suggesting activities in the neighbourhood.",
             "works for Burnaby Parks and Recreation.",
             "has committed to drive the girls to soccer practice."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r2-q8",
@@ -981,7 +981,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. Stephanie Lee is a science teacher at Ryerson Secondary who believes that real science should encourage critical thinking, even if it means challenging what’s written in the textbook. Part of the curriculum involves learning about climate change, and Lee was dismayed to find the textbook material to be \"little more than propaganda, which claims that global warming is chiefly a human-caused phenomenon.\" Lee argues that education is supposed to teach students how to see objectively, yet textbooks often monopolize certain viewpoints and push them as the only truth. In the case of climate change, Lee was appalled to find that no alternative theories were presented. \"The absence of other perspectives seems to indicate that the topic of global warming has been made into a sort of doctrine which seeks to diminish the credibility of other points of view,\" Lee says. Lee taught her students additional perspectives. Not only did she teach the theory of anthropogenic global warming, that is, that global warming is caused by human consumption of fossil fuels and the release of carbon dioxide into the atmosphere, but also taught that throughout history, the earth’s temperature has naturally risen and fallen. Other science teachers at Lee’s school have raised concerns that Lee’s approach is only confusing students. Carol Harvey argues that the greenhouse gas effect and subsequent global warming is not a controversy in the scientific community. It has been proven that humans have increased the amount of greenhouse gases in the atmosphere by roughly 30% in the last 100 years. \"Our textbooks are up to date, and Lee is only prompting students to dismiss valuable textbook information,\" Harvey says. Lee disagrees, asserting that science should not shy away from evaluating multiple perspectives. \"Carbon dioxide changes have not been proven to be the primary cause of global warming,\" Lee says. \"In fact, research indicates the reverse might be happening: global warming might be causing changes in carbon dioxide levels. Either way, my job is to help students to analyze both theories, not simply accept the one presented in the textbook.",
+      "passage_text": "Stephanie Lee is a science teacher at Ryerson Secondary who believes that real science should encourage critical thinking, even if it means challenging what’s written in the textbook. Part of the curriculum involves learning about climate change, and Lee was dismayed to find the textbook material to be \"little more than propaganda, which claims that global warming is chiefly a human-caused phenomenon.\" Lee argues that education is supposed to teach students how to see objectively, yet textbooks often monopolize certain viewpoints and push them as the only truth. In the case of climate change, Lee was appalled to find that no alternative theories were presented. \"The absence of other perspectives seems to indicate that the topic of global warming has been made into a sort of doctrine which seeks to diminish the credibility of other points of view,\" Lee says. Lee taught her students additional perspectives. Not only did she teach the theory of anthropogenic global warming, that is, that global warming is caused by human consumption of fossil fuels and the release of carbon dioxide into the atmosphere, but also taught that throughout history, the earth’s temperature has naturally risen and fallen. Other science teachers at Lee’s school have raised concerns that Lee’s approach is only confusing students. Carol Harvey argues that the greenhouse gas effect and subsequent global warming is not a controversy in the scientific community. It has been proven that humans have increased the amount of greenhouse gases in the atmosphere by roughly 30% in the last 100 years. \"Our textbooks are up to date, and Lee is only prompting students to dismiss valuable textbook information,\" Harvey says. Lee disagrees, asserting that science should not shy away from evaluating multiple perspectives. \"Carbon dioxide changes have not been proven to be the primary cause of global warming,\" Lee says. \"In fact, research indicates the reverse might be happening: global warming might be causing changes in carbon dioxide levels. Either way, my job is to help students to analyze both theories, not simply accept the one presented in the textbook.",
       "items": [
         {
           "id": "r4-q1",

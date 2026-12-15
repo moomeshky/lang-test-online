@@ -606,68 +606,69 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. Dear Mr. Albertson, We are interested in renting your charming cottage for the first two weeks of September. I found your ad on the internet, and the pictures are really attractive. Living that close to the ocean would be a real treat for a few weeks. I can already smell the refreshing salt air! I’ve heard that the Atlantic Ocean is quite cold and that swimming isn’t always possible. Is that true? Your ad mentions nearby Martinique Beach, a 5-km-long white sand beach with beautiful waves enjoyed by surfers. The pictures I’ve seen show surfers in protective wetsuits, but perhaps that’s winter surfing? We’re hoping to put in long hours lying on the beach, and then cooling off in the fresh ocean water. Another thing I’ve heard is that Nova Scotia gets hurricanes, especially in September. Is that true? I’ve read all about Hurricane Juan that hit in late September, 2003. I learned that the power was out for some residents for as long as three weeks. How can anyone survive without electricity for that long? It’s unimaginable. In a situation such as this, what do you do for food and coffee, for heat and water? Do you keep emergency supplies and information in the cottage? I just can’t imagine winds of 160 km/h! Wow. The waves must be spectacular with that much wind. It would be fantastic watching the waves from the comfort of your lovely cottage! We really enjoy sampling the local cuisine, and we’ve read about Nova Scotian specialties such as lobster and scallops. On the internet I found one food place—it can’t really be called a restaurant—that serves seafood. This is Scallopini’s, which is supposed to be a short drive from your cottage. It features two dishes worth trying, a scallop sauté and a cold lobster roll. Would you recommend Scallopini’s, or should we go into the city to a real restaurant? Anyway, we would like to reserve your cottage. Please let me know what details you need and how to send the deposit. Thanks, Alison MacGregor",
-      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽). Dear Ms. MacGregor, We would be delighted to have you rent our cottage in September. Consider it booked. Answering your question about the 7. hot white sand ocean being cold beauty of the beach",
+      "passage_text": "Dear Mr. Albertson, We are interested in renting your charming cottage for the first two weeks of September. I found your ad on the internet, and the pictures are really attractive. Living that close to the ocean would be a real treat for a few weeks. I can already smell the refreshing salt air! I’ve heard that the Atlantic Ocean is quite cold and that swimming isn’t always possible. Is that true? Your ad mentions nearby Martinique Beach, a 5-km-long white sand beach with beautiful waves enjoyed by surfers. The pictures I’ve seen show surfers in protective wetsuits, but perhaps that’s winter surfing? We’re hoping to put in long hours lying on the beach, and then cooling off in the fresh ocean water. Another thing I’ve heard is that Nova Scotia gets hurricanes, especially in September. Is that true? I’ve read all about Hurricane Juan that hit in late September, 2003. I learned that the power was out for some residents for as long as three weeks. How can anyone survive without electricity for that long? It’s unimaginable. In a situation such as this, what do you do for food and coffee, for heat and water? Do you keep emergency supplies and information in the cottage? I just can’t imagine winds of 160 km/h! Wow. The waves must be spectacular with that much wind. It would be fantastic watching the waves from the comfort of your lovely cottage! We really enjoy sampling the local cuisine, and we’ve read about Nova Scotian specialties such as lobster and scallops. On the internet I found one food place—it can’t really be called a restaurant—that serves seafood. This is Scallopini’s, which is supposed to be a short drive from your cottage. It features two dishes worth trying, a scallop sauté and a cold lobster roll. Would you recommend Scallopini’s, or should we go into the city to a real restaurant? Anyway, we would like to reserve your cottage. Please let me know what details you need and how to send the deposit. Thanks, Alison MacGregor",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Ms. MacGregor, We would be delighted to have you rent our cottage in September. Consider it booked. Answering your question about the [7 _____]",
+      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Ms. MacGregor, We would be delighted to have you rent our cottage in September. Consider it booked. Answering your question about the [[BLANK:7]]",
       "items": [
         {
           "id": "r1-q1",
           "number": 1,
-          "prompt": "Question 1",
+          "prompt": "Alison’s main reason for writing the email is to",
           "options": [
             "make a cottage reservation.",
             "ask about the nearby beach.",
             "learn more about the cottage.",
             "understand more about hurricanes."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q2",
           "number": 2,
-          "prompt": "Question 2",
+          "prompt": "Alison is interested in",
           "options": [
             "watching a surfing competition.",
             "buying a house by the ocean.",
             "eating in quality restaurants.",
             "reading more about hurricanes."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Why does Alison think the Atlantic Ocean might be cold?",
           "options": [
             "She knows oceans are cold.",
             "She was told that it’s cold.",
             "She has a friend who surfs there.",
             "She read about Atlantic temperatures."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Alison is worried about hurricanes because",
           "options": [
             "she needs survival training.",
             "she read about a famous one.",
             "the waves would be too big.",
             "the wind may be too strong."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Alison has never experienced",
           "options": [
             "cheap restaurants.",
             "cold water.",
             "sand beaches.",
             "severe weather."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q6",
@@ -874,8 +875,9 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Read the following article from a website. The Canada Pension Plan (CPP) covers all eligible Canadians. Based on the amount of earnings, a deduction is made from each pay cheque and deposited into Canada’s Pension Plan fund. Employers are also required to contribute to the plan for each of their employees. When an employee reaches 65 years of age, he or she is entitled to receive payments from the plan. Many people believe that participation should be voluntary, but having a guaranteed stream of revenue into the plan means that the government can hopefully provide a stable return to contributors. Another criticism of the plan is that the people who need it the most are the ones who receive the least. This is because the size of payments depends on the amount contributed, and the amount contributed depends on one’s level of income. People who have had little or low-paying employment thus receive low payments. And yet they are the ones who have been least able to put aside money of their own for their old age. It should be noted, however, that other government programs can provide financial assistance for people in need. Some companies (especially large ones) have, in addition to this government plan, their own pension plans that work in essentially the same way. Deductions are also based on level of income, but part-time employees are often not eligible at all. This again seems to put those with lower incomes at a disadvantage. Even if someone has two part-time jobs that together equal a full-time job, he or she would be eligible to participate only in the Canada Pension Plan and probably not in the pension plans offered by either employer. But again, there are other programs. Some critics consider both the government and employer pension plans to be patronizing. They believe that people should have complete freedom in whether and how much they save for their old age, along with how they invest what they save. Such critics seem to forget that they then wouldn’t benefit from government or employer contributions!",
-      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I don’t understand why employers are required to make CPP contributions. It shouldn’t be their responsibility to ensure the government has a constant source of 6. revenue employees ac",
+      "passage_text": "The Canada Pension Plan (CPP) covers all eligible Canadians. Based on the amount of earnings, a deduction is made from each pay cheque and deposited into Canada’s Pension Plan fund. Employers are also required to contribute to the plan for each of their employees. When an employee reaches 65 years of age, he or she is entitled to receive payments from the plan. Many people believe that participation should be voluntary, but having a guaranteed stream of revenue into the plan means that the government can hopefully provide a stable return to contributors. Another criticism of the plan is that the people who need it the most are the ones who receive the least. This is because the size of payments depends on the amount contributed, and the amount contributed depends on one’s level of income. People who have had little or low-paying employment thus receive low payments. And yet they are the ones who have been least able to put aside money of their own for their old age. It should be noted, however, that other government programs can provide financial assistance for people in need. Some companies (especially large ones) have, in addition to this government plan, their own pension plans that work in essentially the same way. Deductions are also based on level of income, but part-time employees are often not eligible at all. This again seems to put those with lower incomes at a disadvantage. Even if someone has two part-time jobs that together equal a full-time job, he or she would be eligible to participate only in the Canada Pension Plan and probably not in the pension plans offered by either employer. But again, there are other programs. Some critics consider both the government and employer pension plans to be patronizing. They believe that people should have complete freedom in whether and how much they save for their old age, along with how they invest what they save. Such critics seem to forget that they then wouldn’t benefit from government or employer contributions!",
+      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I don’t understand why employers are required to make CPP contributions. It shouldn’t be their responsibility to ensure the government has a constant source of [6 _____]",
+      "inline_cloze_text": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I don’t understand why employers are required to make CPP contributions. It shouldn’t be their responsibility to ensure the government has a constant source of [[BLANK:6]]",
       "items": [
         {
           "id": "r4-q1",
@@ -1024,7 +1026,9 @@
       "duration_seconds": 1560,
       "min_words": 150,
       "max_words": 200,
-      "prompt_text": "Final Exam Survey You are taking an English writing class at a local college, and your instructor is surveying your opinion about the final exam. Currently, half of the course grade is based on a three-hour final exam written in class. However, your instructor is considering allowing students to submit a five-page report instead, which they would write at home. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words. I would prefer to write a three-hour final exam in class. I would prefer to write a five-page report at home. Explain the reasons for your choice. Write about 150-200 words."
+      "prompt_text": "Final Exam Survey You are taking an English writing class at a local college, and your instructor is surveying your opinion about the final exam. Currently, half of the course grade is based on a three-hour final exam written in class. However, your instructor is considering allowing students to submit a five-page report instead, which they would write at home. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to write a three-hour final exam in class.\nOption B: I would prefer to write a five-page report at home.",
+      "option_a": "I would prefer to write a three-hour final exam in class.",
+      "option_b": "I would prefer to write a five-page report at home."
     }
   ],
   "speaking": [
