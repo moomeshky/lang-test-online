@@ -1169,7 +1169,8 @@ export default function CelpipFullMockRunner({
         const isPartChecked = !isSimulation && Boolean(listeningChecked[part.section]);
 
         const hasMedia = Boolean(part.video_url || activeAudioUrl);
-        const isSimMediaDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+        const isSimMediaDone =
+          ENABLE_ADMIN_QA_NAV || !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
 
         const segEntries = part.items
           .map((item, idx) => ({ item, idx }))
@@ -1180,7 +1181,7 @@ export default function CelpipFullMockRunner({
 
         const simQPos = listeningSimQPos[part.section] ?? 0;
         const visibleItems =
-          isSimulation && isPart123
+          isSimulation && isPart123 && !ENABLE_ADMIN_QA_NAV
             ? isSimMediaDone && segEntries[simQPos]
               ? [segEntries[simQPos]]
               : []
@@ -1230,7 +1231,7 @@ export default function CelpipFullMockRunner({
               {hasMultiSeg && (
                 <div className="flex flex-wrap gap-1.5" dir="rtl">
                   {segments.map((seg, sIdx) => {
-                    const disabled = isSimulation && sIdx !== activeSegIdx;
+                    const disabled = isSimulation && !ENABLE_ADMIN_QA_NAV && sIdx !== activeSegIdx;
                     return (
                       <button
                         key={seg.audio_url || sIdx}
