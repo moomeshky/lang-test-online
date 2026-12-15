@@ -30,7 +30,7 @@ const DATA_EXAM_MAP: Record<ExamKey, string> = {
 };
 
 interface ModeOption {
-  id: "simulator" | "practice";
+  id: "simulator" | "practice" | "mock";
   icon: string;
   badge: string;
   titleFa: string;
@@ -38,7 +38,11 @@ interface ModeOption {
   description: string;
   features: string[];
   ctaText: string;
-  isPrimaryVariant: boolean;
+  accentCard: string;
+  accentBadge: string;
+  accentTitle: string;
+  accentCheck: string;
+  accentBtn: string;
 }
 
 const MODE_OPTIONS: ModeOption[] = [
@@ -46,7 +50,7 @@ const MODE_OPTIONS: ModeOption[] = [
     id: "simulator",
     icon: "⏱️",
     badge: "محیط رسمی و استاندارد",
-    titleFa: "شبیه‌ساز رسمی آزمون",
+    titleFa: "تمرین در حالت آزمون",
     titleEn: "Exam Simulator Mode",
     description:
       "محیط واقعی و زمان‌دار آزمون؛ مناسب برای سنجش آمادگی واقعی و ارزیابی سطح نهایی پیش از شرکت در امتحان اصلی.",
@@ -55,14 +59,18 @@ const MODE_OPTIONS: ModeOption[] = [
       "قفل بودن راهنما و پاسخ‌های نمونه تا ثبت نهایی کارنامه",
       "محاسبه دقیق نمره کلی منطبق با معیارهای رسمی CLB / NCLC",
     ],
-    ctaText: "ورود به شبیه‌ساز رسمی آزمون",
-    isPrimaryVariant: true,
+    ctaText: "ورود به تمرین در حالت آزمون",
+    accentCard: "hover:border-rose-500",
+    accentBadge: "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800",
+    accentTitle: "text-rose-600 dark:text-rose-400",
+    accentCheck: "text-rose-600 dark:text-rose-400",
+    accentBtn: "bg-rose-600 hover:bg-rose-700 text-white shadow-sm",
   },
   {
     id: "practice",
     icon: "💡",
     badge: "آموزش و یادگیری آزاد",
-    titleFa: "مود تمرینی و آموزشی",
+    titleFa: "تمرین آزاد",
     titleEn: "Practice & Learning Mode",
     description:
       "تمرین آزاد بدون استرس زمان با دسترسی لحظه‌ای به نکات کلیدی، پاسخ‌های نمونه سطح بالا و تحلیل هوشمند.",
@@ -71,8 +79,32 @@ const MODE_OPTIONS: ModeOption[] = [
       "دسترسی آنی به پاسخ‌های نمونه، ترجمه لغات و تحلیل ساختار",
       "امکان تلاش مجدد نامحدود برای تسلط کامل بر نقاط ضعف",
     ],
-    ctaText: "ورود به مود تمرینی و آموزشی",
-    isPrimaryVariant: false,
+    ctaText: "ورود به تمرین آزاد",
+    accentCard: "hover:border-emerald-500",
+    accentBadge: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+    accentTitle: "text-emerald-600 dark:text-emerald-400",
+    accentCheck: "text-emerald-600 dark:text-emerald-400",
+    accentBtn: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm",
+  },
+  {
+    id: "mock",
+    icon: "🎯",
+    badge: "آزمون کامل ۴ مهارته",
+    titleFa: "آزمون ماک",
+    titleEn: "Full Mock Exam",
+    description:
+      "تجربه کامل و پیوسته آزمون اصلی از ابتدا تا انتها (~۱۶۰ دقیقه) همراه با دستورالعمل رسمی، سوال دستگرمی و کارنامه جامع.",
+    features: [
+      "اجرای متوالی هر ۴ مهارت (Listening، Reading، Writing و Speaking)",
+      "شامل دستورالعمل‌های رسمی و سوالات دستگرمی پیش از هر مهارت",
+      "ذخیره خودکار محل توقف بدون ثبت نمره در صورت خروج پیش از پایان",
+    ],
+    ctaText: "ورود به آزمون ماک",
+    accentCard: "hover:border-rose-800",
+    accentBadge: "bg-rose-950/10 dark:bg-rose-950/70 text-rose-900 dark:text-rose-200 border-rose-300 dark:border-rose-800",
+    accentTitle: "text-rose-900 dark:text-rose-300",
+    accentCheck: "text-rose-800 dark:text-rose-300",
+    accentBtn: "bg-rose-900 hover:bg-rose-800 text-white shadow-sm",
   },
 ];
 
@@ -111,7 +143,22 @@ function ModeSelectInner() {
 
   const dataExamAttr = DATA_EXAM_MAP[examKey];
 
-  const selectMode = (mode: "simulator" | "practice") => {
+  const selectMode = (mode: "simulator" | "practice" | "mock") => {
+    if (mode === "mock") {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+      try {
+        localStorage.setItem("lang_practice_mode", "simulator");
+        localStorage.setItem("lang_exam_mode", "simulation");
+      } catch {}
+      if (examKey === "celpip") {
+        router.push("/practice/celpip/mocks");
+      } else {
+        router.push("/mock-exam");
+      }
+      return;
+    }
+
     setPracticeMode(mode);
     setExamMode(mode === "simulator" ? "simulation" : "practice");
     try {
@@ -123,7 +170,7 @@ function ModeSelectInner() {
     } catch {}
 
     const targetHub = EXAM_ROOT_HUBS[examKey] ?? "/dashboard";
-    router.push(targetHub);
+    router.push(`${targetHub}?mode=${mode}`);
   };
 
   return (
@@ -131,7 +178,7 @@ function ModeSelectInner() {
       data-exam={dataExamAttr}
       className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-10 bg-background text-foreground"
     >
-      <div className="w-full max-w-4xl mx-auto space-y-8">
+      <div className="w-full max-w-6xl mx-auto space-y-8">
         {/* 1. Top Breadcrumb & Active Exam Pill */}
         <div className="flex items-center justify-between gap-4">
           <Link
@@ -161,8 +208,8 @@ function ModeSelectInner() {
           </p>
         </header>
 
-        {/* 3. Symmetrical 2-Card Mode Selection Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* 3. Symmetrical 3-Card Mode Selection Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {MODE_OPTIONS.map((option) => (
             <div
               key={option.id}
@@ -175,15 +222,15 @@ function ModeSelectInner() {
                   selectMode(option.id);
                 }
               }}
-              className="ui-card group relative hover:border-primary hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6 p-6 sm:p-7"
+              className={`ui-card group relative ${option.accentCard} hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between gap-6 p-6`}
             >
               <div className="space-y-4">
                 {/* Icon & Badge */}
                 <div className="flex items-center justify-between gap-3">
-                  <span className="w-12 h-12 rounded-2xl bg-surface border border-primary/20 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+                  <span className={`w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform ${option.accentBadge}`}>
                     {option.icon}
                   </span>
-                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-surface text-primary border border-primary/20">
+                  <span className={`px-3 py-1 rounded-full text-xs font-bold border ${option.accentBadge}`}>
                     {option.badge}
                   </span>
                 </div>
@@ -193,7 +240,7 @@ function ModeSelectInner() {
                   <h2 className="text-lg sm:text-xl font-extrabold text-text-main">
                     {option.titleFa}
                   </h2>
-                  <p className="text-xs font-bold text-primary font-en mt-0.5">
+                  <p className={`text-xs font-bold font-en mt-0.5 ${option.accentTitle}`}>
                     {option.titleEn}
                   </p>
                   <p className="text-xs sm:text-sm text-text-muted mt-2.5 leading-relaxed">
@@ -205,7 +252,7 @@ function ModeSelectInner() {
                 <ul className="space-y-2.5 text-xs sm:text-sm text-text-main border-t border-card-border pt-4">
                   {option.features.map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="text-primary font-black shrink-0 mt-0.5">
+                      <span className={`font-black shrink-0 mt-0.5 ${option.accentCheck}`}>
                         ✓
                       </span>
                       <span>{feat}</span>
@@ -221,11 +268,7 @@ function ModeSelectInner() {
                   e.stopPropagation();
                   selectMode(option.id);
                 }}
-                className={`w-full h-12 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between cursor-pointer group/btn ${
-                  option.isPrimaryVariant
-                    ? "bg-primary text-white shadow-sm hover:opacity-95"
-                    : "bg-surface text-primary border-2 border-primary hover:bg-primary hover:text-white"
-                }`}
+                className={`w-full h-12 px-4 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center justify-between cursor-pointer group/btn ${option.accentBtn}`}
               >
                 <span>{option.ctaText}</span>
                 <span className="text-base transition-transform group-hover/btn:-translate-x-1">
