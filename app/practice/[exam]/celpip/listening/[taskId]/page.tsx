@@ -414,8 +414,8 @@ function CelpipListeningContent() {
                 dir="rtl"
                 className={`rounded-2xl border p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${
                     isSimulation
-                        ? "bg-rose-950/90 text-rose-100 border-rose-800 shadow-sm"
-                        : "bg-emerald-950/90 text-emerald-100 border-emerald-800 shadow-sm"
+                        ? "bg-rose-600 text-white border-rose-500 shadow-sm"
+                        : "bg-emerald-600 text-white border-emerald-500 shadow-sm"
                 }`}
             >
                     <div className="flex items-center gap-2.5 text-xs">

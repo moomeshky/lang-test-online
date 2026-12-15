@@ -404,7 +404,7 @@ function CelpipDashboardContent() {
             <div
                 className={`p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
                     isSimulation
-                        ? "bg-rose-950/90 text-rose-100 border-rose-800 shadow-sm"
+                        ? "bg-rose-50/90 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 border-rose-300 dark:border-rose-700 shadow-2xs"
                         : "bg-emerald-50/85 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800 text-slate-800 dark:text-emerald-100"
                 }`}
             >

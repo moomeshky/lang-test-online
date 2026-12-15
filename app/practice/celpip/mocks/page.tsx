@@ -243,86 +243,67 @@ function CelpipMocksHubContent() {
 
   return (
     <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 pb-20" dir="rtl">
-      {/* Header */}
-      <div className="p-5 rounded-2xl border border-rose-800/80 bg-gradient-to-l from-rose-950 via-rose-900 to-red-950 text-white shadow-md space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link
-              href={`/practice/celpip?mode=${modeParam}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-700/80 bg-rose-950/60 hover:bg-rose-800/70 text-xs font-bold text-rose-100 transition"
+      {/* Slim Mock Banner (Same compact height as Practice/Simulator banners) */}
+      <div className="p-3.5 rounded-2xl border border-rose-800/80 bg-gradient-to-l from-rose-950 via-rose-900 to-red-950 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span className="text-lg">🎯</span>
+          <div>
+            <h1 className="font-extrabold text-white">
+              آزمون‌های کامل ماک CELPIP (شماره ۱ تا ۲۸)
+            </h1>
+            <p className="text-[11px] text-rose-200/90 mt-0.5">
+              اجرای متوالی ۴ مهارت (~۱۶۰ دقیقه) همراه با دستورالعمل رسمی، سوال دستگرمی و ذخیره خودکار محل توقف
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 text-xs">
+          <span className="px-2.5 py-1 rounded-xl bg-rose-950/70 border border-rose-700/70 font-bold text-rose-100">
+            تکمیل‌شده: <span className="font-mono text-emerald-300">{completedCount}/{mocks.length || 28}</span>
+          </span>
+          {averageClb && (
+            <span className="px-2.5 py-1 rounded-xl bg-emerald-950/70 border border-emerald-700/70 font-bold text-emerald-200 inline-flex items-center gap-1">
+              <Award className="w-3.5 h-3.5" />
+              <span>CLB {averageClb}</span>
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Compact Filters & Search Row */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2 flex-wrap">
+          {(
+            [
+              { id: "all", label: `همه ۲۸ آزمون (${mocks.length || 28})` },
+              { id: "todo", label: `انجام‌نشده (${Math.max(0, (mocks.length || 28) - completedCount)})` },
+              { id: "completed", label: `تکمیل‌شده (${completedCount})` },
+            ] as const
+          ).map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setFilterTab(t.id)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                filterTab === t.id
+                  ? "bg-rose-900 text-white border-rose-900 shadow-2xs"
+                  : "bg-card text-text-muted hover:text-text-main border-card-border"
+              }`}
             >
-              <ArrowRight className="w-3.5 h-3.5" />
-              <span>بازگشت به هاب CELPIP</span>
-            </Link>
-            <div>
-              <h1 className="text-base sm:text-xl font-black text-white flex items-center gap-2">
-                <span>🎯 آزمون‌های کامل ماک CELPIP (آزمون ۱ تا ۲۸)</span>
-              </h1>
-              <p className="text-xs text-rose-200/90 mt-0.5">
-                شبیه‌سازی یکپارچه و پیوسته ۴ مهارت (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار آزمون رسمی با کارنامه کامل در پایان آزمون
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs">
-            <div className="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-700/70 font-bold text-rose-100">
-              کل آزمون‌ها: <span className="font-mono text-white">{mocks.length || 28}</span>
-            </div>
-            <div className="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-700/70 font-bold text-rose-100">
-              تکمیل‌شده: <span className="font-mono text-emerald-300">{completedCount}/{mocks.length || 28}</span>
-            </div>
-            {averageClb && (
-              <div className="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700/70 font-bold text-emerald-200 flex items-center gap-1">
-                <Award className="w-3.5 h-3.5" />
-                <span>میانگین CLB {averageClb}</span>
-              </div>
-            )}
-          </div>
+              {t.label}
+            </button>
+          ))}
         </div>
 
-        {/* Official Mock Exam Info Note (No Practice Mode in Full Mocks) */}
-        <div className="p-3 rounded-xl border border-rose-700/70 bg-rose-950/60 text-rose-100 flex items-center gap-2.5 text-xs">
-          <ShieldCheck className="w-5 h-5 text-rose-300 shrink-0" />
-          <p className="leading-relaxed">
-            آزمون‌های ماک فقط در قالب <strong>شبیه‌ساز رسمی متوالی (~۱۶۰ دقیقه)</strong> اجرا می‌شوند (همراه با دستورالعمل رسمی و سوال دستگرمی قبل از هر مهارت). در صورت خروج پیش از پایان، نمره‌ای ثبت نمی‌شود و محل توقف شما برای ادامه بعدی ذخیره می‌گردد.
-          </p>
-        </div>
-
-        {/* Filters */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            {(
-              [
-                { id: "all", label: `همه ۲۸ آزمون (${mocks.length || 28})` },
-                { id: "todo", label: `انجام‌نشده (${Math.max(0, (mocks.length || 28) - completedCount)})` },
-                { id: "completed", label: `تکمیل‌شده (${completedCount})` },
-              ] as const
-            ).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setFilterTab(t.id)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                  filterTab === t.id
-                    ? "bg-white text-rose-950 border-white shadow-2xs"
-                    : "bg-rose-950/50 text-rose-100 hover:bg-rose-800/70 border-rose-700/70"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative min-w-[220px]">
-            <Search className="w-4 h-4 text-rose-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جستجو (مثلاً 5 یا 18)..."
-              className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-rose-700/80 bg-rose-950/60 text-white placeholder:text-rose-200/70 focus:outline-none focus:ring-2 focus:ring-rose-400/40"
-            />
-          </div>
+        <div className="relative min-w-[220px]">
+          <Search className="w-4 h-4 text-text-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="جستجو (مثلاً 5 یا 18)..."
+            className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-card-border bg-card text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-rose-800/20"
+          />
         </div>
       </div>
 
