@@ -84,6 +84,8 @@ export default function CelpipFullMockRunner({
 
   // Full Mock Exams run STRICTLY in Official Exam Simulator mode (no Practice Mode)
   const isSimulation = true;
+  // Temporary Admin QA Navigation (Previous / Next / Jump across all mock steps for fast bug testing)
+  const ENABLE_ADMIN_QA_NAV = true;
   const modeParam: "simulator" = "simulator";
 
   useEffect(() => {
@@ -499,6 +501,13 @@ export default function CelpipFullMockRunner({
     }
   };
 
+  const handlePrevStep = () => {
+    stopActiveRecording();
+    if (stepIdx > 0) {
+      setStepIdx((i) => i - 1);
+    }
+  };
+
   const handleNextStep = () => {
     stopActiveRecording();
     if (stepIdx < steps.length - 1) {
@@ -630,6 +639,34 @@ export default function CelpipFullMockRunner({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {ENABLE_ADMIN_QA_NAV && (
+              <div className="inline-flex items-center gap-1 bg-amber-500/20 border border-amber-400/50 p-1 rounded-xl" dir="ltr">
+                <button
+                  type="button"
+                  disabled={stepIdx <= 0}
+                  onClick={handlePrevStep}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 disabled:opacity-40 text-white text-xs font-bold cursor-pointer disabled:cursor-not-allowed transition"
+                  title="بازگشت به مرحله قبل (بررسی مدیر)"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Previous</span>
+                </button>
+                <span className="px-2 text-[11px] font-mono font-bold text-amber-200">
+                  {stepIdx + 1}/{steps.length}
+                </span>
+                <button
+                  type="button"
+                  disabled={stepIdx >= steps.length - 1}
+                  onClick={handleNextStep}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 text-xs font-extrabold cursor-pointer disabled:cursor-not-allowed transition"
+                  title="رد کردن و رفتن به مرحله بعد (بررسی مدیر)"
+                >
+                  <span>Next</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
             {(currentStep.kind === "listening" ||
               currentStep.kind === "reading" ||
               currentStep.kind === "writing") && (
@@ -652,19 +689,31 @@ export default function CelpipFullMockRunner({
         <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5" dir="ltr">
             {activeModuleOrder.map((mod, mIdx) => {
-              const isCurrent = currentStep.kind === mod;
-              const firstStepOfMod = steps.findIndex((s) => s.kind === mod);
+              const isCurrent =
+                currentStep.kind === mod ||
+                (currentStep.kind === "skill_instructions" && currentStep.skill === mod) ||
+                (currentStep.kind === "practice_task" && currentStep.skill === mod) ||
+                (currentStep.kind === "mic_check" && mod === "speaking");
+              const firstStepOfMod = steps.findIndex(
+                (s) =>
+                  (s.kind === "skill_instructions" && s.skill === mod) || s.kind === mod
+              );
               const isPassed =
                 currentStep.kind === "report" ||
                 (firstStepOfMod !== -1 && stepIdx > firstStepOfMod && !isCurrent);
+
+              const canJump = ENABLE_ADMIN_QA_NAV || !isSimulation;
 
               return (
                 <button
                   key={mod}
                   type="button"
-                  disabled={isSimulation || firstStepOfMod === -1}
+                  disabled={!canJump || firstStepOfMod === -1}
                   onClick={() => {
-                    if (!isSimulation && firstStepOfMod !== -1) setStepIdx(firstStepOfMod);
+                    if (canJump && firstStepOfMod !== -1) {
+                      stopActiveRecording();
+                      setStepIdx(firstStepOfMod);
+                    }
                   }}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize border transition ${
                     isCurrent
@@ -672,7 +721,7 @@ export default function CelpipFullMockRunner({
                       : isPassed
                       ? "bg-white/20 text-white border-white/25"
                       : "bg-slate-900/50 text-white/75 border-white/15"
-                  } ${!isSimulation ? "cursor-pointer hover:bg-white/30" : "cursor-default"}`}
+                  } ${canJump ? "cursor-pointer hover:bg-white/30" : "cursor-default"}`}
                 >
                   {mIdx + 1}. {mod}
                 </button>
@@ -680,38 +729,46 @@ export default function CelpipFullMockRunner({
             })}
             <button
               type="button"
-              disabled={isSimulation}
+              disabled={!ENABLE_ADMIN_QA_NAV && isSimulation}
               onClick={() => {
-                if (!isSimulation) setStepIdx(steps.length - 1);
+                if (ENABLE_ADMIN_QA_NAV || !isSimulation) {
+                  stopActiveRecording();
+                  setStepIdx(steps.length - 1);
+                }
               }}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
                 currentStep.kind === "report"
                   ? "bg-amber-400 text-slate-950 border-amber-300"
                   : "bg-slate-900/50 text-white/75 border-white/15"
-              } ${!isSimulation ? "cursor-pointer hover:bg-white/30" : "cursor-default"}`}
+              } ${ENABLE_ADMIN_QA_NAV || !isSimulation ? "cursor-pointer hover:bg-white/30" : "cursor-default"}`}
             >
               5. Score Report
             </button>
           </div>
 
-          {!isSimulation && currentStep.kind !== "intro" && currentStep.kind !== "report" && (
+          {(ENABLE_ADMIN_QA_NAV || !isSimulation) && (
             <button
               type="button"
               onClick={() => setShowPracticeNavigator((p) => !p)}
-              className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-[11px] font-bold cursor-pointer"
             >
-              {showPracticeNavigator ? "بستن فهرست بخش‌ها ▲" : "پرش به بخش دلخواه ▼"}
+              {showPracticeNavigator ? "بستن فهرست مراحل ▲" : "پرش سریع مدیر (همه مراحل) ▼"}
             </button>
           )}
         </div>
 
-        {/* Practice Free-Jump Drawer */}
-        {!isSimulation && showPracticeNavigator && (
+        {/* Admin QA Free-Jump Drawer */}
+        {(ENABLE_ADMIN_QA_NAV || !isSimulation) && showPracticeNavigator && (
           <div className="mt-2.5 p-3 rounded-xl bg-slate-900/90 border border-white/15 flex flex-wrap gap-1.5" dir="ltr">
             {steps.map((s, idx) => {
-              if (s.kind === "intro") return null;
               const lbl =
-                s.kind === "listening"
+                s.kind === "intro"
+                  ? "Intro"
+                  : s.kind === "skill_instructions"
+                  ? `${s.skill.charAt(0).toUpperCase()}-Info`
+                  : s.kind === "practice_task"
+                  ? `${s.skill.charAt(0).toUpperCase()}-Prac`
+                  : s.kind === "listening"
                   ? `L${s.part.part_number}`
                   : s.kind === "reading"
                   ? `R${s.part.part_number}`
@@ -732,7 +789,7 @@ export default function CelpipFullMockRunner({
                   }}
                   className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer transition ${
                     idx === stepIdx
-                      ? "bg-emerald-500 text-white"
+                      ? "bg-amber-400 text-slate-950"
                       : "bg-slate-800 text-slate-300 hover:bg-slate-700"
                   }`}
                 >
