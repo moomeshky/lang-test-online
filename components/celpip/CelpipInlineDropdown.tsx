@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ChevronDown } from "lucide-react";
 
 export interface CelpipInlineDropdownProps {
   value: number | undefined;
@@ -59,28 +60,36 @@ export function CelpipInlineDropdown({
       : null;
 
   return (
-    <span className={`inline-flex flex-wrap items-center gap-1.5 align-baseline ${className}`} dir="ltr">
-      <select
-        disabled={disabled}
-        value={isAnswered ? String(value) : ""}
-        onChange={(e) => {
-          const v = e.target.value;
-          if (v !== "") onChange(parseInt(v, 10));
-        }}
-        aria-label="Drop-down answer selector"
-        className={`rounded-lg border transition outline-none cursor-pointer disabled:cursor-not-allowed ${
-          compact ? "px-2 py-1 text-xs min-w-[76px]" : "px-2.5 py-1.5 text-xs sm:text-sm max-w-full"
-        } ${selectStyle}`}
-      >
-        <option value="" disabled>
-          {defaultLabel}
-        </option>
-        {options.map((opt, idx) => (
-          <option key={idx} value={String(idx)}>
-            {compact ? opt : `${String.fromCharCode(65 + idx)}. ${opt}`}
+    <span className={`inline-flex flex-wrap items-center gap-1.5 align-middle ${className}`} dir="ltr">
+      <span className={`relative inline-flex items-center ${compact ? "" : "max-w-full"}`}>
+        <select
+          disabled={disabled}
+          value={isAnswered ? String(value) : ""}
+          onChange={(e) => {
+            const v = e.target.value;
+            if (v !== "") onChange(parseInt(v, 10));
+          }}
+          aria-label="Drop-down answer selector"
+          className={`appearance-none rounded-lg border-2 shadow-2xs transition outline-none cursor-pointer disabled:cursor-not-allowed ${
+            compact
+              ? "pl-2.5 pr-7 py-1 text-xs font-bold min-w-[82px]"
+              : "pl-3 pr-8 py-1.5 text-xs sm:text-sm min-w-[200px] max-w-full"
+          } ${selectStyle}`}
+        >
+          <option value="" disabled>
+            {defaultLabel}
           </option>
-        ))}
-      </select>
+          {options.map((opt, idx) => (
+            <option key={idx} value={String(idx)}>
+              {compact ? opt : `${String.fromCharCode(65 + idx)}. ${opt}`}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          className="pointer-events-none w-4 h-4 text-slate-500 dark:text-slate-400 absolute right-2 top-1/2 -translate-y-1/2"
+          aria-hidden="true"
+        />
+      </span>
 
       {isRevealed && correctLetter && !isCorrect && (
         <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold border border-emerald-300 dark:border-emerald-700">

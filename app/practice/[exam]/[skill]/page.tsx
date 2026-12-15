@@ -9,6 +9,7 @@ import ExamTaskBar from "@/components/practice/ExamTaskBar";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import { useQuestionAttemptHistory } from "@/hooks/useQuestionAttemptHistory";
 import { useQuestions } from "@/hooks/useQuestions";
+import { buildCelpipQuestionHref, resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import {
   EXAM_LABEL,
   SKILL_LABEL,
@@ -420,7 +421,11 @@ function HubInner() {
           <div className="flex items-center gap-2">
             {list.length > 0 && (
               <Link
-                href={`${basePath}/${encodeURIComponent(activeTask)}?mode=${practiceMode}`}
+                href={
+                  normExam === "celpip"
+                    ? `/practice/celpip/${skillParam}/${resolveCelpipTaskParam(activeTask, skillParam as any).taskNum}?mode=${practiceMode}`
+                    : `${basePath}/${encodeURIComponent(activeTask)}?mode=${practiceMode}`
+                }
                 aria-label="Launch Practice"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:opacity-90 text-white font-bold text-xs shadow-xs transition"
               >
@@ -467,7 +472,11 @@ function HubInner() {
                 <li key={q.id}>
                   <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 !p-4 flex flex-wrap items-center justify-between gap-3 hover:border-indigo-400 transition shadow-2xs">
                     <Link
-                      href={`${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`}
+                      href={
+                        normExam === "celpip"
+                          ? buildCelpipQuestionHref(skillParam as any, q.task_code || activeTask, q.id, practiceMode)
+                          : `${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`
+                      }
                       className="ltr-box flex items-center gap-3 min-w-0 flex-1 group"
                     >
                       <span className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-mono shrink-0">
@@ -541,7 +550,11 @@ function HubInner() {
 
                         return (
                           <Link
-                            href={`${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`}
+                            href={
+                              normExam === "celpip"
+                                ? buildCelpipQuestionHref(skillParam as any, q.task_code || activeTask, q.id, practiceMode)
+                                : `${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`
+                            }
                             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-xs transition ${
                               attemptsCount > 0
                                 ? "bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700"

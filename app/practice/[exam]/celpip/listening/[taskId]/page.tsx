@@ -10,6 +10,7 @@ import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
+import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { TtsButton } from "@/components/practice/shared";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
@@ -108,7 +109,9 @@ function CelpipListeningContent() {
     const { setPracticeMode, setExamMode, setActiveExam } = usePlatform();
 
     const rawTaskId = (params?.taskId as string) || "1";
-    const taskNum = rawTaskId.replace(/\D/g, "") || "1";
+    const resolvedRoute = resolveCelpipTaskParam(rawTaskId, "listening");
+    const taskNum = resolvedRoute.taskNum;
+    const targetQuestionId = searchParams.get("qid") || resolvedRoute.directQuestionId;
     const taskMeta = CELPIP_LISTENING_METAS[taskNum] || {
         title: `Listening Part ${taskNum}`,
         faTitle: `بخش ${taskNum} مهارت شنیداری`,
@@ -128,12 +131,14 @@ function CelpipListeningContent() {
             typeof window !== "undefined" ? window.location.search : searchParams.toString()
         );
         nextParams.set("mode", targetMode);
-        router.replace(`/practice/celpip/listening/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
+        router.replace(`/practice/celpip/listening/${taskNum}?${nextParams.toString()}`, { scroll: false });
     };
 
     const modeParamValue = isSimulation ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
-    const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
+    const [view, setView] = useState<"catalog" | "runner">(
+        initialQParam !== null || Boolean(targetQuestionId) ? "runner" : "catalog"
+    );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
@@ -171,12 +176,17 @@ function CelpipListeningContent() {
     useEffect(() => {
         let alive = true;
         setIsLoading(true);
-        loadQuestionsByTask("celpip", "listening", rawTaskId).then((items) => {
+        loadQuestionsByTask("celpip", "listening", resolvedRoute.canonicalTaskCode).then((items) => {
             if (alive) {
                 setQuestions(items);
                 setIsLoading(false);
                 if (items.length > 0) {
-                    const startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    let startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    if (targetQuestionId) {
+                        const found = items.findIndex((it) => it.id === targetQuestionId);
+                        if (found >= 0) startIdx = found;
+                        setView("runner");
+                    }
                     setCurrentIndex(startIdx);
                     resetQuestionState(items[startIdx]);
                 }
@@ -186,7 +196,7 @@ function CelpipListeningContent() {
             alive = false;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rawTaskId, initialQParam]);
+    }, [resolvedRoute.canonicalTaskCode, initialQParam, targetQuestionId]);
 
     useEffect(() => {
         if (view === "runner" && typeof window !== "undefined") {
@@ -261,7 +271,7 @@ function CelpipListeningContent() {
         resetQuestionState(questions[idx]);
         setView("runner");
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.pushState(null, "", `/practice/celpip/listening/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -269,7 +279,7 @@ function CelpipListeningContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", `${window.location.pathname}?mode=${modeParamValue}`);
+                window.history.pushState(null, "", `/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
@@ -280,7 +290,7 @@ function CelpipListeningContent() {
         setCurrentIndex(idx);
         resetQuestionState(questions[idx]);
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.replaceState(null, "", `/practice/celpip/listening/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -455,7 +465,7 @@ function CelpipListeningContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/listening/${rawTaskId}?mode=${modeParamValue}`}
+                    backToListHref={`/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -862,10 +872,10 @@ function CelpipListeningContent() {
                                                 )}
                                             </div>
                                         ) : hasInlineBlank ? (
-                                            <div className="text-sm font-semibold text-slate-900 dark:text-white leading-8 flex-1">
+                                            <div className="text-sm font-semibold text-slate-900 dark:text-white leading-9 flex-1">
                                                 <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
                                                     Q{globalIdx + 1}
-                                                </span>
+                                                </span>{" "}
                                                 {item.stem.split(/(_____)/).map((partStr, pIdx) =>
                                                     partStr === "_____" ? (
                                                         <CelpipInlineDropdown
@@ -876,7 +886,7 @@ function CelpipListeningContent() {
                                                             isRevealed={isItemRevealed}
                                                             correctIndex={item.correctIndex}
                                                             onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                            className="mx-1"
+                                                            className="mx-1.5"
                                                         />
                                                     ) : (
                                                         <React.Fragment key={pIdx}>{partStr}</React.Fragment>
@@ -887,7 +897,7 @@ function CelpipListeningContent() {
                                             <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
                                                 <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
                                                     Q{globalIdx + 1}
-                                                </span>
+                                                </span>{" "}
                                                 {item.stem}
                                             </h3>
                                         )}
@@ -1112,7 +1122,7 @@ function CelpipListeningContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/listening/${rawTaskId}?mode=${modeParamValue}`}
+                    backToListHref={`/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

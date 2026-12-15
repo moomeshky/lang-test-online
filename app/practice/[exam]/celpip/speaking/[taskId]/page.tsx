@@ -21,9 +21,9 @@ import { usePlatform } from "@/components/PlatformContext";
 import {
     loadQuestionsByTask,
     findTask,
-    canonicalTaskCode,
     type ExamQuestion,
 } from "@/lib/questionsRepo";
+import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 
 const CELPIP_SPEAKING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
@@ -277,12 +277,14 @@ function CelpipSpeakingContent() {
     const { setPracticeMode, setExamMode, setActiveExam } = usePlatform();
 
     const rawTaskId = (params?.taskId as string) || "1";
-    const taskNum = rawTaskId.replace(/\D/g, "") || "1";
-    const canonical = canonicalTaskCode(rawTaskId, "celpip", "speaking");
-    const taskDef = findTask(canonical) || findTask(rawTaskId);
+    const resolvedRoute = resolveCelpipTaskParam(rawTaskId, "speaking");
+    const taskNum = resolvedRoute.taskNum;
+    const targetQuestionId = searchParams.get("qid") || resolvedRoute.directQuestionId;
+    const canonical = resolvedRoute.canonicalTaskCode;
+    const taskDef = findTask(canonical) || findTask(taskNum);
     const taskMeta = CELPIP_SPEAKING_METAS[taskNum] || {
-        title: taskDef?.title || `Speaking Task ${rawTaskId}`,
-        faTitle: taskDef?.titleFa || `تسک گفتاری ${rawTaskId}`,
+        title: taskDef?.title || `Speaking Task ${taskNum}`,
+        faTitle: taskDef?.titleFa || `تسک گفتاری ${taskNum}`,
         duration: "30s prep • 90s rec",
         desc: taskDef?.desc || "Complete this CELPIP Speaking prompt following official test constraints.",
     };
@@ -298,12 +300,14 @@ function CelpipSpeakingContent() {
             typeof window !== "undefined" ? window.location.search : searchParams.toString()
         );
         nextParams.set("mode", targetMode);
-        router.replace(`/practice/celpip/speaking/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
+        router.replace(`/practice/celpip/speaking/${taskNum}?${nextParams.toString()}`, { scroll: false });
     };
 
     const modeParamValue = isSimulation ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
-    const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
+    const [view, setView] = useState<"catalog" | "runner">(
+        initialQParam !== null || Boolean(targetQuestionId) ? "runner" : "catalog"
+    );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
@@ -360,12 +364,17 @@ function CelpipSpeakingContent() {
     useEffect(() => {
         let alive = true;
         setIsLoading(true);
-        loadQuestionsByTask("celpip", "speaking", rawTaskId).then((items) => {
+        loadQuestionsByTask("celpip", "speaking", canonical).then((items) => {
             if (alive) {
                 setQuestions(items);
                 setIsLoading(false);
                 if (items.length > 0) {
-                    const startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    let startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    if (targetQuestionId) {
+                        const found = items.findIndex((it) => it.id === targetQuestionId);
+                        if (found >= 0) startIdx = found;
+                        setView("runner");
+                    }
                     setCurrentIndex(startIdx);
                     initTimersForQuestion(items[startIdx]);
                 }
@@ -375,7 +384,7 @@ function CelpipSpeakingContent() {
             alive = false;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rawTaskId, taskDef?.prep, taskDef?.duration, initialQParam]);
+    }, [canonical, taskDef?.prep, taskDef?.duration, initialQParam, targetQuestionId]);
 
     // Bug 2 Fix: Ensure page is at top on question mount or change
     useEffect(() => {
@@ -391,7 +400,7 @@ function CelpipSpeakingContent() {
         initTimersForQuestion(questions[idx]);
         setView("runner");
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.pushState(null, "", `/practice/celpip/speaking/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -400,7 +409,7 @@ function CelpipSpeakingContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", `${window.location.pathname}?mode=${modeParamValue}`);
+                window.history.pushState(null, "", `/practice/celpip/speaking/${taskNum}?mode=${modeParamValue}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
@@ -412,7 +421,7 @@ function CelpipSpeakingContent() {
         setCurrentIndex(idx);
         initTimersForQuestion(questions[idx]);
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.replaceState(null, "", `/practice/celpip/speaking/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 

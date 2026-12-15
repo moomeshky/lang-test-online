@@ -1856,13 +1856,15 @@ export function createMockQuestionForTask(
   const canonical = canonicalTaskCode(taskCode, examKey, skillKey) || taskCode;
   const task = findTask(canonical);
   const engine = task?.engine ?? engineForTask(canonical);
-  const title = task?.title || slugOrId || "Practice Question";
+  const safeSlugLabel =
+    slugOrId && !/crawler|_|^[a-f0-9-]{8,}$/i.test(slugOrId) ? slugOrId : null;
+  const title = task?.title || safeSlugLabel || `${EXAM_LABEL[examKey] || "Exam"} Practice Question`;
   const num = "#1";
   const qId = `mock-${examKey}-${canonical}-${Date.now()}`;
 
   let content: QuestionContent = {
-    prompt_text: `Practice prompt for ${title}. Respond accurately according to test guidelines.`,
-    fa_translation: `سوال تمرینی برای ${task?.fa || title}. بر اساس دستورالعمل رسمی آزمون پاسخ دهید.`,
+    prompt_text: `Complete this ${title} exercise according to the official test guidelines.`,
+    fa_translation: `تمرین ${task?.fa || title} — بر اساس دستورالعمل رسمی آزمون پاسخ دهید.`,
   };
 
   if (canonical === "ra" || canonical === "read_aloud") {
@@ -2002,6 +2004,22 @@ export async function loadQuestionsByTask(
         normTaskCode(q.task_code) === normTaskCode(taskCode))
   );
   if (filtered.length > 0) return filtered;
+
+  // If taskCode was actually a specific question ID (e.g. "crawler_l_4_s01_b"),
+  // resolve the question directly and load its real sibling task questions.
+  const directHit = await fetchSingleRemoteQuestion(taskCode);
+  if (directHit) {
+    const resolvedTask = directHit.task_code || canonicalCode;
+    const siblings = await loadAllQuestions(resolvedTask, { exam: normExam, skill });
+    const matchedSiblings = siblings.filter(
+      (q) =>
+        normTaskCode(q.exam_type) === normTaskCode(normExam) &&
+        normTaskCode(q.skill) === normTaskCode(skill) &&
+        normTaskCode(q.task_code) === normTaskCode(resolvedTask)
+    );
+    if (matchedSiblings.length > 0) return matchedSiblings;
+    return [directHit];
+  }
 
   const fallback = createMockQuestionForTask(
     (canonicalExamKey(exam) || "pte") as ExamKey,

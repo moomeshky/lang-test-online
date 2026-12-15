@@ -10,6 +10,7 @@ import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
+import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
 
 const CELPIP_READING_METAS: Record<
@@ -91,7 +92,9 @@ function CelpipReadingContent() {
     const { setPracticeMode, setExamMode, setActiveExam } = usePlatform();
 
     const rawTaskId = (params?.taskId as string) || "1";
-    const taskNum = rawTaskId.replace(/\D/g, "") || "1";
+    const resolvedRoute = resolveCelpipTaskParam(rawTaskId, "reading");
+    const taskNum = resolvedRoute.taskNum;
+    const targetQuestionId = searchParams.get("qid") || resolvedRoute.directQuestionId;
     const taskMeta = CELPIP_READING_METAS[taskNum] || {
         title: `Reading Part ${taskNum}`,
         faTitle: `بخش ${taskNum} درک مطلب`,
@@ -111,12 +114,14 @@ function CelpipReadingContent() {
             typeof window !== "undefined" ? window.location.search : searchParams.toString()
         );
         nextParams.set("mode", targetMode);
-        router.replace(`/practice/celpip/reading/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
+        router.replace(`/practice/celpip/reading/${taskNum}?${nextParams.toString()}`, { scroll: false });
     };
 
     const modeParamValue = isSimulation ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
-    const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
+    const [view, setView] = useState<"catalog" | "runner">(
+        initialQParam !== null || Boolean(targetQuestionId) ? "runner" : "catalog"
+    );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
@@ -141,12 +146,17 @@ function CelpipReadingContent() {
     useEffect(() => {
         let alive = true;
         setIsLoading(true);
-        loadQuestionsByTask("celpip", "reading", rawTaskId).then((items) => {
+        loadQuestionsByTask("celpip", "reading", resolvedRoute.canonicalTaskCode).then((items) => {
             if (alive) {
                 setQuestions(items);
                 setIsLoading(false);
                 if (items.length > 0) {
-                    const startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    let startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    if (targetQuestionId) {
+                        const found = items.findIndex((it) => it.id === targetQuestionId);
+                        if (found >= 0) startIdx = found;
+                        setView("runner");
+                    }
                     setCurrentIndex(startIdx);
                     resetQuestionState(items[startIdx]);
                 }
@@ -156,7 +166,7 @@ function CelpipReadingContent() {
             alive = false;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [rawTaskId, initialQParam]);
+    }, [resolvedRoute.canonicalTaskCode, initialQParam, targetQuestionId]);
 
     useEffect(() => {
         if (view === "runner" && typeof window !== "undefined") {
@@ -244,7 +254,7 @@ function CelpipReadingContent() {
         resetQuestionState(questions[idx]);
         setView("runner");
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.pushState(null, "", `/practice/celpip/reading/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -252,7 +262,7 @@ function CelpipReadingContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", `${window.location.pathname}?mode=${modeParamValue}`);
+                window.history.pushState(null, "", `/practice/celpip/reading/${taskNum}?mode=${modeParamValue}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
@@ -263,7 +273,7 @@ function CelpipReadingContent() {
         setCurrentIndex(idx);
         resetQuestionState(questions[idx]);
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.replaceState(null, "", `/practice/celpip/reading/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -384,7 +394,7 @@ function CelpipReadingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/reading/${rawTaskId}?mode=${modeParamValue}`}
+                    backToListHref={`/practice/celpip/reading/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -584,7 +594,7 @@ function CelpipReadingContent() {
                                         <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
                                             <span className="inline-block px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
                                                 Q{item.number}
-                                            </span>
+                                            </span>{" "}
                                             {item.stem}
                                         </h3>
                                         {isPart3 && (
@@ -701,7 +711,7 @@ function CelpipReadingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/reading/${rawTaskId}?mode=${modeParamValue}`}
+                    backToListHref={`/practice/celpip/reading/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

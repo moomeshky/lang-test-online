@@ -20,9 +20,9 @@ import { resolveCelpipEmailTone } from "@/lib/celpipTopicCategories";
 import {
     loadQuestionsByTask,
     findTask,
-    canonicalTaskCode,
     type ExamQuestion,
 } from "@/lib/questionsRepo";
+import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 
 const CELPIP_WRITING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
@@ -47,9 +47,11 @@ function CelpipWritingContent() {
     const { setPracticeMode, setExamMode, setActiveExam } = usePlatform();
 
     const rawTaskId = (params?.taskId as string) || "1";
-    const canonical = canonicalTaskCode(rawTaskId, "celpip", "writing");
-    const taskDef = findTask(canonical) || findTask(rawTaskId);
-    const taskNum = rawTaskId.replace(/\D/g, "") || "1";
+    const resolvedRoute = resolveCelpipTaskParam(rawTaskId, "writing");
+    const taskNum = resolvedRoute.taskNum;
+    const targetQuestionId = searchParams.get("qid") || resolvedRoute.directQuestionId;
+    const canonical = resolvedRoute.canonicalTaskCode;
+    const taskDef = findTask(canonical) || findTask(taskNum);
     const isSurvey = canonical === "celpip_w2" || taskNum === "2";
     const taskMeta = CELPIP_WRITING_METAS[taskNum] || {
         title: isSurvey ? "Responding to Survey Questions" : "Writing an Email",
@@ -69,12 +71,14 @@ function CelpipWritingContent() {
             typeof window !== "undefined" ? window.location.search : searchParams.toString()
         );
         nextParams.set("mode", targetMode);
-        router.replace(`/practice/celpip/writing/${rawTaskId}?${nextParams.toString()}`, { scroll: false });
+        router.replace(`/practice/celpip/writing/${taskNum}?${nextParams.toString()}`, { scroll: false });
     };
 
     const modeParamValue = isSimulation ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
-    const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
+    const [view, setView] = useState<"catalog" | "runner">(
+        initialQParam !== null || Boolean(targetQuestionId) ? "runner" : "catalog"
+    );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
@@ -88,7 +92,7 @@ function CelpipWritingContent() {
     const [showQuotaModal, setShowQuotaModal] = useState(false);
 
     const { quota, isLoading: quotaLoading, isExceeded, refreshQuota } = useAIQuota();
-    const spec = getWritingSpec("celpip", rawTaskId);
+    const spec = getWritingSpec("celpip", taskNum);
     const [timerResetKey, setTimerResetKey] = useState(0);
 
     const resetEvaluationState = () => {
@@ -100,12 +104,17 @@ function CelpipWritingContent() {
     useEffect(() => {
         let alive = true;
         setIsLoading(true);
-        loadQuestionsByTask("celpip", "writing", rawTaskId).then((items) => {
+        loadQuestionsByTask("celpip", "writing", canonical).then((items) => {
             if (alive) {
                 setQuestions(items);
                 setIsLoading(false);
                 if (items.length > 0) {
-                    const startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    let startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    if (targetQuestionId) {
+                        const found = items.findIndex((it) => it.id === targetQuestionId);
+                        if (found >= 0) startIdx = found;
+                        setView("runner");
+                    }
                     setCurrentIndex(startIdx);
                 }
             }
@@ -113,7 +122,7 @@ function CelpipWritingContent() {
         return () => {
             alive = false;
         };
-    }, [rawTaskId, initialQParam]);
+    }, [canonical, initialQParam, targetQuestionId]);
 
     // Scroll window to top on runner mount or switch
     useEffect(() => {
@@ -130,7 +139,7 @@ function CelpipWritingContent() {
         setSelectedOption("A");
         setView("runner");
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.pushState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
@@ -139,7 +148,7 @@ function CelpipWritingContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", `${window.location.pathname}?mode=${modeParamValue}`);
+                window.history.pushState(null, "", `/practice/celpip/writing/${taskNum}?mode=${modeParamValue}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
@@ -152,7 +161,7 @@ function CelpipWritingContent() {
         setText("");
         setSelectedOption("A");
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeParamValue}`);
+            window.history.replaceState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
     };
 
