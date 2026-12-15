@@ -425,32 +425,32 @@ function CelpipDashboardContent() {
                 </div>
             </div>
 
-            {/* Full-Length 28 CELPIP Mock Exams Banner */}
+            {/* Full-Length 28 CELPIP Mock Exams Banner (Deep Crimson Exam Theme) */}
             <div
                 dir="rtl"
-                className="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-800/80 bg-gradient-to-l from-indigo-50 via-blue-50/70 to-white dark:from-indigo-950/60 dark:via-slate-900 dark:to-slate-900 flex flex-wrap items-center justify-between gap-3 shadow-2xs"
+                className="p-4 rounded-2xl border border-rose-800/80 bg-gradient-to-l from-rose-950 via-rose-900 to-red-950 text-white flex flex-wrap items-center justify-between gap-3 shadow-md"
             >
                 <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs text-lg">
+                    <div className="w-10 h-10 rounded-xl bg-rose-800/90 border border-rose-600/60 text-white flex items-center justify-center shrink-0 shadow-xs text-lg">
                         🎯
                     </div>
                     <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                            <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                                بخش آزمون‌های کامل ماک CELPIP (۲۸ آزمون — شماره ۱ تا ۲۸)
+                            <h2 className="text-sm sm:text-base font-black text-white">
+                                بخش آزمون‌های کامل ماک CELPIP (آزمون ۱ تا ۲۸)
                             </h2>
-                            <span className="px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-800/90 text-rose-100 border border-rose-600/50 text-[10px] font-bold">
                                 Full-Length 4-Skill Mock
                             </span>
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                            اجرای پیوسته و یکپارچه هر آزمون ماک (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار منبع رسمی
+                        <p className="text-xs text-rose-200/90 mt-0.5">
+                            اجرای پیوسته و یکپارچه هر آزمون ماک (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار آزمون رسمی
                         </p>
                     </div>
                 </div>
                 <Link
                     href={`/practice/celpip/mocks?mode=${platformMode}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition shrink-0"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-950 text-xs font-extrabold shadow-xs transition shrink-0"
                 >
                     <span>ورود به ۲۸ آزمون ماک</span>
                     <ChevronRight className="w-4 h-4 rtl:rotate-180" />
@@ -468,56 +468,28 @@ function CelpipDashboardContent() {
                             key={skill.id}
                             type="button"
                             onClick={() => handleSkillChange(skill.id)}
-                            className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-2.5 sm:py-3 px-3 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer touch-manipulation ${
+                            className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-3 px-3 min-h-[48px] rounded-xl transition-all cursor-pointer touch-manipulation ${
                                 isActive
                                     ? "bg-[var(--theme-primary)] text-white shadow-md scale-[1.01]"
                                     : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--theme-surface)]"
                             }`}
                         >
                             <div className="flex items-center gap-1.5">
-                                <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-white" : "text-[var(--text-muted)]"}`} />
-                                <span className="truncate">{skill.title}</span>
+                                <Icon className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${isActive ? "text-white" : "text-[var(--text-muted)]"}`} />
+                                <span className="font-en font-black text-base sm:text-lg tracking-tight truncate">
+                                    {skill.title}
+                                </span>
                             </div>
-                            <span className="text-[11px] font-normal opacity-85 hidden sm:inline" dir="rtl">
+                            <span className="text-xs font-semibold opacity-90 hidden sm:inline" dir="rtl">
                                 ({skill.faTitle})
-                            </span>
-                            <span
-                                className={`text-[10px] font-mono font-normal px-1.5 py-0.5 rounded-md hidden lg:inline-block ${
-                                    isActive
-                                        ? "bg-white/20 text-white"
-                                        : "bg-[var(--card-border)]/50 text-[var(--text-muted)]"
-                                }`}
-                            >
-                                {skill.durationBadge}
                             </span>
                         </button>
                     );
                 })}
             </div>
 
-            {/* Section Summary Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs uppercase font-bold tracking-wider text-slate-400">
-                        Active Skill:
-                    </span>
-                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                        CELPIP {currentSection.title} Module
-                    </span>
-                    <span className="text-xs font-semibold text-blue-600 dark:text-blue-400" dir="rtl">
-                        ({currentSection.faTitle})
-                    </span>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-                        {currentSection.totalTasks} • {currentSection.durationBadge}
-                    </span>
-                </div>
-                <span className="text-xs text-slate-500 dark:text-slate-400" dir="rtl">
-                    یک تسک را انتخاب کنید تا وارد محیط آزمون شوید
-                </span>
-            </div>
-
-            {/* 2. Consistent Uniform Task Grid */}
-            <AutoGrid minItemWidth="280px" gap="3">
+            {/* 2. Clean & Compact Task Grid (English & Persian Titles Only) */}
+            <AutoGrid minItemWidth="260px" gap="3">
                 {currentSection.tasks.map((task) => {
                     const canonical = canonicalTaskCode(task.id, "celpip", currentSection.id);
                     const liveCount = liveCounts ? (liveCounts[normTaskCode(canonical)] ?? 0) : 0;
@@ -526,69 +498,39 @@ function CelpipDashboardContent() {
                             ? liveCount
                             : getQuestionCountForTask("celpip", currentSection.id, task.id);
                     return (
-                    <div
+                    <Link
                         key={task.id}
-                        className="ui-card !p-4 min-h-[160px] flex flex-col justify-between hover:border-[var(--theme-accent)] transition-all duration-200"
+                        href={`${task.href}?mode=${platformMode}`}
+                        className="group ui-card !p-4 flex flex-col justify-between gap-3 hover:border-[var(--theme-accent)] hover:shadow-md transition-all duration-200"
                     >
-                        <div>
-                            {/* Card Top: Badges and Duration */}
-                            <div className="flex items-center justify-between gap-2 mb-2">
-                                <span
-                                    className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded flex items-center gap-1.5 bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20"
-                                >
-                                    <span>{task.badge}</span>
-                                    <span className="opacity-70 font-normal" dir="rtl">({task.faBadge})</span>
+                        <div className="space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20 font-en">
+                                    {task.badge}
                                 </span>
-                                <div className="flex items-center gap-2">
-                                    <span
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--theme-primary)] font-bold text-[11px] border border-[var(--theme-accent)]/20"
-                                        dir="rtl"
-                                    >
-                                        <span className="font-mono text-xs">{questionCount}</span> تمرین
-                                    </span>
-                                    <div className="flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)]">
-                                        <Clock className="w-3 h-3 text-[var(--text-muted)]" />
-                                        <span>{task.duration}</span>
-                                    </div>
-                                </div>
+                                <span
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--theme-surface)] text-[var(--theme-primary)] font-bold text-[11px] border border-[var(--theme-accent)]/20"
+                                    dir="rtl"
+                                >
+                                    <span className="font-mono">{questionCount}</span> تمرین
+                                </span>
                             </div>
 
-                            {/* Card Title & Persian Subtitle */}
-                            <h3 className="text-sm font-bold text-[var(--text-main)] leading-snug mb-0.5">
+                            <h3 className="text-base font-extrabold text-[var(--text-main)] font-en leading-snug group-hover:text-[var(--theme-primary)] transition-colors" dir="ltr">
                                 {task.title}
                             </h3>
-                            <div className="text-xs font-semibold text-[var(--theme-primary)] mb-2 leading-relaxed" dir="rtl">
+                            <div className="text-xs sm:text-sm font-semibold text-[var(--text-muted)] leading-snug" dir="rtl">
                                 {task.faTitle}
                             </div>
-
-                            {/* Card Descriptions (English official context + Persian practical guide) */}
-                            <p className="text-xs text-[var(--text-muted)] line-clamp-2 leading-relaxed mb-1">
-                                {task.description}
-                            </p>
-                            <p className="text-[11px] text-[var(--text-muted)] opacity-85 line-clamp-2 leading-relaxed" dir="rtl">
-                                {task.faDesc}
-                            </p>
                         </div>
 
-                        {/* Card Bottom: Question Counter Badge & Action Link */}
-                        <div className="pt-3 mt-3 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
-                            <span
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--theme-surface)] text-[var(--theme-primary)] font-medium text-[11px] border border-[var(--theme-accent)]/20 shadow-2xs"
-                                dir="rtl"
-                            >
-                                <span className="font-mono font-bold">{questionCount}</span> تمرین در دسترس
+                        <div className="pt-2.5 border-t border-[var(--card-border)] flex items-center justify-end">
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--theme-primary)] group-hover:gap-1.5 transition-all" dir="rtl">
+                                <span>مشاهده تمرین‌ها</span>
+                                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                             </span>
-                            <Link
-                                href={`${task.href}?mode=${platformMode}`}
-                                aria-label="Launch Practice"
-                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[44px] text-xs font-bold transition rounded-xl touch-manipulation bg-[var(--theme-primary)] hover:opacity-90 text-white shadow-xs"
-                            >
-                                <span>Launch Practice</span>
-                                <span className="opacity-90 font-normal" dir="rtl">(مشاهده تمرین‌ها)</span>
-                                <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
-                            </Link>
                         </div>
-                    </div>
+                    </Link>
                 );})}
             </AutoGrid>
         </div>

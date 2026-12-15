@@ -131,7 +131,7 @@ export default function McqEngine({
   const hasSource = Boolean(c.passage_text || c.document_2 || c.audio_script || imageUrl);
 
   return (
-    <div className={`grid grid-cols-1 ${hasSource ? "lg:grid-cols-2" : ""} gap-5 items-start`}>
+    <div dir="ltr" className={`grid grid-cols-1 ${hasSource ? "lg:grid-cols-2" : ""} gap-5 items-start`}>
       {hasSource && (
         <div className={`${CARD} ltr-box space-y-4 lg:sticky lg:top-20 max-h-[75vh] overflow-y-auto`}>
           {imageUrl && (

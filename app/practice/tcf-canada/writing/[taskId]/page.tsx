@@ -483,7 +483,7 @@ function TcfWritingContent() {
             </div>
 
             {/* Layout principal: Sujet à gauche, Éditeur à droite */}
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-5 min-h-[75dvh]">
+            <div dir="ltr" className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-5 min-h-[75dvh]">
                 {/* Colonne Gauche: Sujet et Consignes officielles */}
                 <div className="ui-card p-5 rounded-2xl flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
                     <div className="space-y-4">

@@ -135,12 +135,12 @@ function CelpipMocksHubContent() {
     return (
       <div
         key={mock.slug}
-        className="p-4 rounded-2xl ui-card border border-card-border hover:border-[var(--theme-accent)] transition flex flex-col justify-between gap-3 shadow-2xs"
+        className="p-4 rounded-2xl ui-card border border-rose-200/80 dark:border-rose-900/70 hover:border-rose-700 dark:hover:border-rose-600 transition flex flex-col justify-between gap-3 shadow-2xs"
       >
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2" dir="rtl">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-xl bg-[var(--theme-primary)] text-white text-xs font-black font-en flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-xl bg-rose-900 text-white text-xs font-black font-en flex items-center justify-center shrink-0 shadow-2xs">
                 #{mock.displayNumber}
               </span>
               <div>
@@ -223,7 +223,7 @@ function CelpipMocksHubContent() {
 
           <Link
             href={startHref}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>{attempt ? "اجرای مجدد ماک" : "شروع آزمون کامل ماک"}</span>
@@ -236,35 +236,35 @@ function CelpipMocksHubContent() {
   return (
     <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 pb-20" dir="rtl">
       {/* Header */}
-      <div className="p-5 rounded-2xl ui-card border border-card-border shadow-xs space-y-4">
+      <div className="p-5 rounded-2xl border border-rose-800/80 bg-gradient-to-l from-rose-950 via-rose-900 to-red-950 text-white shadow-md space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href={`/practice/celpip?mode=${modeParam}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-card-border bg-surface hover:bg-surface/80 text-xs font-bold text-text-main transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-700/80 bg-rose-950/60 hover:bg-rose-800/70 text-xs font-bold text-rose-100 transition"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               <span>بازگشت به هاب CELPIP</span>
             </Link>
             <div>
-              <h1 className="text-base sm:text-xl font-black text-text-main flex items-center gap-2">
+              <h1 className="text-base sm:text-xl font-black text-white flex items-center gap-2">
                 <span>🎯 آزمون‌های کامل ماک CELPIP (آزمون ۱ تا ۲۸)</span>
               </h1>
-              <p className="text-xs text-text-muted mt-0.5">
-                شبیه‌سازی یکپارچه و پیوسته ۴ مهارت (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار منبع CELPIP Golden با کارنامه کامل در پایان آزمون
+              <p className="text-xs text-rose-200/90 mt-0.5">
+                شبیه‌سازی یکپارچه و پیوسته ۴ مهارت (Listening → Reading → Writing → Speaking) عیناً مطابق ساختار آزمون رسمی با کارنامه کامل در پایان آزمون
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-xs">
-            <div className="px-3 py-1.5 rounded-xl bg-surface border border-card-border font-bold text-text-main">
-              کل آزمون‌ها: <span className="font-mono text-[var(--theme-primary)]">{mocks.length || 28}</span>
+            <div className="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-700/70 font-bold text-rose-100">
+              کل آزمون‌ها: <span className="font-mono text-white">{mocks.length || 28}</span>
             </div>
-            <div className="px-3 py-1.5 rounded-xl bg-surface border border-card-border font-bold text-text-main">
-              تکمیل‌شده: <span className="font-mono text-emerald-600">{completedCount}/{mocks.length || 28}</span>
+            <div className="px-3 py-1.5 rounded-xl bg-rose-950/70 border border-rose-700/70 font-bold text-rose-100">
+              تکمیل‌شده: <span className="font-mono text-emerald-300">{completedCount}/{mocks.length || 28}</span>
             </div>
             {averageClb && (
-              <div className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1">
+              <div className="px-3 py-1.5 rounded-xl bg-emerald-950/70 border border-emerald-700/70 font-bold text-emerald-200 flex items-center gap-1">
                 <Award className="w-3.5 h-3.5" />
                 <span>میانگین CLB {averageClb}</span>
               </div>
@@ -313,8 +313,8 @@ function CelpipMocksHubContent() {
                 onClick={() => setFilterTab(t.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                   filterTab === t.id
-                    ? "bg-[var(--theme-primary)] text-white border-[var(--theme-primary)] shadow-2xs"
-                    : "bg-surface text-text-muted hover:text-text-main border-card-border"
+                    ? "bg-white text-rose-950 border-white shadow-2xs"
+                    : "bg-rose-950/50 text-rose-100 hover:bg-rose-800/70 border-rose-700/70"
                 }`}
               >
                 {t.label}
@@ -323,13 +323,13 @@ function CelpipMocksHubContent() {
           </div>
 
           <div className="relative min-w-[220px]">
-            <Search className="w-4 h-4 text-text-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-rose-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="جستجو (مثلاً 5 یا 18)..."
-              className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-card-border bg-surface text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20"
+              className="w-full pr-9 pl-3 py-2 text-xs rounded-xl border border-rose-700/80 bg-rose-950/60 text-white placeholder:text-rose-200/70 focus:outline-none focus:ring-2 focus:ring-rose-400/40"
             />
           </div>
         </div>

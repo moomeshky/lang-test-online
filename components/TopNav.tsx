@@ -543,7 +543,7 @@ export default function TopNav() {
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs">{meta.icon}</span>
-                    <span className="font-en font-bold text-xs whitespace-nowrap">
+                    <span className="font-en font-black text-[13px] sm:text-sm tracking-tight whitespace-nowrap">
                       {meta.title}
                     </span>
                   </div>
@@ -562,22 +562,22 @@ export default function TopNav() {
                 href="/practice/celpip/mocks"
                 className={`group px-3 py-1.5 rounded-xl transition cursor-pointer text-start flex flex-col justify-center shrink-0 border ${
                   pathname.startsWith("/practice/celpip/mocks")
-                    ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-                    : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border-indigo-200 dark:border-indigo-800"
+                    ? "bg-rose-900 text-white border-rose-800 shadow-xs"
+                    : "bg-rose-950/10 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 hover:bg-rose-900/15 dark:hover:bg-rose-900/70 border-rose-300 dark:border-rose-800"
                 }`}
                 title="۲۸ آزمون کامل ماک CELPIP (شماره ۱ تا ۲۸)"
               >
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs">🎯</span>
-                  <span className="font-en font-bold text-xs whitespace-nowrap">
+                  <span className="font-en font-black text-[13px] tracking-tight whitespace-nowrap">
                     Full Mocks (28)
                   </span>
                 </div>
                 <span
                   className={`text-[10px] leading-tight hidden xl:block ${
                     pathname.startsWith("/practice/celpip/mocks")
-                      ? "text-white/85"
-                      : "text-indigo-600/80 dark:text-indigo-300/80"
+                      ? "text-rose-100"
+                      : "text-rose-800/80 dark:text-rose-300/85"
                   }`}
                 >
                   آزمون ماک کامل
@@ -865,8 +865,8 @@ export default function TopNav() {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`col-span-2 p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
                   pathname.startsWith("/practice/celpip/mocks")
-                    ? "bg-indigo-600 text-white border-indigo-600"
-                    : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800"
+                    ? "bg-rose-900 text-white border-rose-800"
+                    : "bg-rose-950/10 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border-rose-300 dark:border-rose-800"
                 }`}
               >
                 <div className="flex items-center gap-2">
