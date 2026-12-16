@@ -187,6 +187,7 @@ export default function CelpipFullMockRunner({
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const recordedChunksRef = useRef<Blob[]>([]);
   const recordStartTsRef = useRef<number>(0);
+  const instructionAudioRef = useRef<HTMLAudioElement | null>(null);
 
   // Module step countdown timer (Listening, Reading, Writing)
   const [stepTimerLeft, setStepTimerLeft] = useState<number>(0);
@@ -194,6 +195,7 @@ export default function CelpipFullMockRunner({
   const [isTimerPaused, setIsTimerPaused] = useState<boolean>(false);
   const [showPracticeNavigator, setShowPracticeNavigator] = useState<boolean>(false);
   const [savedReportSlug, setSavedReportSlug] = useState<string | null>(null);
+  const [showUnansweredModal, setShowUnansweredModal] = useState<boolean>(false);
 
   const stopActiveRecording = (sectionKey?: string) => {
     const rec = mediaRecorderRef.current;
@@ -611,8 +613,14 @@ export default function CelpipFullMockRunner({
     }
   };
 
-  const handleNextStep = () => {
+  const proceedNextStep = () => {
     stopActiveRecording();
+    setShowUnansweredModal(false);
+    if (currentStep.kind === "speaking" && speakingPhase === "select") {
+      setSpeakingPhase("prep");
+      setSpeakingSecondsLeft(currentStep.task.prep_seconds || 60);
+      return;
+    }
     if (currentStep.kind === "listening") {
       const part = currentStep.part;
       const segments = part.audio_segments || [];
@@ -657,6 +665,48 @@ export default function CelpipFullMockRunner({
     if (stepIdx < steps.length - 1) {
       setStepIdx((i) => i + 1);
     }
+  };
+
+  const hasUnansweredOnCurrentScreen = (): boolean => {
+    if (currentStep.kind === "listening") {
+      const part = currentStep.part;
+      const segments = part.audio_segments || [];
+      const hasMultiSeg = segments.length > 1;
+      const activeSegIdx = listeningSegByPart[part.section] ?? 0;
+      const currentSeg = hasMultiSeg ? segments[activeSegIdx] || segments[0] : segments[0];
+      const activeAudioUrl = (hasMultiSeg ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
+      const hasMedia = Boolean(part.video_url || activeAudioUrl);
+      const segDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+      if (!segDone) return false;
+      const partAns = listeningAnswers[part.section] || {};
+      const segItems = part.items.filter((it) =>
+        hasMultiSeg ? (it.segment_index ?? 0) === activeSegIdx : true
+      );
+      if (part.part_number <= 3) {
+        const qPos = Math.min(listeningSimQPos[part.section] ?? 0, Math.max(0, segItems.length - 1));
+        const activeIt = segItems[qPos];
+        return Boolean(activeIt && partAns[activeIt.id] === undefined);
+      }
+      return segItems.some((it) => partAns[it.id] === undefined);
+    }
+    if (currentStep.kind === "reading") {
+      const part = currentStep.part;
+      const ans = readingAnswers[part.section] || {};
+      return part.items.some((it) => ans[it.id] === undefined);
+    }
+    if (currentStep.kind === "writing") {
+      const val = (writingTexts[currentStep.task.section] || "").trim();
+      return val.length === 0;
+    }
+    return false;
+  };
+
+  const handleNextStep = () => {
+    if (hasUnansweredOnCurrentScreen()) {
+      setShowUnansweredModal(true);
+      return;
+    }
+    proceedNextStep();
   };
 
   const optionLetters = ["A", "B", "C", "D", "E"];
@@ -728,6 +778,81 @@ export default function CelpipFullMockRunner({
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentStep, isSimulation, listeningSegByPart, listeningSimSegDone, listeningSimQPos, listeningSimQTimer]);
+
+  // Auto-narrate official Listening Part Instructions aloud (matching real CELPIP exam)
+  useEffect(() => {
+    const stopNarration = () => {
+      if (instructionAudioRef.current) {
+        try {
+          instructionAudioRef.current.pause();
+          instructionAudioRef.current.currentTime = 0;
+        } catch {}
+        instructionAudioRef.current = null;
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
+    };
+
+    stopNarration();
+
+    if (currentStep.kind !== "part_instructions" || currentStep.skill !== "listening") {
+      return stopNarration;
+    }
+
+    const info = CELPIP_LISTENING_PART_INSTRUCTIONS[currentStep.partNumber];
+    if (!info) return stopNarration;
+
+    const narrationText = `${info.titleEn}. Instructions. ${info.bodyEn.join(" ")}`;
+    let cancelled = false;
+
+    const speakFallback = () => {
+      if (cancelled || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      try {
+        const utter = new SpeechSynthesisUtterance(narrationText);
+        utter.lang = "en-CA";
+        utter.rate = 0.96;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    };
+
+    (async () => {
+      try {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            text: narrationText,
+            lang: "en-CA",
+            voice: "en-CA-ClaraNeural",
+          }),
+        });
+        if (!res.ok || cancelled) {
+          if (!cancelled) speakFallback();
+          return;
+        }
+        const blob = await res.blob();
+        if (cancelled) return;
+        const url = URL.createObjectURL(blob);
+        const audio = new Audio(url);
+        instructionAudioRef.current = audio;
+        audio.onended = () => URL.revokeObjectURL(url);
+        await audio.play().catch(() => {
+          URL.revokeObjectURL(url);
+          speakFallback();
+        });
+      } catch {
+        if (!cancelled) speakFallback();
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      stopNarration();
+    };
+  }, [currentStep]);
 
   const moduleProgressLabel = () => {
     if (currentStep.kind === "intro") return "معرفی و دستورالعمل کل آزمون";
@@ -984,206 +1109,136 @@ export default function CelpipFullMockRunner({
         </div>
       )}
 
-      {/* ================= STEP: OFFICIAL SKILL INSTRUCTIONS ================= */}
+      {/* ================= STEP: OFFICIAL SKILL INSTRUCTIONS (EXACT BENCHPREP WHITE UI) ================= */}
       {currentStep.kind === "skill_instructions" && (() => {
         const info = CELPIP_OFFICIAL_SKILL_INSTRUCTIONS[currentStep.skill];
         return (
-          <div className="p-6 rounded-2xl ui-card border border-rose-200 dark:border-rose-900/70 shadow-sm space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-4" dir="ltr">
-              <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-900 text-white text-[11px] font-bold uppercase tracking-wider">
-                  Official CELPIP-General
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-text-main font-en mt-2">
-                  {info.titleEn}
-                </h2>
-                <p className="text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300 mt-0.5" dir="rtl">
-                  {info.titleFa}
-                </p>
-              </div>
-              <div className="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-900 dark:text-rose-200 font-en">
-                ⏱ {info.approxTimeEn}
-              </div>
+          <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
+            <div className="border-b-2 border-[#004f4d] pb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
+                {info.titleEn}
+              </h2>
+              <span className="text-[13px] font-semibold text-[#53565a]">
+                {info.approxTimeEn}
+              </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3" dir="ltr">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">
-                {info.partsSummaryEn}
-              </p>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
-                {info.bulletsEn.map((b, idx) => (
-                  <li key={idx}>{b}</li>
-                ))}
-              </ul>
+            <div className="flex items-start gap-2 text-[15px] font-bold text-[#0d5692]">
+              <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                i
+              </span>
+              <span>{info.partsSummaryEn}</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60 space-y-2" dir="rtl">
-              <div className="text-xs font-extrabold text-rose-900 dark:text-rose-200">
-                خلاصه راهنمای فارسی ({info.approxTimeFa}):
-              </div>
-              <ul className="list-disc pr-5 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                {info.bulletsFa.map((b, idx) => (
-                  <li key={idx}>{b}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex justify-end pt-2 border-t border-card-border">
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-sm font-bold shadow-md cursor-pointer transition"
-              >
-                <span>
-                  {info.hasPracticeTask
-                    ? currentStep.skill === "speaking"
-                      ? "ادامه به تست میکروفون و سوال دستگرمی (Next)"
-                      : "ادامه به سوال دستگرمی (Practice Task)"
-                    : currentStep.skill === "reading"
-                    ? "شروع بخش ۱ درک مطلب (Start Reading Part 1)"
-                    : "شروع تسک ۱ نگارش (Start Writing Task 1)"}
-                </span>
-                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-              </button>
-            </div>
+            <ul className="list-disc pl-8 space-y-3 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-[820px]">
+              {info.bulletsEn.map((b, idx) => (
+                <li key={idx}>{b}</li>
+              ))}
+            </ul>
           </div>
         );
       })()}
 
-      {/* ================= STEP: PER-PART OFFICIAL INSTRUCTIONS ================= */}
+      {/* ================= STEP: PER-PART OFFICIAL INSTRUCTIONS (EXACT BENCHPREP SCREEN + AUTO-NARRATION) ================= */}
       {currentStep.kind === "part_instructions" && (() => {
         const map =
           currentStep.skill === "listening"
             ? CELPIP_LISTENING_PART_INSTRUCTIONS
             : CELPIP_READING_PART_INSTRUCTIONS;
         const info = map[currentStep.partNumber];
-        const mins = Math.max(1, Math.round(currentStep.durationSeconds / 60));
         return (
-          <div className="p-6 rounded-2xl ui-card border border-rose-200 dark:border-rose-900/70 shadow-sm space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-4" dir="ltr">
-              <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-900 text-white text-[11px] font-bold uppercase tracking-wider">
-                  {currentStep.skill === "listening" ? "Listening Instructions" : "Reading Instructions"} • Part {currentStep.partNumber}
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-text-main font-en mt-2">
-                  {info?.titleEn || `Part ${currentStep.partNumber} Instructions`}
-                </h2>
-                {info?.titleFa && (
-                  <p className="text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300 mt-0.5" dir="rtl">
-                    {info.titleFa}
-                  </p>
-                )}
-              </div>
-              <div className="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-900 dark:text-rose-200 font-en">
-                ⏱ ~{mins} mins • {currentStep.questionCount} questions
-              </div>
+          <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
+            <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
+              {info?.titleEn || `Part ${currentStep.partNumber}`}
+            </h2>
+
+            <div className="flex items-center gap-2 text-[15px] font-bold text-[#0d5692]">
+              <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
+                i
+              </span>
+              <span>Instructions</span>
             </div>
 
             {info && (
-              <>
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2" dir="ltr">
-                  <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
-                    {info.bodyEn.map((line, idx) => (
-                      <li key={idx}>{line}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="p-3.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60 text-xs text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl">
-                  {info.bodyFa}
-                </div>
-              </>
+              <ul className="list-disc pl-8 space-y-3.5 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-[820px] pt-2">
+                {info.bodyEn.map((line, idx) => (
+                  <li key={idx}>{line}</li>
+                ))}
+              </ul>
             )}
-
-            <div className="flex justify-end pt-2 border-t border-card-border">
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-sm font-bold shadow-md cursor-pointer transition"
-              >
-                <span>
-                  شروع بخش {currentStep.partNumber} ({currentStep.skill === "listening" ? "Start Listening" : "Start Reading"} Part {currentStep.partNumber})
-                </span>
-                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-              </button>
-            </div>
           </div>
         );
       })()}
 
-      {/* ================= STEP: UNSCORED PRACTICE TASK ================= */}
+      {/* ================= STEP: UNSCORED PRACTICE TASK (LISTENING — BENCHPREP 50/50 SPLIT) ================= */}
       {currentStep.kind === "practice_task" && currentStep.skill === "listening" && (
-        <div className="p-6 rounded-2xl ui-card border border-amber-300 dark:border-amber-800 shadow-sm space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3" dir="ltr">
-            <div>
-              <span className="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-[11px] font-black uppercase">
-                Practice Task • Not Scored
+        <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] lg:h-[620px]">
+          <div className="bg-[#f5f5f5] p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] flex flex-col space-y-4">
+            <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
+              {CELPIP_LISTENING_PRACTICE_TASK.title}
+            </h2>
+            <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+              <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                i
               </span>
-              <h2 className="text-lg font-black text-text-main font-en mt-1">
-                {CELPIP_LISTENING_PRACTICE_TASK.title}
-              </h2>
-            </div>
-            <span className="text-xs font-bold text-amber-700 dark:text-amber-300" dir="rtl">
-              سوال دستگرمی بدون نمره (آشنایی با پخش صوت)
-            </span>
-          </div>
-
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium">
-                {CELPIP_LISTENING_PRACTICE_TASK.instruction}
-              </p>
-              <StrictExamAudioPlayer
-                key="listening-practice-task"
-                textPrompt={CELPIP_LISTENING_PRACTICE_TASK.audioScript}
-                lang="en"
-                autoPlay
-                paragon
-                label="Play Practice Audio"
-              />
+              <span>{CELPIP_LISTENING_PRACTICE_TASK.instruction}</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                {CELPIP_LISTENING_PRACTICE_TASK.question}
-              </h3>
-              <div className="space-y-2">
-                {CELPIP_LISTENING_PRACTICE_TASK.options.map((opt, idx) => {
-                  const chosen = practiceListeningChoice === idx;
-                  const isCorrect = idx === CELPIP_LISTENING_PRACTICE_TASK.correctIndex;
-                  const showResult = practiceListeningChoice !== undefined;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setPracticeListeningChoice(idx)}
-                      className={`w-full p-2.5 rounded-xl border text-left text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer ${
-                        showResult && isCorrect
-                          ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-bold"
-                          : chosen && !isCorrect
-                          ? "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200"
-                          : "border-slate-200 dark:border-slate-700 hover:border-rose-400"
-                      }`}
-                    >
-                      <span className="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 font-mono text-xs font-bold flex items-center justify-center">
-                        {optionLetters[idx]}
-                      </span>
-                      <span>{opt}</span>
-                    </button>
-                  );
-                })}
+            <div className="flex-1 flex flex-col items-center justify-center py-4 space-y-3">
+              <div className="w-full max-w-[380px] space-y-3">
+                <StrictExamAudioPlayer
+                  key="listening-practice-task"
+                  textPrompt={CELPIP_LISTENING_PRACTICE_TASK.audioScript}
+                  lang="en"
+                  autoPlay
+                  paragon
+                  label="Playing..."
+                />
+                <div className="border border-[#000000] bg-white px-4 py-3 text-center text-[13px] text-[#222222] font-en">
+                  You will not be able to replay the media in the official test.
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex justify-end pt-3 border-t border-card-border">
-            <button
-              type="button"
-              onClick={handleNextStep}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer transition"
-            >
-              <span>شروع بخش ۱ رسمی Listening (Start Part 1)</span>
-              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
+          <div className="bg-[#eef8f9] p-6 overflow-y-auto space-y-4">
+            <div className="text-[18px] font-normal text-[#111111] font-en">
+              Practice Question
+            </div>
+            <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+              <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                i
+              </span>
+              <span>{CELPIP_LISTENING_PRACTICE_TASK.question}</span>
+            </div>
+            <div className="divide-y divide-dashed divide-[#cccccc]">
+              {CELPIP_LISTENING_PRACTICE_TASK.options.map((opt, idx) => {
+                const chosen = practiceListeningChoice === idx;
+                const isCorrect = idx === CELPIP_LISTENING_PRACTICE_TASK.correctIndex;
+                const showResult = practiceListeningChoice !== undefined;
+                return (
+                  <label
+                    key={idx}
+                    className={`flex items-start gap-3 py-3.5 px-2 cursor-pointer text-[14px] font-en leading-snug transition ${
+                      showResult && isCorrect
+                        ? "bg-emerald-50 text-emerald-950 font-semibold"
+                        : chosen && !isCorrect
+                        ? "bg-rose-50 text-rose-950"
+                        : "text-[#222222] hover:bg-[#e4f2f4]/70"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="listening-practice-q"
+                      checked={chosen}
+                      onChange={() => setPracticeListeningChoice(idx)}
+                      className="mt-0.5 w-[18px] h-[18px] accent-[#0d5bd9] cursor-pointer shrink-0"
+                    />
+                    <span>{opt}</span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
@@ -1231,24 +1286,27 @@ export default function CelpipFullMockRunner({
       )}
 
       {currentStep.kind === "practice_task" && currentStep.skill === "speaking" && (
-        <div dir="ltr" className="bg-white p-6 min-h-[620px] space-y-6">
-          <div className="flex items-start gap-2 text-[15px] font-bold text-[#1d557e] font-en pb-3 border-b border-[#e5e9ee] leading-snug">
-            <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+        <div dir="ltr" className="bg-white p-6 sm:p-8 min-h-[580px] space-y-6 font-en">
+          <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d]">
+            {CELPIP_SPEAKING_PRACTICE_TASK.title}
+          </h2>
+          <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] pb-3 border-b border-[#e5e9ee] leading-snug">
+            <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
               i
             </span>
-            <span>{CELPIP_SPEAKING_PRACTICE_TASK.prompt} (Practice Task — Not Scored)</span>
+            <span>{CELPIP_SPEAKING_PRACTICE_TASK.prompt}</span>
           </div>
 
           <div className="py-8 flex justify-center">
-            <div className="w-full max-w-[380px] px-5 py-4 bg-[#dcdfe5] rounded-[8px] flex items-center gap-5">
-              <div className="w-16 h-16 rounded-[6px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
+            <div className="w-full max-w-[480px] px-6 py-5 bg-[#dbdde0] rounded-[12px] flex items-center gap-5">
+              <div className="w-16 h-16 rounded-[8px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
                 {practiceSpeakingPhase === "recording" ? (
-                  <Mic className="w-8 h-8 text-[#cc0000] animate-pulse" />
+                  <Mic className="w-8 h-8 text-[#53565a]" />
                 ) : (
                   <Clock className="w-8 h-8 text-[#7c848e]" />
                 )}
               </div>
-              <div className="flex-1 text-center space-y-1.5 font-en">
+              <div className="flex-1 text-center space-y-2 font-en">
                 <div className="text-[15px] font-medium text-[#222222]">
                   {practiceSpeakingPhase === "prep"
                     ? "Preparation Time"
@@ -1257,13 +1315,13 @@ export default function CelpipFullMockRunner({
                     : "Practice Complete"}
                 </div>
                 {practiceSpeakingPhase === "prep" ? (
-                  <div className="text-xl font-bold text-[#1d557e] font-mono">
+                  <div className="text-[22px] font-normal text-[#0d5692] font-mono">
                     {practiceSpeakingSec}
                   </div>
                 ) : practiceSpeakingPhase === "recording" ? (
-                  <div className="w-full h-3.5 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
+                  <div className="w-full h-3.5 bg-[#e9eaec] border border-[#c6cbd1] overflow-hidden">
                     <div
-                      className="h-full bg-[#00b7e6] transition-all duration-300"
+                      className="h-full bg-[#0d1424] transition-all duration-300"
                       style={{
                         width: `${Math.min(
                           100,
@@ -1278,14 +1336,14 @@ export default function CelpipFullMockRunner({
                     />
                   </div>
                 ) : (
-                  <div className="text-xs text-[#53565a]">Click &quot;NEXT&quot; to continue.</div>
+                  <div className="text-xs text-[#53565a]">Click &quot;Next&quot; to continue.</div>
                 )}
               </div>
             </div>
           </div>
 
-          <p className="text-xs text-[#53565a] text-center font-en">
-            *NOTE: This Practice Task is not scored. Click <strong>NEXT</strong> to begin Speaking Task 1.
+          <p className="text-[13px] text-[#333333] text-center font-en">
+            *NOTE: This Practice Task is not scored. Click <strong>Next</strong> to begin Speaking Task 1.
           </p>
         </div>
       )}
@@ -1889,34 +1947,34 @@ export default function CelpipFullMockRunner({
         );
       })()}
 
-      {/* ================= STEP: SPEAKING MIC CHECK ================= */}
+      {/* ================= STEP: SPEAKING MIC CHECK (CLEAN BENCHPREP WHITE UI) ================= */}
       {currentStep.kind === "mic_check" && (
-        <div className="p-6 rounded-2xl ui-card border border-card-border shadow-xs space-y-4" dir="rtl">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0">
-              <Mic className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-base sm:text-lg font-black text-text-main">
-                تست میکروفون پیش از شروع Speaking (Practice Microphone Check)
-              </h2>
-              <p className="text-xs text-text-muted mt-0.5">
-                مطابق بخش Practice پیش از آزمون رسمی Speaking، می‌توانید ۴ ثانیه صدای خود را برای اطمینان از کارکرد میکروفون ضبط و پخش کنید.
-              </p>
-            </div>
+        <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
+          <h2 className="text-[24px] font-normal text-[#004f4d]">
+            Speaking Microphone Check
+          </h2>
+          <div className="flex items-start gap-2 text-[15px] font-bold text-[#0d5692]">
+            <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+              i
+            </span>
+            <span>
+              Test your microphone before starting the Speaking section. Record a 4-second sample and play it back to verify your audio.
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <button
               type="button"
               disabled={isMicCheckRecording}
               onClick={runMicCheckRecord}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer transition ${
-                isMicCheckRecording ? "bg-rose-600 animate-pulse" : "bg-blue-600 hover:bg-blue-700"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-[2px] text-xs font-bold text-white cursor-pointer transition border ${
+                isMicCheckRecording
+                  ? "bg-[#cc0000] border-[#a80000] animate-pulse"
+                  : "bg-[#0d5bd9] hover:bg-[#0046b8] border-[#0a4ab5]"
               }`}
             >
               <Mic className="w-4 h-4" />
-              <span>{isMicCheckRecording ? "🔴 در حال ضبط تست ۴ ثانیه‌ای..." : "ضبط تست میکروفون (۴ ثانیه)"}</span>
+              <span>{isMicCheckRecording ? "Recording 4-second test..." : "Record Microphone Test (4s)"}</span>
             </button>
 
             {micCheckUrl && (
@@ -1925,21 +1983,10 @@ export default function CelpipFullMockRunner({
           </div>
 
           {micError && (
-            <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs font-semibold text-amber-800 dark:text-amber-200">
+            <div className="p-3 border border-amber-400 bg-amber-50 text-xs font-semibold text-amber-900 max-w-lg" dir="rtl">
               {micError}
             </div>
           )}
-
-          <div className="pt-3 border-t border-card-border flex justify-end">
-            <button
-              type="button"
-              onClick={handleNextStep}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold cursor-pointer shadow-sm"
-            >
-              <span>شروع Speaking Task 1</span>
-              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
         </div>
       )}
 
@@ -2157,61 +2204,13 @@ export default function CelpipFullMockRunner({
             )}
 
             {savedRec && (
-              <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2" dir="rtl">
-                <div className="text-xs font-bold text-emerald-800 dark:text-emerald-200">
-                  🎙️ صدای ضبط‌شده شما ({savedRec.durationSec} ثانیه):
+              <div className="p-3 border border-[#cccccc] bg-[#f5f5f5] space-y-1.5 max-w-md mx-auto">
+                <div className="text-xs font-semibold text-[#222222] font-en">
+                  Recorded Response ({savedRec.durationSec}s):
                 </div>
-                <audio controls src={savedRec.url} className="w-full" />
+                <audio controls src={savedRec.url} className="w-full h-9" />
               </div>
             )}
-
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-card-border" dir="rtl">
-              <div className="flex flex-wrap items-center gap-2">
-                {speakingPhase === "select" && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSpeakingPhase("prep");
-                      setSpeakingSecondsLeft(task.prep_seconds || 60);
-                    }}
-                    className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"
-                  >
-                    تأیید انتخاب و ورود به زمان آماده‌سازی ←
-                  </button>
-                )}
-                {speakingPhase === "prep" && !isSimulation && (
-                  <button
-                    type="button"
-                    onClick={() => startSpeakingRecording(task)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold cursor-pointer"
-                  >
-                    <Mic className="w-3.5 h-3.5" />
-                    <span>شروع فوری ضبط (تمرین آزاد)</span>
-                  </button>
-                )}
-                {speakingPhase === "recording" && (
-                  <button
-                    type="button"
-                    onClick={() => stopActiveRecording(task.section)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold cursor-pointer"
-                  >
-                    <Square className="w-3.5 h-3.5 fill-current" />
-                    <span>پایان ضبط</span>
-                  </button>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleNextStep}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold cursor-pointer shadow-sm"
-              >
-                <span>
-                  {stepIdx === steps.length - 2 ? "پایان آزمون و مشاهده کارنامه نهایی" : "تسک بعدی (NEXT)"}
-                </span>
-                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-              </button>
-            </div>
           </div>
         );
       })()}
@@ -2481,6 +2480,46 @@ export default function CelpipFullMockRunner({
           </div>
         </div>
       </div>
+
+      {/* Official BenchPrep Unanswered Item Confirmation Modal */}
+      {showUnansweredModal && (
+        <div
+          dir="ltr"
+          className="fixed inset-0 z-50 bg-black/50 flex items-start justify-center pt-16 p-4 font-en"
+        >
+          <div className="bg-white w-full max-w-[560px] border border-[#cccccc] shadow-xl">
+            <div className="px-5 py-3.5 border-b border-[#e5e5e5] flex items-center justify-between">
+              <h3 className="text-[16px] font-semibold text-[#111111]">Unanswered Item</h3>
+              <button
+                type="button"
+                onClick={() => setShowUnansweredModal(false)}
+                className="text-[#888888] hover:text-[#222222] text-lg leading-none cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+            <div className="px-5 py-5 text-[14px] text-[#222222] leading-relaxed">
+              You have unfinished work on the page. On the official test you will not be able to return to answer any unanswered questions or tasks. Do you want to move to the next page?
+            </div>
+            <div className="px-5 py-3.5 border-t border-[#e5e5e5] flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowUnansweredModal(false)}
+                className="px-4 py-1.5 bg-white hover:bg-[#f2f2f2] border border-[#cccccc] text-[#222222] text-[13px] cursor-pointer"
+              >
+                No
+              </button>
+              <button
+                type="button"
+                onClick={proceedNextStep}
+                className="px-4 py-1.5 bg-[#0d5bd9] hover:bg-[#0046b8] border border-[#0a4ab5] text-white text-[13px] font-medium cursor-pointer"
+              >
+                Yes
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Full-Screen Diagram / Image Lightbox Modal */}
       {zoomImageUrl && (
