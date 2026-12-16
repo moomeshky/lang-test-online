@@ -600,21 +600,40 @@ function CelpipReadingContent() {
                             return (
                                 <div key={item.id} className="space-y-1.5">
                                     <div className="flex items-start justify-between gap-2" dir="ltr">
-                                        <div className="text-[13.5px] leading-7 text-[#3d4145] font-en flex flex-wrap items-center gap-1.5 flex-1">
-                                            <span className="font-semibold text-[#222222]">{item.number}.</span>
-                                            <span>{item.stem}</span>
-                                            <CelpipInlineDropdown
-                                                compact={isPart3}
-                                                paragon
-                                                value={userChoiceIdx}
-                                                options={item.options}
-                                                disabled={isSubmitted}
-                                                isRevealed={isItemRevealed}
-                                                correctIndex={item.correctIndex}
-                                                onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                placeholder={isPart3 ? "—" : ""}
-                                            />
-                                        </div>
+                                        {isPart3 ? (
+                                            <div className="text-[14px] leading-7 text-[#222222] font-en flex items-start gap-2 flex-1">
+                                                <CelpipInlineDropdown
+                                                    compact
+                                                    paragon
+                                                    value={userChoiceIdx}
+                                                    options={item.options}
+                                                    disabled={isSubmitted}
+                                                    isRevealed={isItemRevealed}
+                                                    correctIndex={item.correctIndex}
+                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                    placeholder=""
+                                                    className="shrink-0 mt-0.5"
+                                                />
+                                                <span>
+                                                    - {item.number}. {item.stem}
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            <div className="text-[13.5px] leading-7 text-[#3d4145] font-en flex flex-wrap items-center gap-1.5 flex-1">
+                                                <span className="font-semibold text-[#222222]">{item.number}.</span>
+                                                <span>{item.stem}</span>
+                                                <CelpipInlineDropdown
+                                                    paragon
+                                                    value={userChoiceIdx}
+                                                    options={item.options}
+                                                    disabled={isSubmitted}
+                                                    isRevealed={isItemRevealed}
+                                                    correctIndex={item.correctIndex}
+                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                    placeholder=""
+                                                />
+                                            </div>
+                                        )}
                                         {!isSimulation && !isSubmitted && (
                                             <button
                                                 type="button"

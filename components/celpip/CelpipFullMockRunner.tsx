@@ -221,7 +221,17 @@ export default function CelpipFullMockRunner({
     const s = steps[stepIdx];
     if (!s) return;
     if (s.kind === "listening" || s.kind === "reading") {
-      setStepTimerLeft(s.part.duration_seconds || 480);
+      const defaultDur =
+        s.kind === "listening"
+          ? s.part.part_number === 4
+            ? 180
+            : s.part.part_number === 5
+            ? 300
+            : s.part.part_number === 6
+            ? 240
+            : s.part.duration_seconds || 480
+          : s.part.duration_seconds || 600;
+      setStepTimerLeft(defaultDur);
       setTimerSyncedStepIdx(stepIdx);
       if (s.kind === "listening") {
         setListeningSimQTimer(30);
@@ -761,54 +771,66 @@ export default function CelpipFullMockRunner({
               const activeAudioUrl = (segments.length > 1 ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
               const hasMedia = Boolean(part.video_url || activeAudioUrl);
               const segDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
-              if (!segDone) return null; // Official Paragon hides timer while listening to the conversation/video
+              if (!segDone) return null; // Official BenchPrep hides timer during audio/video playback
               if (part.part_number <= 3) {
                 return (
-                  <div className="text-[13px] font-en text-[#53565a]">
-                    <span>Time remaining: </span>
+                  <div className="text-[13px] font-en text-[#222222]">
+                    <span>Time Remaining: </span>
                     <span
-                      className={`font-bold font-mono ${
-                        listeningSimQTimer <= 30 ? "text-[#cc0000]" : "text-[#000000]"
+                      className={`font-mono font-semibold ${
+                        listeningSimQTimer <= 0 ? "text-[#cc0000]" : "text-[#000000]"
                       }`}
                     >
-                      {listeningSimQTimer} seconds
+                      {listeningSimQTimer <= 0 ? "None" : formatClock(listeningSimQTimer)}
                     </span>
                   </div>
                 );
               }
               return (
-                <div className="text-[13px] font-en text-[#53565a]">
-                  <span>Time remaining: </span>
+                <div className="text-[13px] font-en text-[#222222]">
+                  <span>Time Remaining: </span>
                   <span
-                    className={`font-bold font-mono ${
-                      stepTimerLeft <= 60 ? "text-[#cc0000]" : "text-[#000000]"
+                    className={`font-mono font-semibold ${
+                      stepTimerLeft <= 0 ? "text-[#cc0000]" : "text-[#000000]"
                     }`}
                   >
-                    {formatClock(stepTimerLeft)}
+                    {stepTimerLeft <= 0 ? "None" : formatClock(stepTimerLeft)}
                   </span>
                 </div>
               );
             })()}
 
             {(currentStep.kind === "reading" || currentStep.kind === "writing") && (
-              <div className="text-[13px] font-en text-[#53565a]">
-                <span>Time remaining: </span>
+              <div className="text-[13px] font-en text-[#222222]">
+                <span>Time Remaining: </span>
                 <span
-                  className={`font-bold font-mono ${
-                    stepTimerLeft <= 60 ? "text-[#cc0000]" : "text-[#000000]"
+                  className={`font-mono font-semibold ${
+                    stepTimerLeft <= 0 ? "text-[#cc0000]" : "text-[#000000]"
                   }`}
                 >
-                  {formatClock(stepTimerLeft)}
+                  {stepTimerLeft <= 0 ? "None" : formatClock(stepTimerLeft)}
                 </span>
               </div>
             )}
 
             {currentStep.kind === "speaking" && (
-              <div className="text-[12px] sm:text-[13px] font-en text-[#53565a]">
-                <span>{speakingPhase === "prep" ? "Preparation: " : speakingPhase === "recording" ? "Recording: " : "Time: "}</span>
-                <span className={`font-bold font-mono ${speakingSecondsLeft <= 10 ? "text-[#cc0000]" : "text-[#000000]"}`}>
-                  {speakingSecondsLeft} seconds
-                </span>
+              <div className="text-[12px] sm:text-[13px] font-en text-[#222222]">
+                {speakingPhase === "select" ? (
+                  <span>
+                    Preparation: <strong className="font-semibold">60 seconds</strong>
+                  </span>
+                ) : (
+                  <span>
+                    Preparation:{" "}
+                    <strong className="font-semibold">
+                      {currentStep.task.prep_seconds || (currentStep.task.task_number === 5 ? 60 : 30)} seconds
+                    </strong>
+                    , Recording:{" "}
+                    <strong className="font-semibold">
+                      {currentStep.task.duration_seconds || 60} seconds
+                    </strong>
+                  </span>
+                )}
               </div>
             )}
 
@@ -816,9 +838,9 @@ export default function CelpipFullMockRunner({
               <button
                 type="button"
                 onClick={currentStep.kind === "intro" ? handleStartFresh : handleNextStep}
-                className="px-3.5 py-0.5 bg-[#337ab7] hover:bg-[#286090] text-white border border-[#2e6da4] rounded-none text-[13px] font-bold uppercase tracking-wide cursor-pointer transition"
+                className="px-4 py-1 bg-[#0d5bd9] hover:bg-[#0046b8] text-white border border-[#0a4ab5] rounded-[2px] text-[13px] font-medium cursor-pointer transition"
               >
-                NEXT
+                Next
               </button>
             )}
           </div>
@@ -1304,10 +1326,10 @@ export default function CelpipFullMockRunner({
           setListeningSimQTimer(30);
         };
 
-        // ── PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Official Paragon Screenshot 85) ──
+        // ── PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Official BenchPrep Screenshot 55) ──
         if (!isSegMediaDone) {
           const mediaInstruction = part.video_url
-            ? "Watch the video. You will watch the video only once."
+            ? "Watch the discussion. You will watch the discussion only once. It is about 1.5 to 2 minutes long."
             : part.part_number === 4
             ? "Listen to the news item. You will hear the news item only once."
             : part.part_number === 6
@@ -1315,21 +1337,26 @@ export default function CelpipFullMockRunner({
             : "Listen to the conversation. You will hear the conversation only once. It is about 1 to 1.5 minutes long.";
 
           return (
-            <div dir="ltr" className="bg-[#f7f7f7] min-h-[580px] lg:h-[620px] p-6 sm:p-8 flex flex-col">
-              <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
-                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
-                  i
-                </span>
-                <span>{mediaInstruction}</span>
+            <div dir="ltr" className="bg-white min-h-[580px] lg:h-[620px] p-6 sm:p-8 flex flex-col space-y-5">
+              <div className="space-y-3">
+                <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d] font-en">
+                  Listening Part {part.part_number}: {part.title}
+                </h2>
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                    i
+                  </span>
+                  <span>{mediaInstruction}</span>
+                </div>
               </div>
 
-              <div className="flex-1 flex flex-col items-center justify-center gap-6 py-6">
+              <div className="flex-1 flex flex-col items-center justify-center gap-5 py-4">
                 {!part.video_url && activeImageUrl && (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={activeImageUrl}
                     alt={`Listening Part ${part.part_number} scene`}
-                    className="max-w-[420px] w-full max-h-[250px] object-contain border border-[#cccccc] bg-white"
+                    className="max-w-[420px] w-full max-h-[240px] object-contain border border-[#cccccc] bg-white"
                   />
                 )}
 
@@ -1344,7 +1371,7 @@ export default function CelpipFullMockRunner({
                     />
                   </div>
                 ) : activeAudioUrl ? (
-                  <div className="w-full max-w-[420px]">
+                  <div className="w-full max-w-[420px] space-y-3">
                     <StrictExamAudioPlayer
                       key={`${mock.slug}-${part.section}-seg${activeSegIdx}-sim`}
                       audioSrc={activeAudioUrl}
@@ -1354,6 +1381,9 @@ export default function CelpipFullMockRunner({
                       label="Playing..."
                       onPlaybackComplete={markMediaComplete}
                     />
+                    <div className="border border-[#000000] bg-white px-4 py-3 text-center text-[13px] text-[#222222] font-en">
+                      You will not be able to replay the media in the official test.
+                    </div>
                   </div>
                 ) : null}
               </div>
@@ -1361,24 +1391,27 @@ export default function CelpipFullMockRunner({
           );
         }
 
-        // ── PHASE B (PARTS 1-3): 50/50 SPLIT ONE-QUESTION-AT-A-TIME (Exact Official Paragon Screenshot 92) ──
+        // ── PHASE B (PARTS 1-3): 50/50 SPLIT ONE-QUESTION-AT-A-TIME (Exact Official BenchPrep Screenshot 63) ──
         if (isPart123 && activeEntry) {
           const { item, idx } = activeEntry;
           const selected = partAnsMap[item.id];
           return (
             <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] lg:h-[620px]">
-              {/* Left Pane (50%, #f7f7f7): Question Audio ONLY */}
-              <div className="bg-[#f7f7f7] p-6 border-b lg:border-b-0 lg:border-r border-[#d9dee3] flex flex-col">
-                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
-                  <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+              {/* Left Pane (50%, #f5f5f5): Part Heading + Question Audio ONLY */}
+              <div className="bg-[#f5f5f5] p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] flex flex-col space-y-4">
+                <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
+                  Listening Part {part.part_number}: {part.title}
+                </h2>
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                     i
                   </span>
                   <span>Listen to the question. You will hear it only once.</span>
                 </div>
 
-                <div className="flex-1 flex flex-col items-center justify-center py-6">
+                <div className="flex-1 flex flex-col items-center justify-center py-4 space-y-3">
                   {item.question_audio_url ? (
-                    <div className="w-full max-w-[380px]">
+                    <div className="w-full max-w-[380px] space-y-3">
                       <StrictExamAudioPlayer
                         key={`${mock.slug}-${part.section}-${item.id}-qaudio`}
                         audioSrc={item.question_audio_url}
@@ -1387,6 +1420,9 @@ export default function CelpipFullMockRunner({
                         autoPlay
                         label={`Question ${idx + 1}`}
                       />
+                      <div className="border border-[#000000] bg-white px-4 py-3 text-center text-[13px] text-[#222222] font-en">
+                        You will not be able to replay the media in the official test.
+                      </div>
                     </div>
                   ) : (
                     <p className="text-[14px] font-semibold text-[#333333] font-en max-w-[380px] text-center">
@@ -1396,27 +1432,27 @@ export default function CelpipFullMockRunner({
                 </div>
               </div>
 
-              {/* Right Pane (50%, #eef5f8): Vertical Radio Options */}
-              <div className="bg-[#eef5f8] p-6 overflow-y-auto space-y-4">
-                <div className="text-[13px] font-semibold text-[#53565a] font-en">
+              {/* Right Pane (50%, #eef8f9): Vertical Radio Options */}
+              <div className="bg-[#eef8f9] p-6 overflow-y-auto space-y-4">
+                <div className="text-[18px] font-normal text-[#111111] font-en">
                   Question {idx + 1} of {part.items.length}
                 </div>
 
-                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
-                  <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                     i
                   </span>
-                  <span>Choose the best answer to each question.</span>
+                  <span>Choose the best answer.</span>
                 </div>
 
                 {item.option_images && item.option_images.length > 0 ? (
-                  <div className="divide-y divide-[#d8e4ec]">
+                  <div className="divide-y divide-dashed divide-[#cccccc]">
                     {item.option_images.map((imgUrl, optIdx) => {
                       const isSel = selected === optIdx;
                       return (
                         <label
                           key={optIdx}
-                          className="flex items-start gap-3 py-3 cursor-pointer hover:bg-[#e4eff5]/70 transition px-2"
+                          className="flex items-center gap-4 py-3 cursor-pointer hover:bg-[#e4f2f4]/70 transition px-2"
                         >
                           <input
                             type="radio"
@@ -1428,26 +1464,26 @@ export default function CelpipFullMockRunner({
                                 [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
                               }))
                             }
-                            className="mt-1 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                            className="w-[18px] h-[18px] accent-[#0d5bd9] cursor-pointer shrink-0"
                           />
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={imgUrl}
                             alt={`Choice ${optIdx + 1}`}
-                            className="w-[175px] h-[112px] object-cover border border-[#cccccc] bg-white"
+                            className="w-[125px] h-[125px] object-cover border border-[#cccccc] bg-white"
                           />
                         </label>
                       );
                     })}
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#d8e4ec]">
+                  <div className="divide-y divide-dashed divide-[#cccccc]">
                     {item.options.map((opt, optIdx) => {
                       const isSel = selected === optIdx;
                       return (
                         <label
                           key={optIdx}
-                          className="flex items-start gap-3 py-3 cursor-pointer hover:bg-[#e4eff5]/70 transition px-2 text-[14px] text-[#333333] font-en leading-snug"
+                          className="flex items-start gap-3 py-3.5 cursor-pointer hover:bg-[#e4f2f4]/70 transition px-2 text-[14px] text-[#222222] font-en leading-snug"
                         >
                           <input
                             type="radio"
@@ -1459,7 +1495,7 @@ export default function CelpipFullMockRunner({
                                 [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
                               }))
                             }
-                            className="mt-0.5 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                            className="mt-0.5 w-[18px] h-[18px] accent-[#0d5bd9] cursor-pointer shrink-0"
                           />
                           <span>{opt}</span>
                         </label>
@@ -1472,26 +1508,31 @@ export default function CelpipFullMockRunner({
           );
         }
 
-        // ── PHASE B (PARTS 4-6): SINGLE BORDERED INLINE DROPDOWN PANE (Official Paragon Format) ──
+        // ── PHASE B (PARTS 4-6): FULL-WIDTH INLINE DROPDOWN PANE (Exact Official BenchPrep Screenshot 172) ──
         return (
-          <div dir="ltr" className="bg-[#eef5f8] min-h-[580px] lg:h-[620px] p-6 overflow-y-auto space-y-4">
-            <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
-              <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
-                i
-              </span>
-              <span>Choose the best way to complete each statement from the drop-down menu (▾).</span>
+          <div dir="ltr" className="bg-[#eef8f9] min-h-[580px] lg:h-[620px] p-6 sm:p-8 overflow-y-auto space-y-5">
+            <div className="space-y-2.5">
+              <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d] font-en">
+                Listening Part {part.part_number}: {part.title}
+              </h2>
+              <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                  i
+                </span>
+                <span>Choose the best way to complete each statement from the drop-down menu.</span>
+              </div>
             </div>
 
-            <div className="border border-[#8f9ea8] rounded-[2px] p-5 bg-[#eef5f8] space-y-4 max-w-[820px]">
+            <div className="space-y-4 max-w-[820px] pt-1">
               {segEntries.map(({ item, idx }) => {
                 const selected = partAnsMap[item.id];
                 const hasInlineBlank = isPart456 && item.prompt.includes("_____");
                 return (
                   <div
                     key={item.id}
-                    className="text-[14px] leading-8 text-[#333333] font-en"
+                    className="text-[14px] leading-8 text-[#222222] font-en"
                   >
-                    <span className="font-semibold text-[#222222] mr-1.5">{idx + 1}.</span>
+                    <span className="font-normal text-[#111111] mr-1.5">{idx + 1}.</span>
                     {hasInlineBlank ? (
                       item.prompt.split(/(_____)/).map((partStr, pIdx) =>
                         partStr === "_____" ? (
@@ -1575,17 +1616,46 @@ export default function CelpipFullMockRunner({
 
         const renderStandaloneReadingCard = (item: (typeof part.items)[number]) => {
           const selected = ansMap[item.id];
+          if (isPart3) {
+            // Exact BenchPrep Reading Part 3: Dropdown FIRST on the left, then "- 1. [statement]"
+            return (
+              <div
+                key={item.id}
+                className="text-[14px] leading-7 text-[#222222] font-en flex items-start gap-2"
+                dir="ltr"
+              >
+                <CelpipInlineDropdown
+                  paragon
+                  compact
+                  value={selected}
+                  options={item.options}
+                  isRevealed={isPartChecked}
+                  correctIndex={item.correct_index}
+                  onChange={(optIdx) =>
+                    setReadingAnswers((prev) => ({
+                      ...prev,
+                      [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                    }))
+                  }
+                  placeholder=""
+                  className="shrink-0 mt-0.5"
+                />
+                <span>
+                  - {item.number}. {item.prompt}
+                </span>
+              </div>
+            );
+          }
           return (
             <div
               key={item.id}
-              className="text-[13.5px] leading-7 text-[#3d4145] font-en flex flex-wrap items-center gap-1.5"
+              className="text-[14px] leading-7 text-[#222222] font-en flex flex-wrap items-center gap-1.5"
               dir="ltr"
             >
-              <span className="font-semibold text-[#222]">{item.number}.</span>
+              <span className="font-normal text-[#111111]">{item.number}.</span>
               <span>{item.prompt}</span>
               <CelpipInlineDropdown
                 paragon
-                compact={isPart3}
                 value={selected}
                 options={item.options}
                 isRevealed={isPartChecked}
@@ -1596,7 +1666,7 @@ export default function CelpipFullMockRunner({
                     [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
                   }))
                 }
-                placeholder={isPart3 ? "—" : ""}
+                placeholder=""
               />
             </div>
           );
@@ -1604,10 +1674,13 @@ export default function CelpipFullMockRunner({
 
         return (
           <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
-            {/* Left Pane (50%, Official #f7f7f7 Neutral Light Grey + Independent Scroll) */}
-            <div className="bg-[#f7f7f7] p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
-              <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
-                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+            {/* Left Pane (50%, Official #f5f5f5 + Independent Scroll) */}
+            <div className="bg-[#f5f5f5] p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] space-y-4 overflow-y-auto">
+              <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
+                Reading Part {part.part_number}: {part.title}
+              </h2>
+              <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
                   i
                 </span>
                 <span>
@@ -1717,81 +1790,83 @@ export default function CelpipFullMockRunner({
         );
       })()}
 
-      {/* ================= STEP: WRITING ================= */}
+      {/* ================= STEP: WRITING (EXACT BENCHPREP 50/50 SPLIT) ================= */}
       {currentStep.kind === "writing" && (() => {
         const task = currentStep.task;
         const val = writingTexts[task.section] || "";
         const wc = val.trim() ? val.trim().split(/\s+/).filter(Boolean).length : 0;
 
         return (
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-12 min-h-[620px] lg:h-[650px]">
-            {/* Left Pane (~33% Official Paragon Writing Prompt Column, #f7f7f7) */}
-            <div className="lg:col-span-4 bg-[#f7f7f7] p-5 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
-              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1d557e] font-en">
-                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
+            {/* Left Pane (50%, Pure White #ffffff): Task Heading + Scenario */}
+            <div className="bg-white p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] space-y-4 overflow-y-auto">
+              <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
+                Writing Task {task.task_number}: {task.title}
+              </h2>
+              <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
                   i
                 </span>
                 <span>Read the following information.</span>
               </div>
 
-              <div className="text-[14px] text-[#3d4145] leading-[1.6] whitespace-pre-line font-en" dir="ltr">
+              <div className="text-[14px] text-[#222222] leading-[1.65] whitespace-pre-line font-en" dir="ltr">
                 {task.prompt_text}
-                {task.email_bullets && task.email_bullets.length > 0 && (
-                  <ul className="list-disc pl-5 mt-3 space-y-1.5 text-[13.5px]">
-                    {task.email_bullets.map((b, bi) => (
-                      <li key={bi}>{b}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
-
-              {task.task_number === 2 && (
-                <div className="space-y-2" dir="ltr">
-                  <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
-                    Choose ONE Survey Option:
-                  </div>
-                  <div className="space-y-2">
-                    {(["A", "B"] as const).map((opt) => {
-                      const desc =
-                        opt === "A"
-                          ? task.option_a || "Option A as described in the survey prompt."
-                          : task.option_b || "Option B as described in the survey prompt.";
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setWritingSurveyChoice(opt)}
-                          className={`w-full p-3 rounded-xl border-2 text-left text-xs transition cursor-pointer ${
-                            writingSurveyChoice === opt
-                              ? "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-100 border-indigo-600"
-                              : "bg-surface text-text-main border-card-border hover:border-indigo-300"
-                          }`}
-                        >
-                          <span className="font-black mr-1.5">Option {opt}:</span>
-                          <span>{desc}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
             </div>
 
-            {/* Right Pane (~67% Official Paragon Writing Editor Column, #eef5f8) */}
-            <div className="lg:col-span-8 bg-[#eef5f8] p-5 flex flex-col justify-between space-y-3 overflow-y-auto">
-              <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
-                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+            {/* Right Pane (50%, Ice-Blue #eef8f9): Prompt Bullets / Survey Options ABOVE Textarea */}
+            <div className="bg-[#eef8f9] p-6 flex flex-col space-y-4 overflow-y-auto">
+              <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
+                <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                   i
                 </span>
                 <span>
                   {task.task_number === 1
-                    ? `Write an email in about ${task.min_words}–${task.max_words} words.`
-                    : `Choose the option that you prefer and explain your reasons in about ${task.min_words}–${task.max_words} words.`}
+                    ? `Write an email in about ${task.min_words}-${task.max_words} words. Your email should do the following things:`
+                    : `Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about ${task.min_words}-${task.max_words} words.`}
                 </span>
               </div>
 
+              {task.task_number === 1 && task.email_bullets && task.email_bullets.length > 0 && (
+                <ul className="list-disc pl-6 space-y-1.5 text-[14px] text-[#222222] font-en">
+                  {task.email_bullets.map((b, bi) => (
+                    <li key={bi}>{b}</li>
+                  ))}
+                </ul>
+              )}
+
+              {task.task_number === 2 && (
+                <div className="space-y-2" dir="ltr">
+                  {(["A", "B"] as const).map((opt) => {
+                    const desc =
+                      opt === "A"
+                        ? task.option_a || "Option A as described in the survey prompt."
+                        : task.option_b || "Option B as described in the survey prompt.";
+                    return (
+                      <label
+                        key={opt}
+                        className="flex items-start gap-2.5 text-[14px] text-[#222222] font-en cursor-pointer"
+                      >
+                        <input
+                          type="radio"
+                          name={`writing-survey-${task.section}`}
+                          checked={writingSurveyChoice === opt}
+                          onChange={() => setWritingSurveyChoice(opt)}
+                          className="mt-1 w-4 h-4 accent-[#0d5bd9] cursor-pointer shrink-0"
+                        />
+                        <span>
+                          <strong>Option {opt}.</strong> {desc}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+
               <textarea
                 dir="ltr"
+                spellCheck
                 value={val}
                 onChange={(e) =>
                   setWritingTexts((prev) => ({ ...prev, [task.section]: e.target.value }))
@@ -1803,16 +1878,11 @@ export default function CelpipFullMockRunner({
                   }
                 }}
                 placeholder="Type your response here..."
-                className="w-full min-h-[360px] flex-1 p-3.5 rounded-none border border-[#cccccc] bg-white text-[14px] text-[#333333] leading-relaxed font-en focus:outline-none focus:border-[#337ab7]"
+                className="w-full min-h-[300px] flex-1 p-3 rounded-none border border-[#999999] bg-white text-[14px] text-[#222222] leading-relaxed font-en focus:outline-none focus:border-[#0d5bd9]"
               />
 
-              <div className="flex items-center justify-between text-xs text-[#53565a] font-en pt-1" dir="ltr">
-                <span className="font-semibold">
-                  Words: <strong className={wc >= task.min_words && wc <= task.max_words ? "text-emerald-700" : "text-[#000000]"}>{wc}</strong>
-                </span>
-                <span className="text-[11px] text-[#666]">
-                  Target: {task.min_words}–{task.max_words} words
-                </span>
+              <div className="text-[13px] text-[#222222] font-en" dir="ltr">
+                {wc} {wc === 1 ? "word" : "words"}
               </div>
             </div>
           </div>
@@ -1883,98 +1953,160 @@ export default function CelpipFullMockRunner({
         const chosenCard = isS5TwoStage ? task.compare_options![s5SelectedChoice] : null;
         const savedRec = speakingRecordings[task.section];
 
-        return (
-          <div className="p-5 sm:p-6 rounded-2xl ui-card border border-card-border shadow-xs space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-3">
-              <div>
-                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase">
-                  CELPIP Speaking • Task {task.task_number} of {mock.speaking.length}
-                </span>
-                <h2 className="text-base sm:text-lg font-extrabold text-text-main font-en" dir="ltr">
-                  {task.title}
-                </h2>
-              </div>
-
-              <div className="flex items-center gap-2" dir="rtl">
-                <span
-                  className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold border ${
-                    speakingPhase === "recording"
-                      ? "bg-rose-600 text-white border-rose-500 animate-pulse"
-                      : "bg-surface text-text-main border-card-border"
-                  }`}
-                >
-                  {speakingPhase === "select"
-                    ? `انتخاب گزینه: ${formatClock(speakingSecondsLeft)}`
-                    : speakingPhase === "prep"
-                    ? `آماده‌سازی: ${formatClock(speakingSecondsLeft)}`
-                    : speakingPhase === "recording"
-                    ? `🔴 در حال ضبط: ${formatClock(speakingSecondsLeft)}`
-                    : "✅ تکمیل شد"}
-                </span>
-              </div>
+        const renderBenchPrepSpeakingCard = (maxW = "max-w-[460px]") => (
+          <div className={`w-full ${maxW} px-6 py-5 bg-[#dbdde0] rounded-[12px] flex items-center gap-5`}>
+            <div className="w-16 h-16 rounded-[8px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
+              {speakingPhase === "recording" ? (
+                <Mic className="w-8 h-8 text-[#53565a]" />
+              ) : (
+                <Clock className="w-8 h-8 text-[#7c848e]" />
+              )}
             </div>
+            <div className="flex-1 text-center space-y-2 font-en">
+              <div className="text-[15px] font-medium text-[#222222]">
+                {speakingPhase === "select" || speakingPhase === "prep"
+                  ? "Preparation Time"
+                  : speakingPhase === "recording"
+                  ? "Recording..."
+                  : "Recording Complete"}
+              </div>
+              {speakingPhase === "select" || speakingPhase === "prep" ? (
+                <div className="text-[22px] font-normal text-[#0d5692] font-mono">
+                  {speakingSecondsLeft}
+                </div>
+              ) : speakingPhase === "recording" ? (
+                <div className="w-full h-3.5 bg-[#e9eaec] border border-[#c6cbd1] overflow-hidden">
+                  <div
+                    className="h-full bg-[#0d1424] transition-all duration-300"
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        Math.max(0, ((task.duration_seconds - speakingSecondsLeft) / Math.max(1, task.duration_seconds)) * 100)
+                      )}%`,
+                    }}
+                  />
+                </div>
+              ) : (
+                <div className="text-xs text-[#53565a]">Click &quot;Next&quot; to continue.</div>
+              )}
+            </div>
+          </div>
+        );
+
+        return (
+          <div
+            dir="ltr"
+            className={`p-6 sm:p-8 min-h-[580px] space-y-5 ${
+              isS5TwoStage && speakingPhase !== "select" ? "bg-[#eef8f9]" : "bg-white"
+            }`}
+          >
+            <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d] font-en">
+              Speaking Task {task.task_number}: {task.title}
+            </h2>
 
             {isS5TwoStage ? (
               speakingPhase === "select" ? (
-                <div className="space-y-4" dir="ltr">
-                  <p className="text-sm font-medium text-text-main bg-surface p-3.5 rounded-xl border border-card-border">
-                    {task.compare_step1_prompt || task.prompt_text}
+                <div className="space-y-4">
+                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                      i
+                    </span>
+                    <span>{task.compare_step1_prompt || task.prompt_text}</span>
+                  </div>
+                  <p className="text-[13px] font-bold text-[#222222] font-en">
+                    If you do not choose, the computer will choose one for you. You do not need to speak for this part.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
                     {task.compare_options!.map((opt, oi) => (
-                      <button
+                      <label
                         key={oi}
-                        type="button"
-                        onClick={() => setS5SelectedChoice(oi)}
-                        className={`p-3 rounded-xl border-2 text-left transition cursor-pointer space-y-2 ${
-                          s5SelectedChoice === oi
-                            ? "border-blue-600 bg-blue-50/60 dark:bg-blue-950/30 ring-2 ring-blue-500/20"
-                            : "border-card-border bg-surface hover:border-blue-300"
+                        className={`p-5 cursor-pointer space-y-3 transition flex flex-col ${
+                          s5SelectedChoice === oi ? "bg-[#eef8f9]/60" : "bg-white hover:bg-[#f7f7f7]"
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-text-main">
-                            Option {oi === 0 ? "A" : "B"}: {opt.name}
-                          </span>
-                          {opt.price && (
-                            <span className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-200 text-[11px] font-bold">
-                              {opt.price}
-                            </span>
-                          )}
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="radio"
+                            name={`s5-choice-${task.section}`}
+                            checked={s5SelectedChoice === oi}
+                            onChange={() => setS5SelectedChoice(oi)}
+                            className="w-[18px] h-[18px] accent-[#0d5bd9] cursor-pointer"
+                          />
                         </div>
-                        <img src={opt.image_url} alt={opt.name} className="w-full h-44 object-contain rounded-lg bg-white" />
+                        <div className="flex justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={opt.image_url} alt={opt.name} className="h-44 w-auto max-w-full object-contain" />
+                        </div>
+                        <div className="text-center font-bold text-[14px] text-[#111111] font-en">
+                          {opt.name} {opt.price ? `(${opt.price})` : ""}
+                        </div>
                         {Array.isArray(opt.specs) && opt.specs.length > 0 && (
-                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-text-muted">
+                          <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#222222] font-en">
                             {opt.specs.map((sp, si) => (
                               <li key={si}>{sp}</li>
                             ))}
                           </ul>
                         )}
-                      </button>
+                      </label>
                     ))}
                   </div>
+                  <div className="pt-2 flex justify-center">{renderBenchPrepSpeakingCard()}</div>
                 </div>
               ) : (
-                <div className="space-y-4" dir="ltr">
-                  <p className="text-sm font-medium text-text-main bg-surface p-3.5 rounded-xl border border-card-border">
-                    {task.compare_step2_prompt || task.prompt_text}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {chosenCard && (
-                      <div className="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                            ✓ Your Choice: {chosenCard.name}
-                          </span>
-                          {chosenCard.price && (
-                            <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold">
-                              {chosenCard.price}
-                            </span>
-                          )}
+                <div className="space-y-4">
+                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                      i
+                    </span>
+                    <span>{task.compare_step2_prompt || task.prompt_text}</span>
+                  </div>
+                  {/* Exact BenchPrep Order: LEFT = Counter/Family's Choice, RIGHT = Your Choice */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
+                    {task.compare_counter_option && (
+                      <div className="p-5 space-y-3">
+                        <div className="text-center font-bold text-[15px] text-[#111111] font-en">
+                          {task.compare_counter_option.badge || "Your Family's Choice"}
                         </div>
-                        <img src={chosenCard.image_url} alt={chosenCard.name} className="w-full h-44 object-contain rounded-lg bg-white" />
+                        <div className="flex justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={task.compare_counter_option.image_url}
+                            alt={task.compare_counter_option.name}
+                            className="h-44 w-auto max-w-full object-contain"
+                          />
+                        </div>
+                        <div className="font-bold text-[14px] text-[#111111] font-en">
+                          {task.compare_counter_option.name}{" "}
+                          {task.compare_counter_option.price ? `(${task.compare_counter_option.price})` : ""}
+                        </div>
+                        {Array.isArray(task.compare_counter_option.specs) &&
+                          task.compare_counter_option.specs.length > 0 && (
+                            <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#222222] font-en">
+                              {task.compare_counter_option.specs.map((sp, si) => (
+                                <li key={si}>{sp}</li>
+                              ))}
+                            </ul>
+                          )}
+                      </div>
+                    )}
+                    {chosenCard && (
+                      <div className="p-5 space-y-3">
+                        <div className="text-center font-bold text-[15px] text-[#111111] font-en">
+                          Your Choice
+                        </div>
+                        <div className="flex justify-center">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={chosenCard.image_url}
+                            alt={chosenCard.name}
+                            className="h-44 w-auto max-w-full object-contain"
+                          />
+                        </div>
+                        <div className="font-bold text-[14px] text-[#111111] font-en">
+                          {chosenCard.name} {chosenCard.price ? `(${chosenCard.price})` : ""}
+                        </div>
                         {Array.isArray(chosenCard.specs) && chosenCard.specs.length > 0 && (
-                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-text-muted">
+                          <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#222222] font-en">
                             {chosenCard.specs.map((sp, si) => (
                               <li key={si}>{sp}</li>
                             ))}
@@ -1982,35 +2114,14 @@ export default function CelpipFullMockRunner({
                         )}
                       </div>
                     )}
-                    {task.compare_counter_option && (
-                      <div className="p-3 rounded-xl border border-card-border bg-surface space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-text-muted">
-                            Counter Option: {task.compare_counter_option.name}
-                          </span>
-                          {task.compare_counter_option.price && (
-                            <span className="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold">
-                              {task.compare_counter_option.price}
-                            </span>
-                          )}
-                        </div>
-                        <img src={task.compare_counter_option.image_url} alt={task.compare_counter_option.name} className="w-full h-44 object-contain rounded-lg bg-white" />
-                        {Array.isArray(task.compare_counter_option.specs) && task.compare_counter_option.specs.length > 0 && (
-                          <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-text-muted">
-                            {task.compare_counter_option.specs.map((sp, si) => (
-                              <li key={si}>{sp}</li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    )}
                   </div>
+                  <div className="pt-2 flex justify-center">{renderBenchPrepSpeakingCard()}</div>
                 </div>
               )
             ) : (
-              <div className="space-y-5" dir="ltr">
-                <div className="flex items-start gap-2 text-[15px] font-bold text-[#1d557e] font-en pb-3 border-b border-[#e5e9ee] leading-snug">
-                  <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+              <div className="space-y-5">
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en pb-3 border-b border-[#e5e9ee] leading-snug">
+                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                     i
                   </span>
                   <span>{task.prompt_text}</span>
@@ -2018,7 +2129,7 @@ export default function CelpipFullMockRunner({
 
                 {task.image_url ? (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-7 bg-white border border-[#d9dee3] p-2">
+                    <div className="lg:col-span-6 bg-white border border-[#cccccc] p-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={task.image_url}
@@ -2027,85 +2138,13 @@ export default function CelpipFullMockRunner({
                         className="w-full h-auto object-contain cursor-zoom-in"
                       />
                     </div>
-                    <div className="lg:col-span-5 flex flex-col items-center justify-start pt-2">
-                      <div className="w-full max-w-[360px] px-5 py-4 bg-[#dcdfe5] rounded-[8px] flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-[6px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
-                          {speakingPhase === "recording" ? (
-                            <Mic className="w-7 h-7 text-[#cc0000] animate-pulse" />
-                          ) : (
-                            <Clock className="w-7 h-7 text-[#7c848e]" />
-                          )}
-                        </div>
-                        <div className="flex-1 text-center space-y-1.5 font-en">
-                          <div className="text-[14px] font-medium text-[#222222]">
-                            {speakingPhase === "prep"
-                              ? "Preparation Time"
-                              : speakingPhase === "recording"
-                              ? "Recording..."
-                              : "Recording Complete"}
-                          </div>
-                          {speakingPhase === "prep" ? (
-                            <div className="text-lg font-bold text-[#1d557e] font-mono">
-                              {speakingSecondsLeft}
-                            </div>
-                          ) : speakingPhase === "recording" ? (
-                            <div className="w-full h-3 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
-                              <div
-                                className="h-full bg-[#00b7e6] transition-all duration-300"
-                                style={{
-                                  width: `${Math.min(
-                                    100,
-                                    Math.max(0, ((task.duration_seconds - speakingSecondsLeft) / Math.max(1, task.duration_seconds)) * 100)
-                                  )}%`,
-                                }}
-                              />
-                            </div>
-                          ) : (
-                            <div className="text-xs text-[#53565a]">Click &quot;NEXT&quot; to continue.</div>
-                          )}
-                        </div>
-                      </div>
+                    <div className="lg:col-span-6 flex flex-col items-center justify-start pt-4">
+                      {renderBenchPrepSpeakingCard("max-w-[400px]")}
                     </div>
                   </div>
                 ) : (
-                  <div className="py-8 flex justify-center">
-                    <div className="w-full max-w-[380px] px-5 py-4 bg-[#dcdfe5] rounded-[8px] flex items-center gap-5">
-                      <div className="w-16 h-16 rounded-[6px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
-                        {speakingPhase === "recording" ? (
-                          <Mic className="w-8 h-8 text-[#cc0000] animate-pulse" />
-                        ) : (
-                          <Clock className="w-8 h-8 text-[#7c848e]" />
-                        )}
-                      </div>
-                      <div className="flex-1 text-center space-y-1.5 font-en">
-                        <div className="text-[15px] font-medium text-[#222222]">
-                          {speakingPhase === "prep"
-                            ? "Preparation Time"
-                            : speakingPhase === "recording"
-                            ? "Recording..."
-                            : "Recording Complete"}
-                        </div>
-                        {speakingPhase === "prep" ? (
-                          <div className="text-xl font-bold text-[#1d557e] font-mono">
-                            {speakingSecondsLeft}
-                          </div>
-                        ) : speakingPhase === "recording" ? (
-                          <div className="w-full h-3.5 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
-                            <div
-                              className="h-full bg-[#00b7e6] transition-all duration-300"
-                              style={{
-                                width: `${Math.min(
-                                  100,
-                                  Math.max(0, ((task.duration_seconds - speakingSecondsLeft) / Math.max(1, task.duration_seconds)) * 100)
-                                )}%`,
-                              }}
-                            />
-                          </div>
-                        ) : (
-                          <div className="text-xs text-[#53565a]">Click &quot;NEXT&quot; to continue.</div>
-                        )}
-                      </div>
-                    </div>
+                  <div className="py-10 flex justify-center">
+                    {renderBenchPrepSpeakingCard("max-w-[480px]")}
                   </div>
                 )}
               </div>
@@ -2434,9 +2473,9 @@ export default function CelpipFullMockRunner({
               <button
                 type="button"
                 onClick={handlePrevStep}
-                className="px-3.5 py-0.5 bg-[#337ab7] hover:bg-[#286090] text-white border border-[#2e6da4] rounded-none text-[13px] font-bold uppercase tracking-wide cursor-pointer transition"
+                className="px-4 py-1 bg-[#0d5bd9] hover:bg-[#0046b8] text-white border border-[#0a4ab5] rounded-[2px] text-[13px] font-medium cursor-pointer transition"
               >
-                BACK
+                Back
               </button>
             )}
           </div>
