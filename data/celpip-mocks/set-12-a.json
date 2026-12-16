@@ -159,7 +159,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to help moved area house."
+      "context_intro": "You are about to hear a conversation between a man and a woman at the tile store. The woman works at the tile store, and the man is a customer."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: bunch stuff split meet."
+      "context_intro": "You will hear a conversation between two people, a brother and a sister, who are at a mall."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: northwest hydro constance speaking."
+      "context_intro": "You will hear a conversation between a man and a woman."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a short news item about seven-year-old dustin sandoval both."
+      "context_intro": "You will hear a news story about a boy."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: josh ryan nadine friends."
+      "context_intro": "You will watch a conversation among three people. There are two men, Josh and Ryan, and one woman, Nadine. They are friends who have run into each other in a neighborhood coffee shop."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on addition bike lanes densely."
+      "context_intro": "You will hear a presentation about cycling in the city."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Dear Joan, I enjoyed receiving your postcards with the glowing descriptions of your recent trip to Europe. Of course, when I told Benny about your trip, he wanted to revisit Paris immediately, especially after an unusual dining experience we had here last week. Being the food critic for the Winnipeg Daily News for ten years now, Benny thought that he’d seen and tasted everything. Well, that was until last Friday night. We went to a new restaurant called Le French, on the corner of Davis Street and Park Avenue. Imagine our surprise when we discovered that this restaurant specializes in Italian cuisine. When Benny asked the waiter why the owners decided to name an Italian restaurant Le French, he simply said, “Don’t ask me!” Then a little while later, this same waiter knocked over Benny’s wine glass, spilling red wine onto Benny’s pants. The waiter merely said, “Oops, sorry!” and left us to fend for ourselves. After finding some extra napkins and cleaning up the wine, Benny fleetingly thought of leaving, but, being a consummate professional reviewer and hoping that the food might surpass the service, we stayed. Was that ever a mistake! I ordered spaghetti with tomato sauce—that’s about as simple a meal as you can get—and Benny decided to try the restaurant specialty, lasagna. Well, my spaghetti was not fully cooked, and the tomato sauce tasted like the canned sauces you would find on a supermarket shelf. Benny’s lasagna was inedible—full of dry cheese and very little sauce. Fortunately, the fresh bread eased our hunger somewhat, although the butter was cold and much too hard to spread, which didn’t improve our mood. As we were about to leave, the restaurant owner apologized for ruining Benny’s pants and said that Benny didn’t have to pay for his meal. However, he did not offer to compensate Benny for his ruined trousers. Benny wants to give Le French a special award for the worst culinary experience he’s ever had, but I’m trying to calm him down a bit before he writes a highly critical review. Give us a call before you come to town next month and we’ll arrange to go somewhere special to celebrate your birthday—but rest assured that it won’t be Le French. Cheers,",
+      "passage_text": "Dear Joan,\n\nI enjoyed receiving your postcards with the glowing descriptions of your recent trip to Europe. Of course, when I told Benny about your trip, he wanted to revisit Paris immediately, especially after an unusual dining experience we had here last week. Being the food critic for the Winnipeg Daily News for ten years now, Benny thought that he’d seen and tasted everything. Well, that was until last Friday night.\n\nWe went to a new restaurant called Le French, on the corner of Davis Street and Park Avenue. Imagine our surprise when we discovered that this restaurant specializes in Italian cuisine. When Benny asked the waiter why the owners decided to name an Italian restaurant Le French, he simply said, “Don’t ask me!” Then a little while later, this same waiter knocked over Benny’s wine glass, spilling red wine onto Benny’s pants. The waiter merely said, “Oops, sorry!” and left us to fend for ourselves. After finding some extra napkins and cleaning up the wine, Benny fleetingly thought of leaving, but, being a consummate professional reviewer and hoping that the food might surpass the service, we stayed. Was that ever a mistake!\n\nI ordered spaghetti with tomato sauce—that’s about as simple a meal as you can get—and Benny decided to try the restaurant specialty, lasagna. Well, my spaghetti was not fully cooked, and the tomato sauce tasted like the canned sauces you would find on a supermarket shelf. Benny’s lasagna was inedible—full of dry cheese and very little sauce. Fortunately, the fresh bread eased our hunger somewhat, although the butter was cold and much too hard to spread, which didn’t improve our mood.\n\nAs we were about to leave, the restaurant owner apologized for ruining Benny’s pants and said that Benny didn’t have to pay for his meal. However, he did not offer to compensate Benny for his ruined trousers. Benny wants to give Le French a special award for the worst culinary experience he’s ever had, but I’m trying to calm him down a bit before he writes a highly critical review.\n\nGive us a call before you come to town next month and we’ll arrange to go somewhere special to celebrate your birthday—but rest assured that it won’t be Le French.\n\nCheers,",
       "items": [
         {
           "id": "r1-q1",
@@ -987,7 +987,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "A recent study of 500 Canadian companies having 50 or more employees found that firms with predominantly female senior management have a higher return on investment than companies whose top tier is comprised of less than 45% women. Yet, overall, women occupy only 24% of the upper echelons. The study, says its author Peyton Zoldy, raises the question of why workplace gender imbalance still exists and how it’s best addressed. “It’s significant,” says Zoldy, “because in twenty-first century Canada, people tend to believe, rightly or wrongly, that advancement is based on achievements, not chromosomes.” Lesley Ortlieb, who teaches organizational behaviour at the University of Manitoba, thinks the imbalance stems from women’s reluctance to lobby for promotion. While men tend to jump at the chance to advance to senior positions, says Ortlieb, women hold back until they’re sure they’re ready. \" Women often view self - promotion as somehow distasteful or dicey, \" Ortlieb says. “Risk aversion often holds them back. Ironically, this is a quality needed in upper management roles.\" Dalhousie University business professor Cassidy Novak believes that breaking through the so - called glass ceiling into top management roles is up to women, who should promote themselves more.\"Women are usually better educated than men\", Novak says, \"yet they’re less able to visualize themselves in senior positions. Historically, business culture has stereotypically represented male talent, not female talent. It’s up to women themselves to aspire to top positions and be more strategic about how to get there.\" Nevertheless, Kris Starowitz, human resources professional at consulting firm Taylor Moreau, thinks gender diversity isn’t the responsibility of women.\"Women have lofty goals, but many companies don’t recognize them. Senior managers need to take an active role in achieving workplace gender balance.” For Starowitz, striving for gender balance is part of a good business strategy. \" Companies must actively create an environment where women feel comfortable discussing their accomplishments and goals, because, ultimately, what’s good for women is good for the company.In successful companies, what you see at all levels, including the top, is diversity.Talent is genderless.”",
+      "passage_text": "A recent study of 500 Canadian companies having 50 or more employees found that firms with predominantly female senior management have a higher return on investment than companies whose top tier is comprised of less than 45% women. Yet, overall, women occupy only 24% of the upper echelons. The study, says its author Peyton Zoldy, raises the question of why workplace gender imbalance still exists and how it’s best addressed. “It’s significant,” says Zoldy, “because in twenty-first century Canada, people tend to believe, rightly or wrongly, that advancement is based on achievements, not chromosomes.”\n\nLesley Ortlieb, who teaches organizational behaviour at the University of Manitoba, thinks the imbalance stems from women’s reluctance to lobby for promotion. While men tend to jump at the chance to advance to senior positions, says Ortlieb, women hold back until they’re sure they’re ready. \" Women often view self - promotion as somehow distasteful or dicey, \" Ortlieb says. “Risk aversion often holds them back. Ironically, this is a quality needed in upper management roles.\"\n\nDalhousie University business professor Cassidy Novak believes that breaking through the so - called glass ceiling into top management roles is up to women, who should promote themselves more.\"Women are usually better educated than men\", Novak says, \"yet they’re less able to visualize themselves in senior positions. Historically, business culture has stereotypically represented male talent, not female talent. It’s up to women themselves to aspire to top positions and be more strategic about how to get there.\"\n\nNevertheless, Kris Starowitz, human resources professional at consulting firm Taylor Moreau, thinks gender diversity isn’t the responsibility of women.\"Women have lofty goals, but many companies don’t recognize them. Senior managers need to take an active role in achieving workplace gender balance.” For Starowitz, striving for gender balance is part of a good business strategy. \"\n\nCompanies must actively create an environment where women feel comfortable discussing their accomplishments and goals, because, ultimately, what’s good for women is good for the company.In successful companies, what you see at all levels, including the top, is diversity.Talent is genderless.”",
       "items": [
         {
           "id": "r4-q1",

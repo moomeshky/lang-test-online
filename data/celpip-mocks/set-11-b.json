@@ -159,7 +159,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to ordered birthday cake picked."
+      "context_intro": "You will hear a conversation between a man and a woman at a grocery store bakery. The woman works at the store. The man is a customer."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: morning rebecca grab coffee."
+      "context_intro": "You are about to hear a conversation between a man and a woman."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: meeting working children camp."
+      "context_intro": "You will hear a conversation between two people about teaching."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a short news item about sharon smith head librarian."
+      "context_intro": "You will hear a news item about a community development issue."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: edward likely heard company."
+      "context_intro": "You will watch a discussion among three employees. There are two men and one woman. They are meeting to discuss a change at work."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on sole responsibility corporation economist."
+      "context_intro": "You will hear a presentation about social responsibility."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Dear Kristin, I can’t believe I’m going to be visiting you in only three weeks! Since you moved away, you’ve already come back to Vancouver to visit. It’s about time I repaid the favour. I can’t wait to see Norway at last. Although I know you recently moved to an apartment in Oslo, I’d love to visit your parents’ farm that you’ve told me so much about, especially since I’ll be there in spring. The pictures you showed me of the flowers blooming in the hills were incredible. As we discussed before, I’m still up for traveling around Europe for a week after you show me around Norway. I agree with you that buying a train pass and stopping off at various cities would be fun, and also the least expensive way of getting around. I looked into my budget and I’ve been able to save a lot more than I expected, so we could even travel in the Comfort class rather than the Economy class which we had originally intended. For a 3-hour train ride, Comfort class tickets are around $90, and Economy tickets are $60. I don’t mind either way, but wider seats sound a lot more luxurious. It is up to you. Just let me know what you decide. I propose we fly to Amsterdam to start off and then take the train from there. I’d like to spend at least a few days exploring Amsterdam. My mother attended a business conference there last year and she said I’d love it. I’m interested in visiting the museum of Van Gogh, as he’s always been my favourite artist. The museum has the biggest collection in the world of Van Gogh’s art, with some 200 paintings and over 550 sketches. That would be amazing to see. After Amsterdam, I’m not picky where we go with the train pass. I’d love to visit Paris and Brussels, but we could also just not plan anything and decide in the moment. As long as I’m back in Oslo on Aug 27th for my flight back to Vancouver, I’m up for anything. I’ll call you in a few days to give you my flight details. I’m so excited to see you! Alex",
+      "passage_text": "Dear Kristin,\n\nI can’t believe I’m going to be visiting you in only three weeks! Since you moved away, you’ve already come back to Vancouver to visit. It’s about time I repaid the favour. I can’t wait to see Norway at last. Although I know you recently moved to an apartment in Oslo, I’d love to visit your parents’ farm that you’ve told me so much about, especially since I’ll be there in spring. The pictures you showed me of the flowers blooming in the hills were incredible.\n\nAs we discussed before, I’m still up for traveling around Europe for a week after you show me around Norway. I agree with you that buying a train pass and stopping off at various cities would be fun, and also the least expensive way of getting around. I looked into my budget and I’ve been able to save a lot more than I expected, so we could even travel in the Comfort class rather than the Economy class which we had originally intended. For a 3-hour train ride, Comfort class tickets are around $90, and Economy tickets are $60. I don’t mind either way, but wider seats sound a lot more luxurious. It is up to you. Just let me know what you decide.\n\nI propose we fly to Amsterdam to start off and then take the train from there. I’d like to spend at least a few days exploring Amsterdam. My mother attended a business conference there last year and she said I’d love it. I’m interested in visiting the museum of Van Gogh, as he’s always been my favourite artist. The museum has the biggest collection in the world of Van Gogh’s art, with some 200 paintings and over 550 sketches. That would be amazing to see.\n\nAfter Amsterdam, I’m not picky where we go with the train pass. I’d love to visit Paris and Brussels, but we could also just not plan anything and decide in the moment. As long as I’m back in Oslo on Aug 27th for my flight back to Vancouver, I’m up for anything. I’ll call you in a few days to give you my flight details. I’m so excited to see you!\n\nAlex",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Alex, I was thrilled to get your letter, and I’m really looking forward to seeing you again. I appreciate your [7 _____] budgeting. However, I think I can go along with your budget. My brother is driving out to my parents’ [8 _____] t",
       "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Alex, I was thrilled to get your letter, and I’m really looking forward to seeing you again. I appreciate your [[BLANK:7]] budgeting. However, I think I can go along with your budget. My brother is driving out to my parents’ [[BLANK:8]] t",
       "items": [
@@ -989,7 +989,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "The Demise of Bricks-and-Mortar Retailers As yet another department store chain closes its doors forever today, we find ourselves on the cusp of a retail revolution. This past year, more than 3,200 bricks-and-mortar retailers have closed, and that number is expected to exceed 8,600 prior to the year’s end. To put this in perspective, 2008, the worst year on record for store closures, saw a total of 6,163 closings. Adding salt to the wounds of nosediving stores are the recent statements of billionaire investor Wayne Branson. Branson foresees a complete overhaul of the retail industry within a decade: “The world is continually evolving; today’s department store is online.” Branson is also putting his money where his mouth is by selling his shares in the retail industry. “Retail has always been a cutthroat industry, and cracking the code to online success can elude even the savviest of businesspeople,” he admits. Economist Max Ling highlights that retail is being dramatically altered by the rise of e-commerce and shifts in consumer spending. “People nowadays are opting to spend money on experiences rather than goods, choosing to enjoy trips, live music, culinary delights, and the latest tech gadgets rather than purchasing clothing and accessories. Investors believe this signals a permanent shift in consumers’ spending habits, since retail decline is occurring despite a robust economy,” says Ling. Strategic retail advisor Simone Schule insists that it is not all doom and gloom for all bricks-and-mortar retailers. Schule argues that we are seeing the collapse of the middle road: those who offer decent prices, but not the best; those who have some services, but nothing impressive; or those whose products are abundant, but not unique. According to Schule, “brands that offer great value and purchasing efficiency are succeeding. Think of any number of dollar stores. These companies are actually opening new locations. They’re seeing strong growth, as are many luxury brands and high-end specialty stores.” Perhaps this is the era of the consumer. The writing is on the wall: retailers need to meet the needs of consumers, and if buyers’ demands fall on deaf ears, so long! Omar Lopez",
+      "passage_text": "The Demise of Bricks-and-Mortar Retailers\n\nAs yet another department store chain closes its doors forever today, we find ourselves on the cusp of a retail revolution. This past year, more than 3,200 bricks-and-mortar retailers have closed, and that number is expected to exceed 8,600 prior to the year’s end. To put this in perspective, 2008, the worst year on record for store closures, saw a total of 6,163 closings.\n\nAdding salt to the wounds of nosediving stores are the recent statements of billionaire investor Wayne Branson. Branson foresees a complete overhaul of the retail industry within a decade: “The world is continually evolving; today’s department store is online.” Branson is also putting his money where his mouth is by selling his shares in the retail industry. “Retail has always been a cutthroat industry, and cracking the code to online success can elude even the savviest of businesspeople,” he admits.\n\nEconomist Max Ling highlights that retail is being dramatically altered by the rise of e-commerce and shifts in consumer spending. “People nowadays are opting to spend money on experiences rather than goods, choosing to enjoy trips, live music, culinary delights, and the latest tech gadgets rather than purchasing clothing and accessories. Investors believe this signals a permanent shift in consumers’ spending habits, since retail decline is occurring despite a robust economy,” says Ling.\n\nStrategic retail advisor Simone Schule insists that it is not all doom and gloom for all bricks-and-mortar retailers. Schule argues that we are seeing the collapse of the middle road: those who offer decent prices, but not the best; those who have some services, but nothing impressive; or those whose products are abundant, but not unique.\n\nAccording to Schule, “brands that offer great value and purchasing efficiency are succeeding. Think of any number of dollar stores. These companies are actually opening new locations. They’re seeing strong growth, as are many luxury brands and high-end specialty stores.”\n\nPerhaps this is the era of the consumer. The writing is on the wall: retailers need to meet the needs of consumers, and if buyers’ demands fall on deaf ears, so long!\n\nOmar Lopez",
       "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. Despite [6 _____]",
       "inline_cloze_text": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. Despite [[BLANK:6]]",
       "items": [

@@ -159,7 +159,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to welcome bulk club membership."
+      "context_intro": "You will hear a conversation between a man and a woman at a large warehouse store. The man works at the store."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: looking care absolutely pressure."
+      "context_intro": "You will hear a conversation between two neighbours."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a conversation between two people discussing information about information: staff meeting missed important."
+      "context_intro": "You will hear a conversation between two office colleagues who are in the lunch room."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a short news item about halifax attracts visitors round."
+      "context_intro": "You will hear a news item about a popular event."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: starting painting company takes."
+      "context_intro": "You will watch a discussion among three people. They are starting a painting company. The discussion takes place at the house of one of the people."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on technology workplace norms culture."
+      "context_intro": "You will hear a presentation about a workplace issue."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Good afternoon, I am writing to you regarding the new violin teacher that my daughter has been assigned. My daughter, who is eight years old, has been studying violin at your music school since she was three. As you know, Tara, my daughter’s teacher over this five-year span, recently became seriously ill and had to stop teaching. This was a great disappointment to both my daughter and me, as Tara was truly exceptional at her job. We sincerely hope that she recovers soon. Neither my daughter nor I have been impressed with the teacher chosen to take over Tara’s students. At first I thought the problem was one of adjustment and that it would resolve itself once the teacher was used to the new school and students. However, after 2 months, nothing has improved, and I have come to realize that the teacher is simply unprofessional and poorly qualified. She has been late for almost every one of my daughter’s lessons. While I can understand occasionally being held up in traffic, this problem has become habitual. Since my daughter’s lessons are only 30 minutes long, the 5 to 10 minutes she loses each week due to her teacher’s tardiness are significant. Furthermore, I seriously question whether this teacher should be teaching young children. She has very little patience and frequently loses her temper when my daughter makes a mistake. In addition, my daughter is sent home from each lesson with more pieces than any 8-year-old should be expected to learn in a week. Music is supposed to be her hobby, not her job. Since beginning with this new teacher, I have noticed both my daughter’s confidence and interest in playing the violin have declined significantly, a fact which likely led to the lower-than-usual mark she received on her recent music exam. Therefore, effective immediately, I would ask you to assign her to an alternate instructor. I have been very impressed with your school until now, but if you are unable to find a suitable replacement for this teacher, I will have no other choice but to cancel all of my daughter’s future lessons. Sincerely, Mario Perez",
+      "passage_text": "Good afternoon,\n\nI am writing to you regarding the new violin teacher that my daughter has been assigned. My daughter, who is eight years old, has been studying violin at your music school since she was three. As you know, Tara, my daughter’s teacher over this five-year span, recently became seriously ill and had to stop teaching. This was a great disappointment to both my daughter and me, as Tara was truly exceptional at her job. We sincerely hope that she recovers soon.\n\nNeither my daughter nor I have been impressed with the teacher chosen to take over Tara’s students. At first I thought the problem was one of adjustment and that it would resolve itself once the teacher was used to the new school and students. However, after 2 months, nothing has improved, and I have come to realize that the teacher is simply unprofessional and poorly qualified. She has been late for almost every one of my daughter’s lessons. While I can understand occasionally being held up in traffic, this problem has become habitual. Since my daughter’s lessons are only 30 minutes long, the 5 to 10 minutes she loses each week due to her teacher’s tardiness are significant. Furthermore, I seriously question whether this teacher should be teaching young children. She has very little patience and frequently loses her temper when my daughter makes a mistake. In addition, my daughter is sent home from each lesson with more pieces than any 8-year-old should be expected to learn in a week. Music is supposed to be her hobby, not her job.\n\nSince beginning with this new teacher, I have noticed both my daughter’s confidence and interest in playing the violin have declined significantly, a fact which likely led to the lower-than-usual mark she received on her recent music exam. Therefore, effective immediately, I would ask you to assign her to an alternate instructor. I have been very impressed with your school until now, but if you are unable to find a suitable replacement for this teacher, I will have no other choice but to cancel all of my daughter’s future lessons.\n\nSincerely,\n\nMario Perez",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Mr. Perez, Thank you for your letter. I am very sorry to hear that your [7 _____]",
       "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Mr. Perez, Thank you for your letter. I am very sorry to hear that your [[BLANK:7]]",
       "items": [
@@ -989,7 +989,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "A recent surge of high-profile data breaches has prompted renewed interest in cybersecurity. At issue is the security and confidentiality of thousands of terabytes of business and government data. Some experts are now warning that, unless drastic steps are taken to strengthen cybersecurity, the entire process of digitalization could be threatened. The past few months have been really unnerving for a lot of decision-makers. People read the news and they realize that breaches could happen to their company, often jeopardizing years of work, if not their organization’s very survival,” said Mona Jackman, a federal government policy analyst. “It’s gotten to the point where people are questioning the whole digital revolution. I can’t really say I blame them. When you look at the scale of the leaks and the strength of the organizations that were hacked, you have to feel vulnerable. If you are a small business owner who depends on proprietary information, isn’t it better to leave everything offline and stick with pen and paper methods? Those who say that hacking could somehow harm the IT industry don’t understand the long-term technological forces that are at work. Solutions are being found as more cash is infused into the system,” opined Cassandra Black, an IT industry analyst. “Security consultants make thousands of dollars installing firewalls, authentication software, and cyberactivity monitoring systems. Cybersecurity companies have been flourishing; these high-profile hacking cases are like free publicity for them. However, not everyone believes that more costly, sophisticated systems are the answer to modern cybersecurity threats. “When dealing with hackers, the best tool we have in our arsenal is education,” weighs in Mark Levinstein, Chief Information Officer at a large Canadian engineering consulting firm. “Most of these large leaks were the results of very simple phishing scams, whereby hackers were unwittingly given network access by employees. I don’t worry for the IT industry, because these are basic issues that can be resolved at a low cost, but we need proper training and coordination across the sector.",
+      "passage_text": "A recent surge of high-profile data breaches has prompted renewed interest in cybersecurity. At issue is the security and confidentiality of thousands of terabytes of business and government data. Some experts are now warning that, unless drastic steps are taken to strengthen cybersecurity, the entire process of digitalization could be threatened.\n\nThe past few months have been really unnerving for a lot of decision-makers. People read the news and they realize that breaches could happen to their company, often jeopardizing years of work, if not their organization’s very survival,” said Mona Jackman, a federal government policy analyst. “It’s gotten to the point where people are questioning the whole digital revolution. I can’t really say I blame them. When you look at the scale of the leaks and the strength of the organizations that were hacked, you have to feel vulnerable. If you are a small business owner who depends on proprietary information, isn’t it better to leave everything offline and stick with pen and paper methods?\n\nThose who say that hacking could somehow harm the IT industry don’t understand the long-term technological forces that are at work. Solutions are being found as more cash is infused into the system,” opined Cassandra Black, an IT industry analyst. “Security consultants make thousands of dollars installing firewalls, authentication software, and cyberactivity monitoring systems. Cybersecurity companies have been flourishing; these high-profile hacking cases are like free publicity for them.\n\nHowever, not everyone believes that more costly, sophisticated systems are the answer to modern cybersecurity threats. “When dealing with hackers, the best tool we have in our arsenal is education,” weighs in Mark Levinstein, Chief Information Officer at a large Canadian engineering consulting firm. “Most of these large leaks were the results of very simple phishing scams, whereby hackers were unwittingly given network access by employees. I don’t worry for the IT industry, because these are basic issues that can be resolved at a low cost, but we need proper training and coordination across the sector.",
       "items": [
         {
           "id": "r4-q1",

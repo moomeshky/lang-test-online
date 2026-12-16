@@ -159,7 +159,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to sell transit tickets type."
+      "context_intro": "You will hear a conversation between a customer and a cashier. They are at a convenience store."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: waiting daughter reason teacher."
+      "context_intro": "You will hear a conversation between two parents about a special holiday."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: like speak devo progress."
+      "context_intro": "You will hear a conversation where a man gets information about his son."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a short news item about houseboat clearwater harbour attracting."
+      "context_intro": "You will hear a news item about a houseboat."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: luke grace intend study."
+      "context_intro": "You will watch a conversation between three friends, one woman and two men. They are in a coffee shop discussing different educational options."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on agenda yesterday city council."
+      "context_intro": "You will hear an announcer report on different viewpoints about public transit."
     }
   ],
   "reading": [
@@ -720,7 +720,7 @@
       "section": "celpip_r_part3",
       "title": "Part 3: Reading for Information",
       "duration_seconds": 600,
-      "passage_text": "A.2015 was a big year for all of Canada. Toronto hosted both the Pan American and the Parapan American Games. The Games are one of the largest multi-sport events in the world, along with the Olympic Summer Games and the Asian Games. The Pan American Games (also known as the Pan Am Games) offer opportunities for thousands of top-notch athletes from North, Central, and South America and the Caribbean to compete in a variety of summer sports. The Parapan American Games welcome athletes with physical disabilities. The Games offer great pageantry, excitement, and sportsmanship to sports fans and residents alike. B.The Pan Am Games started in 1951 in Buenos Aires, Argentina. The first Parapan Am Games were held in Mexico City in 1999. The Games have grown in size with each passing year: participation has increased from 2,500 athletes representing 14 nations at the first competition to over 6,000 contenders from 41 countries at the last games. Both the Pan Am and Parapan Am Games take place every four years, in the year before the Summer Olympics and Paralympic Games. Thirty-six sports (eight more than the official Olympic sports) are now featured at the Games. Pan Am sports not found at the Olympics include bowling, karate, baseball, and squash. C.The celebration of the Pan American Games features such rituals and emblems as its own flag, torch, and anthem, in addition to opening and closing ceremonies. Each event also has a mascot—an animal or human figure representing the cultural heritage of the host country. This helps to create a distinct identity and promote the Games. The official mascot of the Toronto Games was Pachi the Porcupine, an animal native to Canada. His depiction was created by a group of eighth grade students from Markham, Ontario. Four friends put their heads together, spent two months perfecting their porcupine, and won the highly competitive Mascot Creation Challenge. D.The 2015 Games were not the first for Canada; Winnipeg, Manitoba, has welcomed renowned athletes from the Americas twice in the past. The most recent Pan Am and Parapan Am Games brought in over 10,000 athletes, coaches, and delegates, along with as many as 250,000 visitors who came to cheer them on. This major international event created immense opportunities for all Canadians, helping to showcase Toronto and Ontario to an international audience, as well as attracting tourists, developing jobs, and encouraging new business investment. Beyond 2015, the Games will provide housing, transportation, educational, and recreational legacies for decades to come.\n\nE. Not given in any of the above paragraphs.",
+      "passage_text": "A.2015 was a big year for all of Canada. Toronto hosted both the Pan American and the Parapan American Games. The Games are one of the largest multi-sport events in the world, along with the Olympic Summer Games and the Asian Games. The Pan American Games (also known as the Pan Am Games) offer opportunities for thousands of top-notch athletes from North, Central, and South America and the Caribbean to compete in a variety of summer sports. The Parapan American Games welcome athletes with physical disabilities. The Games offer great pageantry, excitement, and sportsmanship to sports fans and residents alike.\n\nB.The Pan Am Games started in 1951 in Buenos Aires, Argentina. The first Parapan Am Games were held in Mexico City in 1999. The Games have grown in size with each passing year: participation has increased from 2,500 athletes representing 14 nations at the first competition to over 6,000 contenders from 41 countries at the last games. Both the Pan Am and Parapan Am Games take place every four years, in the year before the Summer Olympics and Paralympic Games. Thirty-six sports (eight more than the official Olympic sports) are now featured at the Games. Pan Am sports not found at the Olympics include bowling, karate, baseball, and squash.\n\nC.The celebration of the Pan American Games features such rituals and emblems as its own flag, torch, and anthem, in addition to opening and closing ceremonies. Each event also has a mascot—an animal or human figure representing the cultural heritage of the host country. This helps to create a distinct identity and promote the Games. The official mascot of the Toronto Games was Pachi the Porcupine, an animal native to Canada. His depiction was created by a group of eighth grade students from Markham, Ontario. Four friends put their heads together, spent two months perfecting their porcupine, and won the highly competitive Mascot Creation Challenge.\n\nD.The 2015 Games were not the first for Canada; Winnipeg, Manitoba, has welcomed renowned athletes from the Americas twice in the past. The most recent Pan Am and Parapan Am Games brought in over 10,000 athletes, coaches, and delegates, along with as many as 250,000 visitors who came to cheer them on. This major international event created immense opportunities for all Canadians, helping to showcase Toronto and Ontario to an international audience, as well as attracting tourists, developing jobs, and encouraging new business investment. Beyond 2015, the Games will provide housing, transportation, educational, and recreational legacies for decades to come.\n\nE. Not given in any of the above paragraphs.",
       "items": [
         {
           "id": "r3-q1",
@@ -846,7 +846,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "A Performance Improvement Plan (PIP) is a constructive means for an employer to provide an underperforming employee with the opportunity to regain good standing in the company. A PIP outlines measurable criteria for improved performance and sets deadlines for meeting said criteria. It also presents actions the employer will take to support the employee in reaching the PIP targets. Nonetheless, not everyone views PIPs as well-intentioned. According to David Brown, HR manager at a leading recruiting agency, “PIPs might as well be called ‘first step toward firing plans.’ Employers use PIPs as a tool to initiate an employee’s dismissal. In effect, companies shield themselves from liability by creating a paper trail of evidence that can be used against an employee in the case of termination. If you have been given a PIP, the company has made up its mind. It’s time to polish your resumé and start job hunting.” Jane Doris, a seasoned corporate manager, disagrees, emphasizing that PIPs clearly demonstrate a company’s commitment to an employee. “If your management has grounds for terminating your contract, they usually simply carry out that decision. If instead they invest their time in a PIP, they likely want to give you a chance.” In some cases, the problem is caused by the individual’s lack of training or by a lack of transparency regarding the employer’s expectations. Doris goes on to say that this is where the solution lies. “By simply clarifying performance requirements, employees on PIPs are given time to prove themselves.” Those who are determined to succeed after a PIP may want to heed the advice of Demi Vazquez, CEO of KC Hiring Solutions: “At the outset, you should make sure your PIP goals are transparent and free of any ambiguity. Then, ask about resources like coaching or literature that could help you achieve your PIP goals. You might also consider asking your overachieving colleagues about their secrets for acing their daily responsibilities. Finally, track your progress daily and share it with your manager in regularly scheduled meetings.”",
+      "passage_text": "A Performance Improvement Plan (PIP) is a constructive means for an employer to provide an underperforming employee with the opportunity to regain good standing in the company. A PIP outlines measurable criteria for improved performance and sets deadlines for meeting said criteria. It also presents actions the employer will take to support the employee in reaching the PIP targets.\n\nNonetheless, not everyone views PIPs as well-intentioned. According to David Brown, HR manager at a leading recruiting agency, “PIPs might as well be called ‘first step toward firing plans.’ Employers use PIPs as a tool to initiate an employee’s dismissal. In effect, companies shield themselves from liability by creating a paper trail of evidence that can be used against an employee in the case of termination. If you have been given a PIP, the company has made up its mind. It’s time to polish your resumé and start job hunting.”\n\nJane Doris, a seasoned corporate manager, disagrees, emphasizing that PIPs clearly demonstrate a company’s commitment to an employee. “If your management has grounds for terminating your contract, they usually simply carry out that decision. If instead they invest their time in a PIP, they likely want to give you a chance.” In some cases, the problem is caused by the individual’s lack of training or by a lack of transparency regarding the employer’s expectations. Doris goes on to say that this is where the solution lies. “By simply clarifying performance requirements, employees on PIPs are given time to prove themselves.”\n\nThose who are determined to succeed after a PIP may want to heed the advice of Demi Vazquez, CEO of KC Hiring Solutions: “At the outset, you should make sure your PIP goals are transparent and free of any ambiguity. Then, ask about resources like coaching or literature that could help you achieve your PIP goals. You might also consider asking your overachieving colleagues about their secrets for acing their daily responsibilities. Finally, track your progress daily and share it with your manager in regularly scheduled meetings.”",
       "items": [
         {
           "id": "r4-q1",

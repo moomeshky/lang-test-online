@@ -159,7 +159,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to membership card joined health."
+      "context_intro": "You will hear a conversation between a woman and a man in a health club. The woman provides customer service; the man is a customer."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: servers restaurant having problem."
+      "context_intro": "You will hear a conversation. The conversation is between two servers at a restaurant. The woman is having a problem at work."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: brings land looking painting."
+      "context_intro": "You will hear a conversation. A man is interested in painting and is at an art supply store."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a short news item about family driving near banff."
+      "context_intro": "You will hear a news item about an unexpected event during a family trip."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: organizing committee meeting discuss."
+      "context_intro": "You will watch a discussion between three people who work together for the same company. They are members of the organizing committee and they’re meeting to discuss an important company event"
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on asha miller grade student."
+      "context_intro": "You will hear a report about the use of uniforms in schools in Canada."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Dear Grandpa, Thank you so much! I was surprised and delighted to receive your parcel and open your thoughtful present. A two-person camping tent is just what I needed. I’ve used it already; my friend Ryan and I spent a week camping in the Kootenay region of BC. We just got back. I was going to use our old family tent, but it’s not only too big, it is also getting pretty worn out, so your gift was perfect. We planned on camping at various locations in the Kootenay region, but we ended up staying at our first campsite for the whole trip. The campground, located on the east side of Arrow Lake, was called McDonald Creek Provincial Park. We were looking forward to the white sand beach, but when we arrived, the park ranger informed us that all the recent rainfall had caused the lake to flood a couple metres higher than normal. The beach was completely submerged. We still had a great time, though, hiking in the beautiful wilderness. We drove a different route to get home so we could pass through the city of Nelson. It looks different from the last time I was there, but that’s not too surprising; I was there just a couple times as a kid. Last time we were there, Dad showed me the house where he had been born, and also your old clothing store. I drove around and I couldn’t find your old house, Grandpa; however, I did find your old store! It’s a cafe now, but they kept your old shop sign as a decoration in the cafe. I got pretty emotional when I saw it. I felt really proud of our family history. Now I’m back in Calgary, but the trip to Nelson made me realize how much I miss you. So, I was thinking that maybe I should fly over to visit you. I have 2 weeks before college starts, so I could come for a week or so. I have enough money saved up from my summer job to pay for the ticket to Montreal. How does that sound? Perhaps the two of us can go camping like in the old days. We haven’t done that since you moved east. I’ll bring the new tent! Love, Greg",
+      "passage_text": "Dear Grandpa,\n\nThank you so much! I was surprised and delighted to receive your parcel and open your thoughtful present. A two-person camping tent is just what I needed. I’ve used it already; my friend Ryan and I spent a week camping in the Kootenay region of BC. We just got back. I was going to use our old family tent, but it’s not only too big, it is also getting pretty worn out, so your gift was perfect.\n\nWe planned on camping at various locations in the Kootenay region, but we ended up staying at our first campsite for the whole trip. The campground, located on the east side of Arrow Lake, was called McDonald Creek Provincial Park. We were looking forward to the white sand beach, but when we arrived, the park ranger informed us that all the recent rainfall had caused the lake to flood a couple metres higher than normal. The beach was completely submerged. We still had a great time, though, hiking in the beautiful wilderness.\n\nWe drove a different route to get home so we could pass through the city of Nelson. It looks different from the last time I was there, but that’s not too surprising; I was there just a couple times as a kid. Last time we were there, Dad showed me the house where he had been born, and also your old clothing store. I drove around and I couldn’t find your old house, Grandpa; however, I did find your old store! It’s a cafe now, but they kept your old shop sign as a decoration in the cafe. I got pretty emotional when I saw it. I felt really proud of our family history.\n\nNow I’m back in Calgary, but the trip to Nelson made me realize how much I miss you. So, I was thinking that maybe I should fly over to visit you. I have 2 weeks before college starts, so I could come for a week or so. I have enough money saved up from my summer job to pay for the ticket to Montreal. How does that sound? Perhaps the two of us can go camping like in the old days. We haven’t done that since you moved east. I’ll bring the new tent! Love,\n\nGreg",
       "items": [
         {
           "id": "r1-q1",
@@ -987,7 +987,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Stephanie Lee is a science teacher at Ryerson Secondary who believes that real science should encourage critical thinking, even if it means challenging what’s written in the textbook. Part of the curriculum involves learning about climate change, and Lee was dismayed to find the textbook material to be \"little more than propaganda, which claims that global warming is chiefly a human-caused phenomenon.\" Lee argues that education is supposed to teach students how to see objectively, yet textbooks often monopolize certain viewpoints and push them as the only truth. In the case of climate change, Lee was appalled to find that no alternative theories were presented. \"The absence of other perspectives seems to indicate that the topic of global warming has been made into a sort of doctrine which seeks to diminish the credibility of other points of view,\" Lee says. Lee taught her students additional perspectives. Not only did she teach the theory of anthropogenic global warming, that is, that global warming is caused by human consumption of fossil fuels and the release of carbon dioxide into the atmosphere, but also taught that throughout history, the earth’s temperature has naturally risen and fallen. Other science teachers at Lee’s school have raised concerns that Lee’s approach is only confusing students. Carol Harvey argues that the greenhouse gas effect and subsequent global warming is not a controversy in the scientific community. It has been proven that humans have increased the amount of greenhouse gases in the atmosphere by roughly 30% in the last 100 years. \"Our textbooks are up to date, and Lee is only prompting students to dismiss valuable textbook information,\" Harvey says. Lee disagrees, asserting that science should not shy away from evaluating multiple perspectives. \"Carbon dioxide changes have not been proven to be the primary cause of global warming,\" Lee says. \"In fact, research indicates the reverse might be happening: global warming might be causing changes in carbon dioxide levels. Either way, my job is to help students to analyze both theories, not simply accept the one presented in the textbook.",
+      "passage_text": "Stephanie Lee is a science teacher at Ryerson Secondary who believes that real science should encourage critical thinking, even if it means challenging what’s written in the textbook. Part of the curriculum involves learning about climate change, and Lee was dismayed to find the textbook material to be \"little more than propaganda, which claims that global warming is chiefly a human-caused phenomenon.\"\n\nLee argues that education is supposed to teach students how to see objectively, yet textbooks often monopolize certain viewpoints and push them as the only truth. In the case of climate change, Lee was appalled to find that no alternative theories were presented. \"The absence of other perspectives seems to indicate that the topic of global warming has been made into a sort of doctrine which seeks to diminish the credibility of other points of view,\" Lee says. Lee taught her students additional perspectives. Not only did she teach the theory of anthropogenic global warming, that is, that global warming is caused by human consumption of fossil fuels and the release of carbon dioxide into the atmosphere, but also taught that throughout history, the earth’s temperature has naturally risen and fallen.\n\nOther science teachers at Lee’s school have raised concerns that Lee’s approach is only confusing students. Carol Harvey argues that the greenhouse gas effect and subsequent global warming is not a controversy in the scientific community. It has been proven that humans have increased the amount of greenhouse gases in the atmosphere by roughly 30% in the last 100 years. \"Our textbooks are up to date, and Lee is only prompting students to dismiss valuable textbook information,\" Harvey says.\n\nLee disagrees, asserting that science should not shy away from evaluating multiple perspectives. \"Carbon dioxide changes have not been proven to be the primary cause of global warming,\" Lee says. \"In fact, research indicates the reverse might be happening: global warming might be causing changes in carbon dioxide levels. Either way, my job is to help students to analyze both theories, not simply accept the one presented in the textbook.",
       "items": [
         {
           "id": "r4-q1",

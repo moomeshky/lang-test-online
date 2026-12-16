@@ -159,7 +159,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to parking ticket understand upset."
+      "context_intro": "You will hear a conversation between a man and a woman on a neighbourhood street."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: name floral company hire."
+      "context_intro": "You will hear a conversation between two colleagues. The conversation takes place at the office."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a conversation between two people discussing information about information: jude wondering help solve."
+      "context_intro": "You will hear a conversation between two neighbours. The man asks the woman for some help."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a short news item about daisy owned cherished fitherstone."
+      "context_intro": "You will hear a news item about an area resident."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: ellen move agenda jane."
+      "context_intro": "You will watch a discussion among three library employees - two women and one man. The discussion is part of their weekly staff meeting which takes place in a room in the library."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on increasing concern violence society."
+      "context_intro": "You will hear a presentation about television rating systems."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Dear Alex, You weren’t at yesterday’s game! In all our years playing together, I haven’t seen you miss a single match! I hope all is well. A few other players were home with the flu yesterday. Hopefully you didn’t catch it too! Anyways, I was wondering if you could answer a few questions for me about the entrepreneurship training program your organization offers. I heard you talking about it and it sounds like it might be just what I need. I checked out the program’s website, but I still have some questions before applying. I’ll be retiring soon, and I want to start my own business. My dad used to have a floral business when I was growing up, and I’ve always wanted to open my own flower shop, too. However, I currently lack an understanding of how to handle budgeting. Also, does the training offer any advice on which kinds of businesses are profitable and how to create a financially sound business plan? I don’t want to waste my money, so I’d like to know if my business has a chance of being successful before going ahead with it. Also, does the training include advice on how to get financial assistance? I have some savings, but not enough to cover everything I would need. I’d like to know what my options are. According to the website, the next training session, Mondays from 1:00 p.m. to 5:00 p.m., starts soon. However, as you know, I’m a teacher, so I’ll still be working full-time then. The end of the year is busy with exams, report card preparation, and parent-teacher meetings, so I have even less free time than usual. By any chance, is the program ever offered in the evenings or on weekends, or, even better, online? My last question is about the cost. The website says fees for the training can be waived for those who qualify, but it didn’t mention any further details. How would I find out if I qualify to attend for free? Are there any documents I need to send in with my application? Thanks for any help you can give, and I hope to see you in good health next week! We play the Titans, so the coach says we’ll be needing our hardest hitter! Hope to see you soon, Halma Sean",
+      "passage_text": "Dear Alex,\n\nYou weren’t at yesterday’s game! In all our years playing together, I haven’t seen you miss a single match! I hope all is well. A few other players were home with the flu yesterday. Hopefully you didn’t catch it too!\n\nAnyways, I was wondering if you could answer a few questions for me about the entrepreneurship training program your organization offers. I heard you talking about it and it sounds like it might be just what I need. I checked out the program’s website, but I still have some questions before applying.\n\nI’ll be retiring soon, and I want to start my own business. My dad used to have a floral business when I was growing up, and I’ve always wanted to open my own flower shop, too. However, I currently lack an understanding of how to handle budgeting. Also, does the training offer any advice on which kinds of businesses are profitable and how to create a financially sound business plan? I don’t want to waste my money, so I’d like to know if my business has a chance of being successful before going ahead with it. Also, does the training include advice on how to get financial assistance? I have some savings, but not enough to cover everything I would need. I’d like to know what my options are.\n\nAccording to the website, the next training session, Mondays from 1:00 p.m. to 5:00 p.m., starts soon. However, as you know, I’m a teacher, so I’ll still be working full-time then. The end of the year is busy with exams, report card preparation, and parent-teacher meetings, so I have even less free time than usual. By any chance, is the program ever offered in the evenings or on weekends, or, even better, online?\n\nMy last question is about the cost. The website says fees for the training can be waived for those who qualify, but it didn’t mention any further details. How would I find out if I qualify to attend for free? Are there any documents I need to send in with my application?\n\nThanks for any help you can give, and I hope to see you in good health next week! We play the Titans, so the coach says we’ll be needing our hardest hitter!\n\nHope to see you soon,\n\nHalma Sean",
       "items": [
         {
           "id": "r1-q1",
@@ -963,7 +963,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Investor Education Canadian high school curriculum should instill more life skills in students. A number of high schools teach practical skills such as carpentry and work-related skills such as keyboarding. Some already include personal money management courses, but why not add financial investing? Teenagers who can tell a hammer from a screwdriver should also be able to tell a Guaranteed Income Certificate from a Canada Savings Bond. The rationale is that today’s young adults need strong financial skills to help them understand the concept of saving and building return on their savings. Too many parents of this generation have, unfortunately, been remiss in preparing for their retirement which means there will be little for their children to inherit. To improve their prospects, high school teenagers need to learn financial investing. I suggested this to a school superintendent, and he said it would smack of capitalist elitism: “Our job is to graduate socially-responsible, law-abiding citizens, not to help society’s top one percent increase their surplus wealth.” But shouldn’t every socially responsible citizen invest in order to stave off dependence on welfare programs in old age? What’s elitist about saving money? My wife and I took up the subject with our kid’s Finance teacher. Why not, my wife suggested, teach kids how to invest in an asset that grows rather than diminishes in value? The teacher said that the curriculum, created before the era of do-it-yourself online investing, still treated investing as a specialized profession for the few rather than a personal life skill for all. “It would never fly with the parents’ committee, but I’d love to assign an investment simulation. I’d have students set up a practice account at an online brokerage, research and buy a handful of stocks or funds, and see who earns the most.” “Wouldn’t that be playing into a capitalist agenda?” I asked, playing devil’s advocate. “No, I think we’d be protecting them from capitalism--well, from greedy financial advisors anyway. You could present your idea to the Department of Education, you know. They are the curriculum experts.”",
+      "passage_text": "Investor Education\n\nCanadian high school curriculum should instill more life skills in students. A number of high schools teach practical skills such as carpentry and work-related skills such as keyboarding. Some already include personal money management courses, but why not add financial investing? Teenagers who can tell a hammer from a screwdriver should also be able to tell a Guaranteed Income Certificate from a Canada Savings Bond.\n\nThe rationale is that today’s young adults need strong financial skills to help them understand the concept of saving and building return on their savings. Too many parents of this generation have, unfortunately, been remiss in preparing for their retirement which means there will be little for their children to inherit. To improve their prospects, high school teenagers need to learn financial investing.\n\nI suggested this to a school superintendent, and he said it would smack of capitalist elitism: “Our job is to graduate socially-responsible, law-abiding citizens, not to help society’s top one percent increase their surplus wealth.”\n\nBut shouldn’t every socially responsible citizen invest in order to stave off dependence on welfare programs in old age? What’s elitist about saving money?\n\nMy wife and I took up the subject with our kid’s Finance teacher. Why not, my wife suggested, teach kids how to invest in an asset that grows rather than diminishes in value?\n\nThe teacher said that the curriculum, created before the era of do-it-yourself online investing, still treated investing as a specialized profession for the few rather than a personal life skill for all. “It would never fly with the parents’ committee, but I’d love to assign an investment simulation. I’d have students set up a practice account at an online brokerage, research and buy a handful of stocks or funds, and see who earns the most.”\n\n“Wouldn’t that be playing into a capitalist agenda?” I asked, playing devil’s advocate.\n\n“No, I think we’d be protecting them from capitalism--well, from greedy financial advisors anyway. You could present your idea to the Department of Education, you know. They are the curriculum experts.”",
       "items": [
         {
           "id": "r4-q1",

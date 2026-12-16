@@ -159,7 +159,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to hoping help walk-in clinic."
+      "context_intro": "You will hear a conversation between a man and a woman. The man is an assistant at a medical clinic, and the woman wants to see a doctor."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: friends wondering plans tomorrow."
+      "context_intro": "You are about to hear a conversation between two people, a man and a woman, who are friends."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: welcome renters legal clinic."
+      "context_intro": "You are about to hear a conversation between a man and a woman."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a short news item about seventeen shauna bergman 1000."
+      "context_intro": "You will hear a news story about a ring purchase."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: coming coffee morning problem."
+      "context_intro": "You will watch a conversation among three employees, two men and one woman, in a coffee shop. They are discussing something they've noticed in their workplace."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on humanities group academic disciplines."
+      "context_intro": "You will hear a presentation about a current issue in Canadian universities."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Read the following message. From: To: Subject: Requesting Extra Help for French Dear Ms. Wilkes , My name is Sergiy Sychov, and I am Nadia’s father. Although I have driven from work to the school to get Nadia a few times, we have not yet had a chance to formally meet. Nadia has spoken very highly of you since the first day of school. Every evening at dinner, she tells us “a Ms. Wilkes story.” The stories are usually about something funny you told the class or an interesting way you teach, such as having the students sing a song in order to learn one of your math lessons. I think she is your biggest fan! The reason I am writing to you is that I am worried about Nadia keeping up in French class. Our family immigrated to Canada from the Ukraine just last year. Nadia has done very well with learning English since we arrived, but we are concerned about her French. You know what they say—kids are like sponges when it comes to learning languages! But, as French is her third language, I wonder if she is struggling more than the other kids. When we ask her about French class, she usually lowers her head and says she doesn’t want to talk about it. I have called the school’s main office and spoken with someone, but, since I don’t know the French teacher’s name, I’m hoping you can tell me how to get in touch with her. Also, since you are clearly a passionate educator, I would be very grateful if you had any suggestions for us to make sure Nadia doesn’t fall behind. I know that the school year is just getting started, but I don’t want to wait until it is too late for her to catch up. I have heard that some families hire private tutors or sign their kids up for after-school lessons. Would you be able to recommend either a class or a tutor? She could use some help in science as well. Thank you for any help you can give us. If you think it would be a good idea, I would be happy to meet with you or the French teacher sometime this week to talk about Nadia. Sincerely, Sergiy Sychov",
+      "passage_text": "Read the following message. From: To: Subject: Requesting Extra Help for French Dear Ms. Wilkes ,\n\nMy name is Sergiy Sychov, and I am Nadia’s father. Although I have driven from work to the school to get Nadia a few times, we have not yet had a chance to formally meet. Nadia has spoken very highly of you since the first day of school. Every evening at dinner, she tells us “a Ms. Wilkes story.” The stories are usually about something funny you told the class or an interesting way you teach, such as having the students sing a song in order to learn one of your math lessons. I think she is your biggest fan!\n\nThe reason I am writing to you is that I am worried about Nadia keeping up in French class. Our family immigrated to Canada from the Ukraine just last year. Nadia has done very well with learning English since we arrived, but we are concerned about her French. You know what they say—kids are like sponges when it comes to learning languages! But, as French is her third language, I wonder if she is struggling more than the other kids. When we ask her about French class, she usually lowers her head and says she doesn’t want to talk about it.\n\nI have called the school’s main office and spoken with someone, but, since I don’t know the French teacher’s name, I’m hoping you can tell me how to get in touch with her. Also, since you are clearly a passionate educator, I would be very grateful if you had any suggestions for us to make sure Nadia doesn’t fall behind. I know that the school year is just getting started, but I don’t want to wait until it is too late for her to catch up. I have heard that some families hire private tutors or sign their kids up for after-school lessons. Would you be able to recommend either a class or a tutor? She could use some help in science as well.\n\nThank you for any help you can give us. If you think it would be a good idea, I would be happy to meet with you or the French teacher sometime this week to talk about Nadia. Sincerely,\n\nSergiy Sychov",
       "items": [
         {
           "id": "r1-q1",
@@ -861,7 +861,7 @@
       "section": "celpip_r_part3",
       "title": "Part 3: Reading for Information",
       "duration_seconds": 600,
-      "passage_text": "A.The Royal Ontario Museum (ROM), established in 1912 in Toronto, is the largest museum in Canada. Each year, over a million people visit its galleries and participate in its many programs, which include lectures, films, demonstrations, concerts, and dramatic performances. The museum is also Canada’s largest field-research institution, conducting worldwide research and conservation activities. Initially administered by the nearby University of Toronto, the museum is now an independent corporation of the Government of Ontario. B.The museum came to exist largely due to the efforts of Charles Currelly, a minister-turned-archaeologist, and Edmund Walker, a banker with philanthropic interests. The former wanted to establish an archaeological museum in Ontario; the latter wanted to establish an institution in Canada similar to the impressive galleries and museums in New York. Although Walker was initially interested in the natural world—he collected fossils and arranged funding for dinosaur digs in Alberta—he eventually became interested in the cultural world as well. Thus, on his death, he donated a collection of Japanese woodblock prints to the museum. To this day, the museum explores both worlds and is, for that reason, one of a kind among the world’s museums.\n\nC. The museum’s Natural History department holdings include amphibians, reptiles, mammals, birds, and one of the best bat collections on the continent. It also includes world-class collections of minerals, gems, rocks, and meteorites, and a world-renowned collection of dinosaur skeletons. The World Cultures department contains ethnological collections featuring artifacts from the Canadian Northwest Coast, Plains, Inuit, and Woodlands cultures. It also features artifacts from Near Eastern and Asian collections, which include tomb figurines from the Tang dynasty; Canada’s largest textile and costume collection; Greek, Roman, and Byzantine collections; and several European and early Canadian decorative arts collections.\n\nD. Another unique feature of the museum is the Michael Lee-Chin Crystal, which consists of five interlocking prismatic structures at the entrance of the museum. The Crystal’s angled walls do not actually touch the museum’s original building and provide a stark contrast with its Neo-Romanesque architecture. Both harshly criticized andenthusiastically celebrated, the Crystal was but one aspect of the highly successful \"Renaissance\" project, started in 2002 to boost the museum’s ticket sales and capacity. The project also resulted in new and renovated gallery spaces allowing twice as many artifacts and specimens to be displayed, a digital gallery enabling an interactive multimedia experience, and additional restaurant and retail space.\n\nE. Not given in any of the above paragraphs.",
+      "passage_text": "A.The Royal Ontario Museum (ROM), established in 1912 in Toronto, is the largest museum in Canada. Each year, over a million people visit its galleries and participate in its many programs, which include lectures, films, demonstrations, concerts, and dramatic performances. The museum is also Canada’s largest field-research institution, conducting worldwide research and conservation activities. Initially administered by the nearby University of Toronto, the museum is now an independent corporation of the Government of Ontario.\n\nB.The museum came to exist largely due to the efforts of Charles Currelly, a minister-turned-archaeologist, and Edmund Walker, a banker with philanthropic interests. The former wanted to establish an archaeological museum in Ontario; the latter wanted to establish an institution in Canada similar to the impressive galleries and museums in New York. Although Walker was initially interested in the natural world—he collected fossils and arranged funding for dinosaur digs in Alberta—he eventually became interested in the cultural world as well. Thus, on his death, he donated a collection of Japanese woodblock prints to the museum. To this day, the museum explores both worlds and is, for that reason, one of a kind among the world’s museums.\n\nC. The museum’s Natural History department holdings include amphibians, reptiles, mammals, birds, and one of the best bat collections on the continent. It also includes world-class collections of minerals, gems, rocks, and meteorites, and a world-renowned collection of dinosaur skeletons. The World Cultures department contains ethnological collections featuring artifacts from the Canadian Northwest Coast, Plains, Inuit, and Woodlands cultures. It also features artifacts from Near Eastern and Asian collections, which include tomb figurines from the Tang dynasty; Canada’s largest textile and costume collection; Greek, Roman, and Byzantine collections; and several European and early Canadian decorative arts collections.\n\nD. Another unique feature of the museum is the Michael Lee-Chin Crystal, which consists of five interlocking prismatic structures at the entrance of the museum. The Crystal’s angled walls do not actually touch the museum’s original building and provide a stark contrast with its Neo-Romanesque architecture. Both harshly criticized andenthusiastically celebrated, the Crystal was but one aspect of the highly successful \"Renaissance\" project, started in 2002 to boost the museum’s ticket sales and capacity. The project also resulted in new and renovated gallery spaces allowing twice as many artifacts and specimens to be displayed, a digital gallery enabling an interactive multimedia experience, and additional restaurant and retail space.\n\nE. Not given in any of the above paragraphs.",
       "items": [
         {
           "id": "r3-q1",

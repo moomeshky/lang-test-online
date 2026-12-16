@@ -159,7 +159,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to matthew temp agency word."
+      "context_intro": "You will hear a conversation between a man and a woman. The conversation takes place in an office."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: colleagues break room adjusting."
+      "context_intro": "You are about to hear a conversation between two colleagues, a man and a woman. They are in the break room at work"
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: coming mattress bedding world."
+      "context_intro": "You will hear a conversation between a customer and a worker at a mattress and bedding store."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a short news item about high winds weekend trees."
+      "context_intro": "You will hear a news item a bout a community power issue"
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: anna paul george break."
+      "context_intro": "You will watch a discussion among three people. One woman, Anna, and two men, Paul and George, are on break at work."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on increased amount television advertising."
+      "context_intro": "You will hear a presentation about advertising and children."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "To Whom It May Concern, I don’t usually write emails like this, but I had an experience with one of your bus drivers this morning that has stayed with me all day, and I felt I should share it with you. Having recently moved from Gloucester to the downtown area, it has taken me some time to learn the routes of the local buses. I first tried looking at the map at the station and asking my apartment manager, but I still wasn’t clear about how to get around town. I also couldn’t find any information kiosks near to my home. Nevertheless, I finally figured it out using your online maps and schedules at www.catchmybus.com. Over the weekend, I planned the best routes to my new office. I knew that I would get on the #2 at Bank and Queen, then transfer to the #42 once I got to McLeod. However, the weekend was a busy one for me, and I didn’t get caught up on my sleep. I was up early enough to get ready for my first day at work. I even made my way to the stop at Bank and Queen by 7:30 to catch the 7:37 bus. The problem was, I closed my eyes for a moment at the bus stop and ended up nodding off. Fortunately, when the bus approached, the driver saw me sitting there and honked his horn at me. I was so pleased that he stopped and took a moment to wake me up. If it weren’t for him, I would have been late on my first day! He then greeted me with a big smile and said, “Good morning!” as I got on the bus. In my sleepy haze, I forgot to look at the driver’s nametag (and I almost left my bag on the bus), but perhaps the shift supervisor can look at the schedule. Could you please pass along my thanks to the driver and make sure his excellent customer service is recognized? Regards, Adam Stevenson",
+      "passage_text": "To Whom It May Concern,\n\nI don’t usually write emails like this, but I had an experience with one of your bus drivers this morning that has stayed with me all day, and I felt I should share it with you. Having recently moved from Gloucester to the downtown area, it has taken me some time to learn the routes of the local buses. I first tried looking at the map at the station and asking my apartment manager, but I still wasn’t clear about how to get around town. I also couldn’t find any information kiosks near to my home. Nevertheless, I finally figured it out using your online maps and schedules at www.catchmybus.com.\n\nOver the weekend, I planned the best routes to my new office. I knew that I would get on the #2 at Bank and Queen, then transfer to the #42 once I got to McLeod. However, the weekend was a busy one for me, and I didn’t get caught up on my sleep. I was up early enough to get ready for my first day at work. I even made my way to the stop at Bank and Queen by 7:30 to catch the 7:37 bus. The problem was, I closed my eyes for a moment at the bus stop and ended up nodding off. Fortunately, when the bus approached, the driver saw me sitting there and honked his horn at me. I was so pleased that he stopped and took a moment to wake me up. If it weren’t for him, I would have been late on my first day! He then greeted me with a big smile and said, “Good morning!” as I got on the bus.\n\nIn my sleepy haze, I forgot to look at the driver’s nametag (and I almost left my bag on the bus), but perhaps the shift supervisor can look at the schedule. Could you please pass along my thanks to the driver and make sure his excellent customer service is recognized?\n\nRegards,\n\nAdam Stevenson",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Mr. Stevenson, We truly appreciate your taking the time to [7 _____] Surveys and forms are all very good, but a personal note is even better!I’m not surprised that you found the downtown bus routes [8 _____] than those you’ve been used to. For your reference, the new [9 _____] 616 will operate fro",
       "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Mr. Stevenson, We truly appreciate your taking the time to [[BLANK:7]] Surveys and forms are all very good, but a personal note is even better!I’m not surprised that you found the downtown bus routes [[BLANK:8]] than those you’ve been used to. For your reference, the new [[BLANK:9]] 616 will operate fro",
       "items": [
@@ -989,7 +989,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "The Canadian government has a long history of funding visual and performing arts across the country. Unfortunately, in the face of difficult fiscal choices, the government has increasingly withdrawn its support. Meanwhile, some influential groups have recently claimed that funding for the arts is a waste of public money and falls outside the purview of the government. In an interview, Myriam Donahue of the Canadian Taxpayers League expanded on this subject. “Society doesn’t accept government intervention in other economic sectors; the arts should be no different. Government intervention distorts the market. Artists should be more entrepreneurial and obtain money from the private sector,” claimed Donahue. “We appreciate a work of art the same way we appreciate a good meal or a sports game. Just as the government doesn’t tell us what to eat for dinner or what sports to watch, it shouldn’t be in the business of selecting which artist is fittest for public consumption. When that happens, taxpayers subsidize the leisure pursuits of society’s wealthiest people.” Understandably, artists have resisted. “It’s not realistic to imagine that private sponsorship and philanthropy are a panacea to replace government funding,” explained community arts organizer Katarina Bakir. “Businesses see government support of the arts as a stamp of approval ensuring high standards of quality and integrity. With government cutbacks, the private sector has actually been more reluctant to sponsor events and artists. Earnings for most professional Canadian artists are already hovering around the poverty level. If funding cuts continue, artists will have to choose between falling further into poverty or changing professions.” Eastern University sociologist Dr. Peter Horvath agrees that artists need entrepreneurial skills and sees many social benefits to public patronage for the arts. “The arts are often accused of being elitist, but surveys show that Canadians actually prefer artistic events to live sports. By funding the arts, governments create a shared meaning and a joint understanding of our country’s values. Supporting the arts provides a common good in the form of public shows and events, but it also enhances our cohesiveness as a community. It fosters a healthy society.”",
+      "passage_text": "The Canadian government has a long history of funding visual and performing arts across the country. Unfortunately, in the face of difficult fiscal choices, the government has increasingly withdrawn its support. Meanwhile, some influential groups have recently claimed that funding for the arts is a waste of public money and falls outside the purview of the government.\n\nIn an interview, Myriam Donahue of the Canadian Taxpayers League expanded on this subject. “Society doesn’t accept government intervention in other economic sectors; the arts should be no different. Government intervention distorts the market. Artists should be more entrepreneurial and obtain money from the private sector,” claimed Donahue. “We appreciate a work of art the same way we appreciate a good meal or a sports game. Just as the government doesn’t tell us what to eat for dinner or what sports to watch, it shouldn’t be in the business of selecting which artist is fittest for public consumption. When that happens, taxpayers subsidize the leisure pursuits of society’s wealthiest people.”\n\nUnderstandably, artists have resisted. “It’s not realistic to imagine that private sponsorship and philanthropy are a panacea to replace government funding,” explained community arts organizer Katarina Bakir. “Businesses see government support of the arts as a stamp of approval ensuring high standards of quality and integrity. With government cutbacks, the private sector has actually been more reluctant to sponsor events and artists. Earnings for most professional Canadian artists are already hovering around the poverty level. If funding cuts continue, artists will have to choose between falling further into poverty or changing professions.”\n\nEastern University sociologist Dr. Peter Horvath agrees that artists need entrepreneurial skills and sees many social benefits to public patronage for the arts. “The arts are often accused of being elitist, but surveys show that Canadians actually prefer artistic events to live sports. By funding the arts, governments create a shared meaning and a joint understanding of our country’s values. Supporting the arts provides a common good in the form of public shows and events, but it also enhances our cohesiveness as a community. It fosters a healthy society.”",
       "items": [
         {
           "id": "r4-q1",

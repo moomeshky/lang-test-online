@@ -250,7 +250,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a conversation between a man and a woman. They are talking about a daily life situation."
+      "context_intro": "You will hear a conversation. The conversation is between two co-workers. The woman is having some challenges finishing a project."
     },
     {
       "part_number": 3,
@@ -354,7 +354,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a conversation between a man and a woman exchanging detailed information."
+      "context_intro": "You will hear a conversation. A man is interviewing a woman about perfectionism in the workplace."
     },
     {
       "part_number": 4,
@@ -422,7 +422,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a news item about a woman who received a bionic eye prototype in Australia."
+      "context_intro": "You will hear a news item about a unique medical procedure."
     },
     {
       "part_number": 5,
@@ -523,7 +523,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will watch a discussion among three people talking about a shared topic."
+      "context_intro": "You will watch a discussion between three people at a cafe. They all belong to a conversation club where some members are improving their English and some are improving their French."
     },
     {
       "part_number": 6,
@@ -602,7 +602,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on a prison rehabilitation program."
+      "context_intro": "You will hear a report about a controversial bill being proposed to reduce jail time for prisoners."
     }
   ],
   "reading": [
@@ -611,7 +611,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Hi Mea, I’m sorry for taking so long to reply to your email. As you know, I’ve been very busy this summer with Marco’s university graduation and my family’s visit from Chile. The graduation ceremony was great! Too bad you guys couldn’t make it, but we understand it’s a bit of a drive from Calgary. You were truly missed. My Mum remembers you well from when we were kids. After the celebrations, we took the family sightseeing here in Vancouver. They loved it! They left yesterday for Victoria, and will catch a plane back home from there in three days. Just when we thought things would slow down, Marco broke the news that he had accepted a job offer in Tokyo. He leaves at the end of the month! He was invited to work at a top engineering firm that specializes in rebuilding cities after large disasters. Needless to say Marco is very excited about it. The firm has been really active in the reconstruction efforts following the 2011 earthquake in Japan, and it’s a great first step into his career, not to mention the opportunity to experience a new culture, and learn a new language. He’s a little apprehensive about communicating in Japanese but the firm has a translator and a tutor to help him. Marco is over the moon, but Jack and I are having a tougher time with it. We think he’s so young to be so far away, but we know it’s for the best. Just the other day Jack and I were talking about that trip all of us took to Disneyland when the kids were little, do you remember that? It’s been 20 years! Time flies, doesn’t it? Well, get prepared, Cindy is next! In any event, we are planning a farewell party for friends next weekend, and Marco cannot imagine not having you, Jason and Cindy there. The party will be at his apartment. He really does not want to leave without saying goodbye to you all. We hope you can make it, after all we haven’t seen you since last Christmas. Let me know so I can get the rooms ready. We’ll be in touch, Love, Maria",
+      "passage_text": "Hi Mea,\n\nI’m sorry for taking so long to reply to your email. As you know, I’ve been very busy this summer with Marco’s university graduation and my family’s visit from Chile. The graduation ceremony was great! Too bad you guys couldn’t make it, but we understand it’s a bit of a drive from Calgary. You were truly missed. My Mum remembers you well from when we were kids. After the celebrations, we took the family sightseeing here in Vancouver. They loved it! They left yesterday for Victoria, and will catch a plane back home from there in three days.\n\nJust when we thought things would slow down, Marco broke the news that he had accepted a job offer in Tokyo. He leaves at the end of the month! He was invited to work at a top engineering firm that specializes in rebuilding cities after large disasters. Needless to say Marco is very excited about it. The firm has been really active in the reconstruction efforts following the 2011 earthquake in Japan, and it’s a great first step into his career, not to mention the opportunity to experience a new culture, and learn a new language. He’s a little apprehensive about communicating in Japanese but the firm has a translator and a tutor to help him.\n\nMarco is over the moon, but Jack and I are having a tougher time with it. We think he’s so young to be so far away, but we know it’s for the best. Just the other day Jack and I were talking about that trip all of us took to Disneyland when the kids were little, do you remember that? It’s been 20 years! Time flies, doesn’t it? Well, get prepared, Cindy is next!\n\nIn any event, we are planning a farewell party for friends next weekend, and Marco cannot imagine not having you, Jason and Cindy there. The party will be at his apartment. He really does not want to leave without saying goodbye to you all. We hope you can make it, after all we haven’t seen you since last Christmas. Let me know so I can get the rooms ready.\n\nWe’ll be in touch,\n\nLove,\n\nMaria",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Hi Maria, This is such wonderful news! Count us in, we would hate to miss [7 _____] We’ll leave [8 _____] at 6 am Saturday morning. We’ll be there by early afternoon. That way if you need any help setting up the [9 _____]",
       "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\n\nHi Maria,\n\nThis is such wonderful news! Count us in, we would hate to miss [[BLANK:7]] We’ll leave [[BLANK:8]] at 6 am Saturday morning. We’ll be there by early afternoon. That way if you need any help setting up the [[BLANK:9]] we’ll be right there to lend a hand.\n\nPlease tell Marco we are so proud of him, even though [[BLANK:10]] Could you also send us a few photos from his [[BLANK:11]]\n\nSee you very soon,\nMea",
       "items": [
@@ -988,7 +988,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Visitors walking through Carleton High School are often surprised when they pass Bradley Gordon’s French class and see students riding on exercise bikes and sitting on yoga balls. Is it a French class, or is it a gym class? Well, it’s a bit of both! Two major concerns in education are childhood obesity and ADHD, or Attention Deficit Hyperactivity Disorder, a disorder that results in restlessness, hyperactivity, and impulsivity. With high rates of obesity and also students struggling with ADHD in classes across the country, Mr. Gordon came up with an innovative intervention to address both. He decided to infuse academic studies with physical activity in his own classroom. The idea came to Gordon after a personal experience in university while working on his bachelor’s degree. I didn’t have time to schedule a separate slot for exercise, and my health deteriorated rapidly,\" said Gordon. \"After feeling sick and fatigued for months, I decided to couple my studying with my workouts. To my surprise it proved incredibly helpful. My grades started improving and so did my overall fitness and health.\" Gordon implemented the approach with his students to great effect last year. Despite the students’ excitement and academic improvement, he met resistance from the school’s principal, Dawn Epstein, who was not convinced that academics and physical exercise should be amalgamated. Although exercise is certainly important, I didn’t think it had any place in academics. I assumed exercise would exacerbate ADHD, Epstein asserted. It turns out Ms. Epstein’s reaction is a common misconception. As Dr. John Ratney, psychiatry professor at Harvard Medical School, explains: Exercise turns the attention system on, and helps with working memory, prioritizing and sustaining attention. Sustained physical exertion causes kids to be less impulsive and more prone to learn. That’s precisely what Mr. Gordon found a year into the intervention. My students’ endurance, both physical and mental, has improved. They are fit, and eager to learn. Even students diagnosed with ADHD have displayed less physical agitation, which has helped them to learn better. So, when you walk by Mr. Gordon’s class and see bikes spinning, know that minds are at work.",
+      "passage_text": "Visitors walking through Carleton High School are often surprised when they pass Bradley Gordon’s French class and see students riding on exercise bikes and sitting on yoga balls. Is it a French class, or is it a gym class? Well, it’s a bit of both!\n\nTwo major concerns in education are childhood obesity and ADHD, or Attention Deficit Hyperactivity Disorder, a disorder that results in restlessness, hyperactivity, and impulsivity. With high rates of obesity and also students struggling with ADHD in classes across the country, Mr. Gordon came up with an innovative intervention to address both. He decided to infuse academic studies with physical activity in his own classroom.\n\nThe idea came to Gordon after a personal experience in university while working on his bachelor’s degree. I didn’t have time to schedule a separate slot for exercise, and my health deteriorated rapidly,\" said Gordon. \"After feeling sick and fatigued for months, I decided to couple my studying with my workouts. To my surprise it proved incredibly helpful. My grades started improving and so did my overall fitness and health.\"\n\nGordon implemented the approach with his students to great effect last year. Despite the students’ excitement and academic improvement, he met resistance from the school’s principal, Dawn Epstein, who was not convinced that academics and physical exercise should be amalgamated. Although exercise is certainly important, I didn’t think it had any place in academics. I assumed exercise would exacerbate ADHD, Epstein asserted.\n\nIt turns out Ms. Epstein’s reaction is a common misconception. As Dr. John Ratney, psychiatry professor at Harvard Medical School, explains: Exercise turns the attention system on, and helps with working memory, prioritizing and sustaining attention. Sustained physical exertion causes kids to be less impulsive and more prone to learn. That’s precisely what Mr. Gordon found a year into the intervention. My students’ endurance, both physical and mental, has improved. They are fit, and eager to learn. Even students diagnosed with ADHD have displayed less physical agitation, which has helped them to learn better. So, when you walk by Mr. Gordon’s class and see bikes spinning, know that minds are at work.",
       "items": [
         {
           "id": "r4-q1",

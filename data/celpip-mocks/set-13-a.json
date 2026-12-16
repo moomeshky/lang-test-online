@@ -159,7 +159,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to bought birthday niece mother."
+      "context_intro": "You will hear a conversation between a man and a woman in a children’s toy store. The man is a customer, and the woman is a salesperson at the store."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: weekend ended greek festival."
+      "context_intro": "You will hear a conversation that takes place at work. They are discussing what the man did on the weekend."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: interested taking cooking classes."
+      "context_intro": "You will hear a conversation between a man and a woman."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a short news item about local figure skater fifteen-year-old."
+      "context_intro": "You will hear a news item about a popular event."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: matthew votes kids picked."
+      "context_intro": "You will watch a discussion among three people. They are in the staff lunchroom at the elementary school where they work."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on remember children waking early."
+      "context_intro": "You will hear a presentation about children and TV."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Dear Ms. Alvarez, I am interested in enrolling in Spanish language classes at your school and would like a bit more information. Having reviewed the course information on your website, I’m excited about the variety of special activities offered in your classes and would like to enroll for the next semester. However, I’d like your advice as to which course and level would be most suitable for me. I have been studying Spanish at another local language school for the past three months, but I find that the teaching style is ineffective for my learning preferences. We are required to do a lot of self-study and are expected to teach ourselves the content before attending class. This is a real challenge because I have a full-time job and don’t have time to complete the four hours of homework assigned each week. As a result, I often feel lost in the class because I haven’t properly understood the content and the teacher doesn’t explain it well. The manner in which the courses are taught at my current school is not working for me. The main reason I chose to take Spanish classes was for fun, but so far my experience has been stressful. However, I think that the curriculum at your school looks really fun and interesting, especially the practical exercises such as cooking, dancing, and watching Spanish movies. I would appreciate your advice on course options. I’m looking for a class that focuses specifically on listening and speaking skills so that I am comfortable using the language when traveling. I have already studied the basics such as introductions and greetings, describing daily routines, and giving directions. After looking at your curriculum, I can’t decide whether your Beginner Level 2 or 3 class would be most appropriate. I would really appreciate your advice. Oh, perhaps we could arrange an interview by telephone so that you could suggest an appropriate level for me. You can reach me by email at this address or by phone at 902-244-4444 in the evenings after 6 p.m. I look forward to hearing from you! Regards, Erin LeBlanc",
+      "passage_text": "Dear Ms. Alvarez,\n\nI am interested in enrolling in Spanish language classes at your school and would like a bit more information. Having reviewed the course information on your website, I’m excited about the variety of special activities offered in your classes and would like to enroll for the next semester. However, I’d like your advice as to which course and level would be most suitable for me.\n\nI have been studying Spanish at another local language school for the past three months, but I find that the teaching style is ineffective for my learning preferences. We are required to do a lot of self-study and are expected to teach ourselves the content before attending class. This is a real challenge because I have a full-time job and don’t have time to complete the four hours of homework assigned each week. As a result, I often feel lost in the class because I haven’t properly understood the content and the teacher doesn’t explain it well. The manner in which the courses are taught at my current school is not working for me. The main reason I chose to take Spanish classes was for fun, but so far my experience has been stressful. However, I think that the curriculum at your school looks really fun and interesting, especially the practical exercises such as cooking, dancing, and watching Spanish movies.\n\nI would appreciate your advice on course options. I’m looking for a class that focuses specifically on listening and speaking skills so that I am comfortable using the language when traveling. I have already studied the basics such as introductions and greetings, describing daily routines, and giving directions. After looking at your curriculum, I can’t decide whether your Beginner Level 2 or 3 class would be most appropriate. I would really appreciate your advice. Oh, perhaps we could arrange an interview by telephone so that you could suggest an appropriate level for me. You can reach me by email at this address or by phone at 902-244-4444 in the evenings after 6 p.m.\n\nI look forward to hearing from you!\n\nRegards,\n\nErin LeBlanc",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Ms. LeBlanc, I hope your experiences have [7 _____]",
       "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\nDear Ms. LeBlanc, I hope your experiences have [[BLANK:7]]",
       "items": [
@@ -989,7 +989,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Following the advice of experts, more and more health-conscious consumers are consuming fish at least twice a week for the heart-healthy benefit of essential omega-3 fatty acids. Nutritionist Andy Veinot not only urges consumers to ensure their fish choices contain sufficient levels of omega-3 fatty acids, but also to verify that the fish is free of contaminants. Veinot adds that the latter is usually not applicable to Canada due to federal regulations. Aquaculture, or fish farming, produces about one third of the world’s seafood. Most of the shrimp, salmon, and tilapia found in grocery stores is farmed. “If we didn’t have aquaculture, we wouldn’t have so much fish available,” says Maria Cordova, who prepares fish for her family three times a week. “Farmed fish is more reasonably priced than wild fish and is on hand at the market every day.” Catching farmed fish doesn’t depend on the weather or on government-set quotas, both of which affect fishing in the wild. Department of Aquaculture representative Marcus DeSilva argues that aquaculture helps preserve the ecology of the wild species; thus, overfishing and the endangerment of fish species are less prevalent. “Wild fish may have greater flavour, better appearance, and better nutrition, but farmed fish is more accessible and more ecology-minded,” he says. Critics of aquaculture are primarily concerned about contaminants. Fishermen control the diets of farmed fish and insert additives in the food. Veinot points out that this is where problems can arise. “The components of the food may not be healthy,” he says. Angela Crispino, president of the Council for Aquaculture Reform, carries the argument further. “The fish farm environment of tightly massed-together fish in the pens causes greater susceptibility to disease and, consequently, the administration of high doses of antibiotics. This is harmful to consumers.” Crispino adds that the water is usually contaminated, either from the fish themselves or from other environmental factors. Nonetheless, medical professionals and nutritionists maintain that many foods contain additives nowadays, but the benefits of eating fish far outweigh any perceived disadvantages.",
+      "passage_text": "Following the advice of experts, more and more health-conscious consumers are consuming fish at least twice a week for the heart-healthy benefit of essential omega-3 fatty acids. Nutritionist Andy Veinot not only urges consumers to ensure their fish choices contain sufficient levels of omega-3 fatty acids, but also to verify that the fish is free of contaminants. Veinot adds that the latter is usually not applicable to Canada due to federal regulations.\n\nAquaculture, or fish farming, produces about one third of the world’s seafood. Most of the shrimp, salmon, and tilapia found in grocery stores is farmed. “If we didn’t have aquaculture, we wouldn’t have so much fish available,” says Maria Cordova, who prepares fish for her family three times a week. “Farmed fish is more reasonably priced than wild fish and is on hand at the market every day.” Catching farmed fish doesn’t depend on the weather or on government-set quotas, both of which affect fishing in the wild. Department of Aquaculture representative Marcus DeSilva argues that aquaculture helps preserve the ecology of the wild species; thus, overfishing and the endangerment of fish species are less prevalent. “Wild fish may have greater flavour, better appearance, and better nutrition, but farmed fish is more accessible and more ecology-minded,” he says.\n\nCritics of aquaculture are primarily concerned about contaminants. Fishermen control the diets of farmed fish and insert additives in the food. Veinot points out that this is where problems can arise. “The components of the food may not be healthy,” he says. Angela Crispino, president of the Council for Aquaculture Reform, carries the argument further. “The fish farm environment of tightly massed-together fish in the pens causes greater susceptibility to disease and, consequently, the administration of high doses of antibiotics. This is harmful to consumers.” Crispino adds that the water is usually contaminated, either from the fish themselves or from other environmental factors. Nonetheless, medical professionals and nutritionists maintain that many foods contain additives nowadays, but the benefits of eating fish far outweigh any perceived disadvantages.",
       "items": [
         {
           "id": "r4-q1",

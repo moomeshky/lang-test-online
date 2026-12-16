@@ -159,7 +159,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to living apartment cold bought."
+      "context_intro": "You will hear a conversation between a man and a woman. The woman works at a home supplies store. The man is a store customer."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: help blender like start."
+      "context_intro": "You will hear a conversation that takes place at a department store."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 3
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: like help arrived wondering."
+      "context_intro": "You will hear a conversation between a woman and a man about tourist sites."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will hear a short news item about despite financial troubles experienced."
+      "context_intro": "You will hear a news item about a community development issue."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: fred audrey janesh thoughts."
+      "context_intro": "You will watch a discussion among three people, one man and two women. They are coaches at a gymnastics club."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on sable island remote located."
+      "context_intro": "You will hear a presentation about a wildlife issue."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Hi Mom and Dad, I’m happy to report that I have arrived safely in Mozambique. After an exhausting flight, I was met at the airport by the volunteer coordinator for Global Habitat Organization, who drove me to the village of Nahino, where the school-building project that I’m working on is taking place. You wouldn’t believe the weather here. Last week was so hot that a few of the other volunteers became ill. Our supervisor said that this heat wave was really extreme and that he was not surprised to see some people were affected by it. Apparently, the weather is back to normal now, but it still feels pretty hot and humid to me. Despite the hot weather, we’ve made impressive progress. The frame of the school is completed, and we’ll start on the roof next week. This organization has extensive experience getting volunteers and local people to work together efficiently, and, while most of us are completely untrained when it comes to building, we’re all willing to learn and to work hard. The local construction workers know all about the best types of structures and materials to use in this climate. I’m learning a lot about how their ventilation systems work. We’re confident that the school will be open by September. Sixty students from the village have already enrolled, and two full-time teachers have been hired. It’s so exciting to see the kids who will be attending the school come by almost every day to watch our progress and help in any way they can. It’s fantastic to be working on a project that will help so many people, and I’m already thinking of volunteering for another project next summer. Yesterday, we took a break from the project and went into the city for some entertainment. We sampled the local cuisine at a restaurant, and, afterwards, we went dancing, so I had an opportunity to meet some local people and get to know some of the other volunteers better. Bill and Katie have become two of my friends here, and we’re planning a short excursion to see more of this fabulous country before returning home. After this experience, we’re all somewhat reluctant to return to our dull classes in the fall. Hope you’re having a good summer, Mike",
+      "passage_text": "Hi Mom and Dad,\n\nI’m happy to report that I have arrived safely in Mozambique. After an exhausting flight, I was met at the airport by the volunteer coordinator for Global Habitat Organization, who drove me to the village of Nahino, where the school-building project that I’m working on is taking place.\n\nYou wouldn’t believe the weather here. Last week was so hot that a few of the other volunteers became ill. Our supervisor said that this heat wave was really extreme and that he was not surprised to see some people were affected by it. Apparently, the weather is back to normal now, but it still feels pretty hot and humid to me.\n\nDespite the hot weather, we’ve made impressive progress. The frame of the school is completed, and we’ll start on the roof next week. This organization has extensive experience getting volunteers and local people to work together efficiently, and, while most of us are completely untrained when it comes to building, we’re all willing to learn and to work hard. The local construction workers know all about the best types of structures and materials to use in this climate. I’m learning a lot about how their ventilation systems work.\n\nWe’re confident that the school will be open by September. Sixty students from the village have already enrolled, and two full-time teachers have been hired. It’s so exciting to see the kids who will be attending the school come by almost every day to watch our progress and help in any way they can. It’s fantastic to be working on a project that will help so many people, and I’m already thinking of volunteering for another project next summer.\n\nYesterday, we took a break from the project and went into the city for some entertainment. We sampled the local cuisine at a restaurant, and, afterwards, we went dancing, so I had an opportunity to meet some local people and get to know some of the other volunteers better. Bill and Katie have become two of my friends here, and we’re planning a short excursion to see more of this fabulous country before returning home. After this experience, we’re all somewhat reluctant to return to our dull classes in the fall.\n\nHope you’re having a good summer,\n\nMike",
       "items": [
         {
           "id": "r1-q1",
@@ -987,7 +987,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "Account aggregators are apps that let you see and track all your savings and expenditures together in one place. One example is Florida-based Wealth.com, which collects a whopping 7 years’ worth of transactions from your bank accounts, credit cards, and investments and serves it up in tantalizing pie charts. “Wealth.com lets me analyze my spending patterns,” says customer Adrienne Hyslop. “It showed me how much I was spending on lattes and banking fees. It helped me stick to a budget, be thrifty, and save for my kids’ college education.” But finance columnist Elsa Balka counsels caution. “Read your banking contract,” she says. “Using an aggregator involves disclosing your client number and password to a third party. That puts you in default of your online banking agreement. By voluntarily sharing this data with a party other than the bank, you void the bank’s guarantee that it will insure your investments against any possible fraudulent use.” Ms. Balka adds that account aggregators are typically US companies, storing your data across the border where it’s not subject to Canadian laws. Consumer ombudsman Laurelei Reynolds has investigated the convenient “in-house” aggregators provided by the big banks themselves, such as Hexagon Bank’s quick-and-easy MoneyViewer app, integrated into the financial giant’s online banking platform. Customers who click the MoneyViewer link automatically launch an aggregator whose use is covered by a separate section of the online banking contract. There, Reynolds finds complex stipulations that compromise the consumer’s legal right to compensation if data or identity theft occurs. “Yes, MoneyViewer is bank-friendly, not ‘third-party,’” she concedes. “Still, bear in mind, if a consumer must breach her contract in order to use the product or service that the contract promises to provide, then the contract is unfair.” That’s welcome news to Roald Weiss, CEO of Wealth.com. “Our security protocols are state-of-the-art,” Weiss says. “We use the same encryption techniques as the army. The real reason the big banks don’t want you using our product is that we reveal their hidden fees. We show you what they’re actually charging.”",
+      "passage_text": "Account aggregators are apps that let you see and track all your savings and expenditures together in one place. One example is Florida-based Wealth.com, which collects a whopping 7 years’ worth of transactions from your bank accounts, credit cards, and investments and serves it up in tantalizing pie charts.\n\n“Wealth.com lets me analyze my spending patterns,” says customer Adrienne Hyslop. “It showed me how much I was spending on lattes and banking fees. It helped me stick to a budget, be thrifty, and save for my kids’ college education.”\n\nBut finance columnist Elsa Balka counsels caution. “Read your banking contract,” she says. “Using an aggregator involves disclosing your client number and password to a third party. That puts you in default of your online banking agreement. By voluntarily sharing this data with a party other than the bank, you void the bank’s guarantee that it will insure your investments against any possible fraudulent use.” Ms. Balka adds that account aggregators are typically US companies, storing your data across the border where it’s not subject to Canadian laws.\n\nConsumer ombudsman Laurelei Reynolds has investigated the convenient “in-house” aggregators provided by the big banks themselves, such as Hexagon Bank’s quick-and-easy MoneyViewer app, integrated into the financial giant’s online banking platform. Customers who click the MoneyViewer link automatically launch an aggregator whose use is covered by a separate section of the online banking contract. There, Reynolds finds complex stipulations that compromise the consumer’s legal right to compensation if data or identity theft occurs. “Yes, MoneyViewer is bank-friendly, not ‘third-party,’” she concedes. “Still, bear in mind, if a consumer must breach her contract in order to use the product or service that the contract promises to provide, then the contract is unfair.”\n\nThat’s welcome news to Roald Weiss, CEO of Wealth.com. “Our security protocols are state-of-the-art,” Weiss says. “We use the same encryption techniques as the army. The real reason the big banks don’t want you using our product is that we reveal their hidden fees. We show you what they’re actually charging.”",
       "items": [
         {
           "id": "r4-q1",

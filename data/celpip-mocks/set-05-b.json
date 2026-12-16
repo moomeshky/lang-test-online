@@ -159,7 +159,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to having problem eyes itchy."
+      "context_intro": "You will hear a conversation between a man and a woman in a pharmacy. The man is asking about eye drops. The pharmacist shows him different types of non-prescription drops."
     },
     {
       "part_number": 2,
@@ -250,7 +250,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: lineup customer service like."
+      "context_intro": "You will hear a conversation between a man and a woman at a department store."
     },
     {
       "part_number": 3,
@@ -355,7 +355,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: welcome king landscaping having."
+      "context_intro": "You will hear a conversation where a man gets information about landscaping."
     },
     {
       "part_number": 4,
@@ -423,7 +423,7 @@
           "correct_index": 1
         }
       ],
-      "context_intro": "You will hear a short news item about recently neighborhood yard sale."
+      "context_intro": "You will hear a news item about a surprising book."
     },
     {
       "part_number": 5,
@@ -524,7 +524,7 @@
           "correct_index": 0
         }
       ],
-      "context_intro": "You will watch a video discussion among three people talking about discussion video: jake guys seen month."
+      "context_intro": "You will watch a conversation among three employees, two men and one woman, in a company’s break room. They are discussing an issue at work."
     },
     {
       "part_number": 6,
@@ -603,7 +603,7 @@
           "correct_index": 2
         }
       ],
-      "context_intro": "You will hear a report presenting different viewpoints on welcome chat radio agenda."
+      "context_intro": "You will hear a presentation about a city compost initiative."
     }
   ],
   "reading": [
@@ -612,7 +612,7 @@
       "section": "celpip_r_part1",
       "title": "Part 1: Reading Correspondence",
       "duration_seconds": 660,
-      "passage_text": "Dear Peter, I feel bad about not being there for my little brother’s big day today—you’re finally sixteen! At last you can learn to drive! You’ll soon be receiving a package in the mail that will hopefully make up for my absence. I won’t ruin the surprise, but it’s something to do with music. I found it during my travels in South America. Speaking of music, Mom and Dad said you’re getting really good at guitar! I guess those lessons paid off. I always wanted to learn as well, but I was never as passionate about music as you. You’ll have to teach me some chords when I get back home next month. As for me, traveling has been incredible. I’ve just spent the past week exploring the Ecuadorian Amazon with local guides. The rainforest grows on you. At first, I found it a bit intimidating with the deadly insects and intense weather changes. But soon I started seeing the beauty of it all; I could peer under a leaf and come across rainbow-coloured insects, and, when looking overhead, I could see a flock of beautiful, colourful parrots passing by. Everything has been great so far, except when I was bitten by a black ant the size of my thumb. Apparently it’s called a Bullet Ant because being bitten feels like getting shot! It certainly was the worst pain I’ve ever experienced. Still, I took a picture of it anyway and also one of my swollen arm. I’m fine now and ready for more adventures. I’m currently in Quito, the capital city of Ecuador and also my final stop. It was only a 20-minute plane ride from the rainforest. The weather is pleasantly different: dry and cool. The people are amazing! Everyone is very welcoming and helpful. When I first got here, I didn’t have a map, so I walked into a store and asked the shop owner where my hostel was. She couldn’t really speak English, so she locked up her shop and took me all the way there, which was 2 kilometres away! Amazing! If only people were like that back home! I can’t wait to see you. I promise we’ll celebrate your birthday properly when I return! Susie",
+      "passage_text": "Dear Peter,\n\nI feel bad about not being there for my little brother’s big day today—you’re finally sixteen! At last you can learn to drive! You’ll soon be receiving a package in the mail that will hopefully make up for my absence. I won’t ruin the surprise, but it’s something to do with music. I found it during my travels in South America. Speaking of music, Mom and Dad said you’re getting really good at guitar! I guess those lessons paid off. I always wanted to learn as well, but I was never as passionate about music as you. You’ll have to teach me some chords when I get back home next month. As for me, traveling has been incredible. I’ve just spent the past week exploring the Ecuadorian Amazon with local guides. The rainforest grows on you. At first, I found it a bit intimidating with the deadly insects and intense weather changes. But soon I started seeing the beauty of it all; I could peer under a leaf and come across rainbow-coloured insects, and, when looking overhead, I could see a flock of beautiful, colourful parrots passing by. Everything has been great so far, except when I was bitten by a black ant the size of my thumb. Apparently it’s called a Bullet Ant because being bitten feels like getting shot! It certainly was the worst pain I’ve ever experienced. Still, I took a picture of it anyway and also one of my swollen arm. I’m fine now and ready for more adventures. I’m currently in Quito, the capital city of Ecuador and also my final stop. It was only a 20-minute plane ride from the rainforest. The weather is pleasantly different: dry and cool. The people are amazing! Everyone is very welcoming and helpful. When I first got here, I didn’t have a map, so I walked into a store and asked the shop owner where my hostel was. She couldn’t really speak English, so she locked up her shop and took me all the way there, which was 2 kilometres away! Amazing! If only people were like that back home! I can’t wait to see you. I promise we’ll celebrate your birthday properly when I return! Susie",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Hey Susie,You’re right that I [7 _____] now. The trouble is that it’s really expensiv",
       "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks. Hey Susie,You’re right that I [[BLANK:7]] now. The trouble is that it’s really expensiv",
       "items": [
@@ -989,7 +989,7 @@
       "section": "celpip_r_part4",
       "title": "Part 4: Reading for Viewpoints",
       "duration_seconds": 780,
-      "passage_text": "It’s a tradition. Thousands of Canadian children don skates and train in minor hockey leagues, some from the time they learn to walk. Good sportsmanship and teamwork are supposed to be the main lessons learned, but they’ve recently been overshadowed by the drive to win at any cost. Nowadays, belligerent parents, sometimes captured on YouTube, yell at their offspring to “hit harder” on the ice while they fight amongst themselves in the stands. Parents exchange insults, shoves, punches, slaps, and threats. Homicides have even occurred. Only a small fraction of parents are guilty of this hockey madness, but their actions carry broad repercussions, including costly litigation, wasted resources, and damage to the reputation of a time-honoured sport. Now minor hockey organizations in most provinces try to safeguard players’ enthusiasm by making parents pass a “respect in sports” course before their kids hit the ice. At a recent community awareness event hosted by Sports4Kids, most parents interviewed bemoaned the current state of minor hockey, insisting that problems caused by a few were ruining things for everyone. Fredericton parent Janis Fanshaw said both her sons started playing at age 5, burned out after multiple injuries, and now, to her disappointment, shun all team sports. She blames her sons’ injuries on “hockey parents who bullied their kids to bully mine.” Former hockey parent Meg Nakamura felt her daughter had a milder experience with bullies, but a fair bit of peer pressure. “She eventually turned to soccer instead,” Nakamura recalled. Addressing the 100 attendees, Sports4Kids director Luigi Pubnico offered this advice to parents: “Let kids choose their own sports. They’ll not only get off the couch and get moving, they’ll excel at doing what they love. Just don’t let them develop big egos—they’re a lifelong hindrance.” In the subsequent open-mic discussion, one parent, Jose Aldana, insisted that even reluctantly playing any competitive sport will give kids the self-discipline they need to succeed in life. However, self-described “recovering hockey dad” Steve Kosinski said, “Organized sports destroy a kid’s spirit and bring out the worst in parents. Just forget organized sports entirely until your kid’s at least eighteen.”",
+      "passage_text": "It’s a tradition. Thousands of Canadian children don skates and train in minor hockey leagues, some from the time they learn to walk. Good sportsmanship and teamwork are supposed to be the main lessons learned, but they’ve recently been overshadowed by the drive to win at any cost. Nowadays, belligerent parents, sometimes captured on YouTube, yell at their offspring to “hit harder” on the ice while they fight amongst themselves in the stands. Parents exchange insults, shoves, punches, slaps, and threats. Homicides have even occurred.\n\nOnly a small fraction of parents are guilty of this hockey madness, but their actions carry broad repercussions, including costly litigation, wasted resources, and damage to the reputation of a time-honoured sport. Now minor hockey organizations in most provinces try to safeguard players’ enthusiasm by making parents pass a “respect in sports” course before their kids hit the ice.\n\nAt a recent community awareness event hosted by Sports4Kids, most parents interviewed bemoaned the current state of minor hockey, insisting that problems caused by a few were ruining things for everyone. Fredericton parent Janis Fanshaw said both her sons started playing at age 5, burned out after multiple injuries, and now, to her disappointment, shun all team sports. She blames her sons’ injuries on “hockey parents who bullied their kids to bully mine.” Former hockey parent Meg Nakamura felt her daughter had a milder experience with bullies, but a fair bit of peer pressure. “She eventually turned to soccer instead,” Nakamura recalled.\n\nAddressing the 100 attendees, Sports4Kids director Luigi Pubnico offered this advice to parents: “Let kids choose their own sports. They’ll not only get off the couch and get moving, they’ll excel at doing what they love. Just don’t let them develop big egos—they’re a lifelong hindrance.” In the subsequent open-mic discussion, one parent, Jose Aldana, insisted that even reluctantly playing any competitive sport will give kids the self-discipline they need to succeed in life. However, self-described “recovering hockey dad” Steve Kosinski said, “Organized sports destroy a kid’s spirit and bring out the worst in parents. Just forget organized sports entirely until your kid’s at least eighteen.”",
       "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke [6 _____]",
       "inline_cloze_text": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke [[BLANK:6]]",
       "items": [
