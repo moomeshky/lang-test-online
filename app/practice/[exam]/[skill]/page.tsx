@@ -417,6 +417,7 @@ function HubInner() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={basePath}
+              prefetch={false}
               className={`h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition cursor-pointer whitespace-nowrap ${
                 activeTask === "all"
                   ? "bg-primary text-white border-primary shadow-xs"
@@ -444,6 +445,7 @@ function HubInner() {
                 <Link
                   key={t.code}
                   href={`${basePath}?task=${encodeURIComponent(t.code)}`}
+                  prefetch={false}
                   title={meta ? `${meta.shortLabel}: ${meta.officialName} (${meta.timing})` : t.title}
                   className={`h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition cursor-pointer whitespace-nowrap ${
                     isActive
@@ -708,6 +710,7 @@ function HubInner() {
                     {/* Right/Primary Info Block: Task Badge + Number + LTR English Title */}
                     <Link
                       href={questionHref}
+                      prefetch={false}
                       className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0 flex-1 group"
                     >
                       <div className="flex items-center gap-2 shrink-0">
@@ -790,6 +793,7 @@ function HubInner() {
                       <div className="flex items-center gap-2 shrink-0">
                         <Link
                           href={questionHref}
+                          prefetch={false}
                           className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-xl font-bold text-xs shadow-xs transition whitespace-nowrap ${
                             attemptsCount > 0
                               ? "bg-slate-100 hover:bg-primary/10 text-slate-700 hover:text-primary dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"

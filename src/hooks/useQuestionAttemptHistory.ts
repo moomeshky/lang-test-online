@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import type { ExamQuestion } from "@/lib/questionsRepo";
@@ -19,13 +19,16 @@ export function useQuestionAttemptHistory(
   const [isLoading, setIsLoading] = useState(true);
 
   // Stabilize question IDs dependency
+  const questionsRef = useRef(questions);
+  questionsRef.current = questions;
   const questionIdsKey = useMemo(
     () => questions.map((q) => q.id).join(","),
     [questions]
   );
 
   const fetchHistory = useCallback(async () => {
-    if (!questions || questions.length === 0) {
+    const currentQuestions = questionsRef.current;
+    if (!currentQuestions || currentQuestions.length === 0) {
       setStatsMap({});
       setIsLoading(false);
       return;
@@ -70,7 +73,7 @@ export function useQuestionAttemptHistory(
         userId,
         exam,
         skill,
-        questions,
+        questions: currentQuestions,
         solvedSet,
         authToken: token,
       });
@@ -82,7 +85,7 @@ export function useQuestionAttemptHistory(
       const solvedSet = getSolvedQuestionIds();
       const localMap = getLocalQuestionStatsMap();
       const fallbackMap: Record<string, QuestionAttemptStats> = {};
-      questions.forEach((q) => {
+      currentQuestions.forEach((q) => {
         const localStat = localMap[q.id];
         const isSolved = solvedSet.has(q.id);
         if (localStat && localStat.attempts_count > 0) {
@@ -103,7 +106,7 @@ export function useQuestionAttemptHistory(
     } finally {
       setIsLoading(false);
     }
-  }, [exam, skill, questions, questionIdsKey]);
+  }, [exam, skill, questionIdsKey]);
 
   const resetStatsMap = useCallback(
     (questionIds?: string[]) => {
