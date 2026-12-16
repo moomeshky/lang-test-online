@@ -12,6 +12,7 @@ export interface CelpipInlineDropdownProps {
   onChange: (idx: number) => void;
   placeholder?: string;
   compact?: boolean;
+  paragon?: boolean;
   className?: string;
 }
 
@@ -24,6 +25,7 @@ export function CelpipInlineDropdown({
   onChange,
   placeholder,
   compact = false,
+  paragon = false,
   className = "",
 }: CelpipInlineDropdownProps) {
   const isAnswered = typeof value === "number" && value >= 0;
@@ -39,11 +41,13 @@ export function CelpipInlineDropdown({
     isAnswered &&
     value !== correctIndex;
 
-  let selectStyle =
-    "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-600 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20";
+  let selectStyle = paragon
+    ? "bg-white text-[#333333] border-[#a8b5bf] focus:border-[#337ab7] focus:ring-1 focus:ring-[#337ab7]/30"
+    : "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-slate-300 dark:border-slate-600 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20";
   if (isAnswered && !isRevealed) {
-    selectStyle =
-      "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-100 border-indigo-500 font-semibold";
+    selectStyle = paragon
+      ? "bg-white text-[#1d557e] border-[#337ab7] font-semibold"
+      : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-100 border-indigo-500 font-semibold";
   }
   if (isCorrect) {
     selectStyle =
@@ -70,10 +74,14 @@ export function CelpipInlineDropdown({
             if (v !== "") onChange(parseInt(v, 10));
           }}
           aria-label="Drop-down answer selector"
-          className={`appearance-none rounded-lg border-2 shadow-2xs transition outline-none cursor-pointer disabled:cursor-not-allowed ${
-            compact
-              ? "pl-2.5 pr-7 py-1 text-xs font-bold min-w-[82px]"
-              : "pl-3 pr-8 py-1.5 text-xs sm:text-sm min-w-[200px] max-w-full"
+          className={`appearance-none transition outline-none cursor-pointer disabled:cursor-not-allowed ${
+            paragon
+              ? compact
+                ? "rounded-[2px] border pl-2 pr-6 py-0.5 text-[13px] font-semibold min-w-[68px]"
+                : "rounded-[2px] border pl-2.5 pr-7 py-0.5 text-[13px] min-w-[150px] max-w-full"
+              : compact
+              ? "rounded-lg border-2 shadow-2xs pl-2.5 pr-7 py-1 text-xs font-bold min-w-[82px]"
+              : "rounded-lg border-2 shadow-2xs pl-3 pr-8 py-1.5 text-xs sm:text-sm min-w-[200px] max-w-full"
           } ${selectStyle}`}
         >
           <option value="" disabled>

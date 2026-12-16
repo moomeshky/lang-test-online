@@ -427,9 +427,22 @@ function CelpipReadingContent() {
                 </div>
             </div>
 
-            <div dir="ltr" className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
+            <div
+                dir="ltr"
+                className={`flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-[75dvh] ${
+                    isSimulation
+                        ? "border border-[#cccccc] bg-white gap-0"
+                        : "gap-4"
+                }`}
+            >
                 {/* Left Column: Passage & Informational Diagram Table */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
+                <div
+                    className={`p-5 flex flex-col justify-between overflow-y-auto max-h-[82vh] ${
+                        isSimulation
+                            ? "bg-[#f7f7f7] border-b lg:border-b-0 lg:border-r border-[#d9dee3]"
+                            : "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs"
+                    }`}
+                >
                     <div className="space-y-4">
                         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
                             <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
@@ -512,7 +525,13 @@ function CelpipReadingContent() {
                 </div>
 
                 {/* Right Column: Multi-Question List & Options */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
+                <div
+                    className={`p-5 flex flex-col justify-between overflow-y-auto max-h-[82vh] ${
+                        isSimulation
+                            ? "bg-[#eef5f8]"
+                            : "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs"
+                    }`}
+                >
                     <div className="space-y-6">
                         {isSubmitted && (
                             <div
@@ -577,6 +596,7 @@ function CelpipReadingContent() {
                                         {isPart3 && (
                                             <CelpipInlineDropdown
                                                 compact
+                                                paragon={isSimulation}
                                                 value={userChoiceIdx}
                                                 options={item.options}
                                                 disabled={isSubmitted}
@@ -607,6 +627,7 @@ function CelpipReadingContent() {
                                     {!isPart3 && (
                                         <div dir="ltr">
                                             <CelpipInlineDropdown
+                                                paragon={isSimulation}
                                                 value={userChoiceIdx}
                                                 options={item.options}
                                                 disabled={isSubmitted}

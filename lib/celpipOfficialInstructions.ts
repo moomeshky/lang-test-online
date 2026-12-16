@@ -123,17 +123,17 @@ export const CELPIP_LISTENING_PRACTICE_TASK = {
 };
 
 export const CELPIP_READING_PRACTICE_TASK = {
-  title: "Reading Practice Task (Unscored)",
+  title: "Reading Practice Task",
   instruction:
-    "Read the short notice on the left and select the best answer from the drop-down menu on the right. This task is NOT scored.",
+    "Using the drop-down menu (▾), choose the best option according to the information given in the message.",
   passage:
-    "COMMUNITY RECREATION CENTRE\nPool Maintenance Notice\n\nPlease be advised that the main indoor swimming pool will be closed for annual maintenance from Monday, May 4 through Thursday, May 7.\n\nAll fitness classes, the weight room, and the indoor running track will remain open during regular hours (6:00 a.m. – 10:00 p.m.).\n\nThe swimming pool will reopen on Friday, May 8 at 7:00 a.m. We apologize for any inconvenience.",
-  statementPrefix: "According to the notice, the swimming pool will reopen on",
+    "Canada is surrounded on three sides by oceans.\n\nTo the north, the Arctic Ocean borders Yukon, Northwest Territories, and Nunavut.\n\nOff the west coast of British Columbia is the Pacific Ocean.\n\nThe Atlantic Ocean, meanwhile, sits to the east of Canada's Maritime provinces, which include Nova Scotia, New Brunswick, and Prince Edward Island.",
+  statementPrefix: "1. Which province is on the Pacific Ocean?",
   options: [
-    "Friday morning.",
-    "Monday afternoon.",
-    "Thursday evening.",
-    "Saturday morning.",
+    "British Columbia",
+    "Nova Scotia",
+    "New Brunswick",
+    "Prince Edward Island",
   ],
   correctIndex: 0,
 };

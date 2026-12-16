@@ -674,175 +674,58 @@ export default function CelpipFullMockRunner({
   };
 
   return (
-    <div className="max-w-6xl w-full mx-auto px-4 py-4 space-y-4 pb-20">
-      {/* Top Exam Shell Header */}
-      <div
-        dir="rtl"
-        className={`rounded-2xl border p-3.5 shadow-sm transition-colors ${
-          isSimulation
-            ? "bg-rose-950/90 text-rose-100 border-rose-800"
-            : "bg-emerald-950/90 text-emerald-100 border-emerald-800"
-        }`}
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            {stepIdx > 0 && currentStep.kind !== "report" ? (
-              <button
-                type="button"
-                onClick={handleSaveAndExit}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-xs cursor-pointer transition"
-                title="ذخیره محل فعلی آزمون و خروج به لیست ماک‌ها (بدون ثبت نمره)"
-              >
-                <span>💾</span>
-                <span>ذخیره و خروج</span>
-              </button>
-            ) : (
-              <Link
-                href="/practice/celpip/mocks"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-xs font-bold text-white border border-rose-700/80"
-              >
-                <ArrowRight className="w-3.5 h-3.5" />
-                <span>لیست ۲۸ ماک</span>
-              </Link>
-            )}
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-en font-black text-sm text-white" dir="ltr">
-                  {mock.title}
-                </span>
-                <span className="px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-mono text-white" dir="ltr">
-                  {moduleProgressLabel()}
-                </span>
-              </div>
-              <p className="text-[11px] opacity-85 mt-0.5">
-                🔒 آزمون رسمی ماک CELPIP (~۱۶۰ دقیقه) • حرکت متوالی • تک‌پخش صوت و ویدیو • ذخیره خودکار محل توقف
-              </p>
-            </div>
+    <div className="min-h-[calc(100vh-4rem)] w-full bg-[#f4f5f7] dark:bg-slate-950 py-5 px-2 sm:px-4">
+      {/* Official Paragon CELPIP-General Centered 980px Exam Window */}
+      <div className="max-w-[980px] w-full mx-auto bg-white border border-[#cccccc] shadow-sm flex flex-col">
+        {/* Official Top Silver-Grey Header Bar (44px) */}
+        <div
+          dir="ltr"
+          className="min-h-[44px] px-4 py-1.5 bg-gradient-to-b from-[#eeeef3] to-[#d7dbe0] border-b border-[#c6cbd1] flex flex-wrap items-center justify-between gap-2 select-none"
+        >
+          <div className="text-[13px] sm:text-[14px] font-semibold text-[#53565a] font-en truncate">
+            {mock.title} — {moduleProgressLabel()}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {ENABLE_ADMIN_QA_NAV && (
-              <div className="inline-flex items-center gap-1 bg-amber-500/20 border border-amber-400/50 p-1 rounded-xl" dir="ltr">
-                <button
-                  type="button"
-                  disabled={stepIdx <= 0}
-                  onClick={handlePrevStep}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-slate-800 disabled:opacity-40 text-white text-xs font-bold cursor-pointer disabled:cursor-not-allowed transition"
-                  title="بازگشت به مرحله قبل (بررسی مدیر)"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Previous</span>
-                </button>
-                <span className="px-2 text-[11px] font-mono font-bold text-amber-200">
-                  {stepIdx + 1}/{steps.length}
-                </span>
-                <button
-                  type="button"
-                  disabled={stepIdx >= steps.length - 1}
-                  onClick={handleNextStep}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 text-xs font-extrabold cursor-pointer disabled:cursor-not-allowed transition"
-                  title="رد کردن و رفتن به مرحله بعد (بررسی مدیر)"
-                >
-                  <span>Next</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
-
+          <div className="flex items-center gap-3 shrink-0">
             {(currentStep.kind === "listening" ||
               currentStep.kind === "reading" ||
               currentStep.kind === "writing") && (
-              <div
-                dir="ltr"
-                className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold flex items-center gap-1.5 border ${
-                  stepTimerLeft <= 60
-                    ? "bg-rose-600 text-white border-rose-400 animate-pulse"
-                    : "bg-slate-900/80 text-white border-slate-700"
-                }`}
-              >
-                <Clock className="w-3.5 h-3.5" />
-                <span>{formatClock(stepTimerLeft)}</span>
+              <div className="text-[13px] font-en text-[#53565a]">
+                <span>Time remaining: </span>
+                <span
+                  className={`font-bold font-mono ${
+                    stepTimerLeft <= 60 ? "text-[#cc0000]" : "text-[#000000]"
+                  }`}
+                >
+                  {formatClock(stepTimerLeft)}
+                </span>
               </div>
+            )}
+
+            {currentStep.kind === "speaking" && (
+              <div className="text-[12px] sm:text-[13px] font-en text-[#53565a]">
+                <span>{speakingPhase === "prep" ? "Preparation: " : speakingPhase === "recording" ? "Recording: " : "Time: "}</span>
+                <span className={`font-bold font-mono ${speakingSecondsLeft <= 10 ? "text-[#cc0000]" : "text-[#000000]"}`}>
+                  {speakingSecondsLeft} seconds
+                </span>
+              </div>
+            )}
+
+            {currentStep.kind !== "report" && (
+              <button
+                type="button"
+                onClick={currentStep.kind === "intro" ? handleStartFresh : handleNextStep}
+                className="px-3.5 py-0.5 bg-[#337ab7] hover:bg-[#286090] text-white border border-[#2e6da4] rounded-none text-[13px] font-bold uppercase tracking-wide cursor-pointer transition"
+              >
+                NEXT
+              </button>
             )}
           </div>
         </div>
 
-        {/* 4-Skill Module Bar */}
-        <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5" dir="ltr">
-            {activeModuleOrder.map((mod, mIdx) => {
-              const isCurrent =
-                currentStep.kind === mod ||
-                (currentStep.kind === "skill_instructions" && currentStep.skill === mod) ||
-                (currentStep.kind === "part_instructions" && currentStep.skill === mod) ||
-                (currentStep.kind === "practice_task" && currentStep.skill === mod) ||
-                (currentStep.kind === "mic_check" && mod === "speaking");
-              const firstStepOfMod = steps.findIndex(
-                (s) =>
-                  (s.kind === "skill_instructions" && s.skill === mod) || s.kind === mod
-              );
-              const isPassed =
-                currentStep.kind === "report" ||
-                (firstStepOfMod !== -1 && stepIdx > firstStepOfMod && !isCurrent);
-
-              const canJump = ENABLE_ADMIN_QA_NAV || !isSimulation;
-
-              return (
-                <button
-                  key={mod}
-                  type="button"
-                  disabled={!canJump || firstStepOfMod === -1}
-                  onClick={() => {
-                    if (canJump && firstStepOfMod !== -1) {
-                      stopActiveRecording();
-                      setStepIdx(firstStepOfMod);
-                    }
-                  }}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize border transition ${
-                    isCurrent
-                      ? "bg-white text-slate-950 border-white shadow-xs"
-                      : isPassed
-                      ? "bg-white/20 text-white border-white/25"
-                      : "bg-slate-900/50 text-white/75 border-white/15"
-                  } ${canJump ? "cursor-pointer hover:bg-white/30" : "cursor-default"}`}
-                >
-                  {mIdx + 1}. {mod}
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              disabled={!ENABLE_ADMIN_QA_NAV && isSimulation}
-              onClick={() => {
-                if (ENABLE_ADMIN_QA_NAV || !isSimulation) {
-                  stopActiveRecording();
-                  setStepIdx(steps.length - 1);
-                }
-              }}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
-                currentStep.kind === "report"
-                  ? "bg-amber-400 text-slate-950 border-amber-300"
-                  : "bg-slate-900/50 text-white/75 border-white/15"
-              } ${ENABLE_ADMIN_QA_NAV || !isSimulation ? "cursor-pointer hover:bg-white/30" : "cursor-default"}`}
-            >
-              5. Score Report
-            </button>
-          </div>
-
-          {(ENABLE_ADMIN_QA_NAV || !isSimulation) && (
-            <button
-              type="button"
-              onClick={() => setShowPracticeNavigator((p) => !p)}
-              className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 text-[11px] font-bold cursor-pointer"
-            >
-              {showPracticeNavigator ? "بستن فهرست مراحل ▲" : "پرش سریع مدیر (همه مراحل) ▼"}
-            </button>
-          )}
-        </div>
-
-        {/* Admin QA Free-Jump Drawer */}
-        {(ENABLE_ADMIN_QA_NAV || !isSimulation) && showPracticeNavigator && (
-          <div className="mt-2.5 p-3 rounded-xl bg-slate-900/90 border border-white/15 flex flex-wrap gap-1.5" dir="ltr">
+        {/* Admin QA Free-Jump Drawer (Toggled from bottom silver bar) */}
+        {ENABLE_ADMIN_QA_NAV && showPracticeNavigator && (
+          <div className="p-2.5 bg-[#eef1f5] border-b border-[#c6cbd1] flex flex-wrap gap-1" dir="ltr">
             {steps.map((s, idx) => {
               const lbl =
                 s.kind === "intro"
@@ -872,10 +755,10 @@ export default function CelpipFullMockRunner({
                     stopActiveRecording();
                     setStepIdx(idx);
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold cursor-pointer transition ${
+                  className={`px-2 py-0.5 rounded-[2px] text-[11px] font-mono font-bold cursor-pointer border transition ${
                     idx === stepIdx
-                      ? "bg-amber-400 text-slate-950"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                      ? "bg-[#337ab7] text-white border-[#2e6da4]"
+                      : "bg-white text-[#53565a] border-[#c6cbd1] hover:bg-slate-50"
                   }`}
                 >
                   {lbl}
@@ -884,7 +767,9 @@ export default function CelpipFullMockRunner({
             })}
           </div>
         )}
-      </div>
+
+        {/* Main Official Exam Content Viewport */}
+        <div className="flex-1 bg-white text-[#333333]">
 
       {/* ================= STEP: INTRO ================= */}
       {currentStep.kind === "intro" && (
@@ -1129,6 +1014,7 @@ export default function CelpipFullMockRunner({
                 textPrompt={CELPIP_LISTENING_PRACTICE_TASK.audioScript}
                 lang="en"
                 autoPlay
+                paragon
                 label="Play Practice Audio"
               />
             </div>
@@ -1180,122 +1066,104 @@ export default function CelpipFullMockRunner({
       )}
 
       {currentStep.kind === "practice_task" && currentStep.skill === "reading" && (
-        <div className="p-6 rounded-2xl ui-card border border-amber-300 dark:border-amber-800 shadow-sm space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3" dir="ltr">
-            <div>
-              <span className="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-[11px] font-black uppercase">
-                Practice Task • Not Scored
+        <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
+          {/* Left Pane (50%, Official #f7f7f7) */}
+          <div className="bg-[#f7f7f7] p-6 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
+            <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
+              <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+                i
               </span>
-              <h2 className="text-lg font-black text-text-main font-en mt-1">
-                {CELPIP_READING_PRACTICE_TASK.title}
-              </h2>
+              <span>Read the following message.</span>
             </div>
-            <span className="text-xs font-bold text-amber-700 dark:text-amber-300" dir="rtl">
-              سوال دستگرمی بدون نمره (آشنایی با منوی کشویی)
-            </span>
+            <p className="text-[14px] text-[#3d4145] leading-[1.7] whitespace-pre-line font-en">
+              {CELPIP_READING_PRACTICE_TASK.passage}
+            </p>
           </div>
 
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line font-sans">
-              {CELPIP_READING_PRACTICE_TASK.passage}
+          {/* Right Pane (50%, Official #eef5f8) */}
+          <div className="bg-[#eef5f8] p-6 space-y-4 overflow-y-auto">
+            <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
+              <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+                i
+              </span>
+              <span>{CELPIP_READING_PRACTICE_TASK.instruction}</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-4">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {CELPIP_READING_PRACTICE_TASK.instruction}
-              </p>
-              <div className="text-sm font-semibold text-slate-900 dark:text-white leading-9">
-                <span>{CELPIP_READING_PRACTICE_TASK.statementPrefix} </span>
+            <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-3">
+              <div className="text-[14px] font-bold text-[#222222] font-en">
+                {CELPIP_READING_PRACTICE_TASK.statementPrefix}
+              </div>
+              <div>
                 <CelpipInlineDropdown
+                  paragon
                   value={practiceReadingChoice}
                   options={CELPIP_READING_PRACTICE_TASK.options}
-                  isRevealed={practiceReadingChoice !== undefined}
-                  correctIndex={CELPIP_READING_PRACTICE_TASK.correctIndex}
                   onChange={(idx) => setPracticeReadingChoice(idx)}
+                  placeholder="Select an answer…"
                 />
               </div>
             </div>
-          </div>
-
-          <div className="flex justify-end pt-3 border-t border-card-border">
-            <button
-              type="button"
-              onClick={handleNextStep}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer transition"
-            >
-              <span>شروع بخش ۱ رسمی Reading (Start Part 1)</span>
-              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
           </div>
         </div>
       )}
 
       {currentStep.kind === "practice_task" && currentStep.skill === "speaking" && (
-        <div className="p-6 rounded-2xl ui-card border border-amber-300 dark:border-amber-800 shadow-sm space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-card-border pb-3" dir="ltr">
-            <div>
-              <span className="px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 text-[11px] font-black uppercase">
-                Practice Task • Not Scored
-              </span>
-              <h2 className="text-lg font-black text-text-main font-en mt-1">
-                {CELPIP_SPEAKING_PRACTICE_TASK.title}
-              </h2>
-            </div>
-            <span className="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              {practiceSpeakingPhase === "prep"
-                ? `Preparation: 00:${String(practiceSpeakingSec).padStart(2, "0")}`
-                : practiceSpeakingPhase === "recording"
-                ? `🔴 Speaking: 00:${String(practiceSpeakingSec).padStart(2, "0")}`
-                : "✓ Practice Complete"}
+        <div dir="ltr" className="bg-white p-6 min-h-[620px] space-y-6">
+          <div className="flex items-start gap-2 text-[15px] font-bold text-[#1d557e] font-en pb-3 border-b border-[#e5e9ee] leading-snug">
+            <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+              i
             </span>
+            <span>{CELPIP_SPEAKING_PRACTICE_TASK.prompt} (Practice Task — Not Scored)</span>
           </div>
 
-          <div className="p-5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2" dir="ltr">
-            <div className="text-xs font-bold uppercase text-slate-500">
-              Preparation: 30 seconds • Recording: 60 seconds
+          <div className="py-8 flex justify-center">
+            <div className="w-full max-w-[380px] px-5 py-4 bg-[#dcdfe5] rounded-[8px] flex items-center gap-5">
+              <div className="w-16 h-16 rounded-[6px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
+                {practiceSpeakingPhase === "recording" ? (
+                  <Mic className="w-8 h-8 text-[#cc0000] animate-pulse" />
+                ) : (
+                  <Clock className="w-8 h-8 text-[#7c848e]" />
+                )}
+              </div>
+              <div className="flex-1 text-center space-y-1.5 font-en">
+                <div className="text-[15px] font-medium text-[#222222]">
+                  {practiceSpeakingPhase === "prep"
+                    ? "Preparation Time"
+                    : practiceSpeakingPhase === "recording"
+                    ? "Recording..."
+                    : "Practice Complete"}
+                </div>
+                {practiceSpeakingPhase === "prep" ? (
+                  <div className="text-xl font-bold text-[#1d557e] font-mono">
+                    {practiceSpeakingSec}
+                  </div>
+                ) : practiceSpeakingPhase === "recording" ? (
+                  <div className="w-full h-3.5 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
+                    <div
+                      className="h-full bg-[#00b7e6] transition-all duration-300"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.max(
+                            0,
+                            ((CELPIP_SPEAKING_PRACTICE_TASK.recordSeconds - practiceSpeakingSec) /
+                              CELPIP_SPEAKING_PRACTICE_TASK.recordSeconds) *
+                              100
+                          )
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="text-xs text-[#53565a]">Click &quot;NEXT&quot; to continue.</div>
+                )}
+              </div>
             </div>
-            <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              {CELPIP_SPEAKING_PRACTICE_TASK.prompt}
-            </p>
           </div>
 
-          <p className="text-xs text-slate-600 dark:text-slate-300" dir="rtl">
-            {CELPIP_SPEAKING_PRACTICE_TASK.tipsFa}
+          <p className="text-xs text-[#53565a] text-center font-en">
+            *NOTE: This Practice Task is not scored. Click <strong>NEXT</strong> to begin Speaking Task 1.
           </p>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-card-border">
-            <div className="flex items-center gap-2">
-              {practiceSpeakingPhase === "prep" && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPracticeSpeakingPhase("recording");
-                    setPracticeSpeakingSec(CELPIP_SPEAKING_PRACTICE_TASK.recordSeconds);
-                  }}
-                  className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer"
-                >
-                  شروع فوری صحبت کردن
-                </button>
-              )}
-              {practiceSpeakingPhase === "recording" && (
-                <button
-                  type="button"
-                  onClick={() => setPracticeSpeakingPhase("done")}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer"
-                >
-                  پایان تمرین دستگرمی
-                </button>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={handleNextStep}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer transition"
-            >
-              <span>شروع تسک ۱ رسمی Speaking (Start Task 1)</span>
-              <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-            </button>
-          </div>
         </div>
       )}
 
@@ -1347,16 +1215,17 @@ export default function CelpipFullMockRunner({
         };
 
         return (
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Left: Media */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
-                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase flex items-center gap-1.5">
-                  {part.video_url ? <Video className="w-4 h-4" /> : <Headphones className="w-4 h-4" />}
-                  <span>{part.title}</span>
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
+            {/* Left Pane (50%, Official #f7f7f7 Neutral Light Grey) */}
+            <div className="bg-[#f7f7f7] p-5 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
+              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1d557e] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+                  i
                 </span>
-                <span className="text-xs text-slate-500 font-mono">
-                  Part {part.part_number} of {mock.listening.length}
+                <span>
+                  {part.video_url
+                    ? "Watch the discussion video. You will watch it only once."
+                    : "Listen to the recording. You will hear it only once."}
                 </span>
               </div>
 
@@ -1425,7 +1294,8 @@ export default function CelpipFullMockRunner({
                       audioSrc={activeAudioUrl}
                       lang="en"
                       autoPlay
-                      label="🔊 پخش فایل صوتی رسمی (یک‌بار)"
+                      paragon
+                      label="Play Official Recording"
                       onPlaybackComplete={() =>
                         setListeningSimSegDone((prev) => ({
                           ...prev,
@@ -1474,8 +1344,8 @@ export default function CelpipFullMockRunner({
               )}
             </div>
 
-            {/* Right: Questions */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+            {/* Right Pane (50%, Official #eef5f8 Pale Ice-Blue) */}
+            <div className="bg-[#eef5f8] p-5 space-y-4 overflow-y-auto">
               {isSimulation && !isSimMediaDone && (
                 <div dir="rtl" className="p-8 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/25 text-center space-y-2">
                   <Lock className="w-7 h-7 text-indigo-500 mx-auto" />
@@ -1776,126 +1646,128 @@ export default function CelpipFullMockRunner({
           return (
             <div
               key={item.id}
-              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-2.5"
+              className="text-[13.5px] leading-7 text-[#3d4145] font-en flex flex-wrap items-center gap-1.5"
+              dir="ltr"
             >
-              <div className="flex items-start justify-between gap-2" dir="ltr">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
-                  <span className="px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
-                    Q{item.number}
-                  </span>{" "}
-                  {item.prompt}
-                </h3>
-                {isPart3 && (
-                  <CelpipInlineDropdown
-                    compact
-                    value={selected}
-                    options={item.options}
-                    isRevealed={isPartChecked}
-                    correctIndex={item.correct_index}
-                    onChange={(optIdx) =>
-                      setReadingAnswers((prev) => ({
-                        ...prev,
-                        [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                      }))
-                    }
-                    placeholder="—"
-                  />
-                )}
-              </div>
-
-              {!isPart3 && (
-                <div dir="ltr">
-                  <CelpipInlineDropdown
-                    value={selected}
-                    options={item.options}
-                    isRevealed={isPartChecked}
-                    correctIndex={item.correct_index}
-                    onChange={(optIdx) =>
-                      setReadingAnswers((prev) => ({
-                        ...prev,
-                        [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                      }))
-                    }
-                    className="w-full"
-                  />
-                </div>
-              )}
+              <span className="font-semibold text-[#222]">{item.number}.</span>
+              <span>{item.prompt}</span>
+              <CelpipInlineDropdown
+                paragon
+                compact={isPart3}
+                value={selected}
+                options={item.options}
+                isRevealed={isPartChecked}
+                correctIndex={item.correct_index}
+                onChange={(optIdx) =>
+                  setReadingAnswers((prev) => ({
+                    ...prev,
+                    [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                  }))
+                }
+                placeholder={isPart3 ? "—" : ""}
+              />
             </div>
           );
         };
 
         return (
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* Left: Reading Passage & Diagram */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 overflow-y-auto max-h-[82vh]">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4" />
-                  <span>{part.title}</span>
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
+            {/* Left Pane (50%, Official #f7f7f7 Neutral Light Grey + Independent Scroll) */}
+            <div className="bg-[#f7f7f7] p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
+              <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+                  i
                 </span>
-                <span className="text-xs text-slate-500 font-mono">
-                  Part {part.part_number} of {mock.reading.length}
+                <span>
+                  {part.part_number === 1
+                    ? "Read the following message."
+                    : part.part_number === 2
+                    ? "Read the following diagram."
+                    : "Read the following passage."}
                 </span>
               </div>
 
               {part.image_url && (
-                <div className="w-full flex flex-col items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 p-2.5">
+                <div className="w-full flex flex-col items-center bg-white border border-[#d0d6dc] p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={part.image_url}
                     alt={`Reading Part ${part.part_number} diagram`}
                     onClick={() => setZoomImageUrl(part.image_url || null)}
-                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:opacity-95"
+                    className="w-full h-auto object-contain cursor-zoom-in transition hover:opacity-95"
                   />
-                  <span className="mt-2 text-[11px] text-slate-500 font-medium">
-                    🔍 برای بزرگ‌نمایی کامل روی تصویر کلیک کنید (Click diagram to enlarge)
+                  <span className="mt-1.5 text-[11px] text-[#53565a] font-medium">
+                    🔍 Click image to enlarge (بزرگ‌نمایی کامل)
                   </span>
                 </div>
               )}
 
               {formattedPassage && !(part.part_number === 2 && part.image_url && formattedPassage.startsWith("Examine the informational diagram")) && (
-                <div className="text-sm text-slate-800 dark:text-slate-100 leading-7 whitespace-pre-line bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
+                <div className="text-[14px] text-[#3d4145] leading-[1.65] whitespace-pre-line font-en" dir="ltr">
                   {formattedPassage}
                 </div>
               )}
 
               {!inlineCloze && part.secondary_passage && (
-                <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-amber-50/50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200/70 dark:border-amber-800/50 whitespace-pre-line" dir="ltr">
-                  <div className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1.5">
-                    Response / Companion Text:
-                  </div>
+                <div className="text-[13.5px] text-[#3d4145] leading-[1.6] bg-white p-4 border border-[#c6cbd1] whitespace-pre-line font-en" dir="ltr">
                   {formatReadingPassage(part.secondary_passage, part.part_number)}
                 </div>
               )}
             </div>
 
-            {/* Right: Questions + Inline Drop-downs (Strictly ordered 1..N) */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 overflow-y-auto max-h-[82vh]">
-              {beforeClozeItems.map(renderStandaloneReadingCard)}
+            {/* Right Pane (50%, Official #eef5f8 Pale Ice-Blue + Independent Scroll) */}
+            <div className="bg-[#eef5f8] p-5 space-y-4 overflow-y-auto">
+              <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
+                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+                  i
+                </span>
+                <span>
+                  {isPart3
+                    ? "Decide which paragraph, A to D, has the information given in each statement below. Select E if the information is not given in any of the paragraphs."
+                    : "Using the drop-down menu (▾), choose the best option according to the information given."}
+                </span>
+              </div>
 
-              {inlineCloze && (
-                <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2">
-                  <div className="text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
-                    {part.part_number === 2
-                      ? "🔽 تکمیل ایمیل با منوهای کشویی داخل متن (Drop-down Menus):"
-                      : "🔽 تکمیل متن پاسخ / نظر با منوهای کشویی (Drop-down Menus):"}
-                  </div>
-                  <CelpipClozeText
-                    text={inlineCloze}
-                    itemsByNumber={itemsByNum}
-                    selectedAnswers={ansMap}
-                    isRevealed={isPartChecked}
-                    onSelect={(itemId, optIdx) =>
-                      setReadingAnswers((prev) => ({
-                        ...prev,
-                        [part.section]: { ...(prev[part.section] || {}), [itemId]: optIdx },
-                      }))
-                    }
-                  />
+              {beforeClozeItems.length > 0 && (
+                <div className="border border-[#8f9ea8] rounded-[2px] p-4 space-y-3 bg-[#eef5f8]">
+                  {beforeClozeItems.map(renderStandaloneReadingCard)}
                 </div>
               )}
 
-              {afterClozeItems.map(renderStandaloneReadingCard)}
+              {inlineCloze && (
+                <div className="space-y-2.5">
+                  <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
+                    <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+                      i
+                    </span>
+                    <span>
+                      {part.part_number === 2
+                        ? "Read the email about the diagram. Complete the email by filling in the blanks."
+                        : "Here is a response to the message. Complete the response by filling in the blanks."}
+                    </span>
+                  </div>
+                  <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8]">
+                    <CelpipClozeText
+                      text={inlineCloze}
+                      itemsByNumber={itemsByNum}
+                      selectedAnswers={ansMap}
+                      isRevealed={isPartChecked}
+                      onSelect={(itemId, optIdx) =>
+                        setReadingAnswers((prev) => ({
+                          ...prev,
+                          [part.section]: { ...(prev[part.section] || {}), [itemId]: optIdx },
+                        }))
+                      }
+                    />
+                  </div>
+                </div>
+              )}
+
+              {afterClozeItems.length > 0 && (
+                <div className="border border-[#8f9ea8] rounded-[2px] p-4 space-y-3 bg-[#eef5f8]">
+                  {afterClozeItems.map(renderStandaloneReadingCard)}
+                </div>
+              )}
 
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2" dir="rtl">
                 {!isSimulation && (
@@ -1928,31 +1800,20 @@ export default function CelpipFullMockRunner({
         const wc = val.trim() ? val.trim().split(/\s+/).filter(Boolean).length : 0;
 
         return (
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">
-                  <PenTool className="w-4 h-4" />
-                  <span>{task.title}</span>
+          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-12 min-h-[620px] lg:h-[650px]">
+            {/* Left Pane (~33% Official Paragon Writing Prompt Column, #f7f7f7) */}
+            <div className="lg:col-span-4 bg-[#f7f7f7] p-5 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
+              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1d557e] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+                  i
                 </span>
-                {!isSimulation && task.email_tone && (
-                  <span
-                    dir="rtl"
-                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${
-                      task.email_tone === "informal"
-                        ? "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/40 dark:text-fuchsia-300"
-                        : "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300"
-                    }`}
-                  >
-                    {task.email_tone === "informal" ? "💬 ایمیل غیررسمی" : "🏛️ ایمیل رسمی"}
-                  </span>
-                )}
+                <span>Read the following information.</span>
               </div>
 
-              <div className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
+              <div className="text-[14px] text-[#3d4145] leading-[1.6] whitespace-pre-line font-en" dir="ltr">
                 {task.prompt_text}
                 {task.email_bullets && task.email_bullets.length > 0 && (
-                  <ul className="list-disc pl-5 mt-3 space-y-1 text-xs sm:text-sm">
+                  <ul className="list-disc pl-5 mt-3 space-y-1.5 text-[13.5px]">
                     {task.email_bullets.map((b, bi) => (
                       <li key={bi}>{b}</li>
                     ))}
@@ -1992,18 +1853,16 @@ export default function CelpipFullMockRunner({
               )}
             </div>
 
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between space-y-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-slate-700 dark:text-slate-200">متن پاسخ شما (Target: {task.min_words}–{task.max_words} words)</span>
-                <span
-                  dir="ltr"
-                  className={`font-mono font-bold px-2.5 py-0.5 rounded-full ${
-                    wc >= task.min_words && wc <= task.max_words
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
-                      : "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                  }`}
-                >
-                  {wc} words
+            {/* Right Pane (~67% Official Paragon Writing Editor Column, #eef5f8) */}
+            <div className="lg:col-span-8 bg-[#eef5f8] p-5 flex flex-col justify-between space-y-3 overflow-y-auto">
+              <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
+                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+                  i
+                </span>
+                <span>
+                  {task.task_number === 1
+                    ? `Write an email in about ${task.min_words}–${task.max_words} words.`
+                    : `Choose the option that you prefer and explain your reasons in about ${task.min_words}–${task.max_words} words.`}
                 </span>
               </div>
 
@@ -2020,18 +1879,16 @@ export default function CelpipFullMockRunner({
                   }
                 }}
                 placeholder="Type your response here..."
-                className="w-full min-h-[340px] flex-1 p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm text-slate-900 dark:text-slate-100 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--theme-primary)]"
+                className="w-full min-h-[360px] flex-1 p-3.5 rounded-none border border-[#cccccc] bg-white text-[14px] text-[#333333] leading-relaxed font-en focus:outline-none focus:border-[#337ab7]"
               />
 
-              <div className="flex justify-end pt-2 border-t border-slate-100 dark:border-slate-800" dir="rtl">
-                <button
-                  type="button"
-                  onClick={handleNextStep}
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold cursor-pointer shadow-sm"
-                >
-                  <span>ذخیره و مرحله بعدی (NEXT)</span>
-                  <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-                </button>
+              <div className="flex items-center justify-between text-xs text-[#53565a] font-en pt-1" dir="ltr">
+                <span className="font-semibold">
+                  Words: <strong className={wc >= task.min_words && wc <= task.max_words ? "text-emerald-700" : "text-[#000000]"}>{wc}</strong>
+                </span>
+                <span className="text-[11px] text-[#666]">
+                  Target: {task.min_words}–{task.max_words} words
+                </span>
               </div>
             </div>
           </div>
@@ -2227,13 +2084,104 @@ export default function CelpipFullMockRunner({
                 </div>
               )
             ) : (
-              <div className="space-y-4" dir="ltr">
-                <p className="text-sm sm:text-base text-text-main leading-relaxed bg-surface p-4 rounded-xl border border-card-border">
-                  {task.prompt_text}
-                </p>
-                {task.image_url && (
-                  <div className="p-3 rounded-xl bg-surface border border-card-border flex justify-center">
-                    <img src={task.image_url} alt={task.title} className="max-h-72 object-contain rounded-lg bg-white" />
+              <div className="space-y-5" dir="ltr">
+                <div className="flex items-start gap-2 text-[15px] font-bold text-[#1d557e] font-en pb-3 border-b border-[#e5e9ee] leading-snug">
+                  <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+                    i
+                  </span>
+                  <span>{task.prompt_text}</span>
+                </div>
+
+                {task.image_url ? (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="lg:col-span-7 bg-white border border-[#d9dee3] p-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={task.image_url}
+                        alt={task.title}
+                        onClick={() => setZoomImageUrl(task.image_url || null)}
+                        className="w-full h-auto object-contain cursor-zoom-in"
+                      />
+                    </div>
+                    <div className="lg:col-span-5 flex flex-col items-center justify-start pt-2">
+                      <div className="w-full max-w-[360px] px-5 py-4 bg-[#dcdfe5] rounded-[8px] flex items-center gap-4">
+                        <div className="w-14 h-14 rounded-[6px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
+                          {speakingPhase === "recording" ? (
+                            <Mic className="w-7 h-7 text-[#cc0000] animate-pulse" />
+                          ) : (
+                            <Clock className="w-7 h-7 text-[#7c848e]" />
+                          )}
+                        </div>
+                        <div className="flex-1 text-center space-y-1.5 font-en">
+                          <div className="text-[14px] font-medium text-[#222222]">
+                            {speakingPhase === "prep"
+                              ? "Preparation Time"
+                              : speakingPhase === "recording"
+                              ? "Recording..."
+                              : "Recording Complete"}
+                          </div>
+                          {speakingPhase === "prep" ? (
+                            <div className="text-lg font-bold text-[#1d557e] font-mono">
+                              {speakingSecondsLeft}
+                            </div>
+                          ) : speakingPhase === "recording" ? (
+                            <div className="w-full h-3 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
+                              <div
+                                className="h-full bg-[#00b7e6] transition-all duration-300"
+                                style={{
+                                  width: `${Math.min(
+                                    100,
+                                    Math.max(0, ((task.duration_seconds - speakingSecondsLeft) / Math.max(1, task.duration_seconds)) * 100)
+                                  )}%`,
+                                }}
+                              />
+                            </div>
+                          ) : (
+                            <div className="text-xs text-[#53565a]">Click &quot;NEXT&quot; to continue.</div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="py-8 flex justify-center">
+                    <div className="w-full max-w-[380px] px-5 py-4 bg-[#dcdfe5] rounded-[8px] flex items-center gap-5">
+                      <div className="w-16 h-16 rounded-[6px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
+                        {speakingPhase === "recording" ? (
+                          <Mic className="w-8 h-8 text-[#cc0000] animate-pulse" />
+                        ) : (
+                          <Clock className="w-8 h-8 text-[#7c848e]" />
+                        )}
+                      </div>
+                      <div className="flex-1 text-center space-y-1.5 font-en">
+                        <div className="text-[15px] font-medium text-[#222222]">
+                          {speakingPhase === "prep"
+                            ? "Preparation Time"
+                            : speakingPhase === "recording"
+                            ? "Recording..."
+                            : "Recording Complete"}
+                        </div>
+                        {speakingPhase === "prep" ? (
+                          <div className="text-xl font-bold text-[#1d557e] font-mono">
+                            {speakingSecondsLeft}
+                          </div>
+                        ) : speakingPhase === "recording" ? (
+                          <div className="w-full h-3.5 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
+                            <div
+                              className="h-full bg-[#00b7e6] transition-all duration-300"
+                              style={{
+                                width: `${Math.min(
+                                  100,
+                                  Math.max(0, ((task.duration_seconds - speakingSecondsLeft) / Math.max(1, task.duration_seconds)) * 100)
+                                )}%`,
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <div className="text-xs text-[#53565a]">Click &quot;NEXT&quot; to continue.</div>
+                        )}
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -2519,6 +2467,57 @@ export default function CelpipFullMockRunner({
           </div>
         </div>
       )}
+
+        </div>
+
+        {/* Official Bottom Silver-Grey Footer Bar (44px) */}
+        <div
+          dir="ltr"
+          className="min-h-[44px] px-4 py-1.5 bg-gradient-to-b from-[#eeeef3] to-[#d7dbe0] border-t border-[#c6cbd1] flex flex-wrap items-center justify-between gap-2 select-none"
+        >
+          <div className="flex items-center gap-2">
+            {stepIdx > 0 && currentStep.kind !== "report" ? (
+              <button
+                type="button"
+                onClick={handleSaveAndExit}
+                className="px-3 py-1 bg-white hover:bg-slate-50 text-[#333333] border border-[#b8bec6] rounded-none text-xs font-semibold cursor-pointer transition"
+                title="ذخیره محل فعلی آزمون و خروج به لیست ماک‌ها (بدون ثبت نمره)"
+              >
+                💾 Save &amp; Exit (ذخیره و خروج)
+              </button>
+            ) : (
+              <Link
+                href="/practice/celpip/mocks"
+                className="px-3 py-1 bg-white hover:bg-slate-50 text-[#333333] border border-[#b8bec6] rounded-none text-xs font-semibold transition"
+              >
+                ← Back to 28 Mocks
+              </Link>
+            )}
+
+            {ENABLE_ADMIN_QA_NAV && (
+              <button
+                type="button"
+                onClick={() => setShowPracticeNavigator((p) => !p)}
+                className="px-2.5 py-1 bg-white hover:bg-slate-50 text-[#1d557e] border border-[#b8bec6] rounded-none text-[11px] font-bold cursor-pointer"
+              >
+                QA Jump ({stepIdx + 1}/{steps.length}) {showPracticeNavigator ? "▲" : "▼"}
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            {ENABLE_ADMIN_QA_NAV && stepIdx > 0 && (
+              <button
+                type="button"
+                onClick={handlePrevStep}
+                className="px-3.5 py-0.5 bg-[#337ab7] hover:bg-[#286090] text-white border border-[#2e6da4] rounded-none text-[13px] font-bold uppercase tracking-wide cursor-pointer transition"
+              >
+                BACK
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
 
       {/* Full-Screen Diagram / Image Lightbox Modal */}
       {zoomImageUrl && (

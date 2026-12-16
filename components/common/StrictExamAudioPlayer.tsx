@@ -12,6 +12,7 @@ interface StrictExamAudioPlayerProps {
     lang?: "en" | "fr";
     label?: string;
     autoPlay?: boolean;
+    paragon?: boolean;
     onPlaybackComplete?: () => void;
     className?: string;
 }
@@ -23,6 +24,7 @@ export default function StrictExamAudioPlayer({
     lang,
     label,
     autoPlay = false,
+    paragon = false,
     onPlaybackComplete,
     className = "",
 }: StrictExamAudioPlayerProps) {
@@ -162,6 +164,65 @@ export default function StrictExamAudioPlayer({
         const s = Math.floor(timeInSec % 60);
         return `${m < 10 ? "0" : ""}${m}:${s < 10 ? "0" : ""}${s}`;
     };
+
+    if (paragon) {
+        return (
+            <div
+                dir="ltr"
+                className={`w-full max-w-[380px] mx-auto px-5 py-4 bg-[#dcdfe5] rounded-[8px] select-none flex items-center gap-5 ${className}`}
+            >
+                <div className="w-16 h-16 rounded-[6px] bg-[#f2f3f5] flex items-center justify-center shrink-0 border border-[#cfd4dc]">
+                    {status === "finished" ? (
+                        <span className="w-9 h-9 rounded-full bg-[#9aa3ad] text-white font-black text-xl inline-flex items-center justify-center font-serif">
+                            i
+                        </span>
+                    ) : status === "loading" ? (
+                        <Loader2 className="w-8 h-8 animate-spin text-[#53565a]" />
+                    ) : (
+                        <Volume2 className="w-9 h-9 text-[#7c848e]" />
+                    )}
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-2.5 text-center">
+                    {status === "ready" && (
+                        <button
+                            type="button"
+                            onClick={() => void handleStartPlayback(false)}
+                            className="w-full py-2 px-3 bg-[#337ab7] hover:bg-[#286090] text-white border border-[#2e6da4] rounded-none text-xs font-bold cursor-pointer transition"
+                        >
+                            {resolvedLabel}
+                        </button>
+                    )}
+
+                    {status === "loading" && (
+                        <div className="text-[14px] font-medium text-[#333333]">
+                            Loading audio...
+                        </div>
+                    )}
+
+                    {status === "playing" && (
+                        <>
+                            <div className="text-[15px] font-medium text-[#222222]">
+                                Playing...
+                            </div>
+                            <div className="w-full h-3.5 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
+                                <div
+                                    className="h-full bg-[#00b7e6] transition-all duration-300"
+                                    style={{ width: `${progressPercent}%` }}
+                                />
+                            </div>
+                        </>
+                    )}
+
+                    {status === "finished" && (
+                        <div className="text-[14px] font-medium text-[#222222]">
+                            Click &quot;NEXT&quot; to continue.
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div
