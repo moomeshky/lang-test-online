@@ -571,6 +571,31 @@ export default function CelpipFullMockRunner({
 
   const handlePrevStep = () => {
     stopActiveRecording();
+    if (currentStep.kind === "listening") {
+      const part = currentStep.part;
+      const segments = part.audio_segments || [];
+      const hasMultiSeg = segments.length > 1;
+      const activeSegIdx = listeningSegByPart[part.section] ?? 0;
+      const segDone = Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+      const qPos = listeningSimQPos[part.section] ?? 0;
+      if (segDone) {
+        if (part.part_number <= 3 && qPos > 0) {
+          setListeningSimQPos((prev) => ({ ...prev, [part.section]: qPos - 1 }));
+          setListeningSimQTimer(30);
+          return;
+        }
+        setListeningSimSegDone((prev) => ({
+          ...prev,
+          [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: false },
+        }));
+        return;
+      }
+      if (hasMultiSeg && activeSegIdx > 0) {
+        setListeningSegByPart((prev) => ({ ...prev, [part.section]: activeSegIdx - 1 }));
+        setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
+        return;
+      }
+    }
     if (stepIdx > 0) {
       setStepIdx((i) => i - 1);
     }
@@ -578,6 +603,47 @@ export default function CelpipFullMockRunner({
 
   const handleNextStep = () => {
     stopActiveRecording();
+    if (currentStep.kind === "listening") {
+      const part = currentStep.part;
+      const segments = part.audio_segments || [];
+      const hasMultiSeg = segments.length > 1;
+      const activeSegIdx = listeningSegByPart[part.section] ?? 0;
+      const currentSeg = hasMultiSeg ? segments[activeSegIdx] || segments[0] : segments[0];
+      const activeAudioUrl = (hasMultiSeg ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
+      const hasMedia = Boolean(part.video_url || activeAudioUrl);
+      const segDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+
+      if (!segDone) {
+        setListeningSimSegDone((prev) => ({
+          ...prev,
+          [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: true },
+        }));
+        setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
+        setListeningSimQTimer(30);
+        return;
+      }
+
+      if (part.part_number <= 3) {
+        const segItems = part.items.filter((it) =>
+          hasMultiSeg ? (it.segment_index ?? 0) === activeSegIdx : true
+        );
+        const qPos = listeningSimQPos[part.section] ?? 0;
+        if (qPos < segItems.length - 1) {
+          setListeningSimQPos((prev) => ({ ...prev, [part.section]: qPos + 1 }));
+          setListeningSimQTimer(30);
+          return;
+        }
+        if (hasMultiSeg && activeSegIdx < segments.length - 1) {
+          setListeningSegByPart((prev) => ({ ...prev, [part.section]: activeSegIdx + 1 }));
+          setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
+          setListeningSimQTimer(30);
+          return;
+        }
+      } else if (hasMultiSeg && activeSegIdx < segments.length - 1) {
+        setListeningSegByPart((prev) => ({ ...prev, [part.section]: activeSegIdx + 1 }));
+        return;
+      }
+    }
     if (stepIdx < steps.length - 1) {
       setStepIdx((i) => i + 1);
     }
@@ -687,9 +753,44 @@ export default function CelpipFullMockRunner({
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
-            {(currentStep.kind === "listening" ||
-              currentStep.kind === "reading" ||
-              currentStep.kind === "writing") && (
+            {currentStep.kind === "listening" && (() => {
+              const part = currentStep.part;
+              const segments = part.audio_segments || [];
+              const activeSegIdx = listeningSegByPart[part.section] ?? 0;
+              const currentSeg = segments.length > 1 ? segments[activeSegIdx] || segments[0] : segments[0];
+              const activeAudioUrl = (segments.length > 1 ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
+              const hasMedia = Boolean(part.video_url || activeAudioUrl);
+              const segDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+              if (!segDone) return null; // Official Paragon hides timer while listening to the conversation/video
+              if (part.part_number <= 3) {
+                return (
+                  <div className="text-[13px] font-en text-[#53565a]">
+                    <span>Time remaining: </span>
+                    <span
+                      className={`font-bold font-mono ${
+                        listeningSimQTimer <= 30 ? "text-[#cc0000]" : "text-[#000000]"
+                      }`}
+                    >
+                      {listeningSimQTimer} seconds
+                    </span>
+                  </div>
+                );
+              }
+              return (
+                <div className="text-[13px] font-en text-[#53565a]">
+                  <span>Time remaining: </span>
+                  <span
+                    className={`font-bold font-mono ${
+                      stepTimerLeft <= 60 ? "text-[#cc0000]" : "text-[#000000]"
+                    }`}
+                  >
+                    {formatClock(stepTimerLeft)}
+                  </span>
+                </div>
+              );
+            })()}
+
+            {(currentStep.kind === "reading" || currentStep.kind === "writing") && (
               <div className="text-[13px] font-en text-[#53565a]">
                 <span>Time remaining: </span>
                 <span
@@ -1167,7 +1268,7 @@ export default function CelpipFullMockRunner({
         </div>
       )}
 
-      {/* ================= STEP: LISTENING ================= */}
+      {/* ================= STEP: LISTENING (OFFICIAL 2-PHASE PARAGON FORMAT) ================= */}
       {currentStep.kind === "listening" && (() => {
         const part = currentStep.part;
         const segments = part.audio_segments || [];
@@ -1178,300 +1279,224 @@ export default function CelpipFullMockRunner({
         const currentSeg = hasMultiSeg ? segments[activeSegIdx] || segments[0] : segments[0];
         const activeAudioUrl = (hasMultiSeg ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
         const activeImageUrl = currentSeg?.image_url || part.image_url || "";
-        const activeTranscript = (hasMultiSeg ? currentSeg?.transcript : "") || part.transcript || "";
         const partAnsMap = listeningAnswers[part.section] || {};
         const isPartChecked = !isSimulation && Boolean(listeningChecked[part.section]);
 
         const hasMedia = Boolean(part.video_url || activeAudioUrl);
-        const isSimMediaDone =
-          ENABLE_ADMIN_QA_NAV || !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+        const isSegMediaDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
 
         const segEntries = part.items
           .map((item, idx) => ({ item, idx }))
           .filter(({ item }) => {
-            if (!hasMultiSeg || isPartChecked) return true;
+            if (!hasMultiSeg) return true;
             return (item.segment_index ?? 0) === activeSegIdx;
           });
 
-        const simQPos = listeningSimQPos[part.section] ?? 0;
-        const visibleItems =
-          isSimulation && isPart123 && !ENABLE_ADMIN_QA_NAV
-            ? isSimMediaDone && segEntries[simQPos]
-              ? [segEntries[simQPos]]
-              : []
-            : segEntries;
+        const simQPos = Math.min(listeningSimQPos[part.section] ?? 0, Math.max(0, segEntries.length - 1));
+        const activeEntry = segEntries[simQPos];
 
-        const handleSimAdvanceP123 = () => {
-          if (simQPos < segEntries.length - 1) {
-            setListeningSimQPos((prev) => ({ ...prev, [part.section]: simQPos + 1 }));
-            setListeningSimQTimer(30);
-          } else if (hasMultiSeg && activeSegIdx < segments.length - 1) {
-            setListeningSegByPart((prev) => ({ ...prev, [part.section]: activeSegIdx + 1 }));
-            setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
-            setListeningSimQTimer(30);
-          } else {
-            handleNextStep();
-          }
+        const markMediaComplete = () => {
+          setListeningSimSegDone((prev) => ({
+            ...prev,
+            [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: true },
+          }));
+          setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
+          setListeningSimQTimer(30);
         };
 
-        return (
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
-            {/* Left Pane (50%, Official #f7f7f7 Neutral Light Grey) */}
-            <div className="bg-[#f7f7f7] p-5 border-b lg:border-b-0 lg:border-r border-[#d9dee3] space-y-4 overflow-y-auto">
-              <div className="flex items-center gap-2 text-[14px] font-bold text-[#1d557e] font-en">
-                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0">
+        // ── PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Official Paragon Screenshot 85) ──
+        if (!isSegMediaDone) {
+          const mediaInstruction = part.video_url
+            ? "Watch the video. You will watch the video only once."
+            : part.part_number === 4
+            ? "Listen to the news item. You will hear the news item only once."
+            : part.part_number === 6
+            ? "Listen to the discussion. You will hear the discussion only once."
+            : "Listen to the conversation. You will hear the conversation only once. It is about 1 to 1.5 minutes long.";
+
+          return (
+            <div dir="ltr" className="bg-[#f7f7f7] min-h-[580px] lg:h-[620px] p-6 sm:p-8 flex flex-col">
+              <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
+                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                   i
                 </span>
-                <span>
-                  {part.video_url
-                    ? "Watch the discussion video. You will watch it only once."
-                    : "Listen to the recording. You will hear it only once."}
-                </span>
+                <span>{mediaInstruction}</span>
               </div>
 
-              {activeImageUrl && (
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300" dir="rtl">
-                    <ImageIcon className="w-3.5 h-3.5 text-indigo-500" />
-                    <span>تصویر صحنه مکالمه (Official Scene)</span>
-                  </div>
+              <div className="flex-1 flex flex-col items-center justify-center gap-6 py-6">
+                {!part.video_url && activeImageUrl && (
+                  /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={activeImageUrl}
                     alt={`Listening Part ${part.part_number} scene`}
-                    className="w-full max-h-60 object-contain rounded-lg bg-white"
+                    className="max-w-[420px] w-full max-h-[250px] object-contain border border-[#cccccc] bg-white"
                   />
-                </div>
-              )}
+                )}
 
-              {hasMultiSeg && (
-                <div className="flex flex-wrap gap-1.5" dir="rtl">
-                  {segments.map((seg, sIdx) => {
-                    const disabled = isSimulation && !ENABLE_ADMIN_QA_NAV && sIdx !== activeSegIdx;
-                    return (
-                      <button
-                        key={seg.audio_url || sIdx}
-                        type="button"
-                        disabled={disabled}
-                        onClick={() =>
-                          setListeningSegByPart((prev) => ({ ...prev, [part.section]: sIdx }))
-                        }
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
-                          sIdx === activeSegIdx
-                            ? "bg-indigo-600 text-white border-indigo-600"
-                            : disabled
-                            ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed border-slate-200 dark:border-slate-700"
-                            : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 cursor-pointer"
-                        }`}
-                      >
-                        بخش صوتی {sIdx + 1}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              {part.video_url ? (
-                <StrictExamVideoPlayer
-                  key={`${mock.slug}-${part.section}-vid`}
-                  videoSrc={part.video_url}
-                  isSimulation={isSimulation}
-                  autoPlay
-                  onPlaybackComplete={() =>
-                    setListeningSimSegDone((prev) => ({
-                      ...prev,
-                      [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: true },
-                    }))
-                  }
-                />
-              ) : activeAudioUrl ? (
-                <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800 space-y-2">
-                  <div className="text-xs font-bold text-indigo-950 dark:text-indigo-200" dir="rtl">
-                    {hasMultiSeg ? `فایل صوتی بخش ${activeSegIdx + 1}:` : "فایل صوتی رسمی مکالمه:"}
+                {part.video_url ? (
+                  <div className="w-full max-w-[680px]">
+                    <StrictExamVideoPlayer
+                      key={`${mock.slug}-${part.section}-vid`}
+                      videoSrc={part.video_url}
+                      isSimulation={isSimulation}
+                      autoPlay
+                      onPlaybackComplete={markMediaComplete}
+                    />
                   </div>
-                  {isSimulation ? (
+                ) : activeAudioUrl ? (
+                  <div className="w-full max-w-[420px]">
                     <StrictExamAudioPlayer
                       key={`${mock.slug}-${part.section}-seg${activeSegIdx}-sim`}
                       audioSrc={activeAudioUrl}
                       lang="en"
                       autoPlay
                       paragon
-                      label="Play Official Recording"
-                      onPlaybackComplete={() =>
-                        setListeningSimSegDone((prev) => ({
-                          ...prev,
-                          [part.section]: { ...(prev[part.section] || {}), [activeSegIdx]: true },
-                        }))
-                      }
+                      label="Playing..."
+                      onPlaybackComplete={markMediaComplete}
                     />
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          );
+        }
+
+        // ── PHASE B (PARTS 1-3): 50/50 SPLIT ONE-QUESTION-AT-A-TIME (Exact Official Paragon Screenshot 92) ──
+        if (isPart123 && activeEntry) {
+          const { item, idx } = activeEntry;
+          const selected = partAnsMap[item.id];
+          return (
+            <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] lg:h-[620px]">
+              {/* Left Pane (50%, #f7f7f7): Question Audio ONLY */}
+              <div className="bg-[#f7f7f7] p-6 border-b lg:border-b-0 lg:border-r border-[#d9dee3] flex flex-col">
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
+                  <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                    i
+                  </span>
+                  <span>Listen to the question. You will hear it only once.</span>
+                </div>
+
+                <div className="flex-1 flex flex-col items-center justify-center py-6">
+                  {item.question_audio_url ? (
+                    <div className="w-full max-w-[380px]">
+                      <StrictExamAudioPlayer
+                        key={`${mock.slug}-${part.section}-${item.id}-qaudio`}
+                        audioSrc={item.question_audio_url}
+                        lang="en"
+                        paragon
+                        autoPlay
+                        label={`Question ${idx + 1}`}
+                      />
+                    </div>
                   ) : (
-                    <audio
-                      key={`${mock.slug}-${part.section}-seg${activeSegIdx}-prac`}
-                      controls
-                      preload="metadata"
-                      src={activeAudioUrl}
-                      className="w-full"
-                    />
+                    <p className="text-[14px] font-semibold text-[#333333] font-en max-w-[380px] text-center">
+                      {item.prompt}
+                    </p>
                   )}
                 </div>
-              ) : null}
+              </div>
 
-              {activeTranscript && (
-                isSimulation ? (
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-1" dir="rtl">
-                    <Lock className="w-5 h-5 text-slate-400 mx-auto" />
-                    <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
-                      متن مکالمه در حالت شبیه‌ساز مخفی است (نمایش پس از پایان ماک در کارنامه)
-                    </p>
+              {/* Right Pane (50%, #eef5f8): Vertical Radio Options */}
+              <div className="bg-[#eef5f8] p-6 overflow-y-auto space-y-4">
+                <div className="text-[13px] font-semibold text-[#53565a] font-en">
+                  Question {idx + 1} of {part.items.length}
+                </div>
+
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
+                  <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                    i
+                  </span>
+                  <span>Choose the best answer to each question.</span>
+                </div>
+
+                {item.option_images && item.option_images.length > 0 ? (
+                  <div className="divide-y divide-[#d8e4ec]">
+                    {item.option_images.map((imgUrl, optIdx) => {
+                      const isSel = selected === optIdx;
+                      return (
+                        <label
+                          key={optIdx}
+                          className="flex items-start gap-3 py-3 cursor-pointer hover:bg-[#e4eff5]/70 transition px-2"
+                        >
+                          <input
+                            type="radio"
+                            name={`listening-q-${item.id}`}
+                            checked={isSel}
+                            onChange={() =>
+                              setListeningAnswers((prev) => ({
+                                ...prev,
+                                [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                              }))
+                            }
+                            className="mt-1 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                          />
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={imgUrl}
+                            alt={`Choice ${optIdx + 1}`}
+                            className="w-[175px] h-[112px] object-cover border border-[#cccccc] bg-white"
+                          />
+                        </label>
+                      );
+                    })}
                   </div>
                 ) : (
-                  <div className="space-y-2">
-                    <button
-                      type="button"
-                      onClick={() => setShowListeningTranscript((p) => !p)}
-                      className="w-full py-2 px-3.5 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 text-xs font-bold flex items-center justify-between cursor-pointer"
-                      dir="rtl"
-                    >
-                      <span>{showListeningTranscript ? "مخفی کردن متن مکالمه" : "نمایش متن مکالمه (تمرین آزاد)"}</span>
-                      {showListeningTranscript ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                    {showListeningTranscript && (
-                      <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-xs leading-relaxed whitespace-pre-line" dir="ltr">
-                        {activeTranscript}
-                      </div>
-                    )}
+                  <div className="divide-y divide-[#d8e4ec]">
+                    {item.options.map((opt, optIdx) => {
+                      const isSel = selected === optIdx;
+                      return (
+                        <label
+                          key={optIdx}
+                          className="flex items-start gap-3 py-3 cursor-pointer hover:bg-[#e4eff5]/70 transition px-2 text-[14px] text-[#333333] font-en leading-snug"
+                        >
+                          <input
+                            type="radio"
+                            name={`listening-q-${item.id}`}
+                            checked={isSel}
+                            onChange={() =>
+                              setListeningAnswers((prev) => ({
+                                ...prev,
+                                [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                              }))
+                            }
+                            className="mt-0.5 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                          />
+                          <span>{opt}</span>
+                        </label>
+                      );
+                    })}
                   </div>
-                )
-              )}
+                )}
+              </div>
+            </div>
+          );
+        }
+
+        // ── PHASE B (PARTS 4-6): SINGLE BORDERED INLINE DROPDOWN PANE (Official Paragon Format) ──
+        return (
+          <div dir="ltr" className="bg-[#eef5f8] min-h-[580px] lg:h-[620px] p-6 overflow-y-auto space-y-4">
+            <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#1d557e] font-en">
+              <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                i
+              </span>
+              <span>Choose the best way to complete each statement from the drop-down menu (▾).</span>
             </div>
 
-            {/* Right Pane (50%, Official #eef5f8 Pale Ice-Blue) */}
-            <div className="bg-[#eef5f8] p-5 space-y-4 overflow-y-auto">
-              {isSimulation && !isSimMediaDone && (
-                <div dir="rtl" className="p-8 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/25 text-center space-y-2">
-                  <Lock className="w-7 h-7 text-indigo-500 mx-auto" />
-                  <div className="text-sm font-black text-slate-900 dark:text-white">
-                    {isPart123
-                      ? "مرحله ۱: گوش دادن به فایل صوتی مکالمه"
-                      : part.video_url
-                      ? "مرحله ۱: تماشای ویدیوی جلسه کاری"
-                      : "مرحله ۱: گوش دادن به فایل صوتی"}
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {isPart123
-                      ? "ابتدا فایل صوتی را پخش کنید؛ بلافاصله پس از اتمام، سوالات صوتی یکی‌یکی نمایش داده می‌شوند."
-                      : "پس از پایان پخش فایل صوتی/ویدیویی، منوهای کشویی (Drop-down) سوالات فعال خواهند شد."}
-                  </p>
-                </div>
-              )}
-
-              {isSimulation && isPart123 && isSimMediaDone && visibleItems.length > 0 && (
-                <div dir="rtl" className="px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200">
-                  <span>سوال {simQPos + 1} از {segEntries.length}</span>
-                  <span dir="ltr" className="font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700">
-                    00:{String(listeningSimQTimer).padStart(2, "0")}
-                  </span>
-                </div>
-              )}
-
-              {(!isSimulation || isSimMediaDone) && visibleItems.map(({ item, idx }) => {
+            <div className="border border-[#8f9ea8] rounded-[2px] p-5 bg-[#eef5f8] space-y-4 max-w-[820px]">
+              {segEntries.map(({ item, idx }) => {
                 const selected = partAnsMap[item.id];
-                const isQTextOpen = !isSimulation && Boolean(revealedQText[item.id]);
                 const hasInlineBlank = isPart456 && item.prompt.includes("_____");
-
                 return (
                   <div
                     key={item.id}
-                    className="p-3.5 rounded-[2px] border border-[#b8c7d4] bg-white space-y-2.5"
+                    className="text-[14px] leading-8 text-[#333333] font-en"
                   >
-                    {part.audio_only_questions && item.question_audio_url ? (
-                      <div className="space-y-2" dir="ltr">
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
-                              Q{idx + 1}
-                            </span>
-                            <span className="text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1" dir="rtl">
-                              <Volume2 className="w-3.5 h-3.5 text-indigo-500" />
-                              <span>سوال صوتی</span>
-                            </span>
-                          </div>
-                          {!isSimulation && item.question_transcript && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setRevealedQText((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
-                              }
-                              className="text-[11px] font-bold text-slate-600 dark:text-slate-300 hover:underline cursor-pointer"
-                              dir="rtl"
-                            >
-                              {isQTextOpen ? "مخفی کردن متن" : "نمایش متن سوال"}
-                            </button>
-                          )}
-                        </div>
-                        {isSimulation ? (
-                          <StrictExamAudioPlayer
-                            key={`${mock.slug}-${part.section}-${item.id}-simq`}
-                            audioSrc={item.question_audio_url}
-                            lang="en"
-                            paragon
-                            autoPlay={!ENABLE_ADMIN_QA_NAV}
-                            label={`Play Question ${idx + 1}`}
-                          />
-                        ) : (
-                          <audio
-                            key={`${mock.slug}-${part.section}-${item.id}-pracq`}
-                            controls
-                            preload="none"
-                            src={item.question_audio_url}
-                            className="w-full h-9"
-                          />
-                        )}
-                        {(isQTextOpen || isPartChecked) && item.question_transcript && (
-                          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                            {item.question_transcript}
-                          </p>
-                        )}
-                      </div>
-                    ) : hasInlineBlank ? (
-                      <div className="text-sm font-semibold text-slate-900 dark:text-white leading-8" dir="ltr">
-                        <span className="px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
-                          Q{idx + 1}
-                        </span>
-                        {item.prompt.split(/(_____)/).map((partStr, pIdx) =>
-                          partStr === "_____" ? (
-                            <CelpipInlineDropdown
-                              key={pIdx}
-                              paragon
-                              value={selected}
-                              options={item.options}
-                              isRevealed={isPartChecked}
-                              correctIndex={item.correct_index}
-                              onChange={(optIdx) =>
-                                setListeningAnswers((prev) => ({
-                                  ...prev,
-                                  [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                                }))
-                              }
-                              className="mx-1"
-                            />
-                          ) : (
-                            <React.Fragment key={pIdx}>{partStr}</React.Fragment>
-                          )
-                        )}
-                      </div>
-                    ) : (
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white" dir="ltr">
-                        <span className="px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
-                          Q{idx + 1}
-                        </span>
-                        {item.prompt}
-                      </h3>
-                    )}
-
-                    {isPart456 ? (
-                      !hasInlineBlank && (
-                        <div dir="ltr">
+                    <span className="font-semibold text-[#222222] mr-1.5">{idx + 1}.</span>
+                    {hasInlineBlank ? (
+                      item.prompt.split(/(_____)/).map((partStr, pIdx) =>
+                        partStr === "_____" ? (
                           <CelpipInlineDropdown
+                            key={pIdx}
                             paragon
                             value={selected}
                             options={item.options}
@@ -1483,131 +1508,33 @@ export default function CelpipFullMockRunner({
                                 [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
                               }))
                             }
-                            className="w-full"
+                            className="mx-1"
                           />
-                        </div>
+                        ) : (
+                          <React.Fragment key={pIdx}>{partStr}</React.Fragment>
+                        )
                       )
-                    ) : item.option_images && item.option_images.length > 0 ? (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" dir="ltr">
-                        {item.option_images.map((imgUrl, optIdx) => {
-                          const letter = optionLetters[optIdx] || String(optIdx + 1);
-                          const isSel = selected === optIdx;
-                          const isCorr = optIdx === item.correct_index;
-                          let cls = "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60";
-                          if (isSel) cls = "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50";
-                          if (isPartChecked && isCorr) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50";
-                          else if (isPartChecked && isSel && !isCorr) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/50";
-                          return (
-                            <button
-                              key={optIdx}
-                              type="button"
-                              onClick={() =>
-                                setListeningAnswers((prev) => ({
-                                  ...prev,
-                                  [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                                }))
-                              }
-                              className={`p-2 rounded-xl border text-left cursor-pointer space-y-1.5 ${cls}`}
-                            >
-                              <span className="inline-block px-2 py-0.5 rounded text-xs font-bold bg-slate-100 dark:bg-slate-700">
-                                Option {letter}
-                              </span>
-                              <img src={imgUrl} alt={`Option ${letter}`} className="w-full h-32 object-contain rounded bg-white" />
-                            </button>
-                          );
-                        })}
-                      </div>
                     ) : (
-                      <div className="space-y-1.5" dir="ltr">
-                        {item.options.map((opt, optIdx) => {
-                          const letter = optionLetters[optIdx] || String(optIdx + 1);
-                          const isSel = selected === optIdx;
-                          const isCorr = optIdx === item.correct_index;
-                          let cls = "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 text-slate-800 dark:text-slate-200";
-                          if (isSel) cls = "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100";
-                          if (isPartChecked && isCorr) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200";
-                          else if (isPartChecked && isSel && !isCorr) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
-                          return (
-                            <button
-                              key={optIdx}
-                              type="button"
-                              onClick={() =>
-                                setListeningAnswers((prev) => ({
-                                  ...prev,
-                                  [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                                }))
-                              }
-                              className={`w-full p-2.5 rounded-xl border text-left flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer ${cls}`}
-                            >
-                              <span className={`w-6 h-6 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border ${isSel ? "bg-indigo-600 text-white border-indigo-600" : "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600"}`}>
-                                {letter}
-                              </span>
-                              <span className="flex-1">{opt}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
+                      <span className="inline-flex flex-wrap items-center gap-1.5">
+                        <span>{item.prompt}</span>
+                        <CelpipInlineDropdown
+                          paragon
+                          value={selected}
+                          options={item.options}
+                          isRevealed={isPartChecked}
+                          correctIndex={item.correct_index}
+                          onChange={(optIdx) =>
+                            setListeningAnswers((prev) => ({
+                              ...prev,
+                              [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                            }))
+                          }
+                        />
+                      </span>
                     )}
                   </div>
                 );
               })}
-
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2" dir="rtl">
-                {!isSimulation && (
-                  <button
-                    type="button"
-                    onClick={() => setListeningChecked((p) => ({ ...p, [part.section]: !p[part.section] }))}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold cursor-pointer"
-                  >
-                    {isPartChecked ? "بستن بررسی پاسخ‌ها" : "بررسی پاسخ‌های این بخش"}
-                  </button>
-                )}
-
-                <div className="flex items-center gap-2 mr-auto">
-                  {isSimulation && isPart123 ? (
-                    isSimMediaDone && (
-                      <button
-                        type="button"
-                        onClick={handleSimAdvanceP123}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm"
-                      >
-                        <span>
-                          {simQPos < segEntries.length - 1
-                            ? `سوال بعدی (${simQPos + 2}/${segEntries.length})`
-                            : hasMultiSeg && activeSegIdx < segments.length - 1
-                            ? `بخش صوتی ${activeSegIdx + 2}`
-                            : "بخش بعدی (NEXT)"}
-                        </span>
-                        <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-                      </button>
-                    )
-                  ) : hasMultiSeg && activeSegIdx < segments.length - 1 ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setListeningSegByPart((prev) => ({ ...prev, [part.section]: activeSegIdx + 1 }))
-                      }
-                      className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
-                    >
-                      ادامه به بخش صوتی بعدی ({activeSegIdx + 2}/{segments.length}) ←
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled={isSimulation && !isSimMediaDone}
-                      onClick={handleNextStep}
-                      className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white text-xs font-bold shadow-sm ${
-                        isSimulation && !isSimMediaDone
-                          ? "bg-slate-400 cursor-not-allowed"
-                          : "bg-[var(--theme-primary)] hover:opacity-90 cursor-pointer"
-                      }`}
-                    >
-                      <span>مرحله بعدی (NEXT)</span>
-                      <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-                    </button>
-                  )}
-                </div>
-              </div>
             </div>
           </div>
         );
@@ -1774,25 +1701,17 @@ export default function CelpipFullMockRunner({
                 </div>
               )}
 
-              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2" dir="rtl">
-                {!isSimulation && (
+              {!isSimulation && (
+                <div className="pt-3 border-t border-[#d8e4ec] flex items-center justify-between gap-2" dir="rtl">
                   <button
                     type="button"
                     onClick={() => setReadingChecked((p) => ({ ...p, [part.section]: !p[part.section] }))}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold cursor-pointer"
+                    className="px-3.5 py-1.5 bg-white border border-[#b5bec7] text-[#1d557e] text-xs font-bold cursor-pointer hover:bg-[#f2f4f7]"
                   >
                     {isPartChecked ? "بستن بررسی پاسخ‌ها" : "بررسی پاسخ‌های این بخش"}
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={handleNextStep}
-                  className="mr-auto inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs font-bold cursor-pointer shadow-sm"
-                >
-                  <span>مرحله بعدی (NEXT)</span>
-                  <ChevronRight className="w-4 h-4 rtl:rotate-180" />
-                </button>
-              </div>
+                </div>
+              )}
             </div>
           </div>
         );

@@ -528,7 +528,7 @@ function CelpipReadingContent() {
                         )}
 
                         {currentQ?.content?.passage_text && (
-                            <div className="text-[14px] text-[#222222] leading-[1.7] font-en bg-white p-4 border border-[#d6dce2] whitespace-pre-line" dir="ltr">
+                            <div className="text-[14px] text-[#3d4145] leading-[1.68] font-en whitespace-pre-line" dir="ltr">
                                 {formatReadingPassage(currentQ.content.passage_text, parseInt(taskNum, 10) || 1)}
                             </div>
                         )}
@@ -589,6 +589,8 @@ function CelpipReadingContent() {
                             </div>
                         )}
 
+                        {standaloneItems.length > 0 && (
+                        <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-3.5">
                         {standaloneItems.map((item) => {
                             const userChoiceIdx = selectedAnswers[item.id];
                             const isItemRevealed = isSubmitted || (!isSimulation && Boolean(revealedItems[item.id]));
@@ -596,20 +598,13 @@ function CelpipReadingContent() {
                             const isPart3 = taskNum === "3";
 
                             return (
-                                <div
-                                    key={item.id}
-                                    className="p-3.5 rounded-[2px] border border-[#b8c7d4] bg-white space-y-2.5"
-                                >
+                                <div key={item.id} className="space-y-1.5">
                                     <div className="flex items-start justify-between gap-2" dir="ltr">
-                                        <h3 className="text-[13.5px] font-semibold text-[#222222] leading-snug flex-1 font-en">
-                                            <span className="font-bold text-[#1d557e] mr-1.5">
-                                                {item.number}.
-                                            </span>
-                                            {item.stem}
-                                        </h3>
-                                        {isPart3 && (
+                                        <div className="text-[13.5px] leading-7 text-[#3d4145] font-en flex flex-wrap items-center gap-1.5 flex-1">
+                                            <span className="font-semibold text-[#222222]">{item.number}.</span>
+                                            <span>{item.stem}</span>
                                             <CelpipInlineDropdown
-                                                compact
+                                                compact={isPart3}
                                                 paragon
                                                 value={userChoiceIdx}
                                                 options={item.options}
@@ -617,9 +612,9 @@ function CelpipReadingContent() {
                                                 isRevealed={isItemRevealed}
                                                 correctIndex={item.correctIndex}
                                                 onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                placeholder="—"
+                                                placeholder={isPart3 ? "—" : ""}
                                             />
-                                        )}
+                                        </div>
                                         {!isSimulation && !isSubmitted && (
                                             <button
                                                 type="button"
@@ -629,7 +624,7 @@ function CelpipReadingContent() {
                                                         [item.id]: !prev[item.id],
                                                     }))
                                                 }
-                                                className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold hover:bg-emerald-200/80 transition cursor-pointer"
+                                                className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-[#b5bec7] text-[#1d557e] text-[11px] font-bold hover:bg-emerald-50 transition cursor-pointer mt-1"
                                                 dir="rtl"
                                             >
                                                 <Eye className="w-3 h-3" />
@@ -638,33 +633,17 @@ function CelpipReadingContent() {
                                         )}
                                     </div>
 
-                                    {!isPart3 && (
-                                        <div dir="ltr">
-                                            <CelpipInlineDropdown
-                                                paragon
-                                                value={userChoiceIdx}
-                                                options={item.options}
-                                                disabled={isSubmitted}
-                                                isRevealed={isItemRevealed}
-                                                correctIndex={item.correctIndex}
-                                                onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                className="w-full"
-                                            />
-                                        </div>
-                                    )}
-
                                     {isItemRevealed && (
                                         <div
                                             dir="rtl"
-                                            className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 space-y-1 text-xs"
+                                            className="p-2.5 bg-white border border-emerald-300 space-y-0.5 text-xs"
                                         >
                                             <div className="flex items-center gap-2">
-                                                <span className="font-bold text-slate-900 dark:text-white">پاسخ صحیح:</span>
-                                                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-mono font-bold">
-                                                    گزینه {optionLetters[item.correctIndex] || "A"}
+                                                <span className="font-bold text-emerald-800">
+                                                    پاسخ صحیح: گزینه {optionLetters[item.correctIndex] || "A"}
                                                 </span>
                                             </div>
-                                            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                            <p className="text-[#444] leading-relaxed">
                                                 {item.explanationFa}
                                             </p>
                                         </div>
@@ -672,6 +651,8 @@ function CelpipReadingContent() {
                                 </div>
                             );
                         })}
+                        </div>
+                        )}
 
                         {/* Official CELPIP Part 1 (Q7-11) & Part 4 (Q6-10) inline reply/comment drop-downs */}
                         {inlineClozeText && taskNum !== "2" && (

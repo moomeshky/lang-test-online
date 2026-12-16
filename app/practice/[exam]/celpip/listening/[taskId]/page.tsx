@@ -452,7 +452,7 @@ function CelpipListeningContent() {
 
             {/* Official Paragon 980px Exam Window */}
             <ParagonExamFrame
-                title={`CELPIP Listening — ${taskMeta.title} (${currentQ?.title || taskMeta.faTitle})`}
+                title={`CELPIP Listening — ${taskMeta.title}`}
                 rightHeaderContent={
                     <>
                         {!isSimulation && !isSubmitted && (
@@ -461,6 +461,7 @@ function CelpipListeningContent() {
                                     type="button"
                                     onClick={() => setIsTimerPaused((p) => !p)}
                                     className="px-2.5 py-0.5 bg-white hover:bg-slate-50 border border-[#b8bec6] text-[#333] font-bold text-[11px] rounded-none transition cursor-pointer"
+                                    dir="rtl"
                                 >
                                     {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
                                 </button>
@@ -468,249 +469,429 @@ function CelpipListeningContent() {
                                     type="button"
                                     onClick={() => resetQuestionState(currentQ)}
                                     className="px-2.5 py-0.5 bg-white hover:bg-slate-50 border border-[#b8bec6] text-[#333] font-bold text-[11px] rounded-none transition cursor-pointer"
+                                    dir="rtl"
                                 >
                                     ↺ ریست
                                 </button>
                             </>
                         )}
-                        <span className="text-[12px] font-en text-[#53565a]">
-                            Time remaining:{" "}
-                            <strong className={`font-mono ${timeLeft <= 60 && !isSubmitted ? "text-[#cc0000]" : "text-[#000000]"}`}>
-                                {formatTimer(timeLeft)}
-                            </strong>
-                        </span>
+                        {!(isSimulation && !isSubmitted && !isSimMediaFinished) && (
+                            <span className="text-[12px] font-en text-[#53565a]">
+                                Time remaining:{" "}
+                                {isSimulation && isPart123 && !isSubmitted ? (
+                                    <strong className={`font-mono ${simQTimer <= 30 ? "text-[#cc0000]" : "text-[#000000]"}`}>
+                                        {simQTimer} seconds
+                                    </strong>
+                                ) : (
+                                    <strong className={`font-mono ${timeLeft <= 60 && !isSubmitted ? "text-[#cc0000]" : "text-[#000000]"}`}>
+                                        {formatTimer(timeLeft)}
+                                    </strong>
+                                )}
+                            </span>
+                        )}
+                        {isSimulation && isPart123 && !isSubmitted && isSimMediaFinished && (
+                            <button
+                                type="button"
+                                onClick={advanceSimQuestion}
+                                className="px-3.5 py-0.5 bg-[#337ab7] hover:bg-[#286090] text-white border border-[#2e6da4] rounded-none text-[12px] font-bold uppercase tracking-wide cursor-pointer transition"
+                            >
+                                NEXT
+                            </button>
+                        )}
                     </>
                 }
+                leftFooterContent={
+                    <button
+                        type="button"
+                        onClick={handleBackToList}
+                        className="px-3 py-1 bg-white hover:bg-[#f2f4f7] border border-[#b5bec7] text-[12px] font-bold text-[#333333] transition cursor-pointer"
+                        dir="rtl"
+                    >
+                        ← فهرست سوالات
+                    </button>
+                }
+                rightFooterContent={
+                    (!isSimulation || isPart456 || isSubmitted) ? (
+                        <div className="flex items-center gap-2">
+                            {hasMultiSegments && !isSubmitted && activeSegmentIdx < audioSegments.length - 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveSegmentIdx((s) => Math.min(audioSegments.length - 1, s + 1))}
+                                    className="px-3.5 py-1 bg-white hover:bg-[#f2f4f7] border border-[#b5bec7] text-[12px] font-bold text-[#1d557e] transition cursor-pointer"
+                                    dir="rtl"
+                                >
+                                    بخش صوتی بعدی ({activeSegmentIdx + 2}/{audioSegments.length})
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                disabled={(isSimulation && !isSimMediaFinished) || answeredCount === 0 || isSubmitted}
+                                onClick={handleSubmitPart}
+                                className={`px-4 py-1 text-[12px] font-bold transition cursor-pointer border ${
+                                    (isSimulation && !isSimMediaFinished) || answeredCount === 0 || isSubmitted
+                                        ? "bg-[#d8dde3] border-[#c0c6cd] text-[#7a828c] cursor-not-allowed"
+                                        : "bg-[#337ab7] hover:bg-[#286090] border-[#2e6da4] text-white"
+                                }`}
+                                dir="rtl"
+                            >
+                                {isSubmitted
+                                    ? "پاسخ‌های این بخش ثبت شد"
+                                    : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
+                            </button>
+                        </div>
+                    ) : undefined
+                }
             >
+            {/* ── SIMULATOR PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Paragon Screenshot 85) ── */}
+            {isSimulation && !isSubmitted && !isSimMediaFinished ? (
+                <div dir="ltr" className="bg-[#f7f7f7] min-h-[580px] lg:h-[620px] p-6 sm:p-8 flex flex-col">
+                    <ParagonInstructionHeader>
+                        {videoUrl
+                            ? "Watch the video. You will watch the video only once."
+                            : taskNum === "4"
+                            ? "Listen to the news item. You will hear the news item only once."
+                            : taskNum === "6"
+                            ? "Listen to the discussion. You will hear the discussion only once."
+                            : "Listen to the conversation. You will hear the conversation only once. It is about 1 to 1.5 minutes long."}
+                    </ParagonInstructionHeader>
+
+                    <div className="flex-1 flex flex-col items-center justify-center gap-6 py-6">
+                        {!videoUrl && activeTrackImageUrl && (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                                src={activeTrackImageUrl}
+                                alt={`CELPIP Listening Part ${taskNum} Scene`}
+                                className="max-w-[420px] w-full max-h-[250px] object-contain border border-[#cccccc] bg-white"
+                            />
+                        )}
+
+                        {videoUrl ? (
+                            <div className="w-full max-w-[680px]">
+                                <StrictExamVideoPlayer
+                                    key={`${currentQ?.id || currentIndex}-vid-sim`}
+                                    videoSrc={videoUrl}
+                                    isSimulation
+                                    autoPlay
+                                    onPlaybackComplete={() =>
+                                        setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
+                                    }
+                                />
+                            </div>
+                        ) : activeTrackAudioUrl ? (
+                            <div className="w-full max-w-[420px]">
+                                <StrictExamAudioPlayer
+                                    key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-sim-audio`}
+                                    audioSrc={activeTrackAudioUrl}
+                                    lang="en"
+                                    autoPlay
+                                    paragon
+                                    label="Playing..."
+                                    onPlaybackComplete={() =>
+                                        setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
+                                    }
+                                />
+                            </div>
+                        ) : activeTranscript ? (
+                            <TtsButton
+                                key={`${currentQ?.id || currentIndex}-sim-tts`}
+                                text={activeTranscript}
+                                lang="en-CA"
+                                singlePlay
+                                hideSpeed
+                                label="Play Official Recording (Listen Once)"
+                            />
+                        ) : null}
+                    </div>
+                </div>
+            ) : isSimulation && !isSubmitted && isPart123 && visibleMcqEntries[0] ? (
+                /* ── SIMULATOR PHASE B (PARTS 1-3): EXACT PARAGON 50/50 SPLIT (Screenshot 92) ── */
+                (() => {
+                    const { item, globalIdx } = visibleMcqEntries[0];
+                    const userChoiceIdx = selectedAnswers[item.id];
+                    return (
+                        <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[580px] lg:h-[620px]">
+                            {/* Left Pane (#f7f7f7): Question Audio ONLY */}
+                            <div className="bg-[#f7f7f7] p-6 border-b lg:border-b-0 lg:border-r border-[#d9dee3] flex flex-col">
+                                <ParagonInstructionHeader>
+                                    Listen to the question. You will hear it only once.
+                                </ParagonInstructionHeader>
+
+                                <div className="flex-1 flex flex-col items-center justify-center py-6">
+                                    {item.questionAudioUrl ? (
+                                        <div className="w-full max-w-[380px]">
+                                            <StrictExamAudioPlayer
+                                                key={`${currentQ?.id || currentIndex}-${item.id}-qsim`}
+                                                audioSrc={item.questionAudioUrl}
+                                                lang="en"
+                                                autoPlay
+                                                paragon
+                                                label={`Question ${globalIdx + 1}`}
+                                            />
+                                        </div>
+                                    ) : (
+                                        <p className="text-[14px] font-semibold text-[#333333] font-en max-w-[380px] text-center">
+                                            {item.stem}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Right Pane (#eef5f8): Vertical Radio Options */}
+                            <div className="bg-[#eef5f8] p-6 overflow-y-auto space-y-4">
+                                <div className="text-[13px] font-semibold text-[#53565a] font-en">
+                                    Question {globalIdx + 1} of {mcqItems.length}
+                                </div>
+
+                                <ParagonInstructionHeader>
+                                    Choose the best answer to each question.
+                                </ParagonInstructionHeader>
+
+                                {item.optionImages && item.optionImages.length > 0 ? (
+                                    <div className="divide-y divide-[#d8e4ec]">
+                                        {item.optionImages.map((imgUrl, optIdx) => (
+                                            <label
+                                                key={optIdx}
+                                                className="flex items-start gap-3 py-3 cursor-pointer hover:bg-[#e4eff5]/70 transition px-2"
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name={`sim-q-${item.id}`}
+                                                    checked={userChoiceIdx === optIdx}
+                                                    onChange={() => handleSelectOption(item.id, optIdx)}
+                                                    className="mt-1 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                                                />
+                                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                <img
+                                                    src={imgUrl}
+                                                    alt={`Choice ${optIdx + 1}`}
+                                                    className="w-[175px] h-[112px] object-cover border border-[#cccccc] bg-white"
+                                                />
+                                            </label>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="divide-y divide-[#d8e4ec]">
+                                        {item.options.map((optText, optIdx) => (
+                                            <label
+                                                key={optIdx}
+                                                className="flex items-start gap-3 py-3 cursor-pointer hover:bg-[#e4eff5]/70 transition px-2 text-[14px] text-[#333333] font-en leading-snug"
+                                            >
+                                                <input
+                                                    type="radio"
+                                                    name={`sim-q-${item.id}`}
+                                                    checked={userChoiceIdx === optIdx}
+                                                    onChange={() => handleSelectOption(item.id, optIdx)}
+                                                    className="mt-0.5 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                                                />
+                                                <span>{optText}</span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    );
+                })()
+            ) : isSimulation && !isSubmitted && isPart456 ? (
+                /* ── SIMULATOR PHASE B (PARTS 4-6): SINGLE BORDERED INLINE DROPDOWN PANE ── */
+                <div dir="ltr" className="bg-[#eef5f8] min-h-[580px] lg:h-[620px] p-6 overflow-y-auto space-y-4">
+                    <ParagonInstructionHeader>
+                        Choose the best way to complete each statement from the drop-down menu (▾).
+                    </ParagonInstructionHeader>
+
+                    <div className="border border-[#8f9ea8] rounded-[2px] p-5 bg-[#eef5f8] space-y-4 max-w-[840px]">
+                        {visibleMcqEntries.map(({ item, globalIdx }) => {
+                            const userChoiceIdx = selectedAnswers[item.id];
+                            const hasInlineBlank = item.stem.includes("_____");
+                            return (
+                                <div key={item.id} className="text-[14px] leading-8 text-[#333333] font-en">
+                                    <span className="font-semibold text-[#222222] mr-1.5">{globalIdx + 1}.</span>
+                                    {hasInlineBlank ? (
+                                        item.stem.split(/(_____)/).map((partStr, pIdx) =>
+                                            partStr === "_____" ? (
+                                                <CelpipInlineDropdown
+                                                    key={pIdx}
+                                                    paragon
+                                                    value={userChoiceIdx}
+                                                    options={item.options}
+                                                    disabled={isSubmitted}
+                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                    className="mx-1"
+                                                />
+                                            ) : (
+                                                <React.Fragment key={pIdx}>{partStr}</React.Fragment>
+                                            )
+                                        )
+                                    ) : (
+                                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                                            <span>{item.stem}</span>
+                                            <CelpipInlineDropdown
+                                                paragon
+                                                value={userChoiceIdx}
+                                                options={item.options}
+                                                disabled={isSubmitted}
+                                                onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                            />
+                                        </span>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            ) : (
+            /* ── PRACTICE MODE & SUBMITTED REVIEW: OFFICIAL PARAGON SPLIT WITH FULL FLEXIBILITY ── */
             <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
                 {/* Left Column (50%, Official #f7f7f7): Audio/Video Player, Scene & Transcript */}
                 <div className="bg-[#f7f7f7] p-5 border-b lg:border-b-0 lg:border-r border-[#d9dee3] flex flex-col justify-between overflow-y-auto">
                     <div className="space-y-4">
                         <ParagonInstructionHeader>
                             {videoUrl
-                                ? "Watch the discussion video. You will watch it only once."
-                                : "Listen to the recording. You will hear it only once."}
+                                ? "Watch the discussion video."
+                                : "Listen to the recording."}
                         </ParagonInstructionHeader>
 
-                        {/* Scene Image (Official CELPIP Part 1 pic1.jpg / visual context) */}
                         {activeTrackImageUrl && (
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
-                                <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300" dir="rtl">
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <ImageIcon className="w-3.5 h-3.5 text-indigo-500" />
-                                        <span>تصویر صحنه مکالمه (Official Scene)</span>
-                                    </span>
-                                    <span className="text-[11px] font-mono text-slate-400">Part {taskNum}</span>
-                                </div>
-                                <img
-                                    src={activeTrackImageUrl}
-                                    alt={`CELPIP Listening Part ${taskNum} Scene`}
-                                    className="w-full max-h-64 object-contain rounded-lg bg-white dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800"
-                                />
-                            </div>
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                                src={activeTrackImageUrl}
+                                alt={`CELPIP Listening Part ${taskNum} Scene`}
+                                className="w-full max-h-60 object-contain border border-[#cccccc] bg-white"
+                            />
                         )}
 
-                        {/* Speakers / Context Card */}
                         {audioSpeakers.length > 0 && (
-                            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700" dir="ltr">
-                                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
-                                    <Users className="w-4 h-4 text-indigo-500" />
-                                    <span>Speakers in this Recording:</span>
+                            <div className="p-3 bg-white border border-[#d6dce2]" dir="ltr">
+                                <div className="flex items-center gap-1.5 text-xs font-bold text-[#1d557e] mb-1.5">
+                                    <Users className="w-3.5 h-3.5" />
+                                    <span>Speakers:</span>
                                 </div>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-wrap gap-1.5">
                                     {audioSpeakers.map((sp, sIdx) => (
                                         <span
                                             key={sIdx}
-                                            className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-2xs"
+                                            className="px-2 py-0.5 bg-[#f7f7f7] border border-[#d0d6dc] text-xs font-medium text-[#333333]"
                                         >
-                                            🎙️ {sp}
+                                            {sp}
                                         </span>
                                     ))}
                                 </div>
                             </div>
                         )}
 
-                        {/* Multi-Segment Stepper (e.g. Listening Part 1 has 3 sequential conversation parts) */}
                         {hasMultiSegments && (
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2" dir="rtl">
-                                <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
-                                    <span>بخش‌های صوتی این قسمت ({audioSegments.length} فایل صوتی متوالی):</span>
-                                    {isSimulation && (
-                                        <span className="text-[10px] text-rose-600 dark:text-rose-400">🔒 پیمایش رو به جلو</span>
-                                    )}
-                                </div>
-                                <div className="flex flex-wrap gap-1.5">
-                                    {audioSegments.map((seg, sIdx) => {
-                                        const countInSeg = mcqItems.filter((it) => (it.segmentIndex ?? 0) === sIdx).length;
-                                        const active = sIdx === activeSegmentIdx;
-                                        const disabled = isSimulation && sIdx < activeSegmentIdx;
-                                        return (
-                                            <button
-                                                key={seg.audio_url || sIdx}
-                                                type="button"
-                                                disabled={disabled}
-                                                onClick={() => setActiveSegmentIdx(sIdx)}
-                                                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
-                                                    active
-                                                        ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-                                                        : disabled
-                                                        ? "bg-slate-200/70 dark:bg-slate-800 text-slate-400 border-slate-200 dark:border-slate-700 cursor-not-allowed"
-                                                        : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-indigo-400"
-                                                }`}
-                                            >
-                                                بخش {sIdx + 1} ({countInSeg} سوال)
-                                            </button>
-                                        );
-                                    })}
-                                </div>
+                            <div className="flex flex-wrap gap-1.5" dir="ltr">
+                                {audioSegments.map((seg, sIdx) => {
+                                    const countInSeg = mcqItems.filter((it) => (it.segmentIndex ?? 0) === sIdx).length;
+                                    const active = sIdx === activeSegmentIdx;
+                                    return (
+                                        <button
+                                            key={seg.audio_url || sIdx}
+                                            type="button"
+                                            onClick={() => setActiveSegmentIdx(sIdx)}
+                                            className={`px-3 py-1 text-xs font-bold border transition cursor-pointer ${
+                                                active
+                                                    ? "bg-[#337ab7] text-white border-[#2e6da4]"
+                                                    : "bg-white text-[#333333] border-[#b8c4ce] hover:bg-[#eef5f8]"
+                                            }`}
+                                        >
+                                            Part {sIdx + 1} ({countInSeg} Q)
+                                        </button>
+                                    );
+                                })}
                             </div>
                         )}
 
-                        {/* Video Player (Part 5) OR Real Audio Player OR TTS Fallback */}
                         {videoUrl ? (
-                            <div className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 space-y-2.5">
-                                <div className="flex items-center justify-between" dir="rtl">
-                                    <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
-                                        ویدیوی رسمی مکالمه کاری (Listening Part 5 Video):
-                                    </span>
-                                    <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
-                                        {isSimulation ? "🔒 تک‌پخش رسمی (Single-Play)" : "🌱 پخش آزاد"}
-                                    </span>
-                                </div>
-                                <StrictExamVideoPlayer
-                                    key={`${currentQ?.id || currentIndex}-vid`}
-                                    videoSrc={videoUrl}
-                                    isSimulation={isSimulation}
-                                    autoPlay={isSimulation}
-                                    onPlaybackComplete={() =>
-                                        setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
-                                    }
+                            <StrictExamVideoPlayer
+                                key={`${currentQ?.id || currentIndex}-vid`}
+                                videoSrc={videoUrl}
+                                isSimulation={false}
+                            />
+                        ) : activeTrackAudioUrl ? (
+                            <div className="bg-[#dcdfe5] border border-[#c6cbd1] rounded-md p-3.5 space-y-2">
+                                <audio
+                                    key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-prac-audio`}
+                                    controls
+                                    preload="metadata"
+                                    src={activeTrackAudioUrl}
+                                    className="w-full"
                                 />
                             </div>
-                        ) : (activeTrackAudioUrl || activeTranscript) && (
-                            <div className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/80 space-y-3">
-                                <div className="flex items-center justify-between" dir="rtl">
-                                    <span className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
-                                        {hasMultiSegments
-                                            ? `پخش فایل صوتی مکالمه (بخش ${activeSegmentIdx + 1} از ${audioSegments.length}):`
-                                            : "پخش فایل صوتی مکالمه (Audio Track):"}
-                                    </span>
-                                    <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
-                                        {isSimulation ? "🔒 تک‌پخش رسمی (Single-Play)" : "🌱 پخش آزاد + تنظیم سرعت"}
-                                    </span>
-                                </div>
-                                {activeTrackAudioUrl ? (
-                                    isSimulation ? (
-                                        <StrictExamAudioPlayer
-                                            key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-sim-audio`}
-                                            audioSrc={activeTrackAudioUrl}
-                                            lang="en"
-                                            autoPlay
-                                            paragon
-                                            label={
-                                                hasMultiSegments
-                                                    ? `Play Section ${activeSegmentIdx + 1}`
-                                                    : "Play Official Recording"
-                                            }
-                                            onPlaybackComplete={() =>
-                                                setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
-                                            }
-                                        />
-                                    ) : (
-                                        <audio
-                                            key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-prac-audio`}
-                                            controls
-                                            preload="metadata"
-                                            src={activeTrackAudioUrl}
-                                            className="w-full"
-                                        />
-                                    )
-                                ) : (
-                                    <TtsButton
-                                        key={`${currentQ?.id || currentIndex}-${isSimulation ? "sim" : "prac"}`}
-                                        text={activeTranscript}
-                                        lang="en-CA"
-                                        singlePlay={isSimulation}
-                                        hideSpeed={isSimulation}
-                                        label={
-                                            isSimulation
-                                                ? "🔊 پخش فایل صوتی رسمی (Listen Once)"
-                                                : "🔊 پخش فایل صوتی مکالمه (Practice Audio)"
-                                        }
-                                    />
-                                )}
-                            </div>
-                        )}
+                        ) : activeTranscript ? (
+                            <TtsButton
+                                key={`${currentQ?.id || currentIndex}-prac`}
+                                text={activeTranscript}
+                                lang="en-CA"
+                                singlePlay={false}
+                                hideSpeed={false}
+                                label="Play Practice Audio"
+                            />
+                        ) : null}
 
-                        {/* Transcript Visibility Control */}
-                        {activeTranscript && (isSimulation && !isSubmitted ? (
-                            <div className="p-6 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2" dir="rtl">
-                                <Lock className="w-6 h-6 text-slate-400 mx-auto" />
-                                <div className="text-xs font-bold text-slate-700 dark:text-slate-200">
-                                    متن مکالمه (Transcript) در حالت شبیه‌ساز رسمی مخفی است
-                                </div>
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                                    مطابق استاندارد آزمون رسمی CELPIP، در حین گوش دادن به فایل صوتی هیچ متنی از مکالمه نمایش داده نمی‌شود. پس از ثبت نهایی پاسخ‌های این بخش، متن کامل مکالمه برای مرور فعال خواهد شد.
-                                </p>
-                            </div>
-                        ) : (
-                            <div className="space-y-2.5">
-                                {!isSimulation && !isSubmitted && (
+                        {activeTranscript && (
+                            <div className="space-y-2">
+                                {!isSubmitted && (
                                     <button
                                         type="button"
                                         onClick={() => setShowTranscriptInPractice((p) => !p)}
-                                        className="w-full py-2.5 px-4 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-200 text-xs font-bold flex items-center justify-between hover:bg-emerald-100/60 transition cursor-pointer"
+                                        className="w-full py-2 px-3.5 border border-[#b5bec7] bg-white hover:bg-[#eef5f8] text-[#1d557e] text-xs font-bold flex items-center justify-between transition cursor-pointer"
                                         dir="rtl"
                                     >
                                         <span className="flex items-center gap-1.5">
-                                            {showTranscriptInPractice ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                            {showTranscriptInPractice ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                                             <span>
                                                 {showTranscriptInPractice
                                                     ? "مخفی کردن متن مکالمه (Hide Transcript)"
-                                                    : "نمایش متن کامل مکالمه (Show Audio Transcript)"}
+                                                    : "نمایش متن مکالمه (Show Transcript)"}
                                             </span>
                                         </span>
-                                        <span className="text-[11px] opacity-80">ویژه تمرین آزاد</span>
                                     </button>
                                 )}
 
-                                {(isSubmitted || (!isSimulation && showTranscriptInPractice)) && (
+                                {(isSubmitted || showTranscriptInPractice) && (
                                     <div
-                                        className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-sans bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700 whitespace-pre-line"
+                                        className="text-[13px] text-[#333333] leading-relaxed font-en bg-white p-4 border border-[#d0d6dc] whitespace-pre-line"
                                         dir="ltr"
                                     >
-                                        <p className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase mb-2">
-                                            Official Audio Transcript:
+                                        <p className="text-[11px] font-bold text-[#1d557e] uppercase mb-1.5">
+                                            Audio Transcript:
                                         </p>
                                         {activeTranscript}
                                     </div>
                                 )}
                             </div>
-                        ))}
+                        )}
                     </div>
                 </div>
 
-                {/* Right Column (50%, Official #eef5f8 Pale Ice-Blue): Multi-Question List & Options */}
+                {/* Right Column (50%, Official #eef5f8 Pale Ice-Blue): Questions */}
                 <div className="bg-[#eef5f8] p-5 flex flex-col justify-between overflow-y-auto">
-                    <div className="space-y-6">
+                    <div className="space-y-4">
+                        <ParagonInstructionHeader>
+                            {isPart456
+                                ? "Choose the best way to complete each statement from the drop-down menu (▾)."
+                                : "Choose the best answer to each question."}
+                        </ParagonInstructionHeader>
+
                         {isSubmitted && (
                             <div
                                 dir="rtl"
-                                className="p-4 rounded-2xl bg-gradient-to-l from-emerald-50 to-teal-50 dark:from-emerald-950/60 dark:to-slate-900 border border-emerald-300 dark:border-emerald-800 flex flex-wrap items-center justify-between gap-3"
+                                className="p-3.5 bg-white border border-emerald-400 flex flex-wrap items-center justify-between gap-3"
                             >
                                 <div>
-                                    <div className="text-sm font-black text-emerald-950 dark:text-emerald-200">
+                                    <div className="text-sm font-black text-emerald-900">
                                         نتیجه این بخش: {correctCount} پاسخ صحیح از {mcqItems.length} سوال (
                                         {Math.round((correctCount / Math.max(1, mcqItems.length)) * 100)}%)
                                     </div>
-                                    <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
+                                    <p className="text-xs text-emerald-800 mt-0.5">
                                         متن کامل مکالمه در ستون چپ و تحلیل هر سوال در زیر آن باز شده است.
                                     </p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => resetQuestionState(currentQ)}
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-xs font-bold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 transition cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 border border-emerald-400 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition cursor-pointer"
                                 >
                                     <RotateCcw className="w-3.5 h-3.5" />
                                     <span>تلاش مجدد</span>
@@ -718,366 +899,218 @@ function CelpipListeningContent() {
                             </div>
                         )}
 
-                        {/* Simulator Audio-First Lock Card: hide questions while media hasn't completed in Simulator */}
-                        {isSimulation && !isSubmitted && !isSimMediaFinished ? (
-                            <div
-                                dir="rtl"
-                                className="p-8 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800 bg-indigo-50/40 dark:bg-indigo-950/25 text-center space-y-3"
-                            >
-                                <Lock className="w-8 h-8 text-indigo-500 mx-auto" />
-                                <h3 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                                    {isPart123
-                                        ? "گوش دادن به فایل صوتی مکالمه (مرحله ۱)"
-                                        : videoUrl
-                                        ? "تماشای ویدیوی جلسه کاری (مرحله ۱)"
-                                        : "گوش دادن به فایل صوتی (مرحله ۱)"}
-                                </h3>
-                                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
-                                    {isPart123
-                                        ? "مطابق ساختار رسمی آزمون CELPIP، ابتدا فایل صوتی مکالمه را از ستون سمت چپ پخش کنید. بلافاصله پس از اتمام صوت، سوالات یکی‌یکی روی صفحه ظاهر می‌شوند."
-                                        : "مطابق ساختار رسمی آزمون CELPIP، پس از اتمام پخش کامل فایل صوتی/ویدیویی، منوهای کشویی (Drop-down) سوالات فعال خواهند شد."}
-                                </p>
-                            </div>
-                        ) : null}
+                        <div className={isPart456 ? "border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-4" : "space-y-4"}>
+                            {visibleMcqEntries.map(({ item, globalIdx }) => {
+                                const userChoiceIdx = selectedAnswers[item.id];
+                                const isItemRevealed = isSubmitted || Boolean(revealedItems[item.id]);
+                                const optionLetters = ["A", "B", "C", "D", "E"];
+                                const hasQuestionAudio = Boolean(item.questionAudioUrl);
+                                const showAudioOnlyHeader = isAudioOnlyQuestions || hasQuestionAudio;
+                                const isQTextShown = isItemRevealed || Boolean(revealedQuestionText[item.id]);
+                                const hasInlineBlank = isPart456 && item.stem.includes("_____");
 
-                        {!(isSimulation && !isSubmitted && !isSimMediaFinished) &&
-                            isSimulation &&
-                            isPart123 &&
-                            !isSubmitted &&
-                            visibleMcqEntries.length > 0 && (
-                                <div
-                                    dir="rtl"
-                                    className="px-3.5 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 flex items-center justify-between text-xs font-bold text-amber-900 dark:text-amber-200"
-                                >
-                                    <span>
-                                        سوال {simQPosInSeg + 1} از {segMcqEntries.length} این بخش (تک‌پخش صوت سوال بدون بازگشت)
-                                    </span>
-                                    <span dir="ltr" className="font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-700">
-                                        00:{String(simQTimer).padStart(2, "0")}
-                                    </span>
-                                </div>
-                            )}
-
-                        {!(isSimulation && !isSubmitted && !isSimMediaFinished) && visibleMcqEntries.map(({ item, globalIdx }) => {
-                            const userChoiceIdx = selectedAnswers[item.id];
-                            const isItemRevealed = isSubmitted || (!isSimulation && Boolean(revealedItems[item.id]));
-                            const optionLetters = ["A", "B", "C", "D", "E"];
-                            const hasQuestionAudio = Boolean(item.questionAudioUrl);
-                            const showAudioOnlyHeader = isAudioOnlyQuestions || hasQuestionAudio;
-                            const isQTextShown =
-                                isItemRevealed ||
-                                (!isSimulation && Boolean(revealedQuestionText[item.id]));
-                            const hasInlineBlank = isPart456 && item.stem.includes("_____");
-
-                            return (
-                                <div
-                                    key={item.id}
-                                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-3"
-                                >
-                                    <div className="flex items-start justify-between gap-2" dir="ltr">
-                                        {showAudioOnlyHeader ? (
-                                            <div className="flex-1 space-y-2">
-                                                <div className="flex flex-wrap items-center justify-between gap-2">
-                                                    <div className="inline-flex items-center gap-2">
-                                                        <span className="inline-block px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
-                                                            Q{globalIdx + 1}
+                                if (isPart456) {
+                                    return (
+                                        <div key={item.id} className="space-y-1.5">
+                                            <div className="flex items-start justify-between gap-2" dir="ltr">
+                                                <div className="text-[13.5px] leading-8 text-[#333333] font-en flex-1">
+                                                    <span className="font-semibold text-[#222222] mr-1.5">{globalIdx + 1}.</span>
+                                                    {hasInlineBlank ? (
+                                                        item.stem.split(/(_____)/).map((partStr, pIdx) =>
+                                                            partStr === "_____" ? (
+                                                                <CelpipInlineDropdown
+                                                                    key={pIdx}
+                                                                    paragon
+                                                                    value={userChoiceIdx}
+                                                                    options={item.options}
+                                                                    disabled={isSubmitted}
+                                                                    isRevealed={isItemRevealed}
+                                                                    correctIndex={item.correctIndex}
+                                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                                    className="mx-1"
+                                                                />
+                                                            ) : (
+                                                                <React.Fragment key={pIdx}>{partStr}</React.Fragment>
+                                                            )
+                                                        )
+                                                    ) : (
+                                                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                                                            <span>{item.stem}</span>
+                                                            <CelpipInlineDropdown
+                                                                paragon
+                                                                value={userChoiceIdx}
+                                                                options={item.options}
+                                                                disabled={isSubmitted}
+                                                                isRevealed={isItemRevealed}
+                                                                correctIndex={item.correctIndex}
+                                                                onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                            />
                                                         </span>
-                                                        <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-200" dir="rtl">
-                                                            <Volume2 className="w-3.5 h-3.5 text-indigo-500" />
-                                                            <span>سوال صوتی (Listen to the Question)</span>
-                                                        </span>
-                                                    </div>
-
-                                                    {!isSimulation && !isSubmitted && item.questionTranscript && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                setRevealedQuestionText((prev) => ({
-                                                                    ...prev,
-                                                                    [item.id]: !prev[item.id],
-                                                                }))
-                                                            }
-                                                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-300/70 transition cursor-pointer"
-                                                            dir="rtl"
-                                                        >
-                                                            <Eye className="w-3 h-3" />
-                                                            <span>{isQTextShown ? "مخفی کردن متن سوال" : "نمایش متن سوال"}</span>
-                                                        </button>
                                                     )}
                                                 </div>
-
-                                                {hasQuestionAudio && (
-                                                    isSimulation ? (
-                                                        <StrictExamAudioPlayer
-                                                            key={`${currentQ?.id || currentIndex}-${item.id}-qsim`}
-                                                            audioSrc={item.questionAudioUrl}
-                                                            lang="en"
-                                                            autoPlay
-                                                            paragon
-                                                            label={`Play Question ${globalIdx + 1}`}
-                                                        />
-                                                    ) : (
-                                                        <audio
-                                                            key={`${currentQ?.id || currentIndex}-${item.id}-qprac`}
-                                                            controls
-                                                            preload="none"
-                                                            src={item.questionAudioUrl}
-                                                            className="w-full h-9"
-                                                        />
-                                                    )
-                                                )}
-
-                                                {isQTextShown && item.questionTranscript && (
-                                                    <div className="p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200">
-                                                        {item.questionTranscript}
-                                                    </div>
-                                                )}
-                                            </div>
-                                        ) : hasInlineBlank ? (
-                                            <div className="text-sm font-semibold text-slate-900 dark:text-white leading-9 flex-1">
-                                                <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono font-bold">
-                                                    Q{globalIdx + 1}
-                                                </span>{" "}
-                                                {item.stem.split(/(_____)/).map((partStr, pIdx) =>
-                                                    partStr === "_____" ? (
-                                                        <CelpipInlineDropdown
-                                                            key={pIdx}
-                                                            paragon
-                                                            value={userChoiceIdx}
-                                                            options={item.options}
-                                                            disabled={isSubmitted}
-                                                            isRevealed={isItemRevealed}
-                                                            correctIndex={item.correctIndex}
-                                                            onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                            className="mx-1.5"
-                                                        />
-                                                    ) : (
-                                                        <React.Fragment key={pIdx}>{partStr}</React.Fragment>
-                                                    )
-                                                )}
-                                            </div>
-                                        ) : (
-                                            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
-                                                <span className="inline-block px-2 py-0.5 mr-2 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 text-xs font-mono">
-                                                    Q{globalIdx + 1}
-                                                </span>{" "}
-                                                {item.stem}
-                                            </h3>
-                                        )}
-
-                                        {!isSimulation && !isSubmitted && (
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    setRevealedItems((prev) => ({
-                                                        ...prev,
-                                                        [item.id]: !prev[item.id],
-                                                    }))
-                                                }
-                                                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold hover:bg-emerald-200/70 transition cursor-pointer"
-                                                dir="rtl"
-                                            >
-                                                <Eye className="w-3 h-3" />
-                                                <span>{isItemRevealed ? "مخفی کردن پاسخ" : "بررسی تکی"}</span>
-                                            </button>
-                                        )}
-                                    </div>
-
-                                    {isPart456 ? (
-                                        !hasInlineBlank && (
-                                            <div dir="ltr">
-                                                <CelpipInlineDropdown
-                                                    value={userChoiceIdx}
-                                                    options={item.options}
-                                                    disabled={isSubmitted}
-                                                    isRevealed={isItemRevealed}
-                                                    correctIndex={item.correctIndex}
-                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                    className="w-full"
-                                                />
-                                            </div>
-                                        )
-                                    ) : item.optionImages && item.optionImages.length > 0 ? (
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" dir="ltr">
-                                            {item.optionImages.map((imgUrl, optIdx) => {
-                                                const letter = optionLetters[optIdx] || String(optIdx + 1);
-                                                const isSelected = userChoiceIdx === optIdx;
-                                                const isCorrect = optIdx === item.correctIndex;
-                                                let cardStyle =
-                                                    "border-slate-200 dark:border-slate-700 hover:border-slate-300 bg-white dark:bg-slate-800/60";
-                                                if (isSelected) {
-                                                    cardStyle =
-                                                        "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 ring-2 ring-indigo-500/20";
-                                                }
-                                                if (isItemRevealed) {
-                                                    if (isCorrect) {
-                                                        cardStyle = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60";
-                                                    } else if (isSelected && !isCorrect) {
-                                                        cardStyle = "border-rose-500 bg-rose-50 dark:bg-rose-950/60";
-                                                    }
-                                                }
-
-                                                return (
+                                                {!isSubmitted && (
                                                     <button
-                                                        key={optIdx}
                                                         type="button"
-                                                        disabled={isSubmitted}
-                                                        onClick={() => handleSelectOption(item.id, optIdx)}
-                                                        className={`p-2.5 rounded-xl border text-left transition flex flex-col gap-2 cursor-pointer ${cardStyle}`}
+                                                        onClick={() =>
+                                                            setRevealedItems((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                                                        }
+                                                        className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-[#b5bec7] text-[#1d557e] text-[11px] font-bold hover:bg-emerald-50 transition cursor-pointer mt-1"
+                                                        dir="rtl"
                                                     >
-                                                        <div className="flex items-center justify-between">
-                                                            <span
-                                                                className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
-                                                                    isSelected
-                                                                        ? "bg-indigo-600 text-white border-indigo-600"
-                                                                        : "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-600"
-                                                                }`}
-                                                            >
-                                                                Option {letter}
-                                                            </span>
-                                                            {isItemRevealed && isCorrect && (
-                                                                <Check className="w-4 h-4 text-emerald-600" />
-                                                            )}
-                                                            {isItemRevealed && isSelected && !isCorrect && (
-                                                                <X className="w-4 h-4 text-rose-600" />
-                                                            )}
-                                                        </div>
-                                                        <img
-                                                            src={imgUrl}
-                                                            alt={`Option ${letter}`}
-                                                            className="w-full h-36 object-contain rounded-lg bg-white"
-                                                        />
+                                                        <Eye className="w-3 h-3" />
+                                                        <span>{isItemRevealed ? "مخفی" : "پاسخ"}</span>
                                                     </button>
-                                                );
-                                            })}
+                                                )}
+                                            </div>
+                                            {isItemRevealed && (
+                                                <div dir="rtl" className="p-2.5 bg-white border border-emerald-300 text-xs space-y-0.5">
+                                                    <div className="font-bold text-emerald-800">
+                                                        پاسخ صحیح: گزینه {optionLetters[item.correctIndex] || "A"}
+                                                    </div>
+                                                    <p className="text-[#444] leading-relaxed">{item.explanationFa}</p>
+                                                </div>
+                                            )}
                                         </div>
-                                    ) : (
-                                        <div className="space-y-2" dir="ltr">
-                                            {item.options.map((optText, optIdx) => {
-                                                const letter = optionLetters[optIdx] || String(optIdx + 1);
-                                                const isSelected = userChoiceIdx === optIdx;
-                                                const isCorrect = optIdx === item.correctIndex;
+                                    );
+                                }
 
-                                                let btnStyle =
-                                                    "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800/60 text-slate-800 dark:text-slate-200";
-                                                if (isSelected) {
-                                                    btnStyle =
-                                                        "border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 ring-2 ring-indigo-500/20";
-                                                }
-                                                if (isItemRevealed) {
-                                                    if (isCorrect) {
-                                                        btnStyle =
-                                                            "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-950 dark:text-emerald-200";
-                                                    } else if (isSelected && !isCorrect) {
-                                                        btnStyle =
-                                                            "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-950 dark:text-rose-200";
-                                                    }
-                                                }
-
-                                                return (
+                                return (
+                                    <div key={item.id} className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-3">
+                                        <div className="flex items-start justify-between gap-2" dir="ltr">
+                                            <div className="text-[13px] font-semibold text-[#53565a] font-en">
+                                                Question {globalIdx + 1} of {mcqItems.length}
+                                            </div>
+                                            <div className="flex items-center gap-1.5" dir="rtl">
+                                                {!isSubmitted && showAudioOnlyHeader && item.questionTranscript && (
                                                     <button
-                                                        key={optIdx}
                                                         type="button"
-                                                        disabled={isSubmitted}
-                                                        onClick={() => handleSelectOption(item.id, optIdx)}
-                                                        className={`w-full p-3 rounded-xl border text-left transition flex items-start gap-2.5 cursor-pointer ${btnStyle}`}
+                                                        onClick={() =>
+                                                            setRevealedQuestionText((prev) => ({
+                                                                ...prev,
+                                                                [item.id]: !prev[item.id],
+                                                            }))
+                                                        }
+                                                        className="px-2 py-0.5 bg-white border border-[#b5bec7] text-[#333] text-[11px] font-bold hover:bg-slate-50 cursor-pointer"
                                                     >
-                                                        <span
-                                                            className={`w-6 h-6 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 border ${
-                                                                isSelected
-                                                                    ? "bg-indigo-600 text-white border-indigo-600"
-                                                                    : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600"
+                                                        {isQTextShown ? "مخفی متن" : "متن سوال"}
+                                                    </button>
+                                                )}
+                                                {!isSubmitted && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setRevealedItems((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                                                        }
+                                                        className="inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-[#b5bec7] text-[#1d557e] text-[11px] font-bold hover:bg-emerald-50 cursor-pointer"
+                                                    >
+                                                        <Eye className="w-3 h-3" />
+                                                        <span>{isItemRevealed ? "مخفی" : "پاسخ"}</span>
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {hasQuestionAudio && (
+                                            <audio
+                                                key={`${currentQ?.id || currentIndex}-${item.id}-qprac`}
+                                                controls
+                                                preload="none"
+                                                src={item.questionAudioUrl}
+                                                className="w-full h-9"
+                                            />
+                                        )}
+
+                                        {(!showAudioOnlyHeader || isQTextShown) && (
+                                            <p className="text-[13.5px] font-semibold text-[#222222] font-en" dir="ltr">
+                                                {item.questionTranscript || item.stem}
+                                            </p>
+                                        )}
+
+                                        {item.optionImages && item.optionImages.length > 0 ? (
+                                            <div className="divide-y divide-[#d8e4ec]" dir="ltr">
+                                                {item.optionImages.map((imgUrl, optIdx) => {
+                                                    const isSelected = userChoiceIdx === optIdx;
+                                                    const isCorrect = optIdx === item.correctIndex;
+                                                    return (
+                                                        <label
+                                                            key={optIdx}
+                                                            className={`flex items-start gap-3 py-2.5 px-2 cursor-pointer transition ${
+                                                                isItemRevealed && isCorrect
+                                                                    ? "bg-emerald-50"
+                                                                    : isItemRevealed && isSelected && !isCorrect
+                                                                    ? "bg-rose-50"
+                                                                    : "hover:bg-[#e4eff5]/70"
                                                             }`}
                                                         >
-                                                            {letter}
-                                                        </span>
-                                                        <span className="text-xs sm:text-sm leading-relaxed flex-1">
-                                                            {optText}
-                                                        </span>
-                                                        {isItemRevealed && isCorrect && (
-                                                            <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                                                        )}
-                                                        {isItemRevealed && isSelected && !isCorrect && (
-                                                            <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                                                        )}
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-                                    )}
-
-                                    {isItemRevealed && (
-                                        <div
-                                            dir="rtl"
-                                            className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800/60 space-y-1 text-xs"
-                                        >
-                                            <div className="flex items-center gap-2">
-                                                <span className="font-bold text-slate-900 dark:text-white">پاسخ صحیح:</span>
-                                                <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 font-mono font-bold">
-                                                    گزینه {optionLetters[item.correctIndex] || "A"}
-                                                </span>
+                                                            <input
+                                                                type="radio"
+                                                                name={`prac-q-${item.id}`}
+                                                                disabled={isSubmitted}
+                                                                checked={isSelected}
+                                                                onChange={() => handleSelectOption(item.id, optIdx)}
+                                                                className="mt-1 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                                                            />
+                                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                                            <img
+                                                                src={imgUrl}
+                                                                alt={`Choice ${optIdx + 1}`}
+                                                                className="w-[165px] h-[108px] object-cover border border-[#cccccc] bg-white"
+                                                            />
+                                                            {isItemRevealed && isCorrect && <Check className="w-4 h-4 text-emerald-600 mt-1" />}
+                                                            {isItemRevealed && isSelected && !isCorrect && <X className="w-4 h-4 text-rose-600 mt-1" />}
+                                                        </label>
+                                                    );
+                                                })}
                                             </div>
-                                            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                {item.explanationFa}
-                                            </p>
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
+                                        ) : (
+                                            <div className="divide-y divide-[#d8e4ec]" dir="ltr">
+                                                {item.options.map((optText, optIdx) => {
+                                                    const isSelected = userChoiceIdx === optIdx;
+                                                    const isCorrect = optIdx === item.correctIndex;
+                                                    return (
+                                                        <label
+                                                            key={optIdx}
+                                                            className={`flex items-start gap-3 py-2.5 px-2 cursor-pointer transition text-[13.5px] font-en ${
+                                                                isItemRevealed && isCorrect
+                                                                    ? "bg-emerald-50 text-emerald-950 font-semibold"
+                                                                    : isItemRevealed && isSelected && !isCorrect
+                                                                    ? "bg-rose-50 text-rose-950"
+                                                                    : "text-[#333333] hover:bg-[#e4eff5]/70"
+                                                            }`}
+                                                        >
+                                                            <input
+                                                                type="radio"
+                                                                name={`prac-q-${item.id}`}
+                                                                disabled={isSubmitted}
+                                                                checked={isSelected}
+                                                                onChange={() => handleSelectOption(item.id, optIdx)}
+                                                                className="mt-0.5 w-4 h-4 accent-[#337ab7] cursor-pointer shrink-0"
+                                                            />
+                                                            <span className="flex-1 leading-snug">{optText}</span>
+                                                            {isItemRevealed && isCorrect && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
+                                                            {isItemRevealed && isSelected && !isCorrect && <X className="w-4 h-4 text-rose-600 shrink-0" />}
+                                                        </label>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
 
-                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                        <button
-                            type="button"
-                            onClick={handleBackToList}
-                            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-                        >
-                            ← فهرست سوالات
-                        </button>
-                        <div className="flex items-center gap-2">
-                            {isSimulation && isPart123 && !isSubmitted && isSimMediaFinished && (
-                                <button
-                                    type="button"
-                                    onClick={advanceSimQuestion}
-                                    className="px-5 py-2.5 rounded-xl font-bold text-xs bg-indigo-600 hover:bg-indigo-700 text-white transition cursor-pointer shadow-sm"
-                                >
-                                    {simQPosInSeg < segMcqEntries.length - 1
-                                        ? `سوال بعدی (${simQPosInSeg + 2}/${segMcqEntries.length}) ←`
-                                        : hasMultiSegments && activeSegmentIdx < audioSegments.length - 1
-                                        ? `ادامه به بخش صوتی ${activeSegmentIdx + 2} ←`
-                                        : "ثبت نهایی بخش و مشاهده کارنامه"}
-                                </button>
-                            )}
-                            {(!isSimulation || isPart456 || isSubmitted) && hasMultiSegments && !isSubmitted && activeSegmentIdx < audioSegments.length - 1 && (
-                                <button
-                                    type="button"
-                                    onClick={() => setActiveSegmentIdx((s) => Math.min(audioSegments.length - 1, s + 1))}
-                                    className="px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition cursor-pointer"
-                                >
-                                    ادامه به بخش بعدی مکالمه ({activeSegmentIdx + 2}/{audioSegments.length}) ←
-                                </button>
-                            )}
-                            {(!isSimulation || isPart456 || isSubmitted) && (
-                                <button
-                                    type="button"
-                                    disabled={(isSimulation && !isSimMediaFinished) || answeredCount === 0 || isSubmitted}
-                                    onClick={handleSubmitPart}
-                                    className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
-                                        (isSimulation && !isSimMediaFinished) || answeredCount === 0 || isSubmitted
-                                            ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
-                                            : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20"
-                                    }`}
-                                >
-                                    {isSubmitted
-                                        ? "پاسخ‌های این بخش ثبت شد"
-                                        : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
-                                </button>
-                            )}
+                                        {isItemRevealed && (
+                                            <div dir="rtl" className="p-2.5 bg-white border border-emerald-300 text-xs space-y-0.5">
+                                                <div className="font-bold text-emerald-800">
+                                                    پاسخ صحیح: گزینه {optionLetters[item.correctIndex] || "A"}
+                                                </div>
+                                                <p className="text-[#444] leading-relaxed">{item.explanationFa}</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
             </div>
+            )}
             </ParagonExamFrame>
 
             {questions.length > 1 && (

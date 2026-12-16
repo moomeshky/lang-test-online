@@ -430,7 +430,7 @@ function CelpipWritingContent() {
                                 )}
                             </div>
 
-                            <div className="text-[13.5px] text-[#222222] leading-relaxed bg-white p-3.5 border border-[#d6dce2] font-en" dir="ltr">
+                            <div className="text-[14px] text-[#3d4145] leading-[1.65] font-en" dir="ltr">
                                 <p className="whitespace-pre-line leading-relaxed">{topicText}</p>
 
                                 {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
