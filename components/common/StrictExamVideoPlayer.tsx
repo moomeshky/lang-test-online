@@ -106,7 +106,8 @@ export default function StrictExamVideoPlayer({
 
   return (
     <div
-      className={`rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-950 overflow-hidden shadow-xs ${className}`}
+      dir="ltr"
+      className={`border border-[#c6cbd1] bg-black overflow-hidden shadow-xs ${className}`}
     >
       <div className="relative bg-black aspect-video">
         <video
@@ -131,67 +132,65 @@ export default function StrictExamVideoPlayer({
         />
 
         {status === "ready" && (
-          <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 p-4 text-center">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg">
+          <div className="absolute inset-0 bg-black/65 flex flex-col items-center justify-center gap-3 p-4 text-center">
+            <div className="w-12 h-12 rounded-md bg-[#337ab7] text-white flex items-center justify-center shadow-lg">
               <Video className="w-6 h-6" />
             </div>
-            <p className="text-xs text-slate-200 max-w-sm leading-relaxed" dir="rtl">
-              مطابق قوانین رسمی آزمون CELPIP، این ویدیو فقط <strong>یک بار</strong> قابل پخش است و امکان مکث یا عقب بردن آن وجود ندارد.
+            <p className="text-xs text-white/90 max-w-sm leading-relaxed font-en">
+              You will watch this video only <strong>once</strong>. Pause and rewind are disabled.
             </p>
             <button
               type="button"
               onClick={handleStart}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-[#337ab7] hover:bg-[#286090] border border-[#2e6da4] text-white text-xs font-bold transition cursor-pointer"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>{label}</span>
+              <span>Play Video</span>
             </button>
           </div>
         )}
 
         {status === "finished" && (
-          <div className="absolute inset-0 bg-slate-950/85 flex flex-col items-center justify-center gap-2 p-4 text-center" dir="rtl">
-            <CheckCircle2 className="w-8 h-8 text-emerald-400" />
-            <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-rose-400" />
-              <span>ویدیو پخش شد — امکان پخش مجدد در حالت شبیه‌ساز رسمی وجود ندارد</span>
+          <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-2 p-4 text-center">
+            <CheckCircle2 className="w-8 h-8 text-[#00b7e6]" />
+            <div className="text-xs sm:text-sm font-bold text-white font-en flex items-center gap-1.5">
+              <Lock className="w-3.5 h-3.5 text-[#00b7e6]" />
+              <span>Video complete — Click &quot;NEXT&quot; to continue.</span>
             </div>
           </div>
         )}
       </div>
 
-      <div className="px-3.5 py-2.5 bg-slate-900 border-t border-slate-800 space-y-2" dir="rtl">
-        <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-          <div
-            className={`h-full transition-all duration-200 ${
-              status === "finished" ? "bg-emerald-500" : "bg-indigo-500"
-            }`}
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
-        <div className="flex items-center justify-between text-[11px] text-slate-300">
+      <div className="px-4 py-2.5 bg-[#dcdfe5] border-t border-[#c6cbd1] space-y-1.5">
+        <div className="flex items-center justify-between text-[12px] text-[#222222] font-en">
           <span className="inline-flex items-center gap-1.5 font-semibold">
             {status === "playing" ? (
               <>
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                <span>🔒 در حال پخش رسمی (یک‌مرتبه‌ای)</span>
+                <span className="w-2 h-2 rounded-full bg-[#00b7e6] animate-pulse" />
+                <span>Playing...</span>
               </>
             ) : status === "finished" ? (
               <>
-                <Lock className="w-3 h-3 text-emerald-400" />
-                <span>پخش تکمیل شد</span>
+                <Lock className="w-3.5 h-3.5 text-[#1d557e]" />
+                <span>Playback complete</span>
               </>
             ) : (
               <>
-                <ShieldAlert className="w-3 h-3 text-amber-400" />
-                <span>آماده پخش (تک‌پخش رسمی)</span>
+                <ShieldAlert className="w-3.5 h-3.5 text-[#1d557e]" />
+                <span>Ready to play</span>
               </>
             )}
           </span>
-          <span dir="ltr" className="font-mono text-slate-400">
+          <span className="font-mono font-bold text-[#1d557e]">
             {formatClock(currentTime)} / {formatClock(duration)}
           </span>
+        </div>
+
+        <div className="w-full h-3 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
+          <div
+            className="h-full bg-[#00b7e6] transition-all duration-200"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
     </div>

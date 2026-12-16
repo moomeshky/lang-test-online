@@ -202,8 +202,11 @@ export default function StrictExamAudioPlayer({
 
                     {status === "playing" && (
                         <>
-                            <div className="text-[15px] font-medium text-[#222222]">
-                                Playing...
+                            <div className="flex items-center justify-between text-[13px] font-medium text-[#222222]">
+                                <span>Playing...</span>
+                                <span className="font-mono text-[12px] font-bold text-[#1d557e]">
+                                    {formatTime(currentTime)} / {formatTime(duration)}
+                                </span>
                             </div>
                             <div className="w-full h-3.5 bg-[#f2f2f2] border border-[#c6cbd1] overflow-hidden">
                                 <div
@@ -215,8 +218,15 @@ export default function StrictExamAudioPlayer({
                     )}
 
                     {status === "finished" && (
-                        <div className="text-[14px] font-medium text-[#222222]">
-                            Click &quot;NEXT&quot; to continue.
+                        <div className="space-y-1">
+                            <div className="text-[14px] font-medium text-[#222222]">
+                                Click &quot;NEXT&quot; to continue.
+                            </div>
+                            {duration > 0 && (
+                                <div className="font-mono text-[11px] text-[#53565a]">
+                                    {formatTime(duration)} / {formatTime(duration)}
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
