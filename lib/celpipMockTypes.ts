@@ -22,6 +22,7 @@ export interface MockListeningPart {
   audio_url?: string;
   video_url?: string;
   image_url?: string;
+  context_intro?: string;
   audio_segments?: ListeningAudioSegment[];
   transcript?: string;
   items: MockListeningItem[];

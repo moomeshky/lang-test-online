@@ -152,7 +152,8 @@
           "segment_index": 2,
           "correct_index": 0
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to tiger lovely worried main."
     },
     {
       "part_number": 2,
@@ -242,7 +243,8 @@
           "segment_index": 0,
           "correct_index": 0
         }
-      ]
+      ],
+      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: julie late susan anthony."
     },
     {
       "part_number": 3,
@@ -346,7 +348,8 @@
           "segment_index": 0,
           "correct_index": 1
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: sign front door apartments."
     },
     {
       "part_number": 4,
@@ -413,7 +416,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "context_intro": "You will hear a short news item about tourist downtown vancouver laugh."
     },
     {
       "part_number": 5,
@@ -513,7 +517,8 @@
           ],
           "correct_index": 2
         }
-      ]
+      ],
+      "context_intro": "You will watch a video discussion among three people talking about discussion video: unusual happening outside jeanette."
     },
     {
       "part_number": 6,
@@ -591,7 +596,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "context_intro": "You will hear a report presenting different viewpoints on welcome attending lunchtime lecture."
     }
   ],
   "reading": [

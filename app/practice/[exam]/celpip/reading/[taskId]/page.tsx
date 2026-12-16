@@ -460,10 +460,10 @@ function CelpipReadingContent() {
                                     {taskNum === "1"
                                         ? "Read the following message."
                                         : taskNum === "2"
-                                        ? "Read the following diagram and information."
+                                        ? "Read the following diagram."
                                         : taskNum === "3"
                                         ? "Read the following passage."
-                                        : "Read the following article."}
+                                        : "Read the following article from a website."}
                                 </ParagonInstructionHeader>
                                 <span className="text-[11px] text-[#666666] font-mono shrink-0 ml-2">
                                     #{currentIndex + 1}/{questions.length}
@@ -545,7 +545,13 @@ function CelpipReadingContent() {
                 <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#eef5f8]">
                     <div className="space-y-4">
                         <ParagonInstructionHeader className="border-b border-[#d5e0e8] pb-2.5">
-                            Using the drop-down menu, choose the best option according to the information given.
+                            {taskNum === "3"
+                                ? "Decide which paragraph, A to D, has the information given in each statement below. Select E if the information is not given in any of the paragraphs."
+                                : taskNum === "2"
+                                ? "Read the following email message about the diagram on the left. Complete the email by filling in the blanks. Select the best choice for each blank from the drop-down menu."
+                                : taskNum === "4"
+                                ? "Using the drop-down menu, choose the best option according to the information given on the website."
+                                : "Using the drop-down menu, choose the best option according to the information given in the message."}
                         </ParagonInstructionHeader>
                         {isSubmitted && (
                             <div

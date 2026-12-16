@@ -158,7 +158,8 @@
           "segment_index": 2,
           "correct_index": 1
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a woman and a man trying to solve a practical problem related to welcome computer anywhere like."
     },
     {
       "part_number": 2,
@@ -248,7 +249,8 @@
           "segment_index": 0,
           "correct_index": 2
         }
-      ]
+      ],
+      "context_intro": "You will hear a daily life conversation between a woman and a man about daily conversation: clean leaves lawn like."
     },
     {
       "part_number": 3,
@@ -352,7 +354,8 @@
           "segment_index": 0,
           "correct_index": 3
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a woman and a man discussing information about information: anika home early minute."
     },
     {
       "part_number": 4,
@@ -419,7 +422,8 @@
           ],
           "correct_index": 3
         }
-      ]
+      ],
+      "context_intro": "You will hear a short news item about local went home happy."
     },
     {
       "part_number": 5,
@@ -519,7 +523,8 @@
           ],
           "correct_index": 2
         }
-      ]
+      ],
+      "context_intro": "You will watch a video discussion among three people talking about discussion video: eric coming fall soccer."
     },
     {
       "part_number": 6,
@@ -597,7 +602,8 @@
           ],
           "correct_index": 3
         }
-      ]
+      ],
+      "context_intro": "You will hear a report presenting different viewpoints on welcome parents staff cederbrook."
     }
   ],
   "reading": [

@@ -61,6 +61,7 @@ type MockStep =
   | { kind: "intro" }
   | { kind: "skill_instructions"; skill: CelpipSkillKey }
   | { kind: "part_instructions"; skill: "listening" | "reading"; partNumber: number; questionCount: number; durationSeconds: number }
+  | { kind: "part_context"; part: MockListeningPart }
   | { kind: "practice_task"; skill: "listening" | "reading" | "speaking" }
   | { kind: "listening"; part: MockListeningPart; index: number }
   | { kind: "reading"; part: MockReadingPart; index: number }
@@ -113,6 +114,9 @@ export default function CelpipFullMockRunner({
           questionCount: part.items.length,
           durationSeconds: part.duration_seconds || 480,
         });
+        if (part.context_intro || part.image_url) {
+          arr.push({ kind: "part_context", part });
+        }
         arr.push({ kind: "listening", part, index });
       });
     }
@@ -120,13 +124,6 @@ export default function CelpipFullMockRunner({
       arr.push({ kind: "skill_instructions", skill: "reading" });
       arr.push({ kind: "practice_task", skill: "reading" });
       mock.reading.forEach((part, index) => {
-        arr.push({
-          kind: "part_instructions",
-          skill: "reading",
-          partNumber: part.part_number,
-          questionCount: part.items.length,
-          durationSeconds: part.duration_seconds || 600,
-        });
         arr.push({ kind: "reading", part, index });
       });
     }
@@ -428,6 +425,8 @@ export default function CelpipFullMockRunner({
         ? `${currentStep.skill.toUpperCase()} Instructions`
         : currentStep.kind === "part_instructions"
         ? `${currentStep.skill.toUpperCase()} Part ${currentStep.partNumber} Instructions`
+        : currentStep.kind === "part_context"
+        ? `LISTENING Part ${currentStep.part.part_number} Context`
         : currentStep.kind === "practice_task"
         ? `${currentStep.skill.toUpperCase()} Practice Task`
         : currentStep.kind === "listening"
@@ -500,6 +499,8 @@ export default function CelpipFullMockRunner({
           ? `${currentStep.skill.toUpperCase()} Instructions`
           : currentStep.kind === "part_instructions"
           ? `${currentStep.skill.toUpperCase()} Part ${currentStep.partNumber} Instructions`
+          : currentStep.kind === "part_context"
+          ? `LISTENING Part ${currentStep.part.part_number} Context`
           : currentStep.kind === "practice_task"
           ? `${currentStep.skill.toUpperCase()} Practice Task`
           : currentStep.kind === "listening"
@@ -798,14 +799,21 @@ export default function CelpipFullMockRunner({
 
     stopNarration();
 
-    if (currentStep.kind !== "part_instructions" || currentStep.skill !== "listening") {
-      return stopNarration;
+    let narrationText = "";
+    if (currentStep.kind === "part_instructions" && currentStep.skill === "listening") {
+      const info = CELPIP_LISTENING_PART_INSTRUCTIONS[currentStep.partNumber];
+      if (info) {
+        narrationText = `${info.titleEn}. Instructions. ${info.bodyEn.join(" ")}`;
+      }
+    } else if (currentStep.kind === "part_context") {
+      if (currentStep.part.context_intro) {
+        narrationText = currentStep.part.context_intro;
+      }
     }
 
-    const info = CELPIP_LISTENING_PART_INSTRUCTIONS[currentStep.partNumber];
-    if (!info) return stopNarration;
-
-    const narrationText = `${info.titleEn}. Instructions. ${info.bodyEn.join(" ")}`;
+    if (!narrationText) {
+      return stopNarration;
+    }
     let cancelled = false;
 
     const speakFallback = () => {
@@ -860,6 +868,8 @@ export default function CelpipFullMockRunner({
       return CELPIP_OFFICIAL_SKILL_INSTRUCTIONS[currentStep.skill].titleEn;
     if (currentStep.kind === "part_instructions")
       return `${currentStep.skill === "listening" ? "Listening" : "Reading"} • Part ${currentStep.partNumber} Instructions`;
+    if (currentStep.kind === "part_context")
+      return `Listening`;
     if (currentStep.kind === "practice_task")
       return `${currentStep.skill.charAt(0).toUpperCase() + currentStep.skill.slice(1)} • Practice Task (Unscored)`;
     if (currentStep.kind === "listening")
@@ -982,6 +992,8 @@ export default function CelpipFullMockRunner({
                   ? `${s.skill.charAt(0).toUpperCase()}-Info`
                   : s.kind === "part_instructions"
                   ? `${s.skill.charAt(0).toUpperCase()}${s.partNumber}-Inst`
+                  : s.kind === "part_context"
+                  ? `L${s.part.part_number}-Ctx`
                   : s.kind === "practice_task"
                   ? `${s.skill.charAt(0).toUpperCase()}-Prac`
                   : s.kind === "listening"
@@ -1165,6 +1177,43 @@ export default function CelpipFullMockRunner({
                   <li key={idx}>{line}</li>
                 ))}
               </ul>
+            )}
+          </div>
+        );
+      })()}
+
+      {/* ================= STEP: LISTENING SCENARIO CONTEXT + SCENE IMAGE (EXACT BENCHPREP IMAGE 1) ================= */}
+      {currentStep.kind === "part_context" && (() => {
+        const part = currentStep.part;
+        const partTitle = part.title.replace(/^Part\s+\d+:\s*/i, "");
+        return (
+          <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
+            <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
+              Listening Part {part.part_number}: {partTitle}
+            </h2>
+
+            <div className="flex items-center gap-2 text-[15px] font-bold text-[#0d5692]">
+              <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
+                i
+              </span>
+              <span>Instructions</span>
+            </div>
+
+            {part.context_intro && (
+              <p className="text-[14.5px] sm:text-[15px] text-[#111111] leading-relaxed max-w-[840px]">
+                {part.context_intro}
+              </p>
+            )}
+
+            {part.image_url && (
+              <div className="pt-2 flex justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={part.image_url}
+                  alt={`Listening Part ${part.part_number} scene`}
+                  className="max-w-[520px] w-full max-h-[300px] object-contain"
+                />
+              </div>
             )}
           </div>
         );
@@ -1384,7 +1433,7 @@ export default function CelpipFullMockRunner({
           setListeningSimQTimer(30);
         };
 
-        // ── PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Official BenchPrep Screenshot 55) ──
+        // ── PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Official BenchPrep Images 2 & 3 — NO Scene Photo) ──
         if (!isSegMediaDone) {
           const mediaInstruction = part.video_url
             ? "Watch the discussion. You will watch the discussion only once. It is about 1.5 to 2 minutes long."
@@ -1393,14 +1442,15 @@ export default function CelpipFullMockRunner({
             : part.part_number === 6
             ? "Listen to the discussion. You will hear the discussion only once."
             : "Listen to the conversation. You will hear the conversation only once. It is about 1 to 1.5 minutes long.";
+          const cleanPartTitle = part.title.replace(/^Part\s+\d+:\s*/i, "");
 
           return (
-            <div dir="ltr" className="bg-white min-h-[580px] lg:h-[620px] p-6 sm:p-8 flex flex-col space-y-5">
+            <div dir="ltr" className="bg-white min-h-[580px] lg:h-[620px] p-8 sm:p-10 flex flex-col space-y-6 font-en">
               <div className="space-y-3">
-                <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d] font-en">
-                  Listening Part {part.part_number}: {part.title}
+                <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
+                  Listening Part {part.part_number}: {cleanPartTitle}
                 </h2>
-                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692]">
                   <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                     i
                   </span>
@@ -1408,16 +1458,7 @@ export default function CelpipFullMockRunner({
                 </div>
               </div>
 
-              <div className="flex-1 flex flex-col items-center justify-center gap-5 py-4">
-                {!part.video_url && activeImageUrl && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={activeImageUrl}
-                    alt={`Listening Part ${part.part_number} scene`}
-                    className="max-w-[420px] w-full max-h-[240px] object-contain border border-[#cccccc] bg-white"
-                  />
-                )}
-
+              <div className="pt-4">
                 {part.video_url ? (
                   <div className="w-full max-w-[680px]">
                     <StrictExamVideoPlayer
@@ -1730,25 +1771,28 @@ export default function CelpipFullMockRunner({
           );
         };
 
+        const cleanReadingTitle = part.title.replace(/^Part\s+\d+:\s*/i, "");
         return (
           <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
             {/* Left Pane (50%, Official #f5f5f5 + Independent Scroll) */}
             <div className="bg-[#f5f5f5] p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] space-y-4 overflow-y-auto">
               <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
-                Reading Part {part.part_number}: {part.title}
+                Reading Part {part.part_number}: {cleanReadingTitle}
               </h2>
-              <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
-                <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
-                  i
-                </span>
-                <span>
-                  {part.part_number === 1
-                    ? "Read the following message."
-                    : part.part_number === 2
-                    ? "Read the following diagram."
-                    : "Read the following passage."}
-                </span>
-              </div>
+              {part.part_number !== 2 && (
+                <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
+                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
+                    i
+                  </span>
+                  <span>
+                    {part.part_number === 1
+                      ? "Read the following message."
+                      : part.part_number === 3
+                      ? "Read the following passage."
+                      : "Read the following article from a website."}
+                  </span>
+                </div>
+              )}
 
               {part.image_url && (
                 <div className="w-full flex flex-col items-center bg-white border border-[#d0d6dc] p-2">
@@ -1766,50 +1810,55 @@ export default function CelpipFullMockRunner({
               )}
 
               {formattedPassage && !(part.part_number === 2 && part.image_url && formattedPassage.startsWith("Examine the informational diagram")) && (
-                <div className="text-[14px] text-[#3d4145] leading-[1.65] whitespace-pre-line font-en" dir="ltr">
+                <div className="text-[14px] text-[#222222] leading-[1.68] whitespace-pre-line font-en" dir="ltr">
                   {formattedPassage}
                 </div>
               )}
 
               {!inlineCloze && part.secondary_passage && (
-                <div className="text-[13.5px] text-[#3d4145] leading-[1.6] bg-white p-4 border border-[#c6cbd1] whitespace-pre-line font-en" dir="ltr">
+                <div className="text-[13.5px] text-[#222222] leading-[1.65] bg-white p-4 border border-[#c6cbd1] whitespace-pre-line font-en" dir="ltr">
                   {formatReadingPassage(part.secondary_passage, part.part_number)}
                 </div>
               )}
             </div>
 
-            {/* Right Pane (50%, Official #eef5f8 Pale Ice-Blue + Independent Scroll) */}
-            <div className="bg-[#eef5f8] p-5 space-y-4 overflow-y-auto">
-              <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
-                <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
-                  i
-                </span>
-                <span>
-                  {isPart3
-                    ? "Decide which paragraph, A to D, has the information given in each statement below. Select E if the information is not given in any of the paragraphs."
-                    : "Using the drop-down menu (▾), choose the best option according to the information given."}
-                </span>
-              </div>
-
+            {/* Right Pane (50%, Official #eef8f9 Pale Ice-Blue + Independent Scroll) */}
+            <div className="bg-[#eef8f9] p-5 sm:p-6 space-y-5 overflow-y-auto">
               {beforeClozeItems.length > 0 && (
-                <div className="border border-[#8f9ea8] rounded-[2px] p-4 space-y-3 bg-[#eef5f8]">
-                  {beforeClozeItems.map(renderStandaloneReadingCard)}
+                <div className="space-y-4">
+                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                      i
+                    </span>
+                    <span>
+                      {isPart3
+                        ? "Decide which paragraph, A to D, has the information given in each statement below. Select E if the information is not given in any of the paragraphs."
+                        : part.part_number === 4
+                        ? "Using the drop-down menu, choose the best option according to the information given on the website."
+                        : "Using the drop-down menu, choose the best option according to the information given in the message."}
+                    </span>
+                  </div>
+                  <div className="space-y-3.5 pl-1">
+                    {beforeClozeItems.map(renderStandaloneReadingCard)}
+                  </div>
                 </div>
               )}
 
               {inlineCloze && (
-                <div className="space-y-2.5">
-                  <div className="flex items-start gap-2 text-[14px] font-bold text-[#1d557e] font-en leading-snug">
-                    <span className="w-5 h-5 rounded-full bg-[#4e79a7] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5">
+                <div className={`space-y-3.5 ${beforeClozeItems.length > 0 ? "pt-4 border-t border-[#d0dde4]" : ""}`}>
+                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                       i
                     </span>
                     <span>
                       {part.part_number === 2
-                        ? "Read the email about the diagram. Complete the email by filling in the blanks."
-                        : "Here is a response to the message. Complete the response by filling in the blanks."}
+                        ? "Read the following email message about the diagram on the left. Complete the email by filling in the blanks. Select the best choice for each blank from the drop-down menu."
+                        : part.part_number === 4
+                        ? "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank."
+                        : "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu."}
                     </span>
                   </div>
-                  <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8]">
+                  <div className="pl-1">
                     <CelpipClozeText
                       text={inlineCloze}
                       itemsByNumber={itemsByNum}
@@ -1827,8 +1876,16 @@ export default function CelpipFullMockRunner({
               )}
 
               {afterClozeItems.length > 0 && (
-                <div className="border border-[#8f9ea8] rounded-[2px] p-4 space-y-3 bg-[#eef5f8]">
-                  {afterClozeItems.map(renderStandaloneReadingCard)}
+                <div className="space-y-3.5 pt-4 border-t border-[#d0dde4]">
+                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                      i
+                    </span>
+                    <span>Using the drop-down menu, choose the best option.</span>
+                  </div>
+                  <div className="space-y-3.5 pl-1">
+                    {afterClozeItems.map(renderStandaloneReadingCard)}
+                  </div>
                 </div>
               )}
 

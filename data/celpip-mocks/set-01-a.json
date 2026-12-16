@@ -158,7 +158,8 @@
           "segment_index": 2,
           "correct_index": 2
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a woman and a man. The man is a bus driver and the woman is a passenger trying to get somewhere."
     },
     {
       "part_number": 2,
@@ -248,7 +249,8 @@
           "segment_index": 0,
           "correct_index": 3
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman. They are talking about a daily life situation."
     },
     {
       "part_number": 3,
@@ -351,7 +353,8 @@
           "segment_index": 0,
           "correct_index": 0
         }
-      ]
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman exchanging detailed information."
     },
     {
       "part_number": 4,
@@ -418,7 +421,8 @@
           ],
           "correct_index": 1
         }
-      ]
+      ],
+      "context_intro": "You will hear a news item about a woman who received a bionic eye prototype in Australia."
     },
     {
       "part_number": 5,
@@ -518,7 +522,8 @@
           ],
           "correct_index": 3
         }
-      ]
+      ],
+      "context_intro": "You will watch a discussion among three people talking about a shared topic."
     },
     {
       "part_number": 6,
@@ -596,7 +601,8 @@
           ],
           "correct_index": 0
         }
-      ]
+      ],
+      "context_intro": "You will hear a report presenting different viewpoints on a prison rehabilitation program."
     }
   ],
   "reading": [
