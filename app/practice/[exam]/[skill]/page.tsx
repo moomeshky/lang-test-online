@@ -29,11 +29,92 @@ import {
 } from "@/lib/questionsRepo";
 
 const DIFF_STYLE = {
-  Easy: "bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+  Easy: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
   Medium:
-    "bg-amber-50 text-amber-700 border-amber-100 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
-  Hard: "bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+  Hard: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
 } as const;
+
+const CELPIP_SPEAKING_TASK_META: Record<
+  string,
+  { num: number; shortLabel: string; officialName: string; faName: string; timing: string; badgeClass: string }
+> = {
+  celpip_s1: {
+    num: 1,
+    shortLabel: "Task 1",
+    officialName: "Giving Advice",
+    faName: "مشاوره",
+    timing: "30s prep / 90s speak",
+    badgeClass: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800",
+  },
+  celpip_s2: {
+    num: 2,
+    shortLabel: "Task 2",
+    officialName: "Personal Experience",
+    faName: "تجربه شخصی",
+    timing: "30s prep / 60s speak",
+    badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+  },
+  celpip_s3: {
+    num: 3,
+    shortLabel: "Task 3",
+    officialName: "Describing a Scene",
+    faName: "توصیف تصویر",
+    timing: "30s prep / 60s speak",
+    badgeClass: "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800",
+  },
+  celpip_s4: {
+    num: 4,
+    shortLabel: "Task 4",
+    officialName: "Making Predictions",
+    faName: "پیش‌بینی",
+    timing: "30s prep / 60s speak",
+    badgeClass: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 dark:border-fuchsia-800",
+  },
+  celpip_s5: {
+    num: 5,
+    shortLabel: "Task 5",
+    officialName: "Comparing & Persuading",
+    faName: "مقایسه و متقاعدسازی",
+    timing: "60s + 60s / 60s",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+  },
+  celpip_s6: {
+    num: 6,
+    shortLabel: "Task 6",
+    officialName: "Difficult Situation",
+    faName: "شرایط دشوار",
+    timing: "60s prep / 60s speak",
+    badgeClass: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+  },
+  celpip_s7: {
+    num: 7,
+    shortLabel: "Task 7",
+    officialName: "Expressing Opinions",
+    faName: "بیان نظر",
+    timing: "30s prep / 90s speak",
+    badgeClass: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+  },
+  celpip_s8: {
+    num: 8,
+    shortLabel: "Task 8",
+    officialName: "Unusual Situation",
+    faName: "موقعیت غیرمعمول",
+    timing: "30s prep / 60s speak",
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+  },
+};
+
+function getCelpipSpeakingMeta(taskCode?: string) {
+  if (!taskCode) return null;
+  const norm = normTaskCode(taskCode);
+  for (const [k, meta] of Object.entries(CELPIP_SPEAKING_TASK_META)) {
+    if (normTaskCode(k) === norm) return meta;
+  }
+  const m = norm.match(/s([1-8])$/i);
+  if (m) return CELPIP_SPEAKING_TASK_META[`celpip_s${m[1]}`] ?? null;
+  return null;
+}
 
 function HubInner() {
   const params = useParams<{ exam: string; skill: string }>();
@@ -97,9 +178,13 @@ function HubInner() {
     [valid, normExam, skillParam]
   );
 
+  const isCelpipSpeaking = normExam === "celpip" && skillParam === "speaking";
   const taskParam = search.get("task");
-  const activeTask =
-    tasks.find((t) => t.code === taskParam)?.code ?? tasks[0]?.code ?? "";
+  const activeTask = isCelpipSpeaking
+    ? taskParam === "all" || !taskParam
+      ? "all"
+      : tasks.find((t) => normTaskCode(t.code) === normTaskCode(taskParam))?.code ?? "all"
+    : tasks.find((t) => t.code === taskParam)?.code ?? tasks[0]?.code ?? "";
 
   // Client-Side Query Caching with 15-minute staleTime and lightweight column projection
   // Navigating back and forth between tasks does NOT re-query exam_questions repeatedly.
@@ -113,7 +198,7 @@ function HubInner() {
   } = useQuestions({
     exam: normExam,
     skill: skillParam,
-    task: activeTask,
+    task: activeTask === "all" ? "" : activeTask,
     pageSize: DEFAULT_PAGE_SIZE,
     staleTime: 1000 * 60 * 15, // 15 minutes
     columns: "catalog",
@@ -156,17 +241,17 @@ function HubInner() {
     return map;
   }, [tasks, scoped, liveTaskCounts]);
 
-  // Filtered by Active Task, Query, Prediction (PTE only), and Difficulty
+  // Filtered by Active Task (or round-robin across Tasks 1-8 when "all"), Query, Prediction (PTE only), Difficulty, and Status
   const list = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const isPte = isPteExam;
 
-    return scoped.filter((q) => {
+    const filtered = scoped.filter((q) => {
       // 0. Strictly filter: Quarantined & archived questions must NEVER be shown to candidates
       if (q.status && q.status !== "published") return false;
 
-      // 1. Task Code match (flexible for tcf_ee1 vs tcf-ee1)
-      if (normTaskCode(q.task_code) !== normTaskCode(activeTask)) return false;
+      // 1. Task Code match (skip when "all" is active)
+      if (activeTask !== "all" && normTaskCode(q.task_code) !== normTaskCode(activeTask)) return false;
 
       // 2. Prediction filter (ONLY for PTE Core, never hides CELPIP/TCF/TEF)
       if (isPte && onlyCoreP && !q.is_prediction) return false;
@@ -181,13 +266,42 @@ function HubInner() {
 
       // 4. Search Query match
       if (needle) {
-        const haystack = `${q.title || ""} ${q.question_number || ""} ${q.id || ""}`.toLowerCase();
+        const meta = getCelpipSpeakingMeta(q.task_code);
+        const haystack = `${q.title || ""} ${q.question_number || ""} ${q.id || ""} ${meta?.officialName || ""} ${meta?.shortLabel || ""}`.toLowerCase();
         if (!haystack.includes(needle)) return false;
       }
 
       return true;
     });
-  }, [scoped, activeTask, onlyCoreP, diffFilter, query, examParam]);
+
+    // When showing "همه تسک‌ها" on CELPIP Speaking, interleave round-robin across Tasks 1–8
+    // so the user immediately sees all 8 official task types instead of only Task 1 ("Advice: ...")
+    if (isCelpipSpeaking && activeTask === "all") {
+      const buckets = new Map<string, ExamQuestion[]>();
+      for (const t of tasks) {
+        buckets.set(normTaskCode(t.code), []);
+      }
+      const extras: ExamQuestion[] = [];
+      for (const q of filtered) {
+        const key = normTaskCode(q.task_code);
+        const bucket = buckets.get(key);
+        if (bucket) bucket.push(q);
+        else extras.push(q);
+      }
+      const interleaved: ExamQuestion[] = [];
+      const bucketList = Array.from(buckets.values());
+      let maxLen = 0;
+      for (const b of bucketList) if (b.length > maxLen) maxLen = b.length;
+      for (let i = 0; i < maxLen; i++) {
+        for (const b of bucketList) {
+          if (i < b.length) interleaved.push(b[i]);
+        }
+      }
+      return [...interleaved, ...extras];
+    }
+
+    return filtered;
+  }, [scoped, activeTask, onlyCoreP, diffFilter, statusFilter, solvedSet, query, isPteExam, isCelpipSpeaking, tasks]);
 
   // Slice visible questions according to pagination
   const visibleList = useMemo(() => {
@@ -294,26 +408,115 @@ function HubInner() {
         </div>
       )}
 
-      {/* Single-Row Unified Centralized Task Navigation Bar */}
-      <ExamTaskBar
-        items={tasks}
-        activeId={activeTask}
-        basePath={basePath}
-        counts={taskCountsMap}
-        loading={loading}
-      />
+      {/* Task Filter Bar: Uniform Pills with "همه تسک‌ها" + Task 1..8 for CELPIP Speaking */}
+      {isCelpipSpeaking ? (
+        <div
+          dir="rtl"
+          className="rounded-2xl border border-card-border bg-card/80 p-3 space-y-3 shadow-2xs"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={basePath}
+              className={`h-9 px-3.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition cursor-pointer whitespace-nowrap ${
+                activeTask === "all"
+                  ? "bg-primary text-white border-primary shadow-xs"
+                  : "bg-surface text-text-main border-card-border hover:border-primary/40"
+              }`}
+            >
+              <span>همه تسک‌ها</span>
+              <span
+                dir="ltr"
+                className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                  activeTask === "all"
+                    ? "bg-white/20 text-white"
+                    : "bg-card text-text-muted border border-card-border"
+                }`}
+              >
+                {Object.values(taskCountsMap).reduce((a, b) => a + b, 0)}
+              </span>
+            </Link>
+
+            {tasks.map((t) => {
+              const meta = getCelpipSpeakingMeta(t.code);
+              const isActive = normTaskCode(activeTask) === normTaskCode(t.code);
+              const count = taskCountsMap[t.code] ?? 0;
+              return (
+                <Link
+                  key={t.code}
+                  href={`${basePath}?task=${encodeURIComponent(t.code)}`}
+                  title={meta ? `${meta.shortLabel}: ${meta.officialName} (${meta.timing})` : t.title}
+                  className={`h-9 px-3 rounded-xl text-xs font-bold inline-flex items-center gap-2 border transition cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? "bg-primary text-white border-primary shadow-xs"
+                      : "bg-surface text-text-main border-card-border hover:border-primary/40"
+                  }`}
+                >
+                  <span dir="ltr" className="font-en font-extrabold">
+                    {meta ? meta.shortLabel : t.code}
+                  </span>
+                  {meta && (
+                    <span
+                      className={`text-[11px] font-medium hidden sm:inline ${
+                        isActive ? "text-white/90" : "text-text-muted"
+                      }`}
+                    >
+                      {meta.faName}
+                    </span>
+                  )}
+                  <span
+                    dir="ltr"
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                      isActive
+                        ? "bg-white/20 text-white"
+                        : "bg-card text-text-muted border border-card-border"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+
+          {activeTask !== "all" && (() => {
+            const activeMeta = getCelpipSpeakingMeta(activeTask);
+            if (!activeMeta) return null;
+            return (
+              <div className="pt-2.5 border-t border-card-border flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2">
+                  <span dir="ltr" className={`px-2 py-0.5 rounded-lg border font-en font-bold text-[11px] ${activeMeta.badgeClass}`}>
+                    {activeMeta.shortLabel}: {activeMeta.officialName}
+                  </span>
+                  <span className="text-text-muted font-medium">{activeMeta.faName}</span>
+                </div>
+                <span dir="ltr" className="font-mono text-[11px] font-semibold text-text-muted bg-surface px-2.5 py-1 rounded-lg border border-card-border">
+                  ⏱ {activeMeta.timing}
+                </span>
+              </div>
+            );
+          })()}
+        </div>
+      ) : (
+        <ExamTaskBar
+          items={tasks}
+          activeId={activeTask}
+          basePath={basePath}
+          counts={taskCountsMap}
+          loading={loading}
+        />
+      )}
 
       {/* Search + Filter Bar */}
       <section className="space-y-4">
-        <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
           {/* Search Input with Integrated Icon and Clear Button */}
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative flex-1 min-w-[220px]">
             <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="جستجو در عنوان یا شماره سوال..."
-              className="w-full pr-9 pl-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-primary transition shadow-2xs"
+              placeholder="جستجو در عنوان، تسک یا شماره سوال..."
+              className="w-full h-10 pr-9 pl-8 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-primary transition shadow-2xs"
             />
             {query && (
               <button
@@ -330,7 +533,7 @@ function HubInner() {
           {/* Filter Controls Group */}
           <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
             {/* Difficulty Segmented Control */}
-            <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs border border-slate-200/60 dark:border-slate-700/60 shrink-0">
+            <div className="inline-flex items-center h-10 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 shrink-0 gap-0.5">
               {(
                 [
                   { key: "all", label: "همه سطوح" },
@@ -343,10 +546,10 @@ function HubInner() {
                   key={d.key}
                   type="button"
                   onClick={() => setDiffFilter(d.key)}
-                  className={`px-2.5 py-1 rounded-md text-xs transition cursor-pointer select-none ${
+                  className={`h-8 px-2.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap ${
                     diffFilter === d.key
                       ? "bg-primary text-white shadow-xs font-semibold"
-                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                   }`}
                 >
                   {d.label}
@@ -355,7 +558,7 @@ function HubInner() {
             </div>
 
             {/* Status Segmented Control */}
-            <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs border border-slate-200/60 dark:border-slate-700/60 shrink-0">
+            <div className="inline-flex items-center h-10 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 shrink-0 gap-0.5">
               {(
                 [
                   { key: "all", label: "همه" },
@@ -367,10 +570,10 @@ function HubInner() {
                   key={s.key}
                   type="button"
                   onClick={() => setStatusFilter(s.key)}
-                  className={`px-2.5 py-1 rounded-md text-xs transition cursor-pointer select-none ${
+                  className={`h-8 px-2.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap ${
                     statusFilter === s.key
                       ? "bg-primary text-white shadow-xs font-semibold"
-                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
                   }`}
                 >
                   {s.label}
@@ -440,7 +643,7 @@ function HubInner() {
             )}
           </div>
           <div className="flex items-center gap-2">
-            {list.length > 0 && (
+            {list.length > 0 && activeTask !== "all" && (
               <Link
                 href={
                   normExam === "celpip"
@@ -450,7 +653,7 @@ function HubInner() {
                 aria-label="Launch Practice"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary hover:opacity-90 text-white font-bold text-xs shadow-xs transition"
               >
-                <span>Launch Practice • مشاهده فهرست تمرین‌ها ({list.length} سوال)</span>
+                <span>مشاهده فهرست تمرین‌ها ({list.length} سوال)</span>
                 <span>←</span>
               </Link>
             )}
@@ -487,117 +690,126 @@ function HubInner() {
           <ul className="space-y-3">
             {visibleList.map((q) => {
               const isSolved = solvedSet.has(q.id);
-              const isHighFreq = q.is_prediction || q.frequency === "High" || q.frequency === "high";
+              const speakingMeta = isCelpipSpeaking ? getCelpipSpeakingMeta(q.task_code) : null;
+              const stats = statsMap[q.id];
+              const attemptsCount = stats ? stats.attempts_count : isSolved ? 1 : 0;
+              const bestScore = stats?.benchmark_level || stats?.best_score;
+              const questionHref =
+                normExam === "celpip"
+                  ? buildCelpipQuestionHref(skillParam as any, q.task_code || (activeTask === "all" ? "celpip_s1" : activeTask), q.id, practiceMode)
+                  : `${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`;
 
               return (
                 <li key={q.id}>
-                  <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 !p-4 flex flex-wrap items-center justify-between gap-3 hover:border-indigo-400 transition shadow-2xs">
+                  <div
+                    dir="rtl"
+                    className="ui-card dark:!bg-slate-900 dark:!border-slate-800 !p-4 sm:!p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-primary/50 transition shadow-2xs"
+                  >
+                    {/* Right/Primary Info Block: Task Badge + Number + LTR English Title */}
                     <Link
-                      href={
-                        normExam === "celpip"
-                          ? buildCelpipQuestionHref(skillParam as any, q.task_code || activeTask, q.id, practiceMode)
-                          : `${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`
-                      }
-                      className="ltr-box flex items-center gap-3 min-w-0 flex-1 group"
+                      href={questionHref}
+                      className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0 flex-1 group"
                     >
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-mono shrink-0">
-                        {q.question_number || "#"}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <span className="font-semibold text-sm sm:text-base text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate block">
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span
+                          dir="ltr"
+                          className="h-7 min-w-[36px] px-2 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs font-mono font-bold inline-flex items-center justify-center shrink-0"
+                        >
+                          {q.question_number || "#"}
+                        </span>
+
+                        {speakingMeta && (
+                          <span
+                            dir="ltr"
+                            className={`h-7 px-2.5 rounded-lg border text-[11px] font-en font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${speakingMeta.badgeClass}`}
+                            title={`${speakingMeta.officialName} (${speakingMeta.timing})`}
+                          >
+                            <span>{speakingMeta.shortLabel}</span>
+                            <span className="opacity-45">•</span>
+                            <span className="font-semibold">{speakingMeta.officialName}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      <div dir="ltr" className="min-w-0 flex-1 text-left space-y-0.5">
+                        <span className="font-en font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-primary transition truncate block">
                           {q.title}
                         </span>
-                        {q.content?.prompt_text && (
-                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-xl">
+                        {q.content?.prompt_text ? (
+                          <p className="font-en text-xs text-slate-500 dark:text-slate-400 truncate max-w-xl">
                             {q.content.prompt_text}
                           </p>
-                        )}
+                        ) : speakingMeta ? (
+                          <p className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                            ⏱ {speakingMeta.timing}
+                          </p>
+                        ) : null}
                       </div>
                     </Link>
 
-                    <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-                      {/* Solved Status Badge & Attempt Count */}
-                      {(() => {
-                        const stats = statsMap[q.id];
-                        const attemptsCount = stats ? stats.attempts_count : isSolved ? 1 : 0;
-                        const bestScore = stats?.benchmark_level || stats?.best_score;
-
-                        if (attemptsCount > 0) {
-                          return (
-                            <>
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs border border-emerald-200 dark:border-emerald-800">
-                                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                                <span>انجام شده ({attemptsCount} بار)</span>
+                    {/* Left/Metadata & Action Block */}
+                    <div className="flex items-center justify-between md:justify-end gap-2.5 shrink-0 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-card-border">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        {attemptsCount > 0 ? (
+                          <>
+                            <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-[11px] border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
+                              <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
+                              <span>انجام شده ({attemptsCount} بار)</span>
+                            </span>
+                            {bestScore && (
+                              <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-[11px] border border-indigo-200 dark:border-indigo-800 whitespace-nowrap">
+                                <span>بهترین:</span>
+                                <span dir="ltr" className="font-mono">{bestScore}</span>
                               </span>
-                              {bestScore && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold text-[11px] border border-indigo-200 dark:border-indigo-800">
-                                  <span>بهترین نمره:</span>
-                                  <span className="font-mono">{bestScore}</span>
-                                </span>
-                              )}
-                            </>
-                          );
-                        }
-
-                        return (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium text-xs">
-                            <Circle className="w-3 h-3 text-slate-400" />
+                            )}
+                          </>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium text-[11px] whitespace-nowrap">
+                            <Circle className="w-3 h-3 text-slate-400 shrink-0" />
                             <span>هنوز تمرین نشده</span>
                           </span>
-                        );
-                      })()}
+                        )}
 
-                      {/* Core P Prediction Badge (Strictly for PTE Core) */}
-                      {isPteExam && q.is_prediction && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-bold text-xs border border-orange-200 dark:border-orange-800">
-                          <Flame className="w-3 h-3 text-orange-500 fill-orange-500" />
-                          <span>Core P</span>
+                        {isPteExam && q.is_prediction && (
+                          <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-bold text-[11px] border border-orange-200 dark:border-orange-800 whitespace-nowrap">
+                            <Flame className="w-3 h-3 text-orange-500 fill-orange-500 shrink-0" />
+                            <span dir="ltr">Core P</span>
+                          </span>
+                        )}
+
+                        <span
+                          dir="ltr"
+                          className={`inline-flex items-center h-7 px-2.5 rounded-full text-[11px] font-en font-semibold border whitespace-nowrap ${
+                            DIFF_STYLE[q.difficulty] ?? DIFF_STYLE.Medium
+                          }`}
+                        >
+                          {q.difficulty || "Medium"}
                         </span>
-                      )}
+                      </div>
 
-                      {/* Difficulty Badge */}
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
-                          DIFF_STYLE[q.difficulty] ?? DIFF_STYLE.Medium
-                        }`}
-                      >
-                        {q.difficulty || "Medium"}
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Link
+                          href={questionHref}
+                          className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-xl font-bold text-xs shadow-xs transition whitespace-nowrap ${
+                            attemptsCount > 0
+                              ? "bg-slate-100 hover:bg-primary/10 text-slate-700 hover:text-primary dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                              : "bg-primary hover:opacity-90 text-white"
+                          }`}
+                        >
+                          <span>{attemptsCount > 0 ? "تمرین مجدد" : "شروع تمرین"}</span>
+                          <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                        </Link>
 
-                      {/* Explicit Practice Launcher Button */}
-                      {(() => {
-                        const stats = statsMap[q.id];
-                        const attemptsCount = stats ? stats.attempts_count : isSolved ? 1 : 0;
-
-                        return (
-                          <Link
-                            href={
-                              normExam === "celpip"
-                                ? buildCelpipQuestionHref(skillParam as any, q.task_code || activeTask, q.id, practiceMode)
-                                : `${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`
-                            }
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold text-xs shadow-xs transition ${
-                              attemptsCount > 0
-                                ? "bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
-                                : "bg-indigo-600 hover:bg-indigo-700 text-white"
-                            }`}
-                          >
-                            <span>{attemptsCount > 0 ? "تمرین مجدد" : "شروع تمرین"}</span>
-                            <ArrowLeft className="w-3 h-3" />
-                          </Link>
-                        );
-                      })()}
-
-                      {/* Delete Button */}
-                      <button
-                        type="button"
-                        disabled={deletingId === q.id}
-                        onClick={(e) => handleDelete(e, q.id, q.title)}
-                        title="حذف سوال (Delete)"
-                        className="p-1.5 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-                      >
-                        {deletingId === q.id ? "…" : "🗑"}
-                      </button>
+                        <button
+                          type="button"
+                          disabled={deletingId === q.id}
+                          onClick={(e) => handleDelete(e, q.id, q.title)}
+                          title="حذف سوال (Delete)"
+                          className="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50 shrink-0"
+                        >
+                          {deletingId === q.id ? "…" : "🗑"}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </li>

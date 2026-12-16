@@ -349,35 +349,36 @@ export default function TopNav() {
 
   return (
     <header
+      dir="rtl"
       data-exam={activeBrand.dataExam}
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
-      className="sticky top-0 z-40 bg-card/90 backdrop-blur-md text-text-main border-b border-card-border shadow-2xs select-none w-full transition-colors duration-200"
+      className="sticky top-0 z-40 bg-card/95 backdrop-blur-md text-text-main border-b border-card-border shadow-2xs select-none w-full transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-4">
         {/* ۱. راست: لوگو + انتخابگر آزمون */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 group focus:outline-none"
+            className="flex items-center gap-2 shrink-0 group focus:outline-none h-10"
             title="صفحه اصلی انتخاب آزمون"
           >
-            <div className="w-8 h-8 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-xs group-hover:scale-105 transition-transform font-en">
+            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-xs group-hover:scale-105 transition-transform font-en shrink-0">
               L
             </div>
-            <span className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en">
+            <span dir="ltr" className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en whitespace-nowrap">
               LinguaPrep
             </span>
           </Link>
 
           {!isRoot && (
             <div className="relative" ref={dropdownRef}>
-              <div className="flex items-center rounded-xl bg-surface border border-card-border p-0.5">
+              <div className="flex items-center h-10 rounded-xl bg-surface border border-card-border p-1 gap-1">
                 <button
                   type="button"
                   onClick={() => setExamDropdownOpen((prev) => !prev)}
                   aria-expanded={examDropdownOpen}
                   aria-haspopup="true"
-                  className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-primary text-white shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-bold bg-primary text-white shadow-2xs transition cursor-pointer whitespace-nowrap"
                   title={`آزمون فعال: ${activeBrand.name}`}
                 >
                   <span className="inline-flex items-center gap-1 shrink-0">
@@ -389,7 +390,7 @@ export default function TopNav() {
                       />
                     ))}
                   </span>
-                  <span className="font-en tracking-wide font-extrabold">
+                  <span dir="ltr" className="font-en tracking-wide font-extrabold">
                     {activeBrand.name}
                   </span>
                 </button>
@@ -397,12 +398,12 @@ export default function TopNav() {
                 <button
                   type="button"
                   onClick={() => setExamDropdownOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-text-muted hover:text-text-main transition cursor-pointer"
+                  className="inline-flex items-center gap-1 h-8 px-2 rounded-lg text-[11px] font-bold text-text-muted hover:text-text-main transition cursor-pointer whitespace-nowrap"
                   title="تغییر آزمون هدف"
                 >
                   <span className="hidden xl:inline">تغییر آزمون</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${
+                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
                       examDropdownOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -521,7 +522,7 @@ export default function TopNav() {
         {!isRoot && (
           <nav
             aria-label="Skill Navigation"
-            className="hidden md:flex items-center gap-1 bg-surface/80 p-1 rounded-2xl border border-card-border overflow-x-auto no-scrollbar max-w-full min-w-0"
+            className="hidden md:flex items-center gap-1 h-10 bg-surface/85 p-1 rounded-xl border border-card-border overflow-x-auto no-scrollbar max-w-full min-w-0"
           >
             {SKILL_KEYS.map((s) => {
               const href = `${examHubBase}/${s}`;
@@ -534,26 +535,24 @@ export default function TopNav() {
                 <Link
                   key={s}
                   href={href}
-                  className={`group px-3.5 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+                  className={`group h-8 px-3 rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
                     active
-                      ? "bg-primary text-white shadow-xs"
+                      ? "bg-primary text-white shadow-2xs"
                       : "text-text-main hover:bg-card/80"
                   }`}
                   title={`${meta.title} — ${meta.subFa}`}
                 >
-                  <span className="text-sm leading-none">{meta.icon}</span>
-                  <div className="flex flex-col text-start leading-tight">
-                    <span className="font-en font-black text-[13px] tracking-tight whitespace-nowrap">
-                      {meta.title}
-                    </span>
-                    <span
-                      className={`text-[10px] hidden xl:block ${
-                        active ? "text-white/85" : "text-text-muted"
-                      }`}
-                    >
-                      {meta.subFa}
-                    </span>
-                  </div>
+                  <span className="text-sm leading-none shrink-0">{meta.icon}</span>
+                  <span dir="ltr" className="font-en font-extrabold text-[13px] tracking-tight whitespace-nowrap">
+                    {meta.title}
+                  </span>
+                  <span
+                    className={`text-[10px] hidden xl:inline whitespace-nowrap ${
+                      active ? "text-white/85" : "text-text-muted"
+                    }`}
+                  >
+                    ({meta.subFa})
+                  </span>
                 </Link>
               );
             })}
@@ -561,17 +560,17 @@ export default function TopNav() {
         )}
 
         {/* ۳. چپ: تغییر حالت آزمون، پلنر، ادمین، پروفایل و دارک‌مود */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           {!isRoot && !hasUniversalModeBar && (
             <div
-              className="hidden xl:inline-flex items-center bg-surface p-0.5 rounded-xl border border-card-border text-xs shrink-0"
+              className="hidden xl:inline-flex items-center h-10 bg-surface p-1 rounded-xl border border-card-border text-xs shrink-0 gap-1"
               role="radiogroup"
               aria-label="حالت آزمون"
             >
               <button
                 type="button"
                 onClick={() => handleModeSwitch("simulator")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                className={`h-8 px-2.5 rounded-lg font-bold transition inline-flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   practiceMode === "simulator"
                     ? "bg-rose-600 text-white shadow-2xs"
                     : "text-text-muted hover:text-text-main"
@@ -584,7 +583,7 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => handleModeSwitch("practice")}
-                className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                className={`h-8 px-2.5 rounded-lg font-bold transition inline-flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                   practiceMode === "practice"
                     ? "bg-emerald-600 text-white shadow-2xs"
                     : "text-text-muted hover:text-text-main"
@@ -603,16 +602,16 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => setUserDropdownOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold transition shrink-0 border bg-surface hover:bg-surface/80 text-text-main border-card-border cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border bg-surface hover:bg-surface/80 text-text-main border-card-border cursor-pointer"
                 title={currentUser.email}
               >
-                <span className="w-6 h-6 rounded-full bg-primary text-[11px] text-white flex items-center justify-center font-black uppercase font-en">
+                <span className="w-6 h-6 rounded-full bg-primary text-[11px] text-white flex items-center justify-center font-black uppercase font-en shrink-0">
                   {currentUser.email.charAt(0)}
                 </span>
-                <span className="hidden sm:inline max-w-[110px] truncate font-en">
+                <span dir="ltr" className="hidden sm:inline max-w-[115px] truncate font-en">
                   {currentUser.name || currentUser.email.split("@")[0]}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-text-muted" />
+                <ChevronDown className="w-3.5 h-3.5 text-text-muted shrink-0" />
               </button>
 
               {userDropdownOpen && (
