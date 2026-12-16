@@ -7,6 +7,7 @@ interface StrictExamVideoPlayerProps {
   videoSrc: string;
   isSimulation: boolean;
   label?: string;
+  autoPlay?: boolean;
   onPlaybackComplete?: () => void;
   className?: string;
 }
@@ -22,6 +23,7 @@ export default function StrictExamVideoPlayer({
   videoSrc,
   isSimulation,
   label = "▶ پخش ویدیوی رسمی جلسه (Watch Once)",
+  autoPlay = false,
   onPlaybackComplete,
   className = "",
 }: StrictExamVideoPlayerProps) {
@@ -43,6 +45,25 @@ export default function StrictExamVideoPlayer({
         // ignore reset errors
       }
     }
+    if (autoPlay && isSimulation && vid) {
+      const timer = setTimeout(() => {
+        vid
+          .play()
+          .then(() => setStatus("playing"))
+          .catch(() => {
+            // Browser blocked autoplay; leave overlay Play button visible
+          });
+      }, 300);
+      return () => {
+        clearTimeout(timer);
+        try {
+          vid.pause();
+        } catch {
+          // ignore cleanup errors
+        }
+      };
+    }
+
     return () => {
       if (vid) {
         try {
@@ -52,7 +73,7 @@ export default function StrictExamVideoPlayer({
         }
       }
     };
-  }, [videoSrc, isSimulation]);
+  }, [videoSrc, isSimulation, autoPlay]);
 
   if (!isSimulation) {
     return (

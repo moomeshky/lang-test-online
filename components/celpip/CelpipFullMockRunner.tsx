@@ -33,6 +33,7 @@ import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
+import { formatReadingPassage } from "@/lib/formatReadingPassage";
 import {
   clearCelpipMockCheckpoint,
   estimateCelpipClb,
@@ -80,6 +81,7 @@ function formatClock(sec: number): string {
 export default function CelpipFullMockRunner({
   mock,
 }: CelpipFullMockRunnerProps) {
+  const router = useRouter();
   const { setPracticeMode, setExamMode } = usePlatform();
 
   // Full Mock Exams run STRICTLY in Official Exam Simulator mode (no Practice Mode)
@@ -104,6 +106,7 @@ export default function CelpipFullMockRunner({
     }
     if (mock.reading.length > 0) {
       arr.push({ kind: "skill_instructions", skill: "reading" });
+      arr.push({ kind: "practice_task", skill: "reading" });
       mock.reading.forEach((part, index) => arr.push({ kind: "reading", part, index }));
     }
     if (mock.writing.length > 0) {
@@ -147,6 +150,7 @@ export default function CelpipFullMockRunner({
 
   const [readingAnswers, setReadingAnswers] = useState<Record<string, Record<string, number>>>({});
   const [readingChecked, setReadingChecked] = useState<Record<string, boolean>>({});
+  const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
 
   const [writingTexts, setWritingTexts] = useState<Record<string, string>>({});
   const [writingSurveyChoice, setWritingSurveyChoice] = useState<"A" | "B">("A");
@@ -447,6 +451,39 @@ export default function CelpipFullMockRunner({
     setStepIdx(safeIdx);
   };
 
+  const handleSaveAndExit = () => {
+    stopActiveRecording();
+    if (stepIdx > 0 && currentStep.kind !== "intro" && currentStep.kind !== "report") {
+      const stepLabel =
+        currentStep.kind === "skill_instructions"
+          ? `${currentStep.skill.toUpperCase()} Instructions`
+          : currentStep.kind === "practice_task"
+          ? `${currentStep.skill.toUpperCase()} Practice Task`
+          : currentStep.kind === "listening"
+          ? `Listening Part ${currentStep.part.part_number}`
+          : currentStep.kind === "reading"
+          ? `Reading Part ${currentStep.part.part_number}`
+          : currentStep.kind === "writing"
+          ? `Writing Task ${currentStep.task.task_number}`
+          : currentStep.kind === "mic_check"
+          ? "Speaking Mic Check"
+          : `Speaking Task ${currentStep.task.task_number}`;
+
+      saveCelpipMockCheckpoint(mock.slug, {
+        slug: mock.slug,
+        stepIdx,
+        stepLabel,
+        stepTimerLeft,
+        listeningAnswers,
+        readingAnswers,
+        writingTexts,
+        writingSurveyChoice,
+        savedAt: new Date().toISOString(),
+      });
+    }
+    router.push("/practice/celpip/mocks");
+  };
+
   const handleStartFresh = () => {
     clearCelpipMockCheckpoint(mock.slug);
     setSavedCheckpoint(null);
@@ -616,13 +653,25 @@ export default function CelpipFullMockRunner({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Link
-              href="/practice/celpip/mocks"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-xs font-bold text-white border border-rose-700/80"
-            >
-              <ArrowRight className="w-3.5 h-3.5" />
-              <span>لیست ۲۸ ماک</span>
-            </Link>
+            {stepIdx > 0 && currentStep.kind !== "report" ? (
+              <button
+                type="button"
+                onClick={handleSaveAndExit}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-xs cursor-pointer transition"
+                title="ذخیره محل فعلی آزمون و خروج به لیست ماک‌ها (بدون ثبت نمره)"
+              >
+                <span>💾</span>
+                <span>ذخیره و خروج</span>
+              </button>
+            ) : (
+              <Link
+                href="/practice/celpip/mocks"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-xs font-bold text-white border border-rose-700/80"
+              >
+                <ArrowRight className="w-3.5 h-3.5" />
+                <span>لیست ۲۸ ماک</span>
+              </Link>
+            )}
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-en font-black text-sm text-white" dir="ltr">
@@ -983,6 +1032,7 @@ export default function CelpipFullMockRunner({
                 key="listening-practice-task"
                 textPrompt={CELPIP_LISTENING_PRACTICE_TASK.audioScript}
                 lang="en"
+                autoPlay
                 label="Play Practice Audio"
               />
             </div>
@@ -1260,6 +1310,7 @@ export default function CelpipFullMockRunner({
                   key={`${mock.slug}-${part.section}-vid`}
                   videoSrc={part.video_url}
                   isSimulation={isSimulation}
+                  autoPlay
                   onPlaybackComplete={() =>
                     setListeningSimSegDone((prev) => ({
                       ...prev,
@@ -1276,6 +1327,8 @@ export default function CelpipFullMockRunner({
                     <StrictExamAudioPlayer
                       key={`${mock.slug}-${part.section}-seg${activeSegIdx}-sim`}
                       audioSrc={activeAudioUrl}
+                      lang="en"
+                      autoPlay
                       label="🔊 پخش فایل صوتی رسمی (یک‌بار)"
                       onPlaybackComplete={() =>
                         setListeningSimSegDone((prev) => ({
@@ -1596,8 +1649,11 @@ export default function CelpipFullMockRunner({
         const isPartChecked = !isSimulation && Boolean(readingChecked[part.section]);
         const inlineCloze = part.inline_cloze_text || "";
         const clozeBlankSet = new Set<number>();
+        let minClozeBlank = Infinity;
         for (const m of inlineCloze.matchAll(/\[\[BLANK:(\d+)\]\]/g)) {
-          clozeBlankSet.add(parseInt(m[1], 10));
+          const bNum = parseInt(m[1], 10);
+          clozeBlankSet.add(bNum);
+          if (bNum < minClozeBlank) minClozeBlank = bNum;
         }
         const itemsByNum: Record<number, CelpipClozeItemRef> = {};
         part.items.forEach((it) => {
@@ -1607,11 +1663,70 @@ export default function CelpipFullMockRunner({
             correctIndex: it.correct_index,
           };
         });
-        const standaloneItems =
+        const sortedItems = [...part.items].sort((a, b) => a.number - b.number);
+        const beforeClozeItems =
           inlineCloze && clozeBlankSet.size > 0
-            ? part.items.filter((it) => !clozeBlankSet.has(it.number))
-            : part.items;
+            ? sortedItems.filter((it) => !clozeBlankSet.has(it.number) && it.number < minClozeBlank)
+            : sortedItems;
+        const afterClozeItems =
+          inlineCloze && clozeBlankSet.size > 0
+            ? sortedItems.filter((it) => !clozeBlankSet.has(it.number) && it.number > minClozeBlank)
+            : [];
         const isPart3 = part.part_number === 3;
+        const formattedPassage = formatReadingPassage(part.passage_text, part.part_number);
+
+        const renderStandaloneReadingCard = (item: (typeof part.items)[number]) => {
+          const selected = ansMap[item.id];
+          return (
+            <div
+              key={item.id}
+              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-2.5"
+            >
+              <div className="flex items-start justify-between gap-2" dir="ltr">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
+                  <span className="px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
+                    Q{item.number}
+                  </span>{" "}
+                  {item.prompt}
+                </h3>
+                {isPart3 && (
+                  <CelpipInlineDropdown
+                    compact
+                    value={selected}
+                    options={item.options}
+                    isRevealed={isPartChecked}
+                    correctIndex={item.correct_index}
+                    onChange={(optIdx) =>
+                      setReadingAnswers((prev) => ({
+                        ...prev,
+                        [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                      }))
+                    }
+                    placeholder="—"
+                  />
+                )}
+              </div>
+
+              {!isPart3 && (
+                <div dir="ltr">
+                  <CelpipInlineDropdown
+                    value={selected}
+                    options={item.options}
+                    isRevealed={isPartChecked}
+                    correctIndex={item.correct_index}
+                    onChange={(optIdx) =>
+                      setReadingAnswers((prev) => ({
+                        ...prev,
+                        [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                      }))
+                    }
+                    className="w-full"
+                  />
+                </div>
+              )}
+            </div>
+          );
+        };
 
         return (
           <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1628,35 +1743,46 @@ export default function CelpipFullMockRunner({
               </div>
 
               {part.image_url && (
-                <img
-                  src={part.image_url}
-                  alt={`Reading Part ${part.part_number} diagram`}
-                  className="w-full max-h-[420px] object-contain rounded-xl bg-slate-50 border border-slate-200"
-                />
+                <div className="w-full flex flex-col items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 p-2.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={part.image_url}
+                    alt={`Reading Part ${part.part_number} diagram`}
+                    onClick={() => setZoomImageUrl(part.image_url || null)}
+                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:opacity-95"
+                  />
+                  <span className="mt-2 text-[11px] text-slate-500 font-medium">
+                    🔍 برای بزرگ‌نمایی کامل روی تصویر کلیک کنید (Click diagram to enlarge)
+                  </span>
+                </div>
               )}
 
-              {part.passage_text && (
-                <div className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
-                  {part.passage_text}
+              {formattedPassage && !(part.part_number === 2 && part.image_url && formattedPassage.startsWith("Examine the informational diagram")) && (
+                <div className="text-sm text-slate-800 dark:text-slate-100 leading-7 whitespace-pre-line bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
+                  {formattedPassage}
                 </div>
               )}
 
               {!inlineCloze && part.secondary_passage && (
-                <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-amber-50/50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200/70 dark:border-amber-800/50" dir="ltr">
+                <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-amber-50/50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200/70 dark:border-amber-800/50 whitespace-pre-line" dir="ltr">
                   <div className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400 mb-1.5">
                     Response / Companion Text:
                   </div>
-                  {part.secondary_passage}
+                  {formatReadingPassage(part.secondary_passage, part.part_number)}
                 </div>
               )}
             </div>
 
-            {/* Right: Questions + Inline Drop-downs */}
+            {/* Right: Questions + Inline Drop-downs (Strictly ordered 1..N) */}
             <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4 overflow-y-auto max-h-[82vh]">
-              {inlineCloze && part.part_number === 2 && (
+              {beforeClozeItems.map(renderStandaloneReadingCard)}
+
+              {inlineCloze && (
                 <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2">
                   <div className="text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
-                    🔽 تکمیل ایمیل با منوهای کشویی داخل متن (Drop-down Menus):
+                    {part.part_number === 2
+                      ? "🔽 تکمیل ایمیل با منوهای کشویی داخل متن (Drop-down Menus):"
+                      : "🔽 تکمیل متن پاسخ / نظر با منوهای کشویی (Drop-down Menus):"}
                   </div>
                   <CelpipClozeText
                     text={inlineCloze}
@@ -1673,78 +1799,7 @@ export default function CelpipFullMockRunner({
                 </div>
               )}
 
-              {standaloneItems.map((item) => {
-                const selected = ansMap[item.id];
-                return (
-                  <div
-                    key={item.id}
-                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-2.5"
-                  >
-                    <div className="flex items-start justify-between gap-2" dir="ltr">
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
-                        <span className="px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
-                          Q{item.number}
-                        </span>
-                        {item.prompt}
-                      </h3>
-                      {isPart3 && (
-                        <CelpipInlineDropdown
-                          compact
-                          value={selected}
-                          options={item.options}
-                          isRevealed={isPartChecked}
-                          correctIndex={item.correct_index}
-                          onChange={(optIdx) =>
-                            setReadingAnswers((prev) => ({
-                              ...prev,
-                              [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                            }))
-                          }
-                          placeholder="A–E"
-                        />
-                      )}
-                    </div>
-
-                    {!isPart3 && (
-                      <div dir="ltr">
-                        <CelpipInlineDropdown
-                          value={selected}
-                          options={item.options}
-                          isRevealed={isPartChecked}
-                          correctIndex={item.correct_index}
-                          onChange={(optIdx) =>
-                            setReadingAnswers((prev) => ({
-                              ...prev,
-                              [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                            }))
-                          }
-                          className="w-full"
-                        />
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-
-              {inlineCloze && part.part_number !== 2 && (
-                <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2">
-                  <div className="text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
-                    🔽 تکمیل متن پاسخ / نظر با منوهای کشویی (Drop-down Menus):
-                  </div>
-                  <CelpipClozeText
-                    text={inlineCloze}
-                    itemsByNumber={itemsByNum}
-                    selectedAnswers={ansMap}
-                    isRevealed={isPartChecked}
-                    onSelect={(itemId, optIdx) =>
-                      setReadingAnswers((prev) => ({
-                        ...prev,
-                        [part.section]: { ...(prev[part.section] || {}), [itemId]: optIdx },
-                      }))
-                    }
-                  />
-                </div>
-              )}
+              {afterClozeItems.map(renderStandaloneReadingCard)}
 
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2" dir="rtl">
                 {!isSimulation && (
@@ -2366,6 +2421,21 @@ export default function CelpipFullMockRunner({
               })}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Full-Screen Diagram / Image Lightbox Modal */}
+      {zoomImageUrl && (
+        <div
+          onClick={() => setZoomImageUrl(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 cursor-zoom-out"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={zoomImageUrl}
+            alt="Enlarged reading diagram"
+            className="max-h-[92vh] max-w-[94vw] object-contain rounded-xl shadow-2xl border border-white/15 bg-white"
+          />
         </div>
       )}
     </div>

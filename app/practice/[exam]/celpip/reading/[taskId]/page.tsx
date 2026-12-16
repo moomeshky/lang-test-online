@@ -12,6 +12,7 @@ import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
+import { formatReadingPassage } from "@/lib/formatReadingPassage";
 
 const CELPIP_READING_METAS: Record<
     string,
@@ -446,7 +447,7 @@ function CelpipReadingContent() {
                                     src={currentQ?.content?.image_url || currentQ?.metadata?.image_url}
                                     alt={currentQ?.title || "Reading Diagram"}
                                     onClick={() => setZoomImageUrl(currentQ?.content?.image_url || currentQ?.metadata?.image_url || null)}
-                                    className="max-h-[420px] w-auto object-contain rounded-lg cursor-zoom-in transition hover:opacity-95"
+                                    className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:opacity-95"
                                 />
                                 <span className="mt-2 text-[11px] text-slate-400 font-medium">
                                     🔍 Click diagram to enlarge (بزرگ‌نمایی جدول/دیاگرام)
@@ -497,8 +498,8 @@ function CelpipReadingContent() {
                         )}
 
                         {currentQ?.content?.passage_text && (
-                            <div className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-sans bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-slate-200 dark:border-slate-700 whitespace-pre-line" dir="ltr">
-                                {currentQ.content.passage_text}
+                            <div className="text-sm text-slate-800 dark:text-slate-100 leading-7 font-sans bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-200 dark:border-slate-700 whitespace-pre-line" dir="ltr">
+                                {formatReadingPassage(currentQ.content.passage_text, parseInt(taskNum, 10) || 1)}
                             </div>
                         )}
 
@@ -582,7 +583,7 @@ function CelpipReadingContent() {
                                                 isRevealed={isItemRevealed}
                                                 correctIndex={item.correctIndex}
                                                 onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                placeholder="A–E"
+                                                placeholder="—"
                                             />
                                         )}
                                         {!isSimulation && !isSubmitted && (

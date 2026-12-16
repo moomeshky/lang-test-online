@@ -11,6 +11,7 @@ interface StrictExamAudioPlayerProps {
     voice?: AudioVoice;
     lang?: "en" | "fr";
     label?: string;
+    autoPlay?: boolean;
     onPlaybackComplete?: () => void;
     className?: string;
 }
@@ -21,6 +22,7 @@ export default function StrictExamAudioPlayer({
     voice,
     lang,
     label,
+    autoPlay = false,
     onPlaybackComplete,
     className = "",
 }: StrictExamAudioPlayerProps) {
@@ -62,8 +64,9 @@ export default function StrictExamAudioPlayer({
     const [duration, setDuration] = useState<number>(0);
     const [currentTime, setCurrentTime] = useState<number>(0);
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const autoStartedRef = useRef<boolean>(false);
 
-    const handleStartPlayback = async () => {
+    const handleStartPlayback = async (isAutoTrigger = false) => {
         if (status !== "ready") return; // Strictest rule: can only start once!
 
         try {
@@ -106,10 +109,25 @@ export default function StrictExamAudioPlayer({
             setStatus("playing");
         } catch (err) {
             console.error(err);
-            alert(copy.error);
+            // If browser autoplay policy blocked automatic start, silently fall back to the manual Play button
+            if (!isAutoTrigger) {
+                alert(copy.error);
+            }
             setStatus("ready");
         }
     };
+
+    // Official exam auto-play when enabled
+    useEffect(() => {
+        if (!autoPlay || autoStartedRef.current) return;
+        if (!audioSrc && !textPrompt) return;
+        autoStartedRef.current = true;
+        const timer = setTimeout(() => {
+            void handleStartPlayback(true);
+        }, 250);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [autoPlay, audioSrc, textPrompt]);
 
     // Prevent any seeking, pause or manipulation while playing
     useEffect(() => {
@@ -168,7 +186,7 @@ export default function StrictExamAudioPlayer({
                 {status === "ready" && (
                     <button
                         type="button"
-                        onClick={handleStartPlayback}
+                        onClick={() => void handleStartPlayback(false)}
                         className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-bold transition shadow-sm active:scale-[0.99] cursor-pointer"
                     >
                         <Volume2 className="w-4 h-4" />
