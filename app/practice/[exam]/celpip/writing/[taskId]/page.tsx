@@ -23,6 +23,7 @@ import {
     type ExamQuestion,
 } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
+import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 
 const CELPIP_WRITING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
@@ -312,7 +313,7 @@ function CelpipWritingContent() {
 
     // Runner View
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-5xl w-full mx-auto px-4 py-4">
+        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4">
             {/* Simulator vs Practice Mode Banner & Switcher */}
             <div
                 dir="rtl"
@@ -354,61 +355,100 @@ function CelpipWritingContent() {
                 />
             )}
 
-            <div dir="ltr" className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
-                {/* ستون چپ: صورت سوال و گزینه‌ها */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
-                    <div className="space-y-4">
-                        <div className="border-b border-slate-100 dark:border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
-                                    Writing Task {taskNum} of 2
-                                </span>
-                                <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                                    {currentQ?.task_title || taskMeta.title}
-                                </h2>
-                            </div>
-                            {!isSurvey && !isSimulation && emailTone && (
-                                <div dir="rtl" className="flex flex-wrap items-center gap-1.5">
-                                    <span
-                                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border ${
-                                            emailTone === "informal"
-                                                ? "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/40 dark:text-fuchsia-300 dark:border-fuchsia-800"
-                                                : "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800"
-                                        }`}
-                                    >
-                                        {emailTone === "informal"
-                                            ? "💬 ایمیل غیررسمی (Informal Email)"
-                                            : "🏛️ ایمیل رسمی (Formal Email)"}
-                                    </span>
-                                    {emailRecipient && (
-                                        <span className="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                                            مخاطب: {emailRecipient}
+            <ParagonExamFrame
+                title={`Writing Task ${taskNum}: ${currentQ?.task_title || taskMeta.title}`}
+                rightHeaderContent={
+                    <div className="flex items-center gap-3 text-[12px] text-[#53565a] font-en">
+                        <span>
+                            Target: <strong className="text-[#222222]">{minWords}–{maxWords} words</strong>
+                        </span>
+                        <span>
+                            Words: <strong className="text-[#000000] font-mono">{wordCount}</strong>
+                        </span>
+                    </div>
+                }
+                leftFooterContent={
+                    <span className="text-[11px] text-[#53565a] font-mono" dir="rtl">
+                        {quotaLoading ? "بررسی سهمیه…" : `سهمیه ارزیابی امروز: ${quota?.remaining ?? 0}/${quota?.limit ?? 5}`}
+                    </span>
+                }
+                rightFooterContent={
+                    <button
+                        type="button"
+                        disabled={isEvaluating || wordCount < 10}
+                        onClick={handleEvaluate}
+                        className={`flex items-center gap-2 px-4 py-1.5 font-bold transition text-xs cursor-pointer border ${
+                            isEvaluating || wordCount < 10
+                                ? "bg-[#d8dde3] border-[#c0c6cd] text-[#7a828c] cursor-not-allowed"
+                                : "bg-[#337ab7] hover:bg-[#286090] border-[#2e6da4] text-white"
+                        }`}
+                        dir="rtl"
+                    >
+                        {isEvaluating ? (
+                            <>
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                <span>در حال ارزیابی هوشمند…</span>
+                            </>
+                        ) : (
+                            <>
+                                <Sparkles className="w-3.5 h-3.5" />
+                                <span>ثبت و تصحیح هوشمند با AI</span>
+                            </>
+                        )}
+                    </button>
+                }
+            >
+                <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-12 min-h-[620px] lg:h-[650px]">
+                    {/* Left Column (33%): Official Paragon Prompt & Options */}
+                    <div className="lg:col-span-4 bg-[#f7f7f7] border-b lg:border-b-0 lg:border-r border-[#d9dee3] p-5 flex flex-col justify-between overflow-y-auto">
+                        <div className="space-y-4">
+                            <div className="border-b border-[#e0e4e8] pb-3 space-y-2">
+                                <ParagonInstructionHeader>
+                                    {isSurvey
+                                        ? "Read the following information."
+                                        : "Read the following information."}
+                                </ParagonInstructionHeader>
+                                {!isSurvey && !isSimulation && emailTone && (
+                                    <div dir="rtl" className="flex flex-wrap items-center gap-1.5">
+                                        <span
+                                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold border ${
+                                                emailTone === "informal"
+                                                    ? "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200"
+                                                    : "bg-sky-50 text-sky-700 border-sky-200"
+                                            }`}
+                                        >
+                                            {emailTone === "informal"
+                                                ? "💬 ایمیل غیررسمی (Informal)"
+                                                : "🏛️ ایمیل رسمی (Formal)"}
                                         </span>
-                                    )}
-                                </div>
-                            )}
-                        </div>
+                                        {emailRecipient && (
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">
+                                                مخاطب: {emailRecipient}
+                                            </span>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
 
-                        <div className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700" dir="ltr">
-                            <p className="font-semibold text-slate-900 dark:text-white mb-2">Instructions & Prompt:</p>
-                            <p className="whitespace-pre-line leading-relaxed">{topicText}</p>
+                            <div className="text-[13.5px] text-[#222222] leading-relaxed bg-white p-3.5 border border-[#d6dce2] font-en" dir="ltr">
+                                <p className="whitespace-pre-line leading-relaxed">{topicText}</p>
 
-                            {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
-                            {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
-                                <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700">
-                                    {!/:\s*$/.test(topicText.trim()) && (
-                                        <p className="font-semibold text-slate-900 dark:text-white mb-1.5 text-xs">
-                                            In about 150–200 words, write an email. Your email should do the following things:
-                                        </p>
-                                    )}
-                                    <ul className="list-disc pl-5 space-y-1 text-xs text-slate-700 dark:text-slate-300">
-                                        {emailBullets.map((b, idx) => (
-                                            <li key={idx}>{b}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
+                                {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
+                                {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
+                                    <div className="mt-3 pt-3 border-t border-[#e0e4e8]">
+                                        {!/:\s*$/.test(topicText.trim()) && (
+                                            <p className="font-semibold text-[#1d557e] mb-1.5 text-xs">
+                                                In about 150–200 words, write an email. Your email should do the following things:
+                                            </p>
+                                        )}
+                                        <ul className="list-disc pl-5 space-y-1 text-xs text-[#333333]">
+                                            {emailBullets.map((b, idx) => (
+                                                <li key={idx}>{b}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
 
                         {/* گزینه‌های نظرسنجی تسک ۲ (پویا بر اساس متن هر سوال) */}
                         {isSurvey && (
@@ -548,64 +588,42 @@ function CelpipWritingContent() {
                     </div>
                 </div>
 
-                {/* ستون راست: ویرایشگر متن و شابلون‌زنی اختصاصی سلپیپ */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-xs">
-                    <div className="flex-1 flex flex-col space-y-3">
-                        <GhostWritingEditor
-                            value={text}
-                            onChange={setText}
-                            exam="celpip"
-                            taskId={taskNum}
-                            taskTitle={currentQ?.task_title || taskMeta.title}
-                            question={currentQ}
-                            sampleAnswer={currentQ?.content?.sample_answer}
-                            minWords={minWords}
-                            maxWords={maxWords}
-                            isSimulation={isSimulation}
-                            timerSeconds={spec?.timerSeconds}
-                            timerPaused={isEvaluating || !!evaluationResult}
-                            timerResetKey={timerResetKey}
-                            placeholder="Type your response here..."
-                            onPasteBlock={() => alert("Pasting from external clipboard is disabled in official simulation mode.")}
-                        />
-                    </div>
-
-                    {evaluationError && (
-                        <div className="p-3 my-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2" dir="rtl">
-                            <AlertCircle className="w-4 h-4 shrink-0" />
-                            <span>{evaluationError}</span>
+                    {/* Right Column (67%): Official Paragon Writing Editor */}
+                    <div className="lg:col-span-8 bg-[#eef5f8] p-5 flex flex-col justify-between overflow-y-auto">
+                        <div className="flex-1 flex flex-col space-y-3">
+                            <ParagonInstructionHeader>
+                                {isSurvey
+                                    ? "Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words."
+                                    : "Write an email in about 150–200 words."}
+                            </ParagonInstructionHeader>
+                            <GhostWritingEditor
+                                value={text}
+                                onChange={setText}
+                                exam="celpip"
+                                taskId={taskNum}
+                                taskTitle={currentQ?.task_title || taskMeta.title}
+                                question={currentQ}
+                                sampleAnswer={currentQ?.content?.sample_answer}
+                                minWords={minWords}
+                                maxWords={maxWords}
+                                isSimulation={isSimulation}
+                                timerSeconds={spec?.timerSeconds}
+                                timerPaused={isEvaluating || !!evaluationResult}
+                                timerResetKey={timerResetKey}
+                                placeholder="Type your response here..."
+                                onPasteBlock={() => alert("Pasting from external clipboard is disabled in official simulation mode.")}
+                            />
                         </div>
-                    )}
 
-                    <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                        <span className="text-[11px] text-slate-400 font-mono">
-                            {quotaLoading ? "بررسی سهمیه…" : `سهمیه امروز: ${quota?.remaining ?? 0}/${quota?.limit ?? 5}`}
-                        </span>
-                        <button
-                            type="button"
-                            disabled={isEvaluating || wordCount < 10}
-                            onClick={handleEvaluate}
-                            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold transition text-xs cursor-pointer shadow-sm ${
-                                isEvaluating || wordCount < 10
-                                    ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
-                                    : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20"
-                            }`}
-                        >
-                            {isEvaluating ? (
-                                <>
-                                    <Loader2 className="w-4 h-4 animate-spin" />
-                                    <span>در حال ارزیابی هوشمند…</span>
-                                </>
-                            ) : (
-                                <>
-                                    <Sparkles className="w-4 h-4" />
-                                    <span>ثبت و تصحیح هوشمند با AI</span>
-                                </>
-                            )}
-                        </button>
+                        {evaluationError && (
+                            <div className="p-3 mt-3 rounded bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2" dir="rtl">
+                                <AlertCircle className="w-4 h-4 shrink-0" />
+                                <span>{evaluationError}</span>
+                            </div>
+                        )}
                     </div>
                 </div>
-            </div>
+            </ParagonExamFrame>
 
             {/* AI Evaluation Feedback Card */}
             {evaluationResult && (

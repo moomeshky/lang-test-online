@@ -24,6 +24,7 @@ import {
     type ExamQuestion,
 } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
+import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 
 const CELPIP_SPEAKING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
@@ -632,8 +633,20 @@ function CelpipSpeakingContent() {
     }
 
     // Runner View
+    const hasSceneVisual = !hasStructuredTask5 && Boolean(imageUrl || isUnusualItemTask || isSceneParkTask);
+    const totalPrepSec = currentQ?.prep_seconds ?? (taskNum === "5" ? 60 : 30);
+    const totalRecSec = currentQ?.duration_seconds ?? taskDef?.duration ?? 60;
+    const activePhasePct =
+        phase === "prep"
+            ? Math.min(100, Math.max(0, Math.round(((totalPrepSec - prepSeconds) / Math.max(1, totalPrepSec)) * 100)))
+            : phase === "recording"
+            ? Math.min(100, Math.max(0, Math.round(((totalRecSec - recordSeconds) / Math.max(1, totalRecSec)) * 100)))
+            : phase === "finished"
+            ? 100
+            : 0;
+
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-4xl w-full mx-auto px-4 py-4">
+        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4">
             {/* Simulator vs Practice Mode Banner & Switcher */}
             <div
                 dir="rtl"
@@ -675,155 +688,119 @@ function CelpipSpeakingContent() {
                 />
             )}
 
-            {/* نوار وضعیت زمان‌بندی سلپیپ */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-                <div>
-                    <span className="text-xs font-bold text-[var(--theme-primary)] uppercase tracking-wider">
-                        Speaking Task {taskNum} of 8
-                    </span>
-                    <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                        {currentQ?.task_title || taskMeta.title}
-                    </h2>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                    {/* کنترل‌های تمرین آزاد (توقف، ریست، رد کردن مرحله) — فقط در حالت تمرین آزاد */}
-                    {!isSimulation && (
-                        <div className="flex items-center gap-1.5">
-                            {(phase === "select" || phase === "prep" || phase === "recording") && (
-                                <button
-                                    type="button"
-                                    onClick={() => setIsTimerPaused((p) => !p)}
-                                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
-                                >
-                                    {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
-                                </button>
-                            )}
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    resetEvaluationState();
-                                    initTimersForQuestion(currentQ);
-                                }}
-                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
-                                title="ریست تایمر و شروع دوباره سوال"
-                            >
-                                ↺ ریست
-                            </button>
-                            {phase === "select" && (
+            <ParagonExamFrame
+                title={`Speaking Task ${taskNum}: ${currentQ?.task_title || taskMeta.title}`}
+                rightHeaderContent={
+                    <div className="flex flex-wrap items-center gap-2.5 text-[12px] font-en">
+                        {!isSimulation && (
+                            <div className="flex items-center gap-1.5" dir="rtl">
+                                {(phase === "select" || phase === "prep" || phase === "recording") && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsTimerPaused((p) => !p)}
+                                        className="px-2 py-1 bg-white/85 hover:bg-white border border-[#b5bec7] text-[#333333] font-bold text-[11px] transition cursor-pointer"
+                                    >
+                                        {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
+                                    </button>
+                                )}
                                 <button
                                     type="button"
                                     onClick={() => {
-                                        setSelectSeconds(0);
-                                        setPhase("prep");
+                                        resetEvaluationState();
+                                        initTimersForQuestion(currentQ);
                                     }}
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-xs transition cursor-pointer"
+                                    className="px-2 py-1 bg-white/85 hover:bg-white border border-[#b5bec7] text-[#333333] font-bold text-[11px] transition cursor-pointer"
+                                    title="ریست تایمر و شروع دوباره سوال"
                                 >
-                                    <span>تأیید گزینه و شروع آماده‌سازی ⬅</span>
+                                    ↺ ریست
                                 </button>
-                            )}
-                            {phase === "prep" && (
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setPrepSeconds(0);
-                                        playOfficialStartBeep();
-                                        setPhase("recording");
-                                    }}
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs shadow-xs transition hover:scale-105 active:scale-95 cursor-pointer touch-manipulation"
-                                    title="رد کردن زمان آماده‌سازی و شروع بلافاصله ضبط"
-                                >
-                                    <span>⚡ شروع فوری ضبط (Skip Prep)</span>
-                                </button>
-                            )}
-                        </div>
-                    )}
-
-                    {/* Task 5 Selection Timer Box */}
-                    {isTask5 && (
-                        <div
-                            className={`px-3.5 py-1.5 rounded-xl text-center border transition ${
-                                phase === "select"
-                                    ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200"
-                                    : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400"
-                            }`}
-                        >
-                            <div className="text-[10px] uppercase font-bold tracking-wider">Selection Time</div>
-                            <div className="text-base font-mono font-bold">{selectSeconds}s</div>
-                        </div>
-                    )}
-
-                    {/* باکس زمان آماده‌سازی */}
-                    <div
-                        className={`px-3.5 py-1.5 rounded-xl text-center border transition ${
-                            phase === "prep"
-                                ? "bg-blue-50 dark:bg-blue-950/60 border-blue-300 dark:border-blue-800 text-blue-900 dark:text-blue-200"
-                                : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400"
-                        }`}
-                    >
-                        <div className="text-[10px] uppercase font-bold tracking-wider">Preparation Time</div>
-                        <div className="text-base font-mono font-bold">{prepSeconds}s</div>
-                    </div>
-
-                    {/* باکس زمان ضبط صدا */}
-                    <div
-                        className={`px-3.5 py-1.5 rounded-xl text-center border transition ${
-                            phase === "recording"
-                                ? "bg-red-50 dark:bg-red-950/60 border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 animate-pulse"
-                                : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400"
-                        }`}
-                    >
-                        <div className="text-[10px] uppercase font-bold tracking-wider flex items-center justify-center gap-1">
-                            <span className={`w-2 h-2 rounded-full ${phase === "recording" ? "bg-red-600" : "bg-slate-400"}`} />
-                            Recording Time
-                        </div>
-                        <div className="text-base font-mono font-bold">{recordSeconds}s</div>
-                    </div>
-                </div>
-            </div>
-
-            {/* صورت سوال و دستورالعمل */}
-            <div className="flex-1 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between shadow-xs">
-                <div className="space-y-4">
-                    {/* Task 5 Official 2-Stage Visual Comparison Flow (Step 1: Choose 1 of 2 images -> Step 2: Chosen image vs 3rd Counter-Option image) */}
-                    {hasStructuredTask5 && (
-                        <div className="space-y-4" dir="ltr">
-                            {/* Stage Header Banner */}
-                            <div className="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/80 dark:bg-indigo-950/40 px-4 py-3 rounded-xl border border-indigo-200 dark:border-indigo-800">
-                                <div className="space-y-0.5">
-                                    <div className="text-xs font-extrabold text-indigo-900 dark:text-indigo-200">
-                                        {phase === "select"
-                                            ? "Step 1 of 2 — Selection Phase (60s • No Speaking)"
-                                            : `Step 2 of 2 — ${phase === "prep" ? "Preparation Phase (60s)" : phase === "recording" ? "Recording & Persuading (60s)" : "Completed"}: Compare Your Choice vs. 3rd Option`}
-                                    </div>
-                                    <div className="text-[11px] text-indigo-700 dark:text-indigo-300" dir="rtl">
-                                        {phase === "select"
-                                            ? "مرحله ۱: یکی از دو تصویر/گزینه زیر را انتخاب کنید (در این مرحله نیازی به صحبت کردن نیست)."
-                                            : `مرحله ۲: تصویر و مشخصات انتخاب شما (${compareOptions[selectedCompareIdx]?.name}) در کنار پیشنهاد سوم قرار گرفته است؛ با مقایسه این دو، طرف مقابل را متقاعد کنید.`}
-                                    </div>
-                                </div>
-                                {phase !== "select" && !isSimulation && (
+                                {phase === "select" && (
                                     <button
                                         type="button"
                                         onClick={() => {
-                                            setPhase("select");
-                                            setSelectSeconds(60);
+                                            setSelectSeconds(0);
+                                            setPhase("prep");
                                         }}
-                                        className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-700 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition cursor-pointer shrink-0"
-                                        dir="rtl"
+                                        className="px-2.5 py-1 bg-[#337ab7] hover:bg-[#286090] border border-[#2e6da4] text-white font-bold text-[11px] transition cursor-pointer"
                                     >
-                                        ← بازگشت به مرحله ۱ و تغییر انتخاب
+                                        تأیید و آماده‌سازی ⬅
+                                    </button>
+                                )}
+                                {phase === "prep" && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setPrepSeconds(0);
+                                            playOfficialStartBeep();
+                                            setPhase("recording");
+                                        }}
+                                        className="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-[11px] transition cursor-pointer"
+                                        title="رد کردن زمان آماده‌سازی و شروع بلافاصله ضبط"
+                                    >
+                                        ⚡ Skip Prep
                                     </button>
                                 )}
                             </div>
+                        )}
+                        {isTask5 && (
+                            <span className="text-[#53565a]">
+                                Selection:{" "}
+                                <strong className={`font-mono ${phase === "select" ? "text-[#1d557e]" : "text-[#7a828c]"}`}>
+                                    {selectSeconds}s
+                                </strong>
+                            </span>
+                        )}
+                        <span className="text-[#53565a]">
+                            Preparation:{" "}
+                            <strong className={`font-mono ${phase === "prep" ? "text-[#000000]" : "text-[#7a828c]"}`}>
+                                {prepSeconds}s
+                            </strong>
+                        </span>
+                        <span className="text-[#53565a]">
+                            Recording:{" "}
+                            <strong className={`font-mono ${phase === "recording" ? "text-[#cc0000] animate-pulse" : "text-[#7a828c]"}`}>
+                                {recordSeconds}s
+                            </strong>
+                        </span>
+                    </div>
+                }
+            >
+                <div className="p-5 sm:p-6 bg-white flex flex-col justify-between min-h-[540px] space-y-5">
+                    <div className="space-y-4">
+                        {/* Task 5 Official 2-Stage Visual Comparison Flow (Step 1: Choose 1 of 2 images -> Step 2: Chosen image vs 3rd Counter-Option image) */}
+                        {hasStructuredTask5 && (
+                            <div className="space-y-4" dir="ltr">
+                                {/* Stage Header Banner */}
+                                <div className="flex flex-wrap items-center justify-between gap-2 bg-[#eef5f8] px-4 py-2.5 border border-[#b8c7d4]">
+                                    <div className="space-y-0.5">
+                                        <ParagonInstructionHeader>
+                                            {phase === "select"
+                                                ? "Step 1 of 2 — Selection Phase (60s • No Speaking)"
+                                                : `Step 2 of 2 — ${phase === "prep" ? "Preparation Phase (60s)" : phase === "recording" ? "Recording & Persuading (60s)" : "Completed"}: Compare Your Choice vs. 3rd Option`}
+                                        </ParagonInstructionHeader>
+                                        <div className="text-[11px] text-[#3a556a]" dir="rtl">
+                                            {phase === "select"
+                                                ? "مرحله ۱: یکی از دو تصویر/گزینه زیر را انتخاب کنید (در این مرحله نیازی به صحبت کردن نیست)."
+                                                : `مرحله ۲: تصویر و مشخصات انتخاب شما (${compareOptions[selectedCompareIdx]?.name}) در کنار پیشنهاد سوم قرار گرفته است؛ با مقایسه این دو، طرف مقابل را متقاعد کنید.`}
+                                        </div>
+                                    </div>
+                                    {phase !== "select" && !isSimulation && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setPhase("select");
+                                                setSelectSeconds(60);
+                                            }}
+                                            className="px-3 py-1 bg-white border border-[#b5bec7] text-[11px] font-bold text-[#1d557e] hover:bg-[#f2f4f7] transition cursor-pointer shrink-0"
+                                            dir="rtl"
+                                        >
+                                            ← بازگشت به مرحله ۱ و تغییر انتخاب
+                                        </button>
+                                    )}
+                                </div>
 
-                            {/* Active Stage Prompt Instruction */}
-                            <div className="flex items-start gap-3 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm leading-relaxed">
-                                <HelpCircle className="w-5 h-5 text-[var(--theme-primary)] shrink-0 mt-0.5" />
-                                <div className="flex-1 text-left">
-                                    <p className="font-semibold text-slate-900 dark:text-white mb-1">
-                                        {phase === "select" ? "Step 1 Instructions:" : "Step 2 Persuasion Prompt:"}
-                                    </p>
+                                {/* Active Stage Prompt Instruction */}
+                                <div className="text-[#222222] bg-[#f7f7f7] p-4 border border-[#d6dce2] text-[14px] leading-relaxed font-en">
                                     <p className="whitespace-pre-line leading-relaxed">
                                         {phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)}
                                     </p>
@@ -838,7 +815,6 @@ function CelpipSpeakingContent() {
                                         </div>
                                     )}
                                 </div>
-                            </div>
 
                             {phase === "select" ? (
                                 /* STAGE 1: 2 Options Side-by-Side (Image 1 vs Image 2) */
@@ -1001,72 +977,15 @@ function CelpipSpeakingContent() {
                         </div>
                     )}
 
-                    {/* Scene Illustration if image URL exists, Task 3/4 Park Scene, or Task 8 Unusual Item */}
-                    {!hasStructuredTask5 && (imageUrl ? (
-                        <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 sm:p-4 shadow-xs space-y-2">
-                            <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
-                                <span className="flex items-center gap-1.5 text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">
-                                    <ImageIcon className="w-4 h-4" />
-                                    <span>Official Exam Scene / Illustration</span>
-                                </span>
-                                <span className="text-[11px] text-slate-500 font-normal" dir="rtl">
-                                    تصویر صحنه آزمون جهت مشاهده، توصیف جزئیات یا پیش‌بینی
-                                </span>
-                            </div>
-                            <div className="relative w-full max-h-[420px] overflow-hidden rounded-xl bg-white dark:bg-slate-900 flex items-center justify-center border border-slate-200/60 dark:border-slate-700/60 p-2">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
-                                    src={imageUrl}
-                                    alt={currentQ?.title || "Speaking Scene Illustration"}
-                                    onClick={() => setZoomImageUrl(imageUrl)}
-                                    className="max-h-[400px] w-auto max-w-full object-contain mx-auto rounded-lg shadow-xs cursor-zoom-in"
-                                    loading="eager"
-                                />
-                            </div>
-                        </div>
-                    ) : isUnusualItemTask ? (
-                        <div className="rounded-2xl overflow-hidden border-2 border-indigo-200 dark:border-indigo-800 bg-slate-900 p-3 sm:p-4 shadow-xs space-y-3">
-                            <div className="flex items-center justify-between text-xs font-bold text-slate-200">
-                                <span className="flex items-center gap-1.5 text-sky-400">
-                                    <ImageIcon className="w-4 h-4" />
-                                    <span>Official Task 8 Illustration — Unusual Situation / Object</span>
-                                </span>
-                                <span dir="rtl" className="text-sky-300 text-[11px] font-normal">
-                                    ویژگی‌های غیرمعمول این شیء را با دقت برای فردی که تصویر را نمی‌بیند توصیف کنید
-                                </span>
-                            </div>
-                            <div className="w-full max-h-[340px] overflow-hidden rounded-xl bg-slate-950 border border-slate-800 shadow-inner flex items-center justify-center p-2">
-                                <UnusualCatTableSvg />
-                            </div>
-                        </div>
-                    ) : isSceneParkTask ? (
-                        <div className="rounded-2xl overflow-hidden border-2 border-sky-200 dark:border-sky-800 bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 dark:from-slate-800 dark:via-slate-800 dark:to-emerald-950/50 p-3 sm:p-4 shadow-xs space-y-3">
-                            <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200">
-                                <span className="flex items-center gap-1.5 text-sky-700 dark:text-sky-300">
-                                    <ImageIcon className="w-4 h-4" />
-                                    <span>Official Scene Illustration — Riverside Community Park</span>
-                                </span>
-                                <span dir="rtl" className="text-sky-700 dark:text-sky-300 text-[11px] font-normal">
-                                    جزئیات صحنه را با عبارات مکانی توصیف کنید یا وقایع بعدی را پیش‌بینی نمایید
-                                </span>
-                            </div>
-                            <div className="w-full max-h-[340px] overflow-hidden rounded-xl bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-200 border border-white/60 shadow-inner flex items-center justify-center p-2">
-                                <SceneParkSvg />
-                            </div>
-                        </div>
-                    ) : null)}
-
+                    {/* Non-Task-5 Official Paragon Prompt Bar */}
                     {!hasStructuredTask5 && (
-                    <div className="flex items-start gap-3 text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-sm leading-relaxed" dir="ltr">
-                        <HelpCircle className="w-5 h-5 text-[var(--theme-primary)] shrink-0 mt-0.5" />
-                        <div className="flex-1 text-left">
-                            <p className="font-semibold text-slate-900 dark:text-white mb-1">Task Prompt:</p>
-                            <p className="whitespace-pre-line leading-relaxed">
-                                {promptText}
-                            </p>
+                        <div className="border-b border-[#d9dee3] pb-4 space-y-2.5" dir="ltr">
+                            <ParagonInstructionHeader>
+                                <span className="whitespace-pre-line font-bold">{promptText}</span>
+                            </ParagonInstructionHeader>
                             {/* در آزمون رسمی سلپیپ، صورت سوال گفتاری فقط روی صفحه خوانده می‌شود و پخش صوتی ندارد؛ در حالت تمرین آزاد فعال است */}
                             {!isSimulation && (
-                                <div className="mt-3 flex justify-start">
+                                <div className="pl-7 flex justify-start">
                                     <NaturalAudioPlayer
                                         key={currentQ?.id || currentIndex}
                                         text={promptText}
@@ -1076,8 +995,162 @@ function CelpipSpeakingContent() {
                                 </div>
                             )}
                         </div>
-                    </div>
                     )}
+
+                    {/* Official Paragon Speaking Main Area: 58/42 Split for Visual Tasks (3, 4, 8) or Centered Card for Text Tasks */}
+                    <div
+                        dir="ltr"
+                        className={
+                            hasSceneVisual
+                                ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-1"
+                                : "flex flex-col items-center justify-center pt-2"
+                        }
+                    >
+                        {hasSceneVisual && (
+                            <div className="lg:col-span-7 bg-[#f7f7f7] border border-[#cccccc] p-3 space-y-2">
+                                {imageUrl ? (
+                                    <div className="relative w-full max-h-[420px] overflow-hidden bg-white flex items-center justify-center border border-[#d6dce2] p-2">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={imageUrl}
+                                            alt={currentQ?.title || "Speaking Scene Illustration"}
+                                            onClick={() => setZoomImageUrl(imageUrl)}
+                                            className="max-h-[400px] w-auto max-w-full object-contain mx-auto cursor-zoom-in"
+                                            loading="eager"
+                                        />
+                                    </div>
+                                ) : isUnusualItemTask ? (
+                                    <div className="w-full max-h-[360px] overflow-hidden bg-slate-950 border border-[#cccccc] flex items-center justify-center p-2">
+                                        <UnusualCatTableSvg />
+                                    </div>
+                                ) : isSceneParkTask ? (
+                                    <div className="w-full max-h-[360px] overflow-hidden bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-200 border border-[#cccccc] flex items-center justify-center p-2">
+                                        <SceneParkSvg />
+                                    </div>
+                                ) : null}
+                                {imageUrl && (
+                                    <div className="text-[11px] text-[#666666] text-center" dir="rtl">
+                                        🔍 برای بزرگ‌نمایی تصویر روی آن کلیک کنید
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        {/* Official Paragon Preparation / Recording Status Card + Live Audio Recorder */}
+                        {phase === "select" ? (
+                            <div className="w-full pt-3 text-center text-xs text-[#53565a]" dir="rtl">
+                                در مرحله انتخاب گزینه، نیازی به ضبط صدا نیست. پس از کلیک روی گزینه مورد نظر و زدن دکمه «تأیید انتخاب»، وارد مرحله آماده‌سازی و مقایسه با گزینه سوم خواهید شد.
+                            </div>
+                        ) : (
+                            <div className={hasSceneVisual ? "lg:col-span-5 flex flex-col items-center space-y-4" : "w-full max-w-[440px] flex flex-col items-center space-y-4"}>
+                                {/* Official Paragon #dcdfe5 Status Card */}
+                                <div className="w-full bg-[#dcdfe5] border border-[#c6cbd1] rounded-md p-4 flex items-center gap-3.5 shadow-2xs" dir="ltr">
+                                    <div className="w-14 h-14 rounded bg-[#f2f3f5] border border-[#c6cbd1] flex items-center justify-center shrink-0">
+                                        <Mic
+                                            className={`w-7 h-7 ${
+                                                phase === "recording"
+                                                    ? "text-[#cc0000] animate-pulse"
+                                                    : phase === "prep"
+                                                    ? "text-[#1d557e]"
+                                                    : "text-[#53565a]"
+                                            }`}
+                                        />
+                                    </div>
+                                    <div className="flex-1 min-w-0 space-y-1.5">
+                                        <div className="flex items-center justify-between text-[13px] font-bold font-en">
+                                            <span className={phase === "recording" ? "text-[#cc0000]" : "text-[#222222]"}>
+                                                {phase === "prep"
+                                                    ? "Preparation Time"
+                                                    : phase === "recording"
+                                                    ? "Recording..."
+                                                    : "Recording Complete"}
+                                            </span>
+                                            <span className="font-mono text-[13px] text-[#000000]">
+                                                {phase === "prep"
+                                                    ? `${prepSeconds}s`
+                                                    : phase === "recording"
+                                                    ? `${recordSeconds}s`
+                                                    : "Done"}
+                                            </span>
+                                        </div>
+                                        <div className="w-full h-2.5 bg-[#f2f3f5] border border-[#b8c0c8] overflow-hidden">
+                                            <div
+                                                className={`h-full transition-all duration-300 ${
+                                                    phase === "recording" ? "bg-[#cc0000]" : "bg-[#00b7e6]"
+                                                }`}
+                                                style={{ width: `${activePhasePct}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ExamAudioRecorder
+                                    key={currentQ?.id || currentIndex}
+                                    exam="celpip"
+                                    isRecordingExternal={phase === "recording"}
+                                    autoStopSeconds={totalRecSec}
+                                    allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
+                                    onRecordingComplete={(blob, url) => {
+                                        setRecordedBlob(blob);
+                                        setRecordedUrl(url);
+                                        setPhase("finished");
+                                    }}
+                                />
+
+                                <p className="text-xs text-[#53565a] font-medium text-center">
+                                    {phase === "prep" && "Prepare your response silently..."}
+                                    {phase === "recording" && "Microphone is recording... Speak clearly into your mic."}
+                                    {phase === "finished" && !recordedBlob && "Response completed. Ready to submit."}
+                                    {recordedBlob && "صدا با موفقیت ضبط شد. اکنون می‌توانید ارزیابی هوشمند را آغاز کنید."}
+                                </p>
+
+                                {/* Evaluation Trigger Button & Quota Visibility */}
+                                {(recordedBlob || phase === "finished") && !evaluationResult && (
+                                    <div className="flex flex-col items-center gap-2 pt-1">
+                                        <AIQuotaBadge
+                                            quota={quota}
+                                            isLoading={quotaLoading}
+                                            onClick={() => setShowQuotaModal(true)}
+                                        />
+                                        <button
+                                            type="button"
+                                            disabled={isEvaluating || !recordedBlob || isExceeded}
+                                            onClick={() => {
+                                                if (isExceeded) {
+                                                    setShowQuotaModal(true);
+                                                    return;
+                                                }
+                                                handleEvaluate();
+                                            }}
+                                            className={`inline-flex items-center gap-2 px-5 py-2 font-bold text-xs shadow-sm transition cursor-pointer disabled:opacity-50 border ${
+                                                isExceeded
+                                                    ? "bg-[#d8dde3] border-[#c0c6cd] text-[#7a828c] cursor-not-allowed"
+                                                    : "bg-[#337ab7] hover:bg-[#286090] border-[#2e6da4] text-white"
+                                            }`}
+                                            dir="rtl"
+                                        >
+                                            {isEvaluating ? (
+                                                <>
+                                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                                    <span>در حال تبدیل گفتار و تحلیل هوش مصنوعی…</span>
+                                                </>
+                                            ) : isExceeded ? (
+                                                <span>🚫 پایان سهمیه ارزیابی امروز</span>
+                                            ) : (
+                                                <>
+                                                    <Sparkles className="w-4 h-4 text-amber-300" />
+                                                    <span>ارزیابی پاسخ (Whisper STT + AI Scoring)</span>
+                                                </>
+                                            )}
+                                        </button>
+                                        {evaluationError && (
+                                            <p className="text-xs text-rose-600 font-medium">{evaluationError}</p>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
 
                     {/* بخش راهنمای تمرین آزاد، شابلون‌های CLB 9+، لغات و نمونه پاسخ (فقط در حالت تمرین آزاد) */}
                     {!isSimulation && (
@@ -1160,84 +1233,9 @@ function CelpipSpeakingContent() {
                             )}
                         </div>
                     )}
-                </div>
-
-                {/* Enregistreur audio en direct avec analyseur d'ondes */}
-                {phase === "select" ? (
-                    <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400" dir="rtl">
-                        در مرحله انتخاب گزینه، نیازی به ضبط صدا نیست. پس از کلیک روی گزینه مورد نظر و زدن دکمه «تأیید انتخاب»، وارد مرحله آماده‌سازی و مقایسه با گزینه سوم خواهید شد.
                     </div>
-                ) : (
-                <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col items-center justify-center">
-                    <ExamAudioRecorder
-                        key={currentQ?.id || currentIndex}
-                        exam="celpip"
-                        isRecordingExternal={phase === "recording"}
-                        autoStopSeconds={currentQ?.duration_seconds ?? taskDef?.duration ?? 60}
-                        allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
-                        onRecordingComplete={(blob, url) => {
-                            setRecordedBlob(blob);
-                            setRecordedUrl(url);
-                            setPhase("finished");
-                        }}
-                    />
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 font-medium">
-                        {phase === "prep" && "Read the prompt and prepare your response..."}
-                        {phase === "recording" && "Microphone is recording... Speak clearly into your mic."}
-                        {phase === "finished" && !recordedBlob && "Response completed. Ready to submit."}
-                        {recordedBlob && "صدا با موفقیت ضبط شد. اکنون می‌توانید ارزیابی هوشمند را آغاز کنید."}
-                    </p>
-
-                    {/* Evaluation Trigger Button & Quota Visibility */}
-                    {(recordedBlob || phase === "finished") && !evaluationResult && (
-                        <div className="mt-4 flex flex-col items-center gap-2">
-                            <AIQuotaBadge
-                                quota={quota}
-                                isLoading={quotaLoading}
-                                onClick={() => setShowQuotaModal(true)}
-                            />
-                            <button
-                                type="button"
-                                disabled={isEvaluating || !recordedBlob || isExceeded}
-                                onClick={() => {
-                                    if (isExceeded) {
-                                        setShowQuotaModal(true);
-                                        return;
-                                    }
-                                    handleEvaluate();
-                                }}
-                                className={`inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md transition cursor-pointer disabled:opacity-50 ${
-                                    isExceeded
-                                        ? "bg-slate-400 dark:bg-slate-700 text-white cursor-not-allowed"
-                                        : "bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white hover:shadow-lg"
-                                }`}
-                            >
-                                {isEvaluating ? (
-                                    <>
-                                        <Loader2 className="w-4 h-4 animate-spin" />
-                                        <span>در حال تبدیل گفتار با Whisper و تحلیل هوش مصنوعی…</span>
-                                    </>
-                                ) : isExceeded ? (
-                                    <>
-                                        <span>🚫 پایان سهمیه ارزیابی امروز</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <Sparkles className="w-4 h-4 text-amber-300" />
-                                        <span>ارزیابی پاسخ (Whisper STT + AI Scoring)</span>
-                                    </>
-                                )}
-                            </button>
-                            {evaluationError && (
-                                <p className="text-xs text-rose-600 dark:text-rose-400 font-medium">
-                                    {evaluationError}
-                                </p>
-                            )}
-                        </div>
-                    )}
                 </div>
-                )}
-            </div>
+            </ParagonExamFrame>
 
             {/* Speaking Feedback Card Modal/Section */}
             {(evaluationResult || transcriptionResult) && transcriptionResult && (

@@ -1381,7 +1381,7 @@ export default function CelpipFullMockRunner({
                 return (
                   <div
                     key={item.id}
-                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-3"
+                    className="p-3.5 rounded-[2px] border border-[#b8c7d4] bg-white space-y-2.5"
                   >
                     {part.audio_only_questions && item.question_audio_url ? (
                       <div className="space-y-2" dir="ltr">
@@ -1412,7 +1412,10 @@ export default function CelpipFullMockRunner({
                           <StrictExamAudioPlayer
                             key={`${mock.slug}-${part.section}-${item.id}-simq`}
                             audioSrc={item.question_audio_url}
-                            label={`🔊 پخش سوال ${idx + 1} (یک‌بار)`}
+                            lang="en"
+                            paragon
+                            autoPlay={!ENABLE_ADMIN_QA_NAV}
+                            label={`Play Question ${idx + 1}`}
                           />
                         ) : (
                           <audio
@@ -1438,6 +1441,7 @@ export default function CelpipFullMockRunner({
                           partStr === "_____" ? (
                             <CelpipInlineDropdown
                               key={pIdx}
+                              paragon
                               value={selected}
                               options={item.options}
                               isRevealed={isPartChecked}
@@ -1468,6 +1472,7 @@ export default function CelpipFullMockRunner({
                       !hasInlineBlank && (
                         <div dir="ltr">
                           <CelpipInlineDropdown
+                            paragon
                             value={selected}
                             options={item.options}
                             isRevealed={isPartChecked}

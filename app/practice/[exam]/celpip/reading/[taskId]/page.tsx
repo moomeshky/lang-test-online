@@ -12,6 +12,7 @@ import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
+import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 import { formatReadingPassage } from "@/lib/formatReadingPassage";
 
 const CELPIP_READING_METAS: Record<
@@ -338,7 +339,7 @@ function CelpipReadingContent() {
     }
 
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-6xl w-full mx-auto px-4 py-4">
+        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4">
             {/* Simulator vs Practice Mode Banner & Switcher */}
             <div
                 dir="rtl"
@@ -379,79 +380,95 @@ function CelpipReadingContent() {
                 />
             )}
 
-            {/* Top Official Part Status & Countdown Bar */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-                <div>
-                    <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                        CELPIP Reading • {taskMeta.title}
-                    </span>
-                    <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                        {currentQ?.title || taskMeta.faTitle}
-                    </h2>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                    {!isSimulation && !isSubmitted && (
-                        <>
-                            <button
-                                type="button"
-                                onClick={() => setIsTimerPaused((p) => !p)}
-                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
+            <ParagonExamFrame
+                title={`Reading ${taskMeta.title}${currentQ?.title ? ` — ${currentQ.title}` : ""}`}
+                rightHeaderContent={
+                    <>
+                        {!isSimulation && !isSubmitted && (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsTimerPaused((p) => !p)}
+                                    className="px-2.5 py-1 bg-white/80 hover:bg-white border border-[#b5bec7] text-[#333333] font-bold text-[11px] transition cursor-pointer"
+                                    dir="rtl"
+                                >
+                                    {isTimerPaused ? "▶ ادامه" : "⏸ مکث"}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => resetQuestionState(currentQ)}
+                                    className="px-2.5 py-1 bg-white/80 hover:bg-white border border-[#b5bec7] text-[#333333] font-bold text-[11px] transition cursor-pointer"
+                                    dir="rtl"
+                                >
+                                    ↺ ریست
+                                </button>
+                            </>
+                        )}
+                        <span className="text-[12px] text-[#53565a] font-en">
+                            Answered: <strong className="text-[#222222]">{answeredCount}/{mcqItems.length}</strong>
+                        </span>
+                        <span className="text-[13px] text-[#53565a] font-en flex items-center gap-1">
+                            <Clock className="w-3.5 h-3.5 text-[#4e79a7]" />
+                            Time remaining:{" "}
+                            <strong
+                                className={`font-mono ${
+                                    timeLeft <= 60 && !isSubmitted ? "text-[#cc0000] animate-pulse" : "text-[#000000]"
+                                }`}
                             >
-                                {isTimerPaused ? "▶ ادامه تایمر" : "⏸ توقف تایمر"}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => resetQuestionState(currentQ)}
-                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
-                            >
-                                ↺ ریست
-                            </button>
-                        </>
-                    )}
-
-                    <div className="px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
-                        پاسخ داده شده: {answeredCount} از {mcqItems.length}
-                    </div>
-
-                    <div
-                        className={`px-3.5 py-1.5 rounded-xl border flex items-center gap-2 font-mono font-bold text-sm ${
-                            timeLeft <= 60 && !isSubmitted
-                                ? "bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 animate-pulse"
-                                : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200"
-                        }`}
+                                {formatTimer(timeLeft)}
+                            </strong>
+                        </span>
+                    </>
+                }
+                leftFooterContent={
+                    <button
+                        type="button"
+                        onClick={handleBackToList}
+                        className="px-3.5 py-1.5 bg-white hover:bg-[#f2f4f7] border border-[#b5bec7] text-[12px] font-bold text-[#333333] transition cursor-pointer"
+                        dir="rtl"
                     >
-                        <Clock className="w-4 h-4" />
-                        <span>Time Remaining: {formatTimer(timeLeft)}</span>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                dir="ltr"
-                className={`flex-1 grid grid-cols-1 lg:grid-cols-2 min-h-[75dvh] ${
-                    isSimulation
-                        ? "border border-[#cccccc] bg-white gap-0"
-                        : "gap-4"
-                }`}
+                        ← فهرست سوالات
+                    </button>
+                }
+                rightFooterContent={
+                    <button
+                        type="button"
+                        disabled={answeredCount === 0 || isSubmitted}
+                        onClick={handleSubmitPart}
+                        className={`px-4 py-1.5 text-[12px] font-bold transition cursor-pointer border ${
+                            answeredCount === 0 || isSubmitted
+                                ? "bg-[#d8dde3] border-[#c0c6cd] text-[#7a828c] cursor-not-allowed"
+                                : "bg-[#337ab7] hover:bg-[#286090] border-[#2e6da4] text-white"
+                        }`}
+                        dir="rtl"
+                    >
+                        {isSubmitted
+                            ? "پاسخ‌های این بخش ثبت شد"
+                            : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
+                    </button>
+                }
             >
-                {/* Left Column: Passage & Informational Diagram Table */}
                 <div
-                    className={`p-5 flex flex-col justify-between overflow-y-auto max-h-[82vh] ${
-                        isSimulation
-                            ? "bg-[#f7f7f7] border-b lg:border-b-0 lg:border-r border-[#d9dee3]"
-                            : "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs"
-                    }`}
+                    dir="ltr"
+                    className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]"
                 >
-                    <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
-                            <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
-                                Reading Passage / Reference Material
-                            </span>
-                            <span className="text-xs text-slate-500 font-mono">
-                                Set #{currentIndex + 1} of {questions.length}
-                            </span>
-                        </div>
+                    {/* Left Column: Passage & Informational Diagram Table */}
+                    <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#f7f7f7] border-b lg:border-b-0 lg:border-r border-[#d9dee3]">
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between border-b border-[#e0e4e8] pb-2.5" dir="ltr">
+                                <ParagonInstructionHeader>
+                                    {taskNum === "1"
+                                        ? "Read the following message."
+                                        : taskNum === "2"
+                                        ? "Read the following diagram and information."
+                                        : taskNum === "3"
+                                        ? "Read the following passage."
+                                        : "Read the following article."}
+                                </ParagonInstructionHeader>
+                                <span className="text-[11px] text-[#666666] font-mono shrink-0 ml-2">
+                                    #{currentIndex + 1}/{questions.length}
+                                </span>
+                            </div>
 
                         {(currentQ?.content?.image_url || currentQ?.metadata?.image_url) && (
                             <div className="w-full flex flex-col items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950/60 p-3 shadow-xs">
@@ -511,7 +528,7 @@ function CelpipReadingContent() {
                         )}
 
                         {currentQ?.content?.passage_text && (
-                            <div className="text-sm text-slate-800 dark:text-slate-100 leading-7 font-sans bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-200 dark:border-slate-700 whitespace-pre-line" dir="ltr">
+                            <div className="text-[14px] text-[#222222] leading-[1.7] font-en bg-white p-4 border border-[#d6dce2] whitespace-pre-line" dir="ltr">
                                 {formatReadingPassage(currentQ.content.passage_text, parseInt(taskNum, 10) || 1)}
                             </div>
                         )}
@@ -525,14 +542,11 @@ function CelpipReadingContent() {
                 </div>
 
                 {/* Right Column: Multi-Question List & Options */}
-                <div
-                    className={`p-5 flex flex-col justify-between overflow-y-auto max-h-[82vh] ${
-                        isSimulation
-                            ? "bg-[#eef5f8]"
-                            : "bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs"
-                    }`}
-                >
-                    <div className="space-y-6">
+                <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#eef5f8]">
+                    <div className="space-y-4">
+                        <ParagonInstructionHeader className="border-b border-[#d5e0e8] pb-2.5">
+                            Using the drop-down menu, choose the best option according to the information given.
+                        </ParagonInstructionHeader>
                         {isSubmitted && (
                             <div
                                 dir="rtl"
@@ -584,19 +598,19 @@ function CelpipReadingContent() {
                             return (
                                 <div
                                     key={item.id}
-                                    className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 space-y-3"
+                                    className="p-3.5 rounded-[2px] border border-[#b8c7d4] bg-white space-y-2.5"
                                 >
                                     <div className="flex items-start justify-between gap-2" dir="ltr">
-                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug flex-1">
-                                            <span className="inline-block px-2 py-0.5 mr-2 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-mono">
-                                                Q{item.number}
-                                            </span>{" "}
+                                        <h3 className="text-[13.5px] font-semibold text-[#222222] leading-snug flex-1 font-en">
+                                            <span className="font-bold text-[#1d557e] mr-1.5">
+                                                {item.number}.
+                                            </span>
                                             {item.stem}
                                         </h3>
                                         {isPart3 && (
                                             <CelpipInlineDropdown
                                                 compact
-                                                paragon={isSimulation}
+                                                paragon
                                                 value={userChoiceIdx}
                                                 options={item.options}
                                                 disabled={isSubmitted}
@@ -615,11 +629,11 @@ function CelpipReadingContent() {
                                                         [item.id]: !prev[item.id],
                                                     }))
                                                 }
-                                                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold hover:bg-emerald-200/70 transition cursor-pointer"
+                                                className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold hover:bg-emerald-200/80 transition cursor-pointer"
                                                 dir="rtl"
                                             >
                                                 <Eye className="w-3 h-3" />
-                                                <span>{isItemRevealed ? "مخفی کردن پاسخ" : "بررسی تکی"}</span>
+                                                <span>{isItemRevealed ? "مخفی" : "پاسخ"}</span>
                                             </button>
                                         )}
                                     </div>
@@ -627,7 +641,7 @@ function CelpipReadingContent() {
                                     {!isPart3 && (
                                         <div dir="ltr">
                                             <CelpipInlineDropdown
-                                                paragon={isSimulation}
+                                                paragon
                                                 value={userChoiceIdx}
                                                 options={item.options}
                                                 disabled={isSubmitted}
@@ -676,32 +690,9 @@ function CelpipReadingContent() {
                             </div>
                         )}
                     </div>
-
-                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <button
-                            type="button"
-                            onClick={handleBackToList}
-                            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
-                        >
-                            ← فهرست سوالات
-                        </button>
-                        <button
-                            type="button"
-                            disabled={answeredCount === 0 || isSubmitted}
-                            onClick={handleSubmitPart}
-                            className={`px-5 py-2.5 rounded-xl font-bold text-xs transition cursor-pointer ${
-                                answeredCount === 0 || isSubmitted
-                                    ? "bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed"
-                                    : "bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20"
-                            }`}
-                        >
-                            {isSubmitted
-                                ? "پاسخ‌های این بخش ثبت شد"
-                                : `ثبت نهایی و بررسی پاسخ‌ها (${answeredCount}/${mcqItems.length})`}
-                        </button>
-                    </div>
                 </div>
-            </div>
+                </div>
+            </ParagonExamFrame>
 
             {questions.length > 1 && (
                 <QuestionNavigatorBar

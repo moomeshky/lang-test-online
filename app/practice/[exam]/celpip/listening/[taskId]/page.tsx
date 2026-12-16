@@ -15,6 +15,7 @@ import { TtsButton } from "@/components/practice/shared";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 import { CelpipInlineDropdown } from "@/components/celpip/CelpipInlineDropdown";
+import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 
 const CELPIP_LISTENING_METAS: Record<
     string,
@@ -408,7 +409,7 @@ function CelpipListeningContent() {
     }
 
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-6xl w-full mx-auto px-4 py-4">
+        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-3 sm:px-4 py-4">
             {/* Simulator vs Practice Mode Banner & Switcher */}
             <div
                 dir="rtl"
@@ -449,69 +450,47 @@ function CelpipListeningContent() {
                 />
             )}
 
-            {/* Top Official Part Status & Countdown Bar */}
-            <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-                <div>
-                    <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                        CELPIP Listening • {taskMeta.title}
-                    </span>
-                    <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">
-                        {currentQ?.title || taskMeta.faTitle}
-                    </h2>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                    {!isSimulation && !isSubmitted && (
-                        <>
-                            <button
-                                type="button"
-                                onClick={() => setIsTimerPaused((p) => !p)}
-                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
-                            >
-                                {isTimerPaused ? "▶ ادامه تایمر" : "⏸ توقف تایمر"}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => resetQuestionState(currentQ)}
-                                className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs transition cursor-pointer"
-                            >
-                                ↺ ریست
-                            </button>
-                        </>
-                    )}
-
-                    <div className="px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200">
-                        پاسخ داده شده: {answeredCount} از {mcqItems.length}
-                    </div>
-
-                    <div
-                        className={`px-3.5 py-1.5 rounded-xl border flex items-center gap-2 font-mono font-bold text-sm ${
-                            timeLeft <= 60 && !isSubmitted
-                                ? "bg-rose-50 dark:bg-rose-950/60 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 animate-pulse"
-                                : "bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/70 text-indigo-900 dark:text-indigo-200"
-                        }`}
-                    >
-                        <Clock className="w-4 h-4" />
-                        <span>Time Remaining: {formatTimer(timeLeft)}</span>
-                    </div>
-                </div>
-            </div>
-
-            <div dir="ltr" className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-4 min-h-[75dvh]">
-                {/* Left Column: Audio Player, Speakers & Transcript */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
+            {/* Official Paragon 980px Exam Window */}
+            <ParagonExamFrame
+                title={`CELPIP Listening — ${taskMeta.title} (${currentQ?.title || taskMeta.faTitle})`}
+                rightHeaderContent={
+                    <>
+                        {!isSimulation && !isSubmitted && (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsTimerPaused((p) => !p)}
+                                    className="px-2.5 py-0.5 bg-white hover:bg-slate-50 border border-[#b8bec6] text-[#333] font-bold text-[11px] rounded-none transition cursor-pointer"
+                                >
+                                    {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => resetQuestionState(currentQ)}
+                                    className="px-2.5 py-0.5 bg-white hover:bg-slate-50 border border-[#b8bec6] text-[#333] font-bold text-[11px] rounded-none transition cursor-pointer"
+                                >
+                                    ↺ ریست
+                                </button>
+                            </>
+                        )}
+                        <span className="text-[12px] font-en text-[#53565a]">
+                            Time remaining:{" "}
+                            <strong className={`font-mono ${timeLeft <= 60 && !isSubmitted ? "text-[#cc0000]" : "text-[#000000]"}`}>
+                                {formatTimer(timeLeft)}
+                            </strong>
+                        </span>
+                    </>
+                }
+            >
+            <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
+                {/* Left Column (50%, Official #f7f7f7): Audio/Video Player, Scene & Transcript */}
+                <div className="bg-[#f7f7f7] p-5 border-b lg:border-b-0 lg:border-r border-[#d9dee3] flex flex-col justify-between overflow-y-auto">
                     <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3" dir="ltr">
-                            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
-                                {videoUrl ? <Video className="w-4 h-4" /> : <Headphones className="w-4 h-4" />}
-                                <span>
-                                    {videoUrl ? `Official Discussion Video • Part ${taskNum}` : `Official Audio Track • Part ${taskNum}`}
-                                </span>
-                            </span>
-                            <span className="text-xs text-slate-500 font-mono">
-                                Set #{currentIndex + 1} of {questions.length}
-                            </span>
-                        </div>
+                        <ParagonInstructionHeader>
+                            {videoUrl
+                                ? "Watch the discussion video. You will watch it only once."
+                                : "Listen to the recording. You will hear it only once."}
+                        </ParagonInstructionHeader>
 
                         {/* Scene Image (Official CELPIP Part 1 pic1.jpg / visual context) */}
                         {activeTrackImageUrl && (
@@ -602,6 +581,7 @@ function CelpipListeningContent() {
                                     key={`${currentQ?.id || currentIndex}-vid`}
                                     videoSrc={videoUrl}
                                     isSimulation={isSimulation}
+                                    autoPlay={isSimulation}
                                     onPlaybackComplete={() =>
                                         setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
                                     }
@@ -624,10 +604,13 @@ function CelpipListeningContent() {
                                         <StrictExamAudioPlayer
                                             key={`${currentQ?.id || currentIndex}-seg-${activeSegmentIdx}-sim-audio`}
                                             audioSrc={activeTrackAudioUrl}
+                                            lang="en"
+                                            autoPlay
+                                            paragon
                                             label={
                                                 hasMultiSegments
-                                                    ? `🔊 پخش فایل صوتی بخش ${activeSegmentIdx + 1} (یک‌بار)`
-                                                    : "🔊 پخش فایل صوتی رسمی (Listen Once)"
+                                                    ? `Play Section ${activeSegmentIdx + 1}`
+                                                    : "Play Official Recording"
                                             }
                                             onPlaybackComplete={() =>
                                                 setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
@@ -707,8 +690,8 @@ function CelpipListeningContent() {
                     </div>
                 </div>
 
-                {/* Right Column: Multi-Question List & Options */}
-                <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto max-h-[82vh] shadow-xs">
+                {/* Right Column (50%, Official #eef5f8 Pale Ice-Blue): Multi-Question List & Options */}
+                <div className="bg-[#eef5f8] p-5 flex flex-col justify-between overflow-y-auto">
                     <div className="space-y-6">
                         {isSubmitted && (
                             <div
@@ -828,7 +811,10 @@ function CelpipListeningContent() {
                                                         <StrictExamAudioPlayer
                                                             key={`${currentQ?.id || currentIndex}-${item.id}-qsim`}
                                                             audioSrc={item.questionAudioUrl}
-                                                            label={`🔊 پخش سوال ${globalIdx + 1} (یک‌بار)`}
+                                                            lang="en"
+                                                            autoPlay
+                                                            paragon
+                                                            label={`Play Question ${globalIdx + 1}`}
                                                         />
                                                     ) : (
                                                         <audio
@@ -856,6 +842,7 @@ function CelpipListeningContent() {
                                                     partStr === "_____" ? (
                                                         <CelpipInlineDropdown
                                                             key={pIdx}
+                                                            paragon
                                                             value={userChoiceIdx}
                                                             options={item.options}
                                                             disabled={isSubmitted}
@@ -1091,6 +1078,7 @@ function CelpipListeningContent() {
                     </div>
                 </div>
             </div>
+            </ParagonExamFrame>
 
             {questions.length > 1 && (
                 <QuestionNavigatorBar
