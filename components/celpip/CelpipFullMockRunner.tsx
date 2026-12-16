@@ -48,8 +48,10 @@ import {
   type MockWritingTask,
 } from "@/lib/celpipMockTypes";
 import {
+  CELPIP_LISTENING_PART_INSTRUCTIONS,
   CELPIP_LISTENING_PRACTICE_TASK,
   CELPIP_OFFICIAL_SKILL_INSTRUCTIONS,
+  CELPIP_READING_PART_INSTRUCTIONS,
   CELPIP_READING_PRACTICE_TASK,
   CELPIP_SPEAKING_PRACTICE_TASK,
   type CelpipSkillKey,
@@ -58,6 +60,7 @@ import {
 type MockStep =
   | { kind: "intro" }
   | { kind: "skill_instructions"; skill: CelpipSkillKey }
+  | { kind: "part_instructions"; skill: "listening" | "reading"; partNumber: number; questionCount: number; durationSeconds: number }
   | { kind: "practice_task"; skill: "listening" | "reading" | "speaking" }
   | { kind: "listening"; part: MockListeningPart; index: number }
   | { kind: "reading"; part: MockReadingPart; index: number }
@@ -102,12 +105,30 @@ export default function CelpipFullMockRunner({
     if (mock.listening.length > 0) {
       arr.push({ kind: "skill_instructions", skill: "listening" });
       arr.push({ kind: "practice_task", skill: "listening" });
-      mock.listening.forEach((part, index) => arr.push({ kind: "listening", part, index }));
+      mock.listening.forEach((part, index) => {
+        arr.push({
+          kind: "part_instructions",
+          skill: "listening",
+          partNumber: part.part_number,
+          questionCount: part.items.length,
+          durationSeconds: part.duration_seconds || 480,
+        });
+        arr.push({ kind: "listening", part, index });
+      });
     }
     if (mock.reading.length > 0) {
       arr.push({ kind: "skill_instructions", skill: "reading" });
       arr.push({ kind: "practice_task", skill: "reading" });
-      mock.reading.forEach((part, index) => arr.push({ kind: "reading", part, index }));
+      mock.reading.forEach((part, index) => {
+        arr.push({
+          kind: "part_instructions",
+          skill: "reading",
+          partNumber: part.part_number,
+          questionCount: part.items.length,
+          durationSeconds: part.duration_seconds || 600,
+        });
+        arr.push({ kind: "reading", part, index });
+      });
     }
     if (mock.writing.length > 0) {
       arr.push({ kind: "skill_instructions", skill: "writing" });
@@ -169,6 +190,7 @@ export default function CelpipFullMockRunner({
 
   // Module step countdown timer (Listening, Reading, Writing)
   const [stepTimerLeft, setStepTimerLeft] = useState<number>(0);
+  const [timerSyncedStepIdx, setTimerSyncedStepIdx] = useState<number>(-1);
   const [isTimerPaused, setIsTimerPaused] = useState<boolean>(false);
   const [showPracticeNavigator, setShowPracticeNavigator] = useState<boolean>(false);
   const [savedReportSlug, setSavedReportSlug] = useState<string | null>(null);
@@ -200,15 +222,19 @@ export default function CelpipFullMockRunner({
     if (!s) return;
     if (s.kind === "listening" || s.kind === "reading") {
       setStepTimerLeft(s.part.duration_seconds || 480);
+      setTimerSyncedStepIdx(stepIdx);
       if (s.kind === "listening") {
         setListeningSimQTimer(30);
       }
     } else if (s.kind === "writing") {
       setStepTimerLeft(s.task.duration_seconds || 1560);
+      setTimerSyncedStepIdx(stepIdx);
     } else if (s.kind === "practice_task" && s.skill === "speaking") {
+      setTimerSyncedStepIdx(-1);
       setPracticeSpeakingPhase("prep");
       setPracticeSpeakingSec(CELPIP_SPEAKING_PRACTICE_TASK.prepSeconds);
     } else if (s.kind === "speaking") {
+      setTimerSyncedStepIdx(-1);
       const hasS5Cards =
         s.task.task_number === 5 &&
         Array.isArray(s.task.compare_options) &&
@@ -228,7 +254,7 @@ export default function CelpipFullMockRunner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx]);
 
-  // Countdown effect for Listening / Reading / Writing
+  // Countdown effect for Listening / Reading / Writing (guarded by timerSyncedStepIdx so entering a new step NEVER auto-skips!)
   useEffect(() => {
     if (
       currentStep.kind !== "listening" &&
@@ -237,6 +263,7 @@ export default function CelpipFullMockRunner({
     ) {
       return;
     }
+    if (timerSyncedStepIdx !== stepIdx) return;
     if (!isSimulation && isTimerPaused) return;
     if (stepTimerLeft <= 0) {
       if (isSimulation && stepIdx < steps.length - 1) {
@@ -248,7 +275,7 @@ export default function CelpipFullMockRunner({
       setStepTimerLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(id);
-  }, [currentStep.kind, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, steps.length]);
+  }, [currentStep.kind, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
 
   // Speaking prep / select / recording countdown
   const startSpeakingRecording = async (task: MockSpeakingTask) => {
@@ -387,6 +414,8 @@ export default function CelpipFullMockRunner({
     const stepLabel =
       currentStep.kind === "skill_instructions"
         ? `${currentStep.skill.toUpperCase()} Instructions`
+        : currentStep.kind === "part_instructions"
+        ? `${currentStep.skill.toUpperCase()} Part ${currentStep.partNumber} Instructions`
         : currentStep.kind === "practice_task"
         ? `${currentStep.skill.toUpperCase()} Practice Task`
         : currentStep.kind === "listening"
@@ -457,6 +486,8 @@ export default function CelpipFullMockRunner({
       const stepLabel =
         currentStep.kind === "skill_instructions"
           ? `${currentStep.skill.toUpperCase()} Instructions`
+          : currentStep.kind === "part_instructions"
+          ? `${currentStep.skill.toUpperCase()} Part ${currentStep.partNumber} Instructions`
           : currentStep.kind === "practice_task"
           ? `${currentStep.skill.toUpperCase()} Practice Task`
           : currentStep.kind === "listening"
@@ -626,6 +657,8 @@ export default function CelpipFullMockRunner({
     if (currentStep.kind === "intro") return "معرفی و دستورالعمل کل آزمون";
     if (currentStep.kind === "skill_instructions")
       return CELPIP_OFFICIAL_SKILL_INSTRUCTIONS[currentStep.skill].titleEn;
+    if (currentStep.kind === "part_instructions")
+      return `${currentStep.skill === "listening" ? "Listening" : "Reading"} • Part ${currentStep.partNumber} Instructions`;
     if (currentStep.kind === "practice_task")
       return `${currentStep.skill.charAt(0).toUpperCase() + currentStep.skill.slice(1)} • Practice Task (Unscored)`;
     if (currentStep.kind === "listening")
@@ -741,6 +774,7 @@ export default function CelpipFullMockRunner({
               const isCurrent =
                 currentStep.kind === mod ||
                 (currentStep.kind === "skill_instructions" && currentStep.skill === mod) ||
+                (currentStep.kind === "part_instructions" && currentStep.skill === mod) ||
                 (currentStep.kind === "practice_task" && currentStep.skill === mod) ||
                 (currentStep.kind === "mic_check" && mod === "speaking");
               const firstStepOfMod = steps.findIndex(
@@ -815,6 +849,8 @@ export default function CelpipFullMockRunner({
                   ? "Intro"
                   : s.kind === "skill_instructions"
                   ? `${s.skill.charAt(0).toUpperCase()}-Info`
+                  : s.kind === "part_instructions"
+                  ? `${s.skill.charAt(0).toUpperCase()}${s.partNumber}-Inst`
                   : s.kind === "practice_task"
                   ? `${s.skill.charAt(0).toUpperCase()}-Prac`
                   : s.kind === "listening"
@@ -998,6 +1034,66 @@ export default function CelpipFullMockRunner({
                     : currentStep.skill === "reading"
                     ? "شروع بخش ۱ درک مطلب (Start Reading Part 1)"
                     : "شروع تسک ۱ نگارش (Start Writing Task 1)"}
+                </span>
+                <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+              </button>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* ================= STEP: PER-PART OFFICIAL INSTRUCTIONS ================= */}
+      {currentStep.kind === "part_instructions" && (() => {
+        const map =
+          currentStep.skill === "listening"
+            ? CELPIP_LISTENING_PART_INSTRUCTIONS
+            : CELPIP_READING_PART_INSTRUCTIONS;
+        const info = map[currentStep.partNumber];
+        const mins = Math.max(1, Math.round(currentStep.durationSeconds / 60));
+        return (
+          <div className="p-6 rounded-2xl ui-card border border-rose-200 dark:border-rose-900/70 shadow-sm space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-4" dir="ltr">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-900 text-white text-[11px] font-bold uppercase tracking-wider">
+                  {currentStep.skill === "listening" ? "Listening Instructions" : "Reading Instructions"} • Part {currentStep.partNumber}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-text-main font-en mt-2">
+                  {info?.titleEn || `Part ${currentStep.partNumber} Instructions`}
+                </h2>
+                {info?.titleFa && (
+                  <p className="text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-300 mt-0.5" dir="rtl">
+                    {info.titleFa}
+                  </p>
+                )}
+              </div>
+              <div className="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-900 dark:text-rose-200 font-en">
+                ⏱ ~{mins} mins • {currentStep.questionCount} questions
+              </div>
+            </div>
+
+            {info && (
+              <>
+                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2" dir="ltr">
+                  <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
+                    {info.bodyEn.map((line, idx) => (
+                      <li key={idx}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="p-3.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60 text-xs text-slate-700 dark:text-slate-200 leading-relaxed" dir="rtl">
+                  {info.bodyFa}
+                </div>
+              </>
+            )}
+
+            <div className="flex justify-end pt-2 border-t border-card-border">
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-sm font-bold shadow-md cursor-pointer transition"
+              >
+                <span>
+                  شروع بخش {currentStep.partNumber} ({currentStep.skill === "listening" ? "Start Listening" : "Start Reading"} Part {currentStep.partNumber})
                 </span>
                 <ChevronRight className="w-4 h-4 rtl:rotate-180" />
               </button>

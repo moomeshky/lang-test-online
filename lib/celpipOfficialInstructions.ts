@@ -146,3 +146,126 @@ export const CELPIP_SPEAKING_PRACTICE_TASK = {
   tipsFa:
     "این سوال فقط برای گرم کردن و اطمینان از عملکرد میکروفون است و هیچ نمره‌ای در کارنامه نهایی شما ندارد.",
 };
+
+export interface CelpipPartInstruction {
+  titleEn: string;
+  titleFa: string;
+  bodyEn: string[];
+  bodyFa: string;
+}
+
+export const CELPIP_LISTENING_PART_INSTRUCTIONS: Record<number, CelpipPartInstruction> = {
+  1: {
+    titleEn: "Listening Part 1: Listening to Problem Solving",
+    titleFa: "دستورالعمل بخش ۱ شنیداری: حل مسئله در مکالمه روزمره",
+    bodyEn: [
+      "You will hear a conversation in 3 sections. You will hear each section only once.",
+      "After each section, you will hear 2 or 3 questions. You will hear the questions only once.",
+      "Choose the best answer to each question.",
+    ],
+    bodyFa:
+      "مکالمه‌ای در ۳ بخش صوتی متوالی پخش می‌شود (هر بخش فقط یک‌بار). پس از هر بخش، ۲ تا ۳ سوال صوتی پخش خواهد شد.",
+  },
+  2: {
+    titleEn: "Listening Part 2: Listening to a Daily Life Conversation",
+    titleFa: "دستورالعمل بخش ۲ شنیداری: مکالمه زندگی روزمره",
+    bodyEn: [
+      "You will hear a conversation followed by 5 questions.",
+      "Listen to each question. You will hear the questions only once.",
+      "Choose the best answer to each question.",
+    ],
+    bodyFa:
+      "یک مکالمه روزمره پخش می‌شود و پس از آن ۵ سوال صوتی مطرح می‌گردد. فایل صوتی و سوالات فقط یک‌بار پخش می‌شوند.",
+  },
+  3: {
+    titleEn: "Listening Part 3: Listening for Information",
+    titleFa: "دستورالعمل بخش ۳ شنیداری: گوش دادن برای کسب اطلاعات",
+    bodyEn: [
+      "You will hear a conversation/interview followed by 6 questions.",
+      "Listen to each question. You will hear the questions only once.",
+      "Choose the best answer to each question.",
+    ],
+    bodyFa:
+      "یک مصاحبه یا گفتگوی تخصصی پخش می‌شود و سپس ۶ سوال صوتی مطرح می‌گردد. به جزئیات و اطلاعات کلیدی دقت کنید.",
+  },
+  4: {
+    titleEn: "Listening Part 4: Listening to a News Item",
+    titleFa: "دستورالعمل بخش ۴ شنیداری: گزارش خبری رادیویی",
+    bodyEn: [
+      "You will hear a news item once. It is about 1.5 minutes long.",
+      "Then 5 questions will appear.",
+      "Choose the best way to complete each statement from the drop-down menu.",
+    ],
+    bodyFa:
+      "یک گزارش خبری کوتاه (حدود ۱.۵ دقیقه) فقط یک‌بار پخش می‌شود. سپس ۵ جمله را با منوهای کشویی (Drop-Down) تکمیل کنید.",
+  },
+  5: {
+    titleEn: "Listening Part 5: Listening to a Discussion",
+    titleFa: "دستورالعمل بخش ۵ شنیداری: تماشای ویدیوی جلسه کاری",
+    bodyEn: [
+      "You will watch a 2-minute video of three people having a discussion.",
+      "You will watch the video only once.",
+      "Then 8 questions will appear. Choose the best way to answer each question from the drop-down menu.",
+    ],
+    bodyFa:
+      "یک ویدیوی ۲ دقیقه‌ای از گفتگوی سه نفره فقط یک‌بار پخش می‌شود. به چهره، لباس و دیدگاه هر شخص دقت کنید و سپس به ۸ سوال کشویی پاسخ دهید.",
+  },
+  6: {
+    titleEn: "Listening Part 6: Listening for Viewpoints",
+    titleFa: "دستورالعمل بخش ۶ شنیداری: تحلیل دیدگاه‌ها",
+    bodyEn: [
+      "You will hear a report once. It is about 3 minutes long.",
+      "Then 6 questions will appear.",
+      "Choose the best way to complete each statement from the drop-down menu.",
+    ],
+    bodyFa:
+      "یک گزارش تحلیلی حدوداً ۳ دقیقه‌ای درباره دیدگاه‌های مختلف فقط یک‌بار پخش می‌شود. سپس ۶ جمله را با منوی کشویی تکمیل نمایید.",
+  },
+};
+
+export const CELPIP_READING_PART_INSTRUCTIONS: Record<number, CelpipPartInstruction> = {
+  1: {
+    titleEn: "Reading Part 1: Reading Correspondence",
+    titleFa: "دستورالعمل بخش ۱ درک مطلب: نامه‌نگاری و مکاتبات",
+    bodyEn: [
+      "Read the message on the left carefully.",
+      "Answer Questions 1–6 using the drop-down menus on the right.",
+      "Then complete the reply message (Questions 7–11) by choosing the best option for each blank.",
+    ],
+    bodyFa:
+      "متن ایمیل سمت چپ را بخوانید، ابتدا به سوالات ۱ تا ۶ پاسخ دهید و سپس پاسخ ایمیل (سوالات ۷ تا ۱۱) را با منوهای کشویی تکمیل کنید.",
+  },
+  2: {
+    titleEn: "Reading Part 2: Reading to Apply a Diagram",
+    titleFa: "دستورالعمل بخش ۲ درک مطلب: تطبیق نمودار / بروشور",
+    bodyEn: [
+      "Examine the diagram, brochure, or schedule on the left (click to enlarge if needed).",
+      "Complete the email on the right (Questions 1–5) using the drop-down menus.",
+      "Then answer the remaining comprehension questions (Questions 6–8).",
+    ],
+    bodyFa:
+      "بروشور یا جدول سمت چپ را بررسی کنید (برای بزرگ‌نمایی روی تصویر کلیک کنید)، سپس ایمیل (۱ تا ۵) و سوالات ۶ تا ۸ را پاسخ دهید.",
+  },
+  3: {
+    titleEn: "Reading Part 3: Reading for Information",
+    titleFa: "دستورالعمل بخش ۳ درک مطلب: تطبیق پاراگراف‌ها (A تا E)",
+    bodyEn: [
+      "Read the 4 paragraphs (A–D) on the left.",
+      "For each statement on the right, decide which paragraph (A, B, C, or D) contains that information.",
+      "Select E if the information is NOT given in any of the paragraphs.",
+    ],
+    bodyFa:
+      "پاراگراف‌های A تا D را بخوانید و برای هر گزاره مشخص کنید اطلاعات آن در کدام پاراگراف آمده است (در صورت نبودن، E را انتخاب کنید).",
+  },
+  4: {
+    titleEn: "Reading Part 4: Reading for Viewpoints",
+    titleFa: "دستورالعمل بخش ۴ درک مطلب: تحلیل دیدگاه‌ها",
+    bodyEn: [
+      "Read the opinion article on the left.",
+      "Answer Questions 1–5 about the perspectives presented in the article.",
+      "Then complete the reader's comment (Questions 6–10) using the inline drop-down menus.",
+    ],
+    bodyFa:
+      "مقاله دیدگاه‌ها را بخوانید، ابتدا به سوالات ۱ تا ۵ پاسخ دهید و سپس کامنت خواننده (سوالات ۶ تا ۱۰) را با منوهای کشویی تکمیل کنید.",
+  },
+};
