@@ -16,7 +16,14 @@ import type {
 } from "@/app/api/evaluate-speaking/route";
 
 type SimulatorPhase = "IDLE" | "PREPARATION" | "RECORDING" | "COMPLETED";
-type PracticeMode = "auto" | "free";
+type SpeakingStudyMode = "practice" | "exam" | "mock";
+
+function parseSpeakingStudyMode(raw: string | null): SpeakingStudyMode {
+  const v = (raw || "").trim().toLowerCase();
+  if (v === "mock") return "mock";
+  if (v === "exam" || v === "auto" || v === "simulator" || v === "simulation") return "exam";
+  return "practice";
+}
 
 const FILLER_REGEX =
   /\b(um+|uh+|er+|ah+|like|you know|i mean|basically|euh+|ben|bah|genre|du coup|en fait)\b/gi;
@@ -397,16 +404,36 @@ function renderVisualPrompt(question: SpeakingQuestion) {
 function SpeakingSimulatorInner() {
   const params = useParams<{ taskId: string; subjectId: string }>();
   const searchParams = useSearchParams();
-  const initialMode: PracticeMode =
-    searchParams?.get("mode") === "free" ? "free" : "auto";
+  const initialMode: SpeakingStudyMode = parseSpeakingStudyMode(
+    searchParams?.get("mode") ?? null
+  );
 
-  const { activeExam, setActiveExam, addShablonItem } = usePlatform();
+  const {
+    activeExam,
+    setActiveExam,
+    addShablonItem,
+    setPracticeMode: setGlobalPracticeMode,
+    setExamMode: setGlobalExamMode,
+  } = usePlatform();
 
   const subjectId = params?.subjectId || "celpip-t1-s1";
   const question = getSpeakingQuestionById(subjectId, activeExam);
   const isFrench = question.exam === "TCF" || question.exam === "TEF";
 
-  const [practiceMode, setPracticeMode] = useState<PracticeMode>(initialMode);
+  const [studyMode, setStudyMode] = useState<SpeakingStudyMode>(initialMode);
+  const isExamOrMock = studyMode === "exam" || studyMode === "mock";
+  // Keep legacy alias for minimal diff across existing handlers
+  const practiceMode: "auto" | "free" = isExamOrMock ? "auto" : "free";
+
+  useEffect(() => {
+    if (isExamOrMock) {
+      setGlobalPracticeMode("simulator");
+      setGlobalExamMode("simulation");
+    } else {
+      setGlobalPracticeMode("practice");
+      setGlobalExamMode("practice");
+    }
+  }, [isExamOrMock, setGlobalPracticeMode, setGlobalExamMode]);
   const [phase, setPhase] = useState<SimulatorPhase>("IDLE");
   const [secondsLeft, setSecondsLeft] = useState<number>(
     question.prepSeconds > 0 ? question.prepSeconds : question.recordSeconds
@@ -852,7 +879,7 @@ function SpeakingSimulatorInner() {
           {siblingQuestions.map((sq) => (
             <Link
               key={sq.id}
-              href={`/speaking/task/${sq.taskId}/subject/${sq.id}?mode=${practiceMode}`}
+              href={`/speaking/task/${sq.taskId}/subject/${sq.id}?mode=${studyMode}`}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
                 sq.id === question.id
                   ? "bg-[#1e3c72] text-white shadow-2xs"
@@ -865,31 +892,35 @@ function SpeakingSimulatorInner() {
         </div>
       </div>
 
-      {/* Mode Switcher Bar: Mode A (Auto Exam State-Machine) vs Mode B (Free Practice) */}
+      {/* 3-Mode Switcher Bar: Practice (default) | Exam | Mock */}
       <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-          <button
-            type="button"
-            onClick={() => setPracticeMode("auto")}
-            className={`px-4 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${
-              practiceMode === "auto"
-                ? "bg-[#1e3c72] text-white shadow-2xs"
-                : "text-slate-600 dark:text-slate-300"
-            }`}
-          >
-            ⏱️ Mode A: شبیه‌ساز خودکار آزمون (Auto Exam State-Machine)
-          </button>
-          <button
-            type="button"
-            onClick={() => setPracticeMode("free")}
-            className={`px-4 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer ${
-              practiceMode === "free"
-                ? "bg-emerald-600 text-white shadow-2xs"
-                : "text-slate-600 dark:text-slate-300"
-            }`}
-          >
-            🛠️ Mode B: حالت تمرین آزاد + نکات و شابلون‌ها (Free Practice)
-          </button>
+        <div
+          role="radiogroup"
+          aria-label="Speaking Study Mode"
+          className="inline-flex flex-wrap bg-slate-100 dark:bg-slate-800 p-1 rounded-xl gap-1"
+        >
+          {(
+            [
+              { id: "practice", label: "🛠️ تمرین آزاد (Practice)", activeCls: "bg-emerald-600 text-white shadow-2xs" },
+              { id: "exam", label: "⏱️ حالت آزمون (Exam)", activeCls: "bg-rose-600 text-white shadow-2xs" },
+              { id: "mock", label: "🏁 آزمون ماک (Mock)", activeCls: "bg-rose-900 text-white shadow-2xs" },
+            ] as const
+          ).map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              role="radio"
+              aria-checked={studyMode === m.id}
+              onClick={() => setStudyMode(m.id)}
+              className={`px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+                studyMode === m.id
+                  ? m.activeCls
+                  : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+              }`}
+            >
+              {m.label}
+            </button>
+          ))}
         </div>
 
         {/* Phase Indicator Pill */}
@@ -943,15 +974,17 @@ function SpeakingSimulatorInner() {
               </div>
 
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    speakText(question.readAloudText || question.promptText)
-                  }
-                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
-                >
-                  🔊 Listen Prompt
-                </button>
+                {!isExamOrMock && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      speakText(question.readAloudText || question.promptText)
+                    }
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-sky-100 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                  >
+                    🔊 Listen Prompt
+                  </button>
+                )}
                 {practiceMode === "free" && (
                   <button
                     type="button"
@@ -966,15 +999,22 @@ function SpeakingSimulatorInner() {
 
             {/* Instructions Box */}
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-              <p className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed font-medium">
+              <p
+                data-selectable-study-text="true"
+                data-study-unlocked={phase === "COMPLETED" ? "true" : undefined}
+                dir="ltr"
+                className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed font-medium"
+              >
                 {question.promptText}
               </p>
-              <p
-                dir="rtl"
-                className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-700 pt-2 text-end"
-              >
-                {question.faPromptTranslation}
-              </p>
+              {(!isExamOrMock || phase === "COMPLETED") && (
+                <p
+                  dir="rtl"
+                  className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200/70 dark:border-slate-700 pt-2 text-end"
+                >
+                  {question.faPromptTranslation}
+                </p>
+              )}
             </div>
 
             {/* PTE Read Aloud Target Paragraph */}
@@ -984,15 +1024,22 @@ function SpeakingSimulatorInner() {
                   <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
                     📖 Read Aloud Target Paragraph (Read this exact text aloud)
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => speakText(question.readAloudText!)}
-                    className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-                  >
-                    🔊 Hear Native Pacing
-                  </button>
+                  {!isExamOrMock && (
+                    <button
+                      type="button"
+                      onClick={() => speakText(question.readAloudText!)}
+                      className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    >
+                      🔊 Hear Native Pacing
+                    </button>
+                  )}
                 </div>
-                <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-8">
+                <p
+                  data-selectable-study-text="true"
+                  data-study-unlocked={phase === "COMPLETED" ? "true" : undefined}
+                  dir="ltr"
+                  className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-8"
+                >
                   {question.readAloudText}
                 </p>
               </div>

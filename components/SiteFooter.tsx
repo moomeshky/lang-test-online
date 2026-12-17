@@ -108,6 +108,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/vocabulary" className="hover:text-primary transition font-semibold">
+                  📚 بانک لغات و فلش‌کارت
+                </Link>
+              </li>
+              <li>
                 <Link href="/onboarding" className="hover:text-primary transition">
                   پلنر هوشمند مطالعاتی
                 </Link>

@@ -358,7 +358,17 @@ function PteCoreSpeakingContent() {
   const [isPrepPaused, setIsPrepPaused] = useState(false);
   const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
-  const handleSwitchMode = (nextSimulator: boolean) => {
+  const urlModeParam = (searchParams.get("mode") || "").trim().toLowerCase();
+  const studyMode: "practice" | "exam" | "mock" =
+    urlModeParam === "mock"
+      ? "mock"
+      : isSimulation || urlModeParam === "exam"
+      ? "exam"
+      : "practice";
+  const isExamOrMock = studyMode === "exam" || studyMode === "mock";
+
+  const handleSwitchMode = (targetMode: "practice" | "exam" | "mock") => {
+    const nextSimulator = targetMode === "exam" || targetMode === "mock";
     if (nextSimulator) {
       setPracticeMode("simulator");
       setExamMode("simulation");
@@ -377,7 +387,7 @@ function PteCoreSpeakingContent() {
     } catch {
       // ignore
     }
-    const modeStr = nextSimulator ? "simulator" : "practice";
+    const modeStr = targetMode === "mock" ? "mock" : nextSimulator ? "simulator" : "practice";
     router.replace(
       `/practice/pte-core/speaking/${taskCode}?q=${currentIndex}&mode=${modeStr}`,
       { scroll: false }
@@ -777,12 +787,18 @@ function PteCoreSpeakingContent() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end sm:self-center">
+        <div
+          role="radiogroup"
+          aria-label="PTE Core Speaking Mode"
+          className="flex items-center gap-1 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end sm:self-center"
+        >
           <button
             type="button"
-            onClick={() => handleSwitchMode(false)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 ${
-              !isSimulation
+            role="radio"
+            aria-checked={studyMode === "practice"}
+            onClick={() => handleSwitchMode("practice")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+              studyMode === "practice"
                 ? "bg-emerald-600 text-white shadow-2xs"
                 : "text-text-muted hover:text-text-main"
             }`}
@@ -792,20 +808,37 @@ function PteCoreSpeakingContent() {
           </button>
           <button
             type="button"
-            onClick={() => handleSwitchMode(true)}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 ${
-              isSimulation
+            role="radio"
+            aria-checked={studyMode === "exam"}
+            onClick={() => handleSwitchMode("exam")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+              studyMode === "exam"
                 ? "bg-rose-600 text-white shadow-2xs"
                 : "text-text-muted hover:text-text-main"
             }`}
           >
             <ShieldAlert className="w-3 h-3" />
-            <span>شبیه‌ساز آزمون</span>
+            <span>حالت آزمون</span>
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={studyMode === "mock"}
+            onClick={() => handleSwitchMode("mock")}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+              studyMode === "mock"
+                ? "bg-rose-900 text-white shadow-2xs"
+                : "text-text-muted hover:text-text-main"
+            }`}
+          >
+            <span>🏁 آزمون ماک</span>
           </button>
         </div>
       </div>
 
       <div
+        data-selectable-study-text="true"
+        data-study-unlocked={evaluationResult ? "true" : undefined}
         dir="ltr"
         className="ltr-box ui-card p-4 text-xs sm:text-sm leading-relaxed text-text-muted"
       >

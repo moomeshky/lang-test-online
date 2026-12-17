@@ -92,9 +92,11 @@ function getCorrectionTypeBadge(type: "grammar" | "vocabulary" | "tone"): string
 }
 
 export default function CelpipWritingTask1Page() {
-  const { savedShablons, addStudiedMinutes } = usePlatform();
+  const { savedShablons, addStudiedMinutes, setExamMode, setPracticeMode } = usePlatform();
 
-  const [mode, setMode] = useState<"exam" | "tutor">("exam");
+  type WritingStudyMode = "practice" | "exam" | "mock";
+  const [mode, setMode] = useState<WritingStudyMode>("practice");
+  const isExamOrMock = mode === "exam" || mode === "mock";
   const [isTutorSidebarOpen, setIsTutorSidebarOpen] = useState(true);
   const [userResponse, setUserResponse] = useState("");
   const [secondsLeft, setSecondsLeft] = useState(27 * 60);
@@ -148,19 +150,36 @@ export default function CelpipWritingTask1Page() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("mode") === "tutor") {
-        setMode("tutor");
+      const raw = (params.get("mode") || "").trim().toLowerCase();
+      if (raw === "mock") {
+        setMode("mock");
+      } else if (raw === "exam" || raw === "simulator" || raw === "simulation") {
+        setMode("exam");
+      } else {
+        setMode("practice");
       }
     }
   }, []);
 
   useEffect(() => {
-    if (mode !== "exam" || !isTimerRunning) return;
+    if (isExamOrMock) {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+      setIsTimerRunning(true);
+      setParagraphResult(null);
+    } else {
+      setPracticeMode("practice");
+      setExamMode("practice");
+    }
+  }, [isExamOrMock, setExamMode, setPracticeMode]);
+
+  useEffect(() => {
+    if (!isExamOrMock || !isTimerRunning || evaluation) return;
     const interval = setInterval(() => {
       setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => clearInterval(interval);
-  }, [mode, isTimerRunning]);
+  }, [isExamOrMock, isTimerRunning, evaluation]);
 
   const wordCount = useMemo(() => countWords(userResponse), [userResponse]);
 
@@ -211,7 +230,7 @@ export default function CelpipWritingTask1Page() {
   const handleRestrictedClipboard = (
     e: React.ClipboardEvent<HTMLTextAreaElement>
   ) => {
-    if (mode !== "exam") return; // Allowed in Tutor Mode
+    if (!isExamOrMock) return; // Allowed in Practice Mode
     e.preventDefault();
     setClipboardNotice(true);
     setTimeout(() => setClipboardNotice(false), 2500);
@@ -321,10 +340,10 @@ export default function CelpipWritingTask1Page() {
   };
 
   return (
-    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Top Workspace Bar: Breadcrumb + Dual-Mode Switcher + Exam Timer */}
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
+    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 overflow-x-hidden">
+      {/* Top Workspace Bar: Breadcrumb + 3-Mode Switcher + Exam Timer */}
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <Link href="/" className="hover:text-sky-600 font-semibold">
               ← Dashboard (خانه)
@@ -337,94 +356,69 @@ export default function CelpipWritingTask1Page() {
           </h1>
         </div>
 
-        {/* Prominent Dual-Mode Switcher */}
+        {/* 3-Mode Switcher: Practice | Exam | Mock */}
         <div
-          role="group"
+          role="radiogroup"
           aria-label="Workspace Mode Switcher"
-          className="inline-flex p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+          className="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 gap-1 shrink-0"
         >
-          <button
-            type="button"
-            onClick={() => setMode("exam")}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
-              mode === "exam"
-                ? "bg-[#1e3c72] text-white shadow-sm"
-                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-            }`}
-          >
-            <span>⏱️ Exam Mode</span>
-            <span dir="rtl" className="text-xs font-normal opacity-90">
-              (شبیه‌ساز آزمون)
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMode("tutor")}
-            className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2 cursor-pointer ${
-              mode === "tutor"
-                ? "bg-emerald-600 text-white shadow-sm"
-                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
-            }`}
-          >
-            <span>🎓 Tutor / Learning Mode</span>
-            <span dir="rtl" className="text-xs font-normal opacity-90">
-              (مود آموزشی)
-            </span>
-          </button>
+          {(
+            [
+              { id: "practice", label: "🎓 تمرین آزاد", activeCls: "bg-emerald-600 text-white shadow-sm" },
+              { id: "exam", label: "⏱️ حالت آزمون", activeCls: "bg-rose-600 text-white shadow-sm" },
+              { id: "mock", label: "🏁 آزمون ماک", activeCls: "bg-rose-900 text-white shadow-sm" },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="radio"
+              aria-checked={mode === item.id}
+              onClick={() => setMode(item.id)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+                mode === item.id
+                  ? item.activeCls
+                  : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
         </div>
 
-        {/* Right: AI Quota Badge & Strict Timer in Exam Mode OR Tutor Sidebar Toggle in Tutor Mode */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: AI Quota Badge & Strict Timer in Exam/Mock OR Practice Sidebar Toggle */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <AIQuotaBadge
             quota={quota}
             isLoading={quotaLoading}
             onClick={() => setShowQuotaModal(true)}
           />
-          {mode === "exam" ? (
-            <>
-              <div
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border font-mono text-sm sm:text-base font-bold ${
-                  secondsLeft <= 180
-                    ? "bg-rose-50 dark:bg-rose-950 border-rose-400 text-rose-700 dark:text-rose-300 animate-pulse"
-                    : "bg-slate-900 text-white border-slate-700"
-                }`}
-              >
-                <span className="text-xs font-sans uppercase tracking-wider text-slate-300">
-                  Timer:
-                </span>
-                <span>{formatTime(secondsLeft)}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsTimerRunning((prev) => !prev)}
-                className="text-xs px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition cursor-pointer"
-              >
-                {isTimerRunning ? "Pause" : "Resume"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setSecondsLeft(27 * 60);
-                  setIsTimerRunning(true);
-                }}
-                className="text-xs px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition cursor-pointer"
-              >
-                Reset
-              </button>
-            </>
+          {isExamOrMock ? (
+            <div
+              role="timer"
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl border font-mono text-sm sm:text-base font-bold ${
+                secondsLeft <= 180
+                  ? "bg-rose-50 dark:bg-rose-950 border-rose-400 text-rose-700 dark:text-rose-300 animate-pulse"
+                  : "bg-slate-900 text-white border-slate-700"
+              }`}
+            >
+              <span className="text-xs font-sans uppercase tracking-wider text-slate-300">
+                {mode === "mock" ? "Mock Timer:" : "Exam Timer:"}
+              </span>
+              <span>{formatTime(secondsLeft)}</span>
+            </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span
                 dir="rtl"
-                className="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold"
+                className="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold whitespace-nowrap"
               >
                 بدون محدودیت زمان • راهنمای فارسی فعال
               </span>
               <button
                 type="button"
                 onClick={() => setIsTutorSidebarOpen((prev) => !prev)}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer whitespace-nowrap"
               >
                 {isTutorSidebarOpen
                   ? "بستن پنل شابلون‌ها"
@@ -435,15 +429,15 @@ export default function CelpipWritingTask1Page() {
         </div>
       </div>
 
-      {/* Main Split-Screen Workspace (+ Collapsible RTL Tutor Panel when in Tutor Mode) */}
+      {/* Main Split-Screen Workspace (+ Collapsible RTL Practice Panel when in Practice Mode) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Panel: The Prompt */}
         <div
           className={`${
-            mode === "tutor" && isTutorSidebarOpen
+            !isExamOrMock && isTutorSidebarOpen
               ? "lg:col-span-4"
               : "lg:col-span-5"
-          } rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between`}
+          } rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between min-w-0`}
         >
           <div className="space-y-5">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
@@ -457,14 +451,24 @@ export default function CelpipWritingTask1Page() {
 
             <div className="bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700">
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Scenario (هایلایت متن برای ترجمه و تلفظ)
+                Scenario ({isExamOrMock && !evaluation ? "فقط هایلایت فعال است" : "انتخاب متن برای ترجمه و تلفظ"})
               </h2>
-              <p className="text-slate-800 dark:text-slate-100 leading-relaxed text-sm sm:text-base">
+              <p
+                data-selectable-study-text="true"
+                data-study-unlocked={evaluation ? "true" : undefined}
+                dir="ltr"
+                className="text-slate-800 dark:text-slate-100 leading-relaxed text-sm sm:text-base"
+              >
                 {SAMPLE_PROMPT.context}
               </p>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div
+              data-selectable-study-text="true"
+              data-study-unlocked={evaluation ? "true" : undefined}
+              dir="ltr"
+              className="space-y-3 pt-1"
+            >
               <p className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
                 {SAMPLE_PROMPT.instruction}
               </p>
@@ -488,13 +492,15 @@ export default function CelpipWritingTask1Page() {
             dir="rtl"
             className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1 text-end"
           >
-            {mode === "exam" ? (
+            {isExamOrMock ? (
               <>
                 <p className="font-bold text-slate-700 dark:text-slate-300">
-                  شرایط شبیه‌ساز آزمون رسمی فعال است:
+                  {mode === "mock"
+                    ? "شرایط آزمون کامل ماک فعال است:"
+                    : "شرایط شبیه‌ساز آزمون رسمی فعال است:"}
                 </p>
                 <p>
-                  • کپی، پیست (Copy/Paste) و غلط‌گیر املایی مرورگر غیرفعال هستند.
+                  • تایمر غیرقابل توقف است؛ شابلون‌ها، کپی/پیست و بررسی پاراگراف تا ثبت نهایی قفل هستند.
                 </p>
                 <p>
                   • تعداد کلمات باید بین ۱۵۰ تا ۲۰۰ کلمه باشد تا کسر نمره نداشته باشید.
@@ -503,10 +509,10 @@ export default function CelpipWritingTask1Page() {
             ) : (
               <>
                 <p className="font-bold text-emerald-700 dark:text-emerald-400">
-                  مود آموزشی فعال است:
+                  حالت تمرین آزاد فعال است:
                 </p>
                 <p>
-                  • می‌توانید از پنل سمت راست، قالب‌های آماده CLB 9+ را با یک کلیک وارد متن کنید.
+                  • می‌توانید از پنل کناری، قالب‌های آماده CLB 9+ را با یک کلیک وارد متن کنید.
                 </p>
                 <p>
                   • هر پاراگراف را به صورت مجزا با هوش مصنوعی بررسی کنید.
@@ -519,10 +525,10 @@ export default function CelpipWritingTask1Page() {
         {/* Center/Right Panel: The Editor */}
         <div
           className={`${
-            mode === "tutor" && isTutorSidebarOpen
+            !isExamOrMock && isTutorSidebarOpen
               ? "lg:col-span-5"
               : "lg:col-span-7"
-          } rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between`}
+          } rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md p-6 flex flex-col justify-between min-w-0`}
         >
           <div className="flex-1 flex flex-col">
             <div className="flex items-center justify-between mb-3">
@@ -530,11 +536,11 @@ export default function CelpipWritingTask1Page() {
                 htmlFor="celpip-email-editor"
                 className="text-xs font-bold uppercase tracking-wider text-[#1e3c72] dark:text-sky-400"
               >
-                Your Email Response ({mode === "exam" ? "Strict Exam" : "Tutor"})
+                Your Email Response ({mode === "mock" ? "Full Mock" : mode === "exam" ? "Strict Exam" : "Practice"})
               </label>
               {clipboardNotice && (
                 <span className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded">
-                  Copy/Paste is disabled in Exam Mode
+                  Copy/Paste is disabled in Exam/Mock Mode
                 </span>
               )}
             </div>
@@ -546,17 +552,17 @@ export default function CelpipWritingTask1Page() {
               onCopy={handleRestrictedClipboard}
               onPaste={handleRestrictedClipboard}
               onCut={handleRestrictedClipboard}
-              spellCheck={mode === "tutor"}
-              autoCorrect={mode === "tutor" ? "on" : "off"}
-              autoCapitalize={mode === "tutor" ? "on" : "off"}
+              spellCheck={!isExamOrMock}
+              autoCorrect={!isExamOrMock ? "on" : "off"}
+              autoCapitalize={!isExamOrMock ? "on" : "off"}
               autoComplete="off"
               placeholder="Dear Property Manager,&#10;&#10;Type your email response here..."
               className="ltr-box w-full flex-1 min-h-[360px] p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 focus:border-[#1e3c72] focus:ring-2 focus:ring-[#1e3c72]/20 outline-none resize-none font-sans text-slate-900 dark:text-slate-100 text-base leading-relaxed transition"
             />
           </div>
 
-          {/* Instant Paragraph-by-Paragraph AI Checker (Shown in Tutor Mode) */}
-          {mode === "tutor" && (
+          {/* Instant Paragraph-by-Paragraph AI Checker (Shown in Practice Mode only) */}
+          {!isExamOrMock && (
             <div
               dir="rtl"
               className="mt-4 p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3"
@@ -690,8 +696,8 @@ export default function CelpipWritingTask1Page() {
           )}
         </div>
 
-        {/* Collapsible RTL Persian Side-Panel in Tutor Mode: قالب‌های آماده و نکات نمره بالا */}
-        {mode === "tutor" && isTutorSidebarOpen && (
+        {/* Collapsible RTL Persian Side-Panel in Practice Mode: قالب‌های آماده و نکات نمره بالا */}
+        {!isExamOrMock && isTutorSidebarOpen && (
           <aside
             dir="rtl"
             aria-label="CLB 9+ Templates and Tips"
@@ -719,6 +725,8 @@ export default function CelpipWritingTask1Page() {
                     💡 {tpl.faTip}
                   </p>
                   <div
+                    data-selectable-study-text="true"
+                    data-study-unlocked="true"
                     dir="ltr"
                     className="p-2 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 text-start font-mono"
                   >
@@ -1060,7 +1068,12 @@ export default function CelpipWritingTask1Page() {
 
               {isRewriteOpen && (
                 <div className="p-6 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
-                  <div className="whitespace-pre-wrap text-slate-800 dark:text-slate-100 leading-relaxed text-sm sm:text-base font-sans bg-slate-50 dark:bg-slate-950 p-5 rounded-lg border border-slate-200 dark:border-slate-800">
+                  <div
+                    data-selectable-study-text="true"
+                    data-study-unlocked="true"
+                    dir="ltr"
+                    className="whitespace-pre-wrap text-slate-800 dark:text-slate-100 leading-relaxed text-sm sm:text-base font-sans bg-slate-50 dark:bg-slate-950 p-5 rounded-lg border border-slate-200 dark:border-slate-800"
+                  >
                     {evaluation.rewritten_clb_10_version}
                   </div>
                 </div>

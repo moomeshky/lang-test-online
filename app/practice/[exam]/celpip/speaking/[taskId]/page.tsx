@@ -294,17 +294,31 @@ function CelpipSpeakingContent() {
         setActiveExam("CELPIP");
     }, [setActiveExam]);
 
-    const switchMode = (targetMode: "simulator" | "practice") => {
-        setPracticeMode(targetMode);
-        setExamMode(targetMode === "simulator" ? "simulation" : "practice");
+    const urlModeParam = (searchParams.get("mode") || "").trim().toLowerCase();
+    const studyMode: "practice" | "exam" | "mock" =
+        urlModeParam === "mock"
+            ? "mock"
+            : isSimulation || urlModeParam === "exam"
+            ? "exam"
+            : "practice";
+    const isExamOrMock = studyMode === "exam" || studyMode === "mock";
+
+    const switchMode = (targetMode: "practice" | "exam" | "mock") => {
+        const sim = targetMode === "exam" || targetMode === "mock";
+        setPracticeMode(sim ? "simulator" : "practice");
+        setExamMode(sim ? "simulation" : "practice");
+        if (sim) {
+            setShowPracticeHelper(false);
+            setIsTimerPaused(false);
+        }
         const nextParams = new URLSearchParams(
             typeof window !== "undefined" ? window.location.search : searchParams.toString()
         );
-        nextParams.set("mode", targetMode);
+        nextParams.set("mode", targetMode === "exam" ? "simulator" : targetMode);
         router.replace(`/practice/celpip/speaking/${taskNum}?${nextParams.toString()}`, { scroll: false });
     };
 
-    const modeParamValue = isSimulation ? "simulator" : "practice";
+    const modeParamValue = studyMode === "mock" ? "mock" : isExamOrMock ? "simulator" : "practice";
     const initialQParam = searchParams.get("q");
     const [view, setView] = useState<"catalog" | "runner">(
         initialQParam !== null || Boolean(targetQuestionId) ? "runner" : "catalog"
@@ -646,30 +660,65 @@ function CelpipSpeakingContent() {
             : 0;
 
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4">
-            {/* Simulator vs Practice Mode Banner & Switcher */}
+        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4 overflow-x-hidden">
+            {/* 3-Mode Banner & Switcher (Practice | Exam | Mock) */}
             <div
                 dir="rtl"
                 className={`rounded-2xl border p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${
-                    isSimulation
+                    studyMode === "mock"
+                        ? "bg-rose-900 text-white border-rose-800 shadow-sm"
+                        : isExamOrMock
                         ? "bg-rose-600 text-white border-rose-500 shadow-sm"
                         : "bg-emerald-600 text-white border-emerald-500 shadow-sm"
                 }`}
             >
-                <div className="flex items-center gap-2.5 text-xs">
-                    <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
-                    <div>
+                <div className="flex items-center gap-2.5 text-xs min-w-0">
+                    <span className="text-lg shrink-0">
+                        {studyMode === "mock" ? "🏁" : isExamOrMock ? "🔒" : "🌱"}
+                    </span>
+                    <div className="min-w-0">
                         <span className="font-black text-white">
-                            {isSimulation
-                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP (Official Exam Simulator)"
-                                : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
+                            {studyMode === "mock"
+                                ? "حالت آزمون ماک CELPIP (Full Mock Speaking)"
+                                : isExamOrMock
+                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP (Exam Simulator)"
+                                : "حالت تمرین آزاد و آموزشی (Practice & Learning)"}
                         </span>
                         <p className="text-[11px] opacity-90 mt-0.5">
-                            {isSimulation
-                                ? "تایمرهای آماده‌سازی و ضبط غیرقابل توقف • مطالعه بی‌صدای صورت سوال (بدون پخش صوتی) • تک‌ضبطی مطابق نرم‌افزار رسمی Paragon"
+                            {isExamOrMock
+                                ? "تایمرهای آماده‌سازی و ضبط غیرقابل توقف • مطالعه بی‌صدای صورت سوال • تک‌ضبطی و قفل بودن راهنما تا ثبت نهایی"
                                 : "امکان توقف، ریست و رد کردن تایمر • پخش صوتی صورت سوال • شابلون‌های CLB 9+، ترجمه فارسی، لغات کلیدی و نمونه پاسخ صوتی"}
                         </p>
                     </div>
+                </div>
+
+                <div
+                    role="radiogroup"
+                    aria-label="Speaking Mode"
+                    className="inline-flex items-center gap-1 bg-black/20 p-1 rounded-xl shrink-0"
+                >
+                    {(
+                        [
+                            { id: "practice", label: "تمرین آزاد" },
+                            { id: "exam", label: "حالت آزمون" },
+                            { id: "mock", label: "آزمون ماک" },
+                        ] as const
+                    ).map((m) => (
+                        <button
+                            key={m.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={studyMode === m.id}
+                            onClick={() => switchMode(m.id)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
+                                studyMode === m.id
+                                    ? "bg-white text-slate-900 shadow-2xs"
+                                    : "text-white/85 hover:text-white hover:bg-white/10"
+                            }`}
+                        >
+                            {m.label}
+                        </button>
+                    ))}
                 </div>
             </div>
 
@@ -801,7 +850,12 @@ function CelpipSpeakingContent() {
 
                                 {/* Active Stage Prompt Instruction */}
                                 <div className="text-[#222222] bg-[#f7f7f7] p-4 border border-[#d6dce2] text-[14px] leading-relaxed font-en">
-                                    <p className="whitespace-pre-line leading-relaxed">
+                                    <p
+                                        data-selectable-study-text="true"
+                                        data-study-unlocked={evaluationResult ? "true" : undefined}
+                                        dir="ltr"
+                                        className="whitespace-pre-line leading-relaxed"
+                                    >
                                         {phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)}
                                     </p>
                                     {!isSimulation && (

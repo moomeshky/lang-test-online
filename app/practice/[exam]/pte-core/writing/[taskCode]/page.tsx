@@ -66,7 +66,17 @@ function PteCoreWritingContent() {
     const [timerResetKey, setTimerResetKey] = useState(0);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
-    const handleSwitchMode = (nextSimulator: boolean) => {
+    const urlModeParam = (searchParams.get("mode") || "").trim().toLowerCase();
+    const studyMode: "practice" | "exam" | "mock" =
+        urlModeParam === "mock"
+            ? "mock"
+            : isSimulation || urlModeParam === "exam"
+            ? "exam"
+            : "practice";
+    const isExamOrMock = studyMode === "exam" || studyMode === "mock";
+
+    const handleSwitchMode = (targetMode: "practice" | "exam" | "mock") => {
+        const nextSimulator = targetMode === "exam" || targetMode === "mock";
         if (nextSimulator) {
             setPracticeMode("simulator");
             setExamMode("simulation");
@@ -81,7 +91,7 @@ function PteCoreWritingContent() {
                 nextSimulator ? "simulator" : "practice"
             );
         } catch {}
-        const modeStr = nextSimulator ? "simulator" : "practice";
+        const modeStr = targetMode === "mock" ? "mock" : nextSimulator ? "simulator" : "practice";
         router.replace(
             `/practice/pte-core/writing/${taskCode}?q=${currentIndex}&mode=${modeStr}`,
             { scroll: false }
@@ -333,12 +343,18 @@ function PteCoreWritingContent() {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-1 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end sm:self-center">
+                <div
+                    role="radiogroup"
+                    aria-label="PTE Core Writing Mode"
+                    className="flex items-center gap-1 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end sm:self-center"
+                >
                     <button
                         type="button"
-                        onClick={() => handleSwitchMode(false)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 ${
-                            !isSimulation
+                        role="radio"
+                        aria-checked={studyMode === "practice"}
+                        onClick={() => handleSwitchMode("practice")}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                            studyMode === "practice"
                                 ? "bg-emerald-600 text-white shadow-2xs"
                                 : "text-text-muted hover:text-text-main"
                         }`}
@@ -348,27 +364,47 @@ function PteCoreWritingContent() {
                     </button>
                     <button
                         type="button"
-                        onClick={() => handleSwitchMode(true)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 ${
-                            isSimulation
+                        role="radio"
+                        aria-checked={studyMode === "exam"}
+                        onClick={() => handleSwitchMode("exam")}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                            studyMode === "exam"
                                 ? "bg-rose-600 text-white shadow-2xs"
                                 : "text-text-muted hover:text-text-main"
                         }`}
                     >
                         <ShieldAlert className="w-3 h-3" />
-                        <span>شبیه‌ساز آزمون</span>
+                        <span>حالت آزمون</span>
+                    </button>
+                    <button
+                        type="button"
+                        role="radio"
+                        aria-checked={studyMode === "mock"}
+                        onClick={() => handleSwitchMode("mock")}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
+                            studyMode === "mock"
+                                ? "bg-rose-900 text-white shadow-2xs"
+                                : "text-text-muted hover:text-text-main"
+                        }`}
+                    >
+                        <span>🏁 آزمون ماک</span>
                     </button>
                 </div>
             </div>
 
             {/* کادر دستورالعمل پیرسون */}
-            <div dir="ltr" className="text-left bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-200 shadow-xs">
+            <div
+                data-selectable-study-text="true"
+                data-study-unlocked={evaluation ? "true" : undefined}
+                dir="ltr"
+                className="text-left bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-200 shadow-xs"
+            >
                 <span className="font-bold text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">PTE Core Instructions: </span>
                 {spec.instruction}
             </div>
 
             {/* Practice Mode Helper Drawer (Translation, Key Points, Model Answer) */}
-            {!isSimulation && (
+            {!isExamOrMock && (
                 <div
                     dir="rtl"
                     className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 overflow-hidden"
