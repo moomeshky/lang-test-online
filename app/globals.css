@@ -134,7 +134,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-vazir), sans-serif;
   line-height: 1.7;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 /* کلاس اختصاصی برای باکس سوالات انگلیسی و اعداد (جلوگیری از به‌هم‌ریختگی RTL) */
@@ -144,6 +144,7 @@ body {
   text-align: left;
   font-family: var(--font-jakarta), sans-serif;
   line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 
 /* استایل کارت‌های یکدست کل پلتفرم با توکن‌های طراحی معنایی */

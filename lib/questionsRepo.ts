@@ -2214,12 +2214,22 @@ export async function saveQuestion(
   // Invalidate catalog cache so newly saved question is immediately loaded
   catalogCache.invalidate();
 
-  // In browser context, prioritize the server-side admin API route with Service Role Key
+  // In browser context, use the authenticated server-side admin API route
   if (typeof window !== "undefined") {
+    const sb = getSupabaseClient();
+    const { data: sessionData } = sb ? await sb.auth.getSession() : { data: null };
+    const token = sessionData?.session?.access_token;
+    if (!token) {
+      return { local: true, remote: false, error: "Authentication required." };
+    }
+
     try {
       const res = await fetch("/api/admin/save-question", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify(q),
       });
       const data = await res.json();
@@ -2230,24 +2240,22 @@ export async function saveQuestion(
         console.warn("[saveQuestion API notice]", data.error);
         return { local: true, remote: false, error: data.error };
       }
+      return {
+        local: true,
+        remote: false,
+        error: `Save request failed (${res.status}).`,
+      };
     } catch (e) {
-      console.warn("[saveQuestion API error, trying client fallback]", e);
+      console.warn("[saveQuestion API error]", e);
+      return {
+        local: true,
+        remote: false,
+        error: e instanceof Error ? e.message : "Failed to save question.",
+      };
     }
   }
 
-  const sb = getSupabaseClient();
-  if (!sb) return { local: true, remote: false, error: "Supabase is not configured." };
-  try {
-    const { error } = await sb.from("exam_questions").upsert([q]);
-    if (error) return { local: true, remote: false, error: error.message };
-    return { local: true, remote: true };
-  } catch (e) {
-    return {
-      local: true,
-      remote: false,
-      error: e instanceof Error ? e.message : "Supabase error",
-    };
-  }
+  return { local: true, remote: false, error: "Authentication required." };
 }
 
 export async function deleteQuestion(
@@ -2262,39 +2270,46 @@ export async function deleteQuestion(
   // Invalidate catalog cache on deletion
   catalogCache.invalidate();
 
-  // In browser context, use server-side admin API route with Service Role Key
+  // In browser context, use the authenticated server-side admin API route
   if (typeof window !== "undefined") {
+    const sb = getSupabaseClient();
+    const { data: sessionData } = sb ? await sb.auth.getSession() : { data: null };
+    const token = sessionData?.session?.access_token;
+    if (!token) {
+      return { ok: false, remote: false, error: "Authentication required." };
+    }
+
     try {
       const res = await fetch(`/api/admin/save-question?id=${encodeURIComponent(id)}`, {
         method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
       const data = await res.json();
       if (res.ok && data.success) {
         return { ok: true, remote: true };
       }
-    } catch {
-      // Fall through to client
+      if (data.error) {
+        console.warn("[deleteQuestion API notice]", data.error);
+        return { ok: false, remote: false, error: data.error };
+      }
+      return {
+        ok: false,
+        remote: false,
+        error: `Delete request failed (${res.status}).`,
+      };
+    } catch (e) {
+      console.warn("[deleteQuestion API error]", e);
+      return {
+        ok: false,
+        remote: false,
+        error: e instanceof Error ? e.message : "Failed to delete question.",
+      };
     }
   }
 
-  // 2. Execute DELETE FROM exam_questions WHERE id = ... on Supabase
-  const sb = getSupabaseClient();
-  if (!sb) {
-    return { ok: true, remote: false };
-  }
-  try {
-    const { error } = await sb.from("exam_questions").delete().eq("id", id);
-    if (error) {
-      return { ok: true, remote: false, error: error.message };
-    }
-    return { ok: true, remote: true };
-  } catch (e) {
-    return {
-      ok: true,
-      remote: false,
-      error: e instanceof Error ? e.message : "Supabase delete error",
-    };
-  }
+  return { ok: false, remote: false, error: "Authentication required." };
 }
 
 export function deleteLocalQuestion(id: string) {
