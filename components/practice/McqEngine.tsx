@@ -174,15 +174,29 @@ export default function McqEngine({
             </div>
           )}
           {c.audio_script && showScript && (
-            <p className="text-base leading-relaxed whitespace-pre-line text-slate-600 dark:text-slate-300">
+            <p
+              data-selectable-study-text="true"
+              data-study-unlocked="true"
+              className="text-base leading-relaxed whitespace-pre-line text-slate-600 dark:text-slate-300"
+            >
               {c.audio_script}
             </p>
           )}
           {c.passage_text && (
-            <p className="text-base leading-relaxed whitespace-pre-line">{c.passage_text}</p>
+            <p
+              data-selectable-study-text="true"
+              data-study-unlocked={answered === items.length ? "true" : undefined}
+              className="text-base leading-relaxed whitespace-pre-line"
+            >
+              {c.passage_text}
+            </p>
           )}
           {c.document_2 && (
-            <pre className="text-sm whitespace-pre-wrap p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-sans">
+            <pre
+              data-selectable-study-text="true"
+              data-study-unlocked={answered === items.length ? "true" : undefined}
+              className="text-sm whitespace-pre-wrap p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-sans"
+            >
               {c.document_2}
             </pre>
           )}

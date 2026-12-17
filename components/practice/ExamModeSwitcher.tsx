@@ -77,18 +77,18 @@ export default function ExamModeSwitcher({
     <div
       dir="rtl"
       data-exam={resolvedExamKey}
-      className={`w-full min-h-[44px] py-1 flex flex-col md:flex-row items-center justify-between gap-3 select-none transition-colors ${className}`}
+      className={`w-full min-h-[44px] py-1.5 flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-colors ${className}`}
     >
       {/* 1. Right Side (RTL): Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
       <div
-        className="bg-surface p-1 rounded-xl border border-card-border inline-flex items-center gap-0.5 shrink-0 w-full md:w-auto"
+        className="bg-surface p-1 rounded-xl border border-card-border inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar"
         role="radiogroup"
         aria-label="انتخاب حالت آزمون"
       >
         <button
           type="button"
           onClick={() => handleSelect("practice")}
-          className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && !isSimulation
               ? "bg-emerald-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
@@ -103,7 +103,7 @@ export default function ExamModeSwitcher({
         <button
           type="button"
           onClick={() => handleSelect("simulation")}
-          className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && isSimulation
               ? "bg-rose-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
@@ -119,7 +119,7 @@ export default function ExamModeSwitcher({
           <button
             type="button"
             onClick={handleSelectMock}
-            className={`flex-1 md:flex-initial px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isMocksPage
                 ? "bg-rose-900 text-white shadow-2xs"
                 : "text-rose-800 dark:text-rose-300 hover:bg-rose-900/10"
@@ -134,7 +134,7 @@ export default function ExamModeSwitcher({
       </div>
 
       {/* 2. Center: Dynamic Persian Status Text */}
-      <div className="flex-1 flex items-center justify-center min-w-0 px-2 text-center">
+      <div className="flex-1 basis-[240px] flex items-center justify-center min-w-0 px-1 text-center">
         {isMocksPage ? (
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-rose-900 dark:text-rose-200">
             <Target className="w-4 h-4 text-rose-800 dark:text-rose-300 shrink-0 hidden sm:inline" />

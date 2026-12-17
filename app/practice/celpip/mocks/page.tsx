@@ -178,23 +178,23 @@ function CelpipMocksHubContent() {
             )}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]" dir="ltr">
-            <div className="px-2 py-1.5 rounded-lg bg-card border border-card-border flex items-center gap-1.5 text-text-main">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]" dir="ltr">
+            <div className="px-2.5 py-1 rounded-lg bg-card border border-card-border inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-text-main">
               <Headphones className="w-3.5 h-3.5 text-violet-500 shrink-0" />
               <span className="font-bold">L:</span>
               <span className="font-mono text-text-muted">{mock.counts.listening_parts} parts</span>
             </div>
-            <div className="px-2 py-1.5 rounded-lg bg-card border border-card-border flex items-center gap-1.5 text-text-main">
+            <div className="px-2.5 py-1 rounded-lg bg-card border border-card-border inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-text-main">
               <BookOpen className="w-3.5 h-3.5 text-amber-500 shrink-0" />
               <span className="font-bold">R:</span>
               <span className="font-mono text-text-muted">{mock.counts.reading_parts} parts</span>
             </div>
-            <div className="px-2 py-1.5 rounded-lg bg-card border border-card-border flex items-center gap-1.5 text-text-main">
+            <div className="px-2.5 py-1 rounded-lg bg-card border border-card-border inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-text-main">
               <PenTool className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
               <span className="font-bold">W:</span>
               <span className="font-mono text-text-muted">{mock.counts.writing_tasks} tasks</span>
             </div>
-            <div className="px-2 py-1.5 rounded-lg bg-card border border-card-border flex items-center gap-1.5 text-text-main">
+            <div className="px-2.5 py-1 rounded-lg bg-card border border-card-border inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-text-main">
               <Mic className="w-3.5 h-3.5 text-blue-500 shrink-0" />
               <span className="font-bold">S:</span>
               <span className="font-mono text-text-muted">{mock.counts.speaking_tasks} tasks</span>
@@ -328,7 +328,7 @@ function CelpipMocksHubContent() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {filteredMocks.map((mock) => renderMockTestCard(mock))}
         </div>
       )}

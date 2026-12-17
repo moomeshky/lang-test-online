@@ -488,6 +488,8 @@ export default function WritingFeedbackCard({
               </div>
 
               <div
+                data-selectable-study-text="true"
+                data-study-unlocked="true"
                 className="p-4 rounded-xl bg-white dark:bg-slate-950 font-sans text-sm leading-7 text-slate-900 dark:text-slate-100 select-text whitespace-pre-wrap border border-slate-200 dark:border-slate-800"
                 dir="ltr"
               >

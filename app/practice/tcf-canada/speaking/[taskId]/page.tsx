@@ -841,7 +841,7 @@ function TcfSpeakingContent() {
                                 {currentTask.durationLabel}
                             </span>
                         </div>
-                        <p className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed pl-7">
+                        <p data-selectable-study-text="true" className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed pl-7">
                             {promptFr}
                         </p>
                     </div>
@@ -1034,7 +1034,7 @@ function TcfSpeakingContent() {
                                                 />
                                             </div>
                                         </div>
-                                        <p className="text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line font-sans" dir="ltr">
+                                        <p data-selectable-study-text="true" data-study-unlocked="true" className="text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line font-sans" dir="ltr">
                                             {sampleAnswer}
                                         </p>
                                     </div>

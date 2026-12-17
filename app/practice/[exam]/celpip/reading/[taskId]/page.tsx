@@ -450,10 +450,10 @@ function CelpipReadingContent() {
             >
                 <div
                     dir="ltr"
-                    className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]"
+                    className="grid grid-cols-1 md:grid-cols-2 min-h-[620px] md:h-[650px]"
                 >
                     {/* Left Column: Passage & Informational Diagram Table */}
-                    <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#f7f7f7] border-b lg:border-b-0 lg:border-r border-[#d9dee3]">
+                    <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#f7f7f7] border-b md:border-b-0 md:border-r border-[#d9dee3]">
                         <div className="space-y-4">
                             <div className="flex items-center justify-between border-b border-[#e0e4e8] pb-2.5" dir="ltr">
                                 <ParagonInstructionHeader>
@@ -528,13 +528,31 @@ function CelpipReadingContent() {
                         )}
 
                         {currentQ?.content?.passage_text && (
-                            <div className="text-[14px] text-[#3d4145] leading-[1.68] font-en whitespace-pre-line" dir="ltr">
-                                {formatReadingPassage(currentQ.content.passage_text, parseInt(taskNum, 10) || 1)}
+                            <div
+                                data-selectable-study-text="true"
+                                data-study-unlocked={isSubmitted ? "true" : undefined}
+                                className="text-[14px] text-[#3d4145] leading-[1.6] font-en space-y-2.5"
+                                dir="ltr"
+                            >
+                                {formatReadingPassage(currentQ.content.passage_text, parseInt(taskNum, 10) || 1)
+                                    .split(/\n{2,}/)
+                                    .map((para) => para.trim())
+                                    .filter(Boolean)
+                                    .map((para, pIdx) => (
+                                        <p key={pIdx} className="whitespace-pre-line">
+                                            {para}
+                                        </p>
+                                    ))}
                             </div>
                         )}
 
                         {!diagramTable && !inlineClozeText && currentQ?.content?.document_2 && (
-                            <div className="text-xs font-mono text-slate-800 dark:text-slate-100 leading-relaxed bg-amber-50/40 dark:bg-slate-800/60 p-4 rounded-xl border border-amber-200 dark:border-slate-700 whitespace-pre-line" dir="ltr">
+                            <div
+                                data-selectable-study-text="true"
+                                data-study-unlocked={isSubmitted ? "true" : undefined}
+                                className="text-xs font-mono text-slate-800 dark:text-slate-100 leading-relaxed bg-amber-50/40 dark:bg-slate-800/60 p-4 rounded-xl border border-amber-200 dark:border-slate-700 whitespace-pre-line"
+                                dir="ltr"
+                            >
                                 {currentQ.content.document_2}
                             </div>
                         )}

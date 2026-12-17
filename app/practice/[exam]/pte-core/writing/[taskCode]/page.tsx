@@ -435,6 +435,8 @@ function PteCoreWritingContent() {
                                         ✨ نمونه پاسخ استاندارد CLB 9+ ({currentQ.content.sample_answer.trim().split(/\s+/).length} کلمه):
                                     </div>
                                     <p
+                                        data-selectable-study-text="true"
+                                        data-study-unlocked="true"
                                         dir="ltr"
                                         className="font-en text-text-main leading-relaxed whitespace-pre-wrap bg-surface/60 p-3 rounded-lg border border-card-border"
                                     >
@@ -450,7 +452,7 @@ function PteCoreWritingContent() {
             {/* محیط آزمون نوشتن پیرسون */}
             <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col space-y-6 shadow-xs">
                 {/* صورت سوال یا متن خواندن */}
-                <div className={`p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100 ${isSimulation ? "select-none" : "select-text"}`} dir="ltr" onCopy={isSimulation ? (e) => e.preventDefault() : undefined} onCut={isSimulation ? (e) => e.preventDefault() : undefined} onContextMenu={isSimulation ? (e) => e.preventDefault() : undefined}>
+                <div data-selectable-study-text="true" className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100 select-text" dir="ltr" onCopy={isSimulation ? (e) => e.preventDefault() : undefined} onCut={isSimulation ? (e) => e.preventDefault() : undefined} onContextMenu={isSimulation ? (e) => e.preventDefault() : undefined}>
                     {isEmail ? (
                         <div className="space-y-3">
                             <p className="font-semibold text-slate-900 dark:text-white">{situationText}</p>

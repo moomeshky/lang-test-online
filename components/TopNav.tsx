@@ -352,9 +352,9 @@ export default function TopNav() {
       dir="rtl"
       data-exam={activeBrand.dataExam}
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
-      className="sticky top-0 z-40 bg-card/95 backdrop-blur-md text-text-main border-b border-card-border shadow-2xs select-none w-full transition-colors duration-200"
+      className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-3 min-w-0">
         {/* ۱. راست: لوگو + انتخابگر آزمون */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0">
           <Link
@@ -520,43 +520,45 @@ export default function TopNav() {
 
         {/* ۲. وسط: ناوبری تمیز و خوانای ۴ مهارت اصلی */}
         {!isRoot && (
-          <nav
-            aria-label="Skill Navigation"
-            className="hidden md:flex items-center gap-1 h-10 bg-surface/85 p-1 rounded-xl border border-card-border overflow-x-auto no-scrollbar max-w-full min-w-0"
-          >
-            {SKILL_KEYS.map((s) => {
-              const href = `${examHubBase}/${s}`;
-              const active =
-                pathname.startsWith(`${examHubBase}/${s}`) ||
-                pathname.startsWith(`/practice/${examKey}/${s}`);
-              const meta = getSkillMeta(s, examKey);
+          <div className="hidden md:flex flex-1 min-w-0 justify-center">
+            <nav
+              aria-label="Skill Navigation"
+              className="flex items-center gap-1 h-10 bg-surface/85 p-1 rounded-xl border border-card-border overflow-x-auto no-scrollbar max-w-full min-w-0"
+            >
+              {SKILL_KEYS.map((s) => {
+                const href = `${examHubBase}/${s}`;
+                const active =
+                  pathname.startsWith(`${examHubBase}/${s}`) ||
+                  pathname.startsWith(`/practice/${examKey}/${s}`);
+                const meta = getSkillMeta(s, examKey);
 
-              return (
-                <Link
-                  key={s}
-                  href={href}
-                  className={`group h-8 px-3 rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 ${
-                    active
-                      ? "bg-primary text-white shadow-2xs"
-                      : "text-text-main hover:bg-card/80"
-                  }`}
-                  title={`${meta.title} — ${meta.subFa}`}
-                >
-                  <span className="text-sm leading-none shrink-0">{meta.icon}</span>
-                  <span dir="ltr" className="font-en font-extrabold text-[13px] tracking-tight whitespace-nowrap">
-                    {meta.title}
-                  </span>
-                  <span
-                    className={`text-[10px] hidden xl:inline whitespace-nowrap ${
-                      active ? "text-white/85" : "text-text-muted"
+                return (
+                  <Link
+                    key={s}
+                    href={href}
+                    className={`group h-8 px-3 rounded-lg transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
+                      active
+                        ? "bg-primary text-white shadow-2xs"
+                        : "text-text-main hover:bg-card/80"
                     }`}
+                    title={`${meta.title} — ${meta.subFa}`}
                   >
-                    ({meta.subFa})
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
+                    <span className="text-sm leading-none shrink-0">{meta.icon}</span>
+                    <span dir="ltr" className="font-en font-extrabold text-[13px] tracking-tight whitespace-nowrap">
+                      {meta.title}
+                    </span>
+                    <span
+                      className={`text-[10px] hidden xl:inline whitespace-nowrap ${
+                        active ? "text-white/85" : "text-text-muted"
+                      }`}
+                    >
+                      ({meta.subFa})
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
         )}
 
         {/* ۳. چپ: تغییر حالت آزمون، پلنر، ادمین، پروفایل و دارک‌مود */}

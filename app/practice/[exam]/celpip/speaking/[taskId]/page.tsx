@@ -979,7 +979,7 @@ function CelpipSpeakingContent() {
 
                     {/* Non-Task-5 Official Paragon Prompt Bar */}
                     {!hasStructuredTask5 && (
-                        <div className="border-b border-[#d9dee3] pb-4 space-y-2.5" dir="ltr">
+                        <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-2.5" dir="ltr">
                             <ParagonInstructionHeader>
                                 <span className="whitespace-pre-line font-bold">{promptText}</span>
                             </ParagonInstructionHeader>
@@ -1224,7 +1224,7 @@ function CelpipSpeakingContent() {
                                                     label="Listen to Sample"
                                                 />
                                             </div>
-                                            <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                                            <p data-selectable-study-text="true" data-study-unlocked="true" className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
                                                 {sampleAnswer}
                                             </p>
                                         </div>

@@ -501,7 +501,7 @@ function TcfWritingContent() {
                                             <FileText className="w-3.5 h-3.5" />
                                             <span>DOCUMENT 1 (Point de vue A) :</span>
                                         </div>
-                                        <p className="text-slate-800 dark:text-slate-200">{doc1Text}</p>
+                                        <p data-selectable-study-text="true" className="text-slate-800 dark:text-slate-200">{doc1Text}</p>
                                     </div>
                                 )}
                                 {doc2Text && (
@@ -510,13 +510,13 @@ function TcfWritingContent() {
                                             <FileText className="w-3.5 h-3.5" />
                                             <span>DOCUMENT 2 (Point de vue B — Opposé) :</span>
                                         </div>
-                                        <p className="text-slate-800 dark:text-slate-200">{doc2Text}</p>
+                                        <p data-selectable-study-text="true" className="text-slate-800 dark:text-slate-200">{doc2Text}</p>
                                     </div>
                                 )}
                             </div>
                         )}
 
-                        <div className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-[var(--card-border)] whitespace-pre-line" dir="ltr">
+                        <div data-selectable-study-text="true" className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-[var(--card-border)] whitespace-pre-line" dir="ltr">
                             {subjectText}
                         </div>
 
@@ -588,7 +588,7 @@ function TcfWritingContent() {
                                                 <div className="font-bold text-teal-600 dark:text-teal-400 mb-1">
                                                     📝 نمونه نگارش کامل سطح NCLC 9–10:
                                                 </div>
-                                                <p className="text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="ltr">
+                                                <p data-selectable-study-text="true" data-study-unlocked="true" className="text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed" dir="ltr">
                                                     {sampleAnswer}
                                                 </p>
                                             </div>

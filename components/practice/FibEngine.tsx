@@ -164,7 +164,11 @@ function GapEngine({
         </div>
       )}
 
-      <div className={`${CARD} ltr-box`}>
+      <div
+        data-selectable-study-text="true"
+        data-study-unlocked={checked ? "true" : undefined}
+        className={`${CARD} ltr-box`}
+      >
         <p className="text-lg leading-[2.4]">
           {parts.map((p, i) => {
             const m = p.match(/^\{\{(\d+)\}\}$/);

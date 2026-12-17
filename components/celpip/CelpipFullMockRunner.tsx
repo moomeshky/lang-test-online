@@ -1773,9 +1773,9 @@ export default function CelpipFullMockRunner({
 
         const cleanReadingTitle = part.title.replace(/^Part\s+\d+:\s*/i, "");
         return (
-          <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[650px]">
+          <div dir="ltr" className="grid grid-cols-1 md:grid-cols-2 min-h-[620px] md:h-[650px]">
             {/* Left Pane (50%, Official #f5f5f5 + Independent Scroll) */}
-            <div className="bg-[#f5f5f5] p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] space-y-4 overflow-y-auto">
+            <div className="bg-[#f5f5f5] p-5 sm:p-6 border-b md:border-b-0 md:border-r border-[#cccccc] space-y-4 overflow-y-auto">
               <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
                 Reading Part {part.part_number}: {cleanReadingTitle}
               </h2>
@@ -1810,13 +1810,29 @@ export default function CelpipFullMockRunner({
               )}
 
               {formattedPassage && !(part.part_number === 2 && part.image_url && formattedPassage.startsWith("Examine the informational diagram")) && (
-                <div className="text-[14px] text-[#222222] leading-[1.68] whitespace-pre-line font-en" dir="ltr">
-                  {formattedPassage}
+                <div
+                  data-selectable-study-text="true"
+                  className="text-[14px] text-[#222222] leading-[1.6] font-en space-y-2.5"
+                  dir="ltr"
+                >
+                  {formattedPassage
+                    .split(/\n{2,}/)
+                    .map((para) => para.trim())
+                    .filter(Boolean)
+                    .map((para, pIdx) => (
+                      <p key={pIdx} className="whitespace-pre-line">
+                        {para}
+                      </p>
+                    ))}
                 </div>
               )}
 
               {!inlineCloze && part.secondary_passage && (
-                <div className="text-[13.5px] text-[#222222] leading-[1.65] bg-white p-4 border border-[#c6cbd1] whitespace-pre-line font-en" dir="ltr">
+                <div
+                  data-selectable-study-text="true"
+                  className="text-[13.5px] text-[#222222] leading-[1.65] bg-white p-4 border border-[#c6cbd1] whitespace-pre-line font-en"
+                  dir="ltr"
+                >
                   {formatReadingPassage(part.secondary_passage, part.part_number)}
                 </div>
               )}
@@ -1925,7 +1941,11 @@ export default function CelpipFullMockRunner({
                 <span>Read the following information.</span>
               </div>
 
-              <div className="text-[14px] text-[#222222] leading-[1.65] whitespace-pre-line font-en" dir="ltr">
+              <div
+                data-selectable-study-text="true"
+                className="text-[14px] text-[#222222] leading-[1.65] whitespace-pre-line font-en"
+                dir="ltr"
+              >
                 {task.prompt_text}
               </div>
             </div>

@@ -582,6 +582,8 @@ function TcfReadingContent() {
 
                     {currentQ?.content?.passage_text && (
                         <div
+                            data-selectable-study-text="true"
+                            data-study-unlocked={isSubmitted ? "true" : undefined}
                             className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-[var(--card-border)] text-sm text-[var(--text-main)] leading-relaxed font-serif whitespace-pre-line"
                             dir="ltr"
                         >

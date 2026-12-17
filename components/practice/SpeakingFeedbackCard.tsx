@@ -1155,6 +1155,8 @@ export default function SpeakingFeedbackCard({
               </div>
               <p
                 dir="ltr"
+                data-selectable-study-text="true"
+                data-study-unlocked="true"
                 className="text-xs text-text-muted font-en bg-background/60 px-3 py-2 rounded-lg border border-card-border leading-relaxed"
               >
                 {transcript ? transcript : "No speech detected."}

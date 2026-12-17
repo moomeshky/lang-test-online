@@ -851,6 +851,8 @@ function CelpipListeningContent() {
 
                                 {(isSubmitted || showTranscriptInPractice) && (
                                     <div
+                                        data-selectable-study-text="true"
+                                        data-study-unlocked={isSubmitted ? "true" : undefined}
                                         className="text-[13px] text-[#333333] leading-relaxed font-en bg-white p-4 border border-[#d0d6dc] whitespace-pre-line"
                                         dir="ltr"
                                     >

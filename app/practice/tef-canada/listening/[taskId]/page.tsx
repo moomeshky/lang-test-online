@@ -615,6 +615,8 @@ function TefListeningContent() {
 
                         {showTranscriptInPractice && (
                             <div
+                                data-selectable-study-text="true"
+                                data-study-unlocked="true"
                                 className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-[var(--card-border)] text-xs leading-relaxed text-[var(--text-main)]"
                                 dir="ltr"
                             >
@@ -629,6 +631,8 @@ function TefListeningContent() {
 
                 {isSimulation && isSubmitted && audioText && (
                     <div
+                        data-selectable-study-text="true"
+                        data-study-unlocked="true"
                         className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-[var(--card-border)] text-xs leading-relaxed text-[var(--text-main)]"
                         dir="ltr"
                     >

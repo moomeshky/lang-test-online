@@ -582,7 +582,7 @@ function TcfListeningContent() {
                         </div>
 
                         {showTranscriptInPractice && (
-                            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-[var(--card-border)] text-xs leading-relaxed text-[var(--text-main)]" dir="ltr">
+                            <div data-selectable-study-text="true" data-study-unlocked="true" className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-[var(--card-border)] text-xs leading-relaxed text-[var(--text-main)]" dir="ltr">
                                 <div className="font-bold text-indigo-600 dark:text-indigo-400 mb-1">
                                     📜 Transcription officielle du document sonore :
                                 </div>
@@ -594,7 +594,7 @@ function TcfListeningContent() {
 
                 {/* Show Transcript automatically after submission in Simulator Mode */}
                 {isSimulation && isSubmitted && audioText && (
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-[var(--card-border)] text-xs leading-relaxed text-[var(--text-main)]" dir="ltr">
+                    <div data-selectable-study-text="true" data-study-unlocked="true" className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-[var(--card-border)] text-xs leading-relaxed text-[var(--text-main)]" dir="ltr">
                         <div className="font-bold text-[var(--theme-primary)] mb-1">
                             📜 Transcription du document sonore (déverrouillée après validation) :
                         </div>

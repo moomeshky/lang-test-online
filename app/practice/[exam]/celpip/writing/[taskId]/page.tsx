@@ -430,7 +430,7 @@ function CelpipWritingContent() {
                                 )}
                             </div>
 
-                            <div className="text-[14px] text-[#3d4145] leading-[1.65] font-en" dir="ltr">
+                            <div data-selectable-study-text="true" className="text-[14px] text-[#3d4145] leading-[1.65] font-en" dir="ltr">
                                 <p className="whitespace-pre-line leading-relaxed">{topicText}</p>
 
                                 {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
@@ -571,7 +571,7 @@ function CelpipWritingContent() {
                                                 <div className="font-bold text-emerald-700 dark:text-emerald-400 mb-1" dir="rtl">
                                                     🌟 نمونه پاسخ استاندارد (CLB 10+ Sample Response):
                                                 </div>
-                                                <p className="text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed text-[11px]">
+                                                <p data-selectable-study-text="true" data-study-unlocked="true" className="text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed text-[11px]">
                                                     {sampleAnswer}
                                                 </p>
                                             </div>

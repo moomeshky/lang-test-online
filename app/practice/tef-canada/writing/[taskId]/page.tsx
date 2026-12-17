@@ -483,7 +483,7 @@ function TefWritingContent() {
                             <h3 className="font-extrabold text-xs sm:text-sm text-slate-900 dark:text-white tracking-wide">
                                 {headlineText}
                             </h3>
-                            <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
+                            <p data-selectable-study-text="true" className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                                 {promptSentence}
                             </p>
                         </div>
@@ -568,6 +568,8 @@ function TefWritingContent() {
                                                     📝 نمونه نگارش کامل سطح NCLC 9–10:
                                                 </div>
                                                 <p
+                                                    data-selectable-study-text="true"
+                                                    data-study-unlocked="true"
                                                     className="text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed"
                                                     dir="ltr"
                                                 >

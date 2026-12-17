@@ -815,7 +815,7 @@ function TefSpeakingContent() {
                                 {currentTask.durationLabel}
                             </span>
                         </div>
-                        <p className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed pl-7">
+                        <p data-selectable-study-text="true" className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed pl-7">
                             {adText}
                         </p>
                     </div>
@@ -1020,6 +1020,8 @@ function TefSpeakingContent() {
                                             </div>
                                         </div>
                                         <p
+                                            data-selectable-study-text="true"
+                                            data-study-unlocked="true"
                                             className="text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line font-sans"
                                             dir="ltr"
                                         >

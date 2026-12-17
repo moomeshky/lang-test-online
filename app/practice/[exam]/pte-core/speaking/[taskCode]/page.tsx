@@ -917,6 +917,8 @@ function PteCoreSpeakingContent() {
                     />
                   </div>
                   <p
+                    data-selectable-study-text="true"
+                    data-study-unlocked="true"
                     dir="ltr"
                     className="font-en text-text-main leading-relaxed bg-surface/60 p-3 rounded-lg border border-card-border"
                   >
@@ -1058,7 +1060,7 @@ function PteCoreSpeakingContent() {
                     trimmedPrompt.toLowerCase() === (currentQ?.title || "").trim().toLowerCase());
                 if (isRedundantDescribePrompt) return null;
                 return (
-                  <div className="p-5 sm:p-6 bg-surface/60 rounded-xl border border-card-border">
+                  <div data-selectable-study-text="true" className="p-5 sm:p-6 bg-surface/60 rounded-xl border border-card-border">
                     <p className="font-en text-base sm:text-lg leading-relaxed text-text-main select-text font-medium">
                       {promptText}
                     </p>
