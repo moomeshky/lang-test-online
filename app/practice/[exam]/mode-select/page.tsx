@@ -64,7 +64,7 @@ function getModeOptions(examKey: ExamKey): ModeOption[] {
       titleFa: "تمرین در حالت آزمون",
       titleEn: "Exam Simulator Mode · Single-Skill / Task",
       scopePills: [
-        { icon: "🎯", label: "تک‌مهارته / تک‌تسک" },
+        { icon: "🎯", label: "تک‌مهارته / تسک" },
         { icon: "⏱️", label: "تایمر رسمی هر تسک" },
         { icon: "🔒", label: "راهنما قفل تا ثبت" },
       ],
@@ -75,7 +75,7 @@ function getModeOptions(examKey: ExamKey): ModeOption[] {
         "قفل بودن راهنما، ترجمه لغات و پاسخ نمونه تا ثبت نهایی پاسخ",
         "تک‌پخش صوت رسمی و محاسبه دقیق نمره منطبق با CLB / NCLC",
       ],
-      ctaText: "شروع تمرین تک‌تسک زمان‌دار",
+      ctaText: "شروع تمرین تسک زمان‌دار",
       accentCard: "border-rose-200/80 dark:border-rose-900/60 hover:border-rose-500",
       accentBadge: "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800",
       accentPill: "bg-rose-50/70 dark:bg-rose-950/35 text-rose-800 dark:text-rose-200 border-rose-200/80 dark:border-rose-800/70",

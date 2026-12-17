@@ -112,7 +112,7 @@ export default function ExamModeSwitcher({
           role="radio"
         >
           <Trophy className="w-3.5 h-3.5 shrink-0" />
-          <span>شبیه‌ساز تک‌تسک</span>
+          <span>شبیه‌ساز تسک</span>
         </button>
 
         {resolvedExamKey === "celpip" && (
@@ -147,10 +147,10 @@ export default function ExamModeSwitcher({
             <ShieldCheck className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
             <span className="leading-snug">
               {isWritingPage
-                ? "شبیه‌ساز تک‌تسک: تایمر رسمی همین تسک، قفل بودن راهنما و شابلون تا ثبت نهایی"
+                ? "شبیه‌ساز تسک: تایمر رسمی همین تسک، قفل بودن راهنما و شابلون تا ثبت نهایی"
                 : isReadingPage
-                ? "شبیه‌ساز تک‌تسک: تایمر رسمی همین تسک و قفل بودن پاسخ نمونه تا ثبت نهایی"
-                : "شبیه‌ساز تک‌تسک: تایمر رسمی همین تسک، تک‌پخش صوت و قفل بودن راهنما تا ثبت نهایی"}
+                ? "شبیه‌ساز تسک: تایمر رسمی همین تسک و قفل بودن پاسخ نمونه تا ثبت نهایی"
+                : "شبیه‌ساز تسک: تایمر رسمی همین تسک، تک‌پخش صوت و قفل بودن راهنما تا ثبت نهایی"}
             </span>
           </div>
         ) : (
