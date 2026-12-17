@@ -50,6 +50,61 @@ interface RawQuestionPayload {
   is_prediction?: boolean;
 }
 
+async function requireAdmin(req: NextRequest) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !serviceRoleKey) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "پیکربندی کلید سرور Supabase (SUPABASE_SERVICE_ROLE_KEY) یافت نشد." },
+        { status: 500 }
+      ),
+    };
+  }
+
+  const authHeader = req.headers.get("authorization") || "";
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const token = match?.[1]?.trim();
+
+  if (!token) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "احراز هویت الزامی است." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+  });
+
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "توکن نامعتبر یا منقضی شده است." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  if (data.user.app_metadata?.role !== "admin") {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "شما دسترسی مدیر برای این عملیات را ندارید." },
+        { status: 403 }
+      ),
+    };
+  }
+
+  return { supabase, user: data.user };
+}
+
 function normalizeInputItem(item: RawQuestionPayload) {
   const normExam = (canonicalExamKey(item.exam || item.exam_type) || item.exam || item.exam_type || "celpip").toLowerCase() as ExamKey;
   const normSkill = (item.skill || "writing").toLowerCase().trim() as SkillKey;
@@ -186,6 +241,10 @@ function normalizeInputItem(item: RawQuestionPayload) {
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = await requireAdmin(req);
+    if ("errorResponse" in auth) return auth.errorResponse;
+    const { supabase } = auth;
+
     const body = await req.json();
 
     if (!body) {
@@ -208,27 +267,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceRoleKey =
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-    if (!supabaseUrl || !serviceRoleKey) {
-      return NextResponse.json(
-        { success: false, error: "پیکربندی کلید سرور Supabase یافت نشد." },
-        { status: 500 }
-      );
-    }
-
-    // Initialize Supabase admin client with Service Role Key to bypass RLS policies
-    const supabase = createClient(supabaseUrl, serviceRoleKey, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-      },
-    });
-
     const normalized = rawItems.map(normalizeInputItem);
     const examQuestionsRecords = normalized.map((n) => n.examQuestionsPayload);
     const flatQuestionsRecords = normalized.map((n) => n.flatQuestionsPayload);
@@ -249,7 +287,6 @@ export async function POST(req: NextRequest) {
         dataExam.forEach((r) => r.id && savedIds.push(r.id));
       }
     } else {
-      // If error is NOT table-not-found (42P01 / PGRST205), note error
       if (errExam.code !== "42P01" && errExam.code !== "PGRST205") {
         lastError = errExam.message;
         console.warn("[save-question] exam_questions upsert error:", errExam.message);
@@ -276,7 +313,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // If both failed and we encountered a hard error
     if (!savedToAny && lastError) {
       return NextResponse.json(
         { success: false, error: `خطا در ذخیره در Supabase: ${lastError}` },
@@ -306,6 +342,10 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    const auth = await requireAdmin(req);
+    if ("errorResponse" in auth) return auth.errorResponse;
+    const { supabase } = auth;
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
 
@@ -313,25 +353,18 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ success: false, error: "شناسه سوال الزامی است." }, { status: 400 });
     }
 
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const serviceRoleKey =
-      process.env.SUPABASE_SERVICE_ROLE_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-    if (!supabaseUrl || !serviceRoleKey) {
+    const { error: errExam } = await supabase.from("exam_questions").delete().eq("id", id);
+    if (errExam && errExam.code !== "42P01" && errExam.code !== "PGRST205") {
       return NextResponse.json(
-        { success: false, error: "پیکربندی کلید سرور Supabase یافت نشد." },
+        { success: false, error: `خطا در حذف از Supabase: ${errExam.message}` },
         { status: 500 }
       );
     }
 
-    const supabase = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-
-    await supabase.from("exam_questions").delete().eq("id", id);
-    await supabase.from("questions").delete().eq("id", id);
+    const { error: errFlat } = await supabase.from("questions").delete().eq("id", id);
+    if (errFlat && errFlat.code !== "42P01" && errFlat.code !== "PGRST205") {
+      console.warn("[save-question] legacy questions delete notice:", errFlat.message);
+    }
 
     return NextResponse.json({ success: true, message: "سوال با موفقیت حذف گردید." });
   } catch (err: unknown) {
@@ -341,4 +374,3 @@ export async function DELETE(req: NextRequest) {
     );
   }
 }
-
