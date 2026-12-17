@@ -726,6 +726,8 @@ function HiwEngine({
 
         {!isSimulator && showAudioScript && audioScript && (
           <div
+            data-selectable-study-text="true"
+            data-study-unlocked="true"
             dir="ltr"
             className="ltr-box p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
           >

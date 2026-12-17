@@ -2,7 +2,7 @@
 
 import React, { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { usePlatform } from "@/components/PlatformContext";
 import {
   getReadingSetByPart,
@@ -10,13 +10,60 @@ import {
   type QuizQuestionItem,
 } from "@/lib/comprehensionQuestionsData";
 
+type ReadingStudyMode = "practice" | "exam" | "mock";
+
+function parseStudyMode(raw: string | null): ReadingStudyMode {
+  const val = (raw || "").trim().toLowerCase();
+  if (val === "mock") return "mock";
+  if (val === "exam" || val === "simulator" || val === "simulation") return "exam";
+  return "practice";
+}
+
 function ReadingPartWorkspaceInner() {
   const params = useParams<{ partId: string }>();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const partId = params?.partId || "1";
 
-  const { activeExam } = usePlatform();
+  const { activeExam, setExamMode, setPracticeMode } = usePlatform();
   const currentSet = getReadingSetByPart(partId, activeExam);
   const siblingSets = getSetsBySkillAndExam("reading", currentSet.exam);
+
+  // 3 Study Modes: practice (default) | exam | mock
+  const [mode, setMode] = useState<ReadingStudyMode>(() =>
+    parseStudyMode(searchParams.get("mode"))
+  );
+  const isExamOrMock = mode === "exam" || mode === "mock";
+
+  useEffect(() => {
+    const paramMode = searchParams.get("mode");
+    if (paramMode) {
+      setMode(parseStudyMode(paramMode));
+    }
+  }, [searchParams]);
+
+  // Keep global platform mode aligned so SelectableTextPopover enforces highlight-only in exam/mock
+  useEffect(() => {
+    if (mode === "exam" || mode === "mock") {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+    } else {
+      setPracticeMode("practice");
+      setExamMode("practice");
+    }
+  }, [mode, setExamMode, setPracticeMode]);
+
+  const handleModeChange = (nextMode: ReadingStudyMode) => {
+    setMode(nextMode);
+    if ((nextMode === "exam" || nextMode === "mock") && !isSetSubmitted) {
+      setCheckedQuestions({});
+    }
+    if (typeof window !== "undefined") {
+      const qs = new URLSearchParams(searchParams?.toString() || "");
+      qs.set("mode", nextMode);
+      router.replace(`${window.location.pathname}?${qs.toString()}`, { scroll: false });
+    }
+  };
 
   // Quiz State
   const [selectedOptions, setSelectedOptions] = useState<
@@ -56,6 +103,7 @@ function ReadingPartWorkspaceInner() {
   }, [isSetSubmitted, secondsRemaining]);
 
   const handleCheckSingleQuestion = (qId: string) => {
+    if (isExamOrMock) return;
     if (selectedOptions[qId] === undefined) return;
     setCheckedQuestions((prev) => ({ ...prev, [qId]: true }));
   };
@@ -158,10 +206,40 @@ function ReadingPartWorkspaceInner() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* 3-Mode Switcher: Practice | Exam | Mock */}
+          <div
+            role="radiogroup"
+            aria-label="Reading Study Mode"
+            className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 gap-0.5"
+          >
+            {(
+              [
+                { id: "practice", label: "تمرین آزاد", activeCls: "bg-emerald-600 text-white shadow-2xs" },
+                { id: "exam", label: "حالت آزمون", activeCls: "bg-rose-600 text-white shadow-2xs" },
+                { id: "mock", label: "آزمون ماک", activeCls: "bg-rose-900 text-white shadow-2xs" },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="radio"
+                aria-checked={mode === item.id}
+                onClick={() => handleModeChange(item.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
+                  mode === item.id
+                    ? item.activeCls
+                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           {siblingSets.map((s) => (
             <Link
               key={s.id}
-              href={`/reading/part/${s.taskId}`}
+              href={`/reading/part/${s.taskId}?mode=${mode}`}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
                 s.taskId === currentSet.taskId
                   ? "bg-[#1e3c72] text-white shadow-2xs"
@@ -172,7 +250,10 @@ function ReadingPartWorkspaceInner() {
             </Link>
           ))}
 
-          <span className="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 font-mono text-xs font-extrabold">
+          <span
+            role="timer"
+            className="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 font-mono text-xs font-extrabold"
+          >
             ⏳ {Math.floor(secondsRemaining / 60)}:
             {String(secondsRemaining % 60).padStart(2, "0")}
           </span>
@@ -247,17 +328,27 @@ function ReadingPartWorkspaceInner() {
               📖 Official Reading Passage • Part {currentSet.taskId}
             </span>
             <span dir="rtl" className="text-[11px] font-bold text-slate-400">
-              هر لغت را هایلایت کنید تا ترجمه و ذخیره در فلش‌کارت فعال شود
+              {isExamOrMock && !isSetSubmitted
+                ? "حالت آزمون/ماک: فقط هایلایت متن فعال است"
+                : "هر لغت را انتخاب کنید تا ترجمه، تلفظ و ذخیره فعال شود"}
             </span>
           </div>
 
           {currentSet.passageTitle && (
-            <h2 className="ltr-box text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+            <h2
+              data-selectable-study-text="true"
+              data-study-unlocked={isSetSubmitted ? "true" : undefined}
+              className="ltr-box text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+            >
               {currentSet.passageTitle}
             </h2>
           )}
 
-          <div className="ltr-box space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-8">
+          <div
+            data-selectable-study-text="true"
+            data-study-unlocked={isSetSubmitted ? "true" : undefined}
+            className="ltr-box space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-8"
+          >
             {(currentSet.passageParagraphs || []).map((para, i) => (
               <p key={i} className="whitespace-pre-line">
                 {para}
@@ -308,7 +399,8 @@ function ReadingPartWorkspaceInner() {
         }`}>
           {currentSet.questions.map((q, index) => {
             const pickedIdx = selectedOptions[q.id];
-            const isChecked = !!checkedQuestions[q.id] || isSetSubmitted;
+            const isChecked =
+              isSetSubmitted || (!isExamOrMock && !!checkedQuestions[q.id]);
 
             return (
               <div
@@ -328,7 +420,11 @@ function ReadingPartWorkspaceInner() {
                   </div>
                 </div>
 
-                <p className="ltr-box text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+                <p
+                  data-selectable-study-text="true"
+                  data-study-unlocked={isSetSubmitted ? "true" : undefined}
+                  className="ltr-box text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed"
+                >
                   {q.prompt}
                 </p>
 
@@ -400,17 +496,23 @@ function ReadingPartWorkspaceInner() {
                   })}
                 </div>
 
-                {/* Instant Check Answer */}
+                {/* Instant Check Answer (Practice mode only; locked until final submit in Exam/Mock) */}
                 <div className="flex items-center justify-between pt-1">
                   {!isChecked ? (
-                    <button
-                      type="button"
-                      disabled={pickedIdx === undefined}
-                      onClick={() => handleCheckSingleQuestion(q.id)}
-                      className="px-4 py-2 rounded-xl bg-[#1e3c72] hover:bg-[#162d57] disabled:opacity-40 text-white text-xs font-extrabold transition cursor-pointer"
-                    >
-                      ✓ بررسی پاسخ (Check Answer)
-                    </button>
+                    isExamOrMock ? (
+                      <span dir="rtl" className="text-[11px] font-semibold text-slate-400">
+                        🔒 بررسی پاسخ و توضیحات تا ثبت نهایی قفل است
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={pickedIdx === undefined}
+                        onClick={() => handleCheckSingleQuestion(q.id)}
+                        className="px-4 py-2 rounded-xl bg-[#1e3c72] hover:bg-[#162d57] disabled:opacity-40 text-white text-xs font-extrabold transition cursor-pointer"
+                      >
+                        ✓ بررسی پاسخ (Check Answer)
+                      </button>
+                    )
                   ) : (
                     <span className="text-xs font-extrabold text-slate-500">
                       {pickedIdx === q.correctIdx
@@ -460,7 +562,8 @@ function ReadingPartWorkspaceInner() {
 
       {/* Score Summary Card */}
       {(isSetSubmitted ||
-        Object.keys(checkedQuestions).length === totalQuestions) && (
+        (!isExamOrMock &&
+          Object.keys(checkedQuestions).length === totalQuestions)) && (
         <section className="rounded-3xl bg-gradient-to-r from-emerald-900 via-[#1e3c72] to-slate-900 text-white p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-950">

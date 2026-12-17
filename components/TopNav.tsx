@@ -21,6 +21,7 @@ import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import { getGuestPendingCount } from "@/lib/guestStore";
+import { getVisibleExamConfigs, isExamKeyVisible } from "@/lib/examConfig";
 
 export const EXAM_ROOT_HUBS: Record<ExamKey, string> = {
   celpip: "/practice/celpip",
@@ -344,8 +345,11 @@ export default function TopNav() {
     router.push(targetRoute);
   };
 
-  const englishExams = EXAM_CATALOG.filter((e) => e.lang === "en");
-  const frenchExams = EXAM_CATALOG.filter((e) => e.lang === "fr");
+  const visibleExamConfigs = getVisibleExamConfigs();
+  const visibleCatalog = EXAM_CATALOG.filter((e) => isExamKeyVisible(e.key));
+  const englishExams = visibleCatalog.filter((e) => e.lang === "en");
+  const frenchExams = visibleCatalog.filter((e) => e.lang === "fr");
+  const useCompactToggle = visibleExamConfigs.length <= 2;
 
   return (
     <header
@@ -371,6 +375,40 @@ export default function TopNav() {
           </Link>
 
           {!isRoot && (
+            useCompactToggle ? (
+              <div
+                className="inline-flex items-center h-10 rounded-xl bg-surface border border-card-border p-1 gap-1 shrink-0"
+                role="group"
+                aria-label="تغییر آزمون"
+              >
+                {visibleExamConfigs.map((cfg) => {
+                  const isSelected = cfg.key === examKey;
+                  return (
+                    <button
+                      key={cfg.slug}
+                      type="button"
+                      data-exam={cfg.dataExam}
+                      onClick={() => switchExam(cfg.key)}
+                      aria-pressed={isSelected}
+                      className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                        isSelected
+                          ? "bg-primary text-white shadow-2xs"
+                          : "text-text-muted hover:text-text-main hover:bg-card"
+                      }`}
+                      title={cfg.fullTitle}
+                    >
+                      <FlagIcon
+                        country={cfg.flags[0]}
+                        className="w-3.5 h-2.5 rounded-[2px] object-cover shrink-0"
+                      />
+                      <span dir="ltr" className="font-en tracking-wide font-extrabold">
+                        {cfg.key === "celpip" ? "CELPIP" : cfg.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
             <div className="relative" ref={dropdownRef}>
               <div className="flex items-center h-10 rounded-xl bg-surface border border-card-border p-1 gap-1">
                 <button
@@ -426,6 +464,7 @@ export default function TopNav() {
                   </div>
 
                   {/* گروه انگلیسی */}
+                  {englishExams.length > 0 && (
                   <div className="space-y-1">
                     <div className="px-2 py-0.5 text-[11px] font-bold text-text-muted flex items-center gap-1.5">
                       <FlagIcon country="ca" className="w-4 h-2.5 rounded-xs" />
@@ -468,8 +507,10 @@ export default function TopNav() {
                       );
                     })}
                   </div>
+                  )}
 
                   {/* گروه فرانسوی */}
+                  {frenchExams.length > 0 && (
                   <div className="space-y-1 pt-1.5 border-t border-card-border">
                     <div className="px-2 py-0.5 text-[11px] font-bold text-text-muted flex items-center gap-1.5">
                       <FlagIcon country="ca" className="w-4 h-2.5 rounded-xs" />
@@ -512,9 +553,11 @@ export default function TopNav() {
                       );
                     })}
                   </div>
+                  )}
                 </div>
               )}
             </div>
+            )
           )}
         </div>
 

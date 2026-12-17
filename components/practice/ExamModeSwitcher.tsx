@@ -97,7 +97,7 @@ export default function ExamModeSwitcher({
           role="radio"
         >
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
-          <span>تمرین خودخوان</span>
+          <span>تمرین آزاد</span>
         </button>
 
         <button
@@ -112,7 +112,7 @@ export default function ExamModeSwitcher({
           role="radio"
         >
           <Trophy className="w-3.5 h-3.5 shrink-0" />
-          <span>شبیه‌ساز رسمی</span>
+          <span>شبیه‌ساز تک‌تسک</span>
         </button>
 
         {resolvedExamKey === "celpip" && (
@@ -128,7 +128,7 @@ export default function ExamModeSwitcher({
             role="radio"
           >
             <Target className="w-3.5 h-3.5 shrink-0" />
-            <span>آزمون ماک (۲۸)</span>
+            <span>آزمون کامل ماک (۲۸)</span>
           </button>
         )}
       </div>
@@ -139,7 +139,7 @@ export default function ExamModeSwitcher({
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-rose-900 dark:text-rose-200">
             <Target className="w-4 h-4 text-rose-800 dark:text-rose-300 shrink-0 hidden sm:inline" />
             <span className="leading-snug">
-              ۲۸ آزمون کامل ۴ مهارته CELPIP (~۱۶۰ دقیقه) همراه با دستورالعمل رسمی و کارنامه CLB
+              آزمون کامل ماک: اجرای متوالی ۴ مهارت (~۱۶۰ دقیقه)، سوال دستگرمی و ذخیره خودکار محل توقف
             </span>
           </div>
         ) : isSimulation ? (
@@ -147,10 +147,10 @@ export default function ExamModeSwitcher({
             <ShieldCheck className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
             <span className="leading-snug">
               {isWritingPage
-                ? "شرایط رسمی: زمان‌سنج استاندارد بدون توقف، غیرفعال بودن شابلون راهنما و ثبت کارنامه نهایی"
+                ? "شبیه‌ساز تک‌تسک: تایمر رسمی همین تسک، قفل بودن راهنما و شابلون تا ثبت نهایی"
                 : isReadingPage
-                ? "شرایط رسمی: زمان‌سنج استاندارد بدون توقف و ثبت کارنامه نهایی"
-                : "شرایط رسمی: زمان‌سنج استاندارد بدون توقف، تک‌پخش صوت و ثبت کارنامه نهایی"}
+                ? "شبیه‌ساز تک‌تسک: تایمر رسمی همین تسک و قفل بودن پاسخ نمونه تا ثبت نهایی"
+                : "شبیه‌ساز تک‌تسک: تایمر رسمی همین تسک، تک‌پخش صوت و قفل بودن راهنما تا ثبت نهایی"}
             </span>
           </div>
         ) : (
@@ -158,10 +158,10 @@ export default function ExamModeSwitcher({
             <Sparkles className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
             <span className="leading-snug">
               {isWritingPage
-                ? "حالت تمرین: تایمر قابل مدیریت، دسترسی به شابلون راهنما (Ghost Mode) و مشاهده پاسخ نمونه"
+                ? "تمرین آزاد (بدون تایمر اجباری): دسترسی به ترجمه، شابلون راهنما و پاسخ نمونه"
                 : isReadingPage
-                ? "حالت تمرین: تایمر قابل مدیریت و مشاهده پاسخ تشریحی"
-                : "حالت تمرین: تایمر قابل مکث، امکان پخش مجدد صوت و مشاهده پاسخ نمونه"}
+                ? "تمرین آزاد (بدون تایمر اجباری): دسترسی به ترجمه متنی، هایلایت و پاسخ تشریحی"
+                : "تمرین آزاد (بدون تایمر اجباری): پخش مجدد صوت، ترجمه متنی و مشاهده پاسخ نمونه"}
             </span>
           </div>
         )}

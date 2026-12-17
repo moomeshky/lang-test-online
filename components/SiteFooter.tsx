@@ -3,9 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { getVisibleExamConfigs } from "@/lib/examConfig";
 
 export default function SiteFooter() {
   const pathname = usePathname() || "";
+  const visibleExams = getVisibleExamConfigs();
 
   // Keep active full-screen mock exam runner distraction-free
   if (/^\/practice\/celpip\/mocks\/[^/]+/.test(pathname)) {
@@ -36,36 +38,27 @@ export default function SiteFooter() {
             </Link>
             <p className="text-xs leading-relaxed text-text-muted max-w-sm">
               پلتفرم جامع تمرین، شبیه‌سازی رسمی و ارزیابی هوشمند هوش مصنوعی برای آزمون‌های
-              بین‌المللی مهاجرت به کانادا (CELPIP، PTE Core، TCF و TEF).
+              مهاجرت به کانادا ({visibleExams.map((e) => e.fullTitle).join(" و ")}).
             </p>
           </div>
 
           {/* Supported Exams */}
           <div className="lg:col-span-2 space-y-3 text-start">
             <h3 className="text-xs font-black text-text-main uppercase tracking-wider">
-              آزمون‌های پشتیبانی‌شده
+              آزمون‌های فعال
             </h3>
             <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link href="/practice/celpip" dir="ltr" className="inline-block hover:text-primary transition font-en font-semibold">
-                  CELPIP General
-                </Link>
-              </li>
-              <li>
-                <Link href="/practice/pte-core" dir="ltr" className="inline-block hover:text-primary transition font-en font-semibold">
-                  PTE Core
-                </Link>
-              </li>
-              <li>
-                <Link href="/practice/tcf-canada" dir="ltr" className="inline-block hover:text-primary transition font-en font-semibold">
-                  TCF Canada
-                </Link>
-              </li>
-              <li>
-                <Link href="/practice/tef-canada" dir="ltr" className="inline-block hover:text-primary transition font-en font-semibold">
-                  TEF Canada
-                </Link>
-              </li>
+              {visibleExams.map((exam) => (
+                <li key={exam.slug}>
+                  <Link
+                    href={exam.hubHref}
+                    dir="ltr"
+                    className="inline-block hover:text-primary transition font-en font-semibold"
+                  >
+                    {exam.fullTitle}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

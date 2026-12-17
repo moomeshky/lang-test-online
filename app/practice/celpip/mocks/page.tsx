@@ -212,28 +212,28 @@ function CelpipMocksHubContent() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-card-border">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-card-border min-w-0">
           {checkpoint ? (
-            <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold truncate max-w-[190px]" title={checkpoint.stepLabel}>
-              ⏸ توقف در: {checkpoint.stepLabel}
+            <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold truncate max-w-[210px]" title={checkpoint.stepLabel}>
+              💾 ادامه از: {checkpoint.stepLabel}
             </span>
           ) : (
-            <span className="text-[11px] text-rose-800 dark:text-rose-300 font-semibold">
-              🔒 آزمون کامل متوالی (۱۶۰ دقیقه)
+            <span className="text-[11px] text-rose-800 dark:text-rose-300 font-semibold whitespace-nowrap">
+              🏁 ۴ مهارت متوالی • ~{mock.duration_minutes || 160} دقیقه
             </span>
           )}
 
           <Link
             href={startHref}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition whitespace-nowrap shrink-0"
           >
-            <Play className="w-3.5 h-3.5 fill-current" />
+            <Play className="w-3.5 h-3.5 fill-current shrink-0" />
             <span>
               {checkpoint
-                ? "ادامه آزمون ماک"
+                ? "ادامه نشست ماک"
                 : attempt
-                ? "اجرای مجدد ماک"
-                : "شروع آزمون کامل ماک"}
+                ? "تکرار نشست ماک"
+                : "شروع نشست کامل ماک"}
             </span>
           </Link>
         </div>

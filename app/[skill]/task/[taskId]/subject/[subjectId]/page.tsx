@@ -2,7 +2,7 @@
 
 import React, { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { usePlatform } from "@/components/PlatformContext";
 import {
   getComprehensionSetById,
@@ -12,22 +12,69 @@ import {
 } from "@/lib/comprehensionQuestionsData";
 import { playNaturalSpeech, stopNaturalSpeech } from "@/lib/ttsClient";
 
+type StudyMode = "practice" | "exam" | "mock";
+
+function parseStudyMode(raw: string | null): StudyMode {
+  const val = (raw || "").trim().toLowerCase();
+  if (val === "mock") return "mock";
+  if (val === "exam" || val === "simulator" || val === "simulation") return "exam";
+  return "practice";
+}
+
 function ComprehensionQuizEngineInner() {
   const params = useParams<{
     skill: string;
     taskId: string;
     subjectId: string;
   }>();
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   const rawSkill = (params?.skill || "reading").toLowerCase();
   const skill: ComprehensionSkill =
     rawSkill === "listening" || rawSkill === "grammar" ? rawSkill : "reading";
   const subjectId = params?.subjectId || "";
 
-  const { activeExam, setActiveExam } = usePlatform();
+  const { activeExam, setActiveExam, setExamMode, setPracticeMode } = usePlatform();
   const currentSet = getComprehensionSetById(skill, subjectId, activeExam);
   const siblingSets = getSetsBySkillAndExam(skill, currentSet.exam);
   const isFrench = currentSet.exam === "TCF" || currentSet.exam === "TEF";
+
+  // 3 Study Modes: practice (default) | exam | mock
+  const [mode, setMode] = useState<StudyMode>(() =>
+    parseStudyMode(searchParams.get("mode"))
+  );
+  const isExamOrMock = mode === "exam" || mode === "mock";
+
+  useEffect(() => {
+    const paramMode = searchParams.get("mode");
+    if (paramMode) {
+      setMode(parseStudyMode(paramMode));
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (mode === "exam" || mode === "mock") {
+      setPracticeMode("simulator");
+      setExamMode("simulation");
+    } else {
+      setPracticeMode("practice");
+      setExamMode("practice");
+    }
+  }, [mode, setExamMode, setPracticeMode]);
+
+  const handleModeChange = (nextMode: StudyMode) => {
+    setMode(nextMode);
+    if ((nextMode === "exam" || nextMode === "mock") && !isSetSubmitted) {
+      setCheckedQuestions({});
+      setShowTranscript(false);
+    }
+    if (typeof window !== "undefined") {
+      const qs = new URLSearchParams(searchParams?.toString() || "");
+      qs.set("mode", nextMode);
+      router.replace(`${window.location.pathname}?${qs.toString()}`, { scroll: false });
+    }
+  };
 
   // Quiz State
   const [selectedOptions, setSelectedOptions] = useState<
@@ -118,6 +165,7 @@ function ComprehensionQuizEngineInner() {
   };
 
   const handleCheckSingleQuestion = (qId: string) => {
+    if (isExamOrMock) return;
     if (selectedOptions[qId] === undefined) return;
     setCheckedQuestions((prev) => ({ ...prev, [qId]: true }));
   };
@@ -202,16 +250,17 @@ function ComprehensionQuizEngineInner() {
 
   const renderQuestionCard = (q: QuizQuestionItem, index: number) => {
     const pickedIdx = selectedOptions[q.id];
-    const isChecked = !!checkedQuestions[q.id] || isSetSubmitted;
+    const isChecked =
+      isSetSubmitted || (!isExamOrMock && !!checkedQuestions[q.id]);
 
     return (
       <div
         key={q.id}
-        className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-4"
+        className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-2xs space-y-4 min-w-0"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-[#1e3c72] text-white text-xs font-black flex items-center justify-center">
+            <span className="w-7 h-7 rounded-lg bg-[#1e3c72] text-white text-xs font-black flex items-center justify-center shrink-0">
               Q{index + 1}
             </span>
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -227,7 +276,11 @@ function ComprehensionQuizEngineInner() {
           )}
         </div>
 
-        <p className="ltr-box text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+        <p
+          data-selectable-study-text="true"
+          data-study-unlocked={isSetSubmitted ? "true" : undefined}
+          className="ltr-box text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed"
+        >
           {q.prompt}
         </p>
 
@@ -300,17 +353,23 @@ function ComprehensionQuizEngineInner() {
           })}
         </div>
 
-        {/* Instant Check Answer Button */}
-        <div className="flex items-center justify-between pt-1">
+        {/* Instant Check Answer Button (Practice mode only; locked until final submit in Exam/Mock) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
           {!isChecked ? (
-            <button
-              type="button"
-              disabled={pickedIdx === undefined}
-              onClick={() => handleCheckSingleQuestion(q.id)}
-              className="px-4 py-2 rounded-xl bg-[#1e3c72] hover:bg-[#162d57] disabled:opacity-40 text-white text-xs font-extrabold transition cursor-pointer"
-            >
-              ✓ بررسی پاسخ (Check Answer)
-            </button>
+            isExamOrMock ? (
+              <span dir="rtl" className="text-[11px] font-semibold text-slate-400">
+                🔒 بررسی پاسخ و توضیحات تا ثبت نهایی قفل است
+              </span>
+            ) : (
+              <button
+                type="button"
+                disabled={pickedIdx === undefined}
+                onClick={() => handleCheckSingleQuestion(q.id)}
+                className="px-4 py-2 rounded-xl bg-[#1e3c72] hover:bg-[#162d57] disabled:opacity-40 text-white text-xs font-extrabold transition cursor-pointer"
+              >
+                ✓ بررسی پاسخ (Check Answer)
+              </button>
+            )
           ) : (
             <span className="text-xs font-extrabold text-slate-500">
               {pickedIdx === q.correctIdx
@@ -354,34 +413,66 @@ function ComprehensionQuizEngineInner() {
     );
   };
 
+  const canViewTranscript = !isExamOrMock || isSetSubmitted;
+
   return (
-    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Top Breadcrumb & Timer Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+    <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 overflow-x-hidden">
+      {/* Top Breadcrumb, 3-Mode Switcher & Timer Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
+        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 min-w-0">
           <Link
             href={`/${skill}`}
-            className="font-bold hover:text-[#1e3c72] dark:hover:text-sky-400"
+            className="font-bold hover:text-[#1e3c72] dark:hover:text-sky-400 whitespace-nowrap"
           >
             ← Back to {skill.charAt(0).toUpperCase() + skill.slice(1)} Hub
           </Link>
           <span>/</span>
-          <span className="font-bold text-slate-700 dark:text-slate-200">
+          <span className="font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
             {currentSet.exam}
           </span>
           <span>/</span>
-          <span className="font-extrabold text-[#1e3c72] dark:text-sky-400">
+          <span className="font-extrabold text-[#1e3c72] dark:text-sky-400 truncate">
             {currentSet.subjectTitle}
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          {/* 3-Mode Switcher: Practice | Exam | Mock */}
+          <div
+            role="radiogroup"
+            aria-label="Study Mode"
+            className="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 gap-0.5 shrink-0"
+          >
+            {(
+              [
+                { id: "practice", label: "تمرین آزاد", activeCls: "bg-emerald-600 text-white shadow-2xs" },
+                { id: "exam", label: "حالت آزمون", activeCls: "bg-rose-600 text-white shadow-2xs" },
+                { id: "mock", label: "آزمون ماک", activeCls: "bg-rose-900 text-white shadow-2xs" },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="radio"
+                aria-checked={mode === item.id}
+                onClick={() => handleModeChange(item.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
+                  mode === item.id
+                    ? item.activeCls
+                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
           {/* Switch between sets */}
           {siblingSets.map((s) => (
             <Link
               key={s.id}
-              href={`/${skill}/task/${s.taskId}/subject/${s.id}`}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+              href={`/${skill}/task/${s.taskId}/subject/${s.id}?mode=${mode}`}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                 s.id === currentSet.id
                   ? "bg-[#1e3c72] text-white"
                   : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300"
@@ -391,7 +482,10 @@ function ComprehensionQuizEngineInner() {
             </Link>
           ))}
 
-          <span className="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 font-mono text-xs font-extrabold">
+          <span
+            role="timer"
+            className="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-200 font-mono text-xs font-extrabold whitespace-nowrap shrink-0"
+          >
             ⏳ {Math.floor(secondsRemaining / 60)}:
             {String(secondsRemaining % 60).padStart(2, "0")}
           </span>
@@ -433,19 +527,25 @@ function ComprehensionQuizEngineInner() {
           id="gap-player"
           className="rounded-3xl bg-slate-900 text-white p-6 shadow-lg border border-slate-800 space-y-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+          <div
+            data-no-select-popover="true"
+            className="flex flex-wrap items-center justify-between gap-4 min-w-0"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
               <button
                 type="button"
                 onClick={handleTogglePlayAudio}
-                className="w-14 h-14 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xl flex items-center justify-center shadow-md transition cursor-pointer"
+                className="w-14 h-14 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xl flex items-center justify-center shadow-md transition cursor-pointer shrink-0"
                 aria-label={isPlayingAudio ? "Stop Audio" : "Play Audio"}
               >
                 {isPlayingAudio ? "⏹" : "▶"}
               </button>
-              <div>
-                <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                  🎧 Official GAP Audio Player • {currentSet.audioSpeakers}
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300 truncate">
+                  🎧 Official GAP Audio Player
+                  {canViewTranscript && currentSet.audioSpeakers
+                    ? ` • ${currentSet.audioSpeakers}`
+                    : ""}
                 </div>
                 <div className="text-sm font-bold text-white mt-0.5">
                   {isPlayingAudio
@@ -455,30 +555,40 @@ function ComprehensionQuizEngineInner() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {[0.85, 1.0, 1.15].map((r) => (
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {!isExamOrMock &&
+                [0.85, 1.0, 1.15].map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setAudioRate(r)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                      audioRate === r
+                        ? "bg-amber-400 text-slate-950"
+                        : "bg-white/10 text-white/80 hover:bg-white/20"
+                    }`}
+                  >
+                    {r}x
+                  </button>
+                ))}
+              {canViewTranscript ? (
                 <button
-                  key={r}
                   type="button"
-                  onClick={() => setAudioRate(r)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer ${
-                    audioRate === r
-                      ? "bg-amber-400 text-slate-950"
-                      : "bg-white/10 text-white/80 hover:bg-white/20"
-                  }`}
+                  onClick={() => setShowTranscript((p) => !p)}
+                  className="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer whitespace-nowrap"
                 >
-                  {r}x
+                  {showTranscript
+                    ? "Hide Transcript"
+                    : "📜 نمایش متن فایل صوتی (Transcript)"}
                 </button>
-              ))}
-              <button
-                type="button"
-                onClick={() => setShowTranscript((p) => !p)}
-                className="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold transition cursor-pointer"
-              >
-                {showTranscript
-                  ? "Hide Transcript"
-                  : "📜 نمایش متن فایل صوتی (Transcript)"}
-              </button>
+              ) : (
+                <span
+                  dir="rtl"
+                  className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-amber-200 whitespace-nowrap"
+                >
+                  🔒 متن مکالمه تا ثبت نهایی مخفی است
+                </span>
+              )}
             </div>
           </div>
 
@@ -490,10 +600,20 @@ function ComprehensionQuizEngineInner() {
             />
           </div>
 
-          {showTranscript && currentSet.audioScript && (
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-sky-100 leading-7">
-              <div className="text-[11px] font-bold uppercase text-amber-300 mb-1">
-                Audio Transcript (Select any word to open TTS + FA + Vocab Toolbar)
+          {canViewTranscript && showTranscript && currentSet.audioScript && (
+            <div
+              data-selectable-study-text="true"
+              data-study-unlocked="true"
+              dir="ltr"
+              className="p-4 rounded-2xl bg-white/5 border border-white/10 text-sm text-sky-100 leading-7 whitespace-pre-line"
+            >
+              <div
+                data-no-select-popover="true"
+                className="text-[11px] font-bold uppercase text-amber-300 mb-1"
+              >
+                Audio Transcript
+                {currentSet.audioSpeakers ? ` • ${currentSet.audioSpeakers}` : ""}{" "}
+                (Select any word to open TTS + Translation + Vocab Toolbar)
               </div>
               {currentSet.audioScript}
             </div>
@@ -516,12 +636,20 @@ function ComprehensionQuizEngineInner() {
             </div>
 
             {currentSet.passageTitle && (
-              <h2 className="ltr-box text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              <h2
+                data-selectable-study-text="true"
+                data-study-unlocked={isSetSubmitted ? "true" : undefined}
+                className="ltr-box text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+              >
                 {currentSet.passageTitle}
               </h2>
             )}
 
-            <div className="ltr-box space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-8">
+            <div
+              data-selectable-study-text="true"
+              data-study-unlocked={isSetSubmitted ? "true" : undefined}
+              className="ltr-box space-y-3.5 text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-8"
+            >
               {(currentSet.passageParagraphs || []).map((para, i) => (
                 <p key={i} className="whitespace-pre-line">
                   {para}
@@ -576,7 +704,8 @@ function ComprehensionQuizEngineInner() {
 
       {/* Score Summary Card at End of Set */}
       {(isSetSubmitted ||
-        Object.keys(checkedQuestions).length === totalQuestions) && (
+        (!isExamOrMock &&
+          Object.keys(checkedQuestions).length === totalQuestions)) && (
         <section className="rounded-3xl bg-gradient-to-r from-emerald-900 via-[#1e3c72] to-slate-900 text-white p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-400 text-slate-950">
