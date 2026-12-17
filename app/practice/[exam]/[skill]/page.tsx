@@ -10,6 +10,7 @@ import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import { useQuestionAttemptHistory } from "@/hooks/useQuestionAttemptHistory";
 import { useQuestions } from "@/hooks/useQuestions";
 import { buildCelpipQuestionHref, resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
+import { checkIsAdmin } from "@/lib/adminAuth";
 import {
   EXAM_LABEL,
   SKILL_LABEL,
@@ -136,9 +137,20 @@ function HubInner() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [liveTaskCounts, setLiveTaskCounts] = useState<Record<string, number>>({});
   const [isMounted, setIsMounted] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    checkIsAdmin().then((res) => {
+      if (active) setIsAdmin(res.isAdmin);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -161,7 +173,6 @@ function HubInner() {
   // Pagination & Load More: batches of 20 items per requirement
   const DEFAULT_PAGE_SIZE = 20;
   const [visibleCount, setVisibleCount] = useState<number>(DEFAULT_PAGE_SIZE);
-  const [copiedSql, setCopiedSql] = useState(false);
 
   useEffect(() => {
     if (!isMounted) return;
@@ -317,6 +328,7 @@ function HubInner() {
   const handleDelete = async (e: React.MouseEvent, id: string, title: string) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!isAdmin) return;
     if (
       typeof window !== "undefined" &&
       !window.confirm(`آیا از حذف دائمی سوال «${title}» مطمئن هستید؟`)
@@ -327,15 +339,6 @@ function HubInner() {
     await deleteQuestion(id);
     await fetchQuestions(true);
     setDeletingId(null);
-  };
-
-  const handleCopySql = () => {
-    const sql = `GRANT USAGE ON SCHEMA public TO anon, authenticated;\nGRANT ALL ON TABLE public.exam_questions TO anon, authenticated;\nGRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated;`;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(sql);
-      setCopiedSql(true);
-      setTimeout(() => setCopiedSql(false), 3000);
-    }
   };
 
   if (!valid) return null;
@@ -363,48 +366,40 @@ function HubInner() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href={addHref}
-            className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
-          >
-            + افزودن سوال
-          </Link>
-        </div>
+        {isAdmin && (
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={addHref}
+              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+            >
+              + افزودن سوال
+            </Link>
+          </div>
+        )}
       </header>
 
-      {/* Supabase Permissions Helper Banner (Rendered if permission denied error occurs) */}
-      {dbError && dbError.code === "42501" && (
+      {/* Safe Database Permissions Error Banner (no unsafe SQL hints exposed) */}
+      {isAdmin && dbError && dbError.code === "42501" && (
         <div
           dir="rtl"
-          className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm space-y-2.5 shadow-xs"
+          className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm space-y-2 shadow-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
               <span>⚠️</span>
-              <span>دسترسی مستقیم Supabase مسدود است (کد خطا: 42501 - Permission Denied)</span>
+              <span>دسترسی به جدول سوالات با خطای سطح دسترسی (42501) مواجه شد</span>
             </span>
             <button
               type="button"
               onClick={() => fetchQuestions(true)}
               className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer transition shadow-2xs"
             >
-              🔄 تلاش مجدد برای لود ۷۷ سوال
+              🔄 تلاش مجدد
             </button>
           </div>
           <p className="text-amber-800 dark:text-amber-300 leading-relaxed text-xs">
-            برای لود شدن آنی تمامی ۷۷ سوال وارد شده در جدول <code className="font-mono font-bold bg-amber-100 dark:bg-amber-900/50 px-1 py-0.5 rounded">exam_questions</code>، دستور زیر را یک‌بار در داشبورد Supabase خود (بخش SQL Editor) اجرا کنید:
+            لطفاً سیاست‌های RLS جدول <code className="font-mono font-bold bg-amber-100 dark:bg-amber-900/50 px-1 py-0.5 rounded">exam_questions</code> را در پنل Supabase بررسی کنید (فقط مجوز <code className="font-mono font-bold">SELECT</code> باید برای کاربران عمومی باز باشد).
           </p>
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 font-mono text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 overflow-x-auto gap-3">
-            <code dir="ltr">GRANT ALL ON TABLE public.exam_questions TO anon, authenticated;</code>
-            <button
-              type="button"
-              onClick={handleCopySql}
-              className="shrink-0 px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-sans font-bold text-xs hover:bg-amber-200 transition cursor-pointer"
-            >
-              {copiedSql ? "✓ کپی شد!" : "📋 کپی دستور SQL"}
-            </button>
-          </div>
         </div>
       )}
 
@@ -684,9 +679,11 @@ function HubInner() {
         ) : list.length === 0 ? (
           <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 text-center text-sm text-slate-500 space-y-3 py-10">
             <p>سوالی برای این تسک پیدا نشد.</p>
-            <Link href={addHref} className="text-indigo-600 font-semibold inline-block">
-              + افزودن سوال جدید
-            </Link>
+            {isAdmin && (
+              <Link href={addHref} className="text-indigo-600 font-semibold inline-block">
+                + افزودن سوال جدید
+              </Link>
+            )}
           </div>
         ) : (
           <ul className="space-y-3">
@@ -804,15 +801,17 @@ function HubInner() {
                           <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
                         </Link>
 
-                        <button
-                          type="button"
-                          disabled={deletingId === q.id}
-                          onClick={(e) => handleDelete(e, q.id, q.title)}
-                          title="حذف سوال (Delete)"
-                          className="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50 shrink-0"
-                        >
-                          {deletingId === q.id ? "…" : "🗑"}
-                        </button>
+                        {isAdmin && (
+                          <button
+                            type="button"
+                            disabled={deletingId === q.id}
+                            onClick={(e) => handleDelete(e, q.id, q.title)}
+                            title="حذف سوال (Delete)"
+                            className="h-9 w-9 inline-flex items-center justify-center rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50 shrink-0"
+                          >
+                            {deletingId === q.id ? "…" : "🗑"}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
