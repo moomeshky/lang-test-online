@@ -684,7 +684,7 @@
             "may prevent young people from getting around.",
             "will make parents of new drivers more responsible."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "explaining the rules to your son.",
             "suggesting the “single passenger” rule."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "may increase the risk of accident and injury.",
             "will teach young drivers to be more responsible."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "their parents.",
             "several teenagers."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "results from",
             "contradicts"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "have concerns about the new proposal.",
             "disagree with Mr. Brandt’s ideas."
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Mr. Brandt,\n\nOn behalf of Gerry Meyer, I would like to thank you for 7. [[BLANK:7]] You argued that the “single passenger” restriction 8. [[BLANK:8]] We understand your concerns. In fact, we initially shared your concerns about this issue. However, research has shown us that our proposed rule will work. We found that the highest risk of accidents occurs when young drivers are driving 9. [[BLANK:9]] In addition,research shows that parents often discourage their teenagers from driving with their friends, so the proposed rule actually 10. [[BLANK:10]] majority opinion.Clearly, we both 11. [[BLANK:11]] Respectfully yours,\n\nMariel Singh",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Mr. Brandt,\n\nOn behalf of Gerry Meyer, I would like to thank you for 7. _____ You argued that the “single passenger” restriction 8. _____ We understand your concerns. In fact, we initially shared your concerns about this issue. However, research has shown us that our proposed rule will work. We found that the highest risk of accidents occurs when young drivers are driving 9. _____ In addition,research shows that parents often discourage their teenagers from driving with their friends, so the proposed rule actually 10. _____ majority opinion.Clearly, we both 11. _____ Respectfully yours,\n\nMariel Singh"
     },
     {
       "part_number": 2,
@@ -952,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q8",
@@ -965,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q9",
@@ -978,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -1047,7 +1049,7 @@
             "invaluable.",
             "divisive."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "mock",
             "forget"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "of limited value,",
             "targeting private schools,"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "powerful",
             "community"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "brushed off",
             "pointed out"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "parent committees",
             "school principals"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
-      ]
+      ],
+      "inline_cloze_text": "While I have genuine sympathy for the teachers’ opinions, I hope none chooses to 6. [[BLANK:6]] their boss’s orders anytime soon. School teachers may be right in saying that standardized testing is 7. [[BLANK:7]] but as long as they are collecting salaries, they need to follow the procedures set out in their job descriptions. After all, as was implied in the article, school teachers are civil servants answerable to 8. [[BLANK:8]] stakeholders. The issue of whether or not these stakeholders’ agendas have children’s best interests at heart was 9. [[BLANK:9]] in Legault’s comments. But that’s a separate issue. The way to stop standardized testing in schools, if that’s what is wanted, is to remove from power the 10. [[BLANK:10]] that mandate them.",
+      "secondary_passage": "While I have genuine sympathy for the teachers’ opinions, I hope none chooses to 6. _____ their boss’s orders anytime soon. School teachers may be right in saying that standardized testing is 7. _____ but as long as they are collecting salaries, they need to follow the procedures set out in their job descriptions. After all, as was implied in the article, school teachers are civil servants answerable to 8. _____ stakeholders. The issue of whether or not these stakeholders’ agendas have children’s best interests at heart was 9. _____ in Legault’s comments. But that’s a separate issue. The way to stop standardized testing in schools, if that’s what is wanted, is to remove from power the 10. _____ that mandate them."
     }
   ],
   "writing": [

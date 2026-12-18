@@ -684,7 +684,7 @@
             "used to go camping with Greg.",
             "is moving back to Calgary."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "go to Calgary.",
             "see you here."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "we should visit the old cafe,",
             "camping is a great idea,"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "buy a new tent for this trip;",
             "drive all the way to Montreal;"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "your father at the cafe?",
             "the house where your dad was born?"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "didn’t recognize the cafe.",
             "couldn’t buy the old sign."
           ],
-          "correct_index": null
+          "correct_index": 0
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nGreg,\n\nIt goes without saying that I’d love to 7. [[BLANK:7]] Now with my old bones, I’m not so sure that 8. [[BLANK:8]] but even if it’s not, I think we should do it anyway. After all, we have to put the tent to good use! You just email me your travel plans. Also, there’s no need to 9. [[BLANK:9]] I can take care of that, you should keep your savings for tuition.Well, I can’t say I’ve been to Nelson since I sold my business there many years ago. Did you take any photos of 10. [[BLANK:10]] If you did, I’d love to see them. I’m sorry you 11. [[BLANK:11]] I don’t even know if it’s still standing. If it is, it would be a hundred years old.\n\nAnyway, email me as soon as you book the flight over here.\n\nGrandpa",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nGreg,\n\nIt goes without saying that I’d love to 7. _____ Now with my old bones, I’m not so sure that 8. _____ but even if it’s not, I think we should do it anyway. After all, we have to put the tent to good use! You just email me your travel plans. Also, there’s no need to 9. _____ I can take care of that, you should keep your savings for tuition.Well, I can’t say I’ve been to Nelson since I sold my business there many years ago. Did you take any photos of 10. _____ If you did, I’d love to see them. I’m sorry you 11. _____ I don’t even know if it’s still standing. If it is, it would be a hundred years old.\n\nAnyway, email me as soon as you book the flight over here.\n\nGrandpa"
     },
     {
       "part_number": 2,
@@ -939,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q7",
@@ -952,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -965,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q9",
@@ -978,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -1035,7 +1037,7 @@
             "it ignores the views presented in the textbook.",
             "it lacks a historical perspective."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q5",
@@ -1047,7 +1049,7 @@
             "questioning her colleagues’ scientific knowledge.",
             "highlighting how well her students have accepted her approach."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "should teach multiple perspectives on a subject.",
             "should teach children about the politics of research."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "part of the school day should be spent investigating research articles.",
             "students have assumed a rather passive interest in scientific research."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "The value of reading original research in class",
             "The issue of climate change and global warming"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "make choices about which theories should be taught.",
             "teach students about the impact of global warming."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "focus on environmental problems",
             "hire better-prepared teachers"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
-      ]
+      ],
+      "inline_cloze_text": "Lee is right that schools 6. [[BLANK:6]] The trouble is how we decide which points of view we teach and who decides. On the one hand, as Lee notes, 7. [[BLANK:7]] On the other hand, are teachers any better at presenting an unbiased perspective? 8. [[BLANK:8]] upon which Lee seems to focus is very complex. The scientists themselves have yet to make up their minds and yet Lee believes that science teachers are qualified to 9. [[BLANK:9]] This is a complicated problem. In the end, however, I tend to side with Lee. Teachers 10. [[BLANK:10]] on a topic and allow students to draw their own conclusions.\n\nM. Ladner",
+      "secondary_passage": "Lee is right that schools 6. _____ The trouble is how we decide which points of view we teach and who decides. On the one hand, as Lee notes, 7. _____ On the other hand, are teachers any better at presenting an unbiased perspective? 8. _____ upon which Lee seems to focus is very complex. The scientists themselves have yet to make up their minds and yet Lee believes that science teachers are qualified to 9. _____ This is a complicated problem. In the end, however, I tend to side with Lee. Teachers 10. _____ on a topic and allow students to draw their own conclusions.\n\nM. Ladner"
     }
   ],
   "writing": [
@@ -1129,6 +1133,18 @@
       "email_tone": "formal",
       "email_recipient": "Community Picnic Organizer",
       "sample_answer": "Dear Mr. Wilson, I hope you are doing well. I am writing to thank you for organizing last weekend’s Canada Day community picnic. My family and I had a wonderful time enjoying the delicious food, meeting our neighbors, and participating in the activities. It was a great opportunity to bring the community together. However, I would like to suggest one improvement for future potluck events. As you may know, some people have food allergies or dietary restrictions, such as allergies to nuts or seafood. Without a list of ingredients, they may accidentally eat something that could cause a serious allergic reaction. Others may avoid certain foods for health or personal reasons. Therefore, providing ingredient lists for every dish would help everyone make safe and informed choices. For next year’s picnic, I recommend asking each participant to label their dish with its name and a complete list of ingredients. You could also provide printable labels or send a reminder email before the event. This simple measure would make the potluck safer and more enjoyable for everyone. Thank you again for your hard work and dedication. I look forward to attending next year’s celebration. Yours sincerely, Sarah Anderson"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Online vs. Print News Survey\n\nYour local newspaper is experiencing low sales of its newspapers since many readers are now choosing the online version. Its current number of online subscribers is now three times the number of print subscribers. The newspaper has sent a survey to all of its print and online subscribers to see whether there is enough demand to keep the print version.\n\nChoose the option that you prefer. Explain the reasons for your choice. Why do you prefer your choice? Write about 150-200 words.\n\nOption A: Stop producing the print version of the newspaper.\nOption B: Keep producing both the print and online versions.",
+      "option_a": "Stop producing the print version of the newspaper.",
+      "option_b": "Keep producing both the print and online versions.",
+      "sample_answer": "In my opinion, the newspaper should continue producing both print and online versions. I believe offering both options is essential to meeting readers' different preferences and ensuring that everyone has access to reliable information. To begin with, many people, particularly older adults, still prefer reading printed newspapers. They find it more comfortable to read on paper than on digital screens, especially for extended periods. For example, some elderly readers may not be familiar with digital platforms or may simply enjoy the traditional experience of holding a newspaper. Furthermore, maintaining a print version would help the newspaper reach a wider audience and preserve its traditional identity. Not only would this allow loyal readers to continue enjoying their favorite publication, but it would also provide an alternative during internet outages or technical issues. Admittedly, online newspapers are more convenient, environmentally friendly, and less expensive to distribute. However, this does not mean that printed newspapers have become completely unnecessary. Both formats can serve different audiences and complement each other. All things considered, I strongly support keeping both versions because this approach respects readers' preferences, maintains accessibility, and helps the newspaper retain a broader customer base."
     }
   ],
   "speaking": [

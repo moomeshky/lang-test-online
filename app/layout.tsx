@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `(function(){try{var d=localStorage.getItem("lang_dark_mode");if(d==="true"){document.documentElement.classList.add("dark");}else if(d==="false"){document.documentElement.classList.remove("dark");}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
@@ -39,8 +41,12 @@ export default function RootLayout({
     <html
       lang="fa"
       dir="rtl"
+      suppressHydrationWarning
       className={`${vazir.variable} ${jakarta.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-screen w-full flex flex-col bg-background text-foreground font-sans selection:bg-primary selection:text-white overflow-x-hidden">
         <PlatformProvider>
           <Suspense fallback={<div className="h-16 bg-[var(--theme-primary)]" />}>

@@ -684,7 +684,7 @@
             "explain changes to Ara.",
             "send good wishes to Ara."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "found my spreadsheet helpful",
             "have put the cheque in the mail"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "I was correct to include",
             "it was too late to include"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "reluctantly",
             "accidentally"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "our costs for having them installed in our house",
             "your decision to classify them as business items"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "part of",
             "complicating"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Nelson,\n\nThank you for your message.I’m glad to hear that you 7. [[BLANK:7]] . I didn’t realize that the warranty on my computer had expired; 8. [[BLANK:8]] that in my claim.I have two questions. First, before the flood happened, I brought the carpet samples home 9. [[BLANK:9]] because we’re redecorating our living room and wanted to choose new carpeting. I’m not actually using the house for business purposes or to store business supplies. Regarding the samples, does this new information affect 10. [[BLANK:10]] Second, would I get a discount on car insurance if I switched from my current company to you, since I already have house insurance with you? I realize this question is 11. [[BLANK:11]] the claim at hand, but I would appreciate your response when convenient.\n\nSincerely,\n\nAra",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Nelson,\n\nThank you for your message.I’m glad to hear that you 7. _____ . I didn’t realize that the warranty on my computer had expired; 8. _____ that in my claim.I have two questions. First, before the flood happened, I brought the carpet samples home 9. _____ because we’re redecorating our living room and wanted to choose new carpeting. I’m not actually using the house for business purposes or to store business supplies. Regarding the samples, does this new information affect 10. _____ Second, would I get a discount on car insurance if I switched from my current company to you, since I already have house insurance with you? I realize this question is 11. _____ the claim at hand, but I would appreciate your response when convenient.\n\nSincerely,\n\nAra"
     },
     {
       "part_number": 2,
@@ -965,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q9",
@@ -978,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1035,7 +1037,7 @@
             "electronic devices can foster creativity in young people.",
             "children can better multi-task thanks to electronic devices."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q5",
@@ -1047,7 +1049,7 @@
             "our brains need stimulation from digital devices.",
             "technological devices can harm our memory processes."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "Ms. Cranberg",
             "Dr. Levinson"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "But I agree that there are",
             "Only the teacher appreciates the"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "teachers’ reporting practices",
             "students and electronic devices"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "Children’s improved curiosity",
             "Tried-and-true teaching methods"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "Since technology has improved",
             "Unless students prefer"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "I’ve never really thought about the effect of emerging technologies on neurological development, but as a parent of four youngsters, this piece certainly piqued my interest! After reading the various viewpoints, I felt that 6. [[BLANK:6]] neglected to mention the potentially negative consequences of diminishing attention spans. 7. [[BLANK:7]] numerous valuable effects of human-computer interactions, such as improvements in the ability to simultaneously execute multiple activities, assemble contrasting information, and sort out facts. Meanwhile, I was disappointed by the alarmist views on 8. [[BLANK:8]] expressed by Ms. Cranberg. 9. [[BLANK:9]] should be a blessing for teachers and classrooms. 10. [[BLANK:10]] traditional educational methods, as Ms. Cranberg insinuates, then these methods need to be adapted to the way children consume information in their daily lives.",
+      "secondary_passage": "I’ve never really thought about the effect of emerging technologies on neurological development, but as a parent of four youngsters, this piece certainly piqued my interest! After reading the various viewpoints, I felt that 6. _____ neglected to mention the potentially negative consequences of diminishing attention spans. 7. _____ numerous valuable effects of human-computer interactions, such as improvements in the ability to simultaneously execute multiple activities, assemble contrasting information, and sort out facts. Meanwhile, I was disappointed by the alarmist views on 8. _____ expressed by Ms. Cranberg. 9. _____ should be a blessing for teachers and classrooms. 10. _____ traditional educational methods, as Ms. Cranberg insinuates, then these methods need to be adapted to the way children consume information in their daily lives."
     }
   ],
   "writing": [

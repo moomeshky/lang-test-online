@@ -696,7 +696,7 @@
             "an unhappy",
             "an anxious"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "intermediate",
             "native"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "drive some distance",
             "take time off work"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "given you the wrong information",
             "discouraged a meeting"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "sharing Nadia’s recent language test results with me",
             "your suggestions about teaching through storytelling"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nFrom: pam.wilkes@dfsb.ca\n\nTo: s.sychov@email.com\n\nSubject: Re: Requesting Extra Help for French\n\nHello Mr. Sychov,\n\nI did not realize that Nadia is such 7. [[BLANK:7]] newcomer! As you say, her English is 8. [[BLANK:8]] . With regard to Nadia’s French, I appreciate that you are willing to 9. [[BLANK:9]] to get her some extra help, but that may not be necessary. Let’s explore other options first. I’m surprised our main office has 10. [[BLANK:10]] . Our French teacher’s name is Sylvie Gagnon, and she can be reached at sylvie.gagnon@dfsb.ca. If I can be of any assistance, let me know.In the meantime, I thank you for 11 . [[BLANK:11]] Yours truly,\n\nMs. Pam Wilkes",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nFrom: pam.wilkes@dfsb.ca\n\nTo: s.sychov@email.com\n\nSubject: Re: Requesting Extra Help for French\n\nHello Mr. Sychov,\n\nI did not realize that Nadia is such 7. _____ newcomer! As you say, her English is 8. _____ . With regard to Nadia’s French, I appreciate that you are willing to 9. _____ to get her some extra help, but that may not be necessary. Let’s explore other options first. I’m surprised our main office has 10. _____ . Our French teacher’s name is Sylvie Gagnon, and she can be reached at sylvie.gagnon@dfsb.ca. If I can be of any assistance, let me know.In the meantime, I thank you for 11 . _____ Yours truly,\n\nMs. Pam Wilkes"
     },
     {
       "part_number": 2,
@@ -926,7 +928,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q6",
@@ -939,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q7",
@@ -952,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -965,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q9",
@@ -978,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -1047,7 +1049,7 @@
             "no-win situation.",
             "threat to toddlers."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "reduce the workload involved in",
             "relieve some of the stress of"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "offering advice on",
             "posting photos of"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "far too time consuming",
             "too harmful to children"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "offended",
             "unsafe"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "modesty",
             "safety"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "I wish parent blogs had been around when my kids were little. I totally agree that they 6. [[BLANK:6]] caring for a baby. For the stay-at-home new moms you profile, 7. [[BLANK:7]] at least one parent-related activity is clearly very important.Like the author, I think that moms need to understand that blogs are 8. [[BLANK:8]] . Like Doris Jones’ ten-year-old, I would certainly feel 9. [[BLANK:9]] if I found an online photo of myself as a fat little toddler splashing in the water. That would be my mother’s favourite picture, but she’d keep it in her wallet, for her eyes only. If bloggers remembered how and where their own moms displayed their baby pictures, maybe there’d be more 10. [[BLANK:10]]",
+      "secondary_passage": "I wish parent blogs had been around when my kids were little. I totally agree that they 6. _____ caring for a baby. For the stay-at-home new moms you profile, 7. _____ at least one parent-related activity is clearly very important.Like the author, I think that moms need to understand that blogs are 8. _____ . Like Doris Jones’ ten-year-old, I would certainly feel 9. _____ if I found an online photo of myself as a fat little toddler splashing in the water. That would be my mother’s favourite picture, but she’d keep it in her wallet, for her eyes only. If bloggers remembered how and where their own moms displayed their baby pictures, maybe there’d be more 10. _____"
     }
   ],
   "writing": [

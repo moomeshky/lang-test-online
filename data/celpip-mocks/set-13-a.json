@@ -698,7 +698,7 @@
             "dissuaded you from studying",
             "helped to improve your"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "need for fun",
             "lack of ability"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "learning practical, workplace Spanish",
             "focusing on vocabulary and grammar"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "learn more about your work",
             "sign you up for a Level 1 class"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "academic",
             "demanding"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -928,7 +928,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q6",
@@ -941,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q7",
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -1061,7 +1061,7 @@
             "more wholesome",
             "uneconomical"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "hormonal side-effects",
             "contraband antibiotics"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "fish diets",
             "omega-3s"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "being crammed",
             "having diseases"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "increase the quotas of",
             "safeguard the stocks of"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "This controversy about farmed fish is new to me. I didn’t know that the salmon I buy is farmed and, therefore, 6. [[BLANK:6]] . I always check that my fish choice is high in omega-3 fatty acids because my husband needs this for his heart, but I had no idea about 7. [[BLANK:7]] . We recently read about how 8. [[BLANK:8]] no longer work as they should, and maybe dosing farmed fish with them is part of that problem. However, worrying about fish 9. [[BLANK:9]] in restricted areas is ridiculous. I’m not convinced that fish appreciate the expanse of the lakes and oceans of their natural habitat. Even so, I agree with DeSilva that we should 10. [[BLANK:10]] wild fish.",
+      "secondary_passage": "This controversy about farmed fish is new to me. I didn’t know that the salmon I buy is farmed and, therefore, 6. _____ . I always check that my fish choice is high in omega-3 fatty acids because my husband needs this for his heart, but I had no idea about 7. _____ . We recently read about how 8. _____ no longer work as they should, and maybe dosing farmed fish with them is part of that problem. However, worrying about fish 9. _____ in restricted areas is ridiculous. I’m not convinced that fish appreciate the expanse of the lakes and oceans of their natural habitat. Even so, I agree with DeSilva that we should 10. _____ wild fish."
     }
   ],
   "writing": [

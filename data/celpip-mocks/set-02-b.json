@@ -668,7 +668,7 @@
             "taking such a short vacation",
             "talking about your job every night"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -680,7 +680,7 @@
             "a description of the people you’ve met",
             "an informative story for our booklet"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -692,7 +692,7 @@
             "hire at this time of the year",
             "help choose good work clothes"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -704,7 +704,7 @@
             "available internet connection",
             "chance to work more weeks"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q11",
@@ -716,9 +716,11 @@
             "sleeping outdoors",
             "web design"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "Dear Janice, It’s hard to think of you 7. [[BLANK:7]] , but you sound like you’re having fun. I trust you have your camera with you and are taking lots of pictures. When you get home, I hope you will write 8. [[BLANK:8]] , using your pictures and your journal notes. I think this is a great example of an unusual visitor activity. Do other apple-picking farms 9. [[BLANK:9]] , or are you just lucky? That’s an important point to mention.Also, is there no 10. [[BLANK:10]] ,or was it your choice not to take advantage of it? How interesting to talk with the other pickers! Maybe they can give you some 11. [[BLANK:11]] tips for our readers interested in doing the same.\n\nVolunteers like you will make our booklet a success. Thanks!\n\nBest,\n\nAngela",
+      "secondary_passage": "Dear Janice, It’s hard to think of you 7. _____ , but you sound like you’re having fun. I trust you have your camera with you and are taking lots of pictures. When you get home, I hope you will write 8. _____ , using your pictures and your journal notes. I think this is a great example of an unusual visitor activity. Do other apple-picking farms 9. _____ , or are you just lucky? That’s an important point to mention.Also, is there no 10. _____ ,or was it your choice not to take advantage of it? How interesting to talk with the other pickers! Maybe they can give you some 11. _____ tips for our readers interested in doing the same.\n\nVolunteers like you will make our booklet a success. Thanks!\n\nBest,\n\nAngela"
     },
     {
       "part_number": 2,
@@ -898,7 +900,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q6",
@@ -911,7 +913,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q7",
@@ -924,7 +926,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -937,7 +939,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -950,7 +952,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -1019,7 +1021,7 @@
             "what is best for British Columbia overall",
             "which activities will earn the most money"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q6",
@@ -1031,7 +1033,7 @@
             "seeking to eliminate one type of kayaking",
             "boosting the use of resources on recreation"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q7",
@@ -1043,7 +1045,7 @@
             "highlight the peacefulness of",
             "focus ecotourism funding on"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q8",
@@ -1055,7 +1057,7 @@
             "a financial future",
             "appropriate funding"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q9",
@@ -1067,7 +1069,7 @@
             "less complicated steering",
             "more time to fully enjoy"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1079,9 +1081,11 @@
             "visitors with large budgets",
             "young people to british columbia"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "My understanding, based on this article, is that Tourism British Columbia will be 6. [[BLANK:6]] I also get the distinct impression that if they 7. [[BLANK:7]] the emerging market of river kayaking, companies like Ferland’s will struggle to survive. This would be unfortunate. As an avid ocean kayaker, I take exception to Norgaard’s insinuation that ocean kayaking lacks 8. [[BLANK:8]] I’ve paddled through all manner of ocean current and wave conditions. I agree with Ferland’s point that ocean kayaking requires 9. [[BLANK:9]] I do have to admit, though, that the owner of River Adventures has a point that his sport seems to attract many 10. [[BLANK:10]] , which could boost ecotourism for the province.",
+      "secondary_passage": "My understanding, based on this article, is that Tourism British Columbia will be 6. _____ I also get the distinct impression that if they 7. _____ the emerging market of river kayaking, companies like Ferland’s will struggle to survive. This would be unfortunate. As an avid ocean kayaker, I take exception to Norgaard’s insinuation that ocean kayaking lacks 8. _____ I’ve paddled through all manner of ocean current and wave conditions. I agree with Ferland’s point that ocean kayaking requires 9. _____ I do have to admit, though, that the owner of River Adventures has a point that his sport seems to attract many 10. _____ , which could boost ecotourism for the province."
     }
   ],
   "writing": [

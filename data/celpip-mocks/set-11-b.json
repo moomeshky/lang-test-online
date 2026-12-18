@@ -710,7 +710,7 @@
             "condo in Oslo",
             "cabin by the lake"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "softer",
             "fancier"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "attend the business conference",
             "then head back home"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "less busy",
             "less casual"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -928,7 +928,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q6",
@@ -941,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q7",
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -1063,7 +1063,7 @@
             "its focus on global retail",
             "its promising outlook"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1075,7 +1075,7 @@
             "Omar Lopez’s research",
             "what Schule indicates"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1087,7 +1087,7 @@
             "trusted brands",
             "secure purchasing"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1099,7 +1099,7 @@
             "high-end stores are booming",
             "the economy is taking a downturn"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1111,7 +1111,7 @@
             "set off on an adventure",
             "invest my money wisely"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     }

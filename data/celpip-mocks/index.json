@@ -7,11 +7,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 1
   },
@@ -23,11 +24,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 2
   },
@@ -39,11 +41,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
+      "writing_tasks": 2,
+      "speaking_tasks": 8,
+      "listening_questions": 38,
       "reading_questions": 38,
-      "writing_tasks": 1,
-      "speaking_tasks": 8
+      "total_objective_questions": 76
     },
     "mock_number": 3
   },
@@ -55,11 +58,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 36,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 36,
+      "reading_questions": 38,
+      "total_objective_questions": 74
     },
     "mock_number": 4
   },
@@ -71,11 +75,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 5
   },
@@ -87,11 +92,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 6
   },
@@ -103,11 +109,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 7
   },
@@ -119,11 +126,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 7
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 8
   },
@@ -135,11 +143,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 9
   },
@@ -151,11 +160,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 10
   },
@@ -167,11 +177,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 11
   },
@@ -183,11 +194,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 12
   },
@@ -199,11 +211,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 13
   },
@@ -215,11 +228,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 14
   },
@@ -231,11 +245,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 15
   },
@@ -247,11 +262,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 16
   },
@@ -263,11 +279,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 17
   },
@@ -279,11 +296,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 18
   },
@@ -295,11 +313,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 19
   },
@@ -311,11 +330,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
-      "reading_parts": 3,
-      "reading_questions": 27,
+      "reading_parts": 4,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 20
   },
@@ -327,11 +347,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 21
   },
@@ -343,11 +364,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 22
   },
@@ -359,11 +381,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 23
   },
@@ -375,11 +398,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 24
   },
@@ -391,11 +415,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 25
   },
@@ -407,11 +432,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 26
   },
@@ -423,11 +449,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 38,
       "writing_tasks": 2,
-      "speaking_tasks": 7
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 38,
+      "total_objective_questions": 76
     },
     "mock_number": 27
   },
@@ -439,11 +466,12 @@
     "duration_minutes": 160,
     "counts": {
       "listening_parts": 6,
-      "listening_questions": 38,
       "reading_parts": 4,
-      "reading_questions": 30,
       "writing_tasks": 2,
-      "speaking_tasks": 8
+      "speaking_tasks": 8,
+      "listening_questions": 38,
+      "reading_questions": 36,
+      "total_objective_questions": 74
     },
     "mock_number": 28
   }

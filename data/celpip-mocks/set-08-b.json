@@ -678,7 +678,7 @@
             "had a good sleep the night before.",
             "parked their car close to the trailhead."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q7",
@@ -690,7 +690,7 @@
             "favorite brother",
             "old roommate"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -702,7 +702,7 @@
             "eat dinner",
             "have a great time"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -714,7 +714,7 @@
             "relieving",
             "reassuring"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -726,7 +726,7 @@
             "the transition went smoothly",
             "the job is harder than expected"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -738,9 +738,11 @@
             "locked up in a cabin",
             "lost in the woods"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Jim,\n\nIt’s great to hear from you! I’ve been wondering what my 7. [[BLANK:7]] has been up to without me around. However, I am sorry to hear that you did not 8. [[BLANK:8]] on your anniversary. I can only imagine how 9. [[BLANK:9]] that must have been!As to things here, you are right, 10. [[BLANK:10]] . However, it seems like my family is really starting to like it here. The kids have already made a list of trails and mountains they want to explore. Although, after hearing your story I think we might all take an outdoor education course first. I sure don’t want to end up 11. [[BLANK:11]] like you!\n\nTake care,\n\nScott",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Jim,\n\nIt’s great to hear from you! I’ve been wondering what my 7. _____ has been up to without me around. However, I am sorry to hear that you did not 8. _____ on your anniversary. I can only imagine how 9. _____ that must have been!As to things here, you are right, 10. _____ . However, it seems like my family is really starting to like it here. The kids have already made a list of trails and mountains they want to explore. Although, after hearing your story I think we might all take an outdoor education course first. I sure don’t want to end up 11. _____ like you!\n\nTake care,\n\nScott"
     },
     {
       "part_number": 2,
@@ -959,7 +961,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q9",
@@ -972,7 +974,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
       ]
     },
@@ -1041,7 +1043,7 @@
             "opposed to the annexation.",
             "surprised by the reactions."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1053,7 +1055,7 @@
             "incorporate a group of sunny southern islands",
             "promote low-cost travel throughout the Caribbean"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q7",
@@ -1065,7 +1067,7 @@
             "Bloom thought Ewing has better things to do",
             "Douglas feared a Canadian job might be too hard"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1077,7 +1079,7 @@
             "need an incentive from",
             "want to avoid relations with"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q9",
@@ -1089,7 +1091,7 @@
             "highly reluctant Turks and Caicos resident",
             "tersely dismissive Conservative position"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q10",
@@ -1101,9 +1103,11 @@
             "an unfeasible scheme",
             "too burdensome for businesses"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
-      ]
+      ],
+      "inline_cloze_text": "I have to admit, reading that Canada could potentially 6. [[BLANK:6]] made my day. To be honest, however, I am not at all surprised that 7. [[BLANK:7]] . Turks and Caicos officials have approached the Canadian government before regarding the issue, and were rejected each time. As Ewing insinuates, they likely 8. [[BLANK:8]] Canada now. I am, however, shocked by the 9. [[BLANK:9]] . You’d think if there was any financial gain to be had, they would be the first on board. However, I do agree with Bloom’s sentiment that at present, it is perhaps 10. [[BLANK:10]]",
+      "secondary_passage": "I have to admit, reading that Canada could potentially 6. _____ made my day. To be honest, however, I am not at all surprised that 7. _____ . Turks and Caicos officials have approached the Canadian government before regarding the issue, and were rejected each time. As Ewing insinuates, they likely 8. _____ Canada now. I am, however, shocked by the 9. _____ . You’d think if there was any financial gain to be had, they would be the first on board. However, I do agree with Bloom’s sentiment that at present, it is perhaps 10. _____"
     }
   ],
   "writing": [

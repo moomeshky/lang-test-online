@@ -684,7 +684,7 @@
             "forward this memo to staff",
             "attend a meeting with him"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "updating our virus software",
             "protecting our customers’ accounts"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "needs to hire more qualified staff",
             "is informed about how to respond"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "is likely to gain acceptance",
             "is essential in our business"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "sharing private customer information",
             "improving their productivity online"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "professionals are responsible for security",
             "staff are trying to harm the network"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHello Richard,\n\nI’m writing regarding your memo about 7. [[BLANK:7]] . It’s clear from what you’ve said that our IT department 8. [[BLANK:8]] , and security is obviously important for our business. I agree with you that some type of monitoring 9. [[BLANK:9]] , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. [[BLANK:10]] , and I’m not sure that your solution will change that. Your message suggests that only 11. [[BLANK:11]] . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHello Richard,\n\nI’m writing regarding your memo about 7. _____ . It’s clear from what you’ve said that our IT department 8. _____ , and security is obviously important for our business. I agree with you that some type of monitoring 9. _____ , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. _____ , and I’m not sure that your solution will change that. Your message suggests that only 11. _____ . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations"
     },
     {
       "part_number": 2,
@@ -939,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q7",
@@ -952,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q8",
@@ -965,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q9",
@@ -978,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1047,7 +1049,7 @@
             "Eco-Friendly Ground Cover: Just Say No to Grass.",
             "The New Synthetic Lawns: Plastic and Fantastic."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "underestimated",
             "well-founded"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "On account of Toronto’s incentives",
             "Because of Vancouver’s rebates"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "contribute to sustaining the planet",
             "reduce exposure to carcinogens"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "Not unlike Mr. Lorimer",
             "As referred to by Ms. Persky"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "sprayed with dye",
             "unable to breathe"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "It’s cloudless for the eighth consecutive week, and there’s still no rain in the forecast, so right now Mr. Lorimer’s remarks appear to be 6. [[BLANK:6]] . But, actually, I read this article with considerable interest. 7. [[BLANK:7]] , most of my neighbours have artificial lawns. Aesthetically, they’re perfect, but I’m still not convinced that synthetic is the way to go. Considering that their natural counterparts never truly require pesticides either, Ms. Basi’s implication that fake ground coverings 8. [[BLANK:8]] is frankly bogus. 9. [[BLANK:9]] , I have serious concerns about the incentives in California. As Ms. Persky implies, when massive expanses of land are 10. [[BLANK:10]] , the world will surely be hotter, not better.",
+      "secondary_passage": "It’s cloudless for the eighth consecutive week, and there’s still no rain in the forecast, so right now Mr. Lorimer’s remarks appear to be 6. _____ . But, actually, I read this article with considerable interest. 7. _____ , most of my neighbours have artificial lawns. Aesthetically, they’re perfect, but I’m still not convinced that synthetic is the way to go. Considering that their natural counterparts never truly require pesticides either, Ms. Basi’s implication that fake ground coverings 8. _____ is frankly bogus. 9. _____ , I have serious concerns about the incentives in California. As Ms. Persky implies, when massive expanses of land are 10. _____ , the world will surely be hotter, not better."
     }
   ],
   "writing": [

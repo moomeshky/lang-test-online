@@ -684,7 +684,7 @@
             "take Joan to a French restaurant.",
             "visit Joan before she comes home."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "delightful",
             "terrifying"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "are comparable to",
             "are for more expensive than"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "writes a really bad review",
             "visits Paris"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "wine",
             "service"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "avoid drinking the wine",
             "try Le French again"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Tracy,\n\nIt sounds like you had a really 7. [[BLANK:7]] experience at Le French. I understand why Benny would love to visit France again; both the French and Italian food here 8. [[BLANK:8]] Le French and probably anything you would find in Winnipeg. Even so, remember that Le French is a new restaurant, so maybe you should go there one more time before Benny 9. [[BLANK:9]] . I know that the 10. [[BLANK:10]] was really bad, but it may be that this was not the regular waiter. Having said that, I think we should 11. [[BLANK:11]] , when we meet next month.\n\nTake care,\n\nJoan",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Tracy,\n\nIt sounds like you had a really 7. _____ experience at Le French. I understand why Benny would love to visit France again; both the French and Italian food here 8. _____ Le French and probably anything you would find in Winnipeg. Even so, remember that Le French is a new restaurant, so maybe you should go there one more time before Benny 9. _____ . I know that the 10. _____ was really bad, but it may be that this was not the regular waiter. Having said that, I think we should 11. _____ , when we meet next month.\n\nTake care,\n\nJoan"
     },
     {
       "part_number": 2,
@@ -1047,7 +1049,7 @@
             "The Origin of Stereotypes\"",
             "Causes and Solutions\""
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "felt validated by",
             "took offense at"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "all people need a goal at work",
             "gender determines a person’s success"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "consider changing positions",
             "deny public acknowledgement"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "cautious",
             "fearless"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "mentoring by top executives",
             "ongoing assertiveness training"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "I own a highly successful Toronto engineering company. My entire senior management team has XY chromosomes and facial hair but ranges in age from 28 to 80 and represents twelve countries of origin, nine ethnicities, and five first-language groups. So it’s understandable that I 6. [[BLANK:6]] the study’s findings. Nonetheless, as Starowitz acknowledges at the end, 7. [[BLANK:7]] .Companies value decisiveness, so surely the hesitation that holds anyone back from applying for promotion is sufficient reason to 8. [[BLANK:8]] . Hence, I am not convinced by Ortlieb’s suggestion that companies benefit from 9. [[BLANK:9]] senior managers. However, I agree with what Ortlieb says about the traits of female executives and, in fact, think companies should give them 10. [[BLANK:10]] .",
+      "secondary_passage": "I own a highly successful Toronto engineering company. My entire senior management team has XY chromosomes and facial hair but ranges in age from 28 to 80 and represents twelve countries of origin, nine ethnicities, and five first-language groups. So it’s understandable that I 6. _____ the study’s findings. Nonetheless, as Starowitz acknowledges at the end, 7. _____ .Companies value decisiveness, so surely the hesitation that holds anyone back from applying for promotion is sufficient reason to 8. _____ . Hence, I am not convinced by Ortlieb’s suggestion that companies benefit from 9. _____ senior managers. However, I agree with what Ortlieb says about the traits of female executives and, in fact, think companies should give them 10. _____ ."
     }
   ],
   "writing": [

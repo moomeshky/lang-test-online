@@ -698,7 +698,7 @@
             "can learn to drive",
             "am celebrating my birthday"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "guitar lessons",
             "foreign adventures"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "itchy",
             "insignificant"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "asking for help",
             "being uncooperative"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "take a rest",
             "find a map"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -928,7 +928,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q6",
@@ -941,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q7",
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     },
@@ -1063,7 +1063,7 @@
             "regretted their role in",
             "were unsure how to fix"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1075,7 +1075,7 @@
             "pessimistic outlook",
             "vengeful perspective"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q8",
@@ -1087,7 +1087,7 @@
             "wanted to play a different",
             "needed a less competitive"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q9",
@@ -1099,7 +1099,7 @@
             "make choices on their own",
             "play well but still want to quit"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1111,7 +1111,7 @@
             "supportive spectators",
             "leaders in the community"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     }

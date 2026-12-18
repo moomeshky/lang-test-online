@@ -698,7 +698,7 @@
             "a manager.",
             "a friend."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "have the chance to visit Thailand.",
             "get used to flying in planes."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "I’ll have to organize",
             "we’ll want to think about"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "shifts",
             "holidays"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "mother.",
             "friend."
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -928,7 +928,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q6",
@@ -941,7 +941,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q7",
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -1049,7 +1049,7 @@
             "Northwest Passage.",
             "US Talisman."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "shields.",
             "weapons."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "the EU.",
             "Panama."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "nuclear submarines",
             "year-round access"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "moral and ethical",
             "culture and preservation"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "negotiation with the US government",
             "conservation of endangered waterways"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "Well, the Cold-War era feds tried to strengthen their “use and occupancy”-based sovereignty claim by relocating .Inuit families from northern Quebec to remote, barely inhabitable islands in the highest Arctic—in effect, using people as 6. [[BLANK:6]] The sovereignty issue persists, except now the threat isn’t Stalin; it’s 7. [[BLANK:7]] With the 8. [[BLANK:8]] and the military operations, Ottawa’s grip on the Northwest Passage has been strengthened. But what about community stakeholders? For us, Arctic sovereignty is not the international 9. [[BLANK:9]] problem that it is for the federal government. We are instead worried that heavy commercial traffic through the archipelago will court ecological calamity. Therefore, we believe that every discussion about Arctic sovereignty should also be a discussion about responsible 10. [[BLANK:10]]",
+      "secondary_passage": "Well, the Cold-War era feds tried to strengthen their “use and occupancy”-based sovereignty claim by relocating .Inuit families from northern Quebec to remote, barely inhabitable islands in the highest Arctic—in effect, using people as 6. _____ The sovereignty issue persists, except now the threat isn’t Stalin; it’s 7. _____ With the 8. _____ and the military operations, Ottawa’s grip on the Northwest Passage has been strengthened. But what about community stakeholders? For us, Arctic sovereignty is not the international 9. _____ problem that it is for the federal government. We are instead worried that heavy commercial traffic through the archipelago will court ecological calamity. Therefore, we believe that every discussion about Arctic sovereignty should also be a discussion about responsible 10. _____"
     }
   ],
   "writing": [
@@ -1177,6 +1179,54 @@
       "duration_seconds": 60,
       "prompt_text": "[CELPIP Golden — Set 4 Test B] In this picture, what do you think will most probably happen ?",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_2.jpg"
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your friend recently got a new job and wants to look more professional—he has asked you to help him choose a new pair of glasses. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.\n\nOption A (Full Frame Glasses): simple and elegant lines; comes in black and silver; full frame design; free cleaning when needed.\nOption B (Half-Frame Glasses): lightweight; comes in black and blue; half-frame design; offers a discount coupon for a friend.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Full Frame Glasses",
+          "badge": "Option A",
+          "specs": [
+            "simple and elegant lines",
+            "comes in black and silver",
+            "full frame design",
+            "free cleaning when needed"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Half-Frame Glasses",
+          "badge": "Option B",
+          "specs": [
+            "lightweight",
+            "comes in black and blue",
+            "half-frame design",
+            "offers a discount coupon for a friend"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Round Frame Glasses",
+        "badge": "Your Friend’s Choice",
+        "specs": [
+          "unique, small, round frame",
+          "good for colour lenses",
+          "comes with a free case"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your friend recently got a new job and wants to look more professional—he has asked you to help him choose a new pair of glasses. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your friend is suggesting another pair of glasses. Persuade him that the glasses you chose are more suitable by comparing the two."
     },
     {
       "task_number": 6,

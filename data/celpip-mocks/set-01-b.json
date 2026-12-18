@@ -722,7 +722,7 @@
             "information kiosk",
             "online mapping tool"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "identify your forgotten bag",
             "monitor customer service"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "suggest that our drivers wear name tags.",
             "remind all our bus drivers to be on time."
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -1037,7 +1037,7 @@
             "an increase in the quality and integrity of art.",
             "an increase in private funding for the arts."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q5",
@@ -1049,7 +1049,7 @@
             "increased public participation in local arts orginizations.",
             "private sector funding for the arts across Canada."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "undervalue the work of modern musicians",
             "support administrators rather than artists"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "based on Dr. Horvath’s strong opposition",
             "despite her statistical evidence"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "governments should have good taste.",
             "private philanthropy can sustain the arts."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "Unfortunately, I have to disagree with",
             "Indeed, Ms. Donahue does share"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "produce music of a lower quality standard",
             "seek funds from more conservative donors"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "I’m an alternative rock musician, and my band has been trying for years to get government funds to go on tour. We’ve been denied money by bureaucrats who seem willing to fund only classical ballet, operas, and symphony orchestras. So Myriam Donahue strikes a chord with me when she says governments that fund the arts 6. [[BLANK:6]] .However, 7. [[BLANK:7]] , I’m wary of Ms. Donahue’s advice. Our brand of heavy metal music is a very small niche and doesn’t appeal to the mass market. It’s hard to imagine it would appeal to the “suits” who are your typical corporate donors. That’s why I question Ms. Donahue’s opinion that 8. [[BLANK:8]] 9. [[BLANK:9]] Ms. Bakir’s prediction. That is, to survive economically, I may genuinely have to 10. [[BLANK:10]]",
+      "secondary_passage": "I’m an alternative rock musician, and my band has been trying for years to get government funds to go on tour. We’ve been denied money by bureaucrats who seem willing to fund only classical ballet, operas, and symphony orchestras. So Myriam Donahue strikes a chord with me when she says governments that fund the arts 6. _____ .However, 7. _____ , I’m wary of Ms. Donahue’s advice. Our brand of heavy metal music is a very small niche and doesn’t appeal to the mass market. It’s hard to imagine it would appeal to the “suits” who are your typical corporate donors. That’s why I question Ms. Donahue’s opinion that 8. _____ 9. _____ Ms. Bakir’s prediction. That is, to survive economically, I may genuinely have to 10. _____"
     }
   ],
   "writing": [

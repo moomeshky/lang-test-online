@@ -698,7 +698,7 @@
             "the same number as last year",
             "more adults than children"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "a swimming pool for adults",
             "attractions for different ages"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "be equipped with safety belts",
             "take the fastest possible route"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "12:30",
             "1:00"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "cool",
             "wet"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
       ]
     },
@@ -1049,7 +1049,7 @@
             "They prefer a focused university degree.",
             "They are likely to excel in any career."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "after some time in the liberal arts stream",
             "without properly considering career options"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "complete their degrees quickly",
             "disregard their families’ advice"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "evidence-based",
             "in demand"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "long-term impacts",
             "alarming statistics"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "concentrated",
             "individualized"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "As a college professor, I have encountered endless undergraduates in my humanities classes who were decided STEM majors. Many of them, as Gomez suggests, selected majors 6. [[BLANK:6]] . I appreciate Gomez highlighting the need for students to 7. [[BLANK:7]] . As the article indicates, the skills refined within a liberal arts program are 8. [[BLANK:8]] . Yukawa’s remarks also resonate with me when she insists that 9. [[BLANK:9]] should be at the forefront of students’ reasoning when making choices regarding their education. I also agree with Advance University’s mandate—that educational programs should be 10. [[BLANK:10]] . It is pertinent for parents to remember that the world is a dynamic place that requires creative arts scholars.",
+      "secondary_passage": "As a college professor, I have encountered endless undergraduates in my humanities classes who were decided STEM majors. Many of them, as Gomez suggests, selected majors 6. _____ . I appreciate Gomez highlighting the need for students to 7. _____ . As the article indicates, the skills refined within a liberal arts program are 8. _____ . Yukawa’s remarks also resonate with me when she insists that 9. _____ should be at the forefront of students’ reasoning when making choices regarding their education. I also agree with Advance University’s mandate—that educational programs should be 10. _____ . It is pertinent for parents to remember that the world is a dynamic place that requires creative arts scholars."
     }
   ],
   "writing": [

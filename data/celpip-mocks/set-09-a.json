@@ -698,7 +698,7 @@
             "your purchased electric heater",
             "your reference to the local bylaw"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "install",
             "purchase"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "talkative",
             "over-worked"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "discuss the situation",
             "review the bylaw"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "Technician",
             "Manager"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
       ]
     },
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1049,7 +1049,7 @@
             "Race winning is paramount for trail runners.",
             "Higher safety for road runners is a myth."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "clear that running leads to emotional health",
             "safest to alternate walking with running"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "group composition",
             "ground underfoot"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "people need to assess the risks",
             "all running can be monotonous"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "less lonely on the road",
             "more vulnerable on the trails"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "uninformed",
             "judgmental"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "I’m a sidewalk jogger, and my interest was certainly piqued by this article. In general, I had mixed reactions to what was said. Provided one brings the proper equipment and takes appropriate precautions, it is, as one of the author’s sources points out, 6. [[BLANK:6]] . I’ve hit the trails on several occasions, where, as the author implies, the 7. [[BLANK:7]] is constantly changing, forcing you to stay in the moment. I do agree with Rogers that 8. [[BLANK:8]] . However, Nita Gill serves to remind me that I would still be 9. [[BLANK:9]] . Finally, I do want to address the author’s uncharitable comments about road runners. I feel that it’s presumptuous of the author to characterize them as 10. [[BLANK:10]] when other competitors are injured.",
+      "secondary_passage": "I’m a sidewalk jogger, and my interest was certainly piqued by this article. In general, I had mixed reactions to what was said. Provided one brings the proper equipment and takes appropriate precautions, it is, as one of the author’s sources points out, 6. _____ . I’ve hit the trails on several occasions, where, as the author implies, the 7. _____ is constantly changing, forcing you to stay in the moment. I do agree with Rogers that 8. _____ . However, Nita Gill serves to remind me that I would still be 9. _____ . Finally, I do want to address the author’s uncharitable comments about road runners. I feel that it’s presumptuous of the author to characterize them as 10. _____ when other competitors are injured."
     }
   ],
   "writing": [

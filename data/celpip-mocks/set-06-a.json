@@ -698,7 +698,7 @@
             "beauty of the beach",
             "cold salt air"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "towels",
             "wetsuits"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "support",
             "pleasure"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "an emergency supply kit",
             "a new well-built roof"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "souvenir shops",
             "cottage rentals"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1063,7 +1063,7 @@
             "accounts",
             "taxes"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1075,7 +1075,7 @@
             "fuels",
             "controls"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1087,7 +1087,7 @@
             "fund only a company’s full-time employees",
             "make a profit from employee contributions"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q9",
@@ -1099,7 +1099,7 @@
             "gym memberships",
             "investment advice"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1111,7 +1111,7 @@
             "early retirement",
             "extended healthcare"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     }

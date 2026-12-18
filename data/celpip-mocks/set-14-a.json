@@ -710,7 +710,7 @@
             "teaching contract",
             "money troubles"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "your son has specialized learning needs",
             "your term’s invoices have all been paid"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "Adam’s report cards",
             "Adam’s letters of reference"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "encourage you to continue",
             "save you some time"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     },
@@ -1049,7 +1049,7 @@
             "unconventional.",
             "unapproved."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "dangerous",
             "extict"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "research methods",
             "microbiome substitutes"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "an inevitable outcome",
             "an increasing concern"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "absent",
             "direct"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "dietary solution",
             "health problem"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
-      ]
+      ],
+      "inline_cloze_text": "Thank you for an informative article. Like the author suggests, I might have assumed Firmicutes or Verrucomicrobia are something 6. [[BLANK:6]] .\n\nI was particularly intrigued by Ellie Kim’s 7. [[BLANK:7]] , and I hope it will inspire people to think more about this topic. Indeed, I agree with her about how bacteria that are immune to drugs are 8. [[BLANK:8]] . Additionally, Carlos Gomez made some interesting comments about the relationship between microbiomes and diseases being 9. [[BLANK:9]] . You learn something new every day!\n\nHowever, I find it troubling when people, such as Magali Beauchamp, assume their 10. [[BLANK:10]] applies to everyone. Every person is unique, and only further research can yield a reliable answer.\n\nYuri Petrov",
+      "secondary_passage": "Thank you for an informative article. Like the author suggests, I might have assumed Firmicutes or Verrucomicrobia are something 6. _____ .\n\nI was particularly intrigued by Ellie Kim’s 7. _____ , and I hope it will inspire people to think more about this topic. Indeed, I agree with her about how bacteria that are immune to drugs are 8. _____ . Additionally, Carlos Gomez made some interesting comments about the relationship between microbiomes and diseases being 9. _____ . You learn something new every day!\n\nHowever, I find it troubling when people, such as Magali Beauchamp, assume their 10. _____ applies to everyone. Every person is unique, and only further research can yield a reliable answer.\n\nYuri Petrov"
     }
   ],
   "writing": [
@@ -1229,6 +1231,14 @@
       "prep_seconds": 60,
       "duration_seconds": 60,
       "prompt_text": "Your best friend is visiting your city for 1 week and has asked to stay with you and your roommate. She doesn’t want to stay at a hotel because it is very expensive. Your roommate does not want her to stay at your place because your friend is very messy. Choose ONE: EITHER Talk to your best friend. Explain why you cannot let her stay at your place. OR Talk to your roommate. Explain why you should let your friend stay at your place."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Question: Do you think that mature students, those returning to university after time in the workforce, should get the same special discounts on travel, entertainment, and products as younger students? Explain your reasons."
     },
     {
       "task_number": 8,

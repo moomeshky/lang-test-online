@@ -710,7 +710,7 @@
             "need an explanation of",
             "refuse to follow"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "now changing such strict",
             "popular because of their"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "grant your revised request",
             "hire your temporary replacement"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "Japan",
             "Mexico"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -954,7 +954,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     },
@@ -1037,7 +1037,7 @@
             "people stand to gain from speaking a lingua franca.",
             "dying languages are a priceless cultural resource."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q5",
@@ -1049,7 +1049,7 @@
             "warranted on the basis of disturbing global statistics.",
             "essential for the sake of preserving indigenous cultures."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "a range of First Nation groups",
             "Michif speakers"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "CALD representative",
             "United Nations"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "make a comeback",
             "become official"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "likely to proliferate",
             "indulgent charity campaigns"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "essential",
             "arbitrary"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "I’m Metis, of French and Cree descent. Having just 1,000 remaining speakers, Michif, the language of my people, is being sustained through Canadian federal government funded programs like those described in the article. The goal is to save it through transmission to 6. [[BLANK:6]] . I have two points. First, I remind the 7. [[BLANK:7]] that historically, the demise of Michif was anything but an organic process; Michif endured systematic government efforts to erase it. Michif therefore merits government efforts to help it 8. [[BLANK:8]] . I strongly disagree with the notion that language-targeted government redress and reconciliation programs are 9. [[BLANK:9]] . Second, Michif has several dialects; we chose to revitalize two. While Ms Ducharme may think targeting languages for revival is 10. [[BLANK:10]] , we think Michif is worth reviving.",
+      "secondary_passage": "I’m Metis, of French and Cree descent. Having just 1,000 remaining speakers, Michif, the language of my people, is being sustained through Canadian federal government funded programs like those described in the article. The goal is to save it through transmission to 6. _____ . I have two points. First, I remind the 7. _____ that historically, the demise of Michif was anything but an organic process; Michif endured systematic government efforts to erase it. Michif therefore merits government efforts to help it 8. _____ . I strongly disagree with the notion that language-targeted government redress and reconciliation programs are 9. _____ . Second, Michif has several dialects; we chose to revitalize two. While Ms Ducharme may think targeting languages for revival is 10. _____ , we think Michif is worth reviving."
     }
   ],
   "writing": [

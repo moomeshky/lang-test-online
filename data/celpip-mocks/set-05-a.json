@@ -704,7 +704,7 @@
             "shoe store",
             "call centre"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q9",
@@ -716,7 +716,7 @@
             "the opening we have is",
             "the manager has experience"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q10",
@@ -728,7 +728,7 @@
             "selling them expensive items",
             "giving them a discount"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -740,7 +740,7 @@
             "training staff",
             "opening the store"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -935,7 +935,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q7",
@@ -948,7 +948,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q8",
@@ -961,7 +961,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q9",
@@ -974,7 +974,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1043,7 +1043,7 @@
             "People need to go where the jobs are.",
             "It is difficult for newcomers to find work."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q6",
@@ -1055,7 +1055,7 @@
             "continued pension contributions",
             "financial help to move"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1067,7 +1067,7 @@
             "cover their moving costs",
             "dip into their savings"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1079,7 +1079,7 @@
             "retirement",
             "severance"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q9",
@@ -1091,7 +1091,7 @@
             "government taxes",
             "salaries"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1103,9 +1103,11 @@
             "Rousseau",
             "Witherspoon"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
-      ]
+      ],
+      "inline_cloze_text": "It mystifies me why those laid off complain about their situation. Jobs come and go; our town is not unique. In my opinion, these people were lucky to get such generous layoff options. When I was laid off several years ago, I was certainly not offered 6. [[BLANK:6]] Also, why would anyone be upset about having to 7. [[BLANK:7]] ? These charges are standard, so it shouldn’t be surprising to see them taken from a 8. [[BLANK:8]] agreement. Furthermore, the tax credit you get when you move closer to your job would pay for the difference in 9. [[BLANK:9]] between the one town and the other Queenston Paper location. I agree with 10. [[BLANK:10]] , one needs to look on the bright side of the situation.",
+      "secondary_passage": "It mystifies me why those laid off complain about their situation. Jobs come and go; our town is not unique. In my opinion, these people were lucky to get such generous layoff options. When I was laid off several years ago, I was certainly not offered 6. _____ Also, why would anyone be upset about having to 7. _____ ? These charges are standard, so it shouldn’t be surprising to see them taken from a 8. _____ agreement. Furthermore, the tax credit you get when you move closer to your job would pay for the difference in 9. _____ between the one town and the other Queenston Paper location. I agree with 10. _____ , one needs to look on the bright side of the situation."
     }
   ],
   "writing": [

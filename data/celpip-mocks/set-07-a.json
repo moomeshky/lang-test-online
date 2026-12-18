@@ -684,7 +684,7 @@
             "reducing the number of cars on the road",
             "improving the transit service computer systems"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "show great promise",
             "aim to be on time"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "have gotten better",
             "are too slow"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "accidents",
             "trains"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "car pool programs",
             "expanded services"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "far less costly",
             "much more convenient"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nI completely agree with Mr. Hooper that bus drivers and other transit workers 7. [[BLANK:7]] I also agree that bus services 8. [[BLANK:8]] , at least in some places. However, Mr. Hooper needs to appreciate this problem from the passenger’s point of view. Although it is true that there are a lot more 9. [[BLANK:9]] now, there are a lot more people, too. Sometimes I can’t even get on because it is full. It’s nice to see recent improvements such as 10. [[BLANK:10]] However, more needs to be done, as in some areas, service still needs improvement.I don’t blame the bus drivers, but the Regional Transit System is unreliable. Although I agree with Mr. Hooper that taking a bus may be 11. [[BLANK:11]] than driving, I think that many people likely prefer comfort. Driving might be the only option.",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nI completely agree with Mr. Hooper that bus drivers and other transit workers 7. _____ I also agree that bus services 8. _____ , at least in some places. However, Mr. Hooper needs to appreciate this problem from the passenger’s point of view. Although it is true that there are a lot more 9. _____ now, there are a lot more people, too. Sometimes I can’t even get on because it is full. It’s nice to see recent improvements such as 10. _____ However, more needs to be done, as in some areas, service still needs improvement.I don’t blame the bus drivers, but the Regional Transit System is unreliable. Although I agree with Mr. Hooper that taking a bus may be 11. _____ than driving, I think that many people likely prefer comfort. Driving might be the only option."
     },
     {
       "part_number": 2,
@@ -965,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r3-q9",
@@ -978,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1023,7 +1025,7 @@
             "considers online social media to be a distraction that should be avoided.",
             "will consider student-teacher interactions after-hours as misconduct."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q4",
@@ -1035,7 +1037,7 @@
             "interactions occurring on school premises.",
             "educational and counselling activities approved by the principal."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q5",
@@ -1047,7 +1049,7 @@
             "encourages students to study more.",
             "promotes technological education."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1059,7 +1061,7 @@
             "an injustice",
             "certainly ethical"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1071,7 +1073,7 @@
             "teachers liaising with students",
             "a restrictive educational forum"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q8",
@@ -1083,7 +1085,7 @@
             "social inequalities emerging with",
             "possibilities for corruption of"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q9",
@@ -1095,7 +1097,7 @@
             "it’s a sensible thing to do",
             "students require additional tuition"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1107,9 +1109,11 @@
             "fraternize with clients",
             "set limits to their practice"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "I think it is 6. [[BLANK:6]] to have teachers connecting with students on social media. Email is about as far as it should go, and no further. Really, 7. [[BLANK:7]] on social networks is no different to going into the students’ living rooms after school. Certainly, I can see 8. [[BLANK:8]] students online. For example, students could easily get help with assignments and teachers could post additional course material. But maybe the advantages come at an inappropriate price. For example, there are benefits to the teacher going into a student’s living room and giving them a free lesson. It doesn’t mean that 9. [[BLANK:9]] By way of analogy, it would be nice to hang with my psychologist or my doctor online, but psychologists and doctors 10. [[BLANK:10]] and so should teachers.",
+      "secondary_passage": "I think it is 6. _____ to have teachers connecting with students on social media. Email is about as far as it should go, and no further. Really, 7. _____ on social networks is no different to going into the students’ living rooms after school. Certainly, I can see 8. _____ students online. For example, students could easily get help with assignments and teachers could post additional course material. But maybe the advantages come at an inappropriate price. For example, there are benefits to the teacher going into a student’s living room and giving them a free lesson. It doesn’t mean that 9. _____ By way of analogy, it would be nice to hang with my psychologist or my doctor online, but psychologists and doctors 10. _____ and so should teachers."
     }
   ],
   "writing": [

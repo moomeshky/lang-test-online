@@ -684,7 +684,7 @@
             "wait for Alex’s response",
             "register for the program"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q7",
@@ -696,7 +696,7 @@
             "we ended up losing the game",
             "some players went home early"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q8",
@@ -708,7 +708,7 @@
             "I previously attended",
             "we have next week"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -720,7 +720,7 @@
             "business finance topics",
             "profitable saving strategies"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q10",
@@ -732,7 +732,7 @@
             "in-class",
             "morning"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q11",
@@ -744,9 +744,11 @@
             "being charged",
             "having the qualifications"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
-      ]
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. [[BLANK:7]] . Anyways, I am glad you contacted me about the training 8. [[BLANK:8]] . I think it will be very useful for you. To answer your first question, the training does cover 9. [[BLANK:9]] . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. [[BLANK:10]] format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. [[BLANK:11]] , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. _____ . Anyways, I am glad you contacted me about the training 8. _____ . I think it will be very useful for you. To answer your first question, the training does cover 9. _____ . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. _____ format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. _____ , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex"
     },
     {
       "part_number": 2,
@@ -928,7 +930,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r3-q8",
@@ -941,7 +943,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -954,7 +956,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         }
       ]
     },
@@ -1023,7 +1025,7 @@
             "governments should redistribute wealth.",
             "public accountability should be valued."
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q6",
@@ -1035,7 +1037,7 @@
             "mediate conflicts or remain neutral",
             "take educational risks or the safe route"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q7",
@@ -1047,7 +1049,7 @@
             "forgetful of duties",
             "forgetful of duties unsure of their finances"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1059,7 +1061,7 @@
             "talked with investment experts",
             "stated incorrect facts"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1071,7 +1073,7 @@
             "influence on",
             "control of"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q10",
@@ -1083,9 +1085,11 @@
             "social responsibility",
             "welfare dependence"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "This is yet another tired debate about whether schools should 6. [[BLANK:6]] . Too many people seem 7. [[BLANK:7]] and reluctant to step on the toes of stakeholders, be they parents, teachers or administrators. Maybe that’s why for a decade the Young Success organization has been pairing up high school teachers with volunteer mentors from the financial community. The mentors guide students through a competitive classroom-based simulation of buying and selling equities on the Toronto Stock Exchange. Clearly the author has 8. [[BLANK:8]] . Young Success programs are popular with high school business departments and students, but some stakeholders resent the private sector’s 9. [[BLANK:9]] public education. Take for example the superintendent whose radical view attributes 10. [[BLANK:10]] only to the already wealthy. This simply isn’t true.",
+      "secondary_passage": "This is yet another tired debate about whether schools should 6. _____ . Too many people seem 7. _____ and reluctant to step on the toes of stakeholders, be they parents, teachers or administrators. Maybe that’s why for a decade the Young Success organization has been pairing up high school teachers with volunteer mentors from the financial community. The mentors guide students through a competitive classroom-based simulation of buying and selling equities on the Toronto Stock Exchange. Clearly the author has 8. _____ . Young Success programs are popular with high school business departments and students, but some stakeholders resent the private sector’s 9. _____ public education. Take for example the superintendent whose radical view attributes 10. _____ only to the already wealthy. This simply isn’t true."
     }
   ],
   "writing": [

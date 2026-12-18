@@ -704,7 +704,7 @@
             "pay the fine",
             "check the website"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r1-q9",
@@ -716,7 +716,7 @@
             "unlocked vehicles",
             "bus passengers"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -728,7 +728,7 @@
             "our customer service representatives.",
             "the time you locate your car."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q11",
@@ -740,7 +740,7 @@
             "permission",
             "wishes"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -961,7 +961,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -974,7 +974,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -1043,7 +1043,7 @@
             "improved protection against harassment.",
             "quicker availability of open work permits."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1055,7 +1055,7 @@
             "the government isn’t supporting caregivers.",
             "caregivers can’t change jobs."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1067,7 +1067,7 @@
             "visit with their families and friends,",
             "take vacations to visit family,"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q8",
@@ -1079,7 +1079,7 @@
             "the labour laws.",
             "their employers."
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q9",
@@ -1091,7 +1091,7 @@
             "won’t change the family.",
             "will increase the problems."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q10",
@@ -1103,9 +1103,11 @@
             "the wait for work permits may be even longer.",
             "they can get jobs as nurses."
           ],
-          "correct_index": null
+          "correct_index": 1
         }
-      ]
+      ],
+      "inline_cloze_text": "After reading today’s article, I was shocked to learn that 6. [[BLANK:6]] This has been reported for many years. Why is it still happening? Caregivers should be able to 7. [[BLANK:7]] just like anyone else. Caregivers should receive fair pay and be protected by 8. [[BLANK:8]] How can help lines work? If a caregiver is being harassed, a chat on the helpline 9. [[BLANK:9]] How are the open work permits going to help? By the time caregivers are allowed to change jobs, perhaps 10. [[BLANK:10]] Considering everything, I think caregivers must be admired for their hard-work and dedication.",
+      "secondary_passage": "After reading today’s article, I was shocked to learn that 6. _____ This has been reported for many years. Why is it still happening? Caregivers should be able to 7. _____ just like anyone else. Caregivers should receive fair pay and be protected by 8. _____ How can help lines work? If a caregiver is being harassed, a chat on the helpline 9. _____ How are the open work permits going to help? By the time caregivers are allowed to change jobs, perhaps 10. _____ Considering everything, I think caregivers must be admired for their hard-work and dedication."
     }
   ],
   "writing": [

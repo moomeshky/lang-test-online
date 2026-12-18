@@ -721,7 +721,7 @@
             "move,",
             "graduation,"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -733,7 +733,7 @@
             "it’s too expensive for us.",
             "he would prefer a bed."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q11",
@@ -745,7 +745,7 @@
             "move to Tokyo?",
             "visit to Disneyland?"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     },
@@ -979,7 +979,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
       ]
     },
@@ -1048,7 +1048,7 @@
             "contradicted Professor Ratney’s expectations.",
             "yielded undesirable effects on Mr. Gordon’s students."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1060,7 +1060,7 @@
             "develop a cure for ADHD.",
             "finish university while teaching."
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q7",
@@ -1072,7 +1072,7 @@
             "will improve students’ concentration,",
             "will reduce unpremeditated aggression,"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q8",
@@ -1084,7 +1084,7 @@
             "will exercise more",
             "have the best behaviour"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q9",
@@ -1096,7 +1096,7 @@
             "provide too many assignments",
             "distract youths with ADHD"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q10",
@@ -1108,10 +1108,11 @@
             "really need to get more exercise.",
             "don’t have time to do the assignments."
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ],
-      "inline_cloze_text": "Here is a comment from a visitor to the website. Complete the comment by choosing the best option for each blank.\n\nI think Mr. Gordon’s idea is truly inspiring! Many people assume his main goal is to [[BLANK:6]] However, as Dr. Ratney’s research shows, this approach [[BLANK:7]] and the positive effects on students’ focus [[BLANK:8]] Rather than trying to [[BLANK:9]] schools should encourage active classrooms—especially for students who [[BLANK:10]]"
+      "inline_cloze_text": "Here is a comment from a visitor to the website. Complete the comment by choosing the best option for each blank.\n\nI think Mr. Gordon’s idea is truly inspiring! Many people assume his main goal is to [[BLANK:6]] However, as Dr. Ratney’s research shows, this approach [[BLANK:7]] and the positive effects on students’ focus [[BLANK:8]] Rather than trying to [[BLANK:9]] schools should encourage active classrooms—especially for students who [[BLANK:10]]",
+      "secondary_passage": "Interesting article! I’ve been a high school teacher for fifteen years and I am quite dubious of Mr. Gordon’s attempt to 6. _____ Although Dr. Ratney claims that this project 7. _____ I often find the opposite is true. Indeed, it is the students that play soccer or basketball at lunchtime that 8. _____ in the afternoon.It would be a mistake to 9. _____ prior to the end of a busy school day. There is also the question of time management. It simply is not possible to get through the curriculum while the students 10. _____"
     }
   ],
   "writing": [

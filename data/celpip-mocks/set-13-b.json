@@ -698,7 +698,7 @@
             "instructor has been cancelling lessons",
             "plan is to find an alternate school"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q8",
@@ -710,7 +710,7 @@
             "this grade to be unusual",
             "your comments distressing"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q9",
@@ -722,7 +722,7 @@
             "poor showing at exams",
             "disregard for school policy"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q10",
@@ -734,7 +734,7 @@
             "hardworking student",
             "talented student"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q11",
@@ -746,7 +746,7 @@
             "recommend our school to others",
             "wait until Tara returns"
           ],
-          "correct_index": null
+          "correct_index": 1
         }
       ]
     },
@@ -967,7 +967,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q9",
@@ -980,7 +980,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
       ]
     },
@@ -1049,7 +1049,7 @@
             "become easier to fix systematically.",
             "caused the IT industry to hit a wall."
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q6",
@@ -1061,7 +1061,7 @@
             "reformed computer hackers",
             "famous publicity consultants"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1073,7 +1073,7 @@
             "So it’s no small wonder that",
             "This continues even while"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q8",
@@ -1085,7 +1085,7 @@
             "publicizing information breaches",
             "internet technology coordination"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q9",
@@ -1097,7 +1097,7 @@
             "To paraphrase",
             "As eluded to by"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q10",
@@ -1109,9 +1109,11 @@
             "Network restrictions",
             "Sophisticated tools"
           ],
-          "correct_index": null
+          "correct_index": 0
         }
-      ]
+      ],
+      "inline_cloze_text": "I’ve been working as an IT consultant for over a decade, helping companies transition towards online activities. I would tend to agree with Ms. Black when she says that there are 6. [[BLANK:6]] ensuring the continuation of the digitalization process. 7. [[BLANK:7]] big data, machine learning, and cloud computing are becoming huge business advantages, and companies that fail to adapt will be unable to compete. Of course, this means that 8. [[BLANK:8]] is becoming very profitable.9. [[BLANK:9]] Mr. Levinstein, I believe that there is a technological arms race happening between cybersecurity experts and hackers. 10. [[BLANK:10]] are not enough to ensure security. Systems have to be built before employees can learn how to use them properly.",
+      "secondary_passage": "I’ve been working as an IT consultant for over a decade, helping companies transition towards online activities. I would tend to agree with Ms. Black when she says that there are 6. _____ ensuring the continuation of the digitalization process. 7. _____ big data, machine learning, and cloud computing are becoming huge business advantages, and companies that fail to adapt will be unable to compete. Of course, this means that 8. _____ is becoming very profitable.9. _____ Mr. Levinstein, I believe that there is a technological arms race happening between cybersecurity experts and hackers. 10. _____ are not enough to ensure security. Systems have to be built before employees can learn how to use them properly."
     }
   ],
   "writing": [

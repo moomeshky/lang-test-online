@@ -704,7 +704,7 @@
             "coastal",
             "expensive"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r1-q9",
@@ -716,7 +716,7 @@
             "standard",
             "inflexible"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r1-q10",
@@ -728,7 +728,7 @@
             "bid",
             "choose"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r1-q11",
@@ -740,7 +740,7 @@
             "desirable",
             "unusual"
           ],
-          "correct_index": null
+          "correct_index": 2
         }
       ]
     },
@@ -948,7 +948,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 4
         },
         {
           "id": "r3-q8",
@@ -961,7 +961,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r3-q9",
@@ -974,7 +974,7 @@
             "D",
             "E"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
       ]
     },
@@ -1043,7 +1043,7 @@
             "Marketing Dream, Safety Nightmare.”",
             "New Technology Cuts Carbon Emissions.”"
           ],
-          "correct_index": null
+          "correct_index": 2
         },
         {
           "id": "r4-q6",
@@ -1055,7 +1055,7 @@
             "an authority ignoring binding recommendations",
             "an investigation being hampered by a journalist"
           ],
-          "correct_index": null
+          "correct_index": 0
         },
         {
           "id": "r4-q7",
@@ -1067,7 +1067,7 @@
             "manufacturers had known more about marketing",
             "regulators had been forced to act in the public’s interest"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q8",
@@ -1079,7 +1079,7 @@
             "fuel-conscious",
             "scientific"
           ],
-          "correct_index": null
+          "correct_index": 1
         },
         {
           "id": "r4-q9",
@@ -1091,7 +1091,7 @@
             "navigation",
             "propulsion"
           ],
-          "correct_index": null
+          "correct_index": 3
         },
         {
           "id": "r4-q10",
@@ -1103,9 +1103,11 @@
             "marketing plan tanked",
             "share prices soared"
           ],
-          "correct_index": null
+          "correct_index": 3
         }
-      ]
+      ],
+      "inline_cloze_text": "This is clearly a tale of 6. [[BLANK:6]] The situation could have been avoided if 7. [[BLANK:7]] The government should require Fortuna to be more 8. [[BLANK:8]] Now I hear a number of Asian aircraft companies are demanding compensation for mechanical problems with the 3000s that they purchased, and these are problems that go beyond the 9. [[BLANK:9]] related ones the writer describes. But I honestly can’t see Transport Canada taking any action that might wreak havoc with the profits of one of the country’s largest corporations. Valhalla Air had a flotilla of 3000s on order from Fortuna in 2014, and it’s no surprise their 10. [[BLANK:10]] as they hyped the plane while remaining, along with Transport Canada, shrewdly silent on its many defects.",
+      "secondary_passage": "This is clearly a tale of 6. _____ The situation could have been avoided if 7. _____ The government should require Fortuna to be more 8. _____ Now I hear a number of Asian aircraft companies are demanding compensation for mechanical problems with the 3000s that they purchased, and these are problems that go beyond the 9. _____ related ones the writer describes. But I honestly can’t see Transport Canada taking any action that might wreak havoc with the profits of one of the country’s largest corporations. Valhalla Air had a flotilla of 3000s on order from Fortuna in 2014, and it’s no surprise their 10. _____ as they hyped the plane while remaining, along with Transport Canada, shrewdly silent on its many defects."
     }
   ],
   "writing": [
