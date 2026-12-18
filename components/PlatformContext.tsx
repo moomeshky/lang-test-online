@@ -175,15 +175,18 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       document.body.setAttribute("data-exam", currentExamSlug);
       document.documentElement.setAttribute("data-mode", resolvedMode);
       document.body.setAttribute("data-mode", resolvedMode);
-      if (isDarkMode) {
-        document.documentElement.classList.add("dark");
-        document.body.classList.add("dark");
-      } else {
-        document.documentElement.classList.remove("dark");
-        document.body.classList.remove("dark");
+      // Only toggle dark class after localStorage has been read to prevent light->dark flash
+      if (mounted) {
+        if (isDarkMode) {
+          document.documentElement.classList.add("dark");
+          document.body.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          document.body.classList.remove("dark");
+        }
       }
     }
-  }, [currentExamSlug, isDarkMode, practiceMode, examMode]);
+  }, [currentExamSlug, isDarkMode, practiceMode, examMode, mounted]);
 
   const openAuthModal = useCallback((reason: AuthTriggerReason = "save_report") => {
     setAuthModalReason(reason);
@@ -246,7 +249,6 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   ]);
 
   useEffect(() => {
-    setMounted(true);
     try {
       const storedLang = localStorage.getItem(
         "lang_active_language"
@@ -274,6 +276,8 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       const storedDark = localStorage.getItem("lang_dark_mode");
       if (storedDark === "true") {
         setIsDarkMode(true);
+      } else if (storedDark === "false") {
+        setIsDarkMode(false);
       }
 
       const storedExamMode = localStorage.getItem("lang_exam_mode") as ExamMode | null;
@@ -320,6 +324,8 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       }
     } catch {
       // Ignore storage access errors
+    } finally {
+      setMounted(true);
     }
   }, []);
 
@@ -552,4 +558,3 @@ export function usePlatform() {
   }
   return ctx;
 }
-

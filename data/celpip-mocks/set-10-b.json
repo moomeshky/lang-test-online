@@ -1132,7 +1132,8 @@
         "your future plans"
       ],
       "email_tone": "formal",
-      "email_recipient": "College"
+      "email_recipient": "College",
+      "sample_answer": "Dear Scholarship Selection Committee,\n\nI am writing to apply for the $2,000 student award to help cover my upcoming college tuition fees. I am currently a second-year student in the Renewable Energy Engineering Technology program at our college.\n\nI have always been deeply fascinated by clean technology and sustainable infrastructure. Growing up in a community affected by seasonal power outages, I became determined to learn how solar and wind systems can provide dependable, affordable energy while protecting the environment.\n\nThroughout my studies, I have maintained a 3.92 GPA and earned a place on the Dean's Honour List for three consecutive semesters. In addition to my coursework, I volunteer as a peer tutor for first-year mathematics students and recently led our team's capstone project on residential energy efficiency.\n\nAfter graduating next spring, I plan to work with a Canadian clean-energy firm to design microgrid systems for rural communities and eventually pursue my professional engineering certification. Receiving this $2,000 award would ease my financial burden significantly and allow me to focus fully on my final-year research.\n\nThank you for your time and consideration.\n\nSincerely,\nMaya Patel"
     },
     {
       "task_number": 2,
@@ -1143,7 +1144,8 @@
       "max_words": 200,
       "prompt_text": "Class Schedule Survey Your college is surveying your opinion about evening class schedules. Currently, evening classes are offered once per week, 3 hours each class. The college is considering changing the schedule to two evenings per week, 1.5 hours each class. The college has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to keep my current schedule of 3-hour classes, once per week.\nOption B: I want to change my schedule to 1.5-hour classes, twice per week.",
       "option_a": "I want to keep my current schedule of 3-hour classes, once per week.",
-      "option_b": "I want to change my schedule to 1.5-hour classes, twice per week."
+      "option_b": "I want to change my schedule to 1.5-hour classes, twice per week.",
+      "sample_answer": "In my opinion, the college should change the evening class schedule to two 1.5-hour sessions per week instead of keeping a single 3-hour class. I believe shorter, more frequent classes would significantly improve student learning and engagement.\n\nFirst, maintaining concentration for three consecutive hours in the evening is extremely challenging, especially for students who have already worked a full-time shift during the day. By the third hour, mental fatigue sets in and it becomes much harder to absorb complex material or participate actively in discussions. Splitting the time into two 90-minute sessions would keep energy levels high and make every lecture more productive.\n\nSecond, meeting twice a week reinforces memory retention. Reviewing concepts every few days allows students to practice what they learned, ask timely questions about homework, and stay steadily on track rather than cramming everything into a single weekly sitting.\n\nAdmittedly, coming to campus once a week saves commuting time for students who live far away. However, the quality of learning should be the top priority, and shorter classes lead to far better academic outcomes.\n\nTherefore, I strongly favour switching to the twice-weekly 1.5-hour schedule."
     }
   ],
   "speaking": [

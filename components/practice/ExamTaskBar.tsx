@@ -121,6 +121,26 @@ export function parseTaskDisplay(
     label = "Write Email";
   } else if (lowerLabel.includes("responding to survey")) {
     label = "Survey";
+  } else if (lowerLabel.includes("listening to problem solving")) {
+    label = "Problem Solving";
+  } else if (lowerLabel.includes("listening to a daily life")) {
+    label = "Daily Life";
+  } else if (lowerLabel.includes("listening for information")) {
+    label = "Information";
+  } else if (lowerLabel.includes("listening to a news item")) {
+    label = "News Item";
+  } else if (lowerLabel.includes("listening to a discussion")) {
+    label = "Discussion";
+  } else if (lowerLabel.includes("listening for viewpoints")) {
+    label = "Viewpoints";
+  } else if (lowerLabel.includes("reading correspondence")) {
+    label = "Correspondence";
+  } else if (lowerLabel.includes("reading to apply a diagram")) {
+    label = "Apply Diagram";
+  } else if (lowerLabel.includes("reading for information")) {
+    label = "Information";
+  } else if (lowerLabel.includes("reading for viewpoints")) {
+    label = "Viewpoints";
   } else if (lowerLabel.includes("reading & writing: fill in the blanks")) {
     label = "Fill Blanks (RW)";
   } else if (lowerLabel.includes("reading: fill in the blanks")) {
@@ -146,7 +166,7 @@ export function parseTaskDisplay(
 
 /**
  * ExamTaskBar: Centralized source-of-truth task navigation bar across PTE, CELPIP, TCF, and TEF.
- * Enforces single-line fluid layout with flex auto-distribution on desktop and touch scrolling on mobile.
+ * Enforces clean LTR ordering inside each tab and prevents overly narrow truncation.
  */
 export default function ExamTaskBar({
   items,
@@ -162,21 +182,19 @@ export default function ExamTaskBar({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  // Check scroll positions on mobile viewports only
+  // Check scroll positions when bar overflows horizontally
   const checkScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    if (typeof window !== "undefined" && window.innerWidth >= 768) {
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    const maxScroll = scrollWidth - clientWidth;
+    if (maxScroll <= 4) {
       setCanScrollLeft(false);
       setCanScrollRight(false);
       return;
     }
-    const { scrollLeft, scrollWidth, clientWidth } = el;
-    const maxScroll = scrollWidth - clientWidth;
-    const absScroll = Math.abs(scrollLeft);
-
-    setCanScrollRight(absScroll > 5);
-    setCanScrollLeft(absScroll < maxScroll - 5);
+    setCanScrollLeft(scrollLeft > 5);
+    setCanScrollRight(scrollLeft < maxScroll - 5);
   }, []);
 
   useEffect(() => {
@@ -192,13 +210,13 @@ export default function ExamTaskBar({
     };
   }, [checkScroll, items]);
 
-  // Auto-scroll active item into view on mobile viewports
+  // Auto-scroll active item into view when overflowing
   useEffect(() => {
-    if (activeBtnRef.current && typeof window !== "undefined" && window.innerWidth < 768) {
+    if (activeBtnRef.current) {
       activeBtnRef.current.scrollIntoView({
         behavior: "smooth",
         block: "nearest",
-        inline: "center",
+        inline: "nearest",
       });
     }
   }, [activeId]);
@@ -206,7 +224,7 @@ export default function ExamTaskBar({
   const handleScroll = (direction: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
-    const scrollAmount = 200;
+    const scrollAmount = 220;
     el.scrollBy({
       left: direction === "left" ? -scrollAmount : scrollAmount,
       behavior: "smooth",
@@ -217,24 +235,26 @@ export default function ExamTaskBar({
 
   return (
     <div
+      dir="ltr"
       className={`relative w-full border-y border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 p-1 sm:p-1.5 rounded-2xl ${className}`}
     >
-      {/* Mobile-only Scroll Left Button */}
+      {/* Scroll Left Button */}
       {canScrollLeft && (
         <button
           type="button"
           aria-label="Scroll left"
           onClick={() => handleScroll("left")}
-          className="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 md:hidden flex items-center justify-center w-6 h-6 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-md text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          className="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-6 h-6 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-md text-slate-700 dark:text-slate-200 transition cursor-pointer"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
         </button>
       )}
 
-      {/* Fluid single-row container: flex-1 on desktop, touch-scroll on mobile */}
+      {/* Fluid LTR row: wraps cleanly or scrolls without truncating English titles */}
       <div
         ref={scrollRef}
-        className="w-full flex items-center gap-1.5 md:gap-2.5 overflow-x-auto md:overflow-visible no-scrollbar py-0.5 px-0.5 scroll-smooth"
+        dir="ltr"
+        className="w-full flex items-center gap-1.5 md:gap-2 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth"
       >
         {items.map((t) => {
           const itemKey = t.id || t.code || "";
@@ -246,7 +266,6 @@ export default function ExamTaskBar({
             <>
               {/* Bold Acronym */}
               <span
-                dir="ltr"
                 className={`font-mono font-black text-xs md:text-sm tracking-tight shrink-0 ${
                   isActive ? "text-white" : "text-slate-900 dark:text-slate-100"
                 }`}
@@ -265,8 +284,7 @@ export default function ExamTaskBar({
 
               {/* Clean Concise Label */}
               <span
-                dir="ltr"
-                className={`font-medium tracking-tight truncate min-w-0 ${
+                className={`font-medium tracking-tight whitespace-nowrap ${
                   isActive
                     ? "text-white font-semibold"
                     : "text-slate-600 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white"
@@ -277,7 +295,6 @@ export default function ExamTaskBar({
 
               {/* Numeric Counter Badge */}
               <span
-                dir="ltr"
                 className={`px-1.5 py-0.5 rounded-full text-[10px] md:text-[11px] font-mono font-bold shrink-0 transition-colors ${
                   isActive
                     ? "bg-white/25 text-white"
@@ -289,7 +306,7 @@ export default function ExamTaskBar({
             </>
           );
 
-          const sharedClasses = `group flex-1 min-w-[125px] md:min-w-0 h-10 md:h-11 px-2.5 sm:px-3 py-1.5 md:py-2 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs md:text-sm transition-all whitespace-nowrap cursor-pointer select-none border ${
+          const sharedClasses = `group flex-1 shrink-0 min-w-fit h-10 md:h-11 px-3 py-1.5 md:py-2 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs md:text-sm transition-all whitespace-nowrap cursor-pointer select-none border ${
             isActive
               ? "bg-[var(--theme-primary)] text-white border-[var(--theme-primary)] shadow-sm ring-1 ring-[var(--theme-accent)]/30"
               : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[var(--theme-primary)]/50 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-2xs"
@@ -302,6 +319,7 @@ export default function ExamTaskBar({
               <Link
                 key={itemKey}
                 ref={isActive ? (activeBtnRef as any) : undefined}
+                dir="ltr"
                 href={resolvedHref}
                 onClick={() => onSelect?.(itemKey)}
                 className={sharedClasses}
@@ -316,6 +334,7 @@ export default function ExamTaskBar({
             <button
               key={itemKey}
               ref={isActive ? (activeBtnRef as any) : undefined}
+              dir="ltr"
               type="button"
               onClick={() => onSelect?.(itemKey)}
               className={sharedClasses}
@@ -327,13 +346,13 @@ export default function ExamTaskBar({
         })}
       </div>
 
-      {/* Mobile-only Scroll Right Button */}
+      {/* Scroll Right Button */}
       {canScrollRight && (
         <button
           type="button"
           aria-label="Scroll right"
           onClick={() => handleScroll("right")}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 md:hidden flex items-center justify-center w-6 h-6 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-md text-slate-700 dark:text-slate-200 transition cursor-pointer"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-6 h-6 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-md text-slate-700 dark:text-slate-200 transition cursor-pointer"
         >
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
@@ -341,4 +360,3 @@ export default function ExamTaskBar({
     </div>
   );
 }
-

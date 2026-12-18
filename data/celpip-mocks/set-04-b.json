@@ -1131,7 +1131,8 @@
         "Explain the reason you cannot pay any money this month and why you will be able to pay next month."
       ],
       "email_tone": "formal",
-      "email_recipient": "Bank"
+      "email_recipient": "Bank",
+      "sample_answer": "Dear Loan Services Manager,\n\nI am writing regarding my personal loan of $12,000 (Account #48291), which I am scheduled to repay in fixed monthly installments of $450 on the 15th of each month.\n\nI originally took out this loan last year to purchase a reliable used vehicle so that I could commute to my new workplace reliably. Until now, I have made every scheduled payment on time without any issues.\n\nUnfortunately, I will be unable to make this month's payment due to an unexpected family medical emergency that required me to cover urgent travel and out-of-pocket expenses. Because of these sudden costs, my checking account is temporarily short for the upcoming due date.\n\nHowever, my financial situation will return to normal next month. I am receiving my regular biweekly paychecks along with an approved overtime bonus at the end of this month, which will allow me to resume my regular $450 payments on schedule—and even add an extra amount if needed to clear the deferred installment.\n\nI kindly request a one-month payment deferral without late penalties. Thank you very much for your understanding and assistance.\n\nSincerely,\nDaniel Carter"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Your company has extra money to spend on office upgrades. Your boss wants to build 5 additional parking spaces for the employees. One of your co-workers, though, suggests building 30 bike stands to promote a healthy lifestyle instead. The company asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to have more parking spaces.\nOption B: I would prefer to have more bike stands.",
       "option_a": "I would prefer to have more parking spaces.",
-      "option_b": "I would prefer to have more bike stands."
+      "option_b": "I would prefer to have more bike stands.",
+      "sample_answer": "In my opinion, the company should invest its extra budget in building 30 new bike stands rather than adding 5 parking spaces. I believe this option offers far greater value for both employees and the organization as a whole.\n\nTo begin with, 30 bike stands would directly benefit six times as many employees as 5 additional parking spots. Many staff members live within a short cycling distance of the office, and having secure, dedicated racks would encourage more people to commute by bicycle instead of driving alone.\n\nFurthermore, promoting cycling supports a healthier, more energized workforce. Employees who bike to work regularly tend to experience lower stress levels, better physical fitness, and improved focus throughout the workday. This aligns closely with modern workplace wellness goals and also reduces our company's environmental footprint.\n\nAdmittedly, adding 5 parking spaces would be helpful for a few employees who live far away and rely on their cars. However, five spots would barely ease overall parking congestion, whereas 30 bike stands could meaningfully shift commuter habits and free up existing spaces naturally.\n\nFor these reasons, I strongly support building the bike stands."
     }
   ],
   "speaking": [
@@ -1226,7 +1228,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your friend recently got a new job and wants to look more professional—he has asked you to help him choose a new pair of glasses. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your friend is suggesting another pair of glasses. Persuade him that the glasses you chose are more suitable by comparing the two."
+      "compare_step2_prompt": "Your friend is suggesting another pair of glasses. Persuade him that the glasses you chose are more suitable by comparing the two.",
+      "sample_answer": "Hey Mark, I saw the small round-frame glasses you were considering, and while they definitely look unique and come with a free case, I honestly think the Full Frame Glasses I picked are a much better fit for your new job. First of all, since you specifically mentioned wanting to look more professional in the office, the simple and elegant lines in black and silver give off a much sharper, more polished impression than small round frames, which can look a bit too casual or artsy—especially if they're designed for coloured lenses. On top of that, a sturdy full-frame design is far more durable for everyday work wear, and the store even includes free cleaning whenever you need it, which will keep them looking spotless before client meetings. You can always buy an inexpensive glasses case anywhere, so you shouldn't let a free case sway your decision. Trust me, the black-and-silver full frames will look way more confident and professional on your first day."
     },
     {
       "task_number": 6,
