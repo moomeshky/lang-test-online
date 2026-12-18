@@ -120,9 +120,9 @@ export async function POST(req: NextRequest) {
     const langName = language === "fr" ? "French" : "English";
     const systemPrompt = `You are an expert ${exam} (${langName}) exam tutor for Persian-speaking candidates.
 Given a selected ${langName} word or short phrase and its surrounding sentence, return ONLY valid JSON with:
-- "translation_fa": natural, accurate Persian translation of the selected text specifically in this sentence context (concise, 1 line).
-- "synonyms": array of 3-4 useful ${langName} exam synonyms or paraphrases suitable for CLB 8-12 / NCLC 8-12.
-- "grammar_note_fa": concise Persian explanation (1-2 short sentences) of grammar, prepositions, verb tense/structure, register (formal/informal), or idiomatic usage in context.`;
+- "translation_fa": accurate, concise Persian translation (1 line) of ONLY the exact selected text itself. Use the context sentence strictly to pick the right sense/meaning for polysemous words — NEVER include neighboring adjectives, nouns, verbs, articles, prepositions, or modifiers from the context sentence that are NOT inside the selected text (for example, if context has "new culture" and selected text is "culture", return "فرهنگ", NOT "فرهنگ جدید").
+- "synonyms": array of 3-4 useful ${langName} exam synonyms or paraphrases suitable for CLB 8-12 / NCLC 8-12 matching ONLY the selected text.
+- "grammar_note_fa": concise Persian explanation (1-2 short sentences) of grammar, prepositions, verb tense/structure, register (formal/informal), or idiomatic usage of the selected text in context.`;
 
     const userPrompt = `Selected text: "${text}"
 Context sentence: "${contextSentence || text}"
@@ -141,7 +141,7 @@ Exam: ${exam}`;
       },
       body: JSON.stringify({
         model,
-        temperature: 0.2,
+        temperature: 0.1,
         max_tokens: 320,
         response_format: {
           type: "json_schema",

@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { usePlatform } from "@/components/PlatformContext";
 import {
   EXAM_CATALOG,
-  EXAM_LABEL,
   SKILL_KEYS,
   examKeyFromType,
   examTypeFromKey,
@@ -14,6 +13,7 @@ import {
   getTasks,
   type ExamKey,
 } from "@/lib/questionsRepo";
+import { isExamKeyVisible } from "@/lib/examConfig";
 import { FlagIcon } from "@/components/FlagIcon";
 import MentorDailyPlan from "@/components/dashboard/MentorDailyPlan";
 import AnalyticsOverview from "@/components/dashboard/AnalyticsOverview";
@@ -24,10 +24,12 @@ function DashboardContent() {
   const initialTab = searchParams.get("tab") === "analytics" ? "analytics" : "practice";
   const [dashboardView, setDashboardView] = useState<"practice" | "analytics">(initialTab);
 
-  const { activeExam, setActiveExam, setActiveLanguage, practiceMode, setPracticeMode } = usePlatform();
-  const examKey = examKeyFromType(activeExam);
+  const { activeExam, setActiveExam, setActiveLanguage, practiceMode } = usePlatform();
+  const visibleCatalog = EXAM_CATALOG.filter((e) => isExamKeyVisible(e.key));
+  const rawExamKey = examKeyFromType(activeExam);
   const currentExam =
-    EXAM_CATALOG.find((e) => e.key === examKey) ?? EXAM_CATALOG[0];
+    visibleCatalog.find((e) => e.key === rawExamKey) ?? visibleCatalog[0] ?? EXAM_CATALOG[0];
+  const examKey = currentExam.key;
 
   const handleSwitchExam = (key: ExamKey) => {
     setActiveExam(examTypeFromKey(key));
@@ -73,12 +75,12 @@ function DashboardContent() {
             </p>
           </div>
 
-          {/* Quick Segmented Exam Switcher Pill */}
+          {/* Quick Segmented Exam Switcher Pill (only enabled exams) */}
           <div
             dir="ltr"
             className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 self-start sm:self-auto overflow-x-auto max-w-full scrollbar-none"
           >
-            {EXAM_CATALOG.map((e) => {
+            {visibleCatalog.map((e) => {
               const active = e.key === examKey;
               return (
                 <button
@@ -227,4 +229,3 @@ export default function DashboardPage() {
     </Suspense>
   );
 }
-

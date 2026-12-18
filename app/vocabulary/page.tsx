@@ -44,7 +44,7 @@ export default function VocabularyFlashcardsPage() {
     if (!newWord.trim()) return;
     addVocabItem(
       newWord.trim(),
-      newTranslation.trim() || "ترجمه فارسی ثبت شده"
+      newTranslation.trim() || "معنی فارسی هنوز ثبت نشده است"
     );
     setNewWord("");
     setNewTranslation("");
@@ -105,10 +105,13 @@ export default function VocabularyFlashcardsPage() {
               >
                 {isFlipped ? activeCard.translation : activeCard.text}
               </div>
-              <p className="text-xs text-sky-200/80 mt-4">
+              <p
+                dir={isFlipped ? "ltr" : "rtl"}
+                className="text-xs text-sky-200/80 mt-4"
+              >
                 {isFlipped
                   ? `Word: ${activeCard.text}`
-                  : "Click to flip card • برای مشاهده ترجمه کلیک کنید"}
+                  : "برای مشاهده ترجمه کلیک کنید"}
               </p>
             </div>
           ) : (
@@ -120,7 +123,7 @@ export default function VocabularyFlashcardsPage() {
 
           {activeCard && (
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <div className="flex items-center gap-2">
+              <div dir="ltr" className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -129,13 +132,12 @@ export default function VocabularyFlashcardsPage() {
                       prev > 0 ? prev - 1 : filteredVocab.length - 1
                     );
                   }}
-                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
                 >
                   ← Previous
                 </button>
-                <span className="text-xs font-bold text-slate-500 px-2">
-                  {(currentIndex % filteredVocab.length) + 1} /{" "}
-                  {filteredVocab.length}
+                <span dir="ltr" className="text-xs font-bold text-slate-500 dark:text-slate-300 px-2 font-mono">
+                  {(currentIndex % filteredVocab.length) + 1} / {filteredVocab.length}
                 </span>
                 <button
                   type="button"
@@ -145,7 +147,7 @@ export default function VocabularyFlashcardsPage() {
                       (prev) => (prev + 1) % filteredVocab.length
                     );
                   }}
-                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
                 >
                   Next →
                 </button>
@@ -182,20 +184,20 @@ export default function VocabularyFlashcardsPage() {
           </h2>
           <p className="text-xs text-slate-500 leading-relaxed">
             علاوه بر هایلایت کردن کلمات در صفحات آزمون و زدن دکمه{" "}
-            <strong>+ Vocab</strong> روی نوار ابزار شناور، می‌توانید از این فرم
+            <strong dir="ltr" className="font-en">+ Vocab</strong> روی نوار ابزار شناور، می‌توانید از این فرم
             نیز لغات جدید اضافه کنید.
           </p>
 
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-              لغت یا اصطلاح (English / Français)
+              لغت یا اصطلاح (<span dir="ltr" className="font-en">English</span>)
             </label>
             <input
               type="text"
               dir="ltr"
               value={newWord}
               onChange={(e) => setNewWord(e.target.value)}
-              placeholder="e.g. ubiquitous / néanmoins"
+              placeholder="e.g. ubiquitous"
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-start"
             />
           </div>
@@ -209,7 +211,7 @@ export default function VocabularyFlashcardsPage() {
               dir="rtl"
               value={newTranslation}
               onChange={(e) => setNewTranslation(e.target.value)}
-              placeholder="مثلاً: همه‌جاحاضر / با این وجود"
+              placeholder="مثلاً: همه‌جاحاضر"
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-end"
             />
           </div>
@@ -246,7 +248,7 @@ export default function VocabularyFlashcardsPage() {
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-sm text-slate-900 dark:text-white">
+                  <span dir="ltr" className="font-extrabold text-sm text-slate-900 dark:text-white">
                     {item.text}
                   </span>
                   <button
@@ -280,4 +282,3 @@ export default function VocabularyFlashcardsPage() {
     </div>
   );
 }
-

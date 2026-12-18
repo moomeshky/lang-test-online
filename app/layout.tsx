@@ -21,9 +21,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "LinguaPrep AI | CELPIP, PTE Core, TCF & TEF Exam Simulator",
+  title: "LinguaPrep AI | CELPIP & PTE Core Exam Simulator",
   description:
-    "Bilingual (English/French + Persian) AI-powered language exam simulator and CLB 9+ writing tutor.",
+    "Bilingual (English + Persian) AI-powered language exam simulator and CLB 9+ writing tutor.",
   robots: {
     index: false,
     follow: false,

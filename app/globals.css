@@ -162,6 +162,17 @@ body {
   border-color: var(--card-border);
 }
 
+/* خوانایی بالاتر متن‌های سفید روی کادرهای قرمز/رز تیره در تم تاریک */
+.dark [class*="bg-rose-9"],
+.dark [class*="bg-red-9"] {
+  color: #ffffff;
+}
+
+.dark [class*="bg-rose-9"] :where(span, p, a, h1, h2, h3, h4, strong, button):not([class*="bg-white"]):not([class*="bg-slate-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-sky-"]),
+.dark [class*="bg-red-9"] :where(span, p, a, h1, h2, h3, h4, strong, button):not([class*="bg-white"]):not([class*="bg-slate-"]):not([class*="bg-emerald-"]):not([class*="bg-amber-"]):not([class*="bg-sky-"]) {
+  color: #ffffff;
+}
+
 .scrollbar-none,
 .no-scrollbar {
   -ms-overflow-style: none;
