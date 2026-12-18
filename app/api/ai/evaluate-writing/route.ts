@@ -797,13 +797,42 @@ ${payload.sample_answer ? `- Reference Model Email for this prompt: "${payload.s
     : "";
 
   const officialSpec = getWritingSpec(exam, taskIdOrType);
+  const lowerWritingTask = String(taskIdOrType || "").toLowerCase();
+  const isCelpipExam = exam.toLowerCase().includes("celpip");
+  const isCelpipSurvey =
+    isCelpipExam &&
+    (lowerWritingTask.includes("survey") ||
+      lowerWritingTask.includes("w2") ||
+      lowerWritingTask.includes("task 2") ||
+      lowerWritingTask.includes("task_2") ||
+      lowerWritingTask === "2");
+  const isCelpipEmail = isCelpipExam && !isCelpipSurvey;
+
+  const celpipTaskRubricBlock = isCelpipEmail
+    ? `\nOFFICIAL CELPIP WRITING TASK 1 (EMAIL) RUBRIC:
+- Audience-Appropriate Tone: Match formal (manager/organization/unknown recipient), semi-formal, or informal (friend/family) register consistently from opening to closing.
+- Email Conventions: Require an appropriate greeting/salutation and a natural sign-off matching the register.
+- Bullet-Point Coverage: Explicitly verify EVERY bullet point / requirement from the prompt. Missing even one required point MUST cap Task Fulfillment.
+- Scenario Realism & Clarity: Check that the email feels realistic, coherent, and well-organized into clear paragraphs (purpose → details/requests → polite closing).
+- Word Count Guideline: 150–200 words (candidate wrote ${wordCount} words). Penalize significantly below 135 or above 220 words.
+- Dimension Calibration (4 official CELPIP dimensions out of 12): Content/Coherence, Vocabulary, Readability, Task Fulfillment. In "areas_for_improvement", explicitly tie concrete Persian next-step study recommendations to the WEAKEST of the 4 official dimensions.\n`
+    : isCelpipSurvey
+    ? `\nOFFICIAL CELPIP WRITING TASK 2 (SURVEY) RUBRIC:
+- Decisive Commitment: The candidate MUST clearly choose ONE option (Option A or Option B) with NO fence-sitting or trying to blend both equally. Choosing both or failing to state a clear stance MUST cap Task Fulfillment and Content/Coherence.
+- Reasoning & Support: Evaluate whether the response develops 2–3 distinct reasons with specific, realistic supporting examples rather than vague generalizations.
+- Addressing the Unchosen Option: Reward responses that briefly acknowledge or contrast the drawback of the unchosen option persuasively.
+- Register & Structure: Maintain a polite, semi-formal, neutral civic tone (not overly slangy) with clear paragraphing (stance → supporting reasons/examples → brief contrast/conclusion).
+- Word Count Guideline: 150–200 words (candidate wrote ${wordCount} words). Penalize significantly below 135 or above 220 words.
+- Dimension Calibration (4 official CELPIP dimensions out of 12): Content/Coherence, Vocabulary, Readability, Task Fulfillment. In "areas_for_improvement", explicitly tie concrete Persian next-step study recommendations to the WEAKEST of the 4 official dimensions.\n`
+    : "";
+
   const officialSpecNote =
     officialSpec && !isPte
       ? `\nOFFICIAL TASK SPEC (${officialSpec.title}):
 - Required length: ${officialSpec.minWords}–${officialSpec.maxWords} words (candidate wrote ${wordCount}).
 ${officialSpec.penaltyBelowWords ? `- CELPIP: penalize heavily if the response is under ${officialSpec.penaltyBelowWords} or over ${officialSpec.penaltyAboveWords} words.\n` : ""}- Scoring scale: ${officialSpec.scale}.
 - Official dimensions (score each consistently with its max): ${officialSpec.traits.map((t) => `${t.name} (0-${t.max})`).join(", ")}.
-- Keep the overall score mathematically consistent with the sub-scores.\n`
+- Keep the overall score mathematically consistent with the sub-scores.${celpipTaskRubricBlock}\n`
       : "";
 
   const systemPrompt = `You are a certified, senior official examiner for ${rubric.examName} writing exams for Canadian Immigration (IRCC).

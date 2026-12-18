@@ -1475,6 +1475,86 @@ Return strict JSON with overall_score (max ${rubric.maxScore}), estimated_benchm
         payload.wpm ? payload.wpm : 0
       }, Pauses: ${payload.pause_count ? payload.pause_count : 0}`;
 
+  const resolveSpeakingTaskRubricBlock = (): string => {
+    const idNorm = String(taskId || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const isCelpipSpeaking = exam === "celpip";
+    const isPteRespondSituation =
+      isPte &&
+      (idNorm.includes("respondsituation") ||
+        idNorm.includes("rts") ||
+        lowerTask.includes("respond_situation") ||
+        lowerTask.includes("situation"));
+
+    if (isPteRespondSituation) {
+      return `
+
+OFFICIAL PEARSON PTE CORE — RESPOND TO A SITUATION (RTS) RUBRIC:
+- Appropriateness & Register: Evaluate whether the tone matches the listener and scenario (polite, natural, pragmatic workplace/everyday English).
+- Task Completeness: Verify that ALL key elements requested by the scenario are addressed directly and practically.
+- PTE Core Criteria: Score Content (Appropriacy & Completeness), Pronunciation, and Oral Fluency strictly according to official PTE Core standards.
+- Actionable Feedback: In "areas_for_improvement", explicitly tie concrete Persian next-step study recommendations to the WEAKEST criterion for Respond to a Situation.`;
+    }
+
+    if (!isCelpipSpeaking) return "";
+
+    const taskMatch =
+      idNorm.match(/celpips([1-8])/) ||
+      idNorm.match(/speaking([1-8])/) ||
+      idNorm.match(/task([1-8])/) ||
+      idNorm.match(/^([1-8])$/) ||
+      lowerTask.match(/s([1-8])\b/);
+    const taskNum = taskMatch ? Number(taskMatch[1]) : 0;
+
+    const CELPIP_SPEAKING_RUBRICS: Record<number, string> = {
+      1: `TASK 1 — GIVING ADVICE (Target duration: 90s):
+- Evaluate clear, practical suggestions tailored specifically to the friend/colleague's dilemma.
+- Tone must be polite, supportive, and appropriate to the relationship (not bossy or detached).
+- Reward well-developed reasons and expected benefits for each recommendation, plus natural advice modals ("you might consider", "I'd recommend", "it could be helpful to").`,
+      2: `TASK 2 — TALKING ABOUT A PERSONAL EXPERIENCE (Target duration: 60s):
+- Evaluate accurate control of past tenses (past simple, past continuous, past perfect where appropriate).
+- Expect a clear chronological story arc covering: when, where, who, what happened, and how it felt / what was learned.
+- Penalize vague summaries without specific narrative details.`,
+      3: `TASK 3 — DESCRIBING A SCENE (Target duration: 60s):
+- Evaluate clear spatial organization (e.g., foreground/background, left/right, center).
+- Expect accurate present continuous / present simple verbs and precise spatial prepositions.
+- Reward concrete, vivid visual details about people, actions, clothing, and setting rather than generic guesses.`,
+      4: `TASK 4 — MAKING PREDICTIONS (Target duration: 60s):
+- Evaluate appropriate future and speculative language ("might", "likely", "will probably", "looks like", "is about to").
+- Predictions MUST be logically grounded in visible clues from the illustrated scene (not random unrelated stories).`,
+      5: `TASK 5 — COMPARING AND PERSUADING (Target duration: 60s):
+- Expect a clear, decisive choice of ONE option (no fence-sitting).
+- Evaluate persuasive comparison directly addressing the listener's stated concerns/priorities.
+- Reward explicitly weighing advantages of the chosen option against drawbacks of the alternative.`,
+      6: `TASK 6 — DEALING WITH A DIFFICULT SITUATION (Target duration: 60s):
+- Tone must be diplomatic, empathetic, calm, and respectful while handling conflict or sensitive news.
+- Expect a clear explanation of the problem followed by a constructive resolution, compromise, or practical alternative.`,
+      7: `TASK 7 — EXPRESSING OPINIONS (Target duration: 90s):
+- Expect a clear thesis/stance stated early (agree, disagree, or nuanced clear position).
+- Evaluate 2–3 developed reasons supported by concrete examples and structured transitions ("firstly", "moreover", "on the other hand").
+- Penalize repetitive opinion statements lacking real justification within 90 seconds.`,
+      8: `TASK 8 — DESCRIBING AN UNUSUAL SITUATION (Target duration: 60s):
+- Evaluate clear, imaginative, and organized description so an unseen listener over the phone can accurately visualize the object or scene.
+- Reward precise adjectives, shapes, colors, textures, materials, and helpful comparisons/analogies.`,
+    };
+
+    const specific = CELPIP_SPEAKING_RUBRICS[taskNum];
+    if (!specific) {
+      return `
+
+OFFICIAL CELPIP SPEAKING RUBRIC:
+- Score Content/Coherence, Vocabulary, Listenability, and Task Fulfillment strictly on the official CELPIP 4-dimension rubric.
+- In "areas_for_improvement", explicitly tie concrete Persian next-step study recommendations to the WEAKEST official criterion.`;
+    }
+
+    return `
+
+OFFICIAL CELPIP SPEAKING — ${specific}
+- Dimension Calibration: Score Content/Coherence, Vocabulary, Listenability, and Task Fulfillment consistently with these task-specific rules.
+- Actionable Feedback: In "areas_for_improvement", explicitly identify the WEAKEST criterion for this specific task type and provide concrete Persian next-step practice recommendations.`;
+  };
+
+  const taskSpecificRubricBlock = resolveSpeakingTaskRubricBlock();
+
   const securityGuards = `
 
 SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
@@ -1485,7 +1565,7 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
 - Simply repeating/copying the prompt verbatim on open-ended tasks (or reciting a purely memorized generic template that ignores prompt specifics) MUST be heavily penalized in Content and Task Fulfillment.
 - Every "phrase" you report in "speech_errors" MUST be an exact verbatim substring from the candidate's transcript inside <student_response>. Never invent or hallucinate quotes.`;
 
-  const guardedSystemPrompt = isAsq ? systemPrompt : systemPrompt + securityGuards;
+  const guardedSystemPrompt = isAsq ? systemPrompt : systemPrompt + taskSpecificRubricBlock + securityGuards;
 
   try {
     let rawText = "";
