@@ -685,9 +685,10 @@ const PTE_CODE: Record<PteModuleSlug, string> = {
 
 function difficultyFromBadge(badge?: string): Difficulty {
   const m = badge?.match(/\d+/);
-  const n = m ? Number(m[0]) : 8;
-  if (n >= 10) return "Hard";
-  if (n >= 9) return "Medium";
+  if (!m) return "Medium";
+  const n = Number(m[0]);
+  if (n >= 9) return "Hard";
+  if (n === 8) return "Medium";
   return "Easy";
 }
 

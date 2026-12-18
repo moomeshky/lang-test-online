@@ -125,13 +125,17 @@ function formatDisplayTitle(rawTitle: string, taskTitle?: string): string {
     "Giving Advice",
     "Advice",
     "Personal Experience",
+    "Describe a Scene",
     "Describing a Scene",
+    "Predictions",
     "Making Predictions",
     "Comparing & Persuading",
     "Comparing and Persuading",
-    "Difficult Situation",
+    "Comparing",
     "Dealing with a Difficult Situation",
+    "Difficult Situation",
     "Expressing Opinions",
+    "Describe an Unusual Situation",
     "Unusual Situation",
     "Read Aloud",
     "Repeat Sentence",
@@ -141,7 +145,9 @@ function formatDisplayTitle(rawTitle: string, taskTitle?: string): string {
     "Summarize Written Text",
     "Write Email",
     "Writing an Email",
+    "Email",
     "Responding to Survey",
+    "Survey",
     "Reading Correspondence",
     "Reading to Apply a Diagram",
     "Reading for Information",
@@ -159,21 +165,31 @@ function formatDisplayTitle(rawTitle: string, taskTitle?: string): string {
     "Write from Dictation",
     "Fill in the Blanks",
   ].filter(Boolean) as string[];
-​
-  let cleaned = title.replace(/^(?:(?:Speaking|Writing|Reading|Listening)\s+)?(?:Task|Part)\s+\d+\s*[:\-–—·]\s*/i, "").trim();
-​
-  for (const prefix of candidates) {
-    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(`^${escaped}\\s*[:\\-–—·]\\s*`, "i");
-    if (re.test(cleaned)) {
-      const stripped = cleaned.replace(re, "").trim();
-      if (stripped.length >= 3) {
-        cleaned = stripped;
-        break;
+
+  // Strip optional leading "#1", "#12 -", "Task 1:", "Speaking Task 1:", etc.
+  let cleaned = title
+    .replace(/^#\d+\s*(?:[:\-–—·]\s*)?/i, "")
+    .replace(/^(?:(?:Speaking|Writing|Reading|Listening)\s+)?(?:Task|Part)\s+\d+\s*[:\-–—·]\s*/i, "")
+    .trim();
+
+  // Strip category/task prefix (loop once more in case of stacked prefixes like "#1 Task 1: Advice: ...")
+  for (let pass = 0; pass < 2; pass++) {
+    let changed = false;
+    for (const prefix of candidates) {
+      const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`^${escaped}\\s*[:\\-–—·]\\s*`, "i");
+      if (re.test(cleaned)) {
+        const stripped = cleaned.replace(re, "").trim();
+        if (stripped.length >= 3) {
+          cleaned = stripped;
+          changed = true;
+          break;
+        }
       }
     }
+    if (!changed) break;
   }
-​
+
   return cleaned || title;
 }
 ​

@@ -104,16 +104,21 @@ export default function TaskQuestionCard({
         /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|WFD|FIB[-_\s]*[A-Z]*|RO|ROP)\s*[—–\-:]+\s*/i,
         ""
       )
+      .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")
       .replace(
-        /^(?:Read\s+Aloud|Repeat\s+Sentence|Describe\s+Image|Respond\s+to\s+a?\s*Situation|Answer\s+Short\s+Question)\s*[—–\-:]+\s*/i,
+        /^(?:(?:Speaking|Writing|Reading|Listening)\s+)?(?:Task|Part)\s+\d+\s*[—–\-:·]+\s*/i,
+        ""
+      )
+      .replace(
+        /^(?:Giving\s+Advice|Advice|Personal\s+Experience|Describing\s+a\s+Scene|Describe\s+a\s+Scene|Making\s+Predictions|Predictions|Comparing\s*(?:&|and)\s*Persuading|Comparing|Dealing\s+with\s+a\s+Difficult\s+Situation|Difficult\s+Situation|Expressing\s+Opinions|Describe\s+an\s+Unusual\s+Situation|Unusual\s+Situation|Writing\s+an\s+Email|Email|Responding\s+to\s+Survey|Survey|Read\s+Aloud|Repeat\s+Sentence|Describe\s+Image|Respond\s+to\s+a?\s*Situation|Answer\s+Short\s+Question|Summarize\s+Written\s+Text|Write\s+Email|Summarize\s+Spoken\s+Text|Re-order\s+Paragraphs|Select\s+Missing\s+Word|Highlight\s+Incorrect\s+Words|Write\s+from\s+Dictation|Fill\s+in\s+the\s+Blanks)\s*[—–\-:·]+\s*/i,
         ""
       )
       .replace(
         /#?(?:pte-core|pte_core|pte|celpip|tcf-canada|tef-canada)[-_][a-z0-9\-_]+/gi,
         ""
       )
-      .replace(/^#?\d+\s*[—–\-:]?\s*/, "")
-      .replace(/^[—–\-:\s]+/, "")
+      .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")
+      .replace(/^[—–\-:·\s]+/, "")
       .trim();
 
     const isUglySlug =
@@ -157,8 +162,11 @@ export default function TaskQuestionCard({
     >
       {/* سمت چپ (LTR): شماره سوال + عنوان کوتاه + بج‌های وضعیت (دقیقاً به سبک APEUni) */}
       <div className="flex items-center gap-2.5 min-w-0 flex-1 font-en">
-        <span className="text-sm sm:text-[15px] font-semibold text-text-main truncate group-hover:text-primary transition-colors">
-          {formattedNum} {cleanTitle}
+        <span
+          className="text-sm sm:text-[15px] font-semibold text-text-main truncate group-hover:text-primary transition-colors"
+          title={question.title}
+        >
+          {cleanTitle}
         </span>
 
         <span className="px-2 py-0.5 rounded bg-surface text-text-muted font-mono text-[11px] font-semibold border border-card-border shrink-0">

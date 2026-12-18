@@ -546,7 +546,7 @@ export default function TaskQuestionCatalog({
 
       {/* ۲. نوار فیلترها و جستجو */}
       <div className="p-4 rounded-2xl ui-card shadow-2xs space-y-3.5">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex flex-wrap items-center gap-2">
           {QUICK_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             const count = tabCounts[tab.id];
@@ -556,14 +556,14 @@ export default function TaskQuestionCatalog({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none shrink-0 ${
+                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none max-w-full ${
                   isActive
                     ? "bg-primary text-white shadow-2xs border border-primary"
                     : "bg-surface text-text-muted hover:text-text-main border border-card-border"
                 }`}
               >
                 {tab.icon}
-                <span className="whitespace-nowrap">{tab.labelFa}</span>
+                <span className="truncate">{tab.labelFa}</span>
                 <span
                   dir="ltr"
                   className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
@@ -582,14 +582,14 @@ export default function TaskQuestionCatalog({
             <button
               type="button"
               onClick={() => setShowTopicPanel((prev) => !prev)}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none shrink-0 border ${
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none max-w-full border ${
                 showTopicPanel || selectedTopicId !== "all"
                   ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
                   : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/70"
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-              <span className="whitespace-nowrap">
+              <span className="truncate">
                 {selectedTopicObj
                   ? `موضوع: ${selectedTopicObj.labelFa}`
                   : "دسته‌بندی موضوعی"}
