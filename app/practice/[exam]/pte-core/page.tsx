@@ -1,8 +1,8 @@
 "use client";
-
+​
 import React, { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   Mic,
   PenTool,
@@ -10,10 +10,8 @@ import {
   Headphones,
   ChevronRight,
   Clock,
-  ShieldAlert,
-  Sliders,
 } from "lucide-react";
-import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
+import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
 import AutoGrid from "@/components/common/AutoGrid";
 import {
   getQuestionCountForTask,
@@ -22,7 +20,7 @@ import {
   normTaskCode,
 } from "@/lib/questionsRepo";
 import { usePlatform } from "@/components/PlatformContext";
-
+​
 const PTE_ACRONYMS: Record<string, string> = {
   read_aloud: "RA",
   repeat_sentence: "RS",
@@ -44,7 +42,7 @@ const PTE_ACRONYMS: Record<string, string> = {
   hiw: "HIW",
   wfd: "WFD",
 };
-
+​
 interface PteTask {
   code: string;
   name: string;
@@ -56,7 +54,7 @@ interface PteTask {
   faDesc: string;
   href: string;
 }
-
+​
 interface PteSkillSection {
   id: "speaking" | "writing" | "reading" | "listening";
   title: string;
@@ -66,7 +64,7 @@ interface PteSkillSection {
   icon: React.ComponentType<{ className?: string }>;
   tasks: PteTask[];
 }
-
+​
 const PTE_SKILLS: PteSkillSection[] = [
   {
     id: "speaking",
@@ -356,20 +354,18 @@ const PTE_SKILLS: PteSkillSection[] = [
     ],
   },
 ];
-
+​
 function PteCoreDashboardContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
   const { practiceMode, setPracticeMode, setExamMode, setActiveExam } = usePlatform();
   const [activeSkill, setActiveSkill] = useState<
     "speaking" | "writing" | "reading" | "listening"
   >("speaking");
   const [liveCounts, setLiveCounts] = useState<Record<string, number> | null>(null);
-
+​
   const platformMode: "practice" | "simulator" =
     practiceMode === "simulator" ? "simulator" : "practice";
-
+​
   useEffect(() => {
     let alive = true;
     fetchRemoteTaskCounts("pte").then((counts) => {
@@ -381,7 +377,7 @@ function PteCoreDashboardContent() {
       alive = false;
     };
   }, []);
-
+​
   useEffect(() => {
     setActiveExam("PTE Core");
     const querySkill = searchParams?.get("skill");
@@ -393,7 +389,7 @@ function PteCoreDashboardContent() {
     ) {
       setActiveSkill(querySkill);
     }
-
+​
     const queryMode = searchParams?.get("mode");
     if (queryMode === "simulator" || queryMode === "simulation") {
       setPracticeMode("simulator");
@@ -416,30 +412,10 @@ function PteCoreDashboardContent() {
       return;
     }
   }, [searchParams, setActiveExam, setPracticeMode, setExamMode]);
-
-  const handleModeSwitch = (nextMode: "practice" | "simulator") => {
-    if (nextMode === "simulator") {
-      setPracticeMode("simulator");
-      setExamMode("simulation");
-    } else {
-      setPracticeMode("practice");
-      setExamMode("practice");
-    }
-    try {
-      localStorage.setItem("celpip_platform_mode", nextMode);
-    } catch {
-      // ignore
-    }
-    if (pathname) {
-      const params = new URLSearchParams(searchParams?.toString() || "");
-      params.set("mode", nextMode);
-      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-    }
-  };
-
+​
   const currentSection =
     PTE_SKILLS.find((s) => s.id === activeSkill) || PTE_SKILLS[0];
-
+​
   return (
     <div
       data-exam="pte-core"
@@ -447,103 +423,14 @@ function PteCoreDashboardContent() {
     >
       {/* 1. Compact 3-Column Personalized Study Planner Widget */}
       <StudyPaceWidget overrideExam="pte-core" />
-
-      {/* 1.5 Task Simulator vs. Open Practice Mode Bar */}
-      <div
-        className={`ui-card p-3.5 border transition-all flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 ${
-          platformMode === "simulator"
-            ? "border-rose-500/40 bg-rose-500/5"
-            : "border-emerald-500/35 bg-emerald-500/5"
-        }`}
-      >
-        <div className="flex items-start sm:items-center gap-3">
-          <div
-            className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-              platformMode === "simulator"
-                ? "bg-rose-600 text-white"
-                : "bg-emerald-600 text-white"
-            }`}
-          >
-            {platformMode === "simulator" ? (
-              <ShieldAlert className="w-5 h-5" />
-            ) : (
-              <Sliders className="w-5 h-5" />
-            )}
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs sm:text-sm font-black text-text-main">
-                {platformMode === "simulator" ? (
-                  <>
-                    حالت شبیه‌ساز تسک{" "}
-                    <span dir="ltr" className="font-en">PTE Core</span> فعال است
-                  </>
-                ) : (
-                  <>
-                    حالت تمرین آزاد و آموزشی{" "}
-                    <span dir="ltr" className="font-en">PTE Core</span> فعال است
-                  </>
-                )}
-              </span>
-              <span
-                dir="ltr"
-                className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-en uppercase ${
-                  platformMode === "simulator"
-                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30"
-                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
-                }`}
-              >
-                {platformMode === "simulator" ? "Task Simulator" : "Open Learning"}
-              </span>
-            </div>
-            <p className="text-xs text-text-muted mt-0.5 leading-relaxed">
-              {platformMode === "simulator" ? (
-                "تمرین زمان‌دار روی هر تسک به‌صورت مجزا با تایمر رسمی، پخش تک‌بار فایل صوتی و قفل بودن متن و نمونه پاسخ تا ثبت نهایی."
-              ) : (
-                <>
-                  دست شما کاملاً باز است: امکان مکث یا رد کردن تایمر، پخش چندباره صوت، مشاهده متن مخفی، نمونه پاسخ استاندارد{" "}
-                  <span dir="ltr" className="font-en font-bold">CLB 9+</span>، ترجمه فارسی و قالب‌های آماده نگارش در هر لحظه.
-                </>
-              )}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end md:self-center">
-          <button
-            type="button"
-            onClick={() => handleModeSwitch("practice")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-              platformMode === "practice"
-                ? "bg-emerald-600 text-white shadow-2xs"
-                : "text-text-muted hover:text-text-main"
-            }`}
-          >
-            <Sliders className="w-3.5 h-3.5" />
-            <span>حالت تمرین آزاد</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleModeSwitch("simulator")}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${
-              platformMode === "simulator"
-                ? "bg-rose-600 text-white shadow-2xs"
-                : "text-text-muted hover:text-text-main"
-            }`}
-          >
-            <ShieldAlert className="w-3.5 h-3.5" />
-            <span>شبیه‌ساز تسک</span>
-          </button>
-        </div>
-      </div>
-
+​
       {/* 2. Skills Filter Bar + Active Skill Summary */}
       <div className="ui-card p-2 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1">
           {PTE_SKILLS.map((skill) => {
             const Icon = skill.icon;
             const isActive = activeSkill === skill.id;
-
+​
             return (
               <button
                 key={skill.id}
@@ -568,7 +455,7 @@ function PteCoreDashboardContent() {
             );
           })}
         </div>
-
+​
         {/* Section Summary Pill */}
         <div className="flex items-center justify-between lg:justify-end gap-2 px-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-card-border shrink-0">
           <span className="text-xs font-bold text-text-main">
@@ -582,7 +469,7 @@ function PteCoreDashboardContent() {
           </span>
         </div>
       </div>
-
+​
       {/* 3. Task Types Grid */}
       <AutoGrid minItemWidth="280px" gap="3.5">
         {currentSection.tasks.map((task) => {
@@ -596,7 +483,7 @@ function PteCoreDashboardContent() {
               : getQuestionCountForTask("pte", currentSection.id, task.code);
           const acronym = PTE_ACRONYMS[task.code] || task.code.toUpperCase();
           const targetHref = `${task.href}?mode=${platformMode}`;
-
+​
           return (
             <div
               key={task.code}
@@ -614,7 +501,7 @@ function PteCoreDashboardContent() {
                       <span>{task.duration}</span>
                     </div>
                   </div>
-
+​
                   {task.badge && (
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
@@ -630,7 +517,7 @@ function PteCoreDashboardContent() {
                     </span>
                   )}
                 </div>
-
+​
                 {/* Acronym + Title */}
                 <div>
                   <h3
@@ -648,7 +535,7 @@ function PteCoreDashboardContent() {
                     {task.faName}
                   </span>
                 </div>
-
+​
                 {/* Concise Persian Description */}
                 <p
                   className="text-xs text-text-muted line-clamp-2 leading-relaxed"
@@ -657,7 +544,7 @@ function PteCoreDashboardContent() {
                   {task.faDesc || task.description}
                 </p>
               </div>
-
+​
               {/* Action CTA */}
               <div className="pt-2.5 border-t border-card-border">
                 <Link
@@ -683,7 +570,7 @@ function PteCoreDashboardContent() {
     </div>
   );
 }
-
+​
 export default function PteCoreDashboard() {
   return (
     <Suspense fallback={<div className="p-8 text-center text-sm text-text-muted">در حال بارگذاری...</div>}>

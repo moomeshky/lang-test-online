@@ -1,5 +1,5 @@
 "use client";
-
+​
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
@@ -28,14 +28,14 @@ import {
   type ExamKey,
   type ExamQuestion,
 } from "@/lib/questionsRepo";
-
+​
 const DIFF_STYLE = {
   Easy: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
   Medium:
     "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
   Hard: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
 } as const;
-
+​
 const CELPIP_SPEAKING_TASK_META: Record<
   string,
   { num: number; shortLabel: string; officialName: string; faName: string; timing: string; badgeClass: string }
@@ -105,7 +105,7 @@ const CELPIP_SPEAKING_TASK_META: Record<
     badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
   },
 };
-
+​
 function getCelpipSpeakingMeta(taskCode?: string) {
   if (!taskCode) return null;
   const norm = normTaskCode(taskCode);
@@ -116,19 +116,79 @@ function getCelpipSpeakingMeta(taskCode?: string) {
   if (m) return CELPIP_SPEAKING_TASK_META[`celpip_s${m[1]}`] ?? null;
   return null;
 }
-
+​
+function formatDisplayTitle(rawTitle: string, taskTitle?: string): string {
+  const title = (rawTitle || "").trim();
+  if (!title) return "";
+  const candidates = [
+    taskTitle,
+    "Giving Advice",
+    "Advice",
+    "Personal Experience",
+    "Describing a Scene",
+    "Making Predictions",
+    "Comparing & Persuading",
+    "Comparing and Persuading",
+    "Difficult Situation",
+    "Dealing with a Difficult Situation",
+    "Expressing Opinions",
+    "Unusual Situation",
+    "Read Aloud",
+    "Repeat Sentence",
+    "Describe Image",
+    "Respond to a Situation",
+    "Answer Short Question",
+    "Summarize Written Text",
+    "Write Email",
+    "Writing an Email",
+    "Responding to Survey",
+    "Reading Correspondence",
+    "Reading to Apply a Diagram",
+    "Reading for Information",
+    "Reading for Viewpoints",
+    "Problem Solving",
+    "Daily Life Conversation",
+    "Listening for Information",
+    "Listening to a News Item",
+    "Discussion / Video Scenario",
+    "Listening to Viewpoints",
+    "Summarize Spoken Text",
+    "Re-order Paragraphs",
+    "Select Missing Word",
+    "Highlight Incorrect Words",
+    "Write from Dictation",
+    "Fill in the Blanks",
+  ].filter(Boolean) as string[];
+​
+  let cleaned = title.replace(/^(?:(?:Speaking|Writing|Reading|Listening)\s+)?(?:Task|Part)\s+\d+\s*[:\-–—·]\s*/i, "").trim();
+​
+  for (const prefix of candidates) {
+    const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`^${escaped}\\s*[:\\-–—·]\\s*`, "i");
+    if (re.test(cleaned)) {
+      const stripped = cleaned.replace(re, "").trim();
+      if (stripped.length >= 3) {
+        cleaned = stripped;
+        break;
+      }
+    }
+  }
+​
+  return cleaned || title;
+}
+​
 function HubInner() {
   const params = useParams<{ exam: string; skill: string }>();
   const search = useSearchParams();
   const router = useRouter();
   const { setActiveExam, setActiveLanguage, practiceMode } = usePlatform();
-
+​
   const examParam = params?.exam ?? "";
   const skillParam = params?.skill ?? "";
   const normExam = canonicalExamKey(examParam) || examParam;
   const isPteExam = normExam === "pte";
   const valid = isExamKey(examParam) && isSkillKey(skillParam);
-
+​
   const [query, setQuery] = useState("");
   const [onlyCoreP, setOnlyCoreP] = useState(false);
   const [diffFilter, setDiffFilter] = useState<"all" | "Easy" | "Medium" | "Hard">("all");
@@ -138,11 +198,11 @@ function HubInner() {
   const [liveTaskCounts, setLiveTaskCounts] = useState<Record<string, number>>({});
   const [isMounted, setIsMounted] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
-
+​
   useEffect(() => {
     setIsMounted(true);
   }, []);
-
+​
   useEffect(() => {
     let active = true;
     checkIsAdmin().then((res) => {
@@ -152,7 +212,7 @@ function HubInner() {
       active = false;
     };
   }, []);
-
+​
   useEffect(() => {
     if (!valid || !normExam) return;
     let alive = true;
@@ -165,15 +225,15 @@ function HubInner() {
       alive = false;
     };
   }, [valid, normExam]);
-
+​
   useEffect(() => {
     setSolvedSet(getSolvedQuestionIds());
   }, []);
-
+​
   // Pagination & Load More: batches of 20 items per requirement
   const DEFAULT_PAGE_SIZE = 20;
   const [visibleCount, setVisibleCount] = useState<number>(DEFAULT_PAGE_SIZE);
-
+​
   useEffect(() => {
     if (!isMounted) return;
     if (!valid) {
@@ -183,12 +243,12 @@ function HubInner() {
     setActiveExam(examTypeFromKey(normExam as any));
     setActiveLanguage(normExam === "tcf" || normExam === "tef" ? "fr" : "en");
   }, [isMounted, valid, normExam, router, setActiveExam, setActiveLanguage]);
-
+​
   const tasks = useMemo(
     () => (valid ? getTasks(normExam as any, skillParam as any) : []),
     [valid, normExam, skillParam]
   );
-
+​
   const isCelpipSpeaking = normExam === "celpip" && skillParam === "speaking";
   const taskParam = search.get("task");
   const activeTask = isCelpipSpeaking
@@ -196,7 +256,7 @@ function HubInner() {
       ? "all"
       : tasks.find((t) => normTaskCode(t.code) === normTaskCode(taskParam))?.code ?? "all"
     : tasks.find((t) => t.code === taskParam)?.code ?? tasks[0]?.code ?? "";
-
+​
   // Client-Side Query Caching with 15-minute staleTime and lightweight column projection
   // Navigating back and forth between tasks does NOT re-query exam_questions repeatedly.
   const {
@@ -215,12 +275,12 @@ function HubInner() {
     columns: "catalog",
     enabled: valid,
   });
-
+​
   // Reset pagination when task, search, or filters change
   useEffect(() => {
     setVisibleCount(DEFAULT_PAGE_SIZE);
   }, [activeTask, query, onlyCoreP, diffFilter, statusFilter]);
-
+​
   // Scoped by Exam and Skill (normalized to prevent casing / hyphen mismatch)
   const scoped = useMemo(
     () =>
@@ -233,7 +293,7 @@ function HubInner() {
         : [],
     [all, valid, normExam, skillParam]
   );
-
+​
   // Precomputed question counts per task code for O(1) selector pill lookups
   const taskCountsMap = useMemo(() => {
     const map: Record<string, number> = {};
@@ -251,40 +311,40 @@ function HubInner() {
     }
     return map;
   }, [tasks, scoped, liveTaskCounts]);
-
+​
   // Filtered by Active Task (or round-robin across Tasks 1-8 when "all"), Query, Prediction (PTE only), Difficulty, and Status
   const list = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const isPte = isPteExam;
-
+​
     const filtered = scoped.filter((q) => {
       // 0. Strictly filter: Quarantined & archived questions must NEVER be shown to candidates
       if (q.status && q.status !== "published") return false;
-
+​
       // 1. Task Code match (skip when "all" is active)
       if (activeTask !== "all" && normTaskCode(q.task_code) !== normTaskCode(activeTask)) return false;
-
+​
       // 2. Prediction filter (ONLY for PTE Core, never hides CELPIP/TCF/TEF)
       if (isPte && onlyCoreP && !q.is_prediction) return false;
-
+​
       // 3. Difficulty filter (default 'all' never hides questions)
       if (diffFilter !== "all" && q.difficulty !== diffFilter) return false;
-
+​
       // 3.1. Status filter (solved vs unsolved)
       const isSolved = solvedSet.has(q.id);
       if (statusFilter === "solved" && !isSolved) return false;
       if (statusFilter === "unsolved" && isSolved) return false;
-
+​
       // 4. Search Query match
       if (needle) {
         const meta = getCelpipSpeakingMeta(q.task_code);
         const haystack = `${q.title || ""} ${q.question_number || ""} ${q.id || ""} ${meta?.officialName || ""} ${meta?.shortLabel || ""}`.toLowerCase();
         if (!haystack.includes(needle)) return false;
       }
-
+​
       return true;
     });
-
+​
     // When showing "همه تسک‌ها" on CELPIP Speaking, interleave round-robin across Tasks 1–8
     // so the user immediately sees all 8 official task types instead of only Task 1 ("Advice: ...")
     if (isCelpipSpeaking && activeTask === "all") {
@@ -310,21 +370,21 @@ function HubInner() {
       }
       return [...interleaved, ...extras];
     }
-
+​
     return filtered;
   }, [scoped, activeTask, onlyCoreP, diffFilter, statusFilter, solvedSet, query, isPteExam, isCelpipSpeaking, tasks]);
-
+​
   // Slice visible questions according to pagination
   const visibleList = useMemo(() => {
     return list.slice(0, visibleCount);
   }, [list, visibleCount]);
-
+​
   const { statsMap } = useQuestionAttemptHistory(
     examParam,
     skillParam,
     visibleList
   );
-
+​
   const handleDelete = async (e: React.MouseEvent, id: string, title: string) => {
     e.preventDefault();
     e.stopPropagation();
@@ -340,13 +400,13 @@ function HubInner() {
     await fetchQuestions(true);
     setDeletingId(null);
   };
-
+​
   if (!valid) return null;
-
+​
   const basePath = `/practice/${examParam}/${skillParam}`;
   const addHref = `/admin/import?exam=${examParam}&skill=${skillParam}&task=${activeTask}`;
   const skillMeta = valid ? getSkillMeta(skillParam, normExam as ExamKey) : null;
-
+​
   return (
     <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Compact Header */}
@@ -365,7 +425,7 @@ function HubInner() {
             {skillMeta?.subFa ?? SKILL_LABEL[skillParam].fa} — تسک مورد نظر را از برچسب‌های زیر انتخاب کنید.
           </p>
         </div>
-
+​
         {isAdmin && (
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -377,7 +437,7 @@ function HubInner() {
           </div>
         )}
       </header>
-
+​
       {/* Safe Database Permissions Error Banner (no unsafe SQL hints exposed) */}
       {isAdmin && dbError && dbError.code === "42501" && (
         <div
@@ -402,7 +462,7 @@ function HubInner() {
           </p>
         </div>
       )}
-
+​
       {/* Task Filter Bar: Uniform Pills with "همه تسک‌ها" + Task 1..8 for CELPIP Speaking */}
       {isCelpipSpeaking ? (
         <div
@@ -431,7 +491,7 @@ function HubInner() {
                 {Object.values(taskCountsMap).reduce((a, b) => a + b, 0)}
               </span>
             </Link>
-
+​
             {tasks.map((t) => {
               const meta = getCelpipSpeakingMeta(t.code);
               const isActive = normTaskCode(activeTask) === normTaskCode(t.code);
@@ -474,7 +534,7 @@ function HubInner() {
               );
             })}
           </div>
-
+​
           {activeTask !== "all" && (() => {
             const activeMeta = getCelpipSpeakingMeta(activeTask);
             if (!activeMeta) return null;
@@ -502,12 +562,12 @@ function HubInner() {
           loading={loading}
         />
       )}
-
+​
       {/* Search + Filter Bar */}
       <section className="space-y-4">
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           {/* Search Input with Integrated Icon and Clear Button */}
-          <div className="relative flex-1 min-w-[220px]">
+          <div className="relative w-full lg:flex-1 min-w-0">
             <Search className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               value={query}
@@ -526,11 +586,24 @@ function HubInner() {
               </button>
             )}
           </div>
-
-          {/* Filter Controls Group */}
-          <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-            {/* Difficulty Segmented Control */}
-            <div className="inline-flex items-center h-10 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 shrink-0 gap-0.5">
+​
+          {/* Filter Controls Group (Responsive, zero horizontal scroll on mobile) */}
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
+            {/* Difficulty: compact select on mobile, segmented control on sm+ */}
+            <div className="sm:hidden flex-1 min-w-[120px]">
+              <select
+                value={diffFilter}
+                onChange={(e) => setDiffFilter(e.target.value as "all" | "Easy" | "Medium" | "Hard")}
+                aria-label="فیلتر سطح دشواری"
+                className="w-full h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/20"
+              >
+                <option value="all">همه سطوح</option>
+                <option value="Easy">ساده</option>
+                <option value="Medium">متوسط</option>
+                <option value="Hard">سخت</option>
+              </select>
+            </div>
+            <div className="hidden sm:inline-flex items-center flex-wrap h-auto min-h-[40px] p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 gap-0.5">
               {(
                 [
                   { key: "all", label: "همه سطوح" },
@@ -553,9 +626,9 @@ function HubInner() {
                 </button>
               ))}
             </div>
-
-            {/* Status Segmented Control */}
-            <div className="inline-flex items-center h-10 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 shrink-0 gap-0.5">
+​
+            {/* Status Segmented Control (wraps cleanly on narrow screens) */}
+            <div className="flex flex-wrap items-center min-h-[40px] p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 gap-0.5 flex-1 sm:flex-initial">
               {(
                 [
                   { key: "all", label: "همه" },
@@ -567,7 +640,7 @@ function HubInner() {
                   key={s.key}
                   type="button"
                   onClick={() => setStatusFilter(s.key)}
-                  className={`h-8 px-2.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap ${
+                  className={`flex-1 sm:flex-initial h-8 px-2.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap ${
                     statusFilter === s.key
                       ? "bg-primary text-white shadow-xs font-semibold"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -577,7 +650,7 @@ function HubInner() {
                 </button>
               ))}
             </div>
-
+​
             {/* Core P Filter (Strictly and Exclusively for PTE Core) */}
             {isPteExam && (
               <button
@@ -608,7 +681,7 @@ function HubInner() {
                 </span>
               </button>
             )}
-
+​
             {/* Refresh from Database Button */}
             <button
               type="button"
@@ -624,7 +697,7 @@ function HubInner() {
             </button>
           </div>
         </div>
-
+​
         {/* Question Counter Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
           <div className="flex items-center gap-2">
@@ -669,7 +742,7 @@ function HubInner() {
             )}
           </div>
         </div>
-
+​
         {/* Question List */}
         {loading && all.length === 0 ? (
           <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 text-center py-12 text-sm text-slate-500">
@@ -697,7 +770,7 @@ function HubInner() {
                 normExam === "celpip"
                   ? buildCelpipQuestionHref(skillParam as any, q.task_code || (activeTask === "all" ? "celpip_s1" : activeTask), q.id, practiceMode)
                   : `${basePath}/${encodeURIComponent(q.id)}?mode=${practiceMode}`;
-
+​
               return (
                 <li key={q.id}>
                   <div
@@ -717,7 +790,7 @@ function HubInner() {
                         >
                           {q.question_number || "#"}
                         </span>
-
+​
                         {speakingMeta && (
                           <span
                             dir="ltr"
@@ -730,10 +803,13 @@ function HubInner() {
                           </span>
                         )}
                       </div>
-
+​
                       <div dir="ltr" className="min-w-0 flex-1 text-left space-y-0.5">
-                        <span className="font-en font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-primary transition truncate block">
-                          {q.title}
+                        <span
+                          className="font-en font-bold text-sm sm:text-[15px] text-slate-900 dark:text-slate-100 group-hover:text-primary transition truncate block"
+                          title={q.title}
+                        >
+                          {formatDisplayTitle(q.title, speakingMeta?.officialName || tasks.find((t) => normTaskCode(t.code) === normTaskCode(q.task_code))?.title)}
                         </span>
                         {q.content?.prompt_text ? (
                           <p className="font-en text-xs text-slate-500 dark:text-slate-400 truncate max-w-xl">
@@ -746,7 +822,7 @@ function HubInner() {
                         ) : null}
                       </div>
                     </Link>
-
+​
                     {/* Left/Metadata & Action Block */}
                     <div className="flex items-center justify-between md:justify-end gap-2.5 shrink-0 flex-wrap pt-2 md:pt-0 border-t md:border-t-0 border-card-border">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -769,14 +845,14 @@ function HubInner() {
                             <span>هنوز تمرین نشده</span>
                           </span>
                         )}
-
+​
                         {isPteExam && q.is_prediction && (
                           <span className="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 font-bold text-[11px] border border-orange-200 dark:border-orange-800 whitespace-nowrap">
                             <Flame className="w-3 h-3 text-orange-500 fill-orange-500 shrink-0" />
                             <span dir="ltr">Core P</span>
                           </span>
                         )}
-
+​
                         <span
                           dir="ltr"
                           className={`inline-flex items-center h-7 px-2.5 rounded-full text-[11px] font-en font-semibold border whitespace-nowrap ${
@@ -786,7 +862,7 @@ function HubInner() {
                           {q.difficulty || "Medium"}
                         </span>
                       </div>
-
+​
                       <div className="flex items-center gap-2 shrink-0">
                         <Link
                           href={questionHref}
@@ -800,7 +876,7 @@ function HubInner() {
                           <span>{attemptsCount > 0 ? "تمرین مجدد" : "شروع تمرین"}</span>
                           <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
                         </Link>
-
+​
                         {isAdmin && (
                           <button
                             type="button"
@@ -820,7 +896,7 @@ function HubInner() {
             })}
           </ul>
         )}
-
+​
         {/* Clean "Load More" Pagination Bar */}
         {list.length > visibleCount && (
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -845,10 +921,10 @@ function HubInner() {
     </div>
   );
 }
-
+​
 export default function PracticeHubPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-sm text-slate-500">…</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-sm text-slate-500">در حال بارگذاری...</div>}>
       <HubInner />
     </Suspense>
   );

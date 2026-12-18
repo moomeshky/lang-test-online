@@ -1,11 +1,11 @@
 "use client";
-
+​
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { Mic, PenTool, BookOpen, Headphones, ChevronRight, Clock, ShieldCheck, Sparkles, Award } from "lucide-react";
+import { Mic, PenTool, BookOpen, Headphones, ChevronRight } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
-import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
+import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
 import AutoGrid from "@/components/common/AutoGrid";
 import {
     getQuestionCountForTask,
@@ -13,7 +13,7 @@ import {
     canonicalTaskCode,
     normTaskCode,
 } from "@/lib/questionsRepo";
-
+​
 interface CelpipTask {
     id: string;
     title: string;
@@ -25,7 +25,7 @@ interface CelpipTask {
     faDesc: string;
     href: string;
 }
-
+​
 interface CelpipSkillSection {
     id: "speaking" | "writing" | "reading" | "listening";
     title: string;
@@ -37,7 +37,7 @@ interface CelpipSkillSection {
     activeBorder: string;
     tasks: CelpipTask[];
 }
-
+​
 const CELPIP_SKILLS: CelpipSkillSection[] = [
     {
         id: "speaking",
@@ -308,7 +308,7 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
         ],
     },
 ];
-
+​
 function CelpipDashboardContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
@@ -319,7 +319,7 @@ function CelpipDashboardContent() {
     const [activeSkill, setActiveSkill] = useState<"speaking" | "writing" | "reading" | "listening">("speaking");
     const [liveCounts, setLiveCounts] = useState<Record<string, number> | null>(null);
     const lastSyncedUrlModeRef = useRef<string | null>(null);
-
+​
     useEffect(() => {
         let alive = true;
         fetchRemoteTaskCounts("celpip").then((counts) => {
@@ -331,7 +331,7 @@ function CelpipDashboardContent() {
             alive = false;
         };
     }, []);
-
+​
     useEffect(() => {
         setActiveExam("CELPIP");
         const querySkill = searchParams?.get("skill");
@@ -343,7 +343,7 @@ function CelpipDashboardContent() {
         ) {
             setActiveSkill(querySkill);
         }
-
+​
         const queryMode = searchParams?.get("mode");
         if (!queryMode || queryMode === lastSyncedUrlModeRef.current) return;
         lastSyncedUrlModeRef.current = queryMode;
@@ -363,26 +363,7 @@ function CelpipDashboardContent() {
             } catch {}
         }
     }, [searchParams, setActiveExam, setPracticeMode, setExamMode]);
-
-    const handleModeSwitch = (nextMode: "practice" | "simulator") => {
-        if (nextMode === "simulator") {
-            setPracticeMode("simulator");
-            setExamMode("simulation");
-        } else {
-            setPracticeMode("practice");
-            setExamMode("practice");
-        }
-        try {
-            localStorage.setItem("celpip_platform_mode", nextMode);
-        } catch {}
-        if (pathname) {
-            const params = new URLSearchParams(searchParams?.toString() || "");
-            params.set("mode", nextMode);
-            params.set("skill", activeSkill);
-            router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-        }
-    };
-
+​
     const handleSkillChange = (nextSkill: "speaking" | "writing" | "reading" | "listening") => {
         setActiveSkill(nextSkill);
         if (pathname) {
@@ -392,61 +373,20 @@ function CelpipDashboardContent() {
             router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         }
     };
-
+​
     const currentSection = CELPIP_SKILLS.find((s) => s.id === activeSkill) || CELPIP_SKILLS[0];
-
+​
     return (
         <div className="space-y-6">
             {/* Personalized Study Planner Widget */}
             <StudyPaceWidget overrideExam="celpip" />
-
-            {/* Mode Switcher Banner: Practice vs. Task Simulator */}
-            <div
-                className={`p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
-                    isSimulation
-                        ? "bg-rose-50/90 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 border-rose-300 dark:border-rose-700 shadow-2xs"
-                        : "bg-emerald-50/85 dark:bg-emerald-950/35 border-emerald-300 dark:border-emerald-800 text-slate-800 dark:text-emerald-100"
-                }`}
-            >
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm" dir="rtl">
-                    <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
-                    <div>
-                        <span className="font-extrabold">
-                            {isSimulation ? (
-                                <>
-                                    حالت شبیه‌ساز تسک{" "}
-                                    <span dir="ltr" className="font-en">CELPIP-General</span> فعال است
-                                </>
-                            ) : (
-                                <>
-                                    حالت تمرین آزاد و آموزشی{" "}
-                                    <span dir="ltr" className="font-en">CELPIP</span> فعال است
-                                </>
-                            )}
-                        </span>
-                        <p className="text-[11px] opacity-80 mt-0.5">
-                            {isSimulation ? (
-                                <>
-                                    تمرین زمان‌دار روی هر تسک به‌صورت مجزا با تایمر رسمی، پخش تک‌مرتبه‌ای صوت در{" "}
-                                    <span dir="ltr" className="font-en">Listening</span> و قفل بودن راهنما تا ثبت پاسخ (برای نشست کامل ۱۶۰ دقیقه‌ای از «آزمون کامل ماک» استفاده کنید).
-                                </>
-                            ) : (
-                                <>
-                                    امکان توقف و رد کردن تایمر، پخش چندباره صوت، مشاهده شابلون‌های{" "}
-                                    <span dir="ltr" className="font-en font-bold">CLB 9+</span>، ترجمه فارسی و نمونه پاسخ در حین تمرین
-                                </>
-                            )}
-                        </p>
-                    </div>
-                </div>
-            </div>
-
+​
             {/* 1. Sleek Segmented Tab Bar for the 4 Skills */}
             <div className="bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-1.5 select-none">
                 {CELPIP_SKILLS.map((skill) => {
                     const Icon = skill.icon;
                     const isActive = activeSkill === skill.id;
-
+​
                     return (
                         <button
                             key={skill.id}
@@ -471,7 +411,7 @@ function CelpipDashboardContent() {
                     );
                 })}
             </div>
-
+​
             {/* 2. Clean & Compact Task Grid (English & Persian Titles Only) */}
             <AutoGrid minItemWidth="260px" gap="3">
                 {currentSection.tasks.map((task) => {
@@ -499,7 +439,7 @@ function CelpipDashboardContent() {
                                     <span className="font-mono">{questionCount}</span> تمرین
                                 </span>
                             </div>
-
+​
                             <h3 className="text-base font-extrabold text-[var(--text-main)] font-en leading-snug group-hover:text-[var(--theme-primary)] transition-colors" dir="ltr">
                                 {task.title}
                             </h3>
@@ -507,7 +447,7 @@ function CelpipDashboardContent() {
                                 {task.faTitle}
                             </div>
                         </div>
-
+​
                         <div className="pt-2.5 border-t border-[var(--card-border)] flex items-center justify-end">
                             <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--theme-primary)] group-hover:gap-1.5 transition-all" dir="rtl">
                                 <span>مشاهده تمرین‌ها</span>
@@ -520,7 +460,7 @@ function CelpipDashboardContent() {
         </div>
     );
 }
-
+​
 export default function CelpipDashboard() {
     return (
         <Suspense fallback={<div className="p-8 text-center text-sm text-text-muted">در حال بارگذاری...</div>}>

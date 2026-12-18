@@ -1,5 +1,5 @@
 "use client";
-
+​
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -22,14 +22,14 @@ import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import { getGuestPendingCount } from "@/lib/guestStore";
 import { getVisibleExamConfigs, isExamKeyVisible } from "@/lib/examConfig";
-
+​
 export const EXAM_ROOT_HUBS: Record<ExamKey, string> = {
   celpip: "/practice/celpip",
   pte: "/practice/pte-core",
   tcf: "/practice/tcf-canada",
   tef: "/practice/tef-canada",
 };
-
+​
 export function parseExamKeyFromPath(path: string): ExamKey | null {
   const match = path.match(/^\/practice\/([^/]+)/);
   if (!match) return null;
@@ -40,7 +40,7 @@ export function parseExamKeyFromPath(path: string): ExamKey | null {
   if (seg === "tef" || seg === "tef-canada") return "tef";
   return null;
 }
-
+​
 const BRAND_BY_EXAM: Record<
   ExamKey,
   {
@@ -75,7 +75,7 @@ const BRAND_BY_EXAM: Record<
     flags: ["ca", "fr"],
   },
 };
-
+​
 export default function TopNav() {
   const pathname = usePathname() || "/";
   const router = useRouter();
@@ -89,11 +89,10 @@ export default function TopNav() {
     toggleDarkMode,
     openAuthModal,
   } = usePlatform();
-
+​
   const [mounted, setMounted] = useState(false);
   const [guestPendingCount, setGuestPendingCount] = useState(0);
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
-  const [skillDropdownOpen, setSkillDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdminUser, setIsAdminUser] = useState(false);
   const [currentUser, setCurrentUser] = useState<{
@@ -105,11 +104,10 @@ export default function TopNav() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isQuotaModalOpen, setIsQuotaModalOpen] = useState(false);
   const { quota, isLoading: quotaLoading } = useAIQuota();
-
+​
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const skillDropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
-
+​
   const handleModeSwitch = (nextMode: "simulator" | "practice") => {
     setPracticeMode(nextMode);
     if (typeof window !== "undefined") {
@@ -120,10 +118,10 @@ export default function TopNav() {
       }
     }
   };
-
+​
   useEffect(() => {
     let isMounted = true;
-
+​
     async function syncAuth() {
       const res = await checkIsAdmin();
       if (!isMounted) return;
@@ -135,17 +133,17 @@ export default function TopNav() {
         setCurrentUser(null);
       }
     }
-
+​
     syncAuth();
     setGuestPendingCount(getGuestPendingCount());
-
+​
     const updateGuestCount = () => {
       if (isMounted) setGuestPendingCount(getGuestPendingCount());
     };
-
+​
     window.addEventListener("guest_state_updated", updateGuestCount);
     window.addEventListener("guest_data_synced", updateGuestCount);
-
+​
     const supabase = getSupabaseClient();
     let authSub: { unsubscribe: () => void } | null = null;
     if (supabase) {
@@ -175,7 +173,7 @@ export default function TopNav() {
         authSub = data.subscription;
       } catch {}
     }
-
+​
     return () => {
       isMounted = false;
       window.removeEventListener("guest_state_updated", updateGuestCount);
@@ -183,7 +181,7 @@ export default function TopNav() {
       if (authSub) authSub.unsubscribe();
     };
   }, [pathname]);
-
+​
   // بستن منوهای کشویی با کلیک بیرون یا دکمه Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -199,17 +197,10 @@ export default function TopNav() {
       ) {
         setExamDropdownOpen(false);
       }
-      if (
-        skillDropdownRef.current &&
-        !skillDropdownRef.current.contains(event.target as Node)
-      ) {
-        setSkillDropdownOpen(false);
-      }
     }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setExamDropdownOpen(false);
-        setSkillDropdownOpen(false);
         setUserDropdownOpen(false);
         setMobileMenuOpen(false);
       }
@@ -221,7 +212,7 @@ export default function TopNav() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
-
+​
   const handleLogout = async () => {
     setUserDropdownOpen(false);
     try {
@@ -237,7 +228,7 @@ export default function TopNav() {
     if (!mounted) return;
     router.push("/auth/login");
   };
-
+​
   useEffect(() => {
     setMounted(true);
     try {
@@ -251,7 +242,7 @@ export default function TopNav() {
       }
     } catch {}
   }, [setActiveExam, setActiveLanguage]);
-
+​
   useEffect(() => {
     const pathExamKey = parseExamKeyFromPath(pathname);
     if (pathExamKey) {
@@ -264,18 +255,17 @@ export default function TopNav() {
       }
     }
   }, [pathname, activeExam, setActiveExam, setActiveLanguage]);
-
+​
   useEffect(() => {
     setMobileMenuOpen(false);
     setExamDropdownOpen(false);
-    setSkillDropdownOpen(false);
     setUserDropdownOpen(false);
   }, [pathname]);
-
+​
   if (!mounted) {
     return <div className="h-16 bg-card border-b border-card-border" />;
   }
-
+​
   const isRoot = pathname === "/";
   const hasUniversalModeBar =
     (pathname.startsWith("/practice") || pathname.startsWith("/pte")) &&
@@ -284,10 +274,10 @@ export default function TopNav() {
   const examKey: ExamKey = pathExamKey ?? examKeyFromType(activeExam);
   const examHubBase = EXAM_ROOT_HUBS[examKey] ?? `/practice/${examKey}`;
   const activeBrand = BRAND_BY_EXAM[examKey] || BRAND_BY_EXAM.pte;
-
+​
   const currentExamMeta =
     EXAM_CATALOG.find((e) => e.key === examKey) ?? EXAM_CATALOG[0];
-
+​
   const switchExam = (key: ExamKey) => {
     const nextType = examTypeFromKey(key);
     setActiveExam(nextType);
@@ -296,30 +286,20 @@ export default function TopNav() {
       localStorage.setItem("lang_active_exam", nextType);
       localStorage.setItem("activeExam", key);
     } catch {}
-
+​
     setExamDropdownOpen(false);
     setMobileMenuOpen(false);
-
+​
     const targetRoute = EXAM_ROOT_HUBS[key] ?? `/practice/${key}`;
     router.push(targetRoute);
   };
-
+​
   const visibleExamConfigs = getVisibleExamConfigs();
   const visibleCatalog = EXAM_CATALOG.filter((e) => isExamKeyVisible(e.key));
   const englishExams = visibleCatalog.filter((e) => e.lang === "en");
   const frenchExams = visibleCatalog.filter((e) => e.lang === "fr");
-
-  const activeSkillKey = SKILL_KEYS.find(
-    (s) =>
-      pathname.startsWith(`${examHubBase}/${s}`) ||
-      pathname.startsWith(`/practice/${examKey}/${s}`) ||
-      pathname.startsWith(`/${s}`)
-  );
-  const isOnMocks = pathname.startsWith("/practice/celpip/mocks");
-  const activeSkillMeta = activeSkillKey
-    ? getSkillMeta(activeSkillKey, examKey)
-    : null;
-
+​
+​
   return (
     <header
       dir="rtl"
@@ -328,7 +308,7 @@ export default function TopNav() {
       className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-1.5 sm:gap-3 min-w-0">
-        {/* ۱. راست: لوگو + منوی کشویی آزمون + منوی کشویی مهارت */}
+        {/* ۱. راست: لوگو + منوی کشویی آزمون */}
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
           <Link
             href="/"
@@ -342,7 +322,7 @@ export default function TopNav() {
               LinguaPrep
             </span>
           </Link>
-
+​
           {/* منوی کشویی انتخاب آزمون (Exam Dropdown) */}
           {!isRoot && (
             <div className="relative shrink-0" ref={dropdownRef}>
@@ -350,8 +330,7 @@ export default function TopNav() {
                 type="button"
                 onClick={() => {
                   setExamDropdownOpen((prev) => !prev);
-                  setSkillDropdownOpen(false);
-                  setUserDropdownOpen(false);
+                            setUserDropdownOpen(false);
                 }}
                 aria-expanded={examDropdownOpen}
                 aria-haspopup="menu"
@@ -377,7 +356,7 @@ export default function TopNav() {
                   }`}
                 />
               </button>
-
+​
               {examDropdownOpen && (
                 <div
                   className="absolute start-0 mt-2 w-64 rounded-2xl bg-card border border-card-border shadow-xl p-2 space-y-1.5 z-50"
@@ -391,7 +370,7 @@ export default function TopNav() {
                       Esc
                     </span>
                   </div>
-
+​
                   {englishExams.length > 0 && (
                     <div className="space-y-1">
                       {visibleExamConfigs.map((cfg) => {
@@ -433,7 +412,7 @@ export default function TopNav() {
                       })}
                     </div>
                   )}
-
+​
                   {frenchExams.length > 0 && (
                     <div className="space-y-1 pt-1.5 border-t border-card-border">
                       {frenchExams.map((exam) => {
@@ -468,134 +447,8 @@ export default function TopNav() {
               )}
             </div>
           )}
-
-          {/* منوی کشویی مهارت‌ها (Skill Dropdown) */}
-          {!isRoot && (
-            <div className="relative hidden md:block shrink-0" ref={skillDropdownRef}>
-              <button
-                type="button"
-                onClick={() => {
-                  setSkillDropdownOpen((prev) => !prev);
-                  setExamDropdownOpen(false);
-                  setUserDropdownOpen(false);
-                }}
-                aria-expanded={skillDropdownOpen}
-                aria-haspopup="menu"
-                aria-label="انتخاب مهارت"
-                className={`inline-flex items-center gap-2 h-10 px-3 rounded-xl border text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeSkillMeta || isOnMocks
-                    ? "bg-primary/10 border-primary/30 text-primary hover:bg-primary/15"
-                    : "bg-surface border-card-border text-text-main hover:bg-surface/80"
-                }`}
-              >
-                <span className="text-sm leading-none shrink-0">
-                  {isOnMocks
-                    ? "🎯"
-                    : activeSkillMeta
-                    ? activeSkillMeta.icon
-                    : "📚"}
-                </span>
-                <span dir="ltr" className="font-en font-extrabold tracking-tight">
-                  {isOnMocks
-                    ? "Full Mocks"
-                    : activeSkillMeta
-                    ? activeSkillMeta.title
-                    : "Skills"}
-                </span>
-                {activeSkillMeta && (
-                  <span className="text-[11px] text-text-muted hidden lg:inline font-semibold">
-                    ({activeSkillMeta.subFa})
-                  </span>
-                )}
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-text-muted shrink-0 transition-transform ${
-                    skillDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {skillDropdownOpen && (
-                <div
-                  className="absolute start-0 mt-2 w-60 rounded-2xl bg-card border border-card-border shadow-xl p-2 space-y-1 z-50"
-                  role="menu"
-                >
-                  <div className="px-2.5 pt-1 pb-1.5 border-b border-card-border flex items-center justify-between text-[11px] text-text-muted">
-                    <span className="font-bold text-text-main">
-                      مهارت‌های{" "}
-                      <span dir="ltr" className="font-en">
-                        {activeBrand.name}
-                      </span>
-                    </span>
-                    <span className="text-[10px] bg-surface px-1.5 py-0.5 rounded border border-card-border">
-                      ۴ مهارت
-                    </span>
-                  </div>
-
-                  {SKILL_KEYS.map((s) => {
-                    const href = `${examHubBase}/${s}`;
-                    const active = activeSkillKey === s;
-                    const meta = getSkillMeta(s, examKey);
-                    return (
-                      <Link
-                        key={s}
-                        href={href}
-                        role="menuitem"
-                        onClick={() => setSkillDropdownOpen(false)}
-                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
-                          active
-                            ? "bg-primary text-white font-bold shadow-2xs"
-                            : "text-text-main hover:bg-surface/80"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-sm leading-none shrink-0">
-                            {meta.icon}
-                          </span>
-                          <span dir="ltr" className="font-en font-extrabold">
-                            {meta.title}
-                          </span>
-                        </div>
-                        <span
-                          className={`text-[11px] whitespace-nowrap shrink-0 ${
-                            active ? "text-white/90" : "text-text-muted"
-                          }`}
-                        >
-                          {meta.subFa}
-                        </span>
-                      </Link>
-                    );
-                  })}
-
-                  {examKey === "celpip" && (
-                    <div className="pt-1.5 mt-1 border-t border-card-border">
-                      <Link
-                        href="/practice/celpip/mocks"
-                        role="menuitem"
-                        onClick={() => setSkillDropdownOpen(false)}
-                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${
-                          isOnMocks
-                            ? "bg-rose-900 text-white shadow-2xs"
-                            : "bg-rose-950/5 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 hover:bg-rose-900/15"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span>🎯</span>
-                          <span dir="ltr" className="font-en font-extrabold">
-                            Full Mocks
-                          </span>
-                        </div>
-                        <span className="text-[11px] whitespace-nowrap">
-                          ۲۸ آزمون ماک
-                        </span>
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
         </div>
-
+​
         {/* ۲. چپ: تغییر حالت آزمون، بانک لغات، پروفایل و دارک‌مود */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {!isRoot && !hasUniversalModeBar && (
@@ -632,7 +485,7 @@ export default function TopNav() {
               </button>
             </div>
           )}
-
+​
           {/* دکمه سریع بانک لغات (روی موبایل داخل منوی همبرگری است تا هدر سرریز نکند) */}
           <Link
             href="/vocabulary"
@@ -646,7 +499,7 @@ export default function TopNav() {
             <span className="shrink-0">📚</span>
             <span>بانک لغات</span>
           </Link>
-
+​
           {/* منوی پروفایل کاربر (پلنر، پنل مدیریت و سهمیه AI داخل منو برای خلوتی هدر) */}
           {currentUser ? (
             <div className="relative" ref={userDropdownRef}>
@@ -664,7 +517,7 @@ export default function TopNav() {
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 text-text-muted shrink-0" />
               </button>
-
+​
               {userDropdownOpen && (
                 <div className="absolute end-0 mt-2 w-60 rounded-2xl bg-card border border-card-border shadow-xl p-2 z-50 text-start space-y-1">
                   <div className="px-3 py-2 border-b border-card-border">
@@ -683,7 +536,7 @@ export default function TopNav() {
                       </span>
                     )}
                   </div>
-
+​
                   {isAdminUser && (
                     <Link
                       href="/admin"
@@ -694,7 +547,7 @@ export default function TopNav() {
                       <span>پنل مدیریت سیستم</span>
                     </Link>
                   )}
-
+​
                   <Link
                     href="/dashboard"
                     onClick={() => setUserDropdownOpen(false)}
@@ -703,7 +556,7 @@ export default function TopNav() {
                     <span>📊</span>
                     <span>داشبورد داوطلب</span>
                   </Link>
-
+​
                   <Link
                     href="/vocabulary"
                     onClick={() => setUserDropdownOpen(false)}
@@ -712,7 +565,7 @@ export default function TopNav() {
                     <span>📚</span>
                     <span>بانک لغات و فلش‌کارت</span>
                   </Link>
-
+​
                   <Link
                     href="/onboarding"
                     onClick={() => setUserDropdownOpen(false)}
@@ -721,7 +574,7 @@ export default function TopNav() {
                     <span>✨</span>
                     <span>پلنر هوشمند مطالعاتی</span>
                   </Link>
-
+​
                   <div className="px-2 py-1">
                     <AIQuotaBadge
                       quota={quota}
@@ -732,7 +585,7 @@ export default function TopNav() {
                       }}
                     />
                   </div>
-
+​
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -760,7 +613,7 @@ export default function TopNav() {
                   <span className="sm:hidden">{guestPendingCount}</span>
                 </button>
               )}
-
+​
               <button
                 type="button"
                 onClick={() => openAuthModal("general_convert")}
@@ -771,7 +624,7 @@ export default function TopNav() {
               </button>
             </div>
           )}
-
+​
           {/* دکمه تغییر تم تاریک/روشن */}
           <button
             type="button"
@@ -782,7 +635,7 @@ export default function TopNav() {
           >
             {isDarkMode ? "☀️" : "🌙"}
           </button>
-
+​
           {/* دکمه منوی موبایل */}
           {!isRoot && (
             <button
@@ -797,7 +650,7 @@ export default function TopNav() {
           )}
         </div>
       </div>
-
+​
       {/* کشوی موبایل */}
       {!isRoot && mobileMenuOpen && (
         <div className="md:hidden border-t border-card-border bg-card px-4 py-3 space-y-3 shadow-lg">
@@ -809,7 +662,7 @@ export default function TopNav() {
               </span>
             </span>
           </div>
-
+​
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -836,7 +689,7 @@ export default function TopNav() {
               <span>تمرینی-آموزشی</span>
             </button>
           </div>
-
+​
           <div className="grid grid-cols-2 gap-2">
             {SKILL_KEYS.map((s) => {
               const href = `${examHubBase}/${s}`;
@@ -844,7 +697,7 @@ export default function TopNav() {
                 pathname.startsWith(`${examHubBase}/${s}`) ||
                 pathname.startsWith(`/practice/${examKey}/${s}`);
               const meta = getSkillMeta(s, examKey);
-
+​
               return (
                 <Link
                   key={s}
@@ -908,7 +761,7 @@ export default function TopNav() {
           </div>
         </div>
       )}
-
+​
       <QuotaExceededModal
         isOpen={isQuotaModalOpen}
         onClose={() => setIsQuotaModalOpen(false)}

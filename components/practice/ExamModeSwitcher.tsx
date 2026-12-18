@@ -1,11 +1,11 @@
 "use client";
-
+​
 import React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { usePlatform, type ExamMode } from "@/components/PlatformContext";
 import { BookOpen, Trophy, Sparkles, ShieldCheck, Target } from "lucide-react";
 import ExamGuideModal from "@/components/common/ExamGuideModal";
-
+​
 export interface ExamModeSwitcherProps {
   className?: string;
   examKey?: "celpip" | "pte-core" | "tcf-canada" | "tef-canada";
@@ -13,7 +13,7 @@ export interface ExamModeSwitcherProps {
   onChange?: (mode: ExamMode) => void;
   showGuideButton?: boolean;
 }
-
+​
 export default function ExamModeSwitcher({
   className = "",
   examKey,
@@ -27,7 +27,7 @@ export default function ExamModeSwitcher({
     setPracticeMode,
     activeExam,
   } = usePlatform();
-
+​
   const resolvedExamKey: "celpip" | "pte-core" | "tcf-canada" | "tef-canada" =
     examKey ||
     (activeExam === "PTE Core"
@@ -37,16 +37,16 @@ export default function ExamModeSwitcher({
       : activeExam === "TEF"
       ? "tef-canada"
       : "celpip");
-
+​
   const pathname = usePathname() || "";
   const router = useRouter();
   const isWritingPage = pathname.includes("/writing");
   const isReadingPage = pathname.includes("/reading");
   const isMocksPage = pathname.startsWith("/practice/celpip/mocks");
-
+​
   const isSimulation =
     examMode === "simulation" || practiceMode === "simulator";
-
+​
   const handleSelect = (mode: ExamMode) => {
     const nextPracticeMode = mode === "simulation" ? "simulator" : "practice";
     setExamMode(mode);
@@ -66,13 +66,13 @@ export default function ExamModeSwitcher({
     }
     onChange?.(mode);
   };
-
+​
   const handleSelectMock = () => {
     setExamMode("simulation");
     setPracticeMode("simulator");
     router.push("/practice/celpip/mocks");
   };
-
+​
   return (
     <div
       dir="rtl"
@@ -99,7 +99,7 @@ export default function ExamModeSwitcher({
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
           <span>تمرین آزاد</span>
         </button>
-
+​
         <button
           type="button"
           onClick={() => handleSelect("simulation")}
@@ -114,7 +114,7 @@ export default function ExamModeSwitcher({
           <Trophy className="w-3.5 h-3.5 shrink-0" />
           <span>شبیه‌ساز تسک</span>
         </button>
-
+​
         {resolvedExamKey === "celpip" && (
           <button
             type="button"
@@ -132,41 +132,56 @@ export default function ExamModeSwitcher({
           </button>
         )}
       </div>
-
-      {/* 2. Center: Dynamic Persian Status Text */}
-      <div className="flex-1 basis-[240px] flex items-center justify-center min-w-0 px-1 text-center">
+​
+      {/* 2. Center: Dynamic Persian Status Text (Full Mode Explanation) */}
+      <div className="flex-1 basis-[260px] flex items-center justify-center min-w-0 px-1 text-center">
         {isMocksPage ? (
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-rose-900 dark:text-rose-200">
             <Target className="w-4 h-4 text-rose-800 dark:text-rose-300 shrink-0 hidden sm:inline" />
-            <span className="leading-snug">
+            <span className="leading-relaxed">
               آزمون کامل ماک: اجرای متوالی ۴ مهارت (~۱۶۰ دقیقه)، سوال دستگرمی و ذخیره خودکار محل توقف
             </span>
           </div>
         ) : isSimulation ? (
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-text-main">
-            <ShieldCheck className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
-            <span className="leading-snug">
-              {isWritingPage
-                ? "شبیه‌ساز تسک: تایمر رسمی همین تسک، قفل بودن راهنما و شابلون تا ثبت نهایی"
-                : isReadingPage
-                ? "شبیه‌ساز تسک: تایمر رسمی همین تسک و قفل بودن پاسخ نمونه تا ثبت نهایی"
-                : "شبیه‌ساز تسک: تایمر رسمی همین تسک، تک‌پخش صوت و قفل بودن راهنما تا ثبت نهایی"}
+            <ShieldCheck className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 hidden sm:inline" />
+            <span className="leading-relaxed">
+              {isWritingPage ? (
+                "شبیه‌ساز تسک: تمرین زمان‌دار روی همین تسک با تایمر رسمی، قفل بودن راهنما، شابلون و پاسخ نمونه تا ثبت نهایی"
+              ) : isReadingPage ? (
+                "شبیه‌ساز تسک: تمرین زمان‌دار روی همین تسک با تایمر رسمی و قفل بودن ترجمه و پاسخ نمونه تا ثبت نهایی"
+              ) : resolvedExamKey === "celpip" ? (
+                <>
+                  شبیه‌ساز تسک: تمرین زمان‌دار روی هر تسک به‌صورت مجزا با تایمر رسمی، پخش تک‌مرتبه‌ای صوت در{" "}
+                  <span dir="ltr" className="font-en">Listening</span> و قفل بودن راهنما تا ثبت پاسخ (برای نشست کامل ۱۶۰ دقیقه‌ای از «آزمون کامل ماک» استفاده کنید).
+                </>
+              ) : (
+                "شبیه‌ساز تسک: تمرین زمان‌دار روی هر تسک به‌صورت مجزا با تایمر رسمی، پخش تک‌بار فایل صوتی و قفل بودن متن و نمونه پاسخ تا ثبت نهایی."
+              )}
             </span>
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 text-xs font-medium text-text-muted">
-            <Sparkles className="w-4 h-4 text-primary shrink-0 hidden sm:inline" />
-            <span className="leading-snug">
-              {isWritingPage
-                ? "تمرین آزاد (بدون تایمر اجباری): دسترسی به ترجمه، شابلون راهنما و پاسخ نمونه"
-                : isReadingPage
-                ? "تمرین آزاد (بدون تایمر اجباری): دسترسی به ترجمه متنی، هایلایت و پاسخ تشریحی"
-                : "تمرین آزاد (بدون تایمر اجباری): پخش مجدد صوت، ترجمه متنی و مشاهده پاسخ نمونه"}
+            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 hidden sm:inline" />
+            <span className="leading-relaxed">
+              {isWritingPage ? (
+                <>
+                  تمرین آزاد: امکان توقف یا رد کردن تایمر، دسترسی به ترجمه فارسی، شابلون‌های{" "}
+                  <span dir="ltr" className="font-en font-bold">CLB 9+</span> و پاسخ نمونه در حین تمرین
+                </>
+              ) : isReadingPage ? (
+                "تمرین آزاد: امکان توقف یا رد کردن تایمر، دسترسی به ترجمه متنی، هایلایت و پاسخ تشریحی در حین تمرین"
+              ) : (
+                <>
+                  تمرین آزاد: امکان توقف یا رد کردن تایمر، پخش چندباره صوت، مشاهده متن مخفی، شابلون‌ها و نمونه پاسخ استاندارد{" "}
+                  <span dir="ltr" className="font-en font-bold">CLB 9+</span> و ترجمه فارسی در هر لحظه
+                </>
+              )}
             </span>
           </div>
         )}
       </div>
-
+​
       {/* 3. Left Side (RTL): Exam Guide Modal Trigger */}
       {showGuideButton && (
         <div className="shrink-0 self-end md:self-center">
