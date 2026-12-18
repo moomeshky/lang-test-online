@@ -24,6 +24,15 @@ import {
     saveStudyPlan,
     DEFAULT_STUDY_PLAN,
 } from "@/lib/studyPlanStorage";
+import { isExamKeyVisible } from "@/lib/examConfig";
+import type { ExamKey } from "@/lib/questionsRepo";
+
+const TARGET_EXAM_TO_KEY: Record<TargetExamId, ExamKey> = {
+    "celpip": "celpip",
+    "pte-core": "pte",
+    "tcf-canada": "tcf",
+    "tef-canada": "tef",
+};
 
 interface StudyPlanWizardProps {
     isOpen: boolean;
@@ -172,13 +181,33 @@ export default function StudyPlanWizard({
     const [dailyMinutes, setDailyMinutes] = useState<number>(60);
     const [weakSkills, setWeakSkills] = useState<SkillId[]>(["speaking", "writing"]);
 
+    const visibleExamOptions = EXAM_OPTIONS.filter((exam) =>
+        isExamKeyVisible(TARGET_EXAM_TO_KEY[exam.id])
+    );
+
     useEffect(() => {
         if (isOpen) {
             const plan = initialPlan || loadStudyPlan();
-            setTargetExam(plan.targetExam);
+            const isSavedVisible =
+                Boolean(TARGET_EXAM_TO_KEY[plan.targetExam]) &&
+                isExamKeyVisible(TARGET_EXAM_TO_KEY[plan.targetExam]);
+            const fallbackExam = visibleExamOptions[0]?.id ?? "celpip";
+            const safeExam = isSavedVisible ? plan.targetExam : fallbackExam;
+            const isSafeExamFrench =
+                safeExam === "tcf-canada" || safeExam === "tef-canada";
+            const safeCLB =
+                isSafeExamFrench
+                    ? plan.targetCLB?.startsWith("NCLC")
+                        ? plan.targetCLB
+                        : "NCLC 7"
+                    : plan.targetCLB?.startsWith("CLB")
+                    ? plan.targetCLB
+                    : "CLB 9";
+
+            setTargetExam(safeExam);
             setTargetDate(plan.targetDate === "unregistered" ? "" : plan.targetDate);
             setSelectedQuickDate(plan.targetDate === "unregistered" ? "none" : "3m");
-            setTargetCLB(plan.targetCLB);
+            setTargetCLB(safeCLB);
             setDailyMinutes(plan.dailyMinutes);
             setWeakSkills(plan.weakSkills.length ? plan.weakSkills : ["speaking", "writing"]);
             setStep(1);
@@ -303,7 +332,7 @@ export default function StudyPlanWizard({
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {EXAM_OPTIONS.map((exam) => {
+                                {visibleExamOptions.map((exam) => {
                                     const isSelected = targetExam === exam.id;
                                     return (
                                         <button
@@ -574,4 +603,3 @@ export default function StudyPlanWizard({
         </div>
     );
 }
-

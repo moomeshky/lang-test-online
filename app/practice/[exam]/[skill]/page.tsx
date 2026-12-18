@@ -29,12 +29,6 @@ import {
   type ExamQuestion,
 } from "@/lib/questionsRepo";
 ​
-const DIFF_STYLE = {
-  Easy: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
-  Medium:
-    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
-  Hard: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
-} as const;
 ​
 const CELPIP_SPEAKING_TASK_META: Record<
   string,
@@ -207,7 +201,6 @@ function HubInner() {
 ​
   const [query, setQuery] = useState("");
   const [onlyCoreP, setOnlyCoreP] = useState(false);
-  const [diffFilter, setDiffFilter] = useState<"all" | "Easy" | "Medium" | "Hard">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "solved" | "unsolved">("all");
   const [solvedSet, setSolvedSet] = useState<Set<string>>(new Set());
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -295,7 +288,7 @@ function HubInner() {
   // Reset pagination when task, search, or filters change
   useEffect(() => {
     setVisibleCount(DEFAULT_PAGE_SIZE);
-  }, [activeTask, query, onlyCoreP, diffFilter, statusFilter]);
+  }, [activeTask, query, onlyCoreP, statusFilter]);
 ​
   // Scoped by Exam and Skill (normalized to prevent casing / hyphen mismatch)
   const scoped = useMemo(
@@ -328,7 +321,7 @@ function HubInner() {
     return map;
   }, [tasks, scoped, liveTaskCounts]);
 ​
-  // Filtered by Active Task (or round-robin across Tasks 1-8 when "all"), Query, Prediction (PTE only), Difficulty, and Status
+  // Filtered by Active Task (or round-robin across Tasks 1-8 when "all"), Query, Prediction (PTE only), and Status
   const list = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const isPte = isPteExam;
@@ -343,8 +336,6 @@ function HubInner() {
       // 2. Prediction filter (ONLY for PTE Core, never hides CELPIP/TCF/TEF)
       if (isPte && onlyCoreP && !q.is_prediction) return false;
 ​
-      // 3. Difficulty filter (default 'all' never hides questions)
-      if (diffFilter !== "all" && q.difficulty !== diffFilter) return false;
 ​
       // 3.1. Status filter (solved vs unsolved)
       const isSolved = solvedSet.has(q.id);
@@ -388,7 +379,7 @@ function HubInner() {
     }
 ​
     return filtered;
-  }, [scoped, activeTask, onlyCoreP, diffFilter, statusFilter, solvedSet, query, isPteExam, isCelpipSpeaking, tasks]);
+  }, [scoped, activeTask, onlyCoreP, statusFilter, solvedSet, query, isPteExam, isCelpipSpeaking, tasks]);
 ​
   // Slice visible questions according to pagination
   const visibleList = useMemo(() => {
@@ -605,44 +596,6 @@ function HubInner() {
 ​
           {/* Filter Controls Group (Responsive, zero horizontal scroll on mobile) */}
           <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:shrink-0">
-            {/* Difficulty: compact select on mobile, segmented control on sm+ */}
-            <div className="sm:hidden flex-1 min-w-[120px]">
-              <select
-                value={diffFilter}
-                onChange={(e) => setDiffFilter(e.target.value as "all" | "Easy" | "Medium" | "Hard")}
-                aria-label="فیلتر سطح دشواری"
-                className="w-full h-10 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700/70 text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-accent/20"
-              >
-                <option value="all">همه سطوح</option>
-                <option value="Easy">ساده</option>
-                <option value="Medium">متوسط</option>
-                <option value="Hard">سخت</option>
-              </select>
-            </div>
-            <div className="hidden sm:inline-flex items-center flex-wrap h-auto min-h-[40px] p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 gap-0.5">
-              {(
-                [
-                  { key: "all", label: "همه سطوح" },
-                  { key: "Easy", label: "ساده" },
-                  { key: "Medium", label: "متوسط" },
-                  { key: "Hard", label: "سخت" },
-                ] as const
-              ).map((d) => (
-                <button
-                  key={d.key}
-                  type="button"
-                  onClick={() => setDiffFilter(d.key)}
-                  className={`h-8 px-2.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap ${
-                    diffFilter === d.key
-                      ? "bg-primary text-white shadow-xs font-semibold"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
-                  }`}
-                >
-                  {d.label}
-                </button>
-              ))}
-            </div>
-​
             {/* Status Segmented Control (wraps cleanly on narrow screens) */}
             <div className="flex flex-wrap items-center min-h-[40px] p-1 bg-slate-100 dark:bg-slate-800 rounded-xl text-xs border border-slate-200/70 dark:border-slate-700/70 gap-0.5 flex-1 sm:flex-initial">
               {(
@@ -869,14 +822,6 @@ function HubInner() {
                           </span>
                         )}
 ​
-                        <span
-                          dir="ltr"
-                          className={`inline-flex items-center h-7 px-2.5 rounded-full text-[11px] font-en font-semibold border whitespace-nowrap ${
-                            DIFF_STYLE[q.difficulty] ?? DIFF_STYLE.Medium
-                          }`}
-                        >
-                          {q.difficulty || "Medium"}
-                        </span>
                       </div>
 ​
                       <div className="flex items-center gap-2 shrink-0">

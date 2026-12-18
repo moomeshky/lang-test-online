@@ -19,13 +19,6 @@ export interface TaskQuestionCardProps {
   className?: string;
 }
 
-const DIFF_COLORS: Record<string, string> = {
-  easy: "text-teal-600 border-teal-400/60 bg-teal-50/50 dark:text-teal-400 dark:border-teal-700 dark:bg-teal-950/30",
-  medium:
-    "text-amber-600 border-amber-400/60 bg-amber-50/50 dark:text-amber-400 dark:border-amber-700 dark:bg-amber-950/30",
-  hard: "text-rose-600 border-rose-400/60 bg-rose-50/50 dark:text-rose-400 dark:border-rose-700 dark:bg-rose-950/30",
-};
-
 export default function TaskQuestionCard({
   question,
   index,
@@ -52,11 +45,6 @@ export default function TaskQuestionCard({
         question.metadata?.is_prediction ||
         question.metadata?.is_core_p
     );
-
-  const diffKey = (question.difficulty || "medium").toLowerCase();
-  const diffBadgeClass = DIFF_COLORS[diffKey] || DIFF_COLORS.medium;
-  const diffLabelEn =
-    diffKey === "easy" ? "Easy" : diffKey === "hard" ? "Hard" : "Medium";
 
   // تعداد دفعات تمرین
   const attemptsCount =
@@ -171,12 +159,6 @@ export default function TaskQuestionCard({
 
         <span className="px-2 py-0.5 rounded bg-surface text-text-muted font-mono text-[11px] font-semibold border border-card-border shrink-0">
           {formattedNum}
-        </span>
-
-        <span
-          className={`px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${diffBadgeClass}`}
-        >
-          {diffLabelEn}
         </span>
 
         {emailTone && (

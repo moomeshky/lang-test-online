@@ -148,9 +148,6 @@ export default function TaskQuestionCatalog({
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<QuickFilterTab>("all");
-  const [diffFilter, setDiffFilter] = useState<
-    "all" | "Easy" | "Medium" | "Hard"
-  >("all");
   const [scoreSort, setScoreSort] = useState<"default" | "high" | "low">(
     "default"
   );
@@ -178,7 +175,7 @@ export default function TaskQuestionCatalog({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [taskId, searchQuery, activeTab, diffFilter, scoreSort, selectedTopicId, emailToneFilter]);
+  }, [taskId, searchQuery, activeTab, scoreSort, selectedTopicId, emailToneFilter]);
 
   const { statsMap: remoteStatsMap, resetStatsMap } = useQuestionAttemptHistory(
     exam,
@@ -374,12 +371,6 @@ export default function TaskQuestionCatalog({
         return false;
       }
 
-      if (
-        diffFilter !== "all" &&
-        item.difficulty?.toLowerCase() !== diffFilter.toLowerCase()
-      ) {
-        return false;
-      }
 
       if (q) {
         const text = `${item.title ? item.title : ""} ${
@@ -406,7 +397,6 @@ export default function TaskQuestionCatalog({
     publishedQuestions,
     searchQuery,
     activeTab,
-    diffFilter,
     scoreSort,
     solvedSet,
     mergedStatsMap,
@@ -765,29 +755,6 @@ export default function TaskQuestionCatalog({
             )}
           </div>
 
-          <div className="inline-flex p-1 bg-surface rounded-xl text-xs border border-card-border shrink-0 self-center sm:self-auto">
-            {(
-              [
-                { key: "all", label: "همه سطوح" },
-                { key: "Easy", label: "Easy" },
-                { key: "Medium", label: "Medium" },
-                { key: "Hard", label: "Hard" },
-              ] as const
-            ).map((d) => (
-              <button
-                key={d.key}
-                type="button"
-                onClick={() => setDiffFilter(d.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs transition cursor-pointer select-none whitespace-nowrap font-en ${
-                  diffFilter === d.key
-                    ? "bg-card shadow-2xs font-bold text-text-main"
-                    : "text-text-muted hover:text-text-main"
-                }`}
-              >
-                {d.label}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -833,7 +800,6 @@ export default function TaskQuestionCatalog({
             onClick={() => {
               setSearchQuery("");
               setActiveTab("all");
-              setDiffFilter("all");
               setSelectedTopicId("all");
               setEmailToneFilter("all");
             }}
