@@ -14,7 +14,7 @@ import {
   type ExamKey,
 } from "@/lib/questionsRepo";
 import { FlagIcon } from "@/components/FlagIcon";
-import { checkIsAdmin, isWhitelistedAdminEmail } from "@/lib/adminAuth";
+import { checkIsAdmin } from "@/lib/adminAuth";
 import { getSupabaseClient } from "@/lib/supabase";
 import { ChevronDown, Cloud } from "lucide-react";
 import { useAIQuota } from "@/hooks/useAIQuota";
@@ -126,48 +126,7 @@ export default function TopNav() {
       if (res.user) {
         setCurrentUser(res.user);
       } else {
-        const supabase = getSupabaseClient();
-        if (supabase) {
-          try {
-            const {
-              data: { session },
-            } = await supabase.auth.getSession();
-            if (session?.user && isMounted) {
-              const email = session.user.email || "";
-              const admin = isWhitelistedAdminEmail(email);
-              setIsAdminUser(admin);
-              setCurrentUser({
-                id: session.user.id,
-                email,
-                name:
-                  session.user.user_metadata?.full_name ||
-                  session.user.user_metadata?.name ||
-                  email.split("@")[0],
-                role: admin ? "admin" : "candidate",
-              });
-              return;
-            }
-          } catch {}
-        }
-        try {
-          const raw = localStorage.getItem("lang_auth_user");
-          if (raw && isMounted) {
-            const parsed = JSON.parse(raw);
-            if (parsed.email) {
-              const admin =
-                isWhitelistedAdminEmail(parsed.email) ||
-                parsed.role === "admin";
-              setIsAdminUser(admin);
-              setCurrentUser({
-                id: parsed.id,
-                email: parsed.email,
-                name: parsed.name || parsed.email.split("@")[0],
-                role: admin ? "admin" : parsed.role || "candidate",
-              });
-              return;
-            }
-          }
-        } catch {}
+        setIsAdminUser(false);
         setCurrentUser(null);
       }
     }
@@ -191,7 +150,7 @@ export default function TopNav() {
             if (!isMounted) return;
             if (session?.user) {
               const email = session.user.email || "";
-              const admin = isWhitelistedAdminEmail(email);
+              const admin = session.user.app_metadata?.role === "admin";
               setIsAdminUser(admin);
               setCurrentUser({
                 id: session.user.id,
@@ -202,21 +161,6 @@ export default function TopNav() {
                   email.split("@")[0],
                 role: admin ? "admin" : "candidate",
               });
-              if (admin) {
-                try {
-                  localStorage.setItem(
-                    "lang_auth_user",
-                    JSON.stringify({
-                      id: session.user.id,
-                      email,
-                      role: "admin",
-                      name:
-                        session.user.user_metadata?.full_name ||
-                        email.split("@")[0],
-                    })
-                  );
-                } catch {}
-              }
             } else {
               syncAuth();
               updateGuestCount();
@@ -569,9 +513,12 @@ export default function TopNav() {
                 >
                   <div className="px-2.5 pt-1 pb-1.5 border-b border-card-border flex items-center justify-between text-[11px] text-text-muted">
                     <span className="font-bold text-text-main">
-                      مهارت‌های {activeBrand.name}
+                      مهارت‌های{" "}
+                      <span dir="ltr" className="font-en">
+                        {activeBrand.name}
+                      </span>
                     </span>
-                    <span className="text-[10px] bg-surface px-1.5 py-0.5 rounded border border-card-border font-en">
+                    <span className="text-[10px] bg-surface px-1.5 py-0.5 rounded border border-card-border">
                       ۴ مهارت
                     </span>
                   </div>

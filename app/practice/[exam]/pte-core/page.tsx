@@ -15,7 +15,12 @@ import {
 } from "lucide-react";
 import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
 import AutoGrid from "@/components/common/AutoGrid";
-import { getQuestionCountForTask } from "@/lib/questionsRepo";
+import {
+  getQuestionCountForTask,
+  fetchRemoteTaskCounts,
+  canonicalTaskCode,
+  normTaskCode,
+} from "@/lib/questionsRepo";
 import { usePlatform } from "@/components/PlatformContext";
 
 const PTE_ACRONYMS: Record<string, string> = {
@@ -360,9 +365,22 @@ function PteCoreDashboardContent() {
   const [activeSkill, setActiveSkill] = useState<
     "speaking" | "writing" | "reading" | "listening"
   >("speaking");
+  const [liveCounts, setLiveCounts] = useState<Record<string, number> | null>(null);
 
   const platformMode: "practice" | "simulator" =
     practiceMode === "simulator" ? "simulator" : "practice";
+
+  useEffect(() => {
+    let alive = true;
+    fetchRemoteTaskCounts("pte").then((counts) => {
+      if (alive && counts && Object.keys(counts).length > 0) {
+        setLiveCounts(counts);
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     setActiveExam("PTE Core");
@@ -455,11 +473,20 @@ function PteCoreDashboardContent() {
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs sm:text-sm font-black text-text-main">
-                {platformMode === "simulator"
-                  ? "محیط شبیه‌ساز رسمی آزمون (Pearson PTE Core Exam Simulator)"
-                  : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
+                {platformMode === "simulator" ? (
+                  <>
+                    محیط شبیه‌ساز رسمی آزمون{" "}
+                    <span dir="ltr" className="font-en">(Pearson PTE Core Exam Simulator)</span>
+                  </>
+                ) : (
+                  <>
+                    حالت تمرین آزاد و آموزشی{" "}
+                    <span dir="ltr" className="font-en">(Flexible Practice Mode)</span>
+                  </>
+                )}
               </span>
               <span
+                dir="ltr"
                 className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-en uppercase ${
                   platformMode === "simulator"
                     ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30"
@@ -470,9 +497,14 @@ function PteCoreDashboardContent() {
               </span>
             </div>
             <p className="text-xs text-text-muted mt-0.5 leading-relaxed">
-              {platformMode === "simulator"
-                ? "تایمرهای رسمی غیرقابل توقف، پخش تک‌بار فایل صوتی، حذف دکمه‌های رد کردن آمادگی و قفل بودن متن/نمونه پاسخ تا پایان تسک — عیناً مشابه جلسه آزمون پیرسون."
-                : "دست شما کاملاً باز است: امکان مکث یا رد کردن تایمر، پخش چندباره صوت، مشاهده متن مخفی، نمونه پاسخ استاندارد CLB 9+، ترجمه فارسی و قالب‌های آماده نگارش در هر لحظه."}
+              {platformMode === "simulator" ? (
+                "تایمرهای رسمی غیرقابل توقف، پخش تک‌بار فایل صوتی، حذف دکمه‌های رد کردن آمادگی و قفل بودن متن/نمونه پاسخ تا پایان تسک — عیناً مشابه جلسه آزمون پیرسون."
+              ) : (
+                <>
+                  دست شما کاملاً باز است: امکان مکث یا رد کردن تایمر، پخش چندباره صوت، مشاهده متن مخفی، نمونه پاسخ استاندارد{" "}
+                  <span dir="ltr" className="font-en font-bold">CLB 9+</span>، ترجمه فارسی و قالب‌های آماده نگارش در هر لحظه.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -528,7 +560,7 @@ function PteCoreDashboardContent() {
                     isActive ? "text-white" : "text-text-muted"
                   }`}
                 />
-                <span className="font-en truncate">{skill.title}</span>
+                <span dir="ltr" className="font-en truncate">{skill.title}</span>
                 <span className="text-[11px] font-normal opacity-85 hidden xl:inline">
                   ({skill.faTitle})
                 </span>
@@ -542,7 +574,10 @@ function PteCoreDashboardContent() {
           <span className="text-xs font-bold text-text-main">
             {currentSection.faTitle}
           </span>
-          <span className="text-[11px] font-en font-semibold px-2.5 py-1 rounded-lg bg-surface text-primary border border-primary/20">
+          <span
+            dir="ltr"
+            className="text-[11px] font-en font-semibold px-2.5 py-1 rounded-lg bg-surface text-primary border border-primary/20"
+          >
             {currentSection.totalTasks} • {currentSection.durationBadge}
           </span>
         </div>
@@ -551,11 +586,14 @@ function PteCoreDashboardContent() {
       {/* 3. Task Types Grid */}
       <AutoGrid minItemWidth="280px" gap="3.5">
         {currentSection.tasks.map((task) => {
-          const questionCount = getQuestionCountForTask(
-            "pte",
-            currentSection.id,
-            task.code
-          );
+          const canonical = canonicalTaskCode(task.code, "pte", currentSection.id);
+          const liveCount = liveCounts
+            ? (liveCounts[normTaskCode(canonical)] ?? liveCounts[normTaskCode(task.code)] ?? 0)
+            : 0;
+          const questionCount =
+            liveCount > 0
+              ? liveCount
+              : getQuestionCountForTask("pte", currentSection.id, task.code);
           const acronym = PTE_ACRONYMS[task.code] || task.code.toUpperCase();
           const targetHref = `${task.href}?mode=${platformMode}`;
 
@@ -569,9 +607,9 @@ function PteCoreDashboardContent() {
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-md bg-surface text-primary font-bold text-xs border border-primary/20">
-                      <span className="font-en">{questionCount}</span> تمرین
+                      <span dir="ltr" className="font-en">{questionCount}</span> تمرین
                     </span>
-                    <div className="flex items-center gap-1 text-[11px] font-en text-text-muted">
+                    <div dir="ltr" className="flex items-center gap-1 text-[11px] font-en text-text-muted">
                       <Clock className="w-3 h-3" />
                       <span>{task.duration}</span>
                     </div>
@@ -648,7 +686,7 @@ function PteCoreDashboardContent() {
 
 export default function PteCoreDashboard() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading PTE Core Practice Hub...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-sm text-text-muted">در حال بارگذاری...</div>}>
       <PteCoreDashboardContent />
     </Suspense>
   );
