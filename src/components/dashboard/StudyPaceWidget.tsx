@@ -112,7 +112,13 @@ function StudyPaceWidgetInner({
           <div className="flex items-center gap-2 flex-wrap">
             <div className="inline-flex items-center gap-1.5 text-primary font-extrabold text-xs">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              <span>ماموریت امروز ({completedCount}/{milestones.length}):</span>
+              <span>
+                ماموریت امروز{" "}
+                <span dir="ltr" className="font-mono">
+                  ({completedCount}/{milestones.length})
+                </span>
+                :
+              </span>
             </div>
 
             <div className="w-16 h-1.5 rounded-full bg-surface border border-card-border overflow-hidden hidden sm:block">
@@ -124,7 +130,12 @@ function StudyPaceWidgetInner({
 
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface text-primary border border-primary/20 text-[10px] font-bold">
               <Target className="w-2.5 h-2.5" />
-              <span>هدف: {plan.targetCLB}</span>
+              <span>
+                هدف:{" "}
+                <span dir="ltr" className="font-en">
+                  {plan.targetCLB}
+                </span>
+              </span>
             </span>
 
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface text-text-muted border border-card-border text-[10px] font-bold">
@@ -191,7 +202,7 @@ function StudyPaceWidgetInner({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-[10px] text-text-muted hidden xl:inline-flex items-center gap-0.5">
                     <Clock className="w-2.5 h-2.5" />
-                    {task.durationMinutes}m
+                    <span dir="ltr">{task.durationMinutes}m</span>
                   </span>
 
                   {task.href && (

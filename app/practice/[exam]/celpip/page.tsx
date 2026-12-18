@@ -412,14 +412,30 @@ function CelpipDashboardContent() {
                     <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
                     <div>
                         <span className="font-extrabold">
-                            {isSimulation
-                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP-General فعال است"
-                                : "حالت تمرین آزاد و آموزشی CELPIP فعال است"}
+                            {isSimulation ? (
+                                <>
+                                    حالت شبیه‌ساز رسمی آزمون{" "}
+                                    <span dir="ltr" className="font-en">CELPIP-General</span> فعال است
+                                </>
+                            ) : (
+                                <>
+                                    حالت تمرین آزاد و آموزشی{" "}
+                                    <span dir="ltr" className="font-en">CELPIP</span> فعال است
+                                </>
+                            )}
                         </span>
                         <p className="text-[11px] opacity-80 mt-0.5">
-                            {isSimulation
-                                ? "تایمرهای غیرقابل توقف، پخش تک‌مرتبه‌ای فایل صوتی در Listening، بدون امکان رد کردن زمان آمادگی و قفل راهنماها تا پایان تسک"
-                                : "امکان توقف و رد کردن تایمر، پخش چندباره صوت، مشاهده شابلون‌های CLB 9+، ترجمه فارسی و نمونه پاسخ در حین تمرین"}
+                            {isSimulation ? (
+                                <>
+                                    تایمرهای غیرقابل توقف، پخش تک‌مرتبه‌ای فایل صوتی در{" "}
+                                    <span dir="ltr" className="font-en">Listening</span>، بدون امکان رد کردن زمان آمادگی و قفل راهنماها تا پایان تسک
+                                </>
+                            ) : (
+                                <>
+                                    امکان توقف و رد کردن تایمر، پخش چندباره صوت، مشاهده شابلون‌های{" "}
+                                    <span dir="ltr" className="font-en font-bold">CLB 9+</span>، ترجمه فارسی و نمونه پاسخ در حین تمرین
+                                </>
+                            )}
                         </p>
                     </div>
                 </div>
@@ -507,7 +523,7 @@ function CelpipDashboardContent() {
 
 export default function CelpipDashboard() {
     return (
-        <Suspense fallback={<div className="p-8 text-center text-sm text-slate-400">Loading CELPIP Practice Hub...</div>}>
+        <Suspense fallback={<div className="p-8 text-center text-sm text-text-muted">در حال بارگذاری...</div>}>
             <CelpipDashboardContent />
         </Suspense>
     );

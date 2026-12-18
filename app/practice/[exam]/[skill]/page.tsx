@@ -352,7 +352,7 @@ function HubInner() {
       {/* Compact Header */}
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <h1 dir="ltr" className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
             <span dir="ltr" className="font-extrabold text-slate-900 dark:text-white">
               {EXAM_LABEL[normExam as ExamKey]}
             </span>

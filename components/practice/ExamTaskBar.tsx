@@ -250,11 +250,11 @@ export default function ExamTaskBar({
         </button>
       )}
 
-      {/* Fluid LTR row: wraps cleanly or scrolls without truncating English titles */}
+      {/* Fluid LTR row: compact sizing so all 6 CELPIP Listening tabs fit without clipping */}
       <div
         ref={scrollRef}
         dir="ltr"
-        className="w-full flex items-center gap-1.5 md:gap-2 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth"
+        className="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 px-0.5 scroll-smooth"
       >
         {items.map((t) => {
           const itemKey = t.id || t.code || "";
@@ -266,7 +266,7 @@ export default function ExamTaskBar({
             <>
               {/* Bold Acronym */}
               <span
-                className={`font-mono font-black text-xs md:text-sm tracking-tight shrink-0 ${
+                className={`font-mono font-black text-xs tracking-tight shrink-0 ${
                   isActive ? "text-white" : "text-slate-900 dark:text-slate-100"
                 }`}
               >
@@ -295,7 +295,7 @@ export default function ExamTaskBar({
 
               {/* Numeric Counter Badge */}
               <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] md:text-[11px] font-mono font-bold shrink-0 transition-colors ${
+                className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0 transition-colors ${
                   isActive
                     ? "bg-white/25 text-white"
                     : "bg-[var(--theme-surface)] text-[var(--theme-primary)] dark:text-[var(--theme-accent)] border border-[var(--theme-accent)]/20 group-hover:bg-[var(--theme-accent)]/15"
@@ -306,7 +306,7 @@ export default function ExamTaskBar({
             </>
           );
 
-          const sharedClasses = `group flex-1 shrink-0 min-w-fit h-10 md:h-11 px-3 py-1.5 md:py-2 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs md:text-sm transition-all whitespace-nowrap cursor-pointer select-none border ${
+          const sharedClasses = `group flex-1 shrink-0 min-w-fit h-10 px-2.5 py-1.5 inline-flex items-center justify-center gap-1 rounded-xl text-xs transition-all whitespace-nowrap cursor-pointer select-none border ${
             isActive
               ? "bg-[var(--theme-primary)] text-white border-[var(--theme-primary)] shadow-sm ring-1 ring-[var(--theme-accent)]/30"
               : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[var(--theme-primary)]/50 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-2xs"
