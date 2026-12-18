@@ -45,27 +45,32 @@ const BRAND_BY_EXAM: Record<
   ExamKey,
   {
     name: string;
+    shortName: string;
     dataExam: string;
     flags: ("gb" | "ca" | "fr")[];
   }
 > = {
   celpip: {
     name: "CELPIP General",
+    shortName: "CELPIP",
     dataExam: "celpip",
     flags: ["ca"],
   },
   pte: {
     name: "PTE Core",
+    shortName: "PTE",
     dataExam: "pte-core",
     flags: ["ca", "gb"],
   },
   tcf: {
     name: "TCF Canada",
+    shortName: "TCF",
     dataExam: "tcf-canada",
     flags: ["ca", "fr"],
   },
   tef: {
     name: "TEF Canada",
+    shortName: "TEF",
     dataExam: "tef-canada",
     flags: ["ca", "fr"],
   },
@@ -322,12 +327,12 @@ export default function TopNav() {
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
       className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-3 min-w-0">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-1.5 sm:gap-3 min-w-0">
         {/* ۱. راست: لوگو + منوی کشویی آزمون + منوی کشویی مهارت */}
-        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 group focus:outline-none h-10 whitespace-nowrap"
+            className="flex items-center gap-2 shrink-0 group focus:outline-none h-9 sm:h-10 whitespace-nowrap"
             title="صفحه اصلی انتخاب آزمون"
           >
             <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-xs group-hover:scale-105 transition-transform font-en shrink-0">
@@ -351,7 +356,7 @@ export default function TopNav() {
                 aria-expanded={examDropdownOpen}
                 aria-haspopup="menu"
                 aria-label={`آزمون فعال: ${activeBrand.name}`}
-                className="inline-flex items-center gap-2 h-10 px-2.5 sm:px-3 rounded-xl bg-surface hover:bg-surface/80 border border-card-border text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 sm:gap-2 h-9 sm:h-10 px-2 sm:px-3 rounded-xl bg-surface hover:bg-surface/80 border border-card-border text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0"
                 title={`آزمون فعال: ${activeBrand.name}`}
               >
                 <span className="inline-flex items-center gap-1.5 h-6 px-2 rounded-lg bg-primary text-white text-[11px] font-extrabold shadow-2xs shrink-0">
@@ -359,7 +364,10 @@ export default function TopNav() {
                     country={activeBrand.flags[0]}
                     className="w-3.5 h-2.5 rounded-[2px] object-cover shrink-0"
                   />
-                  <span dir="ltr" className="font-en tracking-wide">
+                  <span dir="ltr" className="font-en tracking-wide sm:hidden">
+                    {activeBrand.shortName}
+                  </span>
+                  <span dir="ltr" className="font-en tracking-wide hidden sm:inline">
                     {activeBrand.name}
                   </span>
                 </span>
@@ -589,7 +597,7 @@ export default function TopNav() {
         </div>
 
         {/* ۲. چپ: تغییر حالت آزمون، بانک لغات، پروفایل و دارک‌مود */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {!isRoot && !hasUniversalModeBar && (
             <div
               className="hidden xl:inline-flex items-center h-10 bg-surface p-1 rounded-xl border border-card-border text-xs shrink-0 gap-1"
@@ -625,10 +633,10 @@ export default function TopNav() {
             </div>
           )}
 
-          {/* دکمه سریع بانک لغات */}
+          {/* دکمه سریع بانک لغات (روی موبایل داخل منوی همبرگری است تا هدر سرریز نکند) */}
           <Link
             href="/vocabulary"
-            className={`inline-flex items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border whitespace-nowrap ${
+            className={`hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border whitespace-nowrap ${
               pathname === "/vocabulary"
                 ? "bg-amber-500 text-slate-950 border-amber-500 shadow-2xs"
                 : "bg-surface hover:bg-surface/80 text-text-main border-card-border"
@@ -636,7 +644,7 @@ export default function TopNav() {
             title="بانک لغات و فلش‌کارت"
           >
             <span className="shrink-0">📚</span>
-            <span className="hidden sm:inline">بانک لغات</span>
+            <span>بانک لغات</span>
           </Link>
 
           {/* منوی پروفایل کاربر (پلنر، پنل مدیریت و سهمیه AI داخل منو برای خلوتی هدر) */}
@@ -645,7 +653,7 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => setUserDropdownOpen((prev) => !prev)}
-                className="inline-flex items-center gap-2 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border bg-surface hover:bg-surface/80 text-text-main border-card-border cursor-pointer"
+                className="inline-flex items-center gap-1.5 sm:gap-2 h-9 sm:h-10 px-2 sm:px-3 rounded-xl text-xs font-bold transition shrink-0 border bg-surface hover:bg-surface/80 text-text-main border-card-border cursor-pointer"
                 title={currentUser.email}
               >
                 <span className="w-6 h-6 rounded-full bg-primary text-[11px] text-white flex items-center justify-center font-black uppercase font-en shrink-0">
@@ -742,7 +750,7 @@ export default function TopNav() {
                 <button
                   type="button"
                   onClick={() => openAuthModal("sync_progress")}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-xl text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition cursor-pointer"
                   title="کارنامه‌های ذخیره‌نشده در حافظه موقت مرورگر شما"
                 >
                   <Cloud className="w-3.5 h-3.5" />
@@ -756,9 +764,10 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => openAuthModal("general_convert")}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer bg-primary text-white shadow-2xs hover:opacity-95"
+                className="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer bg-primary text-white shadow-2xs hover:opacity-95 whitespace-nowrap"
               >
-                <span>ورود / عضویت</span>
+                <span className="sm:hidden">ورود</span>
+                <span className="hidden sm:inline">ورود / عضویت</span>
               </button>
             </div>
           )}
@@ -793,7 +802,12 @@ export default function TopNav() {
       {!isRoot && mobileMenuOpen && (
         <div className="md:hidden border-t border-card-border bg-card px-4 py-3 space-y-3 shadow-lg">
           <div className="text-[11px] font-bold text-text-muted flex items-center justify-between pb-1 border-b border-card-border">
-            <span>مهارت‌های {currentExamMeta.label}</span>
+            <span>
+              مهارت‌های{" "}
+              <span dir="ltr" className="font-en">
+                {currentExamMeta.label}
+              </span>
+            </span>
           </div>
 
           <div className="grid grid-cols-2 gap-2">
@@ -876,6 +890,21 @@ export default function TopNav() {
                 <span className="text-[11px] font-bold">آزمون ماک</span>
               </Link>
             )}
+            <Link
+              href="/vocabulary"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`col-span-2 p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
+                pathname === "/vocabulary"
+                  ? "bg-amber-500 text-slate-950 border-amber-500"
+                  : "bg-surface text-text-main border-card-border"
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-sm">📚</span>
+                <span className="font-bold text-xs">بانک لغات و فلش‌کارت</span>
+              </div>
+              <span className="text-[11px] font-bold">←</span>
+            </Link>
           </div>
         </div>
       )}
