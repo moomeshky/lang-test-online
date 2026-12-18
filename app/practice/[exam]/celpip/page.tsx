@@ -400,7 +400,7 @@ function CelpipDashboardContent() {
             {/* Personalized Study Planner Widget */}
             <StudyPaceWidget overrideExam="celpip" />
 
-            {/* Mode Switcher Banner: Practice vs. Official Simulator */}
+            {/* Mode Switcher Banner: Practice vs. Task Simulator */}
             <div
                 className={`p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 transition-colors ${
                     isSimulation
@@ -414,7 +414,7 @@ function CelpipDashboardContent() {
                         <span className="font-extrabold">
                             {isSimulation ? (
                                 <>
-                                    حالت شبیه‌ساز رسمی آزمون{" "}
+                                    حالت شبیه‌ساز تسک{" "}
                                     <span dir="ltr" className="font-en">CELPIP-General</span> فعال است
                                 </>
                             ) : (
@@ -427,8 +427,8 @@ function CelpipDashboardContent() {
                         <p className="text-[11px] opacity-80 mt-0.5">
                             {isSimulation ? (
                                 <>
-                                    تایمرهای غیرقابل توقف، پخش تک‌مرتبه‌ای فایل صوتی در{" "}
-                                    <span dir="ltr" className="font-en">Listening</span>، بدون امکان رد کردن زمان آمادگی و قفل راهنماها تا پایان تسک
+                                    تمرین زمان‌دار روی هر تسک به‌صورت مجزا با تایمر رسمی، پخش تک‌مرتبه‌ای صوت در{" "}
+                                    <span dir="ltr" className="font-en">Listening</span> و قفل بودن راهنما تا ثبت پاسخ (برای نشست کامل ۱۶۰ دقیقه‌ای از «آزمون کامل ماک» استفاده کنید).
                                 </>
                             ) : (
                                 <>

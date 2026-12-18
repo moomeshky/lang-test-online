@@ -448,7 +448,7 @@ function PteCoreDashboardContent() {
       {/* 1. Compact 3-Column Personalized Study Planner Widget */}
       <StudyPaceWidget overrideExam="pte-core" />
 
-      {/* 1.5 Official Simulator vs. Open Practice Mode Bar */}
+      {/* 1.5 Task Simulator vs. Open Practice Mode Bar */}
       <div
         className={`ui-card p-3.5 border transition-all flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 ${
           platformMode === "simulator"
@@ -475,13 +475,13 @@ function PteCoreDashboardContent() {
               <span className="text-xs sm:text-sm font-black text-text-main">
                 {platformMode === "simulator" ? (
                   <>
-                    محیط شبیه‌ساز رسمی آزمون{" "}
-                    <span dir="ltr" className="font-en">(Pearson PTE Core Exam Simulator)</span>
+                    حالت شبیه‌ساز تسک{" "}
+                    <span dir="ltr" className="font-en">PTE Core</span> فعال است
                   </>
                 ) : (
                   <>
                     حالت تمرین آزاد و آموزشی{" "}
-                    <span dir="ltr" className="font-en">(Flexible Practice Mode)</span>
+                    <span dir="ltr" className="font-en">PTE Core</span> فعال است
                   </>
                 )}
               </span>
@@ -493,12 +493,12 @@ function PteCoreDashboardContent() {
                     : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
                 }`}
               >
-                {platformMode === "simulator" ? "Strict Exam Rules" : "Open Learning"}
+                {platformMode === "simulator" ? "Task Simulator" : "Open Learning"}
               </span>
             </div>
             <p className="text-xs text-text-muted mt-0.5 leading-relaxed">
               {platformMode === "simulator" ? (
-                "تایمرهای رسمی غیرقابل توقف، پخش تک‌بار فایل صوتی، حذف دکمه‌های رد کردن آمادگی و قفل بودن متن/نمونه پاسخ تا پایان تسک — عیناً مشابه جلسه آزمون پیرسون."
+                "تمرین زمان‌دار روی هر تسک به‌صورت مجزا با تایمر رسمی، پخش تک‌بار فایل صوتی و قفل بودن متن و نمونه پاسخ تا ثبت نهایی."
               ) : (
                 <>
                   دست شما کاملاً باز است: امکان مکث یا رد کردن تایمر، پخش چندباره صوت، مشاهده متن مخفی، نمونه پاسخ استاندارد{" "}
@@ -532,7 +532,7 @@ function PteCoreDashboardContent() {
             }`}
           >
             <ShieldAlert className="w-3.5 h-3.5" />
-            <span>شبیه‌ساز رسمی آزمون</span>
+            <span>شبیه‌ساز تسک</span>
           </button>
         </div>
       </div>
@@ -670,7 +670,7 @@ function PteCoreDashboardContent() {
                 >
                   <span>
                     {platformMode === "simulator"
-                      ? "ورود به شبیه‌ساز رسمی این تسک"
+                      ? "ورود به شبیه‌ساز تسک"
                       : "مشاهده و شروع تمرین آزاد"}
                   </span>
                   <ChevronRight className="w-3.5 h-3.5 rotate-180" />

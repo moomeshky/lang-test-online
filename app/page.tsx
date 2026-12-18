@@ -20,8 +20,9 @@ export default function LanguagePortalPage() {
   const visibleExams = getVisibleExamConfigs();
 
   useEffect(() => {
+    setPendingSlug(null);
     visibleExams.forEach((exam) => {
-      router.prefetch(exam.modeSelectHref);
+      router.prefetch(exam.hubHref);
     });
     try {
       const stored = localStorage.getItem("lang_active_exam") as ExamType | null;
@@ -31,10 +32,19 @@ export default function LanguagePortalPage() {
     } catch {
       // ignore storage errors
     }
+
+    const resetPending = () => setPendingSlug(null);
+    window.addEventListener("pageshow", resetPending);
+    window.addEventListener("focus", resetPending);
+    document.addEventListener("visibilitychange", resetPending);
+    return () => {
+      window.removeEventListener("pageshow", resetPending);
+      window.removeEventListener("focus", resetPending);
+      document.removeEventListener("visibilitychange", resetPending);
+    };
   }, [router, visibleExams]);
 
   const handleLaunchExam = (exam: ExamDisplayConfig) => {
-    if (pendingSlug) return;
     setPendingSlug(exam.slug);
     setActiveLanguage(exam.language);
     setActiveExam(exam.examType);
@@ -42,7 +52,11 @@ export default function LanguagePortalPage() {
       localStorage.setItem("lang_active_exam", exam.examType);
       localStorage.setItem("activeExam", exam.key);
     } catch {}
-    router.push(exam.modeSelectHref);
+    router.push(exam.hubHref);
+    // Safety reset so router cache / BFCache never leaves buttons stuck on "در حال ورود..."
+    window.setTimeout(() => {
+      setPendingSlug(null);
+    }, 1500);
   };
 
   const getSavedExamConfig = (examType: ExamType) => {
@@ -67,7 +81,7 @@ export default function LanguagePortalPage() {
             آزمون هدف خود را انتخاب کنید
           </h1>
           <p className="text-xs sm:text-sm text-text-muted max-w-lg mx-auto leading-relaxed">
-            بین شبیه‌ساز رسمی، تمرین آزاد و آزمون‌های کامل ماک، مسیر متناسب با آزمون خود را شروع کنید.
+            بین شبیه‌ساز تسک، تمرین آزاد و آزمون‌های کامل ماک، مسیر متناسب با آزمون خود را شروع کنید.
           </p>
         </header>
 
@@ -95,45 +109,28 @@ export default function LanguagePortalPage() {
                 }`}
               >
                 <div className="space-y-4 min-w-0">
-                  {/* Top Row: Flags + Title + Badge */}
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="h-10 px-2.5 rounded-xl bg-surface border border-card-border flex items-center justify-center gap-1.5 shrink-0">
-                        {exam.flags.map((flag) => (
-                          <FlagIcon
-                            key={flag}
-                            country={flag}
-                            className="w-5 h-3.5 rounded-xs object-cover"
-                          />
-                        ))}
-                      </div>
-                      <div className="min-w-0">
-                        <h2
-                          dir="ltr"
-                          className="text-lg sm:text-xl font-black text-text-main font-en tracking-tight text-end truncate"
-                        >
-                          {exam.fullTitle}
-                        </h2>
-                        <p className="text-[11px] font-semibold text-text-muted truncate">
-                          {exam.subtitleFa}
-                        </p>
-                      </div>
+                  {/* Top Row: Flags + Title */}
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="h-10 px-2.5 rounded-xl bg-surface border border-card-border flex items-center justify-center gap-1.5 shrink-0">
+                      {exam.flags.map((flag) => (
+                        <FlagIcon
+                          key={flag}
+                          country={flag}
+                          className="w-5 h-3.5 rounded-xs object-cover"
+                        />
+                      ))}
                     </div>
-
-                    <span
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold border whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                        exam.isPrimary
-                          ? "bg-primary/10 text-primary border-primary/25"
-                          : "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
-                      }`}
-                    >
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          exam.isPrimary ? "bg-primary" : "bg-emerald-500"
-                        }`}
-                      />
-                      <span>{exam.badgeFa}</span>
-                    </span>
+                    <div className="min-w-0">
+                      <h2
+                        dir="ltr"
+                        className="text-lg sm:text-xl font-black text-text-main font-en tracking-tight text-end truncate"
+                      >
+                        {exam.fullTitle}
+                      </h2>
+                      <p className="text-[11px] font-semibold text-text-muted truncate">
+                        {exam.subtitleFa}
+                      </p>
+                    </div>
                   </div>
 
                   {/* Concise Summary */}
@@ -157,12 +154,11 @@ export default function LanguagePortalPage() {
                 {/* Primary CTA */}
                 <button
                   type="button"
-                  disabled={Boolean(pendingSlug)}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleLaunchExam(exam);
                   }}
-                  className="w-full h-12 px-4 rounded-xl bg-primary hover:opacity-95 disabled:opacity-75 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-between gap-2 group/btn shadow-xs"
+                  className="w-full h-12 px-4 rounded-xl bg-primary hover:opacity-95 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-between gap-2 group/btn shadow-xs"
                 >
                   <span>
                     {isPending ? (
@@ -189,7 +185,7 @@ export default function LanguagePortalPage() {
         {savedExamCfg && (
           <div className="pt-2 flex justify-center">
             <Link
-              href={savedExamCfg.modeSelectHref}
+              href={savedExamCfg.hubHref}
               data-exam={savedExamCfg.dataExam}
               className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-card border border-card-border hover:border-primary text-xs font-bold text-text-main shadow-2xs hover:shadow-sm transition-all group"
             >
