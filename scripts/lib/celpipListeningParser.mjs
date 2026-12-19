@@ -48,11 +48,30 @@ const LISTENING_TASK_META = {
   },
 };
 
-function cleanText(s) {
+const OFFICIAL_LISTENING_COUNTS = {
+  celpip_l1: 8,
+  celpip_l2: 5,
+  celpip_l3: 6,
+  celpip_l4: 5,
+  celpip_l5: 8,
+  celpip_l6: 6,
+};
+
+function preserveParagraphs(s) {
   return String(s || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|div|li|tr|h[1-6])>/gi, "\n\n")
     .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+function cleanText(s) {
+  return preserveParagraphs(s);
 }
 
 function stripSpeakerTag(s) {
@@ -183,7 +202,7 @@ function parsePart456Stems(promptText, expectedCount) {
     let stem = m[2]
       .replace(/\s*\[___\]\s*/g, " _____ ")
       .replace(/\s+The correct option is:\s*\d+\s*$/i, "")
-      .replace(/\s+/g, " ")
+      .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n")
       .trim();
     if (stem) parts.push(stem);
   }
@@ -387,7 +406,19 @@ export function buildListeningSetsFromCrawler(db) {
         status: "quarantined",
         curation_tier: "Needs Review",
         quality_score: typeof baseRow.validity_score === "number" && Number.isFinite(baseRow.validity_score) ? baseRow.validity_score : null,
-        audit_notes: "منتقل شده از crawler — نیازمند بررسی انسانی صوت، گزینه‌ها و پاسخنامه قبل از انتشار",
+        audit_notes: (() => {
+          const expected = OFFICIAL_LISTENING_COUNTS[meta.task_code] || null;
+          const issues = [];
+          if (expected !== null && mcqItems.length !== expected) {
+            issues.push(`تعداد سوالات (${mcqItems.length}) با استاندارد رسمی (${expected}) مطابقت ندارد`);
+          }
+          if (!primaryAudio && audioSegments.length === 0) {
+            issues.push("فایل صوتی یافت نشد");
+          }
+          return issues.length > 0
+            ? `قرنطینه (Listening): ${issues.join(" • ")}`
+            : "منتقل شده از crawler — تعداد سوالات و رسانه تایید شد؛ نیازمند بازبینی انسانی قبل از انتشار";
+        })(),
         prep_seconds: null,
         duration_seconds: meta.dur,
         min_words: null,
@@ -458,9 +489,24 @@ export function buildListeningSetsFromCrawler(db) {
         status: "quarantined",
         curation_tier: "Needs Review",
         quality_score: typeof r.validity_score === "number" && Number.isFinite(r.validity_score) ? r.validity_score : null,
-        audit_notes: isPart5
-          ? "منتقل شده از crawler — نیازمند بررسی ویدیو و سوالات Part 5 قبل از انتشار"
-          : "منتقل شده از crawler — نیازمند بررسی فایل صوتی و سوالات قبل از انتشار",
+        audit_notes: (() => {
+          const expected = OFFICIAL_LISTENING_COUNTS[meta.task_code] || null;
+          const issues = [];
+          if (expected !== null && mcqItems.length !== expected) {
+            issues.push(`تعداد سوالات (${mcqItems.length}) با استاندارد رسمی (${expected}) مطابقت ندارد`);
+          }
+          const hasMedia = isPart5
+            ? Boolean(r.video_source_url && r.video_source_url.trim())
+            : Boolean((r.passage_audio_source_url || r.audio_source_url || "").trim());
+          if (!hasMedia) {
+            issues.push(isPart5 ? "فایل ویدیویی Part 5 یافت نشد" : "فایل صوتی یافت نشد");
+          }
+          return issues.length > 0
+            ? `قرنطینه (Listening): ${issues.join(" • ")}`
+            : isPart5
+            ? "منتقل شده از crawler — ویدیو و تعداد سوالات Part 5 تایید شد؛ نیازمند بازبینی نهایی"
+            : "منتقل شده از crawler — صوت و تعداد سوالات تایید شد؛ نیازمند بازبینی نهایی";
+        })(),
         prep_seconds: null,
         duration_seconds: meta.dur,
         min_words: null,

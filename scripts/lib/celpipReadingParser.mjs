@@ -9,11 +9,28 @@ function safeJsonParse(raw) {
   }
 }
 
-function cleanText(s) {
+const OFFICIAL_READING_COUNTS = {
+  celpip_r1: 11, // 6 comprehension + 5 inline reply blanks
+  celpip_r2: 8,
+  celpip_r3: 9,
+  celpip_r4: 10,
+};
+
+function preserveParagraphs(s) {
   return String(s || "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|div|li|tr|h[1-6])>/gi, "\n\n")
     .replace(/<[^>]+>/g, " ")
-    .replace(/\s+/g, " ")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
+}
+
+function cleanText(s) {
+  return preserveParagraphs(s);
 }
 
 function escapeRegExp(str) {
@@ -127,7 +144,7 @@ function buildClozeFromEmailChunk(chunkText, optsArr, validQuestionNumbers) {
 
   return work
     .replace(/\bShow Answer\b|\bThe correct option is:\s*\d*/gi, "")
-    .replace(/\s+/g, " ")
+    .split("\n").map((l) => l.replace(/[ \t]+/g, " ").trim()).join("\n").replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
@@ -176,7 +193,7 @@ export function parseReadingPartRow(row, options = {}) {
       const ansM = body.match(/The correct option is:\s*([A-E])\b/i);
       const stem = body
         .replace(/The correct option is:[\s\S]*$/i, "")
-        .replace(/\s+/g, " ")
+        .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n")
         .trim();
       const letterIdx = ansM ? ["A", "B", "C", "D", "E"].indexOf(ansM[1].toUpperCase()) : -1;
       byNum.set(qNum, {
@@ -250,7 +267,7 @@ export function parseReadingPartRow(row, options = {}) {
           .replace(/Here is a response to the message[\s\S]*?(?=[A-Z]|$)/i, "")
           .replace(/The following is a comment[\s\S]*?(?=[A-Z]|$)/i, "")
           .replace(/Using the drop-down menu[\s\S]*?\.$/i, "")
-          .replace(/\s+/g, " ")
+          .replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n")
           .trim();
 
         if (block.length >= 4 && !/^\.{2,}$/.test(block)) {
@@ -273,7 +290,7 @@ export function parseReadingPartRow(row, options = {}) {
 
   const finalItems = keepUngraded
     ? rawItems
-    : rawItems.filter((it) => it.correct_index !== null && it.options.length > 0);
+    : rawItems;
   if (finalItems.length < 3) return null;
 
   const validQNums = new Set(finalItems.map((it) => it.number));
@@ -367,13 +384,45 @@ export function buildReadingSetsFromCrawler(db) {
     const diffLower = String(row.difficulty || "").toLowerCase();
     const difficulty = diffLower === "easy" ? "Easy" : diffLower === "hard" ? "Hard" : "Medium";
 
-    const mcqItems = parsed.items.map((it) => ({
-      id: it.id,
-      prompt: it.prompt,
-      options: it.options,
-      correct_answer: String(it.correct_index + 1),
-      explanation_fa: `پاسخ صحیح گزینه ${String.fromCharCode(65 + it.correct_index)} بر اساس شواهد مستقیم متن است.`,
-    }));
+    const officialExpectedCount = OFFICIAL_READING_COUNTS[meta.task_code] || null;
+    const missingKeyItems = parsed.items.filter(
+      (it) =>
+        typeof it.correct_index !== "number" ||
+        !Number.isInteger(it.correct_index) ||
+        it.correct_index < 0 ||
+        !Array.isArray(it.options) ||
+        it.options.length === 0
+    );
+    const hasCountMismatch =
+      officialExpectedCount !== null && parsed.items.length !== officialExpectedCount;
+    const auditIssues = [];
+    if (hasCountMismatch) {
+      auditIssues.push(`تعداد سوالات (${parsed.items.length}) با استاندارد رسمی (${officialExpectedCount}) مطابقت ندارد`);
+    }
+    if (missingKeyItems.length > 0) {
+      auditIssues.push(`${missingKeyItems.length} سوال فاقد کلید پاسخ یا گزینه معتبر است`);
+    }
+
+    const mcqItems = parsed.items.map((it) => {
+      const hasValidKey =
+        typeof it.correct_index === "number" &&
+        Number.isInteger(it.correct_index) &&
+        it.correct_index >= 0;
+      return {
+        id: it.id,
+        prompt: it.prompt,
+        options: Array.isArray(it.options) ? it.options : [],
+        correct_answer: hasValidKey ? String(it.correct_index + 1) : "",
+        explanation_fa: hasValidKey
+          ? `پاسخ صحیح گزینه ${String.fromCharCode(65 + it.correct_index)} بر اساس شواهد مستقیم متن است.`
+          : "کلید پاسخ این سوال در منبع ناقص بوده و نیازمند بررسی دستی است.",
+      };
+    });
+
+    const readingAuditNote =
+      auditIssues.length > 0
+        ? `قرنطینه (Reading): ${auditIssues.join(" • ")}`
+        : "منتقل شده از crawler — ساختار پاراگراف و تعداد سوالات رسمی تایید شد؛ نیازمند بازبینی نهایی قبل از انتشار";
 
     records.push({
       id: canonicalId,
@@ -388,7 +437,7 @@ export function buildReadingSetsFromCrawler(db) {
       status: "quarantined",
       curation_tier: "Needs Review",
       quality_score: typeof row.validity_score === "number" && Number.isFinite(row.validity_score) ? row.validity_score : null,
-      audit_notes: "منتقل شده از crawler — نیازمند بررسی متن، تصویر و کلید پاسخ Reading قبل از انتشار",
+      audit_notes: readingAuditNote,
       prep_seconds: null,
       duration_seconds: meta.dur,
       min_words: null,
