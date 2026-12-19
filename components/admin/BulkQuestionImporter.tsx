@@ -25,6 +25,7 @@ import {
   type ExamQuestion,
 } from "@/lib/questionsRepo";
 import type { ParsedQuestionItem } from "@/app/api/admin/parse-bulk-questions/route";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export interface BulkQuestionImporterProps {
   isOpen: boolean;
@@ -66,9 +67,15 @@ export default function BulkQuestionImporter({
     const timeoutId = setTimeout(() => controller.abort(), 25000);
 
     try {
+      const supabase = getSupabaseClient();
+      const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+
       const res = await fetch("/api/admin/parse-bulk-questions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
         signal: controller.signal,
         body: JSON.stringify({
           rawText,

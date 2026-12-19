@@ -36,6 +36,7 @@ import {
 } from "@/lib/questionsRepo";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ExamTaskBar from "@/components/practice/ExamTaskBar";
+import { getSupabaseClient } from "@/lib/supabase";
 
 /**
  * فشرده‌سازی تصویر در سمت مرورگر (Canvas WebP/JPEG) تا حجم زیر 120KB بماند و بدون خطا در دیتابیس/کش ذخیره شود
@@ -454,9 +455,15 @@ function ImporterStudioInner() {
         setImageUrl(compressed);
       }
 
+      const supabase = getSupabaseClient();
+      const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+
       const res = await fetch("/api/parse-question", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
         body: JSON.stringify({
           rawText: rawText.trim(),
           imageBase64: imagePreview,

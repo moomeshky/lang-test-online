@@ -27,6 +27,7 @@ import {
   type Difficulty,
   type ExamQuestion,
 } from "@/lib/questionsRepo";
+import { getSupabaseClient } from "@/lib/supabase";
 
 export interface AIQuestionGeneratorModalProps {
   isOpen: boolean;
@@ -100,9 +101,15 @@ export default function AIQuestionGeneratorModal({
     const timeoutId = setTimeout(() => controller.abort(), 25000);
 
     try {
+      const supabase = getSupabaseClient();
+      const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+
       const res = await fetch("/api/admin/generate-question", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
         signal: controller.signal,
         body: JSON.stringify({
           exam,
