@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
 import { getModelRoutingConfig } from "@/lib/modelRouter";
 import {
   enrichPteQuestionItem,
@@ -736,7 +737,63 @@ function buildFallbackQuestion(
   }
 }
 
+
+async function requireAdmin(req: NextRequest | Request) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !serviceRoleKey) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "پیکربندی کلید سرور Supabase (SUPABASE_SERVICE_ROLE_KEY) یافت نشد." },
+        { status: 500 }
+      ),
+    };
+  }
+
+  const authHeader = req.headers.get("authorization") || "";
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const token = match?.[1]?.trim();
+
+  if (!token) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "احراز هویت الزامی است." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "توکن نامعتبر یا منقضی شده است." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  if (data.user.app_metadata?.role !== "admin") {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "شما دسترسی مدیر برای این عملیات را ندارید." },
+        { status: 403 }
+      ),
+    };
+  }
+
+  return { supabase, user: data.user };
+}
+
 export async function POST(req: Request) {
+  const auth = await requireAdmin(req);
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const body = (await req.json()) as {
       moduleSlug?: PteModuleSlug;
@@ -749,6 +806,39 @@ export async function POST(req: Request) {
     const existingTitles = body.existingTitles || [];
 
     const apiKey = process.env.OPENROUTER_API_KEY;
+    const geminiKey = process.env.GEMINI_API_KEY;
+    const schemaInstruction = buildModuleSchemaPrompt(moduleSlug);
+
+    if (!apiKey && geminiKey) {
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`;
+      const sysText =
+        "You are an official Pearson PTE Core Test Item Writer. Generate fresh, authentic Canadian workplace, civic, or academic practice items with rich Persian (Farsi) explanations. Return strictly valid JSON.";
+      const usrText = `${schemaInstruction}\n\nAvoid duplicating these existing titles: ${existingTitles.join(", ")}`;
+      const gRes = await fetch(geminiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `${sysText}\n\n${usrText}` }] }],
+          generationConfig: {
+            temperature: 0.4,
+            responseMimeType: "application/json",
+          },
+        }),
+      });
+      if (gRes.ok) {
+        const gJson = await gRes.json();
+        const gText = gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (gText) {
+          const parsed = JSON.parse(gText);
+          const item = enrichPteQuestionItem(
+            parsed,
+            existingTitles.length + 10
+          );
+          return NextResponse.json({ item, source: "gemini" });
+        }
+      }
+    }
+
     if (!apiKey) {
       const fallback = enrichPteQuestionItem(
         buildFallbackQuestion(moduleSlug, skill),
@@ -756,8 +846,6 @@ export async function POST(req: Request) {
       );
       return NextResponse.json({ item: fallback, source: "fallback" });
     }
-
-    const schemaInstruction = buildModuleSchemaPrompt(moduleSlug);
 
     const modelConfig = getModelRoutingConfig("lightweight");
 
@@ -831,4 +919,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ item: fallback, source: "fallback" });
   }
 }
-

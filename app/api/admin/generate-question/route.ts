@@ -1,3 +1,4 @@
+import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import {
   canonicalExamKey,
@@ -169,7 +170,63 @@ function generateTemplateFallback(payload: GenerateQuestionPayload): ExamQuestio
   };
 }
 
+
+async function requireAdmin(req: NextRequest | Request) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !serviceRoleKey) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "پیکربندی کلید سرور Supabase (SUPABASE_SERVICE_ROLE_KEY) یافت نشد." },
+        { status: 500 }
+      ),
+    };
+  }
+
+  const authHeader = req.headers.get("authorization") || "";
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const token = match?.[1]?.trim();
+
+  if (!token) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "احراز هویت الزامی است." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data?.user) {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "توکن نامعتبر یا منقضی شده است." },
+        { status: 401 }
+      ),
+    };
+  }
+
+  if (data.user.app_metadata?.role !== "admin") {
+    return {
+      errorResponse: NextResponse.json(
+        { success: false, error: "شما دسترسی مدیر برای این عملیات را ندارید." },
+        { status: 403 }
+      ),
+    };
+  }
+
+  return { supabase, user: data.user };
+}
+
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (auth.errorResponse) return auth.errorResponse;
+
   try {
     const payload: GenerateQuestionPayload = await req.json();
     const {
@@ -249,7 +306,7 @@ Rules:
     const isDirectGemini = !process.env.OPENROUTER_API_KEY && !!process.env.GEMINI_API_KEY;
 
     if (isDirectGemini) {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${process.env.GEMINI_API_KEY}`;
       const res = await fetch(geminiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -336,4 +393,3 @@ Rules:
     );
   }
 }
-
