@@ -829,6 +829,28 @@
             "top chamber."
           ],
           "correct_index": 2
+        },
+        {
+          "id": "r2-q7",
+          "prompt": "What is for sale at the camps?",
+          "options": [
+            "food and drinks",
+            "hockey equipment and jerseys",
+            "private locker rentals",
+            "advance first aid kits"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q8",
+          "prompt": "What does David Steeles most likely believe?",
+          "options": [
+            "The camp fees are far too expensive even with a discount.",
+            "A coach's career background is a worthwhile consideration.",
+            "All coaches should focus on teaching the exact same skill.",
+            "The arena renovation made the camp harder to reach."
+          ],
+          "correct_index": 1
         }
       ],
       "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",

@@ -61,6 +61,8 @@ export default function QuestionNavigatorBar({
     }
   }, [currentIndex]);
 
+  if (position === "bottom") return null;
+
   const canPrev = currentIndex > 0;
   const canNext = currentIndex < totalCount - 1;
 
@@ -72,13 +74,7 @@ export default function QuestionNavigatorBar({
     if (canNext) onSelectIndex(currentIndex + 1);
   };
 
-  const diffLabel = difficulty
-    ? difficulty.toLowerCase() === "hard"
-      ? "سخت (Hard)"
-      : difficulty.toLowerCase() === "easy"
-        ? "آسان (Easy)"
-        : "متوسط (Medium)"
-    : null;
+  const diffLabel: string | null = null;
 
   const diffColor = difficulty
     ? difficulty.toLowerCase() === "hard"

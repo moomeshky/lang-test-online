@@ -1,4 +1,5 @@
-﻿import fs from "node:fs";
+﻿
+import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 
@@ -43,6 +44,18 @@ const findBlanks = (t) => {
   }
   return s;
 };
+
+const topicFromText = (t = "") =>
+  (
+    String(t || "").match(/(?:^|\n)\s*Subject:\s*(.+)/i)?.[1] ||
+    String(t || "")
+      .replace(/^(?:Read the following[\s\S]*?\.\s*|Dear\s+[^,\n]+[,\n]|Hi\s+[^,\n]+[,\n]|Hello\s+[^,\n]+[,\n]|[A-E]\.\s+)/gi, "")
+      .split(/(?<=[.!?])\s+/)[0] ||
+    ""
+  )
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 65);
 
 async function main() {
   const files = fs.readdirSync(MOCKS_DIR).filter((f) => /^set-\d{2}-[ab]\.json$/i.test(f)).sort();
@@ -96,7 +109,7 @@ async function main() {
         task_code: meta.code,
         task_title: meta.title,
         question_number: `#R${pNum}-M${setNum}${variant.toUpperCase()}`,
-        title: `${mock.title || `Mock ${setNum}${variant.toUpperCase()}`} — ${part.title || meta.title}`,
+        title: topicFromText(passage) || topicFromText(cloze) || `${mock.title || `Mock ${setNum}${variant.toUpperCase()}`} — ${part.title || meta.title}`,
         difficulty: "Medium",
         is_prediction: false,
         status,
