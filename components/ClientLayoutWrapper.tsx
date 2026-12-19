@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { usePlatform, type ExamSlug } from "@/components/PlatformContext";
 
@@ -13,35 +13,24 @@ function extractSlugFromPath(pathname: string): ExamSlug | null {
   return null;
 }
 
-function RouteListener({
-  onSlugChange,
-}: {
-  onSlugChange: (slug: ExamSlug | null) => void;
-}) {
-  const pathname = usePathname() || "";
-
-  useEffect(() => {
-    const slug = extractSlugFromPath(pathname);
-    onSlugChange(slug);
-  }, [pathname, onSlugChange]);
-
-  return null;
-}
-
 export default function ClientLayoutWrapper({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const { currentExamSlug } = usePlatform();
-  const [routeSlug, setRouteSlug] = useState<ExamSlug | null>(() => {
-    if (typeof window !== "undefined") {
-      return extractSlugFromPath(window.location.pathname);
-    }
-    return null;
-  });
+  const pathname = usePathname() || "";
+  const [mounted, setMounted] = useState(false);
 
-  const effectiveSlug = routeSlug || currentExamSlug;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Derive exam slug deterministically from usePathname() so SSR and client match identically.
+  // Only fall back to PlatformContext's client-persisted slug after mount to prevent hydration mismatch.
+  const routeSlug = extractSlugFromPath(pathname);
+  const effectiveSlug: ExamSlug =
+    routeSlug ?? (mounted ? currentExamSlug : "pte-core");
 
   // همگام‌سازی سراسری data-exam روی تگ html و body برای دسترسی TopNav و تمام پورتال‌ها
   useEffect(() => {
@@ -56,9 +45,6 @@ export default function ClientLayoutWrapper({
       data-exam={effectiveSlug}
       className="flex-1 flex flex-col w-full min-h-[calc(100vh-4rem)] bg-background text-foreground transition-colors duration-200"
     >
-      <Suspense fallback={null}>
-        <RouteListener onSlugChange={setRouteSlug} />
-      </Suspense>
       <main
         data-exam={effectiveSlug}
         className="flex-1 flex flex-col w-full overflow-x-hidden"

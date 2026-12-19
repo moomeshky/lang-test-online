@@ -28,18 +28,39 @@ export default function ExamModeSwitcher({
     activeExam,
   } = usePlatform();
 ​
-  const resolvedExamKey: "celpip" | "pte-core" | "tcf-canada" | "tef-canada" =
-    examKey ||
-    (activeExam === "PTE Core"
-      ? "pte-core"
-      : activeExam === "TCF"
-      ? "tcf-canada"
-      : activeExam === "TEF"
-      ? "tef-canada"
-      : "celpip");
-​
   const pathname = usePathname() || "";
   const router = useRouter();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const lowerPath = pathname.toLowerCase();
+  const pathExamKey: "celpip" | "pte-core" | "tcf-canada" | "tef-canada" | null =
+    lowerPath.includes("/celpip")
+      ? "celpip"
+      : lowerPath.includes("/pte-core") || lowerPath.includes("/pte")
+      ? "pte-core"
+      : lowerPath.includes("/tcf-canada") || lowerPath.includes("/tcf")
+      ? "tcf-canada"
+      : lowerPath.includes("/tef-canada") || lowerPath.includes("/tef")
+      ? "tef-canada"
+      : null;
+
+  // Prefer explicit prop or SSR-safe usePathname() so server and initial client render match.
+  const resolvedExamKey: "celpip" | "pte-core" | "tcf-canada" | "tef-canada" =
+    examKey ||
+    pathExamKey ||
+    (mounted
+      ? activeExam === "PTE Core"
+        ? "pte-core"
+        : activeExam === "TCF"
+        ? "tcf-canada"
+        : activeExam === "TEF"
+        ? "tef-canada"
+        : "celpip"
+      : "pte-core");
   const isWritingPage = pathname.includes("/writing");
   const isReadingPage = pathname.includes("/reading");
   const isMocksPage = pathname.startsWith("/practice/celpip/mocks");

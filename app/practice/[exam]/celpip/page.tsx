@@ -2,7 +2,7 @@
 ​
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Mic, PenTool, BookOpen, Headphones, ChevronRight } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
@@ -311,6 +311,8 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
 ​
 function CelpipDashboardContent() {
     const searchParams = useSearchParams();
+    const router = useRouter();
+    const pathname = usePathname() || "";
     const { practiceMode, examMode, setPracticeMode, setExamMode, setActiveExam } = usePlatform();
     const isSimulation = practiceMode === "simulator" || examMode === "simulation";
     const platformMode: "practice" | "simulator" = isSimulation ? "simulator" : "practice";

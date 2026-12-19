@@ -94,6 +94,7 @@ export default function TopNav() {
   const [guestPendingCount, setGuestPendingCount] = useState(0);
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
   const [skillDropdownOpen, setSkillDropdownOpen] = useState(false);
+  const [querySkill, setQuerySkill] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdminUser, setIsAdminUser] = useState(false);
   const [currentUser, setCurrentUser] = useState<{
@@ -270,6 +271,10 @@ export default function TopNav() {
     setExamDropdownOpen(false);
     setSkillDropdownOpen(false);
     setUserDropdownOpen(false);
+    if (typeof window !== "undefined") {
+      const sp = new URLSearchParams(window.location.search);
+      setQuerySkill(sp.get("skill"));
+    }
   }, [pathname]);
 ​
   if (!mounted) {
@@ -312,6 +317,7 @@ export default function TopNav() {
 ​
   const activeSkillKey = SKILL_KEYS.find(
     (s) =>
+      querySkill === s ||
       pathname.startsWith(`${examHubBase}/${s}`) ||
       pathname.startsWith(`/practice/${examKey}/${s}`) ||
       pathname.startsWith(`/${s}`)
@@ -326,7 +332,7 @@ export default function TopNav() {
       dir="rtl"
       data-exam={activeBrand.dataExam}
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
-      className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200"
+      className="sticky top-0 z-[60] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-1.5 sm:gap-3 min-w-0">
         {/* ۱. راست: لوگو + منوی کشویی آزمون */}
@@ -511,7 +517,7 @@ export default function TopNav() {
 
               {skillDropdownOpen && (
                 <div
-                  className="absolute start-0 mt-2 w-56 rounded-2xl bg-card border border-card-border shadow-xl p-1.5 space-y-1 z-50"
+                  className="absolute start-0 mt-2 w-56 rounded-2xl bg-card border border-card-border shadow-xl p-1.5 space-y-1 z-[70]"
                   role="menu"
                 >
                   <div className="px-2.5 pt-1 pb-1.5 border-b border-card-border flex items-center justify-between text-[11px] text-text-muted">
@@ -527,15 +533,23 @@ export default function TopNav() {
                   </div>
 
                   {SKILL_KEYS.map((s) => {
-                    const href = `${examHubBase}/${s}`;
+                    const modeSuffix =
+                      practiceMode === "simulator" || practiceMode === "practice"
+                        ? `&mode=${practiceMode}`
+                        : "";
+                    const href = `${examHubBase}?skill=${s}${modeSuffix}`;
                     const active = activeSkillKey === s;
                     const meta = getSkillMeta(s, examKey);
                     return (
-                      <Link
+                      <button
                         key={s}
-                        href={href}
+                        type="button"
                         role="menuitem"
-                        onClick={() => setSkillDropdownOpen(false)}
+                        onClick={() => {
+                          setQuerySkill(s);
+                          setSkillDropdownOpen(false);
+                          router.push(href);
+                        }}
                         className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
                           active
                             ? "bg-primary text-white font-bold shadow-2xs"
@@ -557,7 +571,7 @@ export default function TopNav() {
                         >
                           {meta.subFa}
                         </span>
-                      </Link>
+                      </button>
                     );
                   })}
 
@@ -834,16 +848,25 @@ export default function TopNav() {
 ​
           <div className="grid grid-cols-2 gap-2">
             {SKILL_KEYS.map((s) => {
-              const href = `${examHubBase}/${s}`;
+              const modeSuffix =
+                practiceMode === "simulator" || practiceMode === "practice"
+                  ? `&mode=${practiceMode}`
+                  : "";
+              const href = `${examHubBase}?skill=${s}${modeSuffix}`;
               const active =
+                querySkill === s ||
                 pathname.startsWith(`${examHubBase}/${s}`) ||
                 pathname.startsWith(`/practice/${examKey}/${s}`);
               const meta = getSkillMeta(s, examKey);
-​
+
               return (
                 <Link
                   key={s}
                   href={href}
+                  onClick={() => {
+                    setQuerySkill(s);
+                    setMobileMenuOpen(false);
+                  }}
                   className={`p-2.5 rounded-xl transition text-start flex flex-col gap-0.5 border ${
                     active
                       ? "bg-primary text-white border-primary"
