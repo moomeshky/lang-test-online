@@ -15,6 +15,9 @@ import {
   AlertCircle,
   Search,
   RotateCcw,
+  Upload,
+  Send,
+  Loader2,
 } from "lucide-react";
 import {
   EXAM_KEYS,
@@ -699,6 +702,49 @@ function ImporterStudioInner() {
       resetFormForNew();
     }
     setDeletingId(null);
+  };
+
+
+  const [tgChannel, setTgChannel] = useState("");
+  const [tgExamType, setTgExamType] = useState<"celpip" | "pte_core">("celpip");
+  const [tgPages, setTgPages] = useState(2);
+  const [tgBusy, setTgBusy] = useState(false);
+  const [tgResult, setTgResult] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const tgHeaders = async () => {
+    const supabase = getSupabaseClient();
+    const token = (await supabase?.auth.getSession())?.data.session?.access_token;
+    if (!token) throw new Error("???? ????? ???? ???.");
+    return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+  };
+
+  const handleTgJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    setTgBusy(true); setTgResult(null);
+    try {
+      const parsed = JSON.parse(await file.text());
+      const items = Array.isArray(parsed) ? parsed : parsed?.items;
+      if (!Array.isArray(items)) throw new Error("???? ???? ????? JSON ????.");
+      const res = await fetch("/api/admin/import-telegram-predictions", { method: "POST", headers: await tgHeaders(), body: JSON.stringify({ items }) });
+      const json = await res.json();
+      if (!res.ok || !json?.success) throw new Error(json?.error || "??? ?? ?????");
+      setTgResult({ ok: true, text: json.message || `Added/Updated ${json.count} drafts as quarantined` });
+    } catch (err) { setTgResult({ ok: false, text: err instanceof Error ? err.message : "Error" }); }
+    finally { setTgBusy(false); }
+  };
+
+  const handleTgScan = async () => {
+    if (!tgChannel.trim()) return setTgResult({ ok: false, text: "???? ?? ??? ????? ?? ???? ????." });
+    setTgBusy(true); setTgResult(null);
+    try {
+      const res = await fetch("/api/admin/import-telegram-predictions", { method: "POST", headers: await tgHeaders(), body: JSON.stringify({ channel: tgChannel.trim(), exam_type: tgExamType, pages: tgPages }) });
+      const json = await res.json();
+      if (!res.ok || !json?.success) throw new Error(json?.error || "??? ?? ????");
+      setTgResult({ ok: true, text: json.message || `Added/Updated ${json.count} drafts as quarantined` });
+    } catch (err) { setTgResult({ ok: false, text: err instanceof Error ? err.message : "Error" }); }
+    finally { setTgBusy(false); }
   };
 
   return (

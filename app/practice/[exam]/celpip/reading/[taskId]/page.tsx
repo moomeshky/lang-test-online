@@ -717,22 +717,7 @@ function CelpipReadingContent() {
                 </div>
                 </div>
             </ParagonExamFrame>
-
-            {questions.length > 1 && (
-                <QuestionNavigatorBar
-                    currentIndex={currentIndex}
-                    totalCount={questions.length}
-                    onSelectIndex={handleSelectIndex}
-                    onBackToList={handleBackToList}
-                    backToListHref={`/practice/celpip/reading/${taskNum}?mode=${modeParamValue}`}
-                    exam="celpip"
-                    difficulty={currentQ?.difficulty}
-                    questionNumber={currentQ?.question_number}
-                    title={currentQ?.title}
-                    position="bottom"
-                />
-            )}
-
+            
             {/* Image Lightbox Modal */}
             {zoomImageUrl && (
                 <div
