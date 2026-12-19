@@ -1122,7 +1122,7 @@ Guidelines:
     };
 
     let cleanedCorrections: InLineCorrection[] = rawWritingErrors
-      .filter((c) => isPhraseInStudentText(c.original_phrase))
+      .filter((c: InLineCorrection) => isPhraseInStudentText(c.original))
       .filter(
       (c: InLineCorrection) => {
         if (!c || !c.original || !c.corrected) return false;

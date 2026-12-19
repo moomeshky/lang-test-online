@@ -1737,7 +1737,7 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
                 ? e.category
                 : "grammar",
           }))
-          .filter((e) => !normalizedTranscript || isPhraseInTranscript(e.phrase))
+          .filter((e: SpeechErrorItem) => !normalizedTranscript || isPhraseInTranscript(e.phrase))
       : [];
 
     report.substitutions.forEach((sub) => {
