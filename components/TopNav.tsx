@@ -199,7 +199,6 @@ export default function TopNav() {
         !dropdownRef.current.contains(event.target as Node)
       ) {
         setExamDropdownOpen(false);
-        setSkillDropdownOpen(false);
       }
       if (
         skillDropdownRef.current &&
@@ -211,6 +210,7 @@ export default function TopNav() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setExamDropdownOpen(false);
+        setSkillDropdownOpen(false);
         setUserDropdownOpen(false);
         setMobileMenuOpen(false);
       }
