@@ -337,8 +337,18 @@ function buildCanonicalRecord(row, evalResult) {
   const difficulty =
     diffLower === "easy" ? "Easy" : diffLower === "hard" ? "Hard" : "Medium";
 
+  const rawValidity = String(row.validity || "").toLowerCase().trim();
+  const numericScore =
+    typeof row.validity_score === "number" && Number.isFinite(row.validity_score)
+      ? row.validity_score
+      : null;
+  const isVerified =
+    rawValidity === "official_verified" || rawValidity === "verified";
+  const isPassingScore = numericScore !== null && numericScore >= 75;
   const isOfficial =
-    Boolean(row.appeared_in_official_exam) || row.validity === "official_verified";
+    Boolean(row.appeared_in_official_exam) || rawValidity === "official_verified";
+  const status = isVerified && isPassingScore ? "published" : "quarantined";
+  const scoreText = numericScore !== null ? String(numericScore) : "نامشخص";
 
   return {
     id: canonicalId,
@@ -350,10 +360,13 @@ function buildCanonicalRecord(row, evalResult) {
     title: evalResult.w1Meta?.title || GENERATED_TITLES[canonicalId] || row.title,
     difficulty,
     is_prediction: false,
-    status: "published",
-    curation_tier: isOfficial ? "Official Replica" : "Standard",
-    quality_score: typeof row.validity_score === "number" ? row.validity_score : 90,
-    audit_notes: "✅ تایید استاندارد و انتقال خودکار از مخزن pteCrawler (بدون تغییر متن)",
+    status,
+    curation_tier: isOfficial && isPassingScore ? "Official Replica" : "Standard",
+    quality_score: numericScore,
+    audit_notes:
+      status === "published"
+        ? `تایید شده از مخزن pteCrawler (وضعیت: ${rawValidity} • امتیاز: ${scoreText})`
+        : `نیازمند بررسی قبل از انتشار (وضعیت: ${rawValidity || "نامشخص"} • امتیاز: ${scoreText})`,
     content,
     prep_seconds: meta.prep,
     duration_seconds: meta.dur,

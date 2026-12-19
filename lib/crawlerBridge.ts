@@ -48,6 +48,13 @@ export interface CrawlerQuestionRow {
   source_name: string;
   source_url: string | null;
   tags_json: string | null;
+  // Optional newer crawler columns (safely absent on older SQLite schemas)
+  instruction_text?: string | null;
+  passage_text?: string | null;
+  prompt_html?: string | null;
+  format_meta_json?: string | null;
+  passage_audio_path?: string | null;
+  video_path?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -482,27 +489,66 @@ export function mapCrawlerRowToExamQuestion(
   };
 
   const isPte = mapped.exam_type === "pte";
+  const rawValidity = String(row.validity || "").toLowerCase().trim();
+  const numericScore =
+    typeof row.validity_score === "number" && Number.isFinite(row.validity_score)
+      ? row.validity_score
+      : null;
+  const isExplicitlyVerified =
+    rawValidity === "official_verified" || rawValidity === "verified";
+  const isHighEnoughScore = numericScore !== null && numericScore >= 75;
   const isOfficial =
-    Boolean(row.appeared_in_official_exam) || row.validity === "official_verified";
-  const curationTier: CurationTier = isOfficial
-    ? "Official Replica"
-    : row.exam_probability === "high"
-    ? "Predicted"
-    : "Standard";
+    Boolean(row.appeared_in_official_exam) || rawValidity === "official_verified";
+
+  const curationTier: CurationTier =
+    isOfficial && isHighEnoughScore
+      ? "Official Replica"
+      : row.exam_probability === "high"
+      ? "Predicted"
+      : "Standard";
 
   const isPrediction = isPte
     ? Boolean(
         row.exam_probability === "high" ||
           row.frequency_tier === "high" ||
-          isOfficial
+          (isOfficial && isHighEnoughScore)
       )
     : false;
 
-  const status: QuestionStatus = overrides?.status || "published";
+  // Only publish automatically when validity is explicitly verified AND score >= 75
+  const autoStatus: QuestionStatus =
+    isExplicitlyVerified && isHighEnoughScore ? "published" : "quarantined";
+  const status: QuestionStatus = overrides?.status || autoStatus;
+
+  const scoreLabel = numericScore !== null ? String(numericScore) : "نامشخص";
   const auditNotes =
     status === "quarantined"
-      ? `🔍 منتقل شده از pteCrawler به قرنطینه (${row.source_name || "Crawler"})`
-      : `✅ تایید و وارد شده از مخزن pteCrawler (${row.source_name || "Crawler"} • امتیاز اعتبار ${row.validity_score || 80})`;
+      ? `نیازمند بررسی (${row.source_name || "Crawler"} • وضعیت: ${rawValidity || "نامشخص"} • امتیاز: ${scoreLabel})`
+      : `تایید شده از مخزن pteCrawler (${row.source_name || "Crawler"} • وضعیت: ${rawValidity} • امتیاز: ${scoreLabel})`;
+
+  // Safely pass through newer SQLite columns when present
+  const contentAny = content as Record<string, unknown>;
+  if (typeof row.instruction_text === "string" && row.instruction_text.trim()) {
+    contentAny.instruction_text = row.instruction_text.trim();
+  }
+  if (typeof row.passage_text === "string" && row.passage_text.trim()) {
+    contentAny.passage_text = contentAny.passage_text || row.passage_text.trim();
+  }
+  if (typeof row.prompt_html === "string" && row.prompt_html.trim()) {
+    contentAny.prompt_html = row.prompt_html.trim();
+  }
+  if (typeof row.format_meta_json === "string" && row.format_meta_json.trim()) {
+    const parsedFormatMeta = safeJsonParse<Record<string, unknown>>(row.format_meta_json);
+    if (parsedFormatMeta) {
+      contentAny.format_meta = parsedFormatMeta;
+    }
+  }
+  if (typeof row.passage_audio_path === "string" && row.passage_audio_path.trim()) {
+    contentAny.passage_audio_path = row.passage_audio_path.trim();
+  }
+  if (typeof row.video_path === "string" && row.video_path.trim()) {
+    contentAny.video_path = row.video_path.trim();
+  }
 
   return {
     id: canonicalId,
@@ -516,7 +562,7 @@ export function mapCrawlerRowToExamQuestion(
     is_prediction: isPrediction,
     status,
     curation_tier: curationTier,
-    quality_score: typeof row.validity_score === "number" ? row.validity_score : 80,
+    quality_score: numericScore ?? 0,
     audit_notes: auditNotes,
     content,
     prep_seconds: taskDef?.prep,
@@ -579,8 +625,8 @@ function toCrawlerQueueDTO(row: CrawlerQuestionRow): CrawlerQueueItemDTO {
     sample_answer: sampleAnswer,
     prep_time_seconds: taskDef?.prep,
     response_time_seconds: taskDef?.duration,
-    validity: row.validity || "high_standard",
-    validity_score: row.validity_score ?? 80,
+    validity: row.validity || "needs_review",
+    validity_score: typeof row.validity_score === "number" ? row.validity_score : 0,
     appeared_in_official_exam: Boolean(row.appeared_in_official_exam),
     difficulty: normalizeDifficulty(row.difficulty),
     source_name: row.source_name || "Unknown",
