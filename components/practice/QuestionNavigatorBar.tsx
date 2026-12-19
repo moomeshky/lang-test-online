@@ -61,7 +61,7 @@ export default function QuestionNavigatorBar({
     }
   }, [currentIndex]);
 
-  if (position === "bottom") return null;
+  if ((position as string) === "bottom") return null;
 
   const canPrev = currentIndex > 0;
   const canNext = currentIndex < totalCount - 1;
