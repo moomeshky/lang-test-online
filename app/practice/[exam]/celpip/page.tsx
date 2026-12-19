@@ -2,7 +2,7 @@
 ​
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Mic, PenTool, BookOpen, Headphones, ChevronRight } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
@@ -311,8 +311,6 @@ const CELPIP_SKILLS: CelpipSkillSection[] = [
 ​
 function CelpipDashboardContent() {
     const searchParams = useSearchParams();
-    const router = useRouter();
-    const pathname = usePathname();
     const { practiceMode, examMode, setPracticeMode, setExamMode, setActiveExam } = usePlatform();
     const isSimulation = practiceMode === "simulator" || examMode === "simulation";
     const platformMode: "practice" | "simulator" = isSimulation ? "simulator" : "practice";
@@ -381,37 +379,34 @@ function CelpipDashboardContent() {
             {/* Personalized Study Planner Widget */}
             <StudyPaceWidget overrideExam="celpip" />
 ​
-            {/* 1. Sleek Segmented Tab Bar for the 4 Skills */}
-            <div className="bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 grid grid-cols-2 sm:grid-cols-4 gap-1.5 select-none">
-                {CELPIP_SKILLS.map((skill) => {
-                    const Icon = skill.icon;
-                    const isActive = activeSkill === skill.id;
-​
-                    return (
-                        <button
-                            key={skill.id}
-                            type="button"
-                            onClick={() => handleSkillChange(skill.id)}
-                            className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-3 px-3 min-h-[48px] rounded-xl transition-all cursor-pointer touch-manipulation ${
-                                isActive
-                                    ? "bg-[var(--theme-primary)] text-white shadow-md scale-[1.01]"
-                                    : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--theme-surface)]"
-                            }`}
-                        >
-                            <div className="flex items-center gap-1.5">
-                                <Icon className={`w-4 h-4 sm:w-5 sm:h-5 shrink-0 ${isActive ? "text-white" : "text-[var(--text-muted)]"}`} />
-                                <span className="font-en font-black text-base sm:text-lg tracking-tight truncate">
-                                    {skill.title}
+            {/* 1. Compact Active Skill Heading (Skills live in TopNav dropdown) */}
+            {(() => {
+                const ActiveIcon = currentSection.icon;
+                return (
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                        <div className="flex items-center gap-2 min-w-0">
+                            <span className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${currentSection.accentColor}`}>
+                                <ActiveIcon className="w-4 h-4" />
+                            </span>
+                            <div className="flex items-center gap-2 flex-wrap min-w-0">
+                                <h2 dir="ltr" className="font-en font-extrabold text-base sm:text-lg text-[var(--text-main)]">
+                                    {currentSection.title}
+                                </h2>
+                                <span className="text-xs font-semibold text-[var(--text-muted)]" dir="rtl">
+                                    ({currentSection.faTitle})
                                 </span>
                             </div>
-                            <span className="text-xs font-semibold opacity-90 hidden sm:inline" dir="rtl">
-                                ({skill.faTitle})
-                            </span>
-                        </button>
-                    );
-                })}
-            </div>
-​
+                        </div>
+                        <span
+                            dir="ltr"
+                            className="text-[11px] font-en font-semibold px-2.5 py-1 rounded-lg bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20 shrink-0"
+                        >
+                            {currentSection.totalTasks} • {currentSection.durationBadge}
+                        </span>
+                    </div>
+                );
+            })()}
+
             {/* 2. Clean & Compact Task Grid (English & Persian Titles Only) */}
             <AutoGrid minItemWidth="260px" gap="3">
                 {currentSection.tasks.map((task) => {

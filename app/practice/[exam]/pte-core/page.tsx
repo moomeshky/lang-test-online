@@ -424,52 +424,34 @@ function PteCoreDashboardContent() {
       {/* 1. Compact 3-Column Personalized Study Planner Widget */}
       <StudyPaceWidget overrideExam="pte-core" />
 ​
-      {/* 2. Skills Filter Bar + Active Skill Summary */}
-      <div className="ui-card p-2 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 flex-1">
-          {PTE_SKILLS.map((skill) => {
-            const Icon = skill.icon;
-            const isActive = activeSkill === skill.id;
-​
-            return (
-              <button
-                key={skill.id}
-                type="button"
-                onClick={() => setActiveSkill(skill.id)}
-                className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                  isActive
-                    ? "bg-primary text-white shadow-xs"
-                    : "bg-surface hover:bg-surface-hover text-text-muted hover:text-text-main"
-                }`}
-              >
-                <Icon
-                  className={`w-4 h-4 shrink-0 ${
-                    isActive ? "text-white" : "text-text-muted"
-                  }`}
-                />
-                <span dir="ltr" className="font-en truncate">{skill.title}</span>
-                <span className="text-[11px] font-normal opacity-85 hidden xl:inline">
-                  ({skill.faTitle})
+      {/* 2. Compact Active Skill Heading (Skills live in TopNav dropdown) */}
+      {(() => {
+        const ActiveIcon = currentSection.icon;
+        return (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-8 h-8 rounded-xl bg-surface text-primary border border-primary/20 flex items-center justify-center shrink-0">
+                <ActiveIcon className="w-4 h-4" />
+              </span>
+              <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <h2 dir="ltr" className="font-en font-extrabold text-base sm:text-lg text-text-main">
+                  {currentSection.title}
+                </h2>
+                <span className="text-xs font-semibold text-text-muted">
+                  ({currentSection.faTitle})
                 </span>
-              </button>
-            );
-          })}
-        </div>
-​
-        {/* Section Summary Pill */}
-        <div className="flex items-center justify-between lg:justify-end gap-2 px-2 pt-2 lg:pt-0 border-t lg:border-t-0 border-card-border shrink-0">
-          <span className="text-xs font-bold text-text-main">
-            {currentSection.faTitle}
-          </span>
-          <span
-            dir="ltr"
-            className="text-[11px] font-en font-semibold px-2.5 py-1 rounded-lg bg-surface text-primary border border-primary/20"
-          >
-            {currentSection.totalTasks} • {currentSection.durationBadge}
-          </span>
-        </div>
-      </div>
-​
+              </div>
+            </div>
+            <span
+              dir="ltr"
+              className="text-[11px] font-en font-semibold px-2.5 py-1 rounded-lg bg-surface text-primary border border-primary/20 shrink-0"
+            >
+              {currentSection.totalTasks} • {currentSection.durationBadge}
+            </span>
+          </div>
+        );
+      })()}
+
       {/* 3. Task Types Grid */}
       <AutoGrid minItemWidth="280px" gap="3.5">
         {currentSection.tasks.map((task) => {
