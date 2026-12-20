@@ -117,6 +117,49 @@ export default function QuestionFormModal({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-4 flex-1">
+        {(() => {
+          const mc = ((initialData?.content || {}) as Record<string, any>);
+          const imgs = [
+            mc.image_url && { label: "تصویر سوال", url: mc.image_url },
+            mc.option_a_image && { label: "گزینه A", url: mc.option_a_image },
+            mc.option_b_image && { label: "گزینه B", url: mc.option_b_image },
+            mc.compare_counter_option?.image_url && { label: "گزینه C", url: mc.compare_counter_option.image_url },
+          ].filter(Boolean) as { label: string; url: string }[];
+          const hasAudio = Boolean(mc.audio_url);
+          const hasVideo = Boolean(mc.video_url);
+          if (!imgs.length && !hasAudio && !hasVideo) return null;
+          return (
+            <div className="admin-media-preview mb-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 space-y-3">
+              <div className="text-[11px] font-bold text-slate-500">پیش‌نمایش فایل‌های مدیا</div>
+              {imgs.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {imgs.map((im, idx) => (
+                    <div key={idx} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 space-y-1">
+                      <div className="text-[10px] font-bold text-slate-500">{im.label}</div>
+                      <img src={im.url} alt={im.label} className="max-h-48 w-full object-contain rounded-lg" />
+                      <a href={im.url} target="_blank" rel="noreferrer" dir="ltr" className="block text-[10px] text-indigo-500 underline truncate">{im.url}</a>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {hasAudio && (
+                <div className="space-y-1">
+                  <div className="text-[10px] font-bold text-slate-500">فایل صوتی</div>
+                  <audio controls src={mc.audio_url} className="w-full" />
+                  <a href={mc.audio_url} target="_blank" rel="noreferrer" dir="ltr" className="block text-[10px] text-indigo-500 underline truncate">{mc.audio_url}</a>
+                </div>
+              )}
+              {hasVideo && (
+                <div className="space-y-1">
+                  <div className="text-[10px] font-bold text-slate-500">فایل ویدیویی</div>
+                  <video controls src={mc.video_url} className="w-full max-h-56 rounded-xl bg-black" />
+                  <a href={mc.video_url} target="_blank" rel="noreferrer" dir="ltr" className="block text-[10px] text-indigo-500 underline truncate">{mc.video_url}</a>
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
           {/* Row 1: Exam & Skill */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
