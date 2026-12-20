@@ -1,0 +1,188 @@
+﻿import argparse, asyncio, base64, json, os, re, subprocess, tempfile, urllib.request
+from pathlib import Path
+from supabase import create_client
+
+BUCKET = "exam-media"
+IMAGE_TASKS = {"celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"}
+AUDIO_TASKS = {"celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6", "repeat_sentence", "rs", "retell_lecture"}
+VIDEO_TASKS = {"celpip_l5"}
+VOICES = {
+    "A": "en-CA-LiamNeural",
+    "B": "en-CA-ClaraNeural",
+    "C": "en-US-AndrewNeural",
+}
+
+def load_env():
+    env = dict(os.environ)
+    p = Path(".env.local")
+    if p.exists():
+        for line in p.read_text(encoding="utf-8-sig", errors="ignore").splitlines():
+            m = re.match(r"^([^#=]+)=(.*)$", line.strip())
+            if m and m.group(1).strip() not in env:
+                env[m.group(1).strip()] = m.group(2).strip().strip("\"'")
+    return env
+
+def gemini_text(api_key, prompt, expect_json=False):
+    cfg = {"temperature": 0.3}
+    if expect_json:
+        cfg["responseMimeType"] = "application/json"
+    body = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": cfg,
+    }).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    resp = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+    txt = resp["candidates"][0]["content"]["parts"][0]["text"].strip()
+    if expect_json:
+        txt = re.sub(r"^```json\s*|\s*```$", "", txt, flags=re.I).strip()
+        return json.loads(txt)
+    return txt
+
+def imagen_generate(api_key, prompt):
+    body = json.dumps({
+        "instances": [{"prompt": prompt}],
+        "parameters": {"sampleCount": 1, "aspectRatio": "4:3"},
+    }).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    resp = json.loads(urllib.request.urlopen(req, timeout=90).read().decode("utf-8"))
+    b64 = resp["predictions"][0]["bytesBase64Encoded"]
+    return base64.b64decode(b64)
+
+async def synth_dialogue(turns, out_mp3):
+    import edge_tts
+    with tempfile.TemporaryDirectory() as td:
+        parts = []
+        for idx, t in enumerate(turns):
+            spk = str(t.get("speaker", "A")).upper()[:1]
+            voice = VOICES.get(spk, VOICES["A"])
+            text = str(t.get("text", "")).strip()
+            if not text:
+                continue
+            f = Path(td) / f"part_{idx:03d}.mp3"
+            comm = edge_tts.Communicate(text, voice)
+            await comm.save(str(f))
+            parts.append(f)
+        if not parts:
+            raise RuntimeError("No audio segments generated")
+        lst = Path(td) / "concat.txt"
+        lst.write_text("\n".join(f"file '{p.as_posix()}'" for p in parts), encoding="utf-8")
+        subprocess.run(
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "libmp3lame", "-q:a", "4", str(out_mp3)],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
+def upload_public(sb, storage_path, data_bytes, content_type):
+    sb.storage.from_(BUCKET).upload(
+        storage_path, data_bytes, {"content-type": content_type, "upsert": "true"}
+    )
+    return sb.storage.from_(BUCKET).get_public_url(storage_path)
+
+def process_image(sb, api_key, row):
+    c = dict(row.get("content") or {})
+    prompt = gemini_text(
+        api_key,
+        f"Write ONE concise, realistic, clean photographic image prompt (no text overlays, no watermarks) "
+        f"for an official CELPIP/PTE exam task.\nTask: {row['task_code']}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}"
+    )
+    img_bytes = imagen_generate(api_key, prompt)
+    url = upload_public(sb, f"images/{row['id']}.png", img_bytes, "image/png")
+    c["image_url"] = url
+    c["image_prompt"] = prompt
+    return c
+
+def process_audio(sb, api_key, row, three_speakers=False):
+    c = dict(row.get("content") or {})
+    spk_rule = "3 speakers (A, B, C)" if three_speakers else "2 speakers (A, B) or single speaker (A)"
+    turns = gemini_text(
+        api_key,
+        f"Write a natural Canadian-English listening script ({spk_rule}, 80-150 words) matching this exam task.\n"
+        f"Task: {row['task_code']}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}\n"
+        'Return ONLY JSON array: [{"speaker":"A","text":"..."}]',
+        expect_json=True,
+    )
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+        mp3_path = Path(tf.name)
+    try:
+        asyncio.run(synth_dialogue(turns, mp3_path))
+        url = upload_public(sb, f"audio/{row['id']}.mp3", mp3_path.read_bytes(), "audio/mpeg")
+    finally:
+        mp3_path.unlink(missing_ok=True)
+    c["audio_url"] = url
+    c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {t.get('text','')}" for t in turns)
+    return c, turns
+
+def build_flow_prompts(api_key, row, turns):
+    script = "\n".join(f"{t.get('speaker','A')}: {t.get('text','')}" for t in turns)
+    return gemini_text(
+        api_key,
+        "Create 2-3 short, sequential Google Flow / Veo 3.1 video prompts (8s each, 16:9 realistic office/table discussion, "
+        "same 3 Canadian colleagues across shots, natural subtle gestures & dialogue cues) for this CELPIP L5 discussion:\n"
+        f"Title: {row['title']}\nScript:\n{script}\n"
+        'Return ONLY JSON array of strings.',
+        expect_json=True,
+    )
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id", help="Process a single question ID")
+    ap.add_argument("--task", help="Filter by task_code (e.g. celpip_s3, celpip_l5)")
+    ap.add_argument("--limit", type=int, default=3)
+    ap.add_argument("--apply", action="store_true", help="Upload & update Supabase")
+    ap.add_argument("--replace-video", nargs=2, metavar=("QUESTION_ID", "MP4_PATH"), help="Upload Google Flow MP4 and attach video_url")
+    args = ap.parse_args()
+
+    env = load_env()
+    sb = create_client(env["NEXT_PUBLIC_SUPABASE_URL"], env["SUPABASE_SERVICE_ROLE_KEY"])
+    api_key = env.get("GEMINI_API_KEY")
+
+    if args.replace_video:
+        qid, mp4_file = args.replace_video
+        mp4_path = Path(mp4_file)
+        if not mp4_path.exists():
+            raise SystemExit(f"MP4 not found: {mp4_path}")
+        row = sb.table("exam_questions").select("id, content").eq("id", qid).single().execute().data
+        url = upload_public(sb, f"video/{qid}.mp4", mp4_path.read_bytes(), "video/mp4")
+        c = dict(row.get("content") or {})
+        c["video_url"] = url
+        sb.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+        print(f"Replaced video_url for {qid} -> {url}")
+        return
+
+    if not api_key:
+        raise SystemExit("Missing GEMINI_API_KEY in .env.local")
+
+    q = sb.table("exam_questions").select("id, task_code, title, status, content")
+    if args.id:
+        q = q.eq("id", args.id)
+    else:
+        q = q.eq("status", "quarantined")
+    if args.task:
+        q = q.eq("task_code", args.task)
+    rows = q.limit(args.limit).execute().data or []
+    print(f"Selected {len(rows)} row(s).")
+
+    for row in rows:
+        tc = str(row.get("task_code", "")).lower()
+        print(f"-> {row['id']} [{tc}] {row['title']}")
+        if not args.apply:
+            continue
+        if tc in IMAGE_TASKS:
+            new_c = process_image(sb, api_key, row)
+        elif tc in AUDIO_TASKS:
+            new_c, _ = process_audio(sb, api_key, row, three_speakers=False)
+        elif tc in VIDEO_TASKS:
+            new_c = process_image(sb, api_key, row)
+            audio_c, turns = process_audio(sb, api_key, row, three_speakers=True)
+            new_c.update(audio_c)
+            new_c["video_prompts"] = build_flow_prompts(api_key, row, turns)
+            print("  Saved Flow prompts:", json.dumps(new_c["video_prompts"], ensure_ascii=False))
+        else:
+            print("  Skip (text-only task)")
+            continue
+        sb.table("exam_questions").update({"content": new_c}).eq("id", row["id"]).execute()
+        print(f"  Updated {row['id']}")
+
+if __name__ == "__main__":
+    main()
