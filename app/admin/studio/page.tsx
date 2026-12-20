@@ -1,0 +1,174 @@
+﻿"use client";
+import React, { useState } from "react";
+import { getSupabaseClient } from "@/lib/supabase";
+
+interface StudioRow {
+  id: string;
+  exam_type: string;
+  skill: string;
+  task_code: string;
+  title: string;
+  status: string;
+  content: Record<string, any>;
+}
+
+export default function AdminStudioPage() {
+  const [text, setText] = useState("");
+  const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte">("auto");
+  const [taskOverride, setTaskOverride] = useState("");
+  const [imgData, setImgData] = useState<{ b64: string; mime: string; name: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [warnings, setWarnings] = useState<string[]>([]);
+  const [rows, setRows] = useState<StudioRow[]>([]);
+
+  const authHeaders = async () => {
+    const sb = getSupabaseClient();
+    const token = (await sb?.auth.getSession())?.data.session?.access_token;
+    if (!token) throw new Error("نشست ادمین یافت نشد.");
+    return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+  };
+
+  const handlePaste = (e: React.ClipboardEvent) => {
+    const item = Array.from(e.clipboardData.items).find((x) => x.type.startsWith("image/"));
+    if (!item) return;
+    const file = item.getAsFile();
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setImgData({ b64: String(reader.result || ""), mime: file.type, name: "clipboard.png" });
+    reader.readAsDataURL(file);
+  };
+
+  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setImgData({ b64: String(reader.result || ""), mime: file.type || "image/png", name: file.name });
+    reader.readAsDataURL(file);
+  };
+
+  const handleGenerate = async () => {
+    setBusy(true); setError(""); setWarnings([]);
+    try {
+      const res = await fetch("/api/admin/studio-generate", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({
+          text,
+          imageBase64: imgData?.b64 || "",
+          imageMime: imgData?.mime || "image/png",
+          examOverride,
+          taskOverride,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در تولید سوال");
+      setRows((prev) => [...(data.rows || []), ...prev]);
+      setWarnings(data.warnings || []);
+      setImgData(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handlePublish = async (id: string) => {
+    const sb = getSupabaseClient();
+    if (!sb) return;
+    await sb.from("exam_questions").update({ status: "published", curation_tier: "Standard" }).eq("id", id);
+    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "published" } : r)));
+  };
+
+  return (
+    <div dir="rtl" className="max-w-5xl mx-auto p-6 space-y-6" onPaste={handlePaste}>
+      <h1 className="text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
+
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-4">
+        <textarea
+          rows={5}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="توصیف ۲ خطی دانش‌آموز (فارسی یا انگلیسی) یا گزارش چند تسک همزمان را اینجا پیست کن... (اسکرین‌شات را هم می‌توانی با Ctrl+V همین‌جا بیندازی)"
+          className="w-full rounded-xl border p-3 text-sm bg-slate-50 dark:bg-slate-800"
+        />
+
+        <div className="flex flex-wrap gap-3 items-center">
+          <select value={examOverride} onChange={(e) => setExamOverride(e.target.value as any)} className="px-3 py-2 rounded-xl border text-sm bg-slate-50 dark:bg-slate-800">
+            <option value="auto">آزمون: تشخیص خودکار</option>
+            <option value="celpip">CELPIP</option>
+            <option value="pte">PTE Core</option>
+          </select>
+
+          <select value={taskOverride} onChange={(e) => setTaskOverride(e.target.value)} className="px-3 py-2 rounded-xl border text-sm bg-slate-50 dark:bg-slate-800">
+            <option value="">تسک: تشخیص خودکار</option>
+            <option value="celpip_w1">CELPIP W1 (Email)</option>
+            <option value="celpip_w2">CELPIP W2 (Survey)</option>
+            <option value="celpip_s1">CELPIP S1 (Advice)</option>
+            <option value="celpip_s2">CELPIP S2 (Experience)</option>
+            <option value="celpip_s3">CELPIP S3+S4 (جفت تصویر مشترک)</option>
+            <option value="celpip_s5">CELPIP S5 (Compare A/B)</option>
+            <option value="celpip_s6">CELPIP S6 (Difficult)</option>
+            <option value="celpip_s7">CELPIP S7 (Opinion)</option>
+            <option value="celpip_s8">CELPIP S8 (Unusual)</option>
+            <option value="celpip_r2">CELPIP R2 (Diagram)</option>
+            <option value="celpip_l4">CELPIP L4 (News)</option>
+            <option value="celpip_l5">CELPIP L5 (Discussion Video)</option>
+            <option value="celpip_l6">CELPIP L6 (Viewpoints)</option>
+            <option value="describe_image">PTE Describe Image</option>
+            <option value="write_email">PTE Write Email</option>
+          </select>
+
+          <label className="px-3 py-2 rounded-xl border text-sm cursor-pointer bg-slate-100 dark:bg-slate-800">
+            {imgData ? `تصویر: ${imgData.name}` : "انتخاب اسکرین‌شات"}
+            <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
+          </label>
+
+          <button
+            type="button"
+            disabled={busy || (!text.trim() && !imgData)}
+            onClick={handleGenerate}
+            className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm disabled:opacity-50"
+          >
+            {busy ? "در حال ساخت..." : "ساخت سوال + مدیا"}
+          </button>
+        </div>
+
+        {error && <div className="text-sm text-rose-600 font-bold">{error}</div>}
+        {warnings.map((w, i) => <div key={i} className="text-xs text-amber-600">{w}</div>)}
+      </div>
+
+      <div className="space-y-4">
+        {rows.map((r) => (
+          <div key={r.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-3">
+            <div className="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <div className="font-bold text-base">{r.title}</div>
+                <div dir="ltr" className="text-xs text-slate-500">{r.exam_type} | {r.task_code} | {r.id}{r.content?.shared_pair_id ? ` | pair:${r.content.shared_pair_id}` : ""}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => handlePublish(r.id)}
+                disabled={r.status === "published"}
+                className={`px-4 py-1.5 rounded-xl text-xs font-bold text-white ${r.status === "published" ? "bg-emerald-700" : "bg-emerald-600 hover:bg-emerald-500"}`}
+              >
+                {r.status === "published" ? "منتشر شد" : "انتشار در سایت"}
+              </button>
+            </div>
+            {r.content?.image_url && <img src={r.content.image_url} alt={r.title} className="max-h-60 rounded-xl border" />}
+            {r.content?.prompt_text && <div dir="ltr" className="text-sm bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-wrap">{r.content.prompt_text}</div>}
+            {r.content?.image_prompt && <div dir="ltr" className="text-xs bg-slate-50 dark:bg-slate-800 p-3 rounded-xl"><b>Image Prompt:</b> {r.content.image_prompt}</div>}
+            {Array.isArray(r.content?.video_prompts) && r.content.video_prompts.length > 0 && (
+              <div className="space-y-1">
+                <button type="button" onClick={() => navigator.clipboard.writeText(r.content.video_prompts.join("\n\n"))} className="text-xs px-3 py-1 rounded-lg bg-purple-600 text-white font-bold">
+                  کپی پرامپت‌های Google Flow
+                </button>
+                <div dir="ltr" className="text-xs bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-wrap">{r.content.video_prompts.join("\n\n")}</div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-﻿import http.server, json, os, re, socketserver, subprocess, sys, urllib.parse
+import base64, http.server, json, os, re, socketserver, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 from supabase import create_client
 
@@ -20,6 +20,95 @@ def load_env():
 ENV = load_env()
 SB = create_client(ENV["NEXT_PUBLIC_SUPABASE_URL"], ENV["SUPABASE_SERVICE_ROLE_KEY"])
 
+SHARED_S34 = (
+    "OFFICIAL CELPIP SHARED S3+S4 SCENE: Busy, vibrant multi-person everyday scene "
+    "(5-8 distinct people doing clear activities across foreground, midground, and background) "
+    "that ALSO includes 1-2 unmistakable mid-action tension clues right before something happens "
+    "(works for both Task 3 Describing a Scene AND Task 4 Making Predictions)."
+)
+
+TASK_VISUAL_RULES = {
+    "celpip_s3": SHARED_S34,
+    "celpip_s4": SHARED_S34,
+    "celpip_s5": "OFFICIAL CELPIP S5 OPTION COMPARISON: Clear, realistic product/venue/option photo showcasing distinctive comparable features, materials, layout, and quality/value cues for choosing between Option A and Option B and persuading someone against a 3rd counter-option.",
+    "celpip_s8": "UNMISTAKABLY UNUSUAL & BIZARRE: Make the main subject genuinely weird, quirky, surprising, and one-of-a-kind — absurd sculptural design, unexpected mismatched parts, hilarious visual juxtaposition, strange proportions, or bizarre surreal detail in an ordinary setting. NEVER generate a normal or plain everyday photo.",
+    "celpip_r2": "OFFICIAL CELPIP R2 DIAGRAM: Bright, crisp, organized flat informational brochure, flyer, schedule, or comparison chart WITH clear readable English headings, short labels, prices, and bullet sections (text IS required for R2).",
+    "describe_image": "INFORMATIVE VISUAL: Crisp, uncluttered real-world scene, chart, or visual with clear focal elements to describe.",
+}
+
+def sync_pair_image(qid, new_url, new_prompt=None):
+    row = SB.table("exam_questions").select("id, task_code, content").eq("id", qid).single().execute().data
+    c = dict(row.get("content") or {})
+    pid = c.get("shared_pair_id")
+    if not pid or row.get("task_code") not in ("celpip_s3", "celpip_s4"):
+        return 0
+    other_tc = "celpip_s4" if row.get("task_code") == "celpip_s3" else "celpip_s3"
+    others = SB.table("exam_questions").select("id, content").eq("task_code", other_tc).execute().data or []
+    cnt = 0
+    for o in others:
+        oc = dict(o.get("content") or {})
+        if oc.get("shared_pair_id") == pid:
+            oc["image_url"] = new_url
+            if new_prompt:
+                oc["image_prompt"] = new_prompt
+            SB.table("exam_questions").update({"content": oc}).eq("id", o["id"]).execute()
+            cnt += 1
+    return cnt
+
+def make_free_image_prompt(row):
+    api_key = ENV.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY missing in .env.local")
+    c = row.get("content") or {}
+    tc = str(row.get("task_code") or "").lower()
+    rule = TASK_VISUAL_RULES.get(tc, "Clean, realistic, exam-appropriate photograph with clear visual details.")
+
+    # Gather ALL available student-report / reference descriptions first
+    student_parts = []
+    for key in ("source_summary", "scene_description", "description", "sample_answer", "model_answer", "transcript", "passage_text"):
+        val = c.get(key)
+        if val and str(val).strip():
+            student_parts.append(f"{key}: {str(val).strip()[:900]}")
+    notes = str(row.get("audit_notes") or "").strip()
+    if notes and "auto-quarantined" not in notes.lower():
+        student_parts.append(f"notes: {notes[:400]}")
+    student_block = "\n".join(student_parts) if student_parts else "(none available)"
+
+    txt = (
+        "Write ONE vivid, concrete English photographic image prompt (no text overlays, no watermarks, 1-3 sentences).\n"
+        "PRIORITY RULE:\n"
+        "1) STRICTLY base the image on the STUDENT / SOURCE DESCRIPTION below whenever details exist — keep every object, color, shape, action, and setting they described faithful.\n"
+        "2) ONLY if the description is missing or too vague to visualize, fill in the missing details following the task visual rule.\n\n"
+        f"TASK VISUAL RULE ({tc}): {rule}\n"
+        f"Title: {row.get('title')}\n"
+        f"Question Context: {c.get('prompt_text') or c.get('prompt') or ''}\n"
+        f"STUDENT / SOURCE DESCRIPTION:\n{student_block}"
+    )
+    body = json.dumps({"contents": [{"parts": [{"text": txt}]}], "generationConfig": {"temperature": 0.45}}).encode("utf-8")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
+    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+    resp = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+    return resp["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+def generate_free_image_bytes(prompt):
+    cf_acc = ENV.get("CLOUDFLARE_ACCOUNT_ID")
+    cf_tok = ENV.get("CLOUDFLARE_API_TOKEN")
+    if cf_acc and cf_tok:
+        url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+        body = json.dumps({"prompt": prompt, "steps": 4}).encode("utf-8")
+        req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {cf_tok}", "Content-Type": "application/json"})
+        resp = json.loads(urllib.request.urlopen(req, timeout=90).read().decode("utf-8"))
+        return base64.b64decode(resp["result"]["image"]), "image/png", "png"
+    q = urllib.parse.quote(prompt[:480])
+    url = f"https://image.pollinations.ai/prompt/{q}?width=768&height=576&nologo=true"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    data = urllib.request.urlopen(req, timeout=120).read()
+    if len(data) < 2000:
+        raise RuntimeError("Image service rate-limited (wait ~45s) or returned empty data.")
+    ct = "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+    ext = "png" if ct == "image/png" else "jpg"
+    return data, ct, ext
+
 HTML = r"""<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -30,41 +119,45 @@ HTML = r"""<!DOCTYPE html>
   .wrap{max-width:1050px;margin:auto;}
   h1{font-size:20px;margin:0 0 16px;}
   .bar{display:flex;flex-wrap:wrap;gap:10px;background:#1e293b;padding:14px;border-radius:12px;margin-bottom:16px;align-items:center;}
-  select,input,button{font-family:inherit;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;}
-  button{cursor:pointer;font-weight:700;background:#2563eb;border-color:#2563eb;}
-  button.sec{background:#334155;border-color:#475569;}
-  button.ok{background:#059669;border-color:#059669;}
+  select,input,textarea,button{font-family:inherit;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;}
+  button,label.btn{cursor:pointer;font-weight:700;background:#2563eb;border:1px solid #2563eb;color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;display:inline-flex;align-items:center;}
+  button.sec{background:#475569;border-color:#475569;}
+  button.auto{background:#9333ea;border-color:#9333ea;}
+  button.pub{background:#16a34a;border-color:#16a34a;}
+  label.imgbtn{background:#7c3aed;border-color:#7c3aed;}
+  label.vidbtn{background:#059669;border-color:#059669;}
   button:disabled{opacity:.5;cursor:not-allowed;}
   .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;margin-bottom:12px;}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;}
   .title{font-weight:700;font-size:14px;}
-  .meta{font-size:12px;color:#94a3b8;direction:ltr;text-align:right;}
+  .meta{font-size:12px;color:#94a3b8;direction:ltr;text-align:right;margin-top:2px;}
   .badges{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;}
   .b{font-size:11px;padding:3px 8px;border-radius:99px;background:#334155;}
   .b.y{background:#065f46;color:#6ee7b7;}
-  .prompts{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-top:10px;direction:ltr;font-size:12px;white-space:pre-wrap;}
+  .prompts{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-top:10px;direction:ltr;text-align:left;font-size:12px;white-space:pre-wrap;color:#cbd5e1;}
+  .note{margin-top:6px;font-size:11px;color:#fbbf24;}
   #log{background:#020617;border:1px solid #334155;border-radius:10px;padding:10px;font-size:12px;color:#94a3b8;direction:ltr;white-space:pre-wrap;margin-bottom:14px;display:none;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>استودیوی گرافیکی تولید عکس، صدا و ویدیو</h1>
+  <h1>استودیوی گرافیکی تولید عکس، صدا و ویدیو (نسخه رایگان)</h1>
   <div class="bar">
     <select id="task">
-      <option value="celpip_s3">CELPIP S3 (تصویر)</option>
-      <option value="celpip_s4">CELPIP S4 (تصویر)</option>
-      <option value="celpip_s5">CELPIP S5 (تصویر)</option>
-      <option value="celpip_s8">CELPIP S8 (تصویر)</option>
+      <option value="celpip_s3">CELPIP S3 (تصویر مشترک S3+S4)</option>
+      <option value="celpip_s4">CELPIP S4 (تصویر مشترک S3+S4)</option>
+      <option value="celpip_s5">CELPIP S5 (تصویر مقایسه‌ای)</option>
+      <option value="celpip_s8">CELPIP S8 (موقعیت عجیب)</option>
       <option value="celpip_r2">CELPIP R2 (دیاگرام)</option>
       <option value="celpip_l1">CELPIP L1 (صدا)</option>
       <option value="celpip_l2">CELPIP L2 (صدا)</option>
       <option value="celpip_l3">CELPIP L3 (صدا)</option>
       <option value="celpip_l4">CELPIP L4 (صدا)</option>
-      <option value="celpip_l5">CELPIP L5 (عکس + صدا + پرامپت Flow)</option>
+      <option value="celpip_l5">CELPIP L5 (صدا + پرامپت Flow)</option>
       <option value="celpip_l6">CELPIP L6 (صدا)</option>
       <option value="describe_image">PTE Describe Image (تصویر)</option>
     </select>
-    <input id="limit" type="number" min="1" max="20" value="5" style="width:70px;" />
+    <input id="limit" type="number" min="1" max="100" value="50" style="width:70px;" />
     <button onclick="loadRows()">نمایش سوالات قرنطینه</button>
   </div>
   <div id="log"></div>
@@ -73,6 +166,7 @@ HTML = r"""<!DOCTYPE html>
 <script>
 const logEl = document.getElementById('log');
 function showLog(txt){ logEl.style.display='block'; logEl.textContent=txt; }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 async function loadRows(){
   const task = document.getElementById('task').value;
   const limit = document.getElementById('limit').value;
@@ -80,42 +174,91 @@ async function loadRows(){
   const rows = await res.json();
   const list = document.getElementById('list');
   if(!rows.length){ list.innerHTML='<div class="card">سوال قرنطینه‌ای برای این تسک پیدا نشد.</div>'; return; }
+  const bust = Date.now();
   list.innerHTML = rows.map(r => {
     const c = r.content || {};
     const prompts = Array.isArray(c.video_prompts) ? c.video_prompts : [];
+    const imgSrc = c.image_url ? `${c.image_url}${c.image_url.includes('?')?'&':'?'}v=${bust}` : '';
     return `<div class="card">
       <div class="row">
-        <div>
-          <div class="title">${r.title || r.id}</div>
-          <div class="meta">${r.id} | ${r.task_code}</div>
+        <div style="flex:1;min-width:260px;">
+          <div class="title">${esc(r.title || r.id)}</div>
+          <div class="meta">${esc(r.id)} | ${esc(r.task_code)}${c.shared_pair_id ? ` | pair:${esc(c.shared_pair_id)}` : ''}</div>
           <div class="badges">
             <span class="b ${c.image_url?'y':''}">${c.image_url?'عکس دارد':'بدون عکس'}</span>
             <span class="b ${c.audio_url?'y':''}">${c.audio_url?'صدا دارد':'بدون صدا'}</span>
             <span class="b ${c.video_url?'y':''}">${c.video_url?'ویدیو دارد':'بدون ویدیو'}</span>
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button onclick="genOne('${r.id}', this)">تولید مدیا</button>
-          <label class="sec" style="padding:8px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;background:#059669;color:#fff;">
-            آپلود MP4
-            <input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)">
-          </label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>
+          <button class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
+          <label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>
+          <button onclick="genAudio('${r.id}', this)">تولید صدا</button>
+          <label class="btn vidbtn">آپلود MP4<input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)"></label>
+          <button class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>
         </div>
       </div>
-      ${prompts.length ? `<div class="prompts">${prompts.map((p,i)=>`[${i+1}] ${p}`).join('\n\n')}</div>
-      <div style="margin-top:8px;"><button class="sec" onclick="copyText(${JSON.stringify(prompts.join('\n\n'))})">کپی پرامپت‌های Google Flow</button></div>` : ''}
+      <div style="margin-top:8px;display:grid;gap:6px;">
+        <input id="t_${r.id}" value="${esc(r.title||'')}" placeholder="عنوان سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;" />
+        <textarea id="p_${r.id}" rows="2" placeholder="متن سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;">${esc(c.prompt_text||c.prompt||'')}</textarea>
+        <textarea id="ip_${r.id}" rows="2" placeholder="پرامپت عکس" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;color:#cbd5e1;">${esc(c.image_prompt||'')}</textarea>
+        <div><button class="sec" onclick="saveEdit('${r.id}', this)">ذخیره ویرایش</button></div>
+      </div>
+      ${r.audit_notes ? `<div class="note">${esc(r.audit_notes)}</div>` : ''}
+      ${imgSrc ? `<div style="margin-top:8px;"><img src="${esc(imgSrc)}" style="max-height:160px;border-radius:8px;border:1px solid #334155;" onerror="this.outerHTML='<span style=&quot;color:#fca5a5;font-size:12px;&quot;>لینک فعلی تصویر خراب است (404)</span>'"></div>` : ''}
+      ${prompts.length ? `<div class="prompts"><b>Google Flow Prompts:</b>\n${prompts.map((p,i)=>`[${i+1}] ${esc(p)}`).join('\n\n')}</div><div style="margin-top:6px;"><button class="sec" onclick="copyText(${JSON.stringify(prompts.join('\n\n'))})">کپی پرامپت‌های Flow</button></div>` : ''}
     </div>`;
   }).join('');
 }
-function copyText(t){ navigator.clipboard.writeText(t); showLog('پرامپت‌ها کپی شدند.'); }
-async function genOne(id, btn){
-  btn.disabled = true; btn.textContent = 'در حال تولید...'; showLog(`Generating media for ${id}...`);
+function copyText(t){ navigator.clipboard.writeText(t); showLog('کپی شد.'); }
+async function autoGenImg(id, btn){
+  btn.disabled = true; btn.textContent = 'در حال ساخت...';
+  showLog(`Generating image for ${id}...`);
+  try {
+    const res = await fetch('/api/generate-image', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const d = await res.json();
+    showLog(d.ok ? `Generated & synced (${d.synced||0} pair)!\n${d.url}` : (d.error || 'Error'));
+    await loadRows();
+  } finally { btn.disabled = false; btn.textContent = 'تولید خودکار عکس'; }
+}
+async function makePrompt(id, btn){
+  btn.disabled = true; showLog(`Creating image prompt for ${id}...`);
+  try {
+    const res = await fetch('/api/image-prompt', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const d = await res.json();
+    showLog(d.ok ? `Image prompt saved!\n${d.prompt}` : (d.error || 'Error'));
+    await loadRows();
+  } finally { btn.disabled = false; }
+}
+async function saveEdit(id, btn){
+  btn.disabled = true; btn.textContent = 'در حال ذخیره...';
+  const title = document.getElementById(`t_${id}`)?.value || '';
+  const prompt_text = document.getElementById(`p_${id}`)?.value || '';
+  const image_prompt = document.getElementById(`ip_${id}`)?.value || '';
+  try {
+    const res = await fetch('/api/save-edit', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id, title, prompt_text, image_prompt}) });
+    const d = await res.json();
+    showLog(d.ok ? `Saved edits for ${id}.` : (d.error || 'Error'));
+    await loadRows();
+  } finally { btn.disabled = false; btn.textContent = 'ذخیره ویرایش'; }
+}
+async function uploadImg(id, inp){
+  const f = inp.files[0]; if(!f) return;
+  showLog(`Uploading ${f.name} for ${id}...`);
+  const res = await fetch(`/api/upload-image?id=${encodeURIComponent(id)}&ct=${encodeURIComponent(f.type||'image/png')}`, { method:'POST', body: f });
+  const d = await res.json();
+  showLog(d.ok ? `Uploaded & synced (${d.synced||0} pair)!\n${d.url}` : (d.error || 'Upload error'));
+  await loadRows();
+}
+async function genAudio(id, btn){
+  btn.disabled = true; showLog(`Generating audio/prompts for ${id}...`);
   try {
     const res = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.output || d.error || 'Done');
     await loadRows();
-  } finally { btn.disabled = false; btn.textContent = 'تولید مدیا'; }
+  } finally { btn.disabled = false; }
 }
 async function uploadMp4(id, inp){
   const f = inp.files[0]; if(!f) return;
@@ -124,6 +267,15 @@ async function uploadMp4(id, inp){
   const d = await res.json();
   showLog(d.ok ? `Replaced video_url:\n${d.url}` : (d.error || 'Upload error'));
   await loadRows();
+}
+async function publishRow(id, btn){
+  btn.disabled = true; btn.textContent = 'در حال انتشار...';
+  try {
+    const res = await fetch('/api/publish', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const d = await res.json();
+    showLog(d.ok ? `Published ${id}!` : (d.error || 'Error'));
+    await loadRows();
+  } finally { btn.disabled = false; btn.textContent = 'انتشار در سایت'; }
 }
 loadRows();
 </script>
@@ -151,8 +303,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if u.path == "/api/rows":
             qs = urllib.parse.parse_qs(u.query)
             task = qs.get("task", ["celpip_s3"])[0]
-            limit = int(qs.get("limit", ["5"])[0])
-            data = SB.table("exam_questions").select("id, task_code, title, status, content").eq("status", "quarantined").eq("task_code", task).limit(limit).execute().data or []
+            limit = int(qs.get("limit", ["50"])[0])
+            data = SB.table("exam_questions").select("id, task_code, title, status, audit_notes, content").eq("status", "quarantined").eq("task_code", task).limit(limit).execute().data or []
             return self._json(data)
         self.send_response(404); self.end_headers()
 
@@ -160,19 +312,73 @@ class Handler(http.server.BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         ln = int(self.headers.get("Content-Length", "0"))
         body = self.rfile.read(ln)
-        if u.path == "/api/generate":
-            qid = json.loads(body.decode("utf-8"))["id"]
-            p = subprocess.run([sys.executable, str(GEN_SCRIPT), "--id", qid, "--apply"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
-            return self._json({"ok": p.returncode == 0, "output": (p.stdout + "\n" + p.stderr).strip()})
-        if u.path == "/api/upload-video":
-            qid = urllib.parse.parse_qs(u.query)["id"][0]
-            path = f"video/{qid}.mp4"
-            SB.storage.from_(BUCKET).upload(path, body, {"content-type": "video/mp4", "upsert": "true"})
-            url = SB.storage.from_(BUCKET).get_public_url(path)
-            row = SB.table("exam_questions").select("content").eq("id", qid).single().execute().data
-            c = dict(row.get("content") or {}); c["video_url"] = url
-            SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
-            return self._json({"ok": True, "url": url})
+        qs = urllib.parse.parse_qs(u.query)
+        try:
+            if u.path == "/api/generate-image":
+                qid = json.loads(body.decode("utf-8"))["id"]
+                row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
+                c = dict(row.get("content") or {})
+                prompt = c.get("image_prompt") or make_free_image_prompt(row)
+                img_bytes, ct, ext = generate_free_image_bytes(prompt)
+                path = f"images/{qid}.{ext}"
+                SB.storage.from_(BUCKET).upload(path, img_bytes, {"content-type": ct, "upsert": "true"})
+                url = SB.storage.from_(BUCKET).get_public_url(path)
+                c["image_prompt"] = prompt; c["image_url"] = url
+                SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+                synced = sync_pair_image(qid, url, prompt)
+                return self._json({"ok": True, "url": url, "synced": synced})
+            if u.path == "/api/image-prompt":
+                qid = json.loads(body.decode("utf-8"))["id"]
+                row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
+                prompt = make_free_image_prompt(row)
+                c = dict(row.get("content") or {}); c["image_prompt"] = prompt
+                SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+                return self._json({"ok": True, "prompt": prompt})
+            if u.path == "/api/save-edit":
+                d = json.loads(body.decode("utf-8"))
+                qid = d["id"]
+                row = SB.table("exam_questions").select("content").eq("id", qid).single().execute().data
+                c = dict(row.get("content") or {})
+                if "prompt_text" in d:
+                    c["prompt_text"] = d["prompt_text"]; c["prompt"] = d["prompt_text"]
+                if "image_prompt" in d:
+                    c["image_prompt"] = d["image_prompt"]
+                upd = {"content": c}
+                if d.get("title"):
+                    upd["title"] = d["title"]
+                SB.table("exam_questions").update(upd).eq("id", qid).execute()
+                return self._json({"ok": True})
+            if u.path == "/api/upload-image":
+                qid = qs["id"][0]
+                ct = qs.get("ct", ["image/png"])[0]
+                ext = "jpg" if "jpeg" in ct or "jpg" in ct else "webp" if "webp" in ct else "png"
+                path = f"images/{qid}.{ext}"
+                SB.storage.from_(BUCKET).upload(path, body, {"content-type": ct, "upsert": "true"})
+                url = SB.storage.from_(BUCKET).get_public_url(path)
+                row = SB.table("exam_questions").select("content").eq("id", qid).single().execute().data
+                c = dict(row.get("content") or {}); c["image_url"] = url
+                SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+                synced = sync_pair_image(qid, url, c.get("image_prompt"))
+                return self._json({"ok": True, "url": url, "synced": synced})
+            if u.path == "/api/generate":
+                qid = json.loads(body.decode("utf-8"))["id"]
+                p = subprocess.run([sys.executable, str(GEN_SCRIPT), "--id", qid, "--apply"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+                return self._json({"ok": p.returncode == 0, "output": (p.stdout + "\n" + p.stderr).strip()})
+            if u.path == "/api/upload-video":
+                qid = qs["id"][0]
+                path = f"video/{qid}.mp4"
+                SB.storage.from_(BUCKET).upload(path, body, {"content-type": "video/mp4", "upsert": "true"})
+                url = SB.storage.from_(BUCKET).get_public_url(path)
+                row = SB.table("exam_questions").select("content").eq("id", qid).single().execute().data
+                c = dict(row.get("content") or {}); c["video_url"] = url
+                SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+                return self._json({"ok": True, "url": url})
+            if u.path == "/api/publish":
+                qid = json.loads(body.decode("utf-8"))["id"]
+                SB.table("exam_questions").update({"status": "published", "curation_tier": "Standard", "audit_notes": "Published via Media Studio"}).eq("id", qid).execute()
+                return self._json({"ok": True})
+        except Exception as e:
+            return self._json({"ok": False, "error": str(e)}, code=500)
         self.send_response(404); self.end_headers()
 
 with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:

@@ -1,4 +1,4 @@
-﻿import argparse, asyncio, base64, json, os, re, subprocess, tempfile, urllib.request
+import argparse, asyncio, base64, json, os, re, subprocess, tempfile, urllib.request
 from pathlib import Path
 from supabase import create_client
 
@@ -92,13 +92,23 @@ def process_image(sb, api_key, row):
     c["image_prompt"] = prompt
     return c
 
+AUDIO_SPECS = {
+    "celpip_l1": ("2 speakers (A, B) across 3 short sequential problem-solving parts", "220-280 words"),
+    "celpip_l2": ("2 speakers (A, B) in a natural everyday conversation", "200-250 words"),
+    "celpip_l3": ("2 speakers (A, B) exchanging practical information", "220-280 words"),
+    "celpip_l4": ("1 newsreader (A) reading a realistic ~1.5-minute news item", "210-240 words"),
+    "celpip_l5": ("3 speakers (A, B, C) in a lively ~2-minute workplace/community discussion", "280-340 words"),
+    "celpip_l6": ("2-3 speakers (A, B, C) discussing differing viewpoints (~3 minutes)", "380-450 words"),
+}
+
 def process_audio(sb, api_key, row, three_speakers=False):
     c = dict(row.get("content") or {})
-    spk_rule = "3 speakers (A, B, C)" if three_speakers else "2 speakers (A, B) or single speaker (A)"
+    tc = str(row.get("task_code") or "").lower()
+    spk_rule, length_rule = AUDIO_SPECS.get(tc, ("3 speakers (A, B, C)" if three_speakers else "2 speakers (A, B)", "150-220 words"))
     turns = gemini_text(
         api_key,
-        f"Write a natural Canadian-English listening script ({spk_rule}, 80-150 words) matching this exam task.\n"
-        f"Task: {row['task_code']}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}\n"
+        f"Write a natural Canadian-English official CELPIP listening script ({spk_rule}, total length {length_rule}).\n"
+        f"Task: {tc}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}\n"
         'Return ONLY JSON array: [{"speaker":"A","text":"..."}]',
         expect_json=True,
     )
@@ -117,8 +127,8 @@ def build_flow_prompts(api_key, row, turns):
     script = "\n".join(f"{t.get('speaker','A')}: {t.get('text','')}" for t in turns)
     return gemini_text(
         api_key,
-        "Create 2-3 short, sequential Google Flow / Veo 3.1 video prompts (8s each, 16:9 realistic office/table discussion, "
-        "same 3 Canadian colleagues across shots, natural subtle gestures & dialogue cues) for this CELPIP L5 discussion:\n"
+        "Create 6 sequential Google Flow / Veo 3.1 video prompts (each 8s-10s, 16:9 realistic Canadian office/table discussion, "
+        "keeping the exact same 3 speakers' appearance across every clip, matching the conversation arc below for a ~1-2 min CELPIP L5 discussion):\n"
         f"Title: {row['title']}\nScript:\n{script}\n"
         'Return ONLY JSON array of strings.',
         expect_json=True,
