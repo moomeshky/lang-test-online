@@ -234,9 +234,9 @@ export default function AdminQuestionsPage() {
       const del = new Set(ids);
       setQuestions((prev) => prev.filter((q) => !del.has(q.id)));
       setSelectedIds(new Set());
-      showMessage("success", `${ids.length} سوال با موفقیت حذف شد.`);
+      setActionMessage({ type: "success", text: `${ids.length} سوال با موفقیت حذف شد.` });
     } catch {
-      showMessage("error", "خطا در حذف دسته‌جمعی.");
+      setActionMessage({ type: "error", text: "خطا در حذف دسته‌جمعی." });
     } finally {
       setBulkBusy(false);
     }
@@ -255,9 +255,9 @@ export default function AdminQuestionsPage() {
       const map = new Map(updated.map((u) => [u.id, u]));
       setQuestions((prev) => prev.map((q) => map.get(q.id) || q));
       setSelectedIds(new Set());
-      showMessage("success", `${ids.length} سوال به «${status === "published" ? "منتشرشده" : "قرنطینه"}» تغییر یافت.`);
+      setActionMessage({ type: "success", text: `${ids.length} سوال به «${status === "published" ? "منتشرشده" : "قرنطینه"}» تغییر یافت.` });
     } catch {
-      showMessage("error", "خطا در تغییر وضعیت دسته‌جمعی.");
+      setActionMessage({ type: "error", text: "خطا در تغییر وضعیت دسته‌جمعی." });
     } finally {
       setBulkBusy(false);
     }

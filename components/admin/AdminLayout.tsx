@@ -21,7 +21,7 @@ import { getSupabaseClient } from "@/lib/supabase";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
-  activeTab?: "overview" | "questions" | "scraper" | "import";
+  activeTab?: "overview" | "questions" | "scraper" | "import" | "studio";
 }
 
 export default function AdminLayout({ children, activeTab }: AdminLayoutProps) {
