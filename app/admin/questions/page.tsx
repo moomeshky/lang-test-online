@@ -428,6 +428,15 @@ export default function AdminQuestionsPage() {
                 <option value="medium">Medium (متوسط)</option>
                 <option value="hard">Hard (دشوار)</option>
               </select>
+              <select
+                value={selectedStatus}
+                onChange={(e) => setSelectedStatus(e.target.value)}
+                className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700"
+              >
+                <option value="all">همه وضعیت‌ها</option>
+                <option value="published">منتشرشده</option>
+                <option value="quarantined">قرنطینه</option>
+              </select>
             </div>
           </div>
 
