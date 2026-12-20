@@ -155,7 +155,24 @@ export default function AdminStudioPage() {
                 {r.status === "published" ? "منتشر شد" : "انتشار در سایت"}
               </button>
             </div>
-            {r.content?.image_url && <img src={r.content.image_url} alt={r.title} className="max-h-60 rounded-xl border" />}
+            {r.task_code === "celpip_s5" && Array.isArray(r.content?.compare_options) ? (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {r.content.compare_options.map((o: any, i: number) => (
+                  <div key={i} className="rounded-xl border p-2 space-y-1 bg-slate-50 dark:bg-slate-800">
+                    <div className="text-xs font-bold">{o.label || `Option ${i+1}`}: {o.title}</div>
+                    {o.image_url && <img src={o.image_url} alt={o.title || "option"} className="w-full h-36 object-cover rounded-lg border" />}
+                  </div>
+                ))}
+                {r.content?.compare_counter_option && (
+                  <div className="rounded-xl border p-2 space-y-1 bg-slate-50 dark:bg-slate-800">
+                    <div className="text-xs font-bold">{r.content.compare_counter_option.label || "Option C"}: {r.content.compare_counter_option.title}</div>
+                    {r.content.compare_counter_option.image_url && <img src={r.content.compare_counter_option.image_url} alt={r.content.compare_counter_option.title || "counter"} className="w-full h-36 object-cover rounded-lg border" />}
+                  </div>
+                )}
+              </div>
+            ) : (
+              r.content?.image_url && <img src={r.content.image_url} alt={r.title} className="max-h-60 rounded-xl border" />
+            )}
             {r.content?.prompt_text && <div dir="ltr" className="text-sm bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-wrap">{r.content.prompt_text}</div>}
             {r.content?.image_prompt && <div dir="ltr" className="text-xs bg-slate-50 dark:bg-slate-800 p-3 rounded-xl"><b>Image Prompt:</b> {r.content.image_prompt}</div>}
             {Array.isArray(r.content?.video_prompts) && r.content.video_prompts.length > 0 && (

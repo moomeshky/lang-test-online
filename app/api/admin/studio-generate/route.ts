@@ -4,6 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "@/lib/questionsRepo";
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
+const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"]);
+const CELPIP_2D_SUFFIX = "Style: simple clean 2D flat vector-style cartoon editorial illustration typical of Canadian English exam graphics, crisp thin dark outlines, bright flat shading, clear friendly expressions, uncluttered background. Strictly NO 3D render, NO Pixar, NO Disney CGI, NO anime, NO photorealism, NO text overlays, NO watermarks.";
 const BUCKET = "exam-media";
 
 async function requireAdmin(req: NextRequest) {
@@ -33,19 +35,37 @@ function makeId(prefix: string, seed: string) {
   return `${prefix}_${crypto.createHash("sha256").update(seed.toLowerCase()).digest("hex").slice(0, 12)}`;
 }
 
-async function generateCloudflareImage(prompt: string): Promise<Buffer | null> {
+async function generateCloudflareImage(prompt: string): Promise<{ buf: Buffer | null; error?: string }> {
   const acc = process.env.CLOUDFLARE_ACCOUNT_ID;
   const tok = process.env.CLOUDFLARE_API_TOKEN;
-  if (!acc || !tok) return null;
-  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/@cf/black-forest-labs/flux-1-schnell`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt: prompt.slice(0, 1000), steps: 4 }),
-  });
-  if (!res.ok) return null;
-  const data = await res.json();
-  const b64 = data?.result?.image;
-  return b64 ? Buffer.from(b64, "base64") : null;
+  if (!acc || !tok) return { buf: null, error: "Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN" };
+  try {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${acc}/ai/run/@cf/black-forest-labs/flux-1-schnell`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: prompt.slice(0, 1000), steps: 4 }),
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      return { buf: null, error: `Cloudflare ${res.status}: ${txt.slice(0, 160)}` };
+    }
+    const data = await res.json();
+    const b64 = data?.result?.image;
+    if (!b64) return { buf: null, error: "Cloudflare returned empty image payload" };
+    return { buf: Buffer.from(b64, "base64") };
+  } catch (e) {
+    return { buf: null, error: e instanceof Error ? e.message : "Cloudflare fetch error" };
+  }
+}
+
+async function uploadToBucket(
+  supabase: any,
+  storagePath: string,
+  buf: Buffer
+): Promise<{ url: string | null; error?: string }> {
+  const { error } = await supabase.storage.from(BUCKET).upload(storagePath, buf, { contentType: "image/png", upsert: true });
+  if (error) return { url: null, error: `Storage upload error (${storagePath}): ${error.message}` };
+  return { url: supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl };
 }
 
 export async function POST(req: NextRequest) {
@@ -71,9 +91,10 @@ export async function POST(req: NextRequest) {
       taskOverride ? `FORCE task_code="${taskOverride}".` : "Auto-detect ALL distinct exam tasks mentioned and return ONE draft object per task.",
       "STRICT OFFICIAL RULES:",
       "- Ground image_prompt FIRST in every concrete detail the student described; fill gaps only if sparse.",
-      "- celpip_s3 or celpip_s4: ALWAYS output BOTH celpip_s3 (Describing a Scene) AND celpip_s4 (Making Predictions) as two items sharing the exact same title stem and identical image_prompt (busy 5-8 person scene with 1-2 mid-action prediction clues).",
-      "- celpip_s5: Include content.compare_options (2 options A/B with title & bullets) and content.compare_counter_option.",
-      "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky (never ordinary).",
+      "- ALL CELPIP Speaking images (S3, S4, S5, S8) MUST use simple clean 2D flat cartoon editorial illustration style (crisp dark outlines, flat bright shading, Canadian everyday look). NEVER 3D render, Pixar, CGI, anime, or photorealism.",
+      "- celpip_s3 or celpip_s4: ALWAYS output BOTH celpip_s3 (Describing a Scene) AND celpip_s4 (Making Predictions) as two items sharing the exact same title stem and identical image_prompt (busy 5-8 person 2D scene with 1-2 mid-action prediction clues).",
+      "- celpip_s5: MUST include content.compare_options (array of 2 objects: { label: 'Option A'|'Option B', title, bullets: string[], price?, image_prompt }) AND content.compare_counter_option ({ label: 'Option C', title, bullets: string[], price?, image_prompt }). Every option MUST have its own clear visual image_prompt!",
+      "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky in simple 2D CELPIP cartoon style (never ordinary, never 3D animation).",
       "- celpip_r2: image_prompt MUST specify a clean flat brochure/schedule diagram WITH readable English headings/labels.",
       "- celpip_l4 (~220 words), celpip_l5 (~310 words, 3 speakers A/B/C + 6 sequential 8s-10s Google Flow prompts in content.video_prompts), celpip_l6 (~400 words).",
       "- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.",
@@ -96,9 +117,8 @@ export async function POST(req: NextRequest) {
 
     const warnings: string[] = [];
     const hasCf = !!(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
-    if (!hasCf) warnings.push("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN تنظیم نشده؛ پرامپت عکس ذخیره شد.");
+    if (!hasCf) warnings.push("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN روی Vercel/سرور تنظیم نشده؛ فقط پرامپت عکس ذخیره شد.");
 
-    // Group S3+S4 under one shared_pair_id and generate ONE shared image
     let sharedPairId: string | null = null;
     let sharedImageUrl: string | null = null;
     const rows = [];
@@ -116,19 +136,42 @@ export async function POST(req: NextRequest) {
       if (isPair) c.shared_pair_id = sharedPairId;
 
       const id = isPair ? `${task_code === "celpip_s3" ? "pair_s3" : "pair_s4"}_${sharedPairId}` : makeId("studio", `${exam_type}|${task_code}|${title}|${String(c.prompt_text || "").slice(0, 120)}`);
+      const applyStyle = (p: string) => (CELPIP_2D_TASKS.has(task_code) ? `${p.trim()} ${CELPIP_2D_SUFFIX}` : p.trim());
 
-      if (IMAGE_TASKS.has(task_code) && c.image_prompt && hasCf) {
+      if (task_code === "celpip_s5" && hasCf) {
+        const opts = Array.isArray(c.compare_options) ? c.compare_options : [];
+        for (let i = 0; i < opts.length; i++) {
+          const opt = opts[i];
+          if (!opt?.image_prompt) continue;
+          const gen = await generateCloudflareImage(applyStyle(String(opt.image_prompt)));
+          if (!gen.buf) { warnings.push(`S5 Option ${i + 1}: ${gen.error}`); continue; }
+          const up = await uploadToBucket(supabase, `images/${id}_opt${i + 1}.png`, gen.buf);
+          if (!up.url) { warnings.push(`S5 Option ${i + 1}: ${up.error}`); continue; }
+          opt.image_url = up.url;
+          if (i === 0) { c.option_a_image = up.url; c.image_url = up.url; }
+          if (i === 1) c.option_b_image = up.url;
+        }
+        if (c.compare_counter_option?.image_prompt) {
+          const gen = await generateCloudflareImage(applyStyle(String(c.compare_counter_option.image_prompt)));
+          if (!gen.buf) warnings.push(`S5 Option C: ${gen.error}`);
+          else {
+            const up = await uploadToBucket(supabase, `images/${id}_opt3.png`, gen.buf);
+            if (!up.url) warnings.push(`S5 Option C: ${up.error}`);
+            else c.compare_counter_option.image_url = up.url;
+          }
+        }
+      } else if (IMAGE_TASKS.has(task_code) && c.image_prompt && hasCf) {
         if (isPair && sharedImageUrl) {
           c.image_url = sharedImageUrl;
         } else {
-          const buf = await generateCloudflareImage(String(c.image_prompt));
-          if (buf) {
-            const storagePath = `images/${id}.png`;
-            const { error: upErr } = await supabase.storage.from(BUCKET).upload(storagePath, buf, { contentType: "image/png", upsert: true });
-            if (!upErr) {
-              const pubUrl = supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl;
-              c.image_url = pubUrl;
-              if (isPair) sharedImageUrl = pubUrl;
+          const gen = await generateCloudflareImage(applyStyle(String(c.image_prompt)));
+          if (!gen.buf) warnings.push(`${task_code}: ${gen.error}`);
+          else {
+            const up = await uploadToBucket(supabase, `images/${id}.png`, gen.buf);
+            if (!up.url) warnings.push(`${task_code}: ${up.error}`);
+            else {
+              c.image_url = up.url;
+              if (isPair) sharedImageUrl = up.url;
             }
           }
         }
