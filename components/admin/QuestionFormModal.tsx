@@ -35,6 +35,7 @@ export default function QuestionFormModal({
   const [durationSeconds, setDurationSeconds] = useState(initialData?.duration_seconds || 60);
   const [difficulty, setDifficulty] = useState<Difficulty>(initialData?.difficulty || "Medium");
   const [isPrediction, setIsPrediction] = useState(initialData?.is_prediction || false);
+  const [questionNumber, setQuestionNumber] = useState(initialData?.question_number != null ? String(initialData.question_number) : "");
   const [isSaving, setIsSaving] = useState(false);
 
   const availableTasks = getTasks(examType, skill);
@@ -53,8 +54,7 @@ export default function QuestionFormModal({
 
     const activeTask = availableTasks.find((t) => t.code === taskCode);
     const qId = initialData?.id || `${examType}-${skill}-${taskCode}-${Date.now().toString(36)}`;
-    const isPte = examType === "pte" || (examType as string) === "pte-core";
-    const finalPrediction = isPte ? Boolean(isPrediction) : false;
+    const finalPrediction = Boolean(isPrediction);
 
     const newQuestion: ExamQuestion = {
       id: qId,
@@ -62,11 +62,12 @@ export default function QuestionFormModal({
       skill,
       task_code: taskCode,
       task_title: activeTask?.title || "Custom Task",
-      question_number: qId,
+      question_number: questionNumber.trim() || qId,
       title: title || activeTask?.title || "Untitled Question",
       difficulty,
       is_prediction: finalPrediction,
       content: {
+        ...initialData?.content,
         prompt_text: promptText,
         passage_text: passageText,
         sample_answer: sampleAnswer,
@@ -315,19 +316,33 @@ export default function QuestionFormModal({
                 <option value="Hard">Hard (دشوار)</option>
               </select>
             </div>
-            {(examType === "pte" || (examType as string) === "pte-core") && (
-              <div className="flex flex-col justify-end pb-1">
-                <label className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 dark:text-orange-400 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={isPrediction}
-                    onChange={(e) => setIsPrediction(e.target.checked)}
-                    className="rounded text-orange-600 focus:ring-orange-500"
-                  />
-                  <span>🔥 پیش‌بینی ماه (Core P)</span>
-                </label>
-              </div>
-            )}
+            
+          {/* Row 6b: Order Number & Prediction Flag (All Exams) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 items-end">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                شماره ترتیب سوال (برای پیش‌بینی: 29 به بالا)
+              </label>
+              <input
+                type="text"
+                dir="ltr"
+                value={questionNumber}
+                onChange={(e) => setQuestionNumber(e.target.value)}
+                placeholder="مثلاً 29"
+                className="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+              />
+            </div>
+            <label className="flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-300/70 bg-amber-50/70 dark:bg-amber-900/20 text-xs font-bold text-amber-800 dark:text-amber-200 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isPrediction}
+                onChange={(e) => setIsPrediction(e.target.checked)}
+                className="rounded border-amber-400"
+              />
+              <span>سوال پیش‌بینی / جدید (نمایش بعد از ۲۸ سوال ماک)</span>
+            </label>
+          </div>
+
           </div>
 
           {/* Footer Submit */}
