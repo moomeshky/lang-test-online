@@ -1171,7 +1171,7 @@
       "title": "Task 3: Describing a Scene",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "[CELPIP Golden — Set 10 Test B] Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/B/speaking/images/CE_pic_S_1.jpg"
     },
     {
@@ -1180,7 +1180,7 @@
       "title": "Task 4: Making Predictions",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "[CELPIP Golden — Set 10 Test B] In this picture, what do you think will most probably happen ?",
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/B/speaking/images/CE_pic_S_2.jpg"
     },
     {
