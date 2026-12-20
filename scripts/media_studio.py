@@ -1,4 +1,38 @@
-CELPIP_2D_SUFFIX = "naive hand-drawn 2D colored illustration in the style of an old ESL textbook or simple children's book, thin slightly uneven black ink pen outlines, flat light watercolor and marker washes, simple slightly awkward cartoon proportions, everyday unpolished amateurish hand-sketched look, NO 3D render, NO Pixar, NO CGI, NO anime, NO photorealism, NO digital airbrush, NO cinematic lighting"
+import re
+CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D watercolor and ink pen cartoon illustration, like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft pastel watercolor washes, simple cartoon people with dot eyes, drawn on paper:"
+
+CELPIP_2D_TASKS = {"celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"}
+CELPIP_S8_EXTRA = "isolated on a plain uncluttered white background, simple sketchy shadows"
+
+def apply_celpip_2d_style(prompt: str, task_type: str) -> str:
+    t = (task_type or "").lower().strip()
+    s = (prompt or "").strip()
+    if not any(k in t for k in ("celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "pair_s3", "pair_s4", "s3", "s4", "s5", "s8")):
+        return s
+    # Strip photography/camera phrasing that forces realistic photos
+    for pat in (
+        r",?\s*shot in[^,.]*",
+        r",?\s*with a?\s*shallow depth of field",
+        r",?\s*depth of field",
+        r",?\s*(clear\s+)?natural daylight",
+        r",?\s*cinematic lighting",
+        r",?\s*photorealistic",
+        r",?\s*photo[- ]realistic",
+        r",?\s*dslr",
+        r",?\s*bokeh",
+        r",?\s*3d render",
+        r",?\s*pixar style",
+        r"photograph of",
+        r"photo of",
+    ):
+        s = re.sub(pat, "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s{2,}", " ", s).strip(" ,.;")
+    if "naive hand-drawn 2d" not in s.lower():
+        s = f"{CELPIP_2D_SUFFIX} {s}"
+    if t == "celpip_s8" and "plain uncluttered white background" not in s.lower():
+        s = f"{s}, {CELPIP_S8_EXTRA}"
+    return s
+
 import base64, http.server, json, os, re, socketserver, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 from supabase import create_client
@@ -319,7 +353,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 qid = json.loads(body.decode("utf-8"))["id"]
                 row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
                 c = dict(row.get("content") or {})
-                prompt = c.get("image_prompt") or make_free_image_prompt(row)
+                prompt = apply_celpip_2d_style(c.get("image_prompt") or make_free_image_prompt(row), str(row.get("task_type") or row.get("task") or row.get("question_type") or row.get("part") or row.get("section") or row.get("id") or ""))
+                print("FINAL IMG PROMPT:", prompt, flush=True)
                 img_bytes, ct, ext = generate_free_image_bytes(prompt)
                 path = f"images/{qid}.{ext}"
                 SB.storage.from_(BUCKET).upload(path, img_bytes, {"content-type": ct, "upsert": "true"})
@@ -331,7 +366,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if u.path == "/api/image-prompt":
                 qid = json.loads(body.decode("utf-8"))["id"]
                 row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
-                prompt = make_free_image_prompt(row)
+                prompt = apply_celpip_2d_style(make_free_image_prompt(row), str(row.get("task_type") or row.get("task") or row.get("question_type") or row.get("part") or row.get("section") or row.get("id") or ""))
                 c = dict(row.get("content") or {}); c["image_prompt"] = prompt
                 SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
                 return self._json({"ok": True, "prompt": prompt})
@@ -382,6 +417,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._json({"ok": False, "error": str(e)}, code=500)
         self.send_response(404); self.end_headers()
 
+socketserver.TCPServer.allow_reuse_address = True
 with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:
     print(f"Media Studio running at http://localhost:{PORT}")
     httpd.serve_forever()

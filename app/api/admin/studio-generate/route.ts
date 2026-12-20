@@ -5,7 +5,7 @@ import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"]);
-const CELPIP_2D_SUFFIX = "naive hand-drawn 2D colored illustration in the style of an old ESL textbook or simple children's book, thin slightly uneven black ink pen outlines, flat light watercolor and marker washes, simple slightly awkward cartoon proportions, everyday unpolished amateurish hand-sketched look, modest natural colors, NO 3D render, NO Pixar, NO CGI, NO anime, NO photorealism, NO digital airbrush, NO cinematic lighting, NO glossy shading";
+const CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D watercolor and ink pen cartoon illustration, like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft pastel watercolor washes, simple cartoon people with dot eyes, drawn on paper:";
 const BUCKET = "exam-media";
 
 async function requireAdmin(req: NextRequest) {

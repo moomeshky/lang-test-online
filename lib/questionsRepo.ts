@@ -1662,7 +1662,11 @@ export async function fetchRemoteQuestions(options?: {
             options.taskCode.toLowerCase(),
           ]);
         }
-        const { data, error } = await query.range(from, from + 999);
+        const { data, error } = await query
+          .order("is_prediction", { ascending: true, nullsFirst: true })
+          .order("question_number", { ascending: true, nullsFirst: false })
+          .order("id", { ascending: true })
+          .range(from, from + 999);
         if (error) {
           console.warn("[questionsRepo] Supabase query notice:", error.message);
           lastSupabaseError = {
@@ -1677,6 +1681,16 @@ export async function fetchRemoteQuestions(options?: {
         collected.push(...batch);
         if (batch.length < 1000) break;
       }
+
+      collected.sort((a, b) => {
+        const aExtra = Boolean(a.is_prediction) || /^(pair_|crawler_|studio_|tg_)/i.test(String(a.id || "")) ? 1 : 0;
+        const bExtra = Boolean(b.is_prediction) || /^(pair_|crawler_|studio_|tg_)/i.test(String(b.id || "")) ? 1 : 0;
+        if (aExtra !== bExtra) return aExtra - bExtra;
+        const an = Number.isFinite(Number(a.question_number)) ? Number(a.question_number) : 999999;
+        const bn = Number.isFinite(Number(b.question_number)) ? Number(b.question_number) : 999999;
+        if (an !== bn) return an - bn;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      });
       if (!hadError && collected.length > 0) {
         lastSupabaseError = null;
         questions = collected.map(normalizeExamQuestion);
