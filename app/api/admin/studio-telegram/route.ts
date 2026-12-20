@@ -30,16 +30,15 @@ async function fetchChannelText(channel: string, pages: number): Promise<string[
     });
     if (!res.ok) throw new Error(`Telegram fetch failed (${res.status})`);
     const html = await res.text();
-    const blocks = html.split(/<div[^>]*class="[^"]*tgme_widget_message\b[^"]*"[^>]*>/i).slice(1);
-    if (!blocks.length) break;
+    const matches = Array.from(html.matchAll(/data-post="([^"]+)"[\s\S]{0,6000}?class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]*?)<\/div>/gi));
+    if (!matches.length) break;
     let minId = Infinity;
-    for (const b of blocks) {
-      const postId = b.match(/data-post="([^"]+)"/i)?.[1] || "";
+    for (const m of matches) {
+      const postId = m[1] || "";
       const numId = Number(postId.split("/").pop());
       if (!Number.isFinite(numId) || numId <= 0) continue;
       if (numId < minId) minId = numId;
-      const rawTxt = b.match(/<div[^>]*class="[^"]*tgme_widget_message_text\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1] || "";
-      const txt = rawTxt.replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+      const txt = String(m[2] || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
       if (txt.length >= 25 && !seen.has(postId)) {
         seen.add(postId);
         posts.push(`[${postId}] ${txt.slice(0, 1200)}`);
