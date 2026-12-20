@@ -22,6 +22,10 @@ export default function AdminStudioPage() {
   const [error, setError] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
   const [rows, setRows] = useState<StudioRow[]>([]);
+  const [tgUrl, setTgUrl] = useState("https://t.me/s/CELPIPQuestions");
+  const [tgExam, setTgExam] = useState<"celpip" | "pte">("celpip");
+  const [tgPages, setTgPages] = useState(1);
+  const [tgBusy, setTgBusy] = useState(false);
   const [watching, setWatching] = useState(false);
   const [watchMsg, setWatchMsg] = useState("");
 
@@ -100,6 +104,26 @@ export default function AdminStudioPage() {
     }
   };
 
+
+  const handleTelegramScan = async () => {
+    setTgBusy(true); setError(""); setWarnings([]);
+    try {
+      const res = await fetch("/api/admin/studio-telegram", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ channel: tgUrl, examOverride: tgExam, pages: tgPages }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در اسکن کانال تلگرام");
+      setRows((prev) => [...(data.rows || []), ...prev]);
+      setWarnings(data.warnings || []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error");
+    } finally {
+      setTgBusy(false);
+    }
+  };
+
   const handlePublish = async (id: string) => {
     const sb = getSupabaseClient();
     if (!sb) return;
@@ -166,6 +190,22 @@ export default function AdminStudioPage() {
         {watchMsg && <div className="text-xs text-amber-600 font-bold">{watchMsg}</div>}
         {error && <div className="text-sm text-rose-600 font-bold">{error}</div>}
         {warnings.map((w, i) => <div key={i} className="text-xs text-amber-600">{w}</div>)}
+      </div>
+
+      
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 flex flex-wrap gap-3 items-center">
+        <span className="text-sm font-bold whitespace-nowrap">اسکن کانال تلگرام:</span>
+        <input dir="ltr" value={tgUrl} onChange={(e) => setTgUrl(e.target.value)} placeholder="https://t.me/s/CELPIPQuestions" className="flex-1 min-w-[220px] px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800" />
+        <select value={tgExam} onChange={(e) => setTgExam(e.target.value as "celpip" | "pte")} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
+          <option value="celpip">CELPIP</option>
+          <option value="pte">PTE Core</option>
+        </select>
+        <select value={tgPages} onChange={(e) => setTgPages(Number(e.target.value))} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
+          {[1,2,3,4,5].map((n) => <option key={n} value={n}>{n} صفحه</option>)}
+        </select>
+        <button type="button" disabled={tgBusy || !tgUrl.trim()} onClick={handleTelegramScan} className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm disabled:opacity-50">
+          {tgBusy ? "در حال اسکن..." : "اسکن و ساخت سوالات استاندارد"}
+        </button>
       </div>
 
       <div className="space-y-4">
