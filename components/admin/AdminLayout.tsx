@@ -108,7 +108,7 @@ export default function AdminLayout({ children, activeTab }: AdminLayoutProps) {
       icon: <Layers className="w-4 h-4" />,
       active: pathname.startsWith("/admin/scraper-review"),
     },
-    { id: "studio", label: "???????? ??????", href: "/admin/studio", icon: <Sparkles className="w-4 h-4" /> },
+    { id: "studio", label: "استودیوی هوشمند", href: "/admin/studio", icon: <Sparkles className="w-4 h-4" /> },
   {
       id: "import",
       href: "/admin/import",
