@@ -1199,7 +1199,7 @@ export default function CelpipFullMockRunner({
         return (
           <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
             <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
-              Listening Part {part.part_number}: {partTitle}
+              {formatSectionHeading("Listening Part", part.part_number, part.title)}
             </h2>
 
             <div className="flex items-center gap-2 text-[15px] font-bold text-[#0d5692]">
@@ -1336,7 +1336,7 @@ export default function CelpipFullMockRunner({
                   value={practiceReadingChoice}
                   options={CELPIP_READING_PRACTICE_TASK.options}
                   onChange={(idx) => setPracticeReadingChoice(idx)}
-                  placeholder="Select an answer…"
+                  placeholder=""
                 />
               </div>
             </div>
@@ -1458,7 +1458,7 @@ export default function CelpipFullMockRunner({
             <div dir="ltr" className="bg-white min-h-[580px] lg:h-[620px] p-8 sm:p-10 flex flex-col space-y-6 font-en">
               <div className="space-y-3">
                 <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
-                  Listening Part {part.part_number}: {cleanPartTitle}
+                  {formatSectionHeading("Listening Part", part.part_number, part.title)}
                 </h2>
                 <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692]">
                   <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
@@ -1509,7 +1509,7 @@ export default function CelpipFullMockRunner({
               {/* Left Pane (50%, #f5f5f5): Part Heading + Question Audio ONLY */}
               <div className="bg-[#f5f5f5] p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] flex flex-col space-y-4">
                 <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
-                  Listening Part {part.part_number}: {part.title}
+                  {formatSectionHeading("Listening Part", part.part_number, part.title)}
                 </h2>
                 <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
                   <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
@@ -1622,7 +1622,7 @@ export default function CelpipFullMockRunner({
           <div dir="ltr" className="bg-[#eef8f9] min-h-[580px] lg:h-[620px] p-6 sm:p-8 overflow-y-auto space-y-5">
             <div className="space-y-2.5">
               <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d] font-en">
-                Listening Part {part.part_number}: {part.title}
+                {formatSectionHeading("Listening Part", part.part_number, part.title)}
               </h2>
               <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
                 <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
@@ -1787,7 +1787,7 @@ export default function CelpipFullMockRunner({
             {/* Left Pane (50%, Official #f5f5f5 + Independent Scroll) */}
             <div className="bg-[#f5f5f5] p-5 sm:p-6 border-b md:border-b-0 md:border-r border-[#cccccc] space-y-4 overflow-y-auto">
               <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
-                Reading Part {part.part_number}: {cleanReadingTitle}
+                {formatSectionHeading("Reading Part", part.part_number, part.title)}
               </h2>
               {part.part_number !== 2 && (
                 <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">

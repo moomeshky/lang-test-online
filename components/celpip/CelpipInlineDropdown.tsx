@@ -57,7 +57,7 @@ export function CelpipInlineDropdown({
       "bg-rose-50 dark:bg-rose-950/70 text-rose-900 dark:text-rose-200 border-rose-500 font-bold";
   }
 
-  const defaultLabel = placeholder ?? (compact ? "—" : "Select an answer…");
+  const defaultLabel = placeholder ?? "";
   const correctLetter =
     correctIndex !== null && correctIndex !== undefined && correctIndex >= 0
       ? options[correctIndex] || String(correctIndex + 1)
@@ -84,7 +84,7 @@ export function CelpipInlineDropdown({
               : "rounded-lg border-2 shadow-2xs pl-3 pr-8 py-1.5 text-xs sm:text-sm min-w-[200px] max-w-full"
           } ${selectStyle}`}
         >
-          <option value="" disabled>
+          <option value="" disabled className="bg-white text-slate-900">
             {defaultLabel}
           </option>
           {options.map((opt, idx) => (
@@ -166,7 +166,7 @@ export function CelpipClozeText({
               isRevealed={isRevealed}
               correctIndex={item.correctIndex}
               onChange={(optIdx) => onSelect(item.id, optIdx)}
-              placeholder={`#${blankNum} Select…`}
+              placeholder=""
             />
           </span>
         );
