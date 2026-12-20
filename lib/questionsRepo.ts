@@ -1504,6 +1504,33 @@ function deriveCleanShortTitle(
   return formatted ? `${prefix}${formatted}` : `${prefix}Speaking Passage`;
 }
 
+
+function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
+  const parseOrderNum = (v: unknown): number => {
+    const s = String(v ?? "").replace(/^#+/, "").trim();
+    if (!/^\d{1,6}$/.test(s)) return 999999;
+    const n = Number(s);
+    return Number.isFinite(n) && n > 0 ? n : 999999;
+  };
+  return arr.sort((a, b) => {
+    const aExtra =
+      Boolean(a.is_prediction) ||
+      /^(pair_|crawler_|studio_|tg_)/i.test(String(a.id || ""))
+        ? 1
+        : 0;
+    const bExtra =
+      Boolean(b.is_prediction) ||
+      /^(pair_|crawler_|studio_|tg_)/i.test(String(b.id || ""))
+        ? 1
+        : 0;
+    if (aExtra !== bExtra) return aExtra - bExtra;
+    const an = parseOrderNum(a.question_number);
+    const bn = parseOrderNum(b.question_number);
+    if (an !== bn) return an - bn;
+    return String(a.id || "").localeCompare(String(b.id || ""));
+  });
+}
+
 export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
   const isPte =
     q.exam_type === "pte" || (q.exam_type as string) === "pte-core";
@@ -1679,15 +1706,7 @@ export async function fetchRemoteQuestions(options?: {
         if (batch.length < 1000) break;
       }
 
-      collected.sort((a, b) => {
-        const aExtra = Boolean(a.is_prediction) || /^(pair_|crawler_|studio_|tg_)/i.test(String(a.id || "")) ? 1 : 0;
-        const bExtra = Boolean(b.is_prediction) || /^(pair_|crawler_|studio_|tg_)/i.test(String(b.id || "")) ? 1 : 0;
-        if (aExtra !== bExtra) return aExtra - bExtra;
-        const an = Number.isFinite(Number(a.question_number)) ? Number(a.question_number) : 999999;
-        const bn = Number.isFinite(Number(b.question_number)) ? Number(b.question_number) : 999999;
-        if (an !== bn) return an - bn;
-        return String(a.id || "").localeCompare(String(b.id || ""));
-      });
+      sortQuestionsCanonical(collected);
       if (!hadError && collected.length > 0) {
         lastSupabaseError = null;
         questions = collected.map(normalizeExamQuestion);
@@ -1847,7 +1866,7 @@ export async function loadAllQuestions(
         }
       }
 
-      const result = Array.from(map.values());
+      const result = sortQuestionsCanonical(Array.from(map.values()));
       catalogCache.set(cacheKey, result);
       return result;
     } finally {
@@ -2015,7 +2034,7 @@ export async function loadQuestionsByTask(
       (normTaskCode(q.task_code) === normTaskCode(canonicalCode) ||
         normTaskCode(q.task_code) === normTaskCode(taskCode))
   );
-  if (filtered.length > 0) return filtered;
+  if (filtered.length > 0) return sortQuestionsCanonical(filtered);
 
   // If taskCode was actually a specific question ID (e.g. "crawler_l_4_s01_b"),
   // resolve the question directly and load its real sibling task questions.
