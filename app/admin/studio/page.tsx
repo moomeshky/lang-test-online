@@ -21,6 +21,8 @@ export default function AdminStudioPage() {
   const [error, setError] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
   const [rows, setRows] = useState<StudioRow[]>([]);
+  const [watching, setWatching] = useState(false);
+  const [watchMsg, setWatchMsg] = useState("");
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
@@ -70,6 +72,30 @@ export default function AdminStudioPage() {
       setError(err instanceof Error ? err.message : "Error");
     } finally {
       setBusy(false);
+    }
+  };
+
+
+  const toggleWatcher = async () => {
+    try {
+      if (watching) {
+        await fetch("http://127.0.0.1:8000/api/capture/stop", { method: "POST" });
+        setWatching(false);
+        setWatchMsg("?????? ????? ??.");
+      } else {
+        const hdrs = await authHeaders();
+        const exam = examOverride === "auto" ? "auto" : examOverride;
+        const hint = taskOverride || "auto";
+        const r = await fetch(`http://127.0.0.1:8000/api/studio-capture/start?exam_type=${encodeURIComponent(exam)}&section_hint=${encodeURIComponent(hint)}`, {
+          method: "POST",
+          headers: hdrs,
+        });
+        if (!r.ok) throw new Error("????? ?? pteCrawler ??? ???? 8000 ?????? ???.");
+        setWatching(true);
+        setWatchMsg("???? ???! ?? Win+Shift+S ??? ?? ?? ????? ?? ?? ?????? ? ??????? ????? ?? ???? ??????.");
+      }
+    } catch (e) {
+      setWatchMsg(e instanceof Error ? e.message : "??? ?? ????? ?? pteCrawler");
     }
   };
 
@@ -134,6 +160,7 @@ export default function AdminStudioPage() {
           </button>
         </div>
 
+        {watchMsg && <div className="text-xs text-amber-600 font-bold">{watchMsg}</div>}
         {error && <div className="text-sm text-rose-600 font-bold">{error}</div>}
         {warnings.map((w, i) => <div key={i} className="text-xs text-amber-600">{w}</div>)}
       </div>
