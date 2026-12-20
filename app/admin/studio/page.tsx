@@ -1,6 +1,7 @@
 ﻿"use client";
 import React, { useState } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
+import AdminLayout from "@/components/admin/AdminLayout";
 
 interface StudioRow {
   id: string;
@@ -107,7 +108,8 @@ export default function AdminStudioPage() {
   };
 
   return (
-    <div dir="rtl" className="max-w-5xl mx-auto p-6 space-y-6" onPaste={handlePaste}>
+    <AdminLayout activeTab="studio">
+    <div dir="rtl" className="max-w-5xl mx-auto space-y-6" onPaste={handlePaste}>
       <h1 className="text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
 
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-4">
@@ -158,6 +160,7 @@ export default function AdminStudioPage() {
           >
             {busy ? "در حال ساخت..." : "ساخت سوال + مدیا"}
           </button>
+          <button type="button" onClick={toggleWatcher} className={`px-4 py-2 rounded-xl text-sm font-bold text-white ${watching ? "bg-rose-600 hover:bg-rose-500" : "bg-amber-600 hover:bg-amber-500"}`}>{watching ? "توقف شکارچی اسکرین‌شات" : "شکارچی اسکرین‌شات (Win+Shift+S)"}</button>
         </div>
 
         {watchMsg && <div className="text-xs text-amber-600 font-bold">{watchMsg}</div>}
@@ -214,5 +217,6 @@ export default function AdminStudioPage() {
         ))}
       </div>
     </div>
+    </AdminLayout>
   );
 }
