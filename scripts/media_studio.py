@@ -1,3 +1,4 @@
+CELPIP_2D_SUFFIX = "naive hand-drawn 2D colored illustration in the style of an old ESL textbook or simple children's book, thin slightly uneven black ink pen outlines, flat light watercolor and marker washes, simple slightly awkward cartoon proportions, everyday unpolished amateurish hand-sketched look, NO 3D render, NO Pixar, NO CGI, NO anime, NO photorealism, NO digital airbrush, NO cinematic lighting"
 import base64, http.server, json, os, re, socketserver, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 from supabase import create_client

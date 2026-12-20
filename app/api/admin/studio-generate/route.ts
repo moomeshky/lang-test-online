@@ -5,7 +5,7 @@ import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"]);
-const CELPIP_2D_SUFFIX = "Style: simple clean 2D flat vector-style cartoon editorial illustration typical of Canadian English exam graphics, crisp thin dark outlines, bright flat shading, clear friendly expressions, uncluttered background. Strictly NO 3D render, NO Pixar, NO Disney CGI, NO anime, NO photorealism, NO text overlays, NO watermarks.";
+const CELPIP_2D_SUFFIX = "naive hand-drawn 2D colored illustration in the style of an old ESL textbook or simple children's book, thin slightly uneven black ink pen outlines, flat light watercolor and marker washes, simple slightly awkward cartoon proportions, everyday unpolished amateurish hand-sketched look, modest natural colors, NO 3D render, NO Pixar, NO CGI, NO anime, NO photorealism, NO digital airbrush, NO cinematic lighting, NO glossy shading";
 const BUCKET = "exam-media";
 
 async function requireAdmin(req: NextRequest) {
