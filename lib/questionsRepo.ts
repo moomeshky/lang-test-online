@@ -1536,18 +1536,15 @@ export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
     q.task_code
   );
 
-  const isPrediction = isPte
-    ? Boolean(
+  const isPrediction = Boolean(
         q.is_prediction ||
           q.metadata?.frequency === "high" ||
           q.metadata?.is_prediction ||
           q.metadata?.is_core_p
-      )
-    : false;
+      );
 
   const metadata = q.metadata ? { ...q.metadata } : undefined;
   if (metadata && !isPte) {
-    delete metadata.is_prediction;
     delete metadata.is_core_p;
   }
 

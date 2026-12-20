@@ -130,8 +130,6 @@ export default function AdminQuestionsPage() {
   };
 
   const handleToggleCoreP = async (q: ExamQuestion) => {
-    const isPte = q.exam_type === "pte" || (q.exam_type as string) === "pte-core";
-    if (!isPte) return;
 
     const nextIsPrediction = !q.is_prediction;
     const updatedQ: ExamQuestion = {

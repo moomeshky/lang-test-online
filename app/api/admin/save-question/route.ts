@@ -134,9 +134,7 @@ function normalizeInputItem(item: RawQuestionPayload) {
       : `gen_${normExam}_${taskId}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 
   const isPte = normExam === "pte" || (normExam as string) === "pte-core";
-  const isPrediction = isPte
-    ? Boolean(item.is_prediction || item.metadata?.is_prediction || item.metadata?.is_core_p)
-    : false;
+  const isPrediction = Boolean(item.is_prediction || item.metadata?.is_prediction || item.metadata?.is_core_p);
 
   const rawMetadata = (item.metadata && typeof item.metadata === "object" ? { ...item.metadata } : {}) as Record<string, any>;
   if (!isPte) {
@@ -206,7 +204,7 @@ function normalizeInputItem(item: RawQuestionPayload) {
       explanation_fa: explanationFa,
       correct_answer: correctAnswer,
       task_title: taskTitle,
-      is_prediction: isPte ? isPrediction : false,
+      is_prediction: Boolean(isPrediction ),
       ...rawMetadata,
     },
   };
@@ -221,6 +219,7 @@ function normalizeInputItem(item: RawQuestionPayload) {
     title,
     difficulty,
     is_prediction: isPrediction,
+      ...(q.question_number !== undefined && q.question_number !== null && String(q.question_number).trim() !== "" ? { question_number: String(q.question_number).trim() } : {}),
     status,
     curation_tier: curationTier,
     quality_score: qualityScore,
