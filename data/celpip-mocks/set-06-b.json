@@ -1233,7 +1233,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You work in a retail store. You have a co-worker who always takes a very long lunch break so she can eat with her friend. This means that you always have to take a short lunch break, because the boss has strict rules about what time you must come back Choose ONE: EITHER Talk to your co-worker. Explain the problem and how you would like to resolve it. OR Talk to your boss. Explain what the problem is and what you think your boss should do."
+      "prompt_text": "You work in a retail store. You have a co-worker who always takes a very long lunch break so she can eat with her friend. This means that you always have to take a short lunch break, because the boss has strict rules about what time you must come back\nChoose ONE:EITHER\nTalk to your co-worker. Explain the problem and how you would like to resolve it.\nOR\nTalk to your boss. Explain what the problem is and what you think your boss should do."
     },
     {
       "task_number": 7,

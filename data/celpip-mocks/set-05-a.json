@@ -1232,7 +1232,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are the soccer coach at a high school. This year is the first time that your soccer team qualified to compete in the national soccer match, but the competition is in another province. The school principal says that the school cannot afford to pay for the team’s travel and accommodation costs. Choose ONE: EITHER Explain to the school principal why the team should attend the soccer match. OR Explain to the team members why they cannot attend the soccer match."
+      "prompt_text": "You are the soccer coach at a high school. This year is the first time that your soccer team qualified to compete in the national soccer match, but the competition is in another province. The school principal says that the school cannot afford to pay for the team’s travel and accommodation costs.\nChoose ONE:EITHER\nExplain to the school principal why the team should attend the soccer match.\nOR\nExplain to the team members why they cannot attend the soccer match."
     },
     {
       "task_number": 7,

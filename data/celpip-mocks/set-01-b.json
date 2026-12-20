@@ -1239,7 +1239,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your child’s school has asked you to help with a class field trip. Your friend bought you tickets to a baseball game for that same day. The school will cancel the field trip if there are not enough parents, but your friend will be upset if you cannot go to the baseball game because the tickets were expensive. Choose ONE: EITHER Talk to the school. Explain why you cannot help with the field trip. OR Talk to your friend. Explain why you cannot attend the game."
+      "prompt_text": "Your child’s school has asked you to help with a class field trip. Your friend bought you tickets to a baseball game for that same day. The school will cancel the field trip if there are not enough parents, but your friend will be upset if you cannot go to the baseball game because the tickets were expensive.\nChoose ONE:EITHER\nTalk to the school. Explain why you cannot help with the field trip.\nOR\nTalk to your friend. Explain why you cannot attend the game."
     },
     {
       "task_number": 7,

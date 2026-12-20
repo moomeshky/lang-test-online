@@ -1236,7 +1236,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You have become friends with one of your co-workers, Tina. You and two other co-workers, David and Anya, recently overheard your boss saying that Tina will be fired if she does not start working harder. Anya says that you should tell Tina what you heard, but David says that you should not tell Tina what you heard. Choose ONE: EITHER Talk to Anya. Explain why you will not tell Tina what you heard. OR Talk to David. Explain why you will tell Tina what you heard."
+      "prompt_text": "You have become friends with one of your co-workers, Tina. You and two other co-workers, David and Anya, recently overheard your boss saying that Tina will be fired if she does not start working harder. Anya says that you should tell Tina what you heard, but David says that you should not tell Tina what you heard.\nChoose ONE:EITHER\nTalk to Anya. Explain why you will not tell Tina what you heard.\nOR\nTalk to David. Explain why you will tell Tina what you heard."
     },
     {
       "task_number": 7,

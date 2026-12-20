@@ -1238,7 +1238,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You and three co-workers, Alice, George, and Mike, work together on a project. Alice frequently calls in sick on Mondays. George thinks Alice is lying to get extra vacation time and wants the group to report her to the supervisor. Mike thinks Alice could really be sick and that the three of you should not get involved. Choose ONE: EITHER Talk to George. Explain why the three of you should not get involved. OR Talk to Mike. Explain why the three of you should report Alice."
+      "prompt_text": "You and three co-workers, Alice, George, and Mike, work together on a project. Alice frequently calls in sick on Mondays. George thinks Alice is lying to get extra vacation time and wants the group to report her to the supervisor. Mike thinks Alice could really be sick and that the three of you should not get involved.\nChoose ONE:EITHER\nTalk to George. Explain why the three of you should not get involved.\nOR\nTalk to Mike. Explain why the three of you should report Alice."
     },
     {
       "task_number": 7,

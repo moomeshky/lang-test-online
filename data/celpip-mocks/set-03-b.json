@@ -1239,7 +1239,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your co-worker, Alex, needs help with a project. You made plans to meet with him and discuss the project at 3:00 p.m. However, your boss, Mrs. Smith, has just told you that she needs to meet with you at 3:00 p.m. to discuss a new assignment. Choose ONE: EITHER Talk to Alex. Explain why you cannot meet with him today. OR Talk to Mrs. Smith. Explain why you cannot meet with her today."
+      "prompt_text": "Your co-worker, Alex, needs help with a project. You made plans to meet with him and discuss the project at 3:00 p.m. However, your boss, Mrs. Smith, has just told you that she needs to meet with you at 3:00 p.m. to discuss a new assignment.\nChoose ONE:EITHER\nTalk to Alex. Explain why you cannot meet with him today.\nOR\nTalk to Mrs. Smith. Explain why you cannot meet with her today."
     },
     {
       "task_number": 7,

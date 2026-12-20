@@ -1227,7 +1227,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your birthday is week and you are hosting a dinner. You have invited your friend, who is excited to come to your birthday party. However, your aunt insists that the party should be for family only, to make it more private and comfortable. Choose ONE: EITHER Talk to your aunt. Explain why your friend is still invited to the party. OR Talk to your friend. Explain why he is no longer invited to the party."
+      "prompt_text": "Your birthday is week and you are hosting a dinner. You have invited your friend, who is excited to come to your birthday party. However, your aunt insists that the party should be for family only, to make it more private and comfortable.\nChoose ONE:EITHER\nTalk to your aunt. Explain why your friend is still invited to the party.\nOR\nTalk to your friend. Explain why he is no longer invited to the party."
     },
     {
       "task_number": 7,

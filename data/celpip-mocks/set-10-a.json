@@ -1235,7 +1235,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your boss hired a new employee, Alistair, and asked you and your co-workers, Eun-Jung and Chuni, to train him. After one month, Alistair keeps making mistakes and is not listening to your feedback. Eun-Jung thinks that you should explain to your boss why Alistair should be fired. Chuni thinks that you should try talking to Alistair again and tell him why he needs to do better. Choose ONE: EITHER Talk to Eun-Jung. Explain why you should talk to Alistair one more time. OR Talk to Chuni. Explain why Alistair needs to be fired."
+      "prompt_text": "Your boss hired a new employee, Alistair, and asked you and your co-workers, Eun-Jung and Chuni, to train him. After one month, Alistair keeps making mistakes and is not listening to your feedback. Eun-Jung thinks that you should explain to your boss why Alistair should be fired. Chuni thinks that you should try talking to Alistair again and tell him why he needs to do better.\nChoose ONE:EITHER\nTalk to Eun-Jung. Explain why you should talk to Alistair one more time.\nOR\nTalk to Chuni. Explain why Alistair needs to be fired."
     },
     {
       "task_number": 7,

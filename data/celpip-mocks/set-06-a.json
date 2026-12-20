@@ -1235,7 +1235,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are an accountant in a busy firm. Your friend works in a volunteer organization, and he wants you to do the organization’s income taxes as a personal favour for free. You ask a colleague what to do, and your colleague reminds you that this is against company policy. Choose ONE: EITHER Talk to your colleague and explain why you need to help your friend’s organization. OR Talk to your friend. Explain why you cannot help him with the organization’s taxes."
+      "prompt_text": "You are an accountant in a busy firm. Your friend works in a volunteer organization, and he wants you to do the organization’s income taxes as a personal favour for free. You ask a colleague what to do, and your colleague reminds you that this is against company policy.\nChoose ONE:EITHER\nTalk to your colleague and explain why you need to help your friend’s organization.\nOR\nTalk to your friend. Explain why you cannot help him with the organization’s taxes."
     },
     {
       "task_number": 7,

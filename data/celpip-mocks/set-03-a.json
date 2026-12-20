@@ -1231,7 +1231,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your co-worker, John, has invited you to his birthday party. You agreed to go to his party weeks ago. However, you just found out that your cousin, Lily, is graduating university the same day and your family is having a graduation party for her. Choose ONE: EITHER Talk to John. Explain why you cannot go to his birthday party. OR Talk to Lily. Explain why you cannot go to her graduation party."
+      "prompt_text": "Your co-worker, John, has invited you to his birthday party. You agreed to go to his party weeks ago. However, you just found out that your cousin, Lily, is graduating university the same day and your family is having a graduation party for her.\nChoose ONE:EITHER\nTalk to John. Explain why you cannot go to his birthday party.\nOR\nTalk to Lily. Explain why you cannot go to her graduation party."
     },
     {
       "task_number": 7,

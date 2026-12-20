@@ -1235,7 +1235,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You recently borrowed your neighbour’s barbecue and she needs it back today. You cannot access the barbecue on your balcony because you have lost the key to the balcony door. The only way to get it is to go through the backyard and up the fire escape stairs, but your landlord has a strict rule against doing so. Choose ONE: EITHER Talk to your landlord. Tell him why you have to break the rule. OR Talk to your neighbour. Tell her why you can’t return her barbecue today."
+      "prompt_text": "You recently borrowed your neighbour’s barbecue and she needs it back today. You cannot access the barbecue on your balcony because you have lost the key to the balcony door. The only way to get it is to go through the backyard and up the fire escape stairs, but your landlord has a strict rule against doing so.\nChoose ONE:EITHER\nTalk to your landlord. Tell him why you have to break the rule.\nOR\nTalk to your neighbour. Tell her why you can’t return her barbecue today."
     },
     {
       "task_number": 7,

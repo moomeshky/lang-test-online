@@ -1232,7 +1232,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your co-worker Denny asked you to help him meet the deadline for an important project this weekend, but you have already promised to help your friend Samantha move. However, Denny might be fired if he does not finish the project on time. On the other hand, Samantha cannot move into her apartment without your help. Choose ONE: EITHER Talk to Denny. Explain why you cannot help him. OR Talk to Samantha. Explain why you cannot help her."
+      "prompt_text": "Your co-worker Denny asked you to help him meet the deadline for an important project this weekend, but you have already promised to help your friend Samantha move. However, Denny might be fired if he does not finish the project on time. On the other hand, Samantha cannot move into her apartment without your help.\nChoose ONE:EITHER\nTalk to Denny. Explain why you cannot help him.\nOR\nTalk to Samantha. Explain why you cannot help her."
     },
     {
       "task_number": 7,

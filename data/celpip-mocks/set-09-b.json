@@ -1239,7 +1239,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your two best friends, Joe and Susan, got married recently and are discussing a job offered to Joe that would require them to move to another province. Joe wants to take the job and move to the other province because the job pays well. Susan doesn’t want to move because they would have to leave her parents and their friends. Choose ONE: EITHER Talk to Joe. Explain why you think he should NOT take the job. OR Talk to Susan. Explain why you think Joe should take the job."
+      "prompt_text": "Your two best friends, Joe and Susan, got married recently and are discussing a job offered to Joe that would require them to move to another province. Joe wants to take the job and move to the other province because the job pays well. Susan doesn’t want to move because they would have to leave her parents and their friends.\nChoose ONE:EITHER\nTalk to Joe. Explain why you think he should NOT take the job.\nOR\nTalk to Susan. Explain why you think Joe should take the job."
     },
     {
       "task_number": 7,

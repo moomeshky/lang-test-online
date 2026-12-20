@@ -1235,7 +1235,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are taking a college course and have a group project due week. One of your group members, Andy, has not completed his part of the project because he has been busy at work. He wants to ask for an extension. The instructor, Ms. Pratt, said that she would only give extensions for special situations. Choose ONE: EITHER Talk to Andy. Explain why he must complete his work. OR Talk to Ms. Pratt. Explain why your group should get an extension."
+      "prompt_text": "You are taking a college course and have a group project due week. One of your group members, Andy, has not completed his part of the project because he has been busy at work. He wants to ask for an extension. The instructor, Ms. Pratt, said that she would only give extensions for special situations.\nChoose ONE:EITHER\nTalk to Andy. Explain why he must complete his work.\nOR\nTalk to Ms. Pratt. Explain why your group should get an extension."
     },
     {
       "task_number": 7,

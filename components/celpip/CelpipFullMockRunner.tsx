@@ -92,6 +92,19 @@ function formatSectionHeading(prefix: string, num: number, rawTitle?: string): s
   return `${base}: ${cleaned}`;
 }
 
+
+function formatSpeakingPrompt(taskNum: number, raw?: string): string {
+  const text = String(raw || "");
+  if (taskNum !== 6) return text;
+  if (!/Choose\s+ONE\s*:/i.test(text) || !/\bEITHER\b/.test(text) || !/\bOR\b/.test(text)) return text;
+  return text
+    .replace(/\s*Choose\s+ONE\s*:\s*/i, "\nChoose ONE:\n")
+    .replace(/\s*\bEITHER\b\s*:?\s*/, "EITHER\n")
+    .replace(/\s*\bOR\b\s*:?\s*/, "\nOR\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export default function CelpipFullMockRunner({
   mock,
 }: CelpipFullMockRunnerProps) {
@@ -1956,7 +1969,7 @@ export default function CelpipFullMockRunner({
                 className="text-[14px] text-[#222222] leading-[1.65] whitespace-pre-line font-en"
                 dir="ltr"
               >
-                {task.prompt_text}
+                <span className="whitespace-pre-line">{task.prompt_text}</span>
               </div>
             </div>
 
@@ -2258,7 +2271,7 @@ export default function CelpipFullMockRunner({
                   <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                     i
                   </span>
-                  <span>{task.prompt_text}</span>
+                  <span className="whitespace-pre-line">{formatSpeakingPrompt(task.task_number, task.prompt_text)}</span>
                 </div>
 
                 {task.image_url ? (

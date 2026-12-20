@@ -1239,7 +1239,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "A close cousin who lives in another country is coming to visit for a year. She tells you that she would like to stay at your place to explore your country’s culture and to spend some time with you. Your roommate does not agree, and says you will have to move out if she comes. Choose ONE: EITHER Talk to your cousin. Explain why she cannot move in for a year. OR Talk to your roommate. Explain why your cousin should be allowed to move in with you for a year."
+      "prompt_text": "A close cousin who lives in another country is coming to visit for a year. She tells you that she would like to stay at your place to explore your country’s culture and to spend some time with you. Your roommate does not agree, and says you will have to move out if she comes.\nChoose ONE:EITHER\nTalk to your cousin. Explain why she cannot move in for a year.\nOR\nTalk to your roommate. Explain why your cousin should be allowed to move in with you for a year."
     },
     {
       "task_number": 7,

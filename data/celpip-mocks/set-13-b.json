@@ -1228,7 +1228,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your 15-year-old friend, John, wants to go to an outdoor music festival to see his favourite musician. He has saved up money to buy a ticket. Your friend’s mother does not want him to go because she is worried that he’s too young to go by himself. Choose ONE: EITHER Talk to John. Explain why he should not go to the music festival. OR Talk to John’s mother. Explain why she should let John go to the music festival."
+      "prompt_text": "Your 15-year-old friend, John, wants to go to an outdoor music festival to see his favourite musician. He has saved up money to buy a ticket. Your friend’s mother does not want him to go because she is worried that he’s too young to go by himself.\nChoose ONE:EITHER\nTalk to John. Explain why he should not go to the music festival.\nOR\nTalk to John’s mother. Explain why she should let John go to the music festival."
     },
     {
       "task_number": 7,

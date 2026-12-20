@@ -1229,7 +1229,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your cousin, Julia, is a scholarship student who has no work experience. To obtain work experience, she needs to drop one of her courses to make time for a part-time job. Her brother, Matt, says that Julia should focus completely on her studies because she needs to complete ten courses per term in order to keep her scholarship. Choose ONE: EITHER Talk to Julia. Explain why she should focus completely on her studies. OR Talk to Matt. Explain why Julia should drop a course to make time for a part-time job."
+      "prompt_text": "Your cousin, Julia, is a scholarship student who has no work experience. To obtain work experience, she needs to drop one of her courses to make time for a part-time job. Her brother, Matt, says that Julia should focus completely on her studies because she needs to complete ten courses per term in order to keep her scholarship.\nChoose ONE:EITHER\nTalk to Julia. Explain why she should focus completely on her studies.\nOR\nTalk to Matt. Explain why Julia should drop a course to make time for a part-time job."
     },
     {
       "task_number": 7,

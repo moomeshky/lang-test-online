@@ -1209,7 +1209,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your colleague, Karen, wants to arrange a team-building picnic in order to improve communication and morale at work. She believes that it should be mandatory for all employees in the department. Your other co-worker, Dennis, thinks social events are a waste of time and that the picnic should be optional. Choose ONE: EITHER A.Talk to Karen. Explain why the picnic should be optional. OR B.Talk to Dennis. Explain why the picnic should be mandatory."
+      "prompt_text": "Your colleague, Karen, wants to arrange a team-building picnic in order to improve communication and morale at work. She believes that it should be mandatory for all employees in the department. Your other co-worker, Dennis, thinks social events are a waste of time and that the picnic should be optional.\nChoose ONE:EITHER\nA.Talk to Karen. Explain why the picnic should be optional.\nOR\nB.Talk to Dennis. Explain why the picnic should be mandatory."
     },
     {
       "task_number": 7,

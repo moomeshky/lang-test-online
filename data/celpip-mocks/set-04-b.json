@@ -1237,7 +1237,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You have known your close friend Lissa since childhood. She is getting married and has invited you to her wedding. Unfortunately, her wedding is right before two of your most difficult final exams. Choose ONE: EITHER Explain to your friend why you cannot be at her wedding. OR Explain to your professors why you would like to reschedule your exams."
+      "prompt_text": "You have known your close friend Lissa since childhood. She is getting married and has invited you to her wedding. Unfortunately, her wedding is right before two of your most difficult final exams.\nChoose ONE:EITHER\nExplain to your friend why you cannot be at her wedding.\nOR\nExplain to your professors why you would like to reschedule your exams."
     },
     {
       "task_number": 7,

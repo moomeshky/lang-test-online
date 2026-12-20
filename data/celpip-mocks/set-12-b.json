@@ -1229,7 +1229,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are going on vacation with your cousin and your friend. The flight attendant on the plane you boarded tells you that the flight is too full and offers the three of you $500 each, in cash, to take a different flight the morning. Your cousin doesn’t want to miss one night of the vacation and therefore wants to refuse the $500. Your friend says the extra money will help pay for the vacation. Choose ONE: EITHER Talk to your cousin. Explain why it is best to take the flight tomorrow morning. OR Talk to your friend. Explain why it is best to stay on this flight."
+      "prompt_text": "You are going on vacation with your cousin and your friend. The flight attendant on the plane you boarded tells you that the flight is too full and offers the three of you $500 each, in cash, to take a different flight the morning. Your cousin doesn’t want to miss one night of the vacation and therefore wants to refuse the $500. Your friend says the extra money will help pay for the vacation.\nChoose ONE:EITHER\nTalk to your cousin. Explain why it is best to take the flight tomorrow morning.\nOR\nTalk to your friend. Explain why it is best to stay on this flight."
     },
     {
       "task_number": 7,

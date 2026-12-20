@@ -1241,7 +1241,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You have recently started a new job. An employee at your new workplace is retiring and a colleague, Ming, has asked everyone to chip in $30 for a retirement gift. However, you do not know the person who is retiring and your spouse believes that you should not spend this much money on a gift for a stranger. Choose ONE: EITHER Talk to Ming. Explain why you should not have to chip in any money for a retirement gift. OR Talk to your spouse. Explain why you should chip in the money for a retirement gift."
+      "prompt_text": "You have recently started a new job. An employee at your new workplace is retiring and a colleague, Ming, has asked everyone to chip in $30 for a retirement gift. However, you do not know the person who is retiring and your spouse believes that you should not spend this much money on a gift for a stranger.\nChoose ONE:EITHER\nTalk to Ming. Explain why you should not have to chip in any money for a retirement gift.\nOR\nTalk to your spouse. Explain why you should chip in the money for a retirement gift."
     },
     {
       "task_number": 7,

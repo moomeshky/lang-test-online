@@ -1233,7 +1233,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You and two friends, Steven and Alison, see a teenager break the window of a neighbour’s house and run away. Steven wants to tell the teenager’s parents first. Alison wants to tell the neighbour first. Choose ONE: EITHER Talk to Steven. Explain why you prefer to talk to the neighbour first. OR Talk to Alison. Explain why you prefer to talk to the parents first."
+      "prompt_text": "You and two friends, Steven and Alison, see a teenager break the window of a neighbour’s house and run away. Steven wants to tell the teenager’s parents first. Alison wants to tell the neighbour first.\nChoose ONE:EITHER\nTalk to Steven. Explain why you prefer to talk to the neighbour first.\nOR\nTalk to Alison. Explain why you prefer to talk to the parents first."
     },
     {
       "task_number": 7,

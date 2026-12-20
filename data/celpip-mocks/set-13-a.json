@@ -1229,7 +1229,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You know that one of your co-workers, who is going to retire in a few months, has been stealing from the company. You have seen him putting office supplies and computer parts in his bag on several occasions, and you have told some other co-workers about it. Your co-worker Sam thinks that you should not bother reporting the theft, since the man is about to retire. Another co-worker, Erin, thinks that you need to report the theft to your boss as soon as possible. Choose ONE: EITHER Talk to Sam. Explain why you want to report the theft. OR Talk to Erin. Explain why you do not want to report the theft."
+      "prompt_text": "You know that one of your co-workers, who is going to retire in a few months, has been stealing from the company. You have seen him putting office supplies and computer parts in his bag on several occasions, and you have told some other co-workers about it. Your co-worker Sam thinks that you should not bother reporting the theft, since the man is about to retire. Another co-worker, Erin, thinks that you need to report the theft to your boss as soon as possible.\nChoose ONE:EITHER\nTalk to Sam. Explain why you want to report the theft.\nOR\nTalk to Erin. Explain why you do not want to report the theft."
     },
     {
       "task_number": 7,

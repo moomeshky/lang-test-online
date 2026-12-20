@@ -1229,7 +1229,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "A co-worker would like to trade shifts with you so that she can attend a concert. She has been waiting for years for the opportunity to see this concert. If you agree to trade shifts with your co-worker, you will miss your friend’s birthday party. Choose ONE: EITHER Talk to your co-worker. Explain why you cannot trade shifts with her. OR Talk to your friend. Explain why you won’t be able to attend her birthday party."
+      "prompt_text": "A co-worker would like to trade shifts with you so that she can attend a concert. She has been waiting for years for the opportunity to see this concert. If you agree to trade shifts with your co-worker, you will miss your friend’s birthday party.\nChoose ONE:EITHER\nTalk to your co-worker. Explain why you cannot trade shifts with her.\nOR\nTalk to your friend. Explain why you won’t be able to attend her birthday party."
     },
     {
       "task_number": 7,

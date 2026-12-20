@@ -1229,7 +1229,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your colleague, Adam, is going to visit a client tomorrow. He wants to dress informally to stress his individuality. Your co-worker, Suzanne, believes that formal style is always better. Choose ONE: EITHER Talk to Suzanne. Explain that informal clothing can be appropriate. OR Talk to Adam. Explain why formal clothing is better for a business meeting."
+      "prompt_text": "Your colleague, Adam, is going to visit a client tomorrow. He wants to dress informally to stress his individuality. Your co-worker, Suzanne, believes that formal style is always better.\nChoose ONE:EITHER\nTalk to Suzanne. Explain that informal clothing can be appropriate.\nOR\nTalk to Adam. Explain why formal clothing is better for a business meeting."
     },
     {
       "task_number": 7,

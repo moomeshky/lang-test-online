@@ -1238,7 +1238,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You and Mike work in a department store, and Mike is talking to a customer who wants to return a coffeemaker he bought there. The customer doesn’t have his receipt, but you remember selling him the coffeemaker the day before. Mike is refusing to refund the coffeemaker, but the customer is getting upset and just wants his money back. Choose ONE: EITHER Explain to Mike that you sold the coffeemaker to the man the day before, and he should give a full refund. OR Explain to the customer that the store policy is that you must have the original receipt to return an item, so he cannot get a refund for the coffeemaker."
+      "prompt_text": "You and Mike work in a department store, and Mike is talking to a customer who wants to return a coffeemaker he bought there. The customer doesn’t have his receipt, but you remember selling him the coffeemaker the day before. Mike is refusing to refund the coffeemaker, but the customer is getting upset and just wants his money back.\nChoose ONE:EITHER\nExplain to Mike that you sold the coffeemaker to the man the day before, and he should give a full refund.\nOR\nExplain to the customer that the store policy is that you must have the original receipt to return an item, so he cannot get a refund for the coffeemaker."
     },
     {
       "task_number": 7,

@@ -1236,7 +1236,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your family is organizing a party. Your brother wants to invite your cousin James whom he has not seen in a long time. Your sister does not want to invite James because he smokes a lot and she dislikes the smell of smoke. Choose ONE: EITHER Talk to your brother. Explain why your cousin should not be invited. OR Talk to your sister. Explain why your cousin should be invited."
+      "prompt_text": "Your family is organizing a party. Your brother wants to invite your cousin James whom he has not seen in a long time. Your sister does not want to invite James because he smokes a lot and she dislikes the smell of smoke.\nChoose ONE:EITHER\nTalk to your brother. Explain why your cousin should not be invited.\nOR\nTalk to your sister. Explain why your cousin should be invited."
     },
     {
       "task_number": 7,

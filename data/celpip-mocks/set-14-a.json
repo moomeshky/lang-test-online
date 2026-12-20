@@ -1231,7 +1231,7 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your best friend is visiting your city for 1 week and has asked to stay with you and your roommate. She doesn’t want to stay at a hotel because it is very expensive. Your roommate does not want her to stay at your place because your friend is very messy. Choose ONE: EITHER Talk to your best friend. Explain why you cannot let her stay at your place. OR Talk to your roommate. Explain why you should let your friend stay at your place."
+      "prompt_text": "Your best friend is visiting your city for 1 week and has asked to stay with you and your roommate. She doesn’t want to stay at a hotel because it is very expensive. Your roommate does not want her to stay at your place because your friend is very messy.\nChoose ONE:EITHER\nTalk to your best friend. Explain why you cannot let her stay at your place.\nOR\nTalk to your roommate. Explain why you should let your friend stay at your place."
     },
     {
       "task_number": 7,
