@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -80,6 +80,16 @@ function formatClock(sec: number): string {
   const m = Math.floor(safe / 60);
   const s = safe % 60;
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function formatSectionHeading(prefix: string, num: number, rawTitle?: string): string {
+  const cleaned = String(rawTitle || "")
+    .replace(/^(?:Speaking|Writing|Reading|Listening)\s+(?:Task|Part)\s+\d+\s*[:\-—]?\s*/i, "")
+    .replace(/^(?:Task|Part)\s+\d+\s*[:\-—]?\s*/i, "")
+    .trim();
+  const base = `${prefix} ${num}`;
+  if (!cleaned || cleaned.toLowerCase() === `task ${num}` || cleaned.toLowerCase() === `part ${num}`) return base;
+  return `${base}: ${cleaned}`;
 }
 
 export default function CelpipFullMockRunner({
@@ -1820,7 +1830,7 @@ export default function CelpipFullMockRunner({
                     .map((para) => para.trim())
                     .filter(Boolean)
                     .map((para, pIdx) => (
-                      <p key={pIdx} className="whitespace-pre-line">
+                      <p key={pIdx} className="mb-3 last:mb-0 leading-relaxed whitespace-pre-line">
                         {para}
                       </p>
                     ))}
@@ -1932,7 +1942,7 @@ export default function CelpipFullMockRunner({
             {/* Left Pane (50%, Pure White #ffffff): Task Heading + Scenario */}
             <div className="bg-white p-6 border-b lg:border-b-0 lg:border-r border-[#cccccc] space-y-4 overflow-y-auto">
               <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
-                Writing Task {task.task_number}: {task.title}
+                {formatSectionHeading("Writing Task", task.task_number, task.title)}
               </h2>
               <div className="flex items-center gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en">
                 <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 font-serif">
@@ -2125,7 +2135,7 @@ export default function CelpipFullMockRunner({
             }`}
           >
             <h2 className="text-[22px] sm:text-[24px] font-normal text-[#004f4d] font-en">
-              Speaking Task {task.task_number}: {task.title}
+              {formatSectionHeading("Speaking Task", task.task_number, task.title)}
             </h2>
 
             {isS5TwoStage ? (

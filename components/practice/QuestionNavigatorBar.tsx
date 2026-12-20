@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
@@ -45,12 +45,7 @@ export default function QuestionNavigatorBar({
       `[data-pill-index="${currentIndex}"]`
     ) as HTMLElement | null;
     if (activeEl) {
-      const scrollLeft =
-        activeEl.offsetLeft - container.offsetWidth / 2 + activeEl.offsetWidth / 2;
-      container.scrollTo({
-        left: scrollLeft,
-        behavior: "smooth",
-      });
+      activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     }
   }, [currentIndex]);
 
@@ -246,6 +241,8 @@ export default function QuestionNavigatorBar({
   const pillTrack = (
     <div
       ref={scrollContainerRef}
+      dir="ltr"
+      onWheel={(e) => { if (e.deltaY !== 0) e.currentTarget.scrollLeft += e.deltaY; }}
       className={`flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scroll-smooth ${
         isCustomRow ? "min-w-0 flex-1 px-2 no-scrollbar" : position === "bottom" ? "mt-2" : ""
       }`}
