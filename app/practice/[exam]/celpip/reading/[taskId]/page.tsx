@@ -340,31 +340,7 @@ function CelpipReadingContent() {
 
     return (
         <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4">
-            {/* Simulator vs Practice Mode Banner & Switcher */}
-            <div
-                dir="rtl"
-                className={`rounded-2xl border p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${
-                    isSimulation
-                        ? "bg-rose-600 text-white border-rose-500 shadow-sm"
-                        : "bg-emerald-600 text-white border-emerald-500 shadow-sm"
-                }`}
-            >
-                <div className="flex items-center gap-2.5 text-xs">
-                    <span className="text-lg">{isSimulation ? "🔒" : "🌱"}</span>
-                    <div>
-                        <span className="font-black text-white">
-                            {isSimulation
-                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP (Official Exam Simulator)"
-                                : "حالت تمرین آزاد و آموزشی (Flexible Practice Mode)"}
-                        </span>
-                        <p className="text-[11px] opacity-90 mt-0.5">
-                            {isSimulation
-                                ? "تایمر رسمی بخش غیرقابل توقف • نمایش صفحه دو ستونی (متن در چپ، سوالات در راست) • قفل بودن پاسخنامه تا ثبت نهایی کل بخش"
-                                : "امکان توقف و ریست تایمر • قابلیت مشاهده پاسخ تشریحی هر سوال به صورت تکی در حین تمرین • امکان تلاش مجدد"}
-                        </p>
-                    </div>
-                </div>
-            </div>
+            
 
             {questions.length > 0 && (
                 <QuestionNavigatorBar

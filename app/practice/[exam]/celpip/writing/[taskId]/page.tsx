@@ -325,66 +325,7 @@ function CelpipWritingContent() {
     // Runner View
     return (
         <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4 overflow-x-hidden">
-            {/* 3-Mode Banner & Switcher (Practice | Exam | Mock) */}
-            <div
-                dir="rtl"
-                className={`rounded-2xl border p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition-all ${
-                    studyMode === "mock"
-                        ? "bg-rose-900 text-white border-rose-800 shadow-sm"
-                        : isExamOrMock
-                        ? "bg-rose-600 text-white border-rose-500 shadow-sm"
-                        : "bg-emerald-600 text-white border-emerald-500 shadow-sm"
-                }`}
-            >
-                <div className="flex items-center gap-2.5 text-xs min-w-0">
-                    <span className="text-lg shrink-0">
-                        {studyMode === "mock" ? "🏁" : isExamOrMock ? "🔒" : "🌱"}
-                    </span>
-                    <div className="min-w-0">
-                        <span className="font-black text-white">
-                            {studyMode === "mock"
-                                ? "حالت آزمون ماک CELPIP (Full Mock Writing)"
-                                : isExamOrMock
-                                ? "حالت شبیه‌ساز رسمی آزمون CELPIP (Exam Simulator)"
-                                : "حالت تمرین آزاد و آموزشی (Practice & Learning)"}
-                        </span>
-                        <p className="text-[11px] opacity-90 mt-0.5">
-                            {isExamOrMock
-                                ? `تایمر رسمی غیرقابل توقف (${taskNum === "1" ? "۲۷ دقیقه" : "۲۶ دقیقه"}) • شمارنده کلمات رسمی (۱۵۰ تا ۲۰۰ کلمه) • قفل بودن راهنما و نمونه پاسخ تا ثبت نهایی`
-                                : "امکان توقف و ریست تایمر • حالت Ghost Writing (تایپ روی نمونه پاسخ CLB 10) • ترجمه فارسی، شابلون‌های آماده و نکات کلیدی"}
-                        </p>
-                    </div>
-                </div>
-
-                <div
-                    role="radiogroup"
-                    aria-label="Writing Mode"
-                    className="inline-flex items-center gap-1 bg-black/20 p-1 rounded-xl shrink-0"
-                >
-                    {(
-                        [
-                            { id: "practice", label: "تمرین آزاد" },
-                            { id: "exam", label: "حالت آزمون" },
-                            { id: "mock", label: "آزمون ماک" },
-                        ] as const
-                    ).map((m) => (
-                        <button
-                            key={m.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={studyMode === m.id}
-                            onClick={() => switchMode(m.id)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
-                                studyMode === m.id
-                                    ? "bg-white text-slate-900 shadow-2xs"
-                                    : "text-white/85 hover:text-white hover:bg-white/10"
-                            }`}
-                        >
-                            {m.label}
-                        </button>
-                    ))}
-                </div>
-            </div>
+            
 
             {/* Question Navigator Carousel with Back to List Button */}
             {questions.length > 0 && (
