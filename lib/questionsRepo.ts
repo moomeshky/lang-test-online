@@ -1515,12 +1515,12 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
   return arr.sort((a, b) => {
     const aExtra =
       Boolean(a.is_prediction) ||
-      /^(pair_|crawler_|studio_|tg_)/i.test(String(a.id || ""))
+      /^(pair_|studio_|tg_)/i.test(String(a.id || ""))
         ? 1
         : 0;
     const bExtra =
       Boolean(b.is_prediction) ||
-      /^(pair_|crawler_|studio_|tg_)/i.test(String(b.id || ""))
+      /^(pair_|studio_|tg_)/i.test(String(b.id || ""))
         ? 1
         : 0;
     if (aExtra !== bExtra) return aExtra - bExtra;
