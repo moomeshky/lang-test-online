@@ -57,6 +57,9 @@ export default function AdminQuestionsPage() {
   const [selectedSkill, setSelectedSkill] = useState<string>("all");
   const [selectedFrequency, setSelectedFrequency] = useState<string>("all");
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
+  const [selectedStatus, setSelectedStatus] = useState<string>("all");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   // Inactive IDs set (stored in localStorage)
   const [inactiveIds, setInactiveIds] = useState<Set<string>>(() => {
@@ -181,6 +184,7 @@ export default function AdminQuestionsPage() {
         const freq = q.metadata?.frequency || (q.is_prediction ? "high" : "standard");
         if (freq !== selectedFrequency) return false;
       }
+      if (selectedStatus !== "all" && (q.status || "published") !== selectedStatus) return false;
       if (selectedDifficulty !== "all" && q.difficulty.toLowerCase() !== selectedDifficulty.toLowerCase()) {
         return false;
       }
@@ -194,13 +198,70 @@ export default function AdminQuestionsPage() {
       }
       return true;
     });
-  }, [questions, selectedExam, selectedSkill, selectedFrequency, selectedDifficulty, searchQuery]);
+  }, [questions, selectedExam, selectedSkill, selectedFrequency, selectedDifficulty, selectedStatus, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
   const paginatedQuestions = useMemo(() => {
     const start = (currentPage - 1) * pageSize;
     return filteredQuestions.slice(start, start + pageSize);
   }, [filteredQuestions, currentPage]);
+
+
+  const toggleSelect = (id: string) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+  const toggleSelectAllVisible = () => {
+    const ids = paginatedQuestions.map((q) => q.id);
+    const allSel = ids.length > 0 && ids.every((id) => selectedIds.has(id));
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (allSel) ids.forEach((id) => next.delete(id));
+      else ids.forEach((id) => next.add(id));
+      return next;
+    });
+  };
+  const handleBulkDelete = async () => {
+    const ids = Array.from(selectedIds);
+    if (!ids.length) return;
+    if (!confirm(`آیا از حذف دائمی ${ids.length} سوال انتخاب‌شده مطمئن هستید؟`)) return;
+    setBulkBusy(true);
+    try {
+      await Promise.all(ids.map((id) => deleteQuestion(id)));
+      const del = new Set(ids);
+      setQuestions((prev) => prev.filter((q) => !del.has(q.id)));
+      setSelectedIds(new Set());
+      showMessage("success", `${ids.length} سوال با موفقیت حذف شد.`);
+    } catch {
+      showMessage("error", "خطا در حذف دسته‌جمعی.");
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+  const handleBulkStatus = async (status: "published" | "quarantined") => {
+    const ids = Array.from(selectedIds);
+    if (!ids.length) return;
+    setBulkBusy(true);
+    try {
+      const targets = questions.filter((q) => selectedIds.has(q.id));
+      const updated = await Promise.all(targets.map(async (q) => {
+        const u = { ...q, status };
+        await saveQuestion(u);
+        return u;
+      }));
+      const map = new Map(updated.map((u) => [u.id, u]));
+      setQuestions((prev) => prev.map((q) => map.get(q.id) || q));
+      setSelectedIds(new Set());
+      showMessage("success", `${ids.length} سوال به «${status === "published" ? "منتشرشده" : "قرنطینه"}» تغییر یافت.`);
+    } catch {
+      showMessage("error", "خطا در تغییر وضعیت دسته‌جمعی.");
+    } finally {
+      setBulkBusy(false);
+    }
+  };
 
   return (
     <AdminLayout activeTab="questions">
@@ -383,10 +444,25 @@ export default function AdminQuestionsPage() {
         {/* Main Questions Table */}
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto no-scrollbar">
-            <table className="w-full text-xs text-start">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+            <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+              <input type="checkbox" checked={paginatedQuestions.length > 0 && paginatedQuestions.every((q) => selectedIds.has(q.id))} onChange={toggleSelectAllVisible} className="w-4 h-4 rounded" />
+              <span>انتخاب همه در این صفحه ({paginatedQuestions.length})</span>
+            </label>
+            {selectedIds.size > 0 && (
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-indigo-600">{selectedIds.size} انتخاب شده</span>
+                <button type="button" disabled={bulkBusy} onClick={() => handleBulkStatus("published")} className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">انتشار ({selectedIds.size})</button>
+                <button type="button" disabled={bulkBusy} onClick={() => handleBulkStatus("quarantined")} className="px-3 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">قرنطینه ({selectedIds.size})</button>
+                <button type="button" disabled={bulkBusy} onClick={handleBulkDelete} className="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">حذف دسته‌جمعی ({selectedIds.size})</button>
+              </div>
+            )}
+          </div>
+          <table className="w-full text-xs text-start">
               <thead>
                 <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400">
-                  <th className="py-3 px-4 font-bold text-start">آزمون و مهارت</th>
+                  <th className="px-3 py-3 w-10"></th>
+                    <th className="py-3 px-4 font-bold text-start">آزمون و مهارت</th>
                   <th className="py-3 px-4 font-bold text-start">عنوان تسک و سوال</th>
                   <th className="py-3 px-4 font-bold text-start">بخشی از متن پرامپت</th>
                   <th className="py-3 px-4 font-bold text-start">فرکانس و سطح</th>
@@ -422,7 +498,8 @@ export default function AdminQuestionsPage() {
                           isInactive ? "opacity-60 bg-slate-50/40 dark:bg-slate-950/40" : ""
                         }`}
                       >
-                        {/* Exam & Skill */}
+                        <td className="px-3 py-3 w-10"><input type="checkbox" checked={selectedIds.has(q.id)} onChange={() => toggleSelect(q.id)} className="w-4 h-4 rounded cursor-pointer" /></td>
+                    {/* Exam & Skill */}
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <div className="flex flex-col gap-1">
                             <span
