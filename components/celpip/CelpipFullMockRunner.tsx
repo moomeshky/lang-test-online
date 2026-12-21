@@ -126,7 +126,7 @@ function formatWritingTask2LeftPrompt(raw: string): string {
 function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
   let s = String(raw || "").replace(/\r\n/g, "\n").trim();
   if (taskNumber === 7) {
-    s = s.replace(/\s*(Question\s*:)/gi, "\n\n$1");
+    s = s.replace(/\s*(Question\s*:)/gi, "\n\n$1").replace(/^\n+/, "");
   }
   if (taskNumber === 6) {
     // Ensure EITHER / OR sit on their own clean lines
@@ -137,13 +137,14 @@ function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
       <>
         {lines.map((line, idx) => {
           const trimmed = line.trim();
-          const isOption = /^(EITHER|OR)\b/i.test(trimmed);
+          const prevTrimmed = idx > 0 ? lines[idx - 1].trim() : "";
+          const isOption = /^(EITHER|OR)\b/i.test(trimmed) || /^(EITHER|OR)\s*$/i.test(prevTrimmed);
           return (
             <span
               key={idx}
               className={
                 isOption
-                  ? "block font-bold text-[#0f172a] dark:text-white my-1.5"
+                  ? "block font-extrabold text-[#000000] my-1.5"
                   : trimmed
                   ? "block"
                   : "block h-2"
