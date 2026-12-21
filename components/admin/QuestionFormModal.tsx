@@ -36,7 +36,8 @@ export default function QuestionFormModal({
   const [difficulty, setDifficulty] = useState<Difficulty>(initialData?.difficulty || "Medium");
   const [isPrediction, setIsPrediction] = useState(initialData?.is_prediction || false);
   const [sourceType, setSourceType] = useState<"official" | "recall" | "original">(
-    (initialData?.metadata?.source_type as "official" | "recall" | "original") ||
+    ((initialData?.content as Record<string, unknown> | undefined)?.source_type as "official" | "recall" | "original") ||
+      (initialData?.metadata?.source_type as "official" | "recall" | "original") ||
       (initialData?.is_prediction ? "recall" : "official")
   );
   const [questionNumber, setQuestionNumber] = useState(initialData?.question_number != null ? String(initialData.question_number) : "");
@@ -72,6 +73,7 @@ export default function QuestionFormModal({
       is_prediction: finalPrediction,
       content: {
         ...initialData?.content,
+        source_type: sourceType,
         prompt_text: promptText,
         passage_text: passageText,
         sample_answer: sampleAnswer,

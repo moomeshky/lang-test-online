@@ -1536,7 +1536,7 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
 export type QuestionSourceType = "official" | "recall" | "original";
 
 export function resolveSourceType(q: Partial<ExamQuestion>): QuestionSourceType {
-  const m = q.metadata?.source_type;
+  const m = (q.content as Record<string, unknown> | undefined)?.source_type ?? q.metadata?.source_type;
   if (m === "official" || m === "recall" || m === "original") return m;
   if (q.source_type === "official" || q.source_type === "recall" || q.source_type === "original") return q.source_type;
   if (q.is_prediction || /^(pair_|studio_|tg_)/i.test(String(q.id || ""))) return "recall";
