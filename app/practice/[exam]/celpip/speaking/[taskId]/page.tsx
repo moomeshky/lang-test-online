@@ -668,7 +668,8 @@ function CelpipSpeakingContent() {
             {/* Question Navigator Carousel with Back to List Button */}
             {questions.length > 0 && (
                 
-            {/* sourceFilterBar */}
+            <>
+{/* sourceFilterBar */}
             <div dir="rtl" className="flex flex-wrap items-center gap-1.5 px-1">
               {(
                 [
@@ -711,6 +712,7 @@ function CelpipSpeakingContent() {
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}
                 />
+</>
             )}
 
             <ParagonExamFrame
