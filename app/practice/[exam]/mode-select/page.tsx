@@ -187,6 +187,8 @@ function ModeSelectInner() {
       } catch {}
       if (examKey === "celpip") {
         router.push("/practice/celpip/mocks");
+      } else if (examKey === "pte") {
+        router.push("/practice/pte-core/mocks");
       } else {
         router.push("/mock-exam");
       }

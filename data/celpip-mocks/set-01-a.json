@@ -1153,7 +1153,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "A friend is looking for a summer job. Advise him about different ways he can find work for the summer."
+      "prompt_text": "A friend is looking for a summer job. Advise him about different ways he can find work for the summer.",
+      "sample_answer": "Hey Liam, I heard you're hunting for a summer job, and honestly, starting right now puts you in a great position if you use a few different angles at once. First off, I'd check the Government of Canada Job Bank, specifically their Canada Summer Jobs filter, because tons of local small businesses, day camps, and community centres get wage subsidies specifically to hire seasonal students. Second, don't just fire off generic resumes online—print out fifteen crisp copies, dress smart-casual, and walk into busy garden centres, patio restaurants, and municipal recreation facilities on a Tuesday or Wednesday afternoon when managers actually have five minutes to chat. Putting a friendly face to your name makes a massive difference in hospitality and retail. Also, tap into your personal network right away: let neighbours, former teachers, and family friends know you're available from May through August, since lots of landscaping crews and local contractors hire purely through word of mouth before posting ads. If you combine online applications with in-person drop-offs this week, I'm sure you'll land interviews in no time."
     },
     {
       "task_number": 2,
@@ -1161,7 +1162,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a great time you had with a family member or friend. Maybe you can talk about a party, something you did together at school, a time you travelled with a friend, or anything else you can remember. What happened and why was it memorable?"
+      "prompt_text": "Talk about a great time you had with a family member or friend. Maybe you can talk about a party, something you did together at school, a time you travelled with a friend, or anything else you can remember. What happened and why was it memorable?",
+      "sample_answer": "One of the best times I've ever had was a weekend camping and canoeing trip in Algonquin Park with my older brother, Marcus, two summers ago. Because we live in different cities now, we rarely get uninterrupted time to catch up, so we rented a lightweight cedar-strip canoe and paddled across Canoe Lake to a quiet backcountry campsite. Everything went smoothly during the day, and after cooking dinner over the campfire, we stayed up late roasting marshmallows under an unbelievable blanket of stars with zero city light pollution. Around midnight, we heard two loons calling back and forth across the mist on the water, and we ended up laughing for hours over ridiculous childhood stories we hadn't thought about in years. What made it so memorable wasn't doing anything flashy or expensive—it was unplugging completely from our phones and reconnecting without any distractions."
     },
     {
       "task_number": 3,
@@ -1170,7 +1172,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture shows a chaotic elementary classroom while the teacher is distracted at the doorway. Near the back right entrance, a female teacher in a green vest is chatting in the hall with a bald colleague who is peeking inside looking startled. Meanwhile, only two kids at the blackboard are solving multiplication problems, and two boys in the second row are quietly reading. Everywhere else, students are misbehaving. Right in the centre, a boy in a light-blue shirt is launching a paper airplane while two girls across the aisle whisper behind a propped-up binder. Along the left wall, a girl sticks out her tongue and wiggles her fingers by her ears, while a boy in front of her eats a sandwich and another boy plays a handheld video game. In the front right corner, a blonde girl sneaks a folded note to a grinning classmate."
     },
     {
       "task_number": 4,
@@ -1179,7 +1182,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at the startled expression on the bald man's face in the doorway, I think this noisy classroom is seconds away from getting busted. He is probably going to tap the female teacher on the shoulder and point inside just as that paper airplane glides straight toward the front of the room. Once she turns around and steps back inside, the mood will shift instantly. The boy playing his handheld video game in the front left will likely shove it into his desk drawer, and the kid eating his sandwich will try to hide it under his textbook, probably getting crumbs everywhere. Meanwhile, the blonde girl passing a secret note in the bottom right corner might get caught red-handed and have the note confiscated. After calling everyone to order, the teacher will likely give the class a stern lecture about behaving responsibly and check the multiplication work the two students are finishing on the blackboard."
     },
     {
       "task_number": 5,
@@ -1231,7 +1235,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your family is relocating to another area, and you are looking for a new home there. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your family is suggesting another house. Persuade your family member that what you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your family is suggesting another house. Persuade your family member that what you chose is more suitable by comparing the two.",
+      "sample_answer": "Look, I know the Charming Detached Home in the Country is tempting at $210,000, especially since our Detached Home in a Quiet Neighbourhood costs $300,000, but spending that extra $90,000 is far more practical for our family long-term. First, the country house is tiny—only 1,000 square feet with two bedrooms and a single bathroom—whereas my option gives us 2,800 square feet with three bedrooms and three full bathrooms, meaning nobody will be fighting over the shower every morning. Even more importantly, think about our daily commute and errands. Living 45 minutes outside the city and 25 minutes away from the nearest shops will burn hours of our week and eat up any mortgage savings in gas and winter driving wear. Being just five minutes from grocery stores and 30 minutes from downtown gives us peaceful suburban living without isolating us."
     },
     {
       "task_number": 6,
@@ -1239,7 +1244,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "A close cousin who lives in another country is coming to visit for a year. She tells you that she would like to stay at your place to explore your country’s culture and to spend some time with you. Your roommate does not agree, and says you will have to move out if she comes.\nChoose ONE:EITHER\nTalk to your cousin. Explain why she cannot move in for a year.\nOR\nTalk to your roommate. Explain why your cousin should be allowed to move in with you for a year."
+      "prompt_text": "A close cousin who lives in another country is coming to visit for a year. She tells you that she would like to stay at your place to explore your country’s culture and to spend some time with you. Your roommate does not agree, and says you will have to move out if she comes.\nChoose ONE:EITHER\nTalk to your cousin. Explain why she cannot move in for a year.\nOR\nTalk to your roommate. Explain why your cousin should be allowed to move in with you for a year.",
+      "sample_answer": "Hey Maya, I'm honestly so excited that you're coming to Canada to experience life here, and I can't wait to show you around the city. However, I need to have an upfront conversation with you before you finalize your housing plans, because unfortunately you won't be able to live in my apartment for the year. I share a pretty small two-bedroom lease with my roommate, Jordan, and our rental agreement strictly limits long-term occupants; Jordan made it clear that adding a third person for twelve months won't work, and I'd actually lose my lease if I pushed it. That said, you're still welcome to crash on my couch for your first week while you get settled, and I've already spotted two affordable furnished sublets just three blocks away in my neighbourhood. That way, we'll still hang out constantly while keeping our own space."
     },
     {
       "task_number": 7,
@@ -1247,7 +1253,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that young adults should pay rent to their parents if they do not move out by the age of 21? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that young adults should pay rent to their parents if they do not move out by the age of 21? Explain your reasons.",
+      "sample_answer": "Yes, I genuinely think young adults who are working and still living at home past twenty-one should contribute a modest amount of rent to their parents, provided they aren't enrolled in full-time studies with zero income. First of all, charging reasonable rent builds crucial financial literacy before the stakes get dangerously high. In most Canadian cities today, housing, groceries, hydro, and property taxes have climbed dramatically, and handing twenty-two-year-olds a completely free ride can give them an unrealistic sense of disposable income. If they get used to spending their entire paycheque on dining out, travel, or car payments, moving out later becomes a massive financial shock. Second, contributing to household expenses shifts the relationship from parent-and-child to mutually respectful adults sharing a home. That doesn't mean parents need to charge full market rates—even three or four hundred dollars a month teaches budgeting habits, and parents who don't urgently need the cash can quietly set some of it aside to help with a future down payment. Ultimately, paying fair household rent fosters independence, gratitude, and real-world responsibility."
     },
     {
       "task_number": 8,
@@ -1256,7 +1263,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are in a furniture store and you see a table you would like to buy, but the store clerk won’t let you take a photo. Phone a member of your family. Provide a full and clear description of the table and ask if you can buy the table.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi honey, I'm down at the furniture boutique on Queen Street and I just stumbled across the wildest dining table, though the clerk won't let me snap a picture of it. It's an oval table—probably seats four comfortably—and the entire wooden tabletop is painted to look like a giant cross-section of a bright pink watermelon, complete with black seeds, wedge lines, and a thick green-and-light-green striped rind running all around the rim. Even funnier, instead of normal straight legs, it stands on three thick, curved legs shaped and painted like ripe yellow bananas with little brown speckles! They have a simple rustic wooden chair pulled up beside it, so it could actually look super playful in our breakfast nook or sunroom. It's marked on clearance today—what do you think, can I go ahead and buy it?"
     }
   ],
   "mock_number": 1

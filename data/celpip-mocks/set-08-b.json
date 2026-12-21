@@ -1125,7 +1125,8 @@
         "Offer to volunteer and help."
       ],
       "email_tone": "formal",
-      "email_recipient": "Your Company"
+      "email_recipient": "Your Company",
+      "sample_answer": "Dear Facilities Management Team,\n\nI am writing to highlight an environmental concern in our workplace and propose introducing a simple recycling program, starting in our staff cafeteria. Currently, the cafeteria only provides general waste bins, which means dozens of recyclable juice boxes, aluminum cans, plastic water bottles, and cardboard food containers end up mixed into regular landfill garbage every single lunch hour.\n\nLaunching a cafeteria recycling station would be an inexpensive and effective solution. By placing clearly colour-coded bins—one for beverage containers and plastics, one for paper and cardboard, and a small bin for food scraps—right beside the existing garbage cans, employees could sort their lunch waste effortlessly. Adding simple visual posters with pictures of accepted items above each bin would prevent confusion and keep contamination low.\n\nI would be delighted to volunteer my own time to help get this initiative off the ground. I can design and print the sorting signs, research our municipality's commercial pickup guidelines, and organize a small team of staff volunteers to monitor the bins during the first month.\n\nThank you for considering this practical step toward a greener workplace.\n\nSincerely,\nDaniel Brooks"
     },
     {
       "task_number": 2,
@@ -1136,7 +1137,8 @@
       "max_words": 200,
       "prompt_text": "Workplace Commuter Survey Your manager is surveying employees' opinions about commuting preferences. It is the company’s 10th year anniversary and your manager would like to offer a gift to all employees. She would like to know if the staff would prefer to receive a free underground parking pass for one year or a free public transit pass for one year. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like the one-year underground parking pass.\nOption B: I would like the one-year public transit pass.",
       "option_a": "I would like the one-year underground parking pass.",
-      "option_b": "I would like the one-year public transit pass."
+      "option_b": "I would like the one-year public transit pass.",
+      "sample_answer": "For our company's tenth anniversary gift, I would strongly prefer Option B: the one-year public transit pass. Offering free annual transit passes is both practical for everyday life and aligned with modern workplace values.\n\nFirst, a year-long transit pass provides tremendous financial relief and versatility beyond daily work commutes. Unlike an office underground parking pass, which is only useful when driving directly to our building, a city transit pass can also be used on evenings and weekends to run errands, attend concerts, or visit friends across town. Furthermore, riding the train or bus lets employees read or unwind instead of battling stressful rush-hour traffic and icy winter roads.\n\nSecond, subsidizing public transit supports environmental sustainability. Encouraging staff to leave their cars at home reduces downtown congestion and lowers our company's collective carbon footprint, while freeing up underground stalls for visiting clients.\n\nOf course, an underground parking pass appeals to employees who drive in from outer suburbs with limited bus routes. Still, even occasional drivers benefit from having unlimited transit access whenever they head downtown.\n\nOverall, the one-year public transit pass is a thoughtful, high-value anniversary gift."
     }
   ],
   "speaking": [
@@ -1146,7 +1148,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend Lauren and her roommate had planned to go on vacation together. However, they had an argument about what activities to do together. Give Lauren advice on what she should do to solve the problem with her roommate."
+      "prompt_text": "Your friend Lauren and her roommate had planned to go on vacation together. However, they had an argument about what activities to do together. Give Lauren advice on what she should do to solve the problem with her roommate.",
+      "sample_answer": "Hey Lauren, I'm really sorry to hear that you and your roommate had a falling-out over your vacation plans, especially when a trip together is supposed to be something exciting to look forward to. Before either of you considers cancelling, take a breath and invite her to sit down over tea once emotions have cooled off. Start by reminding her how much you value your friendship and that you want both of you to come home happy. A great practical exercise is for each of you to write down your top three must-do activities and then compare lists—you'll probably find at least one or two things you both enjoy, like trying great local restaurants or visiting a beach. More importantly, drop the expectation that travelling together means spending every single hour side by side! If she wants to spend an afternoon touring art museums while you'd rather go kayaking or shopping, split up for four hours and meet up for dinner to swap stories. Mixing shared highlights with guilt-free solo time takes all the pressure off and will save both your vacation and your living situation at home."
     },
     {
       "task_number": 2,
@@ -1154,7 +1157,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you helped someone. Maybe you can talk about helping a friend, a family member, or a co-worker. Who did you help, how did you help them, what was the result, and how did they react to your kindness?"
+      "prompt_text": "Talk about a time when you helped someone. Maybe you can talk about helping a friend, a family member, or a co-worker. Who did you help, how did you help them, what was the result, and how did they react to your kindness?",
+      "sample_answer": "Last January, right after a massive overnight blizzard in Ottawa, I helped my elderly next-door neighbour, Mrs. Kowalski, dig out her car and get to an important specialist appointment. Around seven in the morning, I looked out my kitchen window and saw her standing on her porch staring helplessly at a waist-high snowbank left by the city snowplow across the end of her driveway. I threw on my winter boots, grabbed my heavy shovel, and spent forty minutes clearing her walkway and driveway—and since the roads were still slick, I offered to drive her straight to the medical clinic and wait until she finished. Thanks to that, she made her appointment with five minutes to spare. She was so relieved that her eyes teared up, and the next afternoon she knocked on my door carrying a warm tray of homemade cinnamon buns."
     },
     {
       "task_number": 3,
@@ -1163,7 +1167,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This illustration shows an outdoor rugby field on a grassy hillside with tall goalposts and a modern pavilion building in the distance. In the foreground, several people are gathered underneath a bright yellow pop-up canopy tent surrounded by colourful sports duffel bags on the grass. On the left under the canopy, a woman in a green T-shirt is petting a small brown dog on a leash while sitting next to an injured player in a dark hoodie whose bare knee is scraped and bleeding; that player is reaching into a white first-aid box marked with red crosses. To their right, two teammates sit chatting in folding camp chairs while two older men in red and blue track jackets stand talking at the edge of the tent. Further back on the field, players in red, yellow, and blue uniforms huddle together cheering while two teammates jog nearby."
     },
     {
       "task_number": 4,
@@ -1172,7 +1177,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Over the next few minutes, the injured player kneeling by the white first-aid kit will pull out antiseptic wipes and an adhesive bandage, and the woman in the green T-shirt will help clean and wrap that bleeding knee while keeping the friendly brown dog calm on its leash. Because that knee scrape looks fresh, the player will likely take a seat on one of the folding chairs under the yellow canopy to rest for a bit. Out on the pitch, the cheering huddle of players in the red, yellow, and blue jerseys looks ready to break apart and take their positions near the goalposts, and the two men in track jackets—who appear to be coaches—will finish their sideline discussion and walk toward the field to oversee the next half of the match while the rested substitutes warm up."
     },
     {
       "task_number": 5,
@@ -1221,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You work for a technology company that makes environmentally friendly home appliances, and your boss wants to create a new logo for the company. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker is suggesting another logo. Persuade her that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another logo. Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "I looked at the pyramid logo you suggested, and while a simple geometric shape is easy for customers to recognize, the fact that it's abstract and open to interpretation is actually a drawback for our company. Because we make environmentally friendly home appliances, an abstract pyramid doesn't tell shoppers anything about sustainability or home technology—people could easily mistake it for a consulting firm or a construction brand. That's why the leaf-and-circle design I selected is a much stronger fit. Its green vines immediately symbolize a clear connection to nature, reinforcing our eco-friendly identity at a single glance. At the same time, its clean, elegant lines look sleek and upscale when etched onto stainless-steel appliances, and because it's framed neatly inside a circle, it scales effortlessly across different image formats, from mobile app icons to delivery trucks."
     },
     {
       "task_number": 6,
@@ -1229,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your cousin, Julia, is a scholarship student who has no work experience. To obtain work experience, she needs to drop one of her courses to make time for a part-time job. Her brother, Matt, says that Julia should focus completely on her studies because she needs to complete ten courses per term in order to keep her scholarship.\nChoose ONE:EITHER\nTalk to Julia. Explain why she should focus completely on her studies.\nOR\nTalk to Matt. Explain why Julia should drop a course to make time for a part-time job."
+      "prompt_text": "Your cousin, Julia, is a scholarship student who has no work experience. To obtain work experience, she needs to drop one of her courses to make time for a part-time job. Her brother, Matt, says that Julia should focus completely on her studies because she needs to complete ten courses per term in order to keep her scholarship.\nChoose ONE:EITHER\nTalk to Julia. Explain why she should focus completely on her studies.\nOR\nTalk to Matt. Explain why Julia should drop a course to make time for a part-time job.",
+      "sample_answer": "Hey Julia, Matt mentioned you're thinking about dropping one of your ten courses this term to pick up a part-time job, and I wanted to share my perspective before the drop deadline passes. I totally get why you're eager to build your resume so you don't graduate with zero work experience—that shows great initiative. However, dropping below ten courses means forfeiting your academic scholarship, and realistically, the wages you'd earn working twelve hours a week at a part-time job won't come anywhere close to replacing thousands of dollars in free tuition. Plus, keeping an prestigious scholarship on your resume already signals tremendous discipline to employers. My advice is to protect your full course load and scholarship during the term, and then gain hands-on work experience through a full-time summer internship from May to August, when your tuition funding won't be jeopardized at all."
     },
     {
       "task_number": 7,
@@ -1237,7 +1245,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think junk food should be banned from college campuses? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think junk food should be banned from college campuses? Explain your reasons.",
+      "sample_answer": "In my view, junk food should definitely not be banned from college campuses. First and foremost, college students are adults who have the right to make their own everyday choices about what they eat. Whether someone grabs a chocolate bar before an afternoon seminar or shares a basket of fries with friends after a late-night exam, policing adult diets on campus feels overly controlling and impractical. In reality, a campus ban wouldn't magically force students to eat kale—it would simply push them across the street to off-campus convenience stores and delivery apps while depriving campus student unions of cafeteria revenue. Second, the real reason many students rely on chips, pop, and fast food isn't a lack of willpower; it's cost and convenience. Right now, a fresh salad or protein wrap in most college cafeterias costs nearly twice as much as a slice of pizza or a bag of chips, and healthy counters often close early in the evening. Rather than banning treats, colleges should lower the prices of nutritious grab-and-go meals, keep salad bars open later, and display clear nutrition info so students can choose balanced options naturally."
     },
     {
       "task_number": 8,
@@ -1246,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at an amusement park with your nephew. You are inside an interesting bus, touring the park. Call your niece Beca and describe in detail what the bus looks like, and ask if she would like to come to the park weekend.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Beca! I'm at the amusement park right now with your cousin Leo, and you would not believe the wild tour bus we're riding around the park! The entire inside of the bus is decorated like a giant candy wonderland. Every single passenger seat is shaped like a thick brown chocolate bar—complete with playful bite marks taken right out of the top corners! Down the middle, the aisle floor is painted in pastel blue, white, and pink stripes with tall red-and-white candy-cane poles running to the ceiling and cute little red, yellow, and green gummy-bear statues sitting along the walkway. There's even a performer in a bright yellow lion mascot suit waving between the chocolate seats, colourful ball garlands strung across the windows, and the driver steers from a giant patterned candy-throne seat! Do you want to come back here with us this weekend?"
     }
   ],
   "mock_number": 16

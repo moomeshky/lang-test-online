@@ -1131,7 +1131,8 @@
         "Describe how you would like the store to fix the problem."
       ],
       "email_tone": "formal",
-      "email_recipient": "Department Store Manager"
+      "email_recipient": "Department Store Manager",
+      "sample_answer": "Dear Store Manager,\n\nI am writing to express my disappointment following my visit to your department store's grand opening on Saturday morning. Earlier last week, I received a promotional flyer in the mail advertising deep opening-day discounts on small kitchen appliances, winter bedding, and cookware. Excited to upgrade our household essentials at those special prices, I rearranged my weekend schedule and arrived twenty minutes before your doors opened.\n\nUnfortunately, once inside, none of the advertised sale items were anywhere on the shelves. When I asked two sales associates for the discounted espresso maker and queen duvet set featured on the front page of your mailer, they informed me that the shipment had never arrived and offered only full-priced alternatives. Promoting steep bargains to draw large crowds without stocking the merchandise feels misleading and wasted my entire morning.\n\nTo resolve this matter fairly, I ask that your store issue rain-check vouchers honouring the advertised grand-opening prices as soon as those items arrive, or apply an equivalent discount toward comparable in-stock products.\n\nI look forward to your prompt reply and a fair resolution.\n\nSincerely,\nClaire Morrison"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Barbecues on Balconies Survey Your apartment manager is surveying your opinion about people using barbecues on their apartment balconies. The apartment balconies are small. Some residents think that because barbecues can cause smoke and catch fire, they should not be allowed. However, others think that using barbecues should be allowed because people like to enjoy summer food at their home. Your manager asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Residents should not be allowed to use barbecues on their balconies.\nOption B: Residents should be allowed to use barbecues on their balconies.",
       "option_a": "Residents should not be allowed to use barbecues on their balconies.",
-      "option_b": "Residents should be allowed to use barbecues on their balconies."
+      "option_b": "Residents should be allowed to use barbecues on their balconies.",
+      "sample_answer": "In my opinion, residents should not be allowed to use barbecues on their apartment balconies. While grilling outdoors is an enjoyable summer tradition, safety and neighbourly comfort must come first in a multi-unit residential building with compact balconies.\n\nFirst, operating propane, charcoal, or high-heat grills in tight balcony spaces poses a serious fire hazard. On small balconies, heat and stray sparks sit dangerously close to vinyl siding, patio furniture, and overhead overhangs. Even one distracted cook or grease flare-up can ignite a fire that endangers dozens of families sharing the same structure.\n\nSecond, balcony grilling creates unavoidable smoke and lingering food odours for surrounding units. Because apartment balconies are stacked closely together, thick smoke drifts straight through neighbours' open windows and screen doors, triggering allergies or asthma and ruining freshly washed laundry hanging nearby.\n\nAdmittedly, many tenants look forward to cooking burgers and vegetables outdoors during warm weather. However, management could satisfy that desire safely by setting up one shared barbecue station in a designated courtyard away from building walls.\n\nFor everyone's safety and air quality, Option A is clearly the most responsible policy."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your 18-year-old friend, Linda, is graduating and wants to buy a gift for her school teacher. Give her advice on what she should and should not get for her teacher."
+      "prompt_text": "Your 18-year-old friend, Linda, is graduating and wants to buy a gift for her school teacher. Give her advice on what she should and should not get for her teacher.",
+      "sample_answer": "Hey Linda, huge congratulations on your upcoming graduation! Buying a thank-you gift for your teacher is such a thoughtful gesture, and I have a few practical tips on what works best and what to steer clear of. First, I would definitely avoid spending too much money or buying anything overly personal, like perfume, jewellery, or clothing. Most Canadian school boards actually have strict guidelines against teachers accepting expensive gifts, and personal items can easily miss the mark on taste. I would also skip novelty mugs that say \"World's Best Teacher,\" because veteran teachers usually have a whole cupboard overflowing with those already! Instead, go for something practical and heartfelt. Start with a handwritten card where you share a specific memory from class and explain how their teaching helped you grow—teachers treasure notes like that for years. Pair the card with a twenty- or twenty-five-dollar gift card to Indigo, a local coffee shop, or an office supply store, since teachers often spend their own money on classroom books. A small low-maintenance desk plant, like a succulent, is another lovely touch that will brighten their classroom without going overboard."
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you played a new game. Maybe you can talk about a board game, a sports game, or a children’s game. Where were you, who was playing with you, and how did you feel about this game?"
+      "prompt_text": "Talk about a time when you played a new game. Maybe you can talk about a board game, a sports game, or a children’s game. Where were you, who was playing with you, and how did you feel about this game?",
+      "sample_answer": "Last summer, I learned how to play the board game Catan during a rainy weekend at my cousin Trevor's cottage in Muskoka. Since a thunderstorm kept the four of us indoors all Saturday afternoon, Trevor pulled a brand-new box off the shelf and taught me, my sister, and his wife the rules over mugs of hot chocolate. At first, all the hexagonal terrain tiles, resource cards, and trading rules felt a bit overwhelming, and I placed my first settlement in a terrible spot near the desert. However, once we started negotiating trades for brick and wheat and racing to build the longest road, I got completely hooked on the friendly banter and strategy. Even though my sister narrowly beat me in the final round, I loved how engaging and social the game felt, and I bought my own copy the very next week."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture shows a lively family camping scene beside a winding blue river at dusk, right as dark grey storm clouds roll in over the hills. In the centre, a man in a green T-shirt and grey shorts is leaning back with a bent fishing rod, yanking a medium-sized fish right out of the water toward a green tent on the right. Standing beside the tent, a surprised woman in a light-blue shirt and dark shorts looks up wide-eyed at the flying fish while holding a tent flap. Down at the bottom right corner of the tent, an orange dog is biting and tugging on the fabric. Over on the left, two boys are roasting a hot dog and a marshmallow over a bright campfire behind a yellow picnic blanket laid out with plates and coolers, while a little blonde girl holds a flower nearby and an antlered deer peeks out from the bushes."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at everything happening in this campsite, chaos is about to break out in the next few seconds. First, that wet fish swinging wildly on the man's fishing line is probably going to smack right into the side of the green tent—or startle the woman so badly that she stumbles backward onto the picnic dishes. At the same time, the orange dog chewing vigorously on the lower corner of the tent is likely going to rip the canvas or pull a tent pole loose, making part of the shelter collapse. On top of all that, those heavy black storm clouds gathering over the river mean a sudden downpour is about to drench the campsite, which will sizzle out the boys' campfire, soak all the open plates of food on the blanket, and send the family scrambling into their car while the deer bolts back into the forest."
     },
     {
       "task_number": 5,
@@ -1228,7 +1234,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You work for a clothing company, and your boss wants to advertise the company’s products. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part",
-      "compare_step2_prompt": "Your co-worker is suggesting another way of advertising. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another way of advertising. Persuade your co-worker that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Hey, I looked over your suggestion to run a bus advertisement, and while three hundred dollars for two weeks of ad space sounds cheap and catches drivers and pedestrians in nice weather, I really think producing the thirty-second promotional video is a far smarter investment for our clothing brand. The biggest flaw with exterior bus ads is that their visibility depends completely on weather conditions—one week of rain or muddy street splash makes a clothing ad look dingy and hard to read, and drivers can barely glance at a passing bus anyway. For a thousand dollars, our thirty-second promotional video will air on television once a day for an entire month, giving us twice the duration and guaranteed high public exposure to a wide audience indoors. Better yet, video lets viewers actually see how our clothes fit and move, which will drive way more sales."
     },
     {
       "task_number": 6,
@@ -1236,7 +1243,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your family is organizing a party. Your brother wants to invite your cousin James whom he has not seen in a long time. Your sister does not want to invite James because he smokes a lot and she dislikes the smell of smoke.\nChoose ONE:EITHER\nTalk to your brother. Explain why your cousin should not be invited.\nOR\nTalk to your sister. Explain why your cousin should be invited."
+      "prompt_text": "Your family is organizing a party. Your brother wants to invite your cousin James whom he has not seen in a long time. Your sister does not want to invite James because he smokes a lot and she dislikes the smell of smoke.\nChoose ONE:EITHER\nTalk to your brother. Explain why your cousin should not be invited.\nOR\nTalk to your sister. Explain why your cousin should be invited.",
+      "sample_answer": "Hey Sarah, can we talk for a minute about the family party list? I completely understand why you're hesitant to invite cousin James—nobody wants heavy cigarette smoke drifting through the house or clinging to the furniture, and your comfort really matters. At the same time, our brother hasn't seen James in years, and leaving one cousin out of a big family gathering would hurt his feelings and create awkward tension with our aunt and uncle. Instead of excluding him, why don't we invite James and set one clear, polite ground rule ahead of time? Our brother has already agreed to tell James before Saturday that our place and backyard patio are strictly smoke-free, so if he needs a cigarette, he'll have to walk out past the front sidewalk. That way, the air stays completely fresh for you and our brother still gets to reconnect with him."
     },
     {
       "task_number": 7,
@@ -1244,7 +1252,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think college students should be required to play sports? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think college students should be required to play sports? Explain your reasons.",
+      "sample_answer": "No, I definitely do not think college students should be required to play sports. While regular physical exercise is undeniably wonderful for both physical health and stress relief, making sports mandatory at the post-secondary level ignores the realities of adult student life. First of all, college students are adults managing packed, demanding schedules. Unlike high school teenagers, many college students juggle heavy laboratory coursework with twenty hours of part-time employment, long commutes, or even parenting responsibilities. Forcing an exhausted student who works evening shifts to attend compulsory intramural soccer practices would only add resentment, scheduling conflicts, and burnout rather than improving their well-being. Second, wellness is deeply personal, and organized sports do not suit everyone's body or personality. Students with mobility limitations, old joint injuries, or social anxiety around competitive team games might feel uncomfortable on a court, even though they stay healthy on their own through brisk walking, yoga, cycling, or home workouts. Rather than imposing a sports requirement, colleges should keep campus gyms and drop-in fitness classes free and accessible so students can stay active in ways that genuinely fit their lives."
     },
     {
       "task_number": 8,
@@ -1253,7 +1262,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at a tourist site and see some street performers. Call your friend Katia and describe in detail what the performers are doing, and ask her if she would like to see the event.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi Katia! I'm standing in the park right near the wooden sign pointing toward the Capilano Suspension Bridge, and I just stumbled across the coolest pair of street musicians performing on the grass in front of these massive forest tree trunks. One young guy in a grey hoodie and jeans has built an entire drum kit out of upside-down colourful plastic buckets—purple, teal, yellow, and red-and-white—plus metal garbage cans on a wooden frame, and he's actually using metal trash-can lids as cymbals! Right beside him, his partner in a white V-neck shirt is standing behind a wooden table covered with two neat rows of wine glasses filled with different levels of water, tapping them with a wooden stick to play clear melodies over the drumbeat. They sound incredible together! Are you free right now to come down and catch their next set with me?"
     }
   ],
   "mock_number": 15

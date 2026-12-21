@@ -166,8 +166,11 @@ const STARTER_MISTAKES: MistakeBankItem[] = [
 ];
 
 export async function GET(req: NextRequest) {
+  // Read request.headers outside try/catch so Next.js 16 Cache Components
+  // dynamic bailout (NEXT_PRERENDER_INTERRUPTED) propagates cleanly during build.
+  const authHeader = req.headers.get("authorization") || undefined;
+
   try {
-    const authHeader = req.headers.get("authorization") || undefined;
     const token = authHeader?.replace(/^Bearer\s+/i, "");
 
     let userId: string | null = null;

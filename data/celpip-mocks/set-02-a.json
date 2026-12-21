@@ -1154,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend wants to rent a movie tonight. Give your friend advice about which movie to rent and explain why it is a good movie."
+      "prompt_text": "Your friend wants to rent a movie tonight. Give your friend advice about which movie to rent and explain why it is a good movie.",
+      "sample_answer": "Hey Jordan, if you're looking to rent a movie tonight and want something that hooks you right from the opening scene, you should definitely rent Knives Out. I watched it again a couple of months ago, and honestly, it hits that rare sweet spot of being clever, fast-paced, and genuinely funny without ever feeling heavy or exhausting after a long workweek. The story follows a sharp, eccentric private detective named Benoit Blanc who gets hired to investigate the sudden death of a wealthy crime novelist right after his chaotic eighty-fifth birthday party, where every single member of his greedy family has a motive to lie. What makes it such a great rental is the writing—it twists classic murder-mystery tropes inside out, keeps dropping subtle clues in plain sight, and gives every actor hilarious dialogue to bounce off each other. Plus, the autumn mansion setting looks gorgeous on screen, and there's zero graphic horror, so you can just curl up on the couch with popcorn and enjoy guessing who actually pulled it off right up until the final ten minutes."
     },
     {
       "task_number": 2,
@@ -1162,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you interacted with an animal. Maybe you can talk about a family pet, a farm or zoo animal, or an animal in the wild. What kind of animal was it, what happened, and why do you remember the experience?"
+      "prompt_text": "Talk about a time when you interacted with an animal. Maybe you can talk about a family pet, a farm or zoo animal, or an animal in the wild. What kind of animal was it, what happened, and why do you remember the experience?",
+      "sample_answer": "An unforgettable experience I had with an animal happened three autumns ago while I was hiking an early-morning trail near Banff with my cousin. As we rounded a quiet bend bordered by spruce trees, we spotted a massive bull elk standing directly in a frosty meadow about forty metres away, with steam rising off his breath and enormous antlers catching the sunrise. We immediately stopped dead in our tracks and stayed completely silent behind a wooden fence post to give him plenty of space. For nearly five minutes, he grazed peacefully, lifted his head to bugle—this haunting, high-pitched echo that vibrated right through my chest—and then trotted effortlessly into the woods. I remember it vividly because seeing wild Canadian wildlife up close made me feel humbled and deeply connected to nature."
     },
     {
       "task_number": 3,
@@ -1171,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This scene takes place inside a lively neighbourhood eatery called Alejandra's Cafe, where staff in red 'Al's Cafe' aprons are busy serving customers. Behind the front counter, a female server is handing a warm bowl of soup to a pregnant woman accompanied by a little boy and a toddler strapped into an orange stroller. Beside her, a male server wipes up a spill with a blue cloth while passing a drink to a businessman in a grey suit and tie. Just behind them, a young man in a green T-shirt and red cap keeps a steady arm around his grandmother, who uses a purple walker, while pointing toward a small table being wiped clean beneath the chalkboard menu. Along the back window counter, two women sit chatting on tall stools, and outside on the sidewalk two pedestrians are walking their dogs."
     },
     {
       "task_number": 4,
@@ -1180,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Over the next minute or two, several small interactions in Alejandra's Cafe are about to unfold smoothly. The staff member wiping down the round table beneath the chalkboard menu will finish drying it off and pull back a stool or make room so the elderly woman with the purple walker and her grandson can sit down comfortably and order lunch. Up at the front counter, the businessman in the grey suit will take his coffee cup, thank the server, and head back out to his office before his lunch break ends, while the male server finishes mopping up the spilled milk on the counter. Meanwhile, the pregnant mother will likely find an open spot to feed her young son some of that hot soup while keeping the baby's stroller parked safely beside her, and more lunchtime regulars walking past the window outside may step in."
     },
     {
       "task_number": 5,
@@ -1230,7 +1234,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your niece has a two-week break from school, and to keep her entertained, you are looking at summer camps you could suggest to her. You find two suitable options. Using the pictures and information below, choose the option that you prefer.",
-      "compare_step2_prompt": "Your niece has a two-week break from school, and to keep her entertained, you are looking at summer camps you could suggest to her. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your niece’s mother that"
+      "compare_step2_prompt": "Your niece has a two-week break from school, and to keep her entertained, you are looking at summer camps you could suggest to her. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your niece’s mother that",
+      "sample_answer": "Laura, I saw the Reading and Writing Day Camp you picked out for Maya's two-week school break, and while learning creative writing techniques and reading each other's stories sounds educational, I really think the Music Camp is a much more refreshing choice for her holiday. Think about it: Maya already spends all semester sitting at a desk reading and writing, so putting her into an eight-hour-a-day writing camp for two full weeks will feel just like extra schoolwork—and at $200, it's also pricier. By contrast, the Music Camp is only $150 for ten days, teaches fun fundamentals like basic music symbols and rhythm, and lets kids pick hands-on beginner lessons on guitar, flute, or piano based on their own interests. Practicing simple songs together with other kids will spark her creativity, build confidence, and actually feel like a real break!"
     },
     {
       "task_number": 6,
@@ -1238,7 +1243,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You and Mike work in a department store, and Mike is talking to a customer who wants to return a coffeemaker he bought there. The customer doesn’t have his receipt, but you remember selling him the coffeemaker the day before. Mike is refusing to refund the coffeemaker, but the customer is getting upset and just wants his money back.\nChoose ONE:EITHER\nExplain to Mike that you sold the coffeemaker to the man the day before, and he should give a full refund.\nOR\nExplain to the customer that the store policy is that you must have the original receipt to return an item, so he cannot get a refund for the coffeemaker."
+      "prompt_text": "You and Mike work in a department store, and Mike is talking to a customer who wants to return a coffeemaker he bought there. The customer doesn’t have his receipt, but you remember selling him the coffeemaker the day before. Mike is refusing to refund the coffeemaker, but the customer is getting upset and just wants his money back.\nChoose ONE:EITHER\nExplain to Mike that you sold the coffeemaker to the man the day before, and he should give a full refund.\nOR\nExplain to the customer that the store policy is that you must have the original receipt to return an item, so he cannot get a refund for the coffeemaker.",
+      "sample_answer": "Hey Mike, do you mind if I jump in here for just a second? I actually recognize this gentleman—I was working Register Two yesterday afternoon right around four o'clock, and I personally rang up this exact stainless-steel coffeemaker for him. I know our standard department store policy requires an original paper receipt for cash or card refunds, and you were completely right to check first, especially when things get busy at the customer service desk. However, since the box and machine are still in brand-new condition and I can vouch 100 percent that he bought it here less than twenty-four hours ago, let's call our floor supervisor over to authorize a receipt lookup from yesterday's terminal log and issue his full refund. Taking care of him fairly will calm things down right away and keep a loyal shopper."
     },
     {
       "task_number": 7,
@@ -1246,7 +1252,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think Canada should spend money on preserving its historical sites or spend money on scientific research and advances? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think Canada should spend money on preserving its historical sites or spend money on scientific research and advances? Explain your reasons.",
+      "sample_answer": "If the federal government has to prioritize where to allocate limited public funds, I believe Canada should invest primarily in scientific research and technological innovation while still maintaining a baseline budget so irreplaceable historical landmarks don't fall into ruin. My main reason is that scientific funding directly tackles urgent, real-world challenges affecting millions of Canadians right now and in the coming decades. Investments in medical breakthroughs, clean energy storage, wildfire mitigation, and agricultural resilience save lives, strengthen our healthcare system, and create high-paying domestic jobs that keep talented Canadian graduates from moving south for better labs. By contrast, while heritage forts, historic railway stations, and colonial buildings are valuable reminders of our past, many historical sites can partially sustain themselves through tourism ticket revenue, private philanthropy, and municipal partnerships. Of course, ignoring history altogether would be short-sighted, since preserving Indigenous heritage sites and national monuments helps future generations understand our shared identity. Still, a thriving society has to secure its future health and economic competitiveness first, which makes scientific advancement the smarter priority for major public spending."
     },
     {
       "task_number": 8,
@@ -1255,7 +1262,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "While driving, you see a car that you think is unsafe. You call 911 (you have a hands-free phone), and the police answer your call. Now describe in detail what you see, and explain why you think it is unsafe.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi, dispatch? I'm driving westbound on Highway 16 about twenty kilometres east of Jasper—just passed the yellow highway sign reading Jasper 20 and Edmonton 334—using my hands-free phone, and I need to report a dangerously unsafe vehicle right ahead of me. It's an older, boxy red SUV covered in bumper stickers with a spare tire mounted on the tailgate and a yellow licence plate reading V-3-1-1-2-Z, heading around a curve beside a lake. Somehow, its entire rear right wheel and hub have detached outward from the body and are jutting out nearly two feet into the lane on an exposed, wobbly metal axle rod! The vehicle is tilting awkwardly and puffing exhaust, and if that axle snaps on these mountain curves, the wheel could fly off into oncoming traffic. Could an officer intercept them right away?"
     }
   ],
   "mock_number": 3

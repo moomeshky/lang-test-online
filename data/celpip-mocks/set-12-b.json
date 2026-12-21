@@ -1131,7 +1131,8 @@
         "Suggest how things could be improved."
       ],
       "email_tone": "formal",
-      "email_recipient": "Hotel Manager"
+      "email_recipient": "Hotel Manager",
+      "sample_answer": "Dear Hotel Manager,\n\nI am writing to express my strong dissatisfaction with my family’s recent two-night stay in Room 314 at your hotel from October 14 to October 16. As first-time guests celebrating a long weekend together, we expected clean, restful accommodations, yet our experience fell far short of basic hospitality standards.\n\nUpon checking in, we discovered stained pillowcases on one bed and a malfunctioning air-conditioning unit that rattled loudly throughout both nights without cooling the room. Worse still, maintenance crews began loud drilling in the corridor directly outside our door at 6:30 a.m. on Saturday morning. Although I reported both issues to the front desk twice, no technician ever visited our room and we were told no alternate rooms were available.\n\nGiven how exhausted and uncomfortable my family was during our stay, I believe a partial refund of at least fifty percent of our room charges—or an equivalent credit—is fair compensation. Moving forward, I urge your team to enforce thorough pre-arrival housekeeping and mechanical inspections and restrict noisy corridor repairs until after 9:30 a.m.\n\nI look forward to your prompt response.\n\nSincerely,\n Gregory Patel"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Community Library Survey Your local library is surveying the community on ways to raise funds so that the library can remain open 7 days a week. There are two options being considered. One option is to increase fines for overdue books. The other option is to charge library members a small annual fee. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer an increase in the fines for overdue books.\nOption B: I prefer to pay the library an annual membership fee.",
       "option_a": "I prefer an increase in the fines for overdue books.",
-      "option_b": "I prefer to pay the library an annual membership fee."
+      "option_b": "I prefer to pay the library an annual membership fee.",
+      "sample_answer": "In response to the community library’s funding survey, I strongly prefer Option A, increasing fines for overdue books, rather than charging every member an annual fee.\n\nFirst and foremost, public libraries exist to guarantee free, equitable access to knowledge for every resident regardless of income. Even a modest annual membership fee could discourage low-income families, retirees on fixed pensions, and young students from renewing their cards—the very neighbours who rely most heavily on library books and study spaces. By contrast, higher late fines are completely avoidable: anyone who returns or renews borrowed materials on time continues to use the library seven days a week at zero cost.\n\nSecond, raising overdue penalties creates a practical secondary benefit for everyone by motivating borrowers to return popular titles promptly. Too often, high-demand novels and children’s books sit forgotten on home nightstands for weeks, leaving long hold lists frustrated. Fair late fees encourage personal accountability while generating steady supplementary funds.\n\nAdmittedly, an annual fee offers library administrators a more predictable revenue stream on paper. Nevertheless, preserving barrier-free access for responsible readers is essential, making Option A the fairest solution."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend is sick with a bad cold. Give her advice on what she should and should not do so that she can feel better soon."
+      "prompt_text": "Your friend is sick with a bad cold. Give her advice on what she should and should not do so that she can feel better soon.",
+      "sample_answer": "Oh no, Priya, I’m so sorry to hear you came down with such a nasty cold—your voice sounds totally wiped out! If you want to kick this quickly, the single best thing you should do right now is take the next two days completely off and prioritize deep, uninterrupted sleep so your immune system can actually fight the virus. Keep a big mug beside the couch and drink plenty of warm fluids all day—hot water with honey, lemon, and sliced ginger or a bowl of salty chicken broth works wonders for soothing a scratchy throat and loosening congestion. Running a cool-mist humidifier in your bedroom tonight and gargling warm salt water before bed will also help you breathe way easier. On the flip side, do not try to tough it out by going into the office or squeezing in a gym workout; pushing your body when you’re run down just drags a three-day cold out into a two-week sinus infection, plus your coworkers won’t thank you for sharing the germs! Also avoid coffee and alcohol since they dehydrate you. Rest up, and text me if you need soup dropped at your door!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when someone influenced you in a positive way. Maybe you can talk about your parents, a celebrity figure, or a teacher who motivated you. Who influenced you, how did they influence you, and why do you remember it well?"
+      "prompt_text": "Talk about a time when someone influenced you in a positive way. Maybe you can talk about your parents, a celebrity figure, or a teacher who motivated you. Who influenced you, how did they influence you, and why do you remember it well?",
+      "sample_answer": "Someone who influenced me in a lasting, positive way was my Grade 11 chemistry and debate teacher, Mr. Kowalski. Back in high school, I was painfully quiet and avoided speaking up in class whenever I could because I worried my ideas weren’t polished enough. One afternoon after marking one of my essays, Mr. Kowalski pulled me aside and told me I had sharp analytical instincts and asked me to fill an open spot on the school debate team. Even though I protested at first, he stayed thirty minutes late twice a week to practice arguments with me until my stage fright faded. That experience sticks with me vividly today because his belief completely transformed my self-confidence and pushed me toward a career where I lead client presentations every week."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This detailed scene takes place in a busy outdoor parking lot bordered by a brick building where four people are lined up along the sidewalk waiting to pay at a black parking kiosk. Along the upper row of parked cars, a uniformed parking officer holding a notepad is speaking with two frustrated people beside a purple car near a blue accessible stall, while further down a helpful young man assists an older shopper loading white grocery bags behind an orange hatchback. Out in the main driving lane, a woman in a green SUV is driving forward following a yellow arrow and waving out her window. Meanwhile, near the bottom left, a light-blue Volkswagen Beetle is reversing out of its spot right beside two pedestrians standing by a maroon car, and a man in a grey suit talks on his phone in the bottom-right corner."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at what’s unfolding in this parking lot, a near-collision is very likely about to happen right in the middle of the lane. Because the driver of the green SUV is looking sideways and waving instead of watching ahead while the light-blue Beetle is backing straight out of its stall with exhaust puffing from the tailpipe, one of them is going to have to slam on the brakes—especially with that man in the striped sweater already pointing to warn them. Up near the purple car, despite the argument, the parking enforcement officer will almost certainly finish writing that ticket and hand it over. Meanwhile, the young man by the orange car will finish loading the older person’s shopping bags into the trunk, and the woman at the payment machine will collect her ticket receipt."
     },
     {
       "task_number": 5,
@@ -1221,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your office manager has asked you to help choose office plants for the reception area. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker is suggesting another office plant. Persuade them that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another office plant. Persuade them that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "I really think we should go with The Elegant Look for our reception area rather than The Pot Look that you’re suggesting. Sure, The Pot Look is cheaper upfront at $15 per plant compared to $60 for The Elegant Look, but think about the appearance and maintenance in a professional front lobby. First off, The Pot Look comes in a tiny plastic pot that’s going to look cheap to visiting clients, whereas The Elegant Look comes in sturdy, tall wooden floor planters that instantly make our reception space look polished and welcoming. Even worse, The Pot Look needs lots of water and actually has to be replanted every single month—nobody in our office has time for messy monthly repotting! By comparison, The Elegant Look grows slowly at just five centimetres a year and needs very little water alongside our lobby’s natural light, making it way smarter long term."
     },
     {
       "task_number": 6,
@@ -1229,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are going on vacation with your cousin and your friend. The flight attendant on the plane you boarded tells you that the flight is too full and offers the three of you $500 each, in cash, to take a different flight the morning. Your cousin doesn’t want to miss one night of the vacation and therefore wants to refuse the $500. Your friend says the extra money will help pay for the vacation.\nChoose ONE:EITHER\nTalk to your cousin. Explain why it is best to take the flight tomorrow morning.\nOR\nTalk to your friend. Explain why it is best to stay on this flight."
+      "prompt_text": "You are going on vacation with your cousin and your friend. The flight attendant on the plane you boarded tells you that the flight is too full and offers the three of you $500 each, in cash, to take a different flight the morning. Your cousin doesn’t want to miss one night of the vacation and therefore wants to refuse the $500. Your friend says the extra money will help pay for the vacation.\nChoose ONE:EITHER\nTalk to your cousin. Explain why it is best to take the flight tomorrow morning.\nOR\nTalk to your friend. Explain why it is best to stay on this flight.",
+      "sample_answer": "Hey Jordan, hear me out for a second before we turn the flight attendant down—taking tomorrow morning’s flight and pocketing $500 cash each is honestly a no-brainer for us! Think about it: between the three of us, that’s $1,500 in cash handed straight to us right now. Five hundred dollars each will easily pay for almost all of our restaurant dinners, beach excursions, and taxis for the entire trip! I totally get that you’re bummed about arriving half a day later, by the time this evening flight lands and we get through baggage claim and check into the resort, it’ll already be dark and we’d mostly just unpack and go to sleep anyway. Leaving first thing tomorrow morning means we barely miss any actual sunshine, and our whole vacation suddenly feels upgraded and stress-free. Let’s take the deal before another row grabs it!"
     },
     {
       "task_number": 7,
@@ -1237,7 +1245,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think the government should spend taxpayers’ money on researching and developing environmentally friendly energy options, such as solar power? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think the government should spend taxpayers’ money on researching and developing environmentally friendly energy options, such as solar power? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe the government should invest taxpayers’ money in researching and developing clean, renewable energy technologies such as solar, wind, and next-generation battery storage. First, early-stage scientific research often requires substantial upfront funding over many years before becoming commercially profitable, meaning private corporations frequently hesitate to take on those financial risks alone. Public funding bridges that gap—much like government research historically laid the groundwork for the internet and modern medicine—accelerating breakthroughs that bring down clean-electricity costs for everyday households. Second, transitioning away from fossil fuels delivers massive long-term savings for taxpayers themselves. Extreme wildfires, flooding, and air-pollution-related respiratory illnesses already cost Canadian healthcare systems and emergency budgets billions of dollars every year; investing proactively in clean energy addresses the root cause rather than endlessly paying for damage repair. Finally, domestic green-energy innovation creates high-paying engineering, manufacturing, and installation jobs right here at home so Canada exports clean technology rather than falling behind global competitors. As long as grants are awarded transparently with clear performance milestones, public investment in renewable energy pays dividends for both our economy and future generations."
     },
     {
       "task_number": 8,
@@ -1246,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at a mall and you see a store that you think your sister, Katherine, might like. Call Katherine and describe in detail what the store looks like. Ask her if she would like to go there.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Katherine, I’m over at Westgate Mall right now and I just walked into the quirkiest shop that you have got to see—it’s actually a robotic pet store! There’s a friendly bearded guy in a green vest standing behind a bright blue counter, and every single animal inside is an adorable grey mechanical robot with little antennas on its head. Right on the tiled floor in front of the register, three little robot puppies are hanging out with toy balls and a bone, while over on the left four robot kittens are sitting inside a bright yellow cat tree next to shelves of mechanical pet gear. There are even three robotic birds perched in hanging round hoops from the ceiling, plus a robot bunny and mouse with an exercise wheel on a wall shelf! Do you want to meet me here and check it out?"
     }
   ],
   "mock_number": 24

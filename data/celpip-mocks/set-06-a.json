@@ -1131,7 +1131,8 @@
         "Suggest a way to solve the problem."
       ],
       "email_tone": "formal",
-      "email_recipient": "Your Manager"
+      "email_recipient": "Your Manager",
+      "sample_answer": "Dear Mr. Alvarez,\n\nI am writing to sincerely apologize, as I will unfortunately be unable to cover the reception desk during Sarah's lunch break from 12:30 to 1:30 p.m. today.\n\nUnder normal circumstances, I am always happy to step in and greet walk-in clients or answer incoming calls. Today, however, I am finalizing the quarterly compliance figures that must be submitted to headquarters by 2:00 p.m. sharp, and I also have a confirmed 12:45 p.m. video call with our Vancouver logistics supplier that took two weeks to schedule.\n\nSo that the front desk is not left unattended, I checked briefly with Nadia in the administrative department a few minutes ago. She finished her morning filing ahead of schedule and confirmed she would be glad to cover Sarah's lunch hour today with your approval. In exchange, I have offered to cover reception during Sarah's lunch break tomorrow afternoon when my schedule is clear.\n\nThank you very much for your understanding, and please let me know if this arrangement works for you.\n\nBest regards,\nElena Brooks"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Final Exam Survey You are taking an English writing class at a local college, and your instructor is surveying your opinion about the final exam. Currently, half of the course grade is based on a three-hour final exam written in class. However, your instructor is considering allowing students to submit a five-page report instead, which they would write at home. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to write a three-hour final exam in class.\nOption B: I would prefer to write a five-page report at home.",
       "option_a": "I would prefer to write a three-hour final exam in class.",
-      "option_b": "I would prefer to write a five-page report at home."
+      "option_b": "I would prefer to write a five-page report at home.",
+      "sample_answer": "Between the two assessment options for our English writing course, I strongly prefer submitting a five-page report written at home rather than sitting a three-hour final exam in class.\n\nFirst, a take-home report mirrors how effective writing actually happens in both college courses and professional workplaces. Strong writing depends on thoughtful research, careful outlining, multiple revisions, and precise editing—skills that cannot be demonstrated fairly while rushing against a three-hour clock in a quiet exam room.\n\nSecond, replacing a high-stakes timed exam worth half our grade reduces unnecessary test anxiety and allows students whose ideas develop through reflection to showcase their true capabilities. Crafting a polished five-page paper encourages deeper critical engagement with course readings rather than last-minute memorization.\n\nAdmittedly, instructors sometimes worry about academic integrity when assignments are completed outside the classroom. However, requiring students to submit an annotated bibliography, an in-class outline, and digital plagiarism screening easily ensures everyone turns in authentic, independent work.\n\nFor these reasons, a five-page take-home report is a far more meaningful measure of our writing progress."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend has been dating his girlfriend for 2 years and would like to propose to her as soon as they graduate from university. Give your friend advice on how he should propose to his girlfriend."
+      "prompt_text": "Your friend has been dating his girlfriend for 2 years and would like to propose to her as soon as they graduate from university. Give your friend advice on how he should propose to his girlfriend.",
+      "sample_answer": "Lucas, that is huge news—congratulations, man! After two great years together, proposing right after graduation is going to make this spring unforgettable for both of you. My biggest piece of advice is don't pop the question right outside the noisy convocation hall while hundreds of families are jostling for photos; instead, plan it for the following evening so graduation day gets its own spotlight and the proposal feels deeply personal. Pick a location tied to your story together, like that quiet lookout trail by the river or the little café patio where you two studied during first year. Second, do a bit of covert homework beforehand: casually check with her sister or closest friend about her exact ring size and whether she'd prefer an intimate, private moment just between the two of you or having close family waiting nearby at a restaurant afterward to toast the engagement. Finally, ask a trusted friend with a good camera to hide discreetly nearby to capture her genuine reaction, speak straight from the heart without memorizing a stiff script, and she'll be over the moon!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time you tried a new kind of food. Maybe you can talk about a meal at a restaurant, in a new country, or at a friend’s home. What kind of food was it, who introduced you to it, and what did you think of it?"
+      "prompt_text": "Talk about a time you tried a new kind of food. Maybe you can talk about a meal at a restaurant, in a new country, or at a friend’s home. What kind of food was it, who introduced you to it, and what did you think of it?",
+      "sample_answer": "Two winters ago in Ottawa, my university roommate Dawit invited me out to a family-run Ethiopian restaurant on Bank Street to try traditional injera platters for the very first time. They brought out a huge round tray lined with spongy, slightly tangy sourdough flatbread topped with colourful mounds of spiced red lentils, slow-simmered lamb stew, and garlicky collard greens—with zero forks or knives anywhere on the table! At first I felt clumsy tearing off pieces of bread with my right hand to scoop up the stews, worrying I'd spill sauce everywhere. From the very first bite, though, the warm, earthy spices blew me away, and sharing one communal platter felt so welcoming that Ethiopian food became one of my absolute favourites."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This bright coastal illustration shows dozens of people enjoying water sports across a busy stretch of blue ocean just off a sandy beach. Up in the top-left corner, a white motorboat is towing two riders high in the sky beneath a red-and-yellow striped parasail, right behind two windsurfers gliding on blue and yellow boards. Near the middle, a larger boat with a blue canopy pulls two wakeboarders side by side, while two women zoom past on a compact white jet ski. Over on the right, three people in a wooden rowboat are paddling toward a towering curling wave where a lone surfer rides a red surfboard at the very crest, while a sandcastle topped with tiny red flags sits onshore."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at how crowded and choppy this water is, the most dramatic moment is definitely about to unfold on the right side. That massive curling wave looks seconds away from breaking right over the wooden rowboat unless the three rowers steer sharply away, while the surfer perched on the crest shoots thrillingly down the wave's face. Near the middle, the wake generated by the passing jet ski will probably make one of the two wakeboarders behind the blue-canopied boat wobble and splash harmlessly into the sea. Meanwhile, the stand-up paddleboarder on the left and the swimmer resting on the green board near the bottom right will paddle ashore toward the beach before the swell gets any bigger."
     },
     {
       "task_number": 5,
@@ -1227,7 +1233,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You work in an office, and you have to organize a team-building activity for everyone in the office. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a colleague that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
-      "compare_step2_prompt": "A young co-worker is suggesting another team-building activity. Persuade is co-worker that the activity you chose is more suitable bye comparing the two."
+      "compare_step2_prompt": "A young co-worker is suggesting another team-building activity. Persuade is co-worker that the activity you chose is more suitable bye comparing the two.",
+      "sample_answer": "Hey Tyler, I get why a day at the swimming pool sounded fun at first, but honestly, asking everyone in our office to put on swimsuits and learn synchronized swimming would make a lot of colleagues super self-conscious—plus not everyone is a strong swimmer, and plain pool hotdogs feel pretty underwhelming for an annual team event! Our Beach outing is way more inclusive and enjoyable: colleagues can wear comfortable casual summer clothes, jump into a friendly game of beach volleyball or cheer from lawn chairs on the sand, and best of all, lunch is catered by Cambo's Italian Restaurant, which beats soggy pool hotdogs hands down."
     },
     {
       "task_number": 6,
@@ -1235,7 +1242,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are an accountant in a busy firm. Your friend works in a volunteer organization, and he wants you to do the organization’s income taxes as a personal favour for free. You ask a colleague what to do, and your colleague reminds you that this is against company policy.\nChoose ONE:EITHER\nTalk to your colleague and explain why you need to help your friend’s organization.\nOR\nTalk to your friend. Explain why you cannot help him with the organization’s taxes."
+      "prompt_text": "You are an accountant in a busy firm. Your friend works in a volunteer organization, and he wants you to do the organization’s income taxes as a personal favour for free. You ask a colleague what to do, and your colleague reminds you that this is against company policy.\nChoose ONE:EITHER\nTalk to your colleague and explain why you need to help your friend’s organization.\nOR\nTalk to your friend. Explain why you cannot help him with the organization’s taxes.",
+      "sample_answer": "Kevin, you know how much I admire the youth mentoring work your volunteer organization does, and as a friend I honestly wish I could just sit down Saturday and file those tax returns for you. Unfortunately, I double-checked our accounting firm's compliance rules today, and preparing external organizational tax filings off the books—even completely free of charge—violates our professional liability insurance and strict conflict-of-interest policy, meaning I could lose both my job and my designation. What I can do, though, is help you organize your expense spreadsheets cleanly over coffee this week and introduce you to our firm's official pro-bono community program so an authorized partner can sign off properly."
     },
     {
       "task_number": 7,
@@ -1243,7 +1251,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that learning a subject online is more effective than learning in a face-to-face classroom? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that learning a subject online is more effective than learning in a face-to-face classroom? Explain your reasons.",
+      "sample_answer": "While online courses have become remarkably convenient in recent years, I still don't think learning online is more effective overall than learning in a face-to-face classroom. To begin with, in-person classrooms create immediate human connection and dynamic energy that video screens rarely match. When students sit together in the same room, an experienced instructor can spot confused expressions right away, adjust explanations on the spot, and spark spontaneous group debates where classmates build naturally on one another's ideas. Hands-on subjects—whether science labs, public speaking, or language conversation—especially thrive on real-time physical interaction. Secondly, walking into a dedicated classroom builds healthy routine and accountability, whereas studying at home behind a laptop leaves learners battling constant notifications, household chores, and screen fatigue, which explains why completion rates for purely online courses remain noticeably lower. Of course, online learning is a lifesaver for working parents, rural Canadians far from universities, or self-disciplined adults upgrading specific technical skills at night. Even so, when it comes to deep comprehension, engagement, and lasting peer networks, face-to-face education still holds a clear advantage."
     },
     {
       "task_number": 8,
@@ -1252,7 +1261,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You see some teenagers doing an activity in the park. Call your nephew Benny. Describe in detail what the children are doing and ask him if he would like to participate.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Benny, it's Uncle Sam! I'm out walking through Riverside Park right now watching the sunset, and four teenagers set up on the open grass ahead of me are doing the coolest thing—they're getting ready to launch giant colourful paper sky lanterns against this bright orange-and-purple evening sky! Right now, two of them are holding upright a huge purple-and-yellow lantern while another boy kneels on the lawn lighting the little burner ring underneath it beside three small red candles, and their friend is holding a yellow lantern with red streamers ready to launch next. Since you love science and night photography, grab your jacket and bike over in ten minutes—let's ask if you can help launch one!"
     }
   ],
   "mock_number": 11

@@ -1154,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "A friend is going to an office party at her new job. Advise her about ways to start conversations with people she doesn’t know."
+      "prompt_text": "A friend is going to an office party at her new job. Advise her about ways to start conversations with people she doesn’t know.",
+      "sample_answer": "Hey Chloe, first of all, congrats again on the new role—it's totally normal to feel a bit awkward walking into an office party where you barely know anyone yet! One super easy way to break the ice is to hang out near the refreshment or appetizer table for a few minutes. Commenting casually on the food or asking someone what they'd recommend gives you a completely natural opening before asking which department they work in. Second, lean into being the newcomer! Honestly, people love welcoming new colleagues, so if you walk up to an open group of three or four people—where their shoulders aren't angled tightly toward each other—and say, \"Hi, I'm Chloe, I just joined the marketing team this week,\" almost everyone will jump in to introduce themselves and share friendly tips about the workplace. Finally, keep a couple of light, open-ended questions in your back pocket, like asking what projects they're excited about this quarter or whether they have any favourite lunch spots nearby. Just smile, listen genuinely, and you'll fit right in before the first half hour is over!"
     },
     {
       "task_number": 2,
@@ -1162,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you did something and then had to do it again. Maybe you can talk about something involving work, a relationship, or a personal hobby. What happened the first time, why did you have to do it again, and what happened differently the second time?"
+      "prompt_text": "Talk about a time when you did something and then had to do it again. Maybe you can talk about something involving work, a relationship, or a personal hobby. What happened the first time, why did you have to do it again, and what happened differently the second time?",
+      "sample_answer": "A couple of years ago, I decided to repaint our guest bedroom in Toronto over a Saturday afternoon, thinking I could finish the whole room in a single coat. The walls were originally a deep navy blue, and because I was impatient, I skipped buying primer and rolled light cream paint directly over the dark colour. By Sunday morning, once it dried, ugly dark streaks and uneven patches showed through everywhere. I had no choice but to redo the entire job the following weekend. The second time around, I slowed down, lightly sanded the ridges, applied a proper stain-blocking primer first, and rolled two smooth, even topcoats. Watching the walls finally turn crisp and bright taught me that cutting corners on preparation always ends up costing twice as much time."
     },
     {
       "task_number": 3,
@@ -1171,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture shows the busy interior of a commercial airplane cabin viewed straight down the central aisle. Right in the middle, a smiling flight attendant wearing a turquoise dress is pushing a beverage cart forward and handing a white cup to a passenger on her right. Just behind her on the right side, a tall bearded man in a burgundy sweater is reaching high up to stuff a round yellow bag into the overhead bin. Below him, chaos is unfolding: a startled passenger in a red shirt is accidentally spilling his green cup right toward a bald man in a lime-green sweater seated ahead of him, next to a tired mother holding a crying baby. Meanwhile, in the front left row, a man in a yellow T-shirt is placing headphones over his friend's ears."
     },
     {
       "task_number": 4,
@@ -1180,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at everything happening in this cabin, a few things are bound to happen within the next few seconds. Most immediately, the liquid pouring out of that green cup is going to splash onto the bald man's shoulder, making him spin around in frustration while the flight attendant grabs napkins from her cart to help dry him off. Right behind them, the tall bearded passenger will finish latching the overhead bin shut and squeeze back into his row so people in the back can pass. Over on the far right, the exhausted mother in red will gently bounce or feed her crying baby to quiet him down, while the passenger on the front left slips on those noise-cancelling headphones to block out all the commotion around him."
     },
     {
       "task_number": 5,
@@ -1237,7 +1241,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You have known your close friend Lissa since childhood. She is getting married and has invited you to her wedding. Unfortunately, her wedding is right before two of your most difficult final exams.\nChoose ONE:EITHER\nExplain to your friend why you cannot be at her wedding.\nOR\nExplain to your professors why you would like to reschedule your exams."
+      "prompt_text": "You have known your close friend Lissa since childhood. She is getting married and has invited you to her wedding. Unfortunately, her wedding is right before two of your most difficult final exams.\nChoose ONE:EITHER\nExplain to your friend why you cannot be at her wedding.\nOR\nExplain to your professors why you would like to reschedule your exams.",
+      "sample_answer": "Lissa, I feel awful even having to make this call, especially after how excited we've both been for your big day since we were kids. When I checked my university final exam schedule this morning, my heart sank—my two hardest back-to-back engineering finals were scheduled for the exact Monday morning right after your out-of-town wedding, and the faculty strictly refuses to move final exam dates except for medical emergencies. Since traveling there and back would leave me zero preparation time for courses I need to graduate, I honestly won't be able to attend the ceremony in person. Please know how much you mean to me; as soon as my exams finish Tuesday afternoon, I'd love to take you and Ryan out for a celebratory dinner to toast your marriage properly."
     },
     {
       "task_number": 7,
@@ -1245,7 +1250,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think the government should remove public artworks if some people think they are offensive? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think the government should remove public artworks if some people think they are offensive? Explain your reasons.",
+      "sample_answer": "In my view, governments should generally resist removing public artworks simply because certain residents find them offensive, unless an installation crosses a clear legal threshold into hate speech or incitement to violence. Public art in a diverse democratic society like Canada isn't meant solely to match everyone's living-room decor—some of its greatest value lies in sparking debate, challenging comfortable assumptions, and reflecting complex historical or cultural realities. Because offence is deeply subjective, pulling down sculptures or murals whenever complaints arise creates a dangerous slippery slope toward censorship, leaving artists afraid to create anything bold or thought-provoking. Furthermore, civic artworks are typically commissioned through public panels and taxpayer money, so tearing them out wastes community resources. Of course, monuments celebrating hatred against marginalized communities require thoughtful review. Even then, adding educational plaques, commissioning counter-installations nearby, or hosting town-hall discussions usually teaches far more than quietly erasing controversy from public view. Ultimately, mature communities grow stronger by engaging critically with provocative art rather than banning it."
     },
     {
       "task_number": 8,
@@ -1254,7 +1260,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You ordered a couch from an online furniture store, but when it was delivered, you found problems with it. You decide to call the furniture store. Describe in detail what the problems are, and how you would like to resolve the situation.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi there, I'm calling regarding Order #73920 for the pale-blue chaise longue with gold wooden trim that your delivery crew dropped off at my house an hour ago. As soon as I unwrapped the packaging, I was shocked by how badly damaged it is. First, the light-blue upholstery has deep rips exposing white stuffing along both the backrest and the seat cushion, plus ugly yellowish-green stains smeared across the fabric and the round bolster pillow. On top of that, chunks of wood are chipped off the curved top rail, and the front-left wooden leg is severely splintered near the bottom, making it unsafe to sit on. I'd like your company to schedule a free pickup this week and either deliver a brand-new, thoroughly inspected replacement or issue a full refund to my card."
     }
   ],
   "mock_number": 8

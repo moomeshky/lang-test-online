@@ -1131,7 +1131,8 @@
         "Describe the positive results from the salesperson’s advice."
       ],
       "email_tone": "formal",
-      "email_recipient": "Garden Centre Manager"
+      "email_recipient": "Garden Centre Manager",
+      "sample_answer": "Dear Store Manager,\n\nI am writing to commend one of your staff members for the outstanding customer service I received at your Garden Centre three Saturdays ago when my backyard flowerbeds were struggling badly.\n\nThat afternoon, I was assisted in the outdoor perennial section by a friendly young man named Marcus—tall, in his late twenties, with curly brown hair and glasses. At the time, my garden was overrun with stubborn weeds and tiny insects, and nearly all of my flowering plants were yellowing and wilting.\n\nRather than simply pointing me toward expensive chemical products, Marcus patiently examined several close-up photos on my phone and diagnosed both an aphid infestation and compacted, nutrient-poor soil. He walked me through an affordable, step-by-step recovery plan using organic neem spray, breathable cedar mulch, and slow-release compost, and even wrote down watering instructions so I would not overwater the roots.\n\nThanks to Marcus’s knowledgeable advice, the transformation over the past three weeks has been remarkable. The pests and weeds are completely gone, and my hydrangeas and marigolds are blooming vibrantly again. Please pass along my sincere gratitude for his expertise and kindness.\n\nWarm regards,\nEvelyn Brooks"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Library or Playground There are plans to improve your city. Two different ideas are being discussed. One is to build a bigger library with more computers and more books. The other is to build a new playground. The playground in your neighborhood now is very small and old. The city planners want to ask the public for their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the city should build a bigger library.\nOption B: I think the city should build a new playground.",
       "option_a": "I think the city should build a bigger library.",
-      "option_b": "I think the city should build a new playground."
+      "option_b": "I think the city should build a new playground.",
+      "sample_answer": "Regarding the city’s upcoming improvement plans, I strongly believe planners should prioritize Option B, building a modern neighbourhood playground, rather than expanding the central library.\n\nFirst, our current neighbourhood playground is tiny, outdated, and showing visible wear, which poses genuine safety concerns for young children and discourages outdoor activity. At a time when kids spend far too many hours indoors glued to tablets and television screens, providing safe climbing structures, swings, and cushioned play surfaces gives children an inviting place to exercise, develop motor skills, and burn energy every day after school.\n\nSecond, a revitalized playground acts as an irreplaceable outdoor gathering hub for the entire community. While our city already operates a functional library where residents can reserve books or wait briefly for a computer terminal, local parents and grandparents currently lack a welcoming green space nearby where neighbours can chat on benches while their children play together.\n\nAdmittedly, a larger library with extra computers and books would benefit students and job seekers. However, because the library already meets baseline needs whereas our aging playground is inadequate, investing in Option B delivers the most urgent improvement for neighbourhood families."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend wants to help some of her classmates improve their reading skills. Give her advice on what she should do to help them."
+      "prompt_text": "Your friend wants to help some of her classmates improve their reading skills. Give her advice on what she should do to help them.",
+      "sample_answer": "Hey Elena, it’s really thoughtful of you to step up and help your classmates strengthen their reading skills! Since I tutored adult learners at a community centre last year, I have a few practical ideas that worked really well without making anyone feel self-conscious. First, start by choosing short, high-interest materials matched to their current comfort level—like local news features, short mysteries, or magazine profiles on topics they actually enjoy—rather than dense academic chapters that might discourage them right away. Second, organize casual forty-five-minute reading circles twice a week where everyone reads a few paragraphs aloud or silently and then summarizes the main point in their own words. Encourage them not to pause and translate every single unfamiliar word on their phones; instead, show them how to guess a word’s meaning from the surrounding sentence first and only look up two or three key terms afterward so they build natural reading flow. Finally, keep the atmosphere warm andcelebrate small wins, like finishing an article faster than last week. Consistency and confidence matter way more than perfection, and your encouragement will make a huge difference!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you felt very energetic. Maybe you were starting something new, going somewhere exciting, or meeting with people who were very energetic. What happened, why did you feel energetic, and why was it memorable?"
+      "prompt_text": "Talk about a time when you felt very energetic. Maybe you were starting something new, going somewhere exciting, or meeting with people who were very energetic. What happened, why did you feel energetic, and why was it memorable?",
+      "sample_answer": "A time when I felt bursting with energy was last June when I ran a charity ten-kilometre waterfront race in Vancouver with six of my coworkers. Normally I’m pretty groggy early on Sunday mornings, when we arrived downtown at seven o’clock, the sun was glistening off the harbour, upbeat music was pumping from loudspeakers, and over two thousand runners were stretching and cheering together at the start line. That electric crowd atmosphere completely woke me up. Once the horn sounded, I settled into a smooth pace along the seawall with cool ocean air on my face and teammates encouraging each other every kilometre. Crossing the finish line faster than my personal goal left me buzzing with adrenaline all afternoon, making it a day I still smile about."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This cheerful picture depicts a bustling outdoor amusement park filled with families enjoying rides on a sunny afternoon. Along the left side, two harnessed climbers are scaling a colourful purple-and-orange rock wall, while down in the bottom-left foreground a person dressed in a tall grey bunny mascot suit holds bright pink and green balloons near two children, right beside a boy snacking from a yellow bag of chips. On the right side, an attendant in a yellow shirt stands by short grey steps helping children board blue-and-red aerial gondola cabins suspended from tall steel cables, while a couple behind a white barrier waves to two riders floating past. Further back, visitors stroll toward red-and-yellow striped circus tents, a spinning bumblebee tower, a castle wall, and a steep roller coaster."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking closely at the details in this amusement park, several things are about to happen in the next few moments. Right in the foreground, notice that the purple balloon string has slipped free and the boy in the red shirt is reaching up wildly—that balloon is definitely going to float straight up into the sky out of reach, though the friendly grey bunny mascot will probably cheer him up by handing over the green or pink balloon instead. Over at the cable-car station on the right, once the child on the steps climbs safely into the blue gondola, the operator in the yellow shirt will latch the door so the cabin lifts off above the trees while the kids waiting in the fenced line step forward. Meanwhile, the climber near the top of the purple rock wall will ring the summit bell and rappel down."
     },
     {
       "task_number": 5,
@@ -1221,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your niece is turning 9 years old and your family has asked you to plan her birthday party. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice.If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "A family member is suggesting that you host an eating competition for the birthday party. Persuade your family member that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "A family member is suggesting that you host an eating competition for the birthday party. Persuade your family member that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "When it comes to our niece’s ninth birthday party, choosing Pottery Making is way better and far more sensible than hosting that Eating Competition you suggested! First of all, look at the price difference: Pottery Making costs just $120 for eight kids, whereas the Eating Competition costs $300—well over double the price! More importantly, think about how nine-year-olds would actually feel during and after the party. Stuffing kids with endless hamburgers, spaghetti, doughnuts, ice cream, and onions in a competitive eating contest is practically guaranteed to end in stomachaches, messy spills, and cranky parents, even if there are leftovers to take home. With Pottery Making, on the other hand, the kids get a fun, creative hands-on activity learning to shape and paint their own bowls, plates, or mugs, and every child gets to bring home a personalized keepsake they’ll treasure for years."
     },
     {
       "task_number": 6,
@@ -1229,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You know that one of your co-workers, who is going to retire in a few months, has been stealing from the company. You have seen him putting office supplies and computer parts in his bag on several occasions, and you have told some other co-workers about it. Your co-worker Sam thinks that you should not bother reporting the theft, since the man is about to retire. Another co-worker, Erin, thinks that you need to report the theft to your boss as soon as possible.\nChoose ONE:EITHER\nTalk to Sam. Explain why you want to report the theft.\nOR\nTalk to Erin. Explain why you do not want to report the theft."
+      "prompt_text": "You know that one of your co-workers, who is going to retire in a few months, has been stealing from the company. You have seen him putting office supplies and computer parts in his bag on several occasions, and you have told some other co-workers about it. Your co-worker Sam thinks that you should not bother reporting the theft, since the man is about to retire. Another co-worker, Erin, thinks that you need to report the theft to your boss as soon as possible.\nChoose ONE:EITHER\nTalk to Sam. Explain why you want to report the theft.\nOR\nTalk to Erin. Explain why you do not want to report the theft.",
+      "sample_answer": "Hey Sam, I hear what you’re saying about him retiring in a couple of months, and trust me, I don’t enjoy getting anyone into trouble right at the end of their career either. Still, I really think we have to report what we’ve seen to our boss rather than turning a blind eye. Taking computer parts and office supplies in his bag multiple times isn’t an accidental mistake like pocketing a stray pen—that’s deliberate theft of expensive company equipment. Even worse, because several coworkers already know what’s happening, when inventory audits eventually flag missing hardware after he leaves, suspicion could easily fall on those of us who still work here—or management could find out we knew all along and stayed silent. Retiring soon doesn’t give someone a free pass to steal, so reporting it privately and factually to our manager today protects both the company and our own integrity."
     },
     {
       "task_number": 7,
@@ -1237,7 +1245,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Question: Do you think that the government should cancel taxes on certain kinds of products, such as books, children’s clothes, groceries, and school supplies? Explain your reasons."
+      "prompt_text": "Question: Do you think that the government should cancel taxes on certain kinds of products, such as books, children’s clothes, groceries, and school supplies? Explain your reasons.",
+      "sample_answer": "Yes, I wholeheartedly agree that the government should eliminate sales taxes on everyday necessities such as nutritious groceries, children’s clothing, books, and basic school supplies. Sales taxes are inherently regressive because families earning modest wages must spend a far larger share of their monthly paycheques on essential household items than wealthy earners do. Removing tax at the cash register on children’s winter coats, notebooks, and fresh food immediately eases financial pressure on working parents without requiring complicated paperwork or delayed rebate cheques. Beyond cost-of-living relief, exempting books and school supplies sends a clear societal message that education and literacy are public priorities rather than luxury purchases to be taxed. When textbooks, novels, and classroom materials are more affordable, students from every background have fairer access to learning tools at home. Some critics might worry about lost municipal or provincial tax revenue, governments can easily offset that shortfall by maintaining or slightly raising taxes on non-essential luxury items, high-end electronics, or sugary junk foods. Taxing people simply for feeding, clothing, and educating their children makes little sense, so keeping essentials tax-free is both compassionate and economically smart."
     },
     {
       "task_number": 8,
@@ -1246,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Your friend, Kathy, is moving to Canada with her family and has asked you to help her find a place to live. You see an interesting house that she and her family might like to live in. Call Kathy and describe in detail what the house looks like, and ask her if she’d like to live in the house.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Kathy! I know you and your family are hunting for a fun place to live once you move to Canada, and I just stumbled across the wildest house you’ve ever seen! Picture this: the entire upper half of the house is built like an enormous pinkish-white spiral seashell with two round porthole windows and a curved wooden door right in the middle. Tucked underneath the giant shell are three boxy ground-floor sections—a pastel pink unit on the left and a light-blue one on the right that both have living grass gardens growing on their roofs and blue flower boxes under the windows, plus a dark-grey section behind them. Out on the front lawn, paved walkways lead to a round blue fountain with two grey dolphins spraying water arcs, right beside two palm trees! Would your family actually want to live in a place this whimsical?"
     }
   ],
   "mock_number": 25

@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { verifyAdminRequest } from "@/lib/verifyAdminServer";
 import {
   CRAWLER_DIR,
   isCrawlerAvailable,
@@ -142,6 +143,9 @@ async function fetchPublishedQuestionIds(
 }
 
 export async function GET(req: NextRequest) {
+  const authCheck = await verifyAdminRequest(req);
+  if (authCheck.errorResponse) return authCheck.errorResponse;
+
   try {
     const { searchParams } = new URL(req.url);
     const examFilter = searchParams.get("exam");
@@ -243,6 +247,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const authCheck = await verifyAdminRequest(req);
+  if (authCheck.errorResponse) return authCheck.errorResponse;
+
   try {
     const body = await req.json();
     const { action, id, ids, question, edits } = body as {

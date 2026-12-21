@@ -8,6 +8,7 @@ import {
   getSetsBySkillAndExam,
   COMPREHENSION_SETS_BANK,
 } from "@/lib/comprehensionQuestionsData";
+import { getVisibleExamConfigs, isExamTypeVisible } from "@/lib/examConfig";
 
 interface GenreGameItem {
   noun: string;
@@ -117,14 +118,22 @@ const CONJUGATION_DRILLS: ConjugationDrillItem[] = [
 
 export default function GrammarHubPage() {
   const { activeExam, setActiveExam, activeLanguage } = usePlatform();
+  const visibleExamTypes = getVisibleExamConfigs().map((c) => c.examType);
+  const frenchEnabled = isExamTypeVisible("TCF") || isExamTypeVisible("TEF");
+  const effectiveExam = isExamTypeVisible(activeExam) ? activeExam : "CELPIP";
   const isFrench =
-    activeLanguage === "fr" || activeExam === "TCF" || activeExam === "TEF";
+    frenchEnabled &&
+    (activeLanguage === "fr" || effectiveExam === "TCF" || effectiveExam === "TEF");
 
-  const grammarSets = getSetsBySkillAndExam("grammar", activeExam);
+  const grammarSets = getSetsBySkillAndExam("grammar", effectiveExam);
   const allGrammarSets = COMPREHENSION_SETS_BANK.filter(
-    (s) => s.skill === "grammar"
+    (s) => s.skill === "grammar" && isExamTypeVisible(s.exam as ExamType)
   );
-  const firstSet = grammarSets[0] || allGrammarSets[0];
+  const firstSet = grammarSets[0] || allGrammarSets[0] || COMPREHENSION_SETS_BANK.find((s) => s.skill === "grammar")!;
+
+  const visiblePrepDrills = frenchEnabled
+    ? PREPOSITION_DRILLS
+    : PREPOSITION_DRILLS.filter((d) => !/[àéèêç]|Les |Elle /i.test(d.sentence));
 
   // Interactive Mini-Games State
   const [genreIdx, setGenreIdx] = useState(0);
@@ -138,7 +147,7 @@ export default function GrammarHubPage() {
   const [conjPicked, setConjPicked] = useState<string | null>(null);
 
   const currentGenre = FRENCH_GENRE_GAME[genreIdx];
-  const currentPrep = PREPOSITION_DRILLS[prepIdx];
+  const currentPrep = visiblePrepDrills[prepIdx % visiblePrepDrills.length];
   const currentConj = CONJUGATION_DRILLS[conjIdx];
 
   return (
@@ -161,13 +170,13 @@ export default function GrammarHubPage() {
         </div>
 
         <div className="inline-flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
-          {(["CELPIP", "PTE Core", "TCF", "TEF"] as ExamType[]).map((ex) => (
+          {visibleExamTypes.map((ex) => (
             <button
               key={ex}
               type="button"
               onClick={() => setActiveExam(ex)}
               className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer ${
-                activeExam === ex
+                effectiveExam === ex
                   ? "bg-[#1e3c72] text-white"
                   : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
@@ -193,8 +202,7 @@ export default function GrammarHubPage() {
               : "Grammar Quizzes, Conjugation Drills & Preposition Games"}
           </h1>
           <p dir="rtl" className="text-sm text-purple-100 font-medium max-w-2xl">
-            مرکز جامع تست‌های چهارگزینه‌ای گرامر و ساختار زبان، تمرین صرف فعل و
-            بازی‌های تعاملی جنسیت اسامی فرانسه (Le / La) و حروف اضافه.
+            مرکز جامع تست‌های چهارگزینه‌ای گرامر، ساختارهای رسمی CLB 9+ و تمرین‌های تعاملی حروف اضافه و هماهنگی افعال ویژه آزمون‌های زبان کانادا.
           </p>
         </div>
 
@@ -225,8 +233,9 @@ export default function GrammarHubPage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Game 1: French Genre Game (Le vs La) */}
+        <div className={`grid grid-cols-1 ${frenchEnabled ? "lg:grid-cols-3" : "lg:grid-cols-1 max-w-2xl"} gap-6`}>
+          {/* Game 1: French Genre Game (only when French exams are enabled) */}
+          {frenchEnabled && (
           <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-purple-200 dark:border-purple-800 p-5 shadow-xs flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -301,6 +310,7 @@ export default function GrammarHubPage() {
               کلمه بعدی (Next Noun) →
             </button>
           </div>
+          )}
 
           {/* Game 2: Preposition Collocation Game */}
           <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-sky-200 dark:border-sky-800 p-5 shadow-xs flex flex-col justify-between space-y-4">
@@ -351,7 +361,7 @@ export default function GrammarHubPage() {
               type="button"
               onClick={() => {
                 setPrepPicked(null);
-                setPrepIdx((i) => (i + 1) % PREPOSITION_DRILLS.length);
+                setPrepIdx((i) => (i + 1) % visiblePrepDrills.length);
               }}
               className="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-extrabold text-slate-700 dark:text-slate-200 cursor-pointer"
             >
@@ -359,7 +369,8 @@ export default function GrammarHubPage() {
             </button>
           </div>
 
-          {/* Game 3: Verb Conjugation Drill */}
+          {/* Game 3: French Verb Conjugation Drill (only when French exams are enabled) */}
+          {frenchEnabled && (
           <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-emerald-200 dark:border-emerald-800 p-5 shadow-xs flex flex-col justify-between space-y-4">
             <div className="space-y-2">
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
@@ -415,6 +426,7 @@ export default function GrammarHubPage() {
               فعل بعدی (Next Verb) →
             </button>
           </div>
+          )}
         </div>
       </section>
 

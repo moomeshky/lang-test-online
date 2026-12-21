@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { auditExamQuestion } from "@/lib/qaCurationEngine";
 import { normalizeExamQuestion, type ExamQuestion, type QuestionStatus, type CurationTier } from "@/lib/questionsRepo";
+import { verifyAdminRequest } from "@/lib/verifyAdminServer";
 
 function getAdminClient() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -21,6 +22,9 @@ function getAdminClient() {
  * GET: Fetch questions by status (e.g. status=quarantined) with stats
  */
 export async function GET(req: NextRequest) {
+  const authCheck = await verifyAdminRequest(req);
+  if (authCheck.errorResponse) return authCheck.errorResponse;
+
   try {
     const supabase = getAdminClient();
     if (!supabase) {
@@ -100,6 +104,9 @@ export async function GET(req: NextRequest) {
  * 2. Or execute quick status transition: { questionId: string, action: 'publish' | 'quarantine' | 'archive' }
  */
 export async function POST(req: NextRequest) {
+  const authCheck = await verifyAdminRequest(req);
+  if (authCheck.errorResponse) return authCheck.errorResponse;
+
   try {
     const supabase = getAdminClient();
     if (!supabase) {

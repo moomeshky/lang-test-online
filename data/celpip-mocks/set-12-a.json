@@ -1131,7 +1131,8 @@
         "Suggest what the library can do to help you find the information you need."
       ],
       "email_tone": "formal",
-      "email_recipient": "Librarian"
+      "email_recipient": "Librarian",
+      "sample_answer": "Dear Head Librarian,\n\nI am writing as a longtime cardholder to share my disappointment following a visit to the branch last Saturday with my fifteen-year-old daughter, Maya, when we were unable to locate any books for her Grade 10 environmental science project.\n\nSpecifically, we were looking for up-to-date print resources on marine renewable energy, including tidal and offshore wind power. Maya’s teacher requires students to cite at least two physical books alongside online articles for next week’s research paper. We searched the digital catalogue kiosks under several keywords, browsed the science and technology aisles thoroughly, and asked an assistant at the reference desk, only to learn that the branch carries nothing on the topic. Unfortunately, this is the third time this school year that our local shelves lacked core curriculum materials.\n\nTo better serve local students, could the library introduce a rapid interlibrary loan request form at the help desk so books from neighbouring branches arrive within a few days? Partnering with local high schools each semester to stock reading lists—or expanding student access to academic e-book databases—would also be tremendously helpful.\n\nThank you for considering these suggestions.\n\nSincerely,\nClaire Henderson"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Work Schedule Survey You work part-time at a company. Your manager is surveying all part-time staff about a new work schedule. One option is working Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m. The other option is working Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to work Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.\nOption B: I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m.",
       "option_a": "I would prefer to work Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.",
-      "option_b": "I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m."
+      "option_b": "I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m.",
+      "sample_answer": "Thank you for consulting part-time staff regarding the upcoming schedule changes. Between the two choices, I strongly prefer Option A: working Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.\n\nThe biggest advantage of Option A is that it preserves an uninterrupted two-day weekend. Having both Saturday and Sunday completely free makes it much easier to recharge, attend family gatherings, and plan short out-of-town trips. Under Option B, working every Saturday from 10:00 a.m. to 3:00 p.m. breaks up the middle of the day and effectively eliminates weekend flexibility.\n\nIn addition, starting shifts at 1:00 p.m. three days a week leaves weekday mornings open for personal commitments that can only be handled during regular business hours, such as dental appointments, banking, and my morning college lectures. Commuting shortly after noon is also far faster and less stressful than sitting in peak morning traffic before 10:00 a.m.\n\nAdmittedly, finishing at 3:00 p.m. on Tuesdays and Thursdays would leave early evenings free. However, keeping my Saturdays open and retaining productive weekday mornings aligns much better with a balanced routine, making Option A my clear preference."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend would like to get a pet. She lives in an apartment building with a roommate. Give her advice on things to do when getting a pet in her situation."
+      "prompt_text": "Your friend would like to get a pet. She lives in an apartment building with a roommate. Give her advice on things to do when getting a pet in her situation.",
+      "sample_answer": "Hey Clara, it’s so exciting that you’re thinking about adopting a pet—having an animal companion around really brightens up daily life! That said, since you live in an apartment building with a roommate, there are definitely a few important steps you should take before visiting a shelter. First, double-check your lease agreement and building bylaws right away. Many apartment buildings in Canada either charge a pet deposit, restrict certain dog breeds and weight limits, or ban pets altogether, so getting written approval from your landlord will save you huge headaches later. Second, sit down for a candid conversation with your roommate before making any decisions. Even if she likes animals, you need to make sure she doesn’t have mild allergies and clearly establish boundaries—like assuring her that feeding, litter cleaning, or early-morning walks will be strictly your responsibility. Finally, pick an animal suited to apartment living, such as a calm adult cat or a low-energy smaller dog that won’t bark at hallway footsteps while you’re out, and budget extra each month for vet checkups and quality food. Take those steps first and it’ll go smoothly!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you received a special letter or email. Maybe you received an email from a friend with good news, a letter of acceptance from a school or club, or even a postcard from another country. Who sent it, what was the message about, and why was it so memorable?"
+      "prompt_text": "Talk about a time when you received a special letter or email. Maybe you received an email from a friend with good news, a letter of acceptance from a school or club, or even a postcard from another country. Who sent it, what was the message about, and why was it so memorable?",
+      "sample_answer": "One of the most memorable emails I ever received arrived three springs ago from the admissions office at McGill University. I had applied to their master’s program in urban planning, which was my absolute dream school, and after months of anxious waiting I was starting to worry I hadn’t made the cut. One rainy Tuesday evening while I was cooking dinner, my phone buzzed with a message titled “Update to Your Application Status.” When I opened it, the very first paragraph congratulated me not only on being accepted for the fall semester, but also on receiving an entrance fellowship that covered half of my tuition. I remember calling my parents right away on speakerphone, and we were all cheering so loudly! That single email stays vivid in my memory because it opened the door to my entire career."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This lively illustration captures a chaotic lunchtime rush inside a crowded office breakroom. Around a white table in the foreground, a man in a pink shirt gestures while chatting with a colleague typing on a laptop, completely unaware that a blonde woman in a dark suit is leaning over and sneaking food right off his plate with her fork. Behind them, an employee juggling colorful folders looks startled near a water cooler, while over by the left doorway two men have just bumped right into each other, nearly dropping a sandwich. Back in the kitchen area on the right, one man is rummaging deep inside the open refrigerator, causing a blue milk carton on top to tip over and spill onto the floor next to a coworker operating the microwave, while two others play foosball and someone naps under a magazine on the green couch."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Based on how frantic this breakroom is right now, a few mishaps are almost certainly about to happen. First, that puddle of milk pouring off the top of the refrigerator onto the kitchen floor is right in everyone’s path, so either the man in the light-blue shirt hurrying past or the woman playing foosball is very likely to slip if nobody grabs paper towels immediately. Over at the left doorway, the sandwich teetering in the grey-shirted man’s hand will probably tumble onto the floor after colliding with his coworker. Meanwhile, at the main lunch table, the man in the pink shirt is bound to turn back toward his plate any second now and catch the blonde woman red-handed with a forkful of his eggs, while all the commotion will likely wake up the guy snoozing on the couch."
     },
     {
       "task_number": 5,
@@ -1221,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You and a friend are taking a weekend trip to a popular beach town 100 kilometres away, and you need to decide what type of transportation to use. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. you do not choose an option, the computer will choose one for you. You do not need to speak for this part. speaking message",
-      "compare_step2_prompt": "Your friend is suggesting another type of transportation. Persuade your friend that the transportation option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your friend is suggesting another type of transportation. Persuade your friend that the transportation option you chose is more suitable by comparing the two.",
+      "sample_answer": "I really think we should take the Speed Train to the beach town this weekend instead of renting that Retro Rental Car you’re looking at. First of all, think about the cost: the Speed Train is just $70 for a round-trip ticket, whereas that rental car costs $100 per day—so $200 for the weekend—plus gas and beach parking fees on top of that! Even better, look at the travel time and comfort. The Speed Train gets us there in just one hour each way with air conditioning, onboard Wi-Fi, a washroom, and snacks and drinks available right on the train. By comparison, that retro car takes three gruelling hours one way—six hours of our short weekend stuck on the road—with zero air conditioning and not even a radio! Taking the train saves us money, keeps us cool, and gives us four extra hours at the beach."
     },
     {
       "task_number": 6,
@@ -1229,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "A co-worker would like to trade shifts with you so that she can attend a concert. She has been waiting for years for the opportunity to see this concert. If you agree to trade shifts with your co-worker, you will miss your friend’s birthday party.\nChoose ONE:EITHER\nTalk to your co-worker. Explain why you cannot trade shifts with her.\nOR\nTalk to your friend. Explain why you won’t be able to attend her birthday party."
+      "prompt_text": "A co-worker would like to trade shifts with you so that she can attend a concert. She has been waiting for years for the opportunity to see this concert. If you agree to trade shifts with your co-worker, you will miss your friend’s birthday party.\nChoose ONE:EITHER\nTalk to your co-worker. Explain why you cannot trade shifts with her.\nOR\nTalk to your friend. Explain why you won’t be able to attend her birthday party.",
+      "sample_answer": "Hey Hannah, I feel awful saying this because I know how many years you’ve been waiting to see that band live, and normally I’d jump in to cover for you in a heartbeat. Unfortunately, I really can’t trade shifts with you this Saturday night. My best friend Sarah is turning thirty, and I promised her over a month ago that I’d be at her birthday dinner—in fact, I’m the one picking up her cake and hosting the toast, so backing out last minute would really let her down. Have you asked Marcus or posted the shift on our staff group chat yet? Tell you what: if someone like Marcus agrees to take your Saturday evening shift only on a three-way swap, I’d gladly cover one of his Sunday or weekday shifts next week to help make it work for you!"
     },
     {
       "task_number": 7,
@@ -1237,7 +1245,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that police officers should have the right to read people’s cellphone messages when conducting investigations? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that police officers should have the right to read people’s cellphone messages when conducting investigations? Explain your reasons.",
+      "sample_answer": "I firmly believe that police officers should not have an unrestricted right to read people’s cellphone messages during investigations unless they first obtain a judicial search warrant based on clear probable cause. In modern life, a smartphone is far more than a simple communication tool—it holds years of deeply private family conversations, medical records, banking details, and personal photos. Allowing officers to browse someone’s messages on the spot whenever they conduct routine inquiries would violate fundamental Canadian privacy protections and open the door to fishing expeditions or misuse of authority against innocent citizens. At the same time, public safety obviously matters when police are investigating serious crimes such as fraud, trafficking, or violent threats. Fortunately, our legal system already provides a fair middle ground: when investigators gather credible evidence linking a suspect’s phone to criminal activity, an independent judge can quickly authorize a targeted warrant specifying exactly which messages may be examined. Requiring judicial oversight protects ordinary citizens from intrusive surveillance while still giving law enforcement legitimate tools to solve crimes responsibly."
     },
     {
       "task_number": 8,
@@ -1246,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at a restaurant ordering takeout food for dinner, and you see a kids’ meal that your two younger brothers might like. Call your brothers, who are at home. Describe in detail what the kids’ meal looks like, and ask your brothers if they’d like you to order them each a kids’ meal.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Leo and Sam, I’m standing at the counter at this burger spot picking up takeout for dinner, and they have this super cool kids’ meal display tray that made me think of you two right away! Everything comes with a bright blue cardboard meal box shaped like a happy cartoon face with huge eyes and a big grin. For food, you get a sesame cheeseburger wrapped in yellow-and-purple spotted paper alongside crispy French fries in a matching carton, plus a round-bottomed bottle of pale green juice. For dessert, there’s a chocolate-swirl sundae in a glass cup with a little smiley face made on the whipped cream, a pink straw, and a waffle cone perched upside down like a wizard hat! It even includes a cute blue king-turtle toy wearing a golden crown and carrying a tiny lantern. Want me to grab two of them for you?"
     }
   ],
   "mock_number": 23

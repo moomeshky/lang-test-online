@@ -1154,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend started a new job and is a very shy person. She would like to get to know her co-workers. Advise her about different ways to make friends at work."
+      "prompt_text": "Your friend started a new job and is a very shy person. She would like to get to know her co-workers. Advise her about different ways to make friends at work.",
+      "sample_answer": "Hey Nadia, first off, congrats again on starting the new role—feeling shy during your first couple of weeks at an office is honestly super normal, even for outgoing people! You definitely don’t need to force yourself to hold court in front of a big crowd to build genuine friendships at work. Instead, focus on relaxed one-on-one micro-interactions. A great icebreaker this week is simply asking the person sitting nearest to you for a quick neighbourhood recommendation, like where people grab good coffee or lunch nearby, and then casually asking if they’d like to walk over together one afternoon. Because most people love sharing tips and talking about themselves, asking thoughtful open-ended questions—such as what projects they enjoy most or what they’re up to on the weekend—takes all the spotlight pressure off you while making you seem warm and approachable. Another easy trick for shy people is bringing a small box of bakery muffins or timbits to leave in the breakroom with a friendly sticky note; colleagues naturally stop by your desk to say thanks, sparking effortless two-minute chats. Give yourself grace, take it one person at a time, and within a month you’ll feel right at home!"
     },
     {
       "task_number": 2,
@@ -1162,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you spoke in front of a group of people. Maybe you can talk about a presentation you gave in class, a report you delivered at work, or a speech you made at a wedding. Where did it happen, what did you say, and how did it make you feel?"
+      "prompt_text": "Talk about a time when you spoke in front of a group of people. Maybe you can talk about a presentation you gave in class, a report you delivered at work, or a speech you made at a wedding. Where did it happen, what did you say, and how did it make you feel?",
+      "sample_answer": "A memorable time I spoke in front of a large crowd was two summers ago when I gave the toast at my older sister’s wedding reception in Halifax. There were nearly ninety guests seated around candlelit tables in the banquet hall, and while I waited for the MC to hand me the microphone, my palms were sweating and my heart was pounding in my ears. Once I stood up, though, I started with a funny childhood story about how my sister once tried to rescue a stray frog during a family camping trip, and hearing the whole room burst into warm laughter instantly melted my nerves away. I wrapped up by thanking my new brother-in-law for making her so happy. Sitting back down to cheering applause left me feeling deeply proud, relieved, and grateful."
     },
     {
       "task_number": 3,
@@ -1171,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This busy picture illustrates an active urban construction site in full swing against a grey city skyline under a bright blue sky. Nearly everyone is wearing an orange high-visibility vest and a yellow hard hat. Right in the foreground, an operator drives a yellow front-end loader to the right while a female worker waves two orange cones to guide him, and on the bottom left two men shovel dirt into a wheelbarrow. Behind the loader, a worker holding a red stop sign halts a large green dump truck loaded with rocks, holding up several cars on the road behind it. Over on the wooden-and-steel structure to the right, a masked welder sends sparks flying off a vertical beam, another worker climbs a tall crane ladder, two workers eat lunch perched high overhead, and a manager in a suit reviews blueprints with a foreman."
     },
     {
       "task_number": 4,
@@ -1180,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at how active this construction site is, several coordinated steps are about to take place next. First, once the yellow front-end loader finishes clearing the path under the direction of the worker waving the two orange cones on the right, the flagger holding the red stop sign on the left will signal the green dump truck forward so it can dump its heavy load of rubble, finally relieving that traffic jam of waiting cars behind it. Over beside the concrete platform on the right, the project manager in the red hard hat and suit will finish discussing those blue architectural plans with the veteran foreman and point out the next structural task. Meanwhile, the two crew members eating sandwiches high up on the beam will wrap up their lunch break and climb carefully down to resume work."
     },
     {
       "task_number": 5,
@@ -1223,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your friend is going to a flower shop to buy a birthday gift for his sister and has asked you to help him choose something. You find two suitable bouquets that you think his sister would like. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your friend is suggesting the other bouquet. Persuade your friend that the bouquet you chose is more suitable by comparing the two options."
+      "compare_step2_prompt": "Your friend is suggesting the other bouquet. Persuade your friend that the bouquet you chose is more suitable by comparing the two options.",
+      "sample_answer": "Since this is a birthday gift for your sister, I really think you should go with the $35 Mixed Bouquet instead of the $15 Iris Bouquet you’re leaning toward! I totally get that spending $15 saves twenty bucks, think about the impression each gift makes on a birthday. The Iris Bouquet only gives you one single type of flower—long-stemmed purple irises with barely a light, subtle scent—which honestly feels a bit plain and more like an everyday table arrangement than a festive birthday surprise. For just $20 more, the Mixed Bouquet at $35 gives her a gorgeous, vibrant assortment of colourful blooms framed with fresh green leaves, plus a rich, strong floral fragrance that’ll fill her whole living room the moment she unwraps it! Thirty-five dollars is still super reasonable for your sister’s birthday, and the colourful Mixed Bouquet will feel way more thoughtful."
     },
     {
       "task_number": 6,
@@ -1231,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your best friend is visiting your city for 1 week and has asked to stay with you and your roommate. She doesn’t want to stay at a hotel because it is very expensive. Your roommate does not want her to stay at your place because your friend is very messy.\nChoose ONE:EITHER\nTalk to your best friend. Explain why you cannot let her stay at your place.\nOR\nTalk to your roommate. Explain why you should let your friend stay at your place."
+      "prompt_text": "Your best friend is visiting your city for 1 week and has asked to stay with you and your roommate. She doesn’t want to stay at a hotel because it is very expensive. Your roommate does not want her to stay at your place because your friend is very messy.\nChoose ONE:EITHER\nTalk to your best friend. Explain why you cannot let her stay at your place.\nOR\nTalk to your roommate. Explain why you should let your friend stay at your place.",
+      "sample_answer": "Hey Taylor, do you have a minute to talk about Maya visiting next month? I totally hear your concern about having her stay with us for the week—I remember how cluttered she left the coffee table last year, and since this is your home too, you deserve a clean, stress-free apartment. At the same time, downtown hotel rates right now are over $250 a night, which she genuinely can’t afford, and she’s my closest friend coming all this way to visit. Here’s what I propose as a compromise: Maya will keep every single bag inside my bedroom rather than sleeping on the living room couch, and I’ll have an upfront talk with her before she arrives about wiping down the bathroom and kitchen immediately after using them. Better yet, I’ll personally tidy common areas every evening and treat you to dinner out this Friday to thank you!"
     },
     {
       "task_number": 7,
@@ -1249,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at a shoe store and you see a pair of interesting shoes that your sister, Josie, might like. Call Josie and describe in detail what the shoes look like. Ask her if she would like to buy them.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Josie! Drop whatever you’re doing—I’m inside this boutique shoe store downtown and I just spotted the wildest pair of shoes on a red display pedestal that screamed your name! Surrounded by ordinary black and beige pumps, this shoe looks like a wearable piece of steampunk sculpture. Instead of a regular heel, the entire wedge underneath is built out of interlocking copper and bronze clockwork gears studded with glowing green gems, plus bright neon-green wires looping out of the metallic copper heel and silver coils and hex bolt details under the toe! The upper strap has intricate black patterns with red-and-gold stripes, all sitting on a hot magenta-purple platform sole lined with gold studs—and there’s even a darker purple version right above it. Do you want me to hold your size so you can come try them on?"
     }
   ],
   "mock_number": 27

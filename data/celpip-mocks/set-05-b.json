@@ -1131,7 +1131,8 @@
         "Suggest what the newspaper’s readers, or city officials and park managers,can do to improve the situation."
       ],
       "email_tone": "formal",
-      "email_recipient": "Local Newspaper"
+      "email_recipient": "Local Newspaper",
+      "sample_answer": "Dear Editor,\n\nI am writing as a longtime downtown office worker to draw public attention to a growing nuisance in Victoria Park that is ruining lunch breaks for dozens of local employees.\n\nFor years, Victoria Park has been a treasured midday retreat where my coworkers and I step away from computer screens, enjoy fresh air, and eat lunch together among the trees. Having an inviting green space nearby does wonders for workplace morale and mental health.\n\nLately, however, huge flocks of aggressive pigeons have completely taken over the seating areas. The moment anyone unwraps a sandwich, twenty or thirty birds swarm the bench, flapping inches from our faces, pecking at bags, and leaving unsanitary droppings across picnic tables. Many colleagues have given up and started eating indoors again.\n\nI hope your newspaper can remind readers that tossing bread crumbs harms wildlife habits and spoils shared spaces. At the same time, city park managers should install covered bird-proof garbage bins, sanitize tables more frequently, and post clear \"Do Not Feed Wildlife\" signs with fines.\n\nSincerely,\nMarcus Vance"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "You live in an apartment building. The apartment management wants to improve the security of the building. One option is to install a new lock in each apartment, the other option is to install more security cameras in the building. The management is surveying your opinion on these security improvement plans. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I choose to have a new lock for my apartment.\nOption B: I choose to have more cameras in the building.",
       "option_a": "I choose to have a new lock for my apartment.",
-      "option_b": "I choose to have more cameras in the building."
+      "option_b": "I choose to have more cameras in the building.",
+      "sample_answer": "Between the two proposed security upgrades for our apartment building, I strongly prefer installing additional security cameras rather than replacing individual apartment door locks.\n\nFirst, security cameras protect the shared areas where almost all building security incidents actually take place, including the main lobby, mailroom, underground parking garage, and side entrances. Lately, parcel theft near the mailboxes and strangers slipping in behind residents have been far bigger concerns than anyone picking individual suite deadbolts.\n\nSecond, visible high-definition cameras act as an immediate deterrent while providing clear video evidence if vandalism, break-ins, or unauthorized entry ever occur. Knowing common hallways and entry doors are monitored around the clock gives every resident greater peace of mind coming home after dark.\n\nOf course, upgrading individual apartment locks would add an extra layer of protection at each unit's threshold. However, our current deadbolts are already sturdy and functional, whereas blind spots in shared corridors leave the entire building vulnerable before an intruder even reaches a hallway.\n\nTherefore, expanding our building's camera network is the smarter investment for everyone's safety."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Recently, your office was moved to a location outside of town, meaning that your co-worker Sally—a part-time employee and student—needs to buy a car. However, she cannot afford a car right now. Give her advice on how to handle the situation."
+      "prompt_text": "Recently, your office was moved to a location outside of town, meaning that your co-worker Sally—a part-time employee and student—needs to buy a car. However, she cannot afford a car right now. Give her advice on how to handle the situation.",
+      "sample_answer": "Hey Sally, I totally get why you're stressed about the office moving out past the edge of town—juggling part-time shifts on top of university tuition makes buying and insuring a car completely unrealistic right now, and you definitely shouldn't take on high-interest debt just to commute! First, check our office chat channel today to set up a carpool rotation. At least three full-time teammates live right near the university district, and most drivers are super happy to pick someone up along the way if you pitch in thirty or forty dollars a month toward gas. Second, look into combining the regional express bus with a cheap secondhand bike or folding scooter; the Route 42 bus stops about a ten-minute ride from the new business park, and buses have front bike racks. Finally, sit down honestly with our manager this week. Since you're part-time, ask if you can either work remotely on administrative tasks once a week or group your hours into two full eight-hour days instead of four short shifts, cutting your travel trips right in half!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you worked on a project in or around your home. Maybe you can talk about when you built something, fixed something, or cleaned something. What type of work was it, how did it turn out, and what made it memorable?"
+      "prompt_text": "Talk about a time when you worked on a project in or around your home. Maybe you can talk about when you built something, fixed something, or cleaned something. What type of work was it, how did it turn out, and what made it memorable?",
+      "sample_answer": "Last May, my dad and I spent a muddy Saturday building three raised cedar garden beds from scratch in my backyard. Neither of us is a professional carpenter, so we laid planks across two sawhorses, measured twice, drilled heavy corner brackets together, and hauled twenty wheelbarrows of rich compost soil in a chilly spring drizzle. Despite getting soaked to our socks, the beds turned out rock-solid and surprisingly level along the back fence. By late July, they were overflowing with cherry tomatoes, basil, and crisp snap peas. What made that weekend so memorable wasn't just saving money on fresh produce—it was laughing with my dad over lukewarm thermos coffee in the rain and sharing our very first homegrown salad together."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture captures a lively, welcoming hotel lobby centred around a curved reception counter. Behind the desk on the left, a smiling blonde clerk is holding up a room key for a mother in a bright pink sweater whose young daughter is holding her hand while pulling a little purple rolling suitcase and clutching a teddy bear. Next to them, a male receptionist at a computer is checking in a traveller wearing cargo shorts. Right in the foreground, a happy young couple with luggage and a camera slung around the man's neck stands arm in arm smiling outward. Meanwhile, guests relax on sofas beside a glowing stone fireplace on the left, and an older couple reads a newspaper with coffee on the right."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "In the next minute or two, the mother and her little girl at the front counter will take their room key, roll their green and purple suitcases toward the elevator hallway, and head upstairs to settle into their room. Right in the foreground, that cheerful young couple wearing the camera will probably ask a passerby to take a vacation photo of them in the lobby before stepping up to check in next. Over on the right side of the reception desk, the man in cargo shorts will finish signing his registration form, grab his grey duffel bag off the floor, and walk down the hall, while the older couple on the right finishes their coffee and chats quietly."
     },
     {
       "task_number": 5,
@@ -1224,7 +1230,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your boss wants to congratulate everyone on the company’s anniversary by giving gift cards to all employees. You find two suitable options.Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker is suggesting another gift card. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another gift card. Persuade your co-worker that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Rachel, that extreme bungee-jumping experience voucher you picked looks exciting if someone loves adrenaline sports, but honestly, leaping headfirst off a platform over a rocky river gorge would terrify at least two-thirds of our coworkers—and plenty of staff couldn't even use it for health or comfort reasons! For a company-wide anniversary gift, the $40 Urban Grocery Store Gift Card is way more inclusive and practical. Every single employee buys groceries every week, it's also accepted at the cosy coffee shop right inside the grocery store for morning lattes and pastries, and since it has no expiry date, nobody feels rushed to spend it before a deadline."
     },
     {
       "task_number": 6,
@@ -1232,7 +1239,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your co-worker Denny asked you to help him meet the deadline for an important project this weekend, but you have already promised to help your friend Samantha move. However, Denny might be fired if he does not finish the project on time. On the other hand, Samantha cannot move into her apartment without your help.\nChoose ONE:EITHER\nTalk to Denny. Explain why you cannot help him.\nOR\nTalk to Samantha. Explain why you cannot help her."
+      "prompt_text": "Your co-worker Denny asked you to help him meet the deadline for an important project this weekend, but you have already promised to help your friend Samantha move. However, Denny might be fired if he does not finish the project on time. On the other hand, Samantha cannot move into her apartment without your help.\nChoose ONE:EITHER\nTalk to Denny. Explain why you cannot help him.\nOR\nTalk to Samantha. Explain why you cannot help her.",
+      "sample_answer": "Samantha, I am so sorry to make this phone call, especially when I promised weeks ago to help you move into your new apartment tomorrow. Something genuinely urgent just came up at the office—my coworker Denny fell way behind on a major client deliverable due Monday morning, and our director warned him today that he'll actually lose his job if we don't pull together this weekend to finish it. Because I can't let a colleague get fired when I know how to fix his section, I have to work Saturday. However, I will never leave you stranded: I've already booked and paid for two professional movers to meet your truck at nine tomorrow morning, and I'll come Sunday afternoon to help unpack."
     },
     {
       "task_number": 7,
@@ -1240,7 +1248,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question Question: Do you think that if a family has young children, both parents should go out to work? Explain your reasons."
+      "prompt_text": "Answer the following question Question: Do you think that if a family has young children, both parents should go out to work? Explain your reasons.",
+      "sample_answer": "In my opinion, there shouldn't be a one-size-fits-all expectation that both parents must work outside the home when raising young children; rather, families deserve the flexibility to choose whichever arrangement best supports their financial stability and well-being. That said, in today's Canadian economy, having both parents in the workforce often brings undeniable advantages. With steep housing, grocery, and utility costs in most cities, dual incomes reduce household financial stress and help families save for emergencies and future education. Furthermore, licensed early-childhood centres give toddlers valuable opportunities to socialize with peers while allowing both parents—especially mothers—to maintain career momentum and financial independence. On the other hand, if a family can comfortably afford to live on one income—or if one parent works flexible remote hours—having a parent at home during those formative early years can deepen family bonds and eliminate exhausting daycare drop-off routines. Ultimately, instead of pressuring families either way, society should focus on affordable childcare and flexible parental leave so every household can make the choice that genuinely works for their kids."
     },
     {
       "task_number": 8,
@@ -1249,7 +1258,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Some teenagers in your neighbour’s backyard are doing something a little strange. You decide to call your friend and tell her about what you are seeing. Explain in detail what you think the teenagers are doing and why it’s strange.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Hannah, you won't believe what the teenagers next door are doing in the Hendersons' backyard right now—I'm literally watching them out my kitchen window! Five kids are trying to string up a full-sized red canoe between two tall evergreen trees like some kind of giant backyard hammock. One girl in a purple shirt is balanced at the top of a black stepladder wrapping thick yellow rope high around the left tree trunk, while a boy in an orange shirt is sitting straddling the wooden fence tying the canoe's bow high up the other tree so the whole boat hangs at a steep angle! Three barefoot friends are just grinning beside two paddles on the grass—it's hilarious, though somebody's definitely going to tumble onto the lawn!"
     }
   ],
   "mock_number": 10

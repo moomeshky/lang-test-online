@@ -1131,7 +1131,8 @@
         "Request to stay in contact and suggest a few ways to do so."
       ],
       "email_tone": "formal",
-      "email_recipient": "University Professor"
+      "email_recipient": "University Professor",
+      "sample_answer": "Dear Dr. Thornton,\n\nWhen you announced at the end of last night’s lecture that you are leaving the university, I felt truly bittersweet. While I am disappointed that returning students will miss out on your mentorship, I am thrilled to congratulate you on your well-deserved appointment as a full-time professor. Your new department is very fortunate to have you.\n\nOver the past semester, I thoroughly enjoyed your evening course on organizational leadership. Even after a demanding day at the office, I always looked forward to your classes because you connected complex management theories to practical workplace case studies. In fact, I have already applied your stakeholder communication framework in my job as an operations coordinator with noticeable success.\n\nBecause your guidance has meant so much to my professional growth, I would love to stay in contact after your transition. Could I connect with you on LinkedIn or reach out occasionally through your new faculty email address? Additionally, if you ever return to the city for an academic conference, it would be wonderful to treat you to coffee.\n\nWishing you every success in your new role.\n\nSincerely,\nDaniel Mercer"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Workplace Fundraiser Project Survey Your manager is surveying your opinion about fundraising for the community. This year’s fundraising goal is $1,000. One option is to sell $2 chocolate bars to friends and family over a period of two months. The other option is to host a dinner party at a local restaurant for family and friends and charge each guest $30. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like to sell chocolate bars for two months.\nOption B: I would like to help plan and host a dinner party.",
       "option_a": "I would like to sell chocolate bars for two months.",
-      "option_b": "I would like to help plan and host a dinner party."
+      "option_b": "I would like to help plan and host a dinner party.",
+      "sample_answer": "Between the two fundraising proposals, I strongly prefer Option B, hosting a community dinner party at a local restaurant, rather than selling chocolate bars over two months.\n\nFirst, a ticketed dinner event is a far more efficient and realistic way to reach our $1,000 target. At $30 per guest, we only need roughly thirty-five to forty friends and family members to attend in order to meet our goal in a single evening, depending on how we arrange the meal pricing with the restaurant. By contrast, selling five hundred $2 chocolate bars would drag on for eight weeks and require constant tracking of loose cash and leftover inventory.\n\nSecond, a shared dinner offers genuine social value to our supporters. Friends and relatives generally appreciate an excuse to enjoy a lively evening out over good food, whereas asking colleagues and neighbours to buy sugary snacks often makes people feel awkwardly pressured out of obligation.\n\nAdmittedly, a $2 chocolate bar is an easy impulse purchase for acquaintances on a tight budget. Nevertheless, enthusiasm for long sales campaigns fades quickly, while one celebratory dinner builds workplace camaraderie and community spirit. For these reasons, Option B is clearly superior."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your nephew is moving out of his parents’ home for the first time. Advise him about what he might need to do when living on his own."
+      "prompt_text": "Your nephew is moving out of his parents’ home for the first time. Advise him about what he might need to do when living on his own.",
+      "sample_answer": "Hey Lucas, congratulations on getting your own apartment! Moving out of your parents’ house for the first time is a huge milestone, and since I went through that exact transition a few years ago, I wanted to share a few practical tips to make life way easier. First off, sit down before move-in day and map out a realistic monthly budget. Beyond rent, small expenses like hydro, high-speed internet, laundry, and household supplies add up fast, so try setting aside a tiny emergency cushion from every paycheque before spending money on entertainment. Second, learn how to batch-cook four or five simple, nutritious meals—like stir-fries, chili, or roasted chicken with vegetables. When you come home exhausted after work or classes, having leftovers ready in the fridge will keep you from blowing hundreds of dollars on delivery apps. Finally, build a quick weekly routine for laundry, vacuuming, and dishes so messes never pile up, and leave a spare key with your parents or a trusted neighbour just in case you lock yourself out. Enjoy your newfound independence, and let me know when you’re ready for a housewarming visit!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you won something. Maybe you can talk about a game that you played with friends, an award at school, or a contest you entered. What did you win, how did you win, and how did you feel about it?"
+      "prompt_text": "Talk about a time when you won something. Maybe you can talk about a game that you played with friends, an award at school, or a contest you entered. What did you win, how did you win, and how did you feel about it?",
+      "sample_answer": "A couple of years ago, I actually won first place in an amateur autumn photography contest hosted by our neighbourhood community association here in Ottawa. I had snapped a crisp early-morning photo of mist rising off the Rideau Canal with bright red maple leaves framing the water, and my sister convinced me to submit it on a whim before the deadline. About three weeks later, at the weekend harvest festival, the organizers called my name over the loudspeaker and handed me a framed certificate along with a two-hundred-dollar gift card to a local camera shop. Since there were over eighty entries pinned up on the display boards, I was genuinely stunned when they announced mine as the winner. Walking back to my friends with that prize in my hands made me feel incredibly proud and inspired me to take photography much more seriously."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This vibrant picture shows a busy family farm on a clear, sunny day with a large red barn and a silver silo standing in the upper left background. Down in the bottom-left corner, a man and a woman are harvesting ripe red tomatoes from tall leafy vines supported by garden cages. Right in the centre, inside a wooden pen, two children—a boy in an orange shirt and a girl in blue—are feeding green scraps from a bucket to two pink pigs. In the adjoining pen at the bottom right, a woman in a purple shirt is kneeling down to pet one of four fluffy white sheep, while just behind her a man in a plaid shirt sponges down a grey horse. Meanwhile, across the green pasture, a red tractor is pulling a wagon stacked high with yellow hay bales."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking closely at this farm scene, several things are likely going to happen next. First, those two hungry pink pigs in the middle pen will rush right over to gobble up the pile of green food that the girl in the blue shirt is pouring out of her bucket. Over in the background pasture, the driver of the red tractor will pull that tall load of hay bales up toward the big red barn so the two people riding on top can climb down safely and help stack the hay inside for storage. Down in the lower-left garden, once the woman’s white bowl is completely full of ripe tomatoes, she and her partner will carry them indoors to wash them, while the man sponging the grey horse on the right will finish rinsing its coat and take it for a ride."
     },
     {
       "task_number": 5,
@@ -1230,7 +1236,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You are going on a camping trip with your family and need to purchase a tent. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a family member that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "A family member is suggesting another choice. Persuade your family member that the tent you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "A family member is suggesting another choice. Persuade your family member that the tent you chose is more suitable by comparing the two.",
+      "sample_answer": "Honestly, going with that Classic 1950s Tent would be a huge mistake compared to the Mountain Explorer Red Tent I picked out. First of all, the Mountain Explorer costs only $250, which saves us $150 right away compared to spending $400 on that old retro tent. More importantly, look at the comfort and weather protection: the 1950s tent is made of heavy, smelly canvas that gets stuffy and hot in the summer and freezing cold in the winter, whereas the Mountain Explorer uses strong, modern weatherproof fabric designed for year-round wilderness camping. Sure, the canvas tent sleeps up to ten people, lugging around all that extra weight makes zero sense when there are only four of us going and the Mountain Explorer sleeps four comfortably. Let’s save money and get the lighter, weather-ready red tent instead."
     },
     {
       "task_number": 6,
@@ -1238,7 +1245,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You and three co-workers, Alice, George, and Mike, work together on a project. Alice frequently calls in sick on Mondays. George thinks Alice is lying to get extra vacation time and wants the group to report her to the supervisor. Mike thinks Alice could really be sick and that the three of you should not get involved.\nChoose ONE:EITHER\nTalk to George. Explain why the three of you should not get involved.\nOR\nTalk to Mike. Explain why the three of you should report Alice."
+      "prompt_text": "You and three co-workers, Alice, George, and Mike, work together on a project. Alice frequently calls in sick on Mondays. George thinks Alice is lying to get extra vacation time and wants the group to report her to the supervisor. Mike thinks Alice could really be sick and that the three of you should not get involved.\nChoose ONE:EITHER\nTalk to George. Explain why the three of you should not get involved.\nOR\nTalk to Mike. Explain why the three of you should report Alice.",
+      "sample_answer": "Hey George, I totally understand why you’re frustrated about picking up extra slack on Mondays, especially with our project deadline coming up, and I get why the pattern looks suspicious. Still, I really agree with Mike that the three of us shouldn’t go reporting Alice to our supervisor. The truth is, none of us actually know what’s going on in her personal life—she could easily have recurring medical treatments, migraines, or a chronic health condition that she’s already cleared privately with management and doesn’t feel comfortable sharing with colleagues. If we march into our supervisor’s office accusing her of faking sick days without proof, it’ll make us look unprofessional and completely poison the trust on our team. Management already tracks attendance directly, so let’s stay focused on our own deliverables and let our supervisor handle staffing."
     },
     {
       "task_number": 7,
@@ -1246,7 +1254,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that children should be allowed to remain indoors during their breaks at school? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that children should be allowed to remain indoors during their breaks at school? Explain your reasons.",
+      "sample_answer": "In my view, children should generally not be allowed to remain indoors during school recess breaks, aside from days with extreme winter windchill, heavy rain, or poor air quality. Today’s elementary students already spend the vast majority of their day sitting still under fluorescent lights, staring at textbooks, tablets, and smartboards. Getting outside into the schoolyard for twenty or thirty minutes gives their growing bodies essential physical movement, natural sunlight, and fresh air, which pediatricians consistently link to sharper concentration and calmer behaviour once lessons resume. If staying inside becomes optional, many kids will simply sit in the hallway chatting or playing on devices rather than running around, and they will return to afternoon classes restless and unfocused. Furthermore, allowing half the students to stay indoors creates a real logistical headache for schools, since teachers and lunchtime monitors would have to split their supervision between classrooms and the playground, compromising student safety and denying educators their own quiet prep time. Unless weather conditions are genuinely hazardous or a child has a doctor’s note, heading outdoors during breaks should remain the standard expectation."
     },
     {
       "task_number": 8,
@@ -1255,7 +1264,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You just bought a designer phone from a company online. When it’s delivered, you see some problems. Call the customer service department of the phone company and describe in detail what the problems are. Ask if they can deliver a new phone to you, or refund your money if you prefer.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi there, I’m calling about order number 4829—a novelty designer telephone I purchased from your website that was just delivered to my house, and unfortunately it arrived badly damaged. In case you need the exact model, it’s the whimsical wooden tree-stump rotary phone with a miniature birdhouse attached to the trunk and a bright green grass-style base. When I unpacked it onto my dining table, I noticed three separate defects right away. First, the black coiled cord connecting the wooden handset on the left side is snapped cleanly in half. Second, a jagged triangular chunk has chipped right off the front edge of the green base into three little fragments. Finally, the number zero button has popped completely off the yellow rotary dial. Could you please ship me an intact replacement right away, or otherwise issue a full refund?"
     }
   ],
   "mock_number": 22

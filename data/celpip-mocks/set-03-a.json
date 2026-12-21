@@ -1148,7 +1148,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend is moving away from home. He is interested in learning to cook. Advise your friend on how to prepare a simple meal."
+      "prompt_text": "Your friend is moving away from home. He is interested in learning to cook. Advise your friend on how to prepare a simple meal.",
+      "sample_answer": "Hey Noah, congrats again on getting your own apartment! Learning to cook from scratch feels intimidating at first, so my biggest piece of advice is to master one foolproof, versatile weeknight meal before buying fancy gadgets—and honestly, nothing beats a classic chicken and vegetable stir-fry over rice. Here's how simple it is: start a pot or cheap rice cooker of jasmine rice first so it steams automatically while you prep. Next, chop up one chicken breast into bite-sized cubes along with whatever colorful veggies are on sale, like broccoli florets, bell peppers, and carrots—cutting everything roughly the same size ensures nothing burns while other pieces stay raw. Heat a splash of canola oil in a wide non-stick skillet over medium-high heat, brown the chicken for about five minutes with a pinch of salt and pepper, then toss in your vegetables and stir continuously for another four minutes so they stay crisp-tender. Finally, pour in two tablespoons of soy sauce mixed with minced garlic, ginger, and a drizzle of honey, let it bubble for thirty seconds until glossy, and spoon it right over hot rice!"
     },
     {
       "task_number": 2,
@@ -1156,7 +1157,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a child that you have been close to. Maybe you can talk about your own child, a friend’s child, a nephew or niece, or any other child that you have known well."
+      "prompt_text": "Talk about a child that you have been close to. Maybe you can talk about your own child, a friend’s child, a nephew or niece, or any other child that you have known well.",
+      "sample_answer": "A child I've grown remarkably close to over the past five years is my six-year-old niece, Clara, who lives just ten minutes down the road from me in Ottawa. Ever since she was a curious toddler learning her first words, I've looked after her most Sunday afternoons so my sister and brother-in-law can catch a break. What makes Clara such a joy to be around is her endless imagination and hilarious honesty—one week we're building cardboard space stations in the living room, and the next she's seriously interrogating me about why squirrels don't forget where every acorn is buried. Watching her grow from a shy preschooler into a confident first-grader who loves reading chapter books aloud to me has honestly become the highlight of my week and taught me patience."
     },
     {
       "task_number": 3,
@@ -1165,7 +1167,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture shows a bustling, two-storey department store packed with shoppers during a big sale. Down in the front right corner at the cashier counter, a smiling clerk in a red jacket is ringing up a purple coat for a red-haired customer while a little blonde girl in a pink dress points eagerly toward a rack of blue jeans. Over on the front left, two young kids are kneeling on the floor playing with a yellow toy truck and a stuffed grey bunny surrounded by dolls, a teddy bear, and a bicycle. Right in the centre around a tiered 'SHOES' display stocked with boots, a male salesperson holding a size-ten box is helping a seated customer in a red-and-white striped sweater try on footwear. Further back sit a furniture sale display, men's and women's change rooms, clothing racks, and a busy escalator leading upstairs."
     },
     {
       "task_number": 4,
@@ -1174,7 +1177,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at how busy every corner of this department store is, several shoppers are about to make decisions over the next couple of minutes. At the front register, the red-haired woman will finish paying for her purple jacket, only to have the little blonde girl tug her over to the denim rack to beg for a new pair of jeans next. Over by the central shoe display, the seated shopper in the striped sweater will slip on the size-ten shoes from the clerk's box, walk a few test steps across the floor, and likely take them up to the cashier while the sale lasts. Meanwhile, whoever brought the two children kneeling in the toy aisle will probably call them away soon—perhaps after promising to buy either the yellow dump truck or the plush bunny—while more bargain hunters ride the escalator upstairs."
     },
     {
       "task_number": 5,
@@ -1223,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your boss has asked you to buy new cellphones for some staff in your company. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your boss that your choice is the better choice.If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your boss is suggesting another cellphone. Persuade your boss that what you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your boss is suggesting another cellphone. Persuade your boss that what you chose is more suitable by comparing the two.",
+      "sample_answer": "Hi Mark, I saw that you're leaning toward the Crumble Mobile Phone mainly because it's free on a one-year contract and built tough and waterproof, whereas the BlueFly Smart Phone I picked costs $20 per month on a one-year contract. Still, for our staff's day-to-day productivity, spending $20 a month per line will pay for itself almost immediately. Think about what the Crumble actually does: besides durability and two basic ringtones, it can't run modern business tools at all. By contrast, the BlueFly Smart Phone includes built-in GPS so our field staff can navigate directly to client sites without getting lost, plus access to thousands of free apps through the BlueFly store for checking work email, scanning receipts, and messaging the office on the go. Saving twenty bucks isn't worth handing staff outdated hardware."
     },
     {
       "task_number": 6,
@@ -1231,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your co-worker, John, has invited you to his birthday party. You agreed to go to his party weeks ago. However, you just found out that your cousin, Lily, is graduating university the same day and your family is having a graduation party for her.\nChoose ONE:EITHER\nTalk to John. Explain why you cannot go to his birthday party.\nOR\nTalk to Lily. Explain why you cannot go to her graduation party."
+      "prompt_text": "Your co-worker, John, has invited you to his birthday party. You agreed to go to his party weeks ago. However, you just found out that your cousin, Lily, is graduating university the same day and your family is having a graduation party for her.\nChoose ONE:EITHER\nTalk to John. Explain why you cannot go to his birthday party.\nOR\nTalk to Lily. Explain why you cannot go to her graduation party.",
+      "sample_answer": "Hey John, do you have a minute for a quick chat? First of all, happy early birthday—I know I RSVP'd weeks ago for your party this Saturday night, and I was genuinely looking forward to celebrating with you and everyone from the office. Unfortunately, I just got word from my aunt last night that my cousin Lily's university convocation dinner got scheduled for that exact same Saturday evening, and because she's the first person in her immediate family to graduate, my whole extended family is flying in for a big celebration. I feel awful backing out after committing to you early, truly, because keeping my word matters to me. Could I take you out for birthday lunch and craft beers at that new bistro near work on Friday instead, my treat, and drop off your gift beforehand?"
     },
     {
       "task_number": 7,
@@ -1239,7 +1245,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think people should be forced to retire (leave work) at age 65? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think people should be forced to retire (leave work) at age 65? Explain your reasons.",
+      "sample_answer": "No, I strongly oppose mandatory retirement at age sixty-five because forcing capable people out of the workforce solely based on their birth year is outdated, unfair, and economically counterproductive. First of all, life expectancy and overall health in Canada have improved tremendously compared to when sixty-five became the traditional retirement benchmark decades ago. Today, plenty of sixty-five-year-old teachers, engineers, nurses, and tradespeople are sharp, energetic, and passionate about mentoring younger colleagues; pushing them out against their will robs workplaces of decades of institutional wisdom right when many Canadian industries face skilled labour shortages. Second, people's financial circumstances vary enormously. With rising living costs and longer lifespans, some older workers genuinely need a few extra years of earnings to secure a comfortable pension, while others simply thrive on the daily structure, social connection, and sense of purpose that meaningful work provides. Instead of rigid age cutoffs, employers should evaluate staff fairly on actual job performance and offer flexible phased-retirement options—like three-day workweeks—so older Canadians can step back on their own terms."
     },
     {
       "task_number": 8,
@@ -1248,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You recently bought a cup, but a problem occurred the first time you used it. Phone the store from which you bought the cup. Provide a full and clear description of the cup you bought and explain the problem to the store assistant.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hello, I'm calling about a defective ceramic mug I purchased at your gift shop yesterday afternoon, because it broke the very first time I tried to use it this morning. It's a wide, pale-lavender winter mug decorated with black snowflakes and three cute snowmen across the front—the left snowman is wearing a blue striped scarf and tipping a black top hat, the middle one has a red-and-green striped scarf, and the smallest one on the right is wearing a purple scarf. Anyway, as soon as I poured warm tea into it and lifted it off the counter, the entire curved purple handle snapped cleanly off at both attachment points, leaving two jagged stubs on the side of the cup! Thankfully I didn't burn myself, and I still have my receipt—can I bring it back today for a full refund or exchange?"
     }
   ],
   "mock_number": 5

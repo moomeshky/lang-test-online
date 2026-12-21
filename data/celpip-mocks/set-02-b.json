@@ -1126,7 +1126,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Today is your co-worker’s first day at work, and he forgot to bring his lunch. Advise him on how he can remember to bring his lunch in the future."
+      "prompt_text": "Today is your co-worker’s first day at work, and he forgot to bring his lunch. Advise him on how he can remember to bring his lunch in the future.",
+      "sample_answer": "Hey Sam, welcome to the team! Don't stress at all about forgetting your lunch on your very first day—between commuting somewhere new and remembering everyone's names, first-day jitters happen to all of us, and there's a great sandwich shop downstairs we can hit together at noon. Going forward, though, the easiest trick I've found for never leaving lunch behind is packing your container the night before right while you're cleaning up dinner, rather than rushing around half-awake at seven in the morning. Even better, stick a bright sticky note right on the inside lock of your front door, or clip your car keys—or transit pass—directly onto the handle of your insulated lunch bag inside the fridge! That way, it is physically impossible to walk out of your apartment without grabbing your food first. Another backup life-saver is keeping a small emergency stash in your desk drawer here at the office—things like instant oatmeal packets, trail mix, canned tuna, and crackers—so even if a chaotic morning slips past you, you'll still have something nutritious ready."
     },
     {
       "task_number": 2,
@@ -1134,7 +1135,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time you had to suddenly change a plan. Maybe you can talk about a travel arrangement, a plan for a special event, or a job-related plan. What were you originally planning, why did you have to change it, and how did everything turn out in the end?"
+      "prompt_text": "Talk about a time you had to suddenly change a plan. Maybe you can talk about a travel arrangement, a plan for a special event, or a job-related plan. What were you originally planning, why did you have to change it, and how did everything turn out in the end?",
+      "sample_answer": "Two winters ago, my partner and I booked flights to Halifax to spend Christmas week with my parents, and we had every single detail planned, from seafood dinners to a family skating afternoon. Literally three hours before heading to Pearson Airport, a massive ice storm shut down flights across eastern Canada for two straight days, cancelling our itinerary completely. Naturally, we were crushed at first, imagining sitting alone in our apartment eating cereal on Christmas Eve. Instead of sulking, we called three close friends in Toronto whose flights had also been grounded, pooled whatever groceries everyone had in their fridges, and hosted an impromptu potluck and board-game marathon. Everything turned out wonderfully—we stayed safe off icy highways, laughed all night, and visited Halifax in calm spring weather."
     },
     {
       "task_number": 3,
@@ -1143,7 +1145,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can.The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This outdoor scene shows nine young campers busily setting up a lakeside campsite against a backdrop of autumn trees and snow-capped mountains. Near the centre, two dome tents—one bright orange and one purple—are already pitched; one camper is adjusting a pole on the orange tent while his friend unrolls a green sleeping bag beside two backpacks. Right in front of them, a girl kneels beside a circle of stones with crumpled newspaper kindling, reaching for firewood from a boy holding a stack of logs. To the right, two guys carry a cooler away from two parked cars, where a woman is unloading gear from an open hatch. Over on the left, a camper in a red jacket hops on one foot pulling on his boot while two girls relax in blue folding chairs, one unpacking a purple bag and the other scanning the water with binoculars."
     },
     {
       "task_number": 4,
@@ -1152,7 +1155,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "As evening settles over the lake, this group of friends is going to wrap up their campsite chores within the next half hour and gather around a warm campfire. The kneeling girl and the boy holding logs will get a steady blaze crackling inside the stone ring, just in time for the two guys carrying the heavy cooler to bring over drinks, sausages, or marshmallows for supper. Meanwhile, the camper hopping on one foot on the left will finally tug his boot on—hopefully without tipping backward onto his green backpack—and join the two girls sitting in the folding chairs. Once the remaining supplies are unloaded from the station wagon's trunk, everyone will likely bundle up in their tuques and jackets, share hot food around the firelight, and watch sunset fade behind those snowy mountain peaks before crawling into their tents."
     },
     {
       "task_number": 5,
@@ -1201,7 +1205,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your supervisor at work is planning a summer activity for all staff in the company to join. It will be a fun event that everyone can enjoy. There are two options. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade a co-worker that this is the best choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "A co-worker suggests eating hot dogs from a street food vendor. Persuade this co-worker that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "A co-worker suggests eating hot dogs from a street food vendor. Persuade this co-worker that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Hey Trevor, I hear you that grabbing Street Hot Dogs downtown is cheap and casual, and sure, eating different types of hot dogs with soda while strolling busy streets or sitting in a park works fine for a quick Tuesday lunch. However, for our annual company-wide summer event, Sailing the Lake is in a completely different league! Instead of dodging downtown traffic and balancing paper wrappers on park benches, our entire team—up to 50 staff members—gets three exciting hours cruising around the lake together on a classic old-fashioned boat. Plus, there's a full open buffet served all afternoon, which gives people way healthier, more varied food options than just hot dogs and pop. Being out on the water together actually feels like a special reward from management that everyone will remember."
     },
     {
       "task_number": 6,
@@ -1209,7 +1214,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your colleague, Karen, wants to arrange a team-building picnic in order to improve communication and morale at work. She believes that it should be mandatory for all employees in the department. Your other co-worker, Dennis, thinks social events are a waste of time and that the picnic should be optional.\nChoose ONE:EITHER\nA.Talk to Karen. Explain why the picnic should be optional.\nOR\nB.Talk to Dennis. Explain why the picnic should be mandatory."
+      "prompt_text": "Your colleague, Karen, wants to arrange a team-building picnic in order to improve communication and morale at work. She believes that it should be mandatory for all employees in the department. Your other co-worker, Dennis, thinks social events are a waste of time and that the picnic should be optional.\nChoose ONE:EITHER\nA.Talk to Karen. Explain why the picnic should be optional.\nOR\nB.Talk to Dennis. Explain why the picnic should be mandatory.",
+      "sample_answer": "Hi Karen, first off, thank you for taking the initiative to plan a department picnic—I completely agree that getting people chatting outside the office is a wonderful way to boost team morale. That said, I wanted to share a quick thought before you send out the invite: I really think making attendance optional rather than mandatory will work out much better for everyone. If the picnic happens outside regular work hours or even over an extended afternoon, some colleagues have tight childcare pickups, eldercare duties, or simply recharge better quietly, and forcing people like Dennis to show up tends to breed resentment instead of genuine connection. If you pitch it as an upbeat, optional afternoon with great food and fun games, almost everyone will come willingly—and the vibe will stay positive and relaxed."
     },
     {
       "task_number": 7,
@@ -1217,7 +1223,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that all big corporations should donate a part of their profits to charity? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that all big corporations should donate a part of their profits to charity? Explain your reasons.",
+      "sample_answer": "While I strongly encourage major corporations to give back to the communities where they operate, I don't believe governments should legally force every large company to donate a fixed slice of its profits to charity. First, big corporations already contribute to public welfare through corporate income taxes, payroll taxes, and local employment; if society feels large companies aren't paying their fair share for social programs, the transparent, democratic tool for that is reforming corporate tax law rather than mandating private charitable donations. When charity becomes compulsory by law, it stops being genuine philanthropy and essentially turns into an unaccountable parallel tax where corporate executives—rather than elected public officials—get to pick which pet causes receive funding, including foundations tied to their own public relations campaigns. Second, corporate profits fluctuate wildly across business cycles; a manufacturing firm might post a strong quarter right before needing every dollar of retained earnings to modernize equipment or prevent layoffs during a downturn. Encouraging voluntary corporate giving through tax incentives and consumer pressure achieves strong community support without distorting jobs or accountability."
     },
     {
       "task_number": 8,
@@ -1226,7 +1233,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are walking in the fashion district when you see a lady wearing unusual shoes. Your friend Katherine knows a lot about shoes Call her, describe what you see, and ask her if she knows where you could buy them.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Katherine, I'm walking down Queen West right in the fashion district and I just spotted a woman wearing the most outrageous high-heeled ankle boots—you're the shoe expert, so I had to call you! The upper boot is light pastel blue with pink laces, a folded light-blue cuff at the ankle, and playful candy illustrations printed all over the side, including a little gingerbread man, a wrapped purple candy, and a rainbow swirl lollipop. Even crazier, the thick front platform under the toes is sculpted like a giant bakery cupcake in a pink fluted wrapper topped with swirled white icing and a bright red cherry, while the back heel is literally an oversized, shiny red gummy bear standing upright! Have you ever seen a boutique designer carry candy-themed heels like these, and do you have any idea where I could buy a pair?"
     }
   ],
   "mock_number": 4

@@ -1153,7 +1153,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "A classmate is not doing well in math class and has received several low grades. If this continues, he will not be able to pass the final exam. Give your classmate advice on what he should or should not do if he would like to improve his grades."
+      "prompt_text": "A classmate is not doing well in math class and has received several low grades. If this continues, he will not be able to pass the final exam. Give your classmate advice on what he should or should not do if he would like to improve his grades.",
+      "sample_answer": "Hey Devon, don't panic yet—failing a couple of math quizzes feels discouraging, especially with the final exam coming up, but you still have plenty of time to turn things around if you change how you study starting this week. First, stop trying to memorize formulas passively by just rereading the textbook or looking over solved notes; math only clicks when you actively work through practice problems step by step without peeking at the answer key. Whenever you get stuck, circle the exact line where your logic broke down and bring those specific questions to our professor's office hours or the campus math drop-in clinic—tutors there are free and super approachable. Second, avoid cramming the night before tests, because sleep deprivation wrecks mental calculation and causes careless sign errors. Instead, set aside forty-five focused minutes every single afternoon to redo homework sets from earlier chapters, since math builds cumulatively and shaky fundamentals make newer topics twice as hard. Finally, you're welcome to join my Thursday afternoon study group in the library so we can quiz each other on mock exams."
     },
     {
       "task_number": 2,
@@ -1161,7 +1162,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when something did not happen the way you first expected. Maybe you can talk about something that did not happen according to plan when you were working on a project, or when you were trying to accomplish something. At first, how did you expect things to happen, how did they actually happen, and what was your response?"
+      "prompt_text": "Talk about a time when something did not happen the way you first expected. Maybe you can talk about something that did not happen according to plan when you were working on a project, or when you were trying to accomplish something. At first, how did you expect things to happen, how did they actually happen, and what was your response?",
+      "sample_answer": "Last summer, I volunteered to organize an outdoor charity barbecue at our local community park, and I expected a sunny, laid-back afternoon where roughly fifty neighbours would drop by for burgers and lawn games. We checked the forecast mid-week, bought groceries accordingly, and set up folding tables out on the open grass Saturday morning. Out of nowhere, right at eleven-thirty, dark clouds rolled in and a torrential thunderstorm drenched the park, while nearly a hundred and twenty guests showed up anyway! At first I felt a wave of panic, thinking the fundraiser was ruined. Instead of cancelling, I quickly asked the recreation centre caretaker to unlock the indoor gymnasium, rallied six volunteers to carry the food warmers inside, and sent my friend out for extra buns. Everyone squeezed indoors laughing, and we actually raised double our fundraising target."
     },
     {
       "task_number": 3,
@@ -1170,7 +1172,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This illustration captures a tense moment at a busy city intersection. Right in the middle of the crosswalk, a young boy wearing a blue shirt and a red backpack is sprinting into the street after a bouncing orange basketball, completely unaware that a red car is approaching from the right. Just behind him on the left sidewalk, an older man in an orange jacket is lunging forward with one hand outstretched, desperately trying to stop him. Next to a bare tree with a pink balloon tangled in its branches, a little girl in pink points upward while a man crouches beside her, and in the bottom foreground a young couple strolls calmly with a cold drink. Across the street, in front of a café, a produce market, and a Bank of Canada branch, someone is walking a small barking dog near a fire hydrant while an elderly couple with canes holds hands."
     },
     {
       "task_number": 4,
@@ -1179,7 +1182,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "In the next few seconds, I think the man in the orange jacket is going to shout a loud warning right as the driver of the red car slams on the brakes, screeching to a halt just short of the crosswalk. Fortunately, the car looks close enough to the corner that it probably isn't speeding, so the boy will likely freeze in his tracks while the basketball rolls harmlessly across to the far curb. Once the immediate danger passes, the man in the orange jacket will hurry over to pull the boy safely back onto the sidewalk and give him a serious talk about looking both ways instead of chasing balls into traffic. Meanwhile, the startled couple in the foreground and the pedestrians across the street will turn around to make sure he's unhurt, and afterward the man crouching near the tree might try reaching up to rescue the girl's trapped pink balloon."
     },
     {
       "task_number": 5,
@@ -1231,7 +1235,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your company is planning to move to a new office soon, and your boss has asked you to help find a new location. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your boss that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "your boss is suggesting another office. Persuade her that the office you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "your boss is suggesting another office. Persuade her that the office you chose is more suitable by comparing the two.",
+      "sample_answer": "Sarah, I took a careful look at the office space Outside the City that you suggested, and even though $8,000 a month sounds appealing compared to $15,000 a month for the Downtown Business Centre, I strongly believe going downtown is worth every extra dollar. First, the rural building was constructed back in 1930 and only offers 6,000 square feet, which is literally half the size of the 12,000-square-foot Downtown Business Centre built in 2012—we would outgrow that older space almost immediately and spend extra on heating and repairs. More critically, an office located a two-hour drive outside the city would devastate staff retention and client meetings, whereas the downtown building sits right beside major bus and train stations. Easy transit access keeps our team happy, attracts top talent, and projects a modern, credible image to clients."
     },
     {
       "task_number": 6,
@@ -1239,7 +1244,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your child’s school has asked you to help with a class field trip. Your friend bought you tickets to a baseball game for that same day. The school will cancel the field trip if there are not enough parents, but your friend will be upset if you cannot go to the baseball game because the tickets were expensive.\nChoose ONE:EITHER\nTalk to the school. Explain why you cannot help with the field trip.\nOR\nTalk to your friend. Explain why you cannot attend the game."
+      "prompt_text": "Your child’s school has asked you to help with a class field trip. Your friend bought you tickets to a baseball game for that same day. The school will cancel the field trip if there are not enough parents, but your friend will be upset if you cannot go to the baseball game because the tickets were expensive.\nChoose ONE:EITHER\nTalk to the school. Explain why you cannot help with the field trip.\nOR\nTalk to your friend. Explain why you cannot attend the game.",
+      "sample_answer": "Hey Chris, I feel terrible making this call, especially knowing how generous you were to grab those pricey Blue Jays tickets for us this Friday, and I know how much we were both looking forward to the game. Unfortunately, my daughter's elementary school called an emergency parent check-in this morning because two chaperones backed out of her class science field trip scheduled for that exact same day. The principal told us flat-out that if I don't step in to supervise, they legally won't meet the safety ratio and will have to cancel the trip for the entire third-grade class. I simply can't let twenty-five kids—and my daughter—miss out after waiting all semester. Please let me e-transfer you the full cost of my ticket right now so you can invite Dave instead, and dinner on me next weekend is guaranteed."
     },
     {
       "task_number": 7,
@@ -1247,7 +1253,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think all university students should study abroad for a year, if there is sufficient funding? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think all university students should study abroad for a year, if there is sufficient funding? Explain your reasons.",
+      "sample_answer": "While studying abroad is undeniably a rewarding experience, I don't think every single university student should be required to spend a full year overseas, even if generous funding were available to cover the tuition and travel costs. First of all, students have vastly different academic realities and personal responsibilities. Many university learners in Canada are mature students, part-time caregivers for aging relatives, or parents raising young children, and uprooting their lives for twelve months simply isn't practical regardless of scholarships. Likewise, students in tightly sequenced co-op programs such as nursing, engineering, or education often need local clinical placements and provincial licensing hours that don't transfer cleanly from foreign institutions. Second, forcing reluctant students abroad defeats the whole purpose of cultural immersion; someone dealing with severe anxiety or zero interest in living overseas won't magically thrive just because the flight is paid for. Instead of making a year abroad mandatory for everyone, universities should keep international exchanges completely optional while offering funded short-term summer seminars so students who genuinely want global exposure can take full advantage."
     },
     {
       "task_number": 8,
@@ -1256,7 +1263,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You see a group of people playing a sport at a recreation centre. Call your friend Betty and describe in detail what the sport is like and what each player is doing. Ask her if she would be interested in trying this sport sometime.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Betty, I just walked past the indoor pool viewing window at the community rec centre and spotted the coolest sport I've ever seen—it looks like underwater hockey! There are four swimmers right down at the bottom of the deep end, all wearing swim caps, diving masks, snorkels, and bright yellow flippers, plus thick protective gloves on their hands. Each player is holding a short, curved yellow stick—maybe thirty centimetres long—and they're gliding horizontally across the pool tiles trying to flick a heavy black puck along the floor. Right now, two players are shoulder-to-shoulder battling over the puck while a third teammate dives straight down from above and an opponent swims in low from the right to block them. Since we both love swimming and hockey, would you want to come try a drop-in beginner session with me next weekend?"
     }
   ],
   "mock_number": 2

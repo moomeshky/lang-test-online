@@ -1131,7 +1131,8 @@
         "Suggest how they can correct the situation."
       ],
       "email_tone": "formal",
-      "email_recipient": "Customer Service Department"
+      "email_recipient": "Customer Service Department",
+      "sample_answer": "Dear Customer Service Team,\n\nI am writing regarding my recent online eyewear order (#GL-93841), which was delivered to my home this past Tuesday. Although I carefully entered my exact prescription, pupillary distance, and medium frame measurements on your website when placing the order, the pair of glasses I received has serious sizing and optical problems.\n\nSpecifically, the frames sent to me are noticeably oversized and slide constantly down my nose whenever I look down at my desk. Far worse, the optical alignment of the lenses appears off-centre—within twenty minutes of putting them on for computer work, I develop eye strain and throbbing headaches that force me to take them off completely.\n\nFrankly, I am very frustrated by this oversight. I rely on prescription glasses all day for my job and paid extra for expedited shipping because your company advertised rigorous quality-control inspections before dispatch.\n\nTo rectify this mistake promptly, please email me a prepaid return shipping label and either rush-ship a properly sized replacement pair with verified lens alignment at no extra charge, or issue a full refund including my original shipping fee.\n\nSincerely,\nTrevor MacLeod"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Work Schedule Survey Your office manager is considering a new work schedule. She is thinking about closing the office at 12:00 p.m. on Fridays. In order to replace lost work hours, however, all employees would have to start work at 8:00 a.m. instead of 9:00 a.m., Monday to Friday. Your manager is surveying all employees to see if they prefer the new work schedule or the old one. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.\nOption B: I would prefer to start work at 8:00 a.m. and finish early on Fridays.",
       "option_a": "I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.",
-      "option_b": "I would prefer to start work at 8:00 a.m. and finish early on Fridays."
+      "option_b": "I would prefer to start work at 8:00 a.m. and finish early on Fridays.",
+      "sample_answer": "In response to our office schedule survey, I strongly prefer Option B: starting work at 8:00 a.m. Monday through Friday so that the office can close at 12:00 p.m. on Fridays. Shifting our morning start by just one hour delivers major benefits for both productivity and work-life balance.\n\nFirst, finishing at noon every Friday gives employees a genuine two-and-a-half-day weekend without reducing total weekly output. Having Friday afternoons free makes it easy to book dentist visits, bank errands, or medical appointments without taking paid time off during busy mid-week projects, allowing everyone to return on Monday morning feeling rested and energized.\n\nSecond, beginning the workday at 8:00 a.m. actually makes weekday mornings smoother and more productive. Commuting before the peak 8:30 a.m. traffic rush cuts down travel time, and that quiet hour between eight and nine—before external phone calls fill up the morning—is ideal for focused work.\n\nAdmittedly, an 8:00 a.m. start could require minor morning routine adjustments for parents managing school drop-offs. Still, having every Friday afternoon off provides far more valuable family flexibility overall.\n\nTherefore, I wholeheartedly support adopting the early-Friday schedule."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "People at your workplace often discuss events in the news. Your co-worker wants to join these discussions, but he doesn’t know a lot about current events. Advise him on different ways he can learn about the news so he can participate in these discussions."
+      "prompt_text": "People at your workplace often discuss events in the news. Your co-worker wants to join these discussions, but he doesn’t know a lot about current events. Advise him on different ways he can learn about the news so he can participate in these discussions.",
+      "sample_answer": "It's awesome that you want to jump into those morning news chats around the coffee machine—staying on top of current events is way easier than people think once you build a tiny daily habit! You definitely don't need to sit watching an hour of television news every night. First, try listening to a short daily news podcast during your morning commute or while making breakfast. Shows like CBC's *World Report* give you a balanced ten-minute rundown of major Canadian and international headlines, while a twenty-minute podcast like *Front Burner* dives into one big story everyone is talking about that day. Second, subscribe to one free morning email newsletter that summarizes top business, local, and world stories in quick bullet points you can skim on your phone in five minutes. Third, customize a free news app on your phone with three or four reliable outlets covering local city news, technology, and sports so you get a well-rounded mix rather than random social media rumours. Finally, remember you don't need encyclopedic knowledge to join a workplace conversation—even saying, \"I heard the headline about that this morning; what do you folks make of it?\" gets you right into the discussion naturally!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you did something with a friend while growing up. Maybe you can talk about going on a trip, attending a party together, or helping them prepare for their first date. What did you do, why did you do it, and how did it make you feel?"
+      "prompt_text": "Talk about a time when you did something with a friend while growing up. Maybe you can talk about going on a trip, attending a party together, or helping them prepare for their first date. What did you do, why did you do it, and how did it make you feel?",
+      "sample_answer": "One of my favourite memories growing up happened the summer I turned twelve in Halifax, when my best friend Ryan and I pitched a tent in his backyard for our very first overnight campout without any adults inside with us. All Friday afternoon, we hauled old blankets, comic books, flashlights, and bowls of popcorn out across the grass, feeling like genuine explorers heading into the wilderness—even though his kitchen back door was only thirty feet away! Around midnight, a sudden summer thunderstorm rolled in with heavy rain drumming loud against the nylon tent roof and flashes of lightning lighting up the walls. Instead of running indoors, we stayed huddled in our sleeping bags telling goofy ghost stories by flashlight until two in the morning. Making it through the storm together made me feel grown-up, brave, and closer to my best friend than ever."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This busy picture shows volunteers preparing food inside a community centre kitchen, clearly marked by a yellow \"Community Centre\" sign hanging above a cork bulletin board in the back left where a woman is pinning up a notice. Across a wide service counter in the background, a line of visitors waits patiently while a smiling older man in a maroon sweater carries out a tray of blue cups. Along the main counter on the left, a woman wearing a green polka-dot apron chops carrots on a cutting board while a blonde girl sitting on a stool grates potatoes beside piles of raw potatoes and two big metal pots; opposite them, a woman stirs batter in a bowl and a man in green rolls out dough. Over on the right, a man in red cracks an egg into a pan on the stove while a boy in blue washes leafy greens."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Several things are about to happen next in this bustling community kitchen. Right away, look at the man in the red T-shirt cracking an egg over the frying pan on the stove—because he's looking up and smiling toward the older man instead of watching his hands, he's very likely going to drop bits of eggshell into the pan or spill egg onto the burner! Meanwhile, the smiling older man carrying the tray of blue drinks will hand out water or juice to the crowd waiting patiently along the service window to hold them over until lunch is ready. Over at the main prep island, the freshly chopped carrots, grated potatoes, and washed leafy greens will go straight into the soup pots and salad bowls, and within twenty minutes the volunteers will start dishing out warm meals to everyone in line."
     },
     {
       "task_number": 5,
@@ -1225,7 +1231,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You and a co-worker, John, are going out for lunch. Another co-worker, Lisa, asked you to bring back a healthy lunch for her. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade John that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker, John, is suggesting another lunch to bring back for Lisa. Persuade John that the lunch you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker, John, is suggesting another lunch to bring back for Lisa. Persuade John that the lunch you chose is more suitable by comparing the two.",
+      "sample_answer": "Hold on, John—Lisa specifically asked us to bring her back a *healthy* lunch, so showing up with a Burger and Fries makes zero sense! Look at what's actually in it: processed meat with minimal vegetables, packed with fat and calories, and low in nutrients—plus it costs fifteen ninety-nine, which is four dollars more expensive than our healthy options! If you're worried a plain salad won't keep her full through our afternoon meetings, the Protein Bowl I picked solves that completely for only eleven ninety-nine. It's made with quinoa, avocado, chicken, and fresh tomatoes, so it's super filling and delicious while still giving her a great balance of lean protein and healthy fats. We save her four dollars and actually bring back the nutritious meal she asked for."
     },
     {
       "task_number": 6,
@@ -1233,7 +1240,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You and two friends, Steven and Alison, see a teenager break the window of a neighbour’s house and run away. Steven wants to tell the teenager’s parents first. Alison wants to tell the neighbour first.\nChoose ONE:EITHER\nTalk to Steven. Explain why you prefer to talk to the neighbour first.\nOR\nTalk to Alison. Explain why you prefer to talk to the parents first."
+      "prompt_text": "You and two friends, Steven and Alison, see a teenager break the window of a neighbour’s house and run away. Steven wants to tell the teenager’s parents first. Alison wants to tell the neighbour first.\nChoose ONE:EITHER\nTalk to Steven. Explain why you prefer to talk to the neighbour first.\nOR\nTalk to Alison. Explain why you prefer to talk to the parents first.",
+      "sample_answer": "Steven, I hear you about wanting the teenager's parents to hold him accountable, and we should definitely make sure they find out—but I strongly agree with Alison that we need to knock on our neighbour's door first right now. Think about the immediate practical side: there's broken glass scattered inside their front room and an open smashed window! If our neighbour isn't aware yet, their dog or kids could step on shattered glass, rain could blow inside, or the house could be left insecure if they're upstairs working. Telling the homeowner immediately lets them clean up the hazard and secure their property right away. Since we recognize which teenager down the block threw it, we can give our neighbour the details right now and even walk over together so the neighbour and the parents can sort out paying for the window calmly."
     },
     {
       "task_number": 7,
@@ -1241,7 +1249,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think schoolteachers should still teach children how to write by hand, or should they only teach typing? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think schoolteachers should still teach children how to write by hand, or should they only teach typing? Explain your reasons.",
+      "sample_answer": "In my opinion, schoolteachers should definitely continue teaching children how to write by hand alongside typing, rather than switching exclusively to keyboards. While strong touch-typing skills are obviously indispensable in today's digital workplaces, handwriting plays an irreplaceable role in early childhood brain development. Educational psychology and neuroscience studies consistently demonstrate that physically shaping letters with a pencil strengthens young children's fine motor coordination, letter recognition, reading fluency, and long-term memory retention far more effectively than tapping uniform plastic keys. Even among university students and adults, jotting down handwritten notes helps people synthesize ideas rather than mindlessly transcribing words verbatim. Beyond brain development, handwriting remains a practical everyday life skill whenever screens aren't convenient or charged—whether someone is working through math diagrams on scratch paper, labelling storage boxes, filling out medical forms on a clipboard, or writing a heartfelt condolence or birthday card by hand. Of course, schools shouldn't ignore technology; introducing formal typing lessons around Grade 3 or 4 prepares students well for digital essays and coding. Teaching handwriting first and adding keyboarding shortly afterward gives children the best of both worlds without sacrificing foundational literacy skills."
     },
     {
       "task_number": 8,
@@ -1250,7 +1259,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are visiting your friend Mary at her house, and you really like her newly renovated kitchen shown in the picture. Your other friend, Saida, is currently looking for a new kitchen style for her house. Call Saida and describe in detail what Mary’s kitchen looks like, and ask Saida if she would like to use the same style.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Saida! I'm over visiting Mary right now, and since you're brainstorming styles for your own kitchen renovation, I just had to call and tell you about her wild new setup! At first glance, she has sleek modern grey-and-white cabinets and a smooth grey stove, right until you look at the sink counter—the entire countertop surrounding the oval sink basin is actually a crystal-clear glass-topped aquarium! Underneath the glass surface, the whole counter is filled with water, pebbles, green and purple aquatic plants, and real orange-and-white clownfish swimming right around the outside of the sink bowl while you wash your hands! Even quirkier, sitting up on the windowsill ledge above the faucet are two little grey jester figurines holding a wooden rod with the paper-towel roll hoisted across their shoulders! Would you ever try a bold aquarium counter style like hers?"
     }
   ],
   "mock_number": 21

@@ -21,6 +21,7 @@ import {
 import AdminLayout from "@/components/admin/AdminLayout";
 import QuestionFormModal from "@/components/admin/QuestionFormModal";
 import { FlagIcon } from "@/components/FlagIcon";
+import { getAdminAuthHeaders } from "@/lib/adminAuth";
 import {
   EXAM_KEYS,
   SKILL_KEYS,
@@ -67,7 +68,10 @@ export default function QuarantinePage() {
       if (selectedExam !== "all") params.set("exam", selectedExam);
       if (selectedSkill !== "all") params.set("skill", selectedSkill);
 
-      const res = await fetch(`/api/admin/audit-questions?${params.toString()}`);
+      const authHeaders = await getAdminAuthHeaders();
+      const res = await fetch(`/api/admin/audit-questions?${params.toString()}`, {
+        headers: authHeaders,
+      });
       const data = await res.json();
 
       if (data.success) {
@@ -106,9 +110,10 @@ export default function QuarantinePage() {
     });
 
     try {
+      const authHeaders = await getAdminAuthHeaders({ "Content-Type": "application/json" });
       const res = await fetch("/api/admin/audit-questions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders,
         body: JSON.stringify({ runAll: true }),
       });
       const data = await res.json();
@@ -138,9 +143,10 @@ export default function QuarantinePage() {
   const handleQuickAction = async (questionId: string, action: "publish" | "archive" | "quarantine") => {
     setProcessingId(questionId);
     try {
+      const authHeaders = await getAdminAuthHeaders({ "Content-Type": "application/json" });
       const res = await fetch("/api/admin/audit-questions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders,
         body: JSON.stringify({ questionId, action }),
       });
       const data = await res.json();

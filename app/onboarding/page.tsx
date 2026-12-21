@@ -33,6 +33,7 @@ import {
   DEFAULT_STUDY_PLAN,
 } from "@/lib/studyPlanStorage";
 import { FlagIcon } from "@/components/FlagIcon";
+import { ENABLED_EXAMS, type EnabledExamSlug } from "@/lib/examConfig";
 
 const EXAM_OPTIONS: {
   id: TargetExamId;
@@ -176,11 +177,21 @@ function OnboardingContent() {
   const [dailyMinutes, setDailyMinutes] = useState<number>(60);
   const [weakSkills, setWeakSkills] = useState<SkillId[]>(["speaking", "writing"]);
 
-  // Load existing plan if previously set
+  // Load existing plan if previously set (normalize to enabled exams if French is hidden)
+  const visibleExamOptions = EXAM_OPTIONS.filter((e) =>
+    ENABLED_EXAMS.includes(e.id as EnabledExamSlug)
+  );
+
   useEffect(() => {
     const existing = loadStudyPlan();
-    if (existing.targetExam) setTargetExam(existing.targetExam);
-    if (existing.targetCLB) setTargetCLB(existing.targetCLB);
+    const isAllowed = ENABLED_EXAMS.includes(existing.targetExam as EnabledExamSlug);
+    if (existing.targetExam && isAllowed) {
+      setTargetExam(existing.targetExam);
+      if (existing.targetCLB) setTargetCLB(existing.targetCLB);
+    } else {
+      setTargetExam("celpip");
+      setTargetCLB("CLB 9");
+    }
     if (existing.dailyMinutes) setDailyMinutes(existing.dailyMinutes);
     if (existing.weakSkills && existing.weakSkills.length > 0) setWeakSkills(existing.weakSkills);
 
@@ -263,7 +274,7 @@ function OnboardingContent() {
   };
   const plannedTasks = generateDailyMilestones(previewPlan);
   const remainingDays = getDaysRemaining(targetDate);
-  const activeExamData = EXAM_OPTIONS.find((e) => e.id === targetExam) || EXAM_OPTIONS[0];
+  const activeExamData = visibleExamOptions.find((e) => e.id === targetExam) || visibleExamOptions[0] || EXAM_OPTIONS[0];
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 py-8 sm:py-12" dir="rtl">
@@ -344,7 +355,7 @@ function OnboardingContent() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
-              {EXAM_OPTIONS.map((exam) => {
+              {visibleExamOptions.map((exam) => {
                 const isSelected = targetExam === exam.id;
                 return (
                   <button

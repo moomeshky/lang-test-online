@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { FlagIcon } from "@/components/FlagIcon";
+import { getAdminAuthHeaders } from "@/lib/adminAuth";
 
 interface ScrapedQueueItem {
   id: string;
@@ -210,7 +211,10 @@ export default function ScraperReviewPage() {
       qs.set("page", String(page));
       qs.set("pageSize", String(pageSize));
 
-      const res = await fetch(`/api/admin/scraper-queue?${qs.toString()}`);
+      const authHeaders = await getAdminAuthHeaders();
+      const res = await fetch(`/api/admin/scraper-queue?${qs.toString()}`, {
+        headers: authHeaders,
+      });
       const data = await res.json();
       if (res.ok && data.success) {
         setItems(data.questions || []);
@@ -265,9 +269,10 @@ export default function ScraperReviewPage() {
   ) => {
     setActionInProgress(item.id);
     try {
+      const authHeaders = await getAdminAuthHeaders({ "Content-Type": "application/json" });
       const res = await fetch("/api/admin/scraper-queue", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders,
         body: JSON.stringify({
           action,
           id: item.id,
@@ -338,9 +343,10 @@ export default function ScraperReviewPage() {
 
     setActionInProgress("batch");
     try {
+      const authHeaders = await getAdminAuthHeaders({ "Content-Type": "application/json" });
       const res = await fetch("/api/admin/scraper-queue", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: authHeaders,
         body: JSON.stringify({ action, ids: targetIds }),
       });
       const data = await res.json();

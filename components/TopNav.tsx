@@ -322,7 +322,9 @@ export default function TopNav() {
       pathname.startsWith(`/practice/${examKey}/${s}`) ||
       pathname.startsWith(`/${s}`)
   );
-  const isOnMocks = pathname.startsWith("/practice/celpip/mocks");
+  const isOnMocks =
+    pathname.startsWith("/practice/celpip/mocks") ||
+    pathname.startsWith("/practice/pte-core/mocks");
   const activeSkillMeta = activeSkillKey
     ? getSkillMeta(activeSkillKey, examKey)
     : null;
@@ -575,10 +577,14 @@ export default function TopNav() {
                     );
                   })}
 
-                  {examKey === "celpip" && (
+                  {(examKey === "celpip" || examKey === "pte") && (
                     <div className="pt-1 mt-1 border-t border-card-border">
                       <Link
-                        href="/practice/celpip/mocks"
+                        href={
+                          examKey === "pte"
+                            ? "/practice/pte-core/mocks"
+                            : "/practice/celpip/mocks"
+                        }
                         role="menuitem"
                         onClick={() => setSkillDropdownOpen(false)}
                         className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${
@@ -594,7 +600,7 @@ export default function TopNav() {
                           </span>
                         </div>
                         <span className="text-[11px] whitespace-nowrap">
-                          ۲۸ آزمون ماک
+                          {examKey === "celpip" ? "۲۸ آزمون ماک" : "آزمون کامل ماک"}
                         </span>
                       </Link>
                     </div>
@@ -781,15 +787,33 @@ export default function TopNav() {
             </div>
           )}
 ​
-          {/* دکمه تغییر تم تاریک/روشن */}
+          {/* دکمه تغییر تم تاریک/روشن (در حالت شبیه‌ساز آزمون روی تم روشن قفل می‌شود) */}
           <button
             type="button"
-            onClick={toggleDarkMode}
+            disabled={practiceMode === "simulator" || isOnMocks}
+            onClick={() => {
+              if (practiceMode === "simulator" || isOnMocks) return;
+              toggleDarkMode();
+            }}
             aria-label="Toggle theme"
-            className="w-9 h-9 rounded-xl bg-surface hover:bg-surface/80 border border-card-border flex items-center justify-center cursor-pointer text-text-main transition shrink-0"
-            title={isDarkMode ? "تغییر به تم روشن" : "تغییر به تم تاریک"}
+            className={`w-9 h-9 rounded-xl border flex items-center justify-center transition shrink-0 ${
+              practiceMode === "simulator" || isOnMocks
+                ? "bg-amber-50 border-amber-200 text-amber-600 cursor-not-allowed opacity-85"
+                : "bg-surface hover:bg-surface/80 border-card-border cursor-pointer text-text-main"
+            }`}
+            title={
+              practiceMode === "simulator" || isOnMocks
+                ? "در حالت شبیه‌ساز آزمون و ماک، تم روشن رسمی قفل است"
+                : isDarkMode
+                ? "تغییر به تم روشن"
+                : "تغییر به تم تاریک"
+            }
           >
-            {isDarkMode ? "☀️" : "🌙"}
+            {practiceMode === "simulator" || isOnMocks
+              ? "☀️"
+              : isDarkMode
+              ? "☀️"
+              : "🌙"}
           </button>
 ​
           {/* دکمه منوی موبایل */}

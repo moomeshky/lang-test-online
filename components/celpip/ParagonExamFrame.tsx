@@ -53,7 +53,8 @@ export function ParagonExamFrame({
 }: ParagonExamFrameProps) {
   return (
     <div
-      className={`max-w-[980px] w-full mx-auto bg-white border border-[#cccccc] shadow-sm flex flex-col ${className}`}
+      style={{ colorScheme: "light" }}
+      className={`max-w-[980px] w-full mx-auto bg-white text-[#333333] border border-[#cccccc] shadow-sm flex flex-col ${className}`}
     >
       {/* Official Top Silver-Grey Header Bar */}
       <div

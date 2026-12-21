@@ -297,99 +297,25 @@ function PteCoreWritingContent() {
                 />
             )}
 
-            {/* Official Simulator vs. Open Practice Mode Banner */}
+            {/* Compact Rules Hint Strip (Mode switcher sits directly above in UniversalPracticeBar) */}
             <div
                 dir="rtl"
-                className={`ui-card p-3 border transition-all flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 ${
+                className={`px-3.5 py-2 rounded-xl border text-[11px] flex items-center gap-2 ${
                     isSimulation
-                        ? "border-rose-500/40 bg-rose-500/5"
-                        : "border-emerald-500/35 bg-emerald-500/5"
+                        ? "border-rose-500/35 bg-rose-500/5 text-rose-900 dark:text-rose-200"
+                        : "border-emerald-500/30 bg-emerald-500/5 text-emerald-900 dark:text-emerald-200"
                 }`}
             >
-                <div className="flex items-center gap-2.5">
-                    <div
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white ${
-                            isSimulation ? "bg-rose-600" : "bg-emerald-600"
-                        }`}
-                    >
-                        {isSimulation ? (
-                            <ShieldAlert className="w-4 h-4" />
-                        ) : (
-                            <Sliders className="w-4 h-4" />
-                        )}
-                    </div>
-                    <div>
-                        <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs font-black text-text-main">
-                                {isSimulation
-                                    ? "شبیه‌ساز رسمی آزمون نگارش (Pearson Exam Simulator)"
-                                    : "حالت تمرین آزاد و شابلون‌زنی (Flexible Practice Mode)"}
-                            </span>
-                            <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full font-en uppercase ${
-                                    isSimulation
-                                        ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30"
-                                        : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30"
-                                }`}
-                            >
-                                {isSimulation ? "Strict Exam Rules" : "Open Learning"}
-                            </span>
-                        </div>
-                        <p className="text-[11px] text-text-muted mt-0.5">
-                            {isSimulation
-                                ? "تایمر رسمی غیرقابل توقف، عدم امکان کپی از متن سوال، و قفل بودن شابلون/نمونه پاسخ تا زمان ارسال نهایی."
-                                : "امکان توقف/ریست تایمر، فعال‌سازی حالت سایه‌نویسی (Ghost Mode)، مشاهده ترجمه فارسی، نکات کلیدی و نمونه پاسخ CLB 9+."}
-                        </p>
-                    </div>
-                </div>
-
-                <div
-                    role="radiogroup"
-                    aria-label="PTE Core Writing Mode"
-                    className="flex items-center gap-1 bg-surface p-1 rounded-xl border border-card-border shrink-0 self-end sm:self-center"
-                >
-                    <button
-                        type="button"
-                        role="radio"
-                        aria-checked={studyMode === "practice"}
-                        onClick={() => handleSwitchMode("practice")}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                            studyMode === "practice"
-                                ? "bg-emerald-600 text-white shadow-2xs"
-                                : "text-text-muted hover:text-text-main"
-                        }`}
-                    >
-                        <Sliders className="w-3 h-3" />
-                        <span>تمرین آزاد</span>
-                    </button>
-                    <button
-                        type="button"
-                        role="radio"
-                        aria-checked={studyMode === "exam"}
-                        onClick={() => handleSwitchMode("exam")}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                            studyMode === "exam"
-                                ? "bg-rose-600 text-white shadow-2xs"
-                                : "text-text-muted hover:text-text-main"
-                        }`}
-                    >
-                        <ShieldAlert className="w-3 h-3" />
-                        <span>حالت آزمون</span>
-                    </button>
-                    <button
-                        type="button"
-                        role="radio"
-                        aria-checked={studyMode === "mock"}
-                        onClick={() => handleSwitchMode("mock")}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center gap-1 whitespace-nowrap ${
-                            studyMode === "mock"
-                                ? "bg-rose-900 text-white shadow-2xs"
-                                : "text-text-muted hover:text-text-main"
-                        }`}
-                    >
-                        <span>🏁 آزمون ماک</span>
-                    </button>
-                </div>
+                {isSimulation ? (
+                    <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                ) : (
+                    <Sliders className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                )}
+                <span className="font-medium">
+                    {isSimulation
+                        ? "شرایط شبیه‌ساز رسمی Pearson: تایمر بدون توقف، عدم امکان کپی از متن سوال، و قفل بودن راهنما و نمونه پاسخ تا ارسال نهایی."
+                        : "تمرین آزاد: امکان مکث/ریست تایمر، سایه‌نویسی (Ghost Mode)، ترجمه فارسی و مشاهده نمونه پاسخ CLB 9+."}
+                </span>
             </div>
 
             {/* کادر دستورالعمل پیرسون */}

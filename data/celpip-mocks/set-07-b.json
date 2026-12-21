@@ -1131,7 +1131,8 @@
         "Suggest what the company should do now."
       ],
       "email_tone": "formal",
-      "email_recipient": "Internet Company"
+      "email_recipient": "Internet Company",
+      "sample_answer": "Dear Customer Support Team,\n\nI am writing to express my frustration regarding a missed fibre-internet installation appointment (Order #55418) at my new apartment in Halifax yesterday, Thursday, October 15.\n\nHaving just relocated here from Ontario earlier this week, I selected your company specifically because your representative guaranteed prompt setup. My confirmed appointment window was between 9:00 a.m. and 1:00 p.m., and I stayed home unpacking within earshot of my buzzer the entire day. Unfortunately, no technician ever arrived, nor did anyone call or text to explain the delay.\n\nGetting connected immediately is critical for me because I start working remotely full-time as a systems analyst this Monday morning at 8:30 a.m., which requires stable high-speed internet for client video conferences and secure cloud servers. Without home internet, I am also burning through mobile data trying to update provincial utilities and banking records.\n\nTo resolve this fairly, please dispatch a priority technician tomorrow morning, waive the $75 installation fee, and apply a service credit to my first monthly bill for the wasted day.\n\nI look forward to your urgent confirmation today.\n\nSincerely,\nHannah Reid"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Your English instructor has assigned a final project. It will involve doing online research and presenting a 15-minute speech to the class. This project can be done either individually or in groups of three. Your instructor has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to work by myself on the final project.\nOption B: I want to do the project in a group of three.",
       "option_a": "I want to work by myself on the final project.",
-      "option_b": "I want to do the project in a group of three."
+      "option_b": "I want to do the project in a group of three.",
+      "sample_answer": "For our upcoming English final project, I would much rather complete the online research and 15-minute presentation in a group of three than work entirely by myself.\n\nFirst, collaborating with two classmates produces a far deeper, more engaging presentation for the whole class. Delivering a solo fifteen-minute speech can feel repetitive for listeners, whereas three teammates can divide subtopics cleanly, cross-check credible online sources together, and switch speakers naturally every five minutes to keep audience energy high.\n\nSecond, preparing in a small team eases public-speaking nerves while building practical teamwork skills that employers across Canada value every day. Rehearsing slides aloud in front of supportive group members makes it much easier to refine unclear arguments, trim wordy notes, and manage timing smoothly before presentation day.\n\nAdmittedly, group projects occasionally run into scheduling headaches or uneven workloads when one member procrastinates. However, with a compact team of just three students, setting clear research deadlines and a shared document on day one keeps everyone accountable without complicated coordination.\n\nFor both stronger academic quality and lower stress, working in a group of three is my clear preference."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend is worried about making a good impression on her first day at her new job. Give her advice about what she should and should not do on her first day."
+      "prompt_text": "Your friend is worried about making a good impression on her first day at her new job. Give her advice about what she should and should not do on her first day.",
+      "sample_answer": "Jenna, take a deep breath—they picked you out of dozens of applicants for a reason, so you already belong there! To make a genuinely great first-day impression tomorrow, start with a few simple habits. Definitely plan to arrive ten or fifteen minutes early dressed slightly more polished than the everyday office dress code, and carry a small notebook and pen everywhere you go. People are going to throw tons of names, software logins, and team workflows at you on day one; jotting them down shows you're organized and saves you from awkwardly asking the exact same setup question three times by Thursday. Also, smile warmly, ask curious questions about how different departments collaborate, and say yes if teammates invite you out or into the breakroom for lunch! As for what you definitely shouldn't do: keep your phone tucked away on silent unless you're on break, resist saying \"At my old company we did it way faster this way\" before you understand why their current systems exist, and steer completely clear of any office gossip if a coworker vents about management. Just stay upbeat, observant, and friendly, and you'll crush your first day!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you had to learn something new. Maybe you can talk about a time when you learned a new skill, a new language, or a new lesson. What was it, when did it happen, and how did it make you feel?"
+      "prompt_text": "Talk about a time when you had to learn something new. Maybe you can talk about a time when you learned a new skill, a new language, or a new lesson. What was it, when did it happen, and how did it make you feel?",
+      "sample_answer": "Two winters ago, right after moving to Montreal, I decided to finally learn how to ice skate at age twenty-seven so I wouldn't spend four snowy months stuck indoors while my new friends went skating every weekend. During my very first Saturday morning adult lesson at the neighbourhood rink, my ankles wobbled nonstop and I clung desperately to the wooden boards while fearless six-year-olds glided circles around me! Honestly, falling twice on cold ice bruised my ego at first and made me feel super awkward. Still, I practiced balance and snowplow stops twice a week for a month, and the first evening I glided smoothly across an outdoor park rink under string lights, I felt proud and truly at home in winter."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This warm family scene takes place inside a bright kitchen where two parents and five children are happily baking cookies and tidying up together. Around the kitchen table on the left, a smiling mother in a red sweater holds a large bowl of dough while a boy wearing a blue apron stirs yellow batter beside a little girl in pink perched on a stool licking a spoon. Right at the front corner of the table, two eager kids are reaching out toward a metal tray lined with freshly baked cookies. Over by the counter on the right, the father wears blue rubber gloves and passes a washed plate to a barefoot boy in a red apron sitting right up on the countertop."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Plenty of lively family moments are about to happen in this busy kitchen. First, the two kids reaching across the front of the table are definitely going to snatch a couple of warm cookies onto their red plates before their mother playfully tells them not to spoil their dinner. Right behind them, the boy stirring the yellow mixing bowl and his mom will spoon another batch of cookie dough onto a baking sheet for the oven, while the little girl on the stool gets batter smudged across her cheeks. Over on the right side, the dad in rubber gloves and the boy sitting on the counter will dry the last few dishes with that green towel so everyone can share fresh cookies together."
     },
     {
       "task_number": 5,
@@ -1227,7 +1233,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You are a teacher at the local elementary school. You need to plan a field trip for the kids. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade a co-worker that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker is suggesting another field trip.Persuade her that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another field trip.Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Claire, I get why the City Hall Tour caught your attention since admission is free for everyone, but asking thirty energetic elementary school kids to quietly watch government officers at work and sit still through a formal city council meeting is honestly going to leave them fidgeting and bored within fifteen minutes! Aquarium Explorer is a much better fit for their age group: it just opened in our city last month, so the kids will be buzzing with excitement to explore a brand-new attraction and learn hands-on about sea creatures and marine ecosystems. Plus, at just $10 per child with lunch included, families get awesome educational value without even having to pack lunches that morning."
     },
     {
       "task_number": 6,
@@ -1235,7 +1242,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are taking a college course and have a group project due week. One of your group members, Andy, has not completed his part of the project because he has been busy at work. He wants to ask for an extension. The instructor, Ms. Pratt, said that she would only give extensions for special situations.\nChoose ONE:EITHER\nTalk to Andy. Explain why he must complete his work.\nOR\nTalk to Ms. Pratt. Explain why your group should get an extension."
+      "prompt_text": "You are taking a college course and have a group project due week. One of your group members, Andy, has not completed his part of the project because he has been busy at work. He wants to ask for an extension. The instructor, Ms. Pratt, said that she would only give extensions for special situations.\nChoose ONE:EITHER\nTalk to Andy. Explain why he must complete his work.\nOR\nTalk to Ms. Pratt. Explain why your group should get an extension.",
+      "sample_answer": "Andy, we really need to talk honestly about our group presentation due next week. I know your work shifts have been brutal lately, but asking Ms. Pratt for an extension right now is way too risky—she made it crystal clear on the syllabus that extensions are strictly reserved for documented emergencies, not busy work schedules, and if she says no on Thursday, all four of us will tank our grade with an incomplete project. Instead of gambling on an extension, let's hop on a video call at eight tonight for forty-five minutes: I'll help you map out your slide outline and key sources so you can knock out your section cleanly over the next two evenings."
     },
     {
       "task_number": 7,
@@ -1243,7 +1251,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that all Canadian citizens over 18 years old must be required to vote in government elections? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that all Canadian citizens over 18 years old must be required to vote in government elections? Explain your reasons.",
+      "sample_answer": "Although low voter turnout during elections can be frustrating to watch, I don't believe all Canadian citizens over eighteen should be legally required to vote. In a free democratic society like Canada, political participation derives its value from genuine personal conviction, and freedom of expression reasonably includes the right to abstain if a citizen feels unrepresented by every party on the ballot. Forcing reluctant or completely uninformed residents into polling booths under threat of government fines wouldn't suddenly create thoughtful civic engagement; many people would simply check the top name on the paper or spoil their ballots just to avoid a penalty, distorting election results rather than strengthening democracy. Furthermore, fining non-voters tends to punish vulnerable Canadians disproportionately—such as single parents juggling multiple shift jobs, isolated seniors facing winter mobility barriers, or remote residents lacking updated identification documents. Admittedly, countries like Australia achieve over ninety percent turnout through compulsory voting laws. Even so, Canada would be much better served by expanding high-school civics classes, offering flexible advance and online voting options, and inspiring citizens positively rather than turning a democratic right into a legal obligation."
     },
     {
       "task_number": 8,
@@ -1252,7 +1261,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at an interior decorating store and see an interesting wallpaper design. Your friend, Laura, has been wanting to change the look of her room. Call Laura and describe in detail what the wallpaper design looks like, and ask if she would be interested in using it for her room.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Laura, I popped into Crown Interiors on my lunch break and spotted the prettiest botanical wallpaper roll that immediately made me think of your bedroom makeover! It has a warm, soft cream-peach background with slender curling green vines and bright green leaves climbing vertically in gentle waves, and fluttering right between the vines are vivid patterned butterflies with crisp black outlines in royal blue, sunny yellow, magenta-pink, bright orange, and turquoise, mixed with little red and purple flowers. It feels super airy, cheerful, and nature-inspired without overwhelming the room, especially if you used it as an accent wall behind your headboard. Want me to grab a free sample swatch so you can tape it against your wall tonight?"
     }
   ],
   "mock_number": 14

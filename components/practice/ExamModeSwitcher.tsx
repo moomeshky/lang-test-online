@@ -63,7 +63,9 @@ export default function ExamModeSwitcher({
       : "pte-core");
   const isWritingPage = pathname.includes("/writing");
   const isReadingPage = pathname.includes("/reading");
-  const isMocksPage = pathname.startsWith("/practice/celpip/mocks");
+  const isMocksPage =
+    pathname.startsWith("/practice/celpip/mocks") ||
+    pathname.startsWith("/practice/pte-core/mocks");
 ​
   const isSimulation =
     examMode === "simulation" || practiceMode === "simulator";
@@ -77,7 +79,8 @@ export default function ExamModeSwitcher({
       localStorage.setItem("lang_practice_mode", nextPracticeMode);
     } catch {}
     if (isMocksPage) {
-      router.push(`/practice/celpip?mode=${nextPracticeMode}`);
+      const hub = resolvedExamKey === "pte-core" ? "/practice/pte-core" : "/practice/celpip";
+      router.push(`${hub}?mode=${nextPracticeMode}`);
     } else if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.has("mode")) {
@@ -91,7 +94,11 @@ export default function ExamModeSwitcher({
   const handleSelectMock = () => {
     setExamMode("simulation");
     setPracticeMode("simulator");
-    router.push("/practice/celpip/mocks");
+    if (resolvedExamKey === "pte-core") {
+      router.push("/practice/pte-core/mocks");
+    } else {
+      router.push("/practice/celpip/mocks");
+    }
   };
 ​
   return (
@@ -136,7 +143,7 @@ export default function ExamModeSwitcher({
           <span>شبیه‌ساز تسک</span>
         </button>
 ​
-        {resolvedExamKey === "celpip" && (
+        {(resolvedExamKey === "celpip" || resolvedExamKey === "pte-core") && (
           <button
             type="button"
             onClick={handleSelectMock}
@@ -149,7 +156,9 @@ export default function ExamModeSwitcher({
             role="radio"
           >
             <Target className="w-3.5 h-3.5 shrink-0" />
-            <span>آزمون کامل ماک (۲۸)</span>
+            <span>
+              {resolvedExamKey === "celpip" ? "آزمون کامل ماک (۲۸)" : "آزمون کامل ماک"}
+            </span>
           </button>
         )}
       </div>
@@ -160,7 +169,9 @@ export default function ExamModeSwitcher({
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-rose-900 dark:text-rose-200">
             <Target className="w-4 h-4 text-rose-800 dark:text-rose-300 shrink-0 hidden sm:inline" />
             <span className="leading-relaxed">
-              آزمون کامل ماک: اجرای متوالی ۴ مهارت (~۱۶۰ دقیقه)، سوال دستگرمی و ذخیره خودکار محل توقف
+              {resolvedExamKey === "pte-core"
+                ? "آزمون کامل ماک PTE Core: اجرای متوالی ۳ بخش (~۱۲۰ دقیقه) با مقیاس ۱۰ تا ۹۰ و معادل CLB"
+                : "آزمون کامل ماک: اجرای متوالی ۴ مهارت (~۱۶۰ دقیقه)، سوال دستگرمی و ذخیره خودکار محل توقف"}
             </span>
           </div>
         ) : isSimulation ? (

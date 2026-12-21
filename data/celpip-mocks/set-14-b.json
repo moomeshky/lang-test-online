@@ -1129,7 +1129,8 @@
         "Invite your co-worker to ask questions about the book"
       ],
       "email_tone": "informal",
-      "email_recipient": "Co-Worker"
+      "email_recipient": "Co-Worker",
+      "sample_answer": "Hi Trevor,\n\nSince you mentioned yesterday that you are hunting for an engaging new read, I immediately thought of *The Martian* by Andy Weir—one of the hardest books to put down that I have read in years!\n\nIt is a fast-paced survival novel about an astronaut named Mark Watney who is accidentally left behind on Mars after a fierce dust storm forces his crew to evacuate, believing he did not survive. Stranded completely alone on a barren planet with limited supplies, Watney has to rely on botany, duct-tape engineering, and sheer stubbornness to grow food and establish contact with NASA millions of kilometres away.\n\nI am recommending it because, even if you do not normally read science fiction, it never feels dry or overly technical. Watney tells much of the story through witty, self-deprecating log entries that had me laughing out loud on the train, while every unexpected mechanical setback keeps the suspense sky-high. It is refreshingly optimistic and absorbing after a busy workday.\n\nFeel free to swing by my desk at lunch if you have any questions about the style or pacing—I am also happy to lend you my paperback copy!\n\nCheers,\nLiam"
     },
     {
       "task_number": 2,
@@ -1140,7 +1141,8 @@
       "max_words": 200,
       "prompt_text": "New Apartments Survey Your local government is planning to build new apartment buildings near the city centre and is considering two options. One option is several apartment buildings with four floors each. The other option is one apartment building with 25 floors. The government office is conducting a survey among residents to learn their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer several apartment buildings with four floors each.\nOption B: I prefer one apartment building with 25 floors.",
       "option_a": "I prefer several apartment buildings with four floors each.",
-      "option_b": "I prefer one apartment building with 25 floors."
+      "option_b": "I prefer one apartment building with 25 floors.",
+      "sample_answer": "In response to the city’s residential planning survey, I strongly prefer Option A, constructing several four-storey apartment buildings, rather than building a single twenty-five-storey tower near the city centre.\n\nFirst, low-rise four-floor buildings preserve a welcoming, human-scale streetscape that blends naturally into established downtown neighbourhoods. Taller twenty-five-floor towers cast long afternoon shadows over surrounding streets, block skyline views, and often create chilly wind tunnels at sidewalk level, whereas smaller buildings allow abundant natural sunlight to reach pedestrians, trees, and ground-floor cafés.\n\nSecond, living in smaller four-storey complexes fosters far stronger neighbourly connection and day-to-day convenience. When only a few dozen households share an entrance and courtyard, residents quickly recognize one another by name, look out for deliveries, and build genuine community trust. Practically speaking, residents on the third or fourth floor can easily take the stairs during power outages or busy mornings instead of waiting ten minutes for overcrowded high-rise elevators.\n\nAdmittedly, concentrating units into one twenty-five-storey high-rise leaves a smaller building footprint on a single lot. Nevertheless, spreading homes across attractive four-floor buildings creates a warmer, more livable urban community, making Option A far preferable."
     }
   ],
   "speaking": [
@@ -1150,7 +1152,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your cousin has started working in an office. The job’s long hours in front of a computer give him a headache and make him feel tired. Advise your cousin on how he can avoid headaches and drowsiness when working long hours at a computer."
+      "prompt_text": "Your cousin has started working in an office. The job’s long hours in front of a computer give him a headache and make him feel tired. Advise your cousin on how he can avoid headaches and drowsiness when working long hours at a computer.",
+      "sample_answer": "Hey Ryan, I heard from your mom that those long eight-hour stretches staring at spreadsheets in your new office job have been giving you bad headaches and afternoon drowsiness! That actually happened to me during my first desk job too, and a few simple daily habits cleared it right up. First, practice what optometrists call the 20-20-20 rule: every twenty minutes, look away from your monitor at something at least twenty feet across the room—or out a window—for twenty full seconds so your eye muscles can actually relax. Also raise your screen to eye level and turn on the warm night-light filter slightly to cut harsh fluorescent glare. Second, to beat that heavy mid-afternoon drowsiness, don’t stay glued to your chair for four hours straight; stand up once an hour to stretch your shoulders, and spend fifteen minutes of your lunch break taking a brisk walk outside in the fresh air, which wakes your brain up way better than scrolling on your phone at your desk. Finally, keep a refillable water bottle beside your keyboard—mild dehydration is a huge hidden trigger for office headaches, whereas chugging extra sugary coffee just leads to a 3:00 p.m. crash!"
     },
     {
       "task_number": 2,
@@ -1158,7 +1161,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you met someone for the first time. Maybe you could talk about meeting your spouse, a friend, or a co-worker. Who did you meet, how did you meet him or her, and what did you think about him or her when you first met?"
+      "prompt_text": "Talk about a time when you met someone for the first time. Maybe you could talk about meeting your spouse, a friend, or a co-worker. Who did you meet, how did you meet him or her, and what did you think about him or her when you first met?",
+      "sample_answer": "I still vividly remember the first time I met my close friend and coworker, Mateo, on my very first morning at an engineering firm in Calgary three years ago. I had arrived ten minutes early for new-hire orientation feeling pretty stiff and nervous in a brand-new blazer, and when I walked over to the refreshment table, Mateo and I both reached for the very last blueberry muffin at the exact same second. Instead of making it awkward, he grinned, grabbed a plastic knife, and dramatically split the muffin cleanly down the middle so we could each have half. My immediate impression was that he was unusually warm, quick-witted, and completely down-to-earth. We ended up sitting together all morning, and he’s been my closest friend at work ever since."
     },
     {
       "task_number": 3,
@@ -1167,7 +1171,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This lively illustration shows a crowded outdoor carnival midway lined with four red-and-yellow striped game booths. Starting from the far left booth, a boy shoots a basketball toward a hoop, while next door a man aims a toy rifle at red targets beside a bearded father standing with his daughter clutching a pink unicorn prize. At the third booth, a mother and young boy use little fishing rods over a pool of yellow rubber ducks in front of giant plush prizes, and at the rightmost booth one child climbs a rope ladder while another boy tumbles onto a thick blue safety mat. Along the walkway in front, a boy riding on his dad’s shoulders is accidentally dripping pink ice cream onto his father’s bald head, a man walks by holding two ears of corn, a couple shares skewered snacks, and joyful kids carry cotton candy and a huge stuffed dog."
     },
     {
       "task_number": 4,
@@ -1176,7 +1181,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Based on everything happening along this carnival walkway, a few funny and exciting moments are right around the corner. Down in the bottom-left corner, that poor father carrying his son on his shoulders already looks miserable as melted pink ice cream drips down his forehead, so he is definitely about to lift his son down onto the pavement and hunt for napkins to wipe off his head! Over at the rope-climbing game on the far right, the boy slipping off the ladder will bounce safely onto the soft blue padded mat without getting hurt, while the climber beside him looks poised to reach the top rung and win one of those stuffed cat toys. Meanwhile, at the duck-pond booth, the little boy holding the rod with the attendant’s help will hook a yellow rubber duck and pick out a plush prize."
     },
     {
       "task_number": 5,
@@ -1219,7 +1225,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You and a co-worker have decided to take guitar lessons in the evenings after work, so you are searching for a suitable music school. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker is suggesting another music school. Persuade your co-worker that the music school you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another music school. Persuade your co-worker that the music school you chose is more suitable by comparing the two.",
+      "sample_answer": "When you compare the two guitar schools side by side, choosing Beautiful Music at $25 an hour is honestly a way smarter investment for us than going to the North End Guitar Workshop! Sure, North End is $20 an hour, saving five bucks per lesson isn’t worth the trade-offs. First off, North End’s instructors are completely self-taught, meaning we risk picking up sloppy hand posture and bad technique right from day one, whereas Beautiful Music gives us proper professional instruction. Second, look at the location and convenience after a long workday: Beautiful Music is literally within walking distance of our office, so we can stroll right over at five o’clock without sitting in evening rush-hour traffic or hunting for parking like we’d have to on a ten-minute drive to North End. Plus, Beautiful Music offers lessons seven days a week instead of just Monday to Friday, giving us total scheduling flexibility!"
     },
     {
       "task_number": 6,
@@ -1227,7 +1234,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your birthday is week and you are hosting a dinner. You have invited your friend, who is excited to come to your birthday party. However, your aunt insists that the party should be for family only, to make it more private and comfortable.\nChoose ONE:EITHER\nTalk to your aunt. Explain why your friend is still invited to the party.\nOR\nTalk to your friend. Explain why he is no longer invited to the party."
+      "prompt_text": "Your birthday is week and you are hosting a dinner. You have invited your friend, who is excited to come to your birthday party. However, your aunt insists that the party should be for family only, to make it more private and comfortable.\nChoose ONE:EITHER\nTalk to your aunt. Explain why your friend is still invited to the party.\nOR\nTalk to your friend. Explain why he is no longer invited to the party.",
+      "sample_answer": "Hi Aunt Linda, thanks for calling—I know your heart is in the right place and that you’re suggesting a family-only dinner because you want everyone to relax and catch up comfortably. That said, since I’m the one hosting my birthday dinner this week, my friend David is definitely still invited and coming along. I invited him two weeks ago, and he’s already rearranged his evening schedule and bought a gift; calling him up days before the party to uninvite him just because he isn’t blood family would be really hurtful and unfair. Honestly, David is one of the warmest, most polite people I know—he gets along wonderfully with older relatives, so I promise the dinner will still feel completely relaxed and intimate. Plus, how about we also plan a quiet family-only Sunday brunch at your place later this month so we get both?"
     },
     {
       "task_number": 7,
@@ -1235,7 +1243,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Question: Do you think that everyone should pay taxes towards improving a city’s public transportation system? Explain your reasons."
+      "prompt_text": "Question: Do you think that everyone should pay taxes towards improving a city’s public transportation system? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe that every taxpayer in a city—whether they ride the bus daily or drive their own car—should contribute taxes toward improving public transportation. A reliable, modern transit network of subways, light rail, and frequent buses is fundamental civic infrastructure, much like public hospitals, streetlights, or schools, which citizens fund collectively even if they do not personally use them every single week. In fact, dedicated drivers actually gain some of the most immediate everyday benefits from strong transit investments: every full commuter train or express bus takes dozens of private vehicles off arterial roads during rush hour, directly cutting traffic jams, shortening car commutes, reducing pothole wear on highways, and lowering urban air pollution. Beyond traffic relief, accessible public transit fuels the entire local economy by enabling retail workers, students, seniors, and hospital staff to travel affordably across town to jobs and shops. If transit upgrades were funded solely through rider fares, ticket prices would skyrocket so high that working residents would be priced out or forced back into cars, worsening gridlock for everyone. Sharing the cost fairly across the tax base creates a cleaner, faster, and more prosperous city for all residents."
     },
     {
       "task_number": 8,
@@ -1244,7 +1253,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at a park and you see an interesting sight. Call your friend Liz and describe what you see. Ask her if she would like to meet you at the park.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Liz, are you free right now? I’m taking a walk through Elmwood Park and I’m watching the funniest, most chaotic scene unfold right beside a park bench on the hill! There’s a balloon vendor dressed in a crisp white short-sleeved shirt, a little red bow tie, and a dark cap who just handed a bright red balloon to an excited little boy in a yellow t-shirt. The catch is that the vendor stepped away from his wooden two-wheeled cart—which has a blue helium tank strapped to the back—and the huge cluster of a dozen giant red, blue, green, orange, yellow, and purple helium balloons tied to the top has literally lifted the entire wooden cart right up off the grass into mid-air! Do you want to come meet me at the park and see how he gets it back down?"
     }
   ],
   "mock_number": 28

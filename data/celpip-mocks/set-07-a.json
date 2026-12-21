@@ -1132,7 +1132,8 @@
         "Request that the seller meet you so that you can test drive the car."
       ],
       "email_tone": "formal",
-      "email_recipient": "Used Car Seller"
+      "email_recipient": "Used Car Seller",
+      "sample_answer": "Dear Seller,\n\nI came across the photograph of your silver sedan this morning while browsing local used-car listings on AutoTrader.ca, and from the exterior picture it appears to be in remarkably clean condition.\n\nBecause your posting did not include vehicle specifications, could you please share a few key details? Specifically, I would appreciate knowing the exact model year, current odometer reading in kilometres, whether it has an automatic or manual transmission, and if the car has ever been involved in any collisions. It would also be helpful to know whether winter tires or recent brake and oil maintenance records are included.\n\nAssuming the mechanical condition matches the photo and it can pass a provincial safety inspection without major repairs, I am prepared to offer up to $9,500 by certified bank draft, depending on mileage.\n\nIf the vehicle is still available, could we arrange to meet near your neighbourhood tomorrow evening around 5:30 p.m. or this Saturday morning so I can look it over in person and take it for a short test drive?\n\nBest regards,\nTrevor Walsh"
     },
     {
       "task_number": 2,
@@ -1143,7 +1144,8 @@
       "max_words": 200,
       "prompt_text": "A builder wants to buy a popular park in your city. He wants to build two apartment buildings for seniors on the land. You use the park a lot, and your children like the playground and basketballcourt. The city is asking residents to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the builder should buy the park.\nOption B: I think the park should stay as it is.",
       "option_a": "I think the builder should buy the park.",
-      "option_b": "I think the park should stay as it is."
+      "option_b": "I think the park should stay as it is.",
+      "sample_answer": "In response to the city's survey, I strongly believe our neighbourhood park should remain exactly as it is rather than being sold to a private developer.\n\nTo begin with, this park serves as an irreplaceable recreational hub for hundreds of local families every single week. My own children spend hours on the playground swings and shooting hoops on the basketball court after school, getting healthy outdoor exercise and making friends away from television and tablet screens. Removing those facilities would leave young residents with nowhere safe to play nearby.\n\nFurthermore, mature urban green space cannot simply be recreated once it is paved over with concrete. The park's shade trees, open lawns, and walking paths improve air quality, cool our street in summer, and support everyday mental well-being for residents of all ages—including local seniors who stroll there daily.\n\nOf course, expanding affordable senior housing is an important civic priority. However, the city should encourage builders to redevelop vacant commercial plazas or underused parking lots closer to grocery stores and medical clinics instead of sacrificing a thriving community park.\n\nFor everyone's quality of life, please preserve our park."
     }
   ],
   "speaking": [
@@ -1153,7 +1155,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend is travelling to a different country for the first time. Give her advice on what she should do before, during, and after her trip."
+      "prompt_text": "Your friend is travelling to a different country for the first time. Give her advice on what she should do before, during, and after her trip.",
+      "sample_answer": "Emma, I am so pumped for your very first international trip—travelling abroad for the first time really opens up your world! To keep everything stress-free, break your prep into three stages. First, before you leave, double-check that your passport is valid for at least six months past your return date, grab comprehensive travel medical insurance, and let your bank know your travel dates so their fraud system doesn't freeze your credit card overseas. Also download offline city maps and a translation app onto your phone! Second, during the trip itself, email yourself a photo of your passport ID page and keep emergency cash split between your hotel safe and an inside jacket pocket rather than carrying everything in one wallet. Pace your sightseeing so you don't burn out by day three, drink plenty of water, and chat politely with local café staff—they always give way better restaurant tips than tourist guidebooks. Finally, right after you get home, review your credit-card statement for any odd foreign charges, back up all your photos to the cloud immediately, and jot down your favourite memories in a notebook while every detail is still vivid!"
     },
     {
       "task_number": 2,
@@ -1161,7 +1164,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you accomplished a goal. Maybe you can talk about when you graduated from school, participated in a competition, or got a new job. What did you do, why did you do it, and how did you feel?"
+      "prompt_text": "Talk about a time when you accomplished a goal. Maybe you can talk about when you graduated from school, participated in a competition, or got a new job. What did you do, why did you do it, and how did you feel?",
+      "sample_answer": "One goal I'm still genuinely proud of accomplishing was running my first half-marathon along the Vancouver seawall two autumns ago. I signed up because working long hours at a desk job had left me feeling sluggish and out of breath climbing stairs, and I wanted a concrete milestone that forced me outside every week. For four straight months, I followed a strict training plan, lacing up at six in the morning even on rainy coastal days and gradually building from shaky three-kilometre jogs up to eighteen kilometres. Crossing that finish line with my family cheering near Stanley Park left my legs aching, yet I felt stronger, more disciplined, and more energized than I had in years."
     },
     {
       "task_number": 3,
@@ -1170,7 +1174,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This black-and-white colour-tinted sketch depicts a chaotic multi-vehicle traffic pileup blocking a busy city intersection. Right in the centre, a red pickup truck carrying cardboard boxes has collided head-on with a yellow-cab moving van labelled \"Joe's Moving Co.,\" sending clouds of steam rising from their crumpled hoods and knocking boxes onto the pavement. Just below them, a white car has swerved up onto the corner sidewalk and smashed straight into a red fire hydrant, spraying water everywhere while a bystander bends down to inspect the bumper. Meanwhile, an ambulance with flashing lights rushes in from the top left, a red-and-white city bus sits blocked on the right, two motorcycle police officers direct traffic, and pedestrians watch from the sidewalk."
     },
     {
       "task_number": 4,
@@ -1179,7 +1184,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Given the scale of this intersection crash, emergency response is going to ramp up fast over the next few minutes. First, the ambulance approaching with lights flashing from the upper left will pull right up beside the wrecked pickup and moving truck so paramedics can check both drivers for injuries, while the two motorcycle police officers cone off the intersection and take statements from the man jotting notes on the sidewalk. Soon after, city water maintenance crews will have to rush out and shut off the main valve under that smashed red fire hydrant before the gushing water floods the crosswalk. Finally, heavy tow trucks will haul the damaged vehicles away while stalled bus passengers wait through a major delay."
     },
     {
       "task_number": 5,
@@ -1227,7 +1233,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You work at a toy store. Your boss wants employees to start wearing uniforms. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade your boss that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your boss is suggesting another uniform.Persuade her that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your boss is suggesting another uniform.Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Ms. Larson, I understand why the Castle Guard Uniform caught your eye as a fun toy-store theme, but wearing an eight-piece costume complete with a metal helmet and stiff English leather boots through an eight-hour retail shift would be sweltering and exhausting—especially when staff are kneeling to stock bottom shelves or helping energetic kids! Ordering eight-piece imported outfits for every employee would also get really expensive. By comparison, the Polo Shirt and Pants uniform has just two practical pieces—a crisp light-blue top and black pants—giving everyone a neat, professional, and tailored look that stays comfortable all day and washes easily at home."
     },
     {
       "task_number": 6,
@@ -1235,7 +1242,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You recently borrowed your neighbour’s barbecue and she needs it back today. You cannot access the barbecue on your balcony because you have lost the key to the balcony door. The only way to get it is to go through the backyard and up the fire escape stairs, but your landlord has a strict rule against doing so.\nChoose ONE:EITHER\nTalk to your landlord. Tell him why you have to break the rule.\nOR\nTalk to your neighbour. Tell her why you can’t return her barbecue today."
+      "prompt_text": "You recently borrowed your neighbour’s barbecue and she needs it back today. You cannot access the barbecue on your balcony because you have lost the key to the balcony door. The only way to get it is to go through the backyard and up the fire escape stairs, but your landlord has a strict rule against doing so.\nChoose ONE:EITHER\nTalk to your landlord. Tell him why you have to break the rule.\nOR\nTalk to your neighbour. Tell her why you can’t return her barbecue today.",
+      "sample_answer": "Mrs. Kowalski, I am so embarrassed to tell you this, especially since I know you're planning to grill for your family tonight, but I actually can't get your barbecue off my balcony today. Somehow I misplaced the small key to my sliding balcony lock while tidying up yesterday, and the only other way up there would be climbing the outside fire-escape stairs from the backyard—which our landlord Mr. Russo strictly prohibits under threat of lease eviction. My locksmith is booked for eight tomorrow morning to rekey the door so I'll wheel it back spotless by nine, and tonight please let me lend you my electric indoor grill or cover takeout dinner for your family to make up for the hassle!"
     },
     {
       "task_number": 7,
@@ -1243,7 +1251,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: What kind of problems might occur when grandparents, parents, and children all live together? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: What kind of problems might occur when grandparents, parents, and children all live together? Explain your reasons.",
+      "sample_answer": "When grandparents, parents, and children all share one roof in a multi-generational household, the arrangement can be deeply rewarding, yet several predictable points of friction often arise if families aren't careful. First and foremost, conflicting parenting styles frequently spark tension between the two adult generations. Grandparents who grew up in a very different era may undermine house rules—either by slipping kids extra sweets and extending bedtimes or, conversely, expecting old-fashioned strictness—leaving parents feeling frustrated when trying to maintain consistent boundaries around homework and screen time. Second, limited privacy and competing daily routines can wear everyone down over time. Teenagers playing loud music late at night, working parents rushing through busy morning kitchens, and retired grandparents wanting peace and quiet during afternoon naps easily collide when common living spaces are tight. Finally, unspoken financial and caregiving expectations sometimes place heavy emotional pressure on the middle generation—often called the \"sandwich generation\"—who end up balancing career demands alongside caring for both young children and aging parents' health needs. Ultimately, three-generation homes only run smoothly when everyone establishes clear household roles, mutual respect, and dedicated private space from day one."
     },
     {
       "task_number": 8,
@@ -1252,7 +1261,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You work at the Lost and Found desk. A passenger called in asking about a lost blue sweater. You have three similar blue sweaters. Describe the differences in detail and help the passenger identify which one is his.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hello, thanks for calling the Central Station Lost and Found desk! We actually had three different blue women's and unisex cardigans turned in today, so let me describe each one carefully to figure out which is yours. The first one on the left is a long, light sky-blue open-front sweater with no buttons, pointed draped front corners, floral lace detailing across the shoulders, and small diamond cutouts down the edges. The middle sweater is dark navy blue with buttons straight down the front, rows of tiny black squares all over, and light-blue scalloped collar trim. The third one is medium teal blue with a scoop neck and three large light-blue diamond patches down the buttoned front—does one of those sound like yours?"
     }
   ],
   "mock_number": 13

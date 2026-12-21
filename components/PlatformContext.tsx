@@ -175,14 +175,18 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       document.body.setAttribute("data-exam", currentExamSlug);
       document.documentElement.setAttribute("data-mode", resolvedMode);
       document.body.setAttribute("data-mode", resolvedMode);
-      // Only toggle dark class after localStorage has been read to prevent light->dark flash
+      // Lock light theme strictly in Official Exam Simulator & Full Mock modes
+      const isSimulatorLockedLight = resolvedMode === "simulator";
+      const effectiveDark = isSimulatorLockedLight ? false : isDarkMode;
       if (mounted) {
-        if (isDarkMode) {
+        if (effectiveDark) {
           document.documentElement.classList.add("dark");
           document.body.classList.add("dark");
+          document.documentElement.style.colorScheme = "dark";
         } else {
           document.documentElement.classList.remove("dark");
           document.body.classList.remove("dark");
+          document.documentElement.style.colorScheme = "light";
         }
       }
     }

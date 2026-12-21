@@ -1132,7 +1132,8 @@
         "how you would like to change the amount of money you pay each month"
       ],
       "email_tone": "formal",
-      "email_recipient": "Bank"
+      "email_recipient": "Bank",
+      "sample_answer": "Dear Loan Services Department,\n\nI am writing regarding my personal loan account (#PL-70492) to update you on a recent change in my employment income and request a temporary adjustment to my monthly repayment schedule. Last October, I borrowed $18,000 from your branch to cover urgent basement flood repairs and replace a failed furnace, and I have made every scheduled payment of $550 on the first of each month on time.\n\nUnfortunately, two weeks ago, my employer underwent a company-wide restructuring and reduced all administrative staff from forty hours per week to twenty-eight hours. As a result, my monthly take-home income has dropped by approximately twenty-five percent, making the current $550 installment difficult to sustain alongside my mortgage and utility bills.\n\nBecause I am committed to maintaining my strong repayment record without missing any payments, I would like to request extending my loan term and lowering my monthly payment to $350, effective next month. As soon as my full-time hours are restored, I intend to return to the original schedule.\n\nPlease let me know what income documentation is needed to process this modification.\n\nSincerely,\nMarcus Jennings"
     },
     {
       "task_number": 2,
@@ -1143,7 +1144,8 @@
       "max_words": 200,
       "prompt_text": "Scent-Free Workplace Survey Your manager is surveying your opinion about a scent-free workplace where perfumes and strong smells are not allowed. Many other workplaces in the city already have this policy. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: The workplace should have a scent-free policy.\nOption B: The workplace should allow people to wear scents.",
       "option_a": "The workplace should have a scent-free policy.",
-      "option_b": "The workplace should allow people to wear scents."
+      "option_b": "The workplace should allow people to wear scents.",
+      "sample_answer": "I strongly support Option A: implementing a scent-free policy across our workplace. Adopting a fragrance-free standard, as many offices and public buildings in our city already have, is a simple measure that protects employee health and productivity.\n\nFirst, strong perfumes, colognes, and scented lotions pose genuine medical difficulties for many people. In an enclosed office with shared ventilation, lingering artificial fragrances cannot be escaped, frequently triggering severe migraines, dizziness, asthma flare-ups, and allergic reactions among sensitive staff members and visiting clients. Nobody should have to endure physical discomfort or take sick leave simply because a colleague sitting nearby wore heavy cologne.\n\nSecond, a scent-free environment improves daily concentration. Even for employees without clinical allergies, competing floral or musky smells in small meeting rooms can be distracting during long collaborative sessions.\n\nAdmittedly, some individuals enjoy wearing signature fragrances as a form of personal style and confidence. However, employees remain completely free to wear their favourite scents outside office hours on evenings and weekends.\n\nUltimately, prioritizing clean, neutral air ensures an inclusive and comfortable workplace for everyone, making Option A the right choice."
     }
   ],
   "speaking": [
@@ -1153,7 +1155,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend is not sure what to get his mother for her birthday. Give him some advice about what kind of gift he should get her."
+      "prompt_text": "Your friend is not sure what to get his mother for her birthday. Give him some advice about what kind of gift he should get her.",
+      "sample_answer": "If you're stuck on what to get your mom for her birthday, don't stress—moms are usually way happier with something thoughtful and personal than something flashy! My best piece of advice is to think about giving her a memorable shared experience rather than another random item that collects dust on a shelf. For instance, you could book the two of you for afternoon high tea at a nice hotel, grab tickets to a live theatre show or concert she'd enjoy, or even plan a cozy afternoon outing to a botanical garden followed by dinner at her favourite restaurant. Most mothers treasure undivided quality time with their adult kids more than anything else. If you'd rather wrap a physical present for her to open, look for a \"everyday luxury\" upgrade—something she uses all the time right now in an ordinary version, but would never splurge on for herself. That could be a super soft cashmere scarf, a relaxing spa massage voucher, a high-end electric kettle if she loves tea, or a digital photo frame pre-loaded with family snapshots. Whatever you pick, pair it with a heartfelt handwritten card telling her how much you appreciate her!"
     },
     {
       "task_number": 2,
@@ -1161,7 +1164,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you created something you liked. Maybe it was a beautiful piece of artwork a delicious meal, or a craft project. What did you create, why did you create it, and what was it like to create it?"
+      "prompt_text": "Talk about a time when you created something you liked. Maybe it was a beautiful piece of artwork a delicious meal, or a craft project. What did you create, why did you create it, and what was it like to create it?",
+      "sample_answer": "Last spring, I built a custom cedar herb-and-vegetable planter box from scratch on my apartment patio as a housewarming gift for my older sister. She had just moved into a townhouse with a sunny back deck and mentioned wishing she could grow fresh basil and cherry tomatoes without kneeling on hard concrete, so I decided to surprise her. Over two sunny Saturdays, I measured and sawed untreated Canadian red cedar boards, sanded every edge smooth so there wouldn't be splinters, assembled raised legs at waist height, and lined the interior with breathable landscape fabric. Working with my hands and smelling the fresh cedar shavings felt wonderfully meditative after staring at spreadsheets all week. When I delivered it already planted with rosemary, thyme, and tomato seedlings, my sister was thrilled, and watching it flourish all summer made me genuinely proud."
     },
     {
       "task_number": 3,
@@ -1170,7 +1174,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture captures a warm multi-generational family gathering indoors for a big holiday turkey dinner. Stretching forward from the centre is a long white-tablecloth dining table loaded with a golden roasted turkey on an oval platter, a green salad bowl, gravy, and a baking tray of fresh rolls. Seated on the left side of the table, an older woman in a purple cardigan holds up a glass of white wine while chatting with a dark-haired woman holding a wine bottle, and behind them a little white kitten plays with an orange ball of yarn on the floor. Across the table on the right, a man in a bright blue shirt pulls dishes from an open drawer while two boys help carry cutlery and a stack of white plates. Near the large back window, two men clink red wine glasses while a woman holds a baby beside an older woman in a green polka-dot apron."
     },
     {
       "task_number": 4,
@@ -1179,7 +1184,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "In just a few moments, all the final dinner preparations in this room are going to come together so the whole family can sit down to eat. The man in the blue sweater and the two helpful boys on the right will finish placing the stack of white plates and silverware around the long table, while the older woman in the green polka-dot apron brings the bowls from the back round table forward. At the same time, the woman holding the red wine bottle on the left will pour drinks for the adults, though she'll probably have to step carefully because that frisky white kitten batting the orange yarn behind her looks ready to dart right around her ankles! Once everyone takes a seat, someone will carve the roast turkey and pass around the salad and warm rolls."
     },
     {
       "task_number": 5,
@@ -1228,7 +1234,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your friends want to do something fun together on the weekend, and they asked you to choose an activity. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Another friend is suggesting a different activity. Persuade her that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Another friend is suggesting a different activity. Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Honestly, I saw our friend's suggestion to go ice swimming this weekend, and while fifteen dollars includes all-day pool access and a free towel afterward, jumping into freezing icy water sounds way too extreme for a fun group hangout! Half our friends hate cold water, and nobody can socialize comfortably when everyone is shivering and rushing straight for the locker room after two minutes. That's why choosing bowling is a way better weekend plan for everyone. First of all, shoe rental at the bowling alley is only five dollars—a third of the price of ice swimming—and we stay warm and comfortable indoors regardless of the weather. Second, bowling lets us team up for friendly competition or just laugh and play casually together, and since there's a full restaurant menu right on site, we can order proper food and hang out for hours."
     },
     {
       "task_number": 6,
@@ -1236,7 +1243,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You have become friends with one of your co-workers, Tina. You and two other co-workers, David and Anya, recently overheard your boss saying that Tina will be fired if she does not start working harder. Anya says that you should tell Tina what you heard, but David says that you should not tell Tina what you heard.\nChoose ONE:EITHER\nTalk to Anya. Explain why you will not tell Tina what you heard.\nOR\nTalk to David. Explain why you will tell Tina what you heard."
+      "prompt_text": "You have become friends with one of your co-workers, Tina. You and two other co-workers, David and Anya, recently overheard your boss saying that Tina will be fired if she does not start working harder. Anya says that you should tell Tina what you heard, but David says that you should not tell Tina what you heard.\nChoose ONE:EITHER\nTalk to Anya. Explain why you will not tell Tina what you heard.\nOR\nTalk to David. Explain why you will tell Tina what you heard.",
+      "sample_answer": "Anya, I thought a lot about what we overheard in the hallway earlier, and I really think David is right—we shouldn't tell Tina what our boss said. I care about Tina as a friend too, so I understand why your instinct is to warn her, especially when her job could be on the line. However, repeating a private management conversation we weren't supposed to hear is a serious breach of workplace confidentiality. If Tina panics and confronts our boss—or accidentally mentions that we tipped her off—it could make her situation ten times worse and destroy our boss's trust in the three of us as well. Instead of passing along office gossip, let's support Tina professionally: I can check in with her over lunch today, ask how her workload is going, and offer to share a couple of time-saving tips on our current project so she naturally steps up her performance."
     },
     {
       "task_number": 7,
@@ -1244,7 +1252,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think city governments should provide free wireless internet access to any citizen who needs it? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think city governments should provide free wireless internet access to any citizen who needs it? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe city governments should provide free basic wireless internet access to any resident who needs it. Today, reliable internet connectivity is no longer an optional entertainment perk—it has become essential public infrastructure, much like libraries, streetlights, and clean water. Almost every vital daily task now requires getting online, whether someone is applying for jobs, booking a medical appointment, accessing municipal services, paying utility bills, or completing high school and college assignments. When low-income households, newcomers, or seniors on fixed pensions cannot afford eighty-dollar monthly home internet packages, they end up locked out of educational and economic opportunities, widening inequality across the city. Critics often worry about the cost to taxpayers, yet cities do not need to fund ultra-fast streaming speeds for luxury households; instead, municipalities can partner with telecom providers to offer free basic-speed Wi-Fi across social housing buildings, community centres, transit hubs, and low-income neighbourhoods. Helping unemployed residents apply for work and enabling students to finish homework from home generates long-term economic returns that easily justify the municipal investment."
     },
     {
       "task_number": 8,
@@ -1253,7 +1262,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You visit a landfill on a field trip with your school. Your friend Sam couldn’t make it. Call her, describe what you see, and ask her if she would like you to take notes for her.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Sam! We just arrived at the city landfill for our environmental science field trip—sorry you couldn't make it today! Honestly, seeing the sheer scale of waste in person under this bright blue sky is wild. Seagulls are circling everywhere overhead, and right in front of us a giant yellow excavator is scooping through a mountain of garbage—there's even a little purple teddy bear sitting right inside its metal bucket! Looking across the trash piles, you can spot everything people throw out instead of recycling: a cracked flat-screen monitor, boxy old computers, a tilted grey filing cabinet, an upside-down red bicycle, and even a dented pink car buried halfway up the heap. Right near our feet, a mother raccoon and two little baby raccoons are sniffing around an apple core and banana peel. Would you like me to take detailed notes and photos for your report?"
     }
   ],
   "mock_number": 17

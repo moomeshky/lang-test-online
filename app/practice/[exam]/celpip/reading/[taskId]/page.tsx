@@ -135,6 +135,7 @@ function CelpipReadingContent() {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [timeLeft, setTimeLeft] = useState<number>(taskMeta.defaultSeconds);
     const [isTimerPaused, setIsTimerPaused] = useState(false);
+    const [mobileReadingTab, setMobileReadingTab] = useState<"passage" | "questions">("passage");
     const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
 
     const resetQuestionState = (q?: ExamQuestion) => {
@@ -142,6 +143,7 @@ function CelpipReadingContent() {
         setRevealedItems({});
         setIsSubmitted(false);
         setIsTimerPaused(false);
+        setMobileReadingTab("passage");
         setTimeLeft(q?.duration_seconds || taskMeta.defaultSeconds);
     };
 
@@ -424,12 +426,38 @@ function CelpipReadingContent() {
                     </button>
                 }
             >
+                {/* Mobile Sticky Switcher: Passage vs Questions (md:hidden) */}
+                <div dir="ltr" className="md:hidden sticky top-0 z-20 grid grid-cols-2 bg-[#e8edf2] border-b border-[#c6cbd1] font-en text-xs font-bold">
+                    <button
+                        type="button"
+                        onClick={() => setMobileReadingTab("passage")}
+                        className={`py-2.5 px-3 text-center transition cursor-pointer ${
+                            mobileReadingTab === "passage"
+                                ? "bg-white text-[#004f4d] border-b-2 border-[#0d5692]"
+                                : "text-[#53565a] hover:bg-white/50"
+                        }`}
+                    >
+                        📄 Reading Passage
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setMobileReadingTab("questions")}
+                        className={`py-2.5 px-3 text-center transition cursor-pointer ${
+                            mobileReadingTab === "questions"
+                                ? "bg-[#eef5f8] text-[#0d5692] border-b-2 border-[#0d5692]"
+                                : "text-[#53565a] hover:bg-white/50"
+                        }`}
+                    >
+                        ❓ Questions ({answeredCount}/{mcqItems.length})
+                    </button>
+                </div>
+
                 <div
                     dir="ltr"
-                    className="grid grid-cols-1 md:grid-cols-2 min-h-[620px] md:h-[650px]"
+                    className="grid grid-cols-1 md:grid-cols-2 min-h-[560px] md:h-[650px]"
                 >
                     {/* Left Column: Passage & Informational Diagram Table */}
-                    <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#f7f7f7] border-b md:border-b-0 md:border-r border-[#d9dee3]">
+                    <div className={`${mobileReadingTab === "passage" ? "flex" : "hidden"} md:flex p-5 flex-col justify-between overflow-y-auto bg-[#f7f7f7] border-b md:border-b-0 md:border-r border-[#d9dee3]`}>
                         <div className="space-y-4">
                             <div className="flex items-center justify-between border-b border-[#e0e4e8] pb-2.5" dir="ltr">
                                 <ParagonInstructionHeader>
@@ -536,7 +564,7 @@ function CelpipReadingContent() {
                 </div>
 
                 {/* Right Column: Multi-Question List & Options */}
-                <div className="p-5 flex flex-col justify-between overflow-y-auto bg-[#eef5f8]">
+                <div className={`${mobileReadingTab === "questions" ? "flex" : "hidden"} md:flex p-5 flex-col justify-between overflow-y-auto bg-[#eef5f8]`}>
                     <div className="space-y-4">
                         <ParagonInstructionHeader className="border-b border-[#d5e0e8] pb-2.5">
                             {taskNum === "3"

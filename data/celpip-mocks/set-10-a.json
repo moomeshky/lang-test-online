@@ -1131,7 +1131,8 @@
         "ask for a reference"
       ],
       "email_tone": "formal",
-      "email_recipient": "University Teacher"
+      "email_recipient": "University Teacher",
+      "sample_answer": "Dear Professor Henderson,\n\nI hope you are having a wonderful semester. My name is Nadia Kowalczyk, and I graduated this past May after completing both your fourth-year Marketing Analytics seminar and your Consumer Behaviour course last autumn, where I presented my capstone research on Canadian grocery loyalty programs.\n\nI am writing to share some exciting news. Yesterday, I had my final-round interview for a Junior Marketing Analyst position at MapleLeaf Retail Group here in Toronto. The hiring panel responded enthusiastically to the data-visualization portfolio I developed in your class and let me know that they would like to extend an offer, subject to receiving an academic letter of reference confirming my analytical and communication strengths.\n\nBecause you supervised my research closely and know my work ethic well, I would be deeply grateful if you would be willing to write a brief reference letter on my behalf before next Friday. If your schedule allows, I would be happy to email over the job posting, my updated resume, and a summary of my coursework right away.\n\nThank you very much for your mentorship and support.\n\nSincerely,\nNadia Kowalczyk"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "Apartment Swimming Pool Survey Your apartment manager is surveying your opinion about the swimming pool in your building. Currently, your building has a swimming pool, but it is really old and needs to be renovated. Some tenants prefer to have a small gym instead of a pool. The apartment manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like to keep the swimming pool.\nOption B: I would like to have a gym.",
       "option_a": "I would like to keep the swimming pool.",
-      "option_b": "I would like to have a gym."
+      "option_b": "I would like to have a gym.",
+      "sample_answer": "In response to the building amenities survey, I strongly prefer Option B: converting the space into a small fitness gym instead of renovating the old swimming pool. While a pool can be pleasant occasionally, a modern gym offers far greater daily value for tenants.\n\nFirst, an indoor gym serves a much wider range of residents on an everyday basis. Busy professionals, students, and seniors alike can easily fit in a thirty-minute workout on a treadmill, stationary bike, or set of free weights before work or after dinner without having to change into swimwear and dry off afterward.\n\nSecond, replacing the aging pool is much more financially sensible for the building over the long term. Old indoor pools require costly structural waterproofing, continuous heating, heavy chemical maintenance, and frequent pump repairs—expenses that inevitably drive up monthly rent or condo fees. Quality gym machines, by contrast, are durable, energy-efficient, and inexpensive to maintain.\n\nAdmittedly, a handful of tenants enjoy swimming laps for low-impact exercise. However, our municipal recreation centre just four blocks away already offers an affordable public lap pool.\n\nOverall, building a clean, well-equipped apartment gym is the smartest upgrade for our community."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "One of your friends will soon be taking her first university exam. Give her advice about what to do before, during, and after the exam."
+      "prompt_text": "One of your friends will soon be taking her first university exam. Give her advice about what to do before, during, and after the exam.",
+      "sample_answer": "Taking your very first university exam definitely feels intimidating, so it's completely normal to have butterflies, and having a clear game plan before, during, and after the test will help you crush it! Before the exam, stop trying to cram brand-new chapters late the night before—instead, review active practice questions and lecture summaries, pack your student ID card, extra pens, and a water bottle in your backpack, and prioritize getting a solid eight hours of sleep so your memory is sharp. On exam morning, eat a balanced breakfast with protein and arrive outside the hall fifteen minutes early, avoiding panicky classmates who are quizzing each other at the door. During the exam, take two minutes right at the start to skim the whole paper and budget your time according to how many marks each section is worth. Answer the questions you know cold first to build confidence, jot down a quick three-point outline before writing essay answers, and never get stuck for twenty minutes on one tricky multiple-choice item. Finally, right after the exam, resist dissecting every single answer in the hallway—what's done is done, so go treat yourself to a nice lunch and recharge!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you visited a popular tourist attraction, either in your country or in a different country. Maybe you can talk about a famous monument, a beautiful park, or a museum. Where did you go, what did you do there, and what made the experience memorable?"
+      "prompt_text": "Talk about a time when you visited a popular tourist attraction, either in your country or in a different country. Maybe you can talk about a famous monument, a beautiful park, or a museum. Where did you go, what did you do there, and what made the experience memorable?",
+      "sample_answer": "Two summers ago, my sister and I took a road trip through the Canadian Rockies and visited Lake Louise in Banff National Park, which completely lived up to its worldwide reputation. Knowing how packed the parking lot gets by midday, we caught an early morning shuttle bus and arrived just as the morning mist was lifting off the water. Seeing that vivid turquoise glacier-fed lake framed by snow-capped peaks and Victoria Glacier honestly looked like stepping inside a postcard. We rented a bright red canoe for an hour to paddle across the calm water, and afterward we hiked the winding forest trail up to the historic Lake Agnes Tea House, where we warmed up with fresh loose-leaf tea and warm berry scones overlooking a mountain waterfall. The crisp pine air and jaw-dropping alpine views made it one of the most unforgettable days of my life."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This busy classroom scene is filled with young students and teachers engaged in different activities under a blue wall decorated with three large dinosaur cutouts and hanging paper planets. Down in the bottom left corner, two boys sit at a long green table eating snacks, while behind them a teacher in a purple sweater watches a girl in orange overalls standing on a pink bench to hang artwork along the window. Nearby, two kids read a book together on a bright pink couch, and in the middle of the yellow floor, a girl and boy build block towers at a low round white table near a toy drum. By the open back door, a child in purple pulls on a long black cord near a colourful bookcase, while on the right a girl paints at an easel and a male teacher pots purple flowers with two boys."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking closely at the back of this classroom, the first thing that will probably happen involves the child in the purple sweater tugging that long black cord across the floor near the open doorway—either one of the adults will glance over and quickly rush to take the cord away safely, or the boy sitting by the bookcase could stand up and trip right over it. At the centre round table, the kids stacking colourful wooden blocks higher and higher are about to accidentally knock their wobbly tower over with a loud clatter across the table. Meanwhile, down in the bottom right corner, the male teacher kneeling beside the bag of potting soil will finish helping the two boys scoop dirt around their purple flowers, and then take them to wash their muddy hands while the boys at the green table finish their snacks."
     },
     {
       "task_number": 5,
@@ -1227,7 +1233,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You work at a community development office, and you are in charge of choosing playground equipment for a new park. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your co-worker is suggesting another piece of equipment. Persuade your co-worker that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your co-worker is suggesting another piece of equipment. Persuade your co-worker that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "I see why you mentioned the Classic Swing Set—it's comparatively inexpensive and easy to maintain—but honestly, putting a swing set that only sits up to two people at a time into a brand-new neighbourhood park is going to leave dozens of local families waiting in long, frustrating lineups every sunny afternoon! Since our community development office wants this park to become a lively hub for neighbourhood families, the All-in-One Playground Set I chose is vastly more suitable. Instead of entertaining just two kids at once, it accommodates up to twenty children at a time, which gives us ten times the capacity! On top of that, its sturdy fixed design features three different slides and climbers tailored specifically for school-aged kids from ages five to twelve, offering way more active variety and exercise value for our community budget."
     },
     {
       "task_number": 6,
@@ -1235,7 +1242,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your boss hired a new employee, Alistair, and asked you and your co-workers, Eun-Jung and Chuni, to train him. After one month, Alistair keeps making mistakes and is not listening to your feedback. Eun-Jung thinks that you should explain to your boss why Alistair should be fired. Chuni thinks that you should try talking to Alistair again and tell him why he needs to do better.\nChoose ONE:EITHER\nTalk to Eun-Jung. Explain why you should talk to Alistair one more time.\nOR\nTalk to Chuni. Explain why Alistair needs to be fired."
+      "prompt_text": "Your boss hired a new employee, Alistair, and asked you and your co-workers, Eun-Jung and Chuni, to train him. After one month, Alistair keeps making mistakes and is not listening to your feedback. Eun-Jung thinks that you should explain to your boss why Alistair should be fired. Chuni thinks that you should try talking to Alistair again and tell him why he needs to do better.\nChoose ONE:EITHER\nTalk to Eun-Jung. Explain why you should talk to Alistair one more time.\nOR\nTalk to Chuni. Explain why Alistair needs to be fired.",
+      "sample_answer": "Hey Eun-Jung, I completely share your frustration with Alistair—spending an entire month training someone only to watch him repeat the same avoidable mistakes and brush off our feedback is exhausting for all three of us. That said, I agree with Chuni that we should sit Alistair down for one final, unmistakably direct conversation before asking our boss to fire him. Sometimes new hires don't realize that casual daily corrections actually mean their job is in jeopardy. If we go straight to management right now without giving him one clear wake-up call, firing him means we'll be short-staffed for weeks and stuck training another replacement from scratch anyway. Let's meet with Alistair together this afternoon, document three specific improvements we expect over the next five days, and make it crystal clear that if he still doesn't listen, we'll have to escalate to our boss."
     },
     {
       "task_number": 7,
@@ -1243,7 +1251,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think all high school students should be required to participate in physical education classes? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think all high school students should be required to participate in physical education classes? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe all high school students should be required to participate in physical education classes right through to graduation. First of all, modern teenagers spend an overwhelming portion of their day sitting motionless—between six hours at classroom desks, homework on laptops, and scrolling on smartphones at night, sedentary habits have become a serious youth health concern. Building mandatory physical activity directly into the school timetable guarantees that every teenager gets their heart rate up, releases pent-up academic stress, and improves blood flow to the brain, which research consistently links to sharper focus and better exam performance in academic subjects. Second, high school is a critical window for establishing lifelong wellness habits before adulthood. Of course, traditional gym classes sometimes turn non-athletic students off when teachers focus exclusively on aggressive team sports like dodgeball or basketball. The solution, however, isn't making physical education optional—it's modernizing the curriculum so students can choose inclusive lifelong activities like swimming, yoga, badminton, dance, or weight-room fundamentals. When schools offer welcoming movement options for every fitness level, requiring PE sets teenagers up for healthier, happier adult lives."
     },
     {
       "task_number": 8,
@@ -1252,7 +1261,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are at a shopping mall and see a matching set of shoes, socks, and a bag on display. Your friend, Helen, has been looking for a new pair of shoes recently. Call Helen and describe in detail what the set looks like, and ask if she would be interested in buying the set.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/10/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi Helen! I'm browsing at the shopping mall right now and just spotted the most unique matching three-piece accessory set on display—and since you've been hunting for fun new casual shoes, I immediately thought of you! It's an ocean-and-sky themed set with slip-on canvas sneakers, crew socks, and a rounded crossbody bag. The slip-on shoes have crisp white rubber soles, sandy-brown toes that look like a beach, blue ocean waves across the middle with a tiny red-and-white sailboat and yellow sun, and light-blue sky with fluffy white clouds on top! The matching shoulder bag has a cloudy sky flap on top, while the deep-blue lower body shows an underwater sunken wooden ship surrounded by swimming grey fish. Even the blue socks have cute little grey sharks, bubbles, and an anchor! Would you be interested in coming to check this set out?"
     }
   ],
   "mock_number": 19

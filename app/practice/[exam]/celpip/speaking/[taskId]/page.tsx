@@ -334,6 +334,7 @@ function CelpipSpeakingContent() {
     const [prepSeconds, setPrepSeconds] = useState(isTask5 ? 60 : 30);
     const [recordSeconds, setRecordSeconds] = useState(60);
     const [isTimerPaused, setIsTimerPaused] = useState(false);
+    const [isImageReady, setIsImageReady] = useState(true);
     const [selectedCompareIdx, setSelectedCompareIdx] = useState<number>(0);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
@@ -603,9 +604,34 @@ function CelpipSpeakingContent() {
         }
     };
 
+    // Gate image-based Speaking countdown until visual loads (with 2.5s safety fallback) & preload next question image
+    useEffect(() => {
+        if (view !== "runner") return;
+        const activeQ = questions[currentIndex];
+        const nextQ = questions[currentIndex + 1];
+        if (typeof window !== "undefined" && nextQ) {
+            const nextImg = extractImageUrl(nextQ) || nextQ.content?.compare_options?.[0]?.image_url;
+            if (nextImg) {
+                try {
+                    const pre = new window.Image();
+                    pre.src = nextImg;
+                } catch {}
+            }
+        }
+        const activeImg = extractImageUrl(activeQ) || activeQ?.content?.compare_options?.[0]?.image_url;
+        if (!activeImg) {
+            setIsImageReady(true);
+            return;
+        }
+        setIsImageReady(false);
+        const fallback = setTimeout(() => setIsImageReady(true), 2500);
+        return () => clearTimeout(fallback);
+    }, [view, currentIndex, questions]);
+
     useEffect(() => {
         if (view !== "runner") return;
         if (!isSimulation && isTimerPaused) return;
+        if ((phase === "select" || phase === "prep") && !isImageReady) return;
         let timer: NodeJS.Timeout;
         if (phase === "select" && selectSeconds > 0) {
             timer = setInterval(() => setSelectSeconds((s) => s - 1), 1000);
@@ -623,7 +649,7 @@ function CelpipSpeakingContent() {
             if (currentQ?.id) markQuestionAsSolved(currentQ.id);
         }
         return () => clearInterval(timer);
-    }, [view, phase, selectSeconds, prepSeconds, recordSeconds, currentQ?.id, isSimulation, isTimerPaused]);
+    }, [view, phase, selectSeconds, prepSeconds, recordSeconds, currentQ?.id, isSimulation, isTimerPaused, isImageReady]);
 
     // If Catalog View: Render Question Catalog
     if (view === "catalog") {
@@ -858,6 +884,8 @@ function CelpipSpeakingContent() {
                                                             <img
                                                                 src={opt.image_url}
                                                                 alt={opt.name}
+                                                                onLoad={() => setIsImageReady(true)}
+                                                                onError={() => setIsImageReady(true)}
                                                                 onClick={(e) => {
                                                                     e.stopPropagation();
                                                                     setZoomImageUrl(opt.image_url!);
@@ -1010,6 +1038,8 @@ function CelpipSpeakingContent() {
                                         <img
                                             src={imageUrl}
                                             alt={currentQ?.title || "Speaking Scene Illustration"}
+                                            onLoad={() => setIsImageReady(true)}
+                                            onError={() => setIsImageReady(true)}
                                             onClick={() => setZoomImageUrl(imageUrl)}
                                             className="max-h-[400px] w-auto max-w-full object-contain mx-auto cursor-zoom-in"
                                             loading="eager"

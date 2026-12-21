@@ -1154,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend is going to university year. She is not sure whether to study in another city or live at home and go to the local university. Give her advice about which choice she should make."
+      "prompt_text": "Your friend is going to university year. She is not sure whether to study in another city or live at home and go to the local university. Give her advice about which choice she should make.",
+      "sample_answer": "Hey Chloe, deciding whether to move away for first-year university or stay home and attend the local campus is huge, and honestly, unless moving out wouldn't put you into heavy student debt, I'd seriously advise living at home for at least your first year or two. Look at the numbers right now: residence fees, meal plans, and off-campus rent in most Canadian university towns easily add fifteen to twenty thousand dollars a year on top of tuition and textbooks. Staying local lets you graduate with massive financial freedom—or save that money for a master's degree, a semester exchange abroad, or your first apartment once you start working. People sometimes worry that living with parents means missing out on the classic campus social experience, and that's a fair concern, so you just have to be intentional about getting involved. Treat campus like a nine-to-five job: join two student clubs during orientation week, study in campus libraries with classmates instead of rushing straight home after lectures, and ask your parents upfront for adult boundaries around schedules. You'll get great academics and real friendships without crushing debt."
     },
     {
       "task_number": 2,
@@ -1162,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you made a difficult decision. Maybe you can talk about when you chose your career, moved to a new place, or chose a college or university. What was the decision, how did you make it, and how did you feel?"
+      "prompt_text": "Talk about a time when you made a difficult decision. Maybe you can talk about when you chose your career, moved to a new place, or chose a college or university. What was the decision, how did you make it, and how did you feel?",
+      "sample_answer": "One of the toughest decisions I ever had to make happened three years ago when I had to choose between keeping a comfortable, steady accounting job in my hometown of Winnipeg or accepting a slightly riskier analyst role at a growing tech firm in Vancouver. Leaving meant moving two thousand kilometres away from lifelong friends and family into a much more expensive housing market. To clear my head, I wrote out a five-year career comparison, spoke candidly with two industry mentors, and asked myself which choice I'd regret turning down at forty. Ultimately, I took the leap and packed up for Vancouver. For the first month I felt anxious and homesick, yet once I settled in and grew professionally, I felt proud and relieved that I hadn't let fear hold me back."
     },
     {
       "task_number": 3,
@@ -1171,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This illustration captures the final whistle of an outdoor youth soccer match, with a stark contrast between the winning and losing sides. Up in the back left corner, the scoreboard reads zero-zero on the clock with Home winning six to Visitors' four, while fans cheer from wooden bleachers. Right in the left foreground, three Home players wearing light-blue jerseys and yellow shorts—numbers one, seven, and three, with the soccer ball resting on the grass beside number three's cleats—are grinning wildly and throwing their arms up in celebration. Over on the right half of the pitch, three Visitors players in coral-pink kits look completely deflated: number three has dropped to his knees scowling at the turf, while numbers fifteen and six stand shoulder to shoulder looking exhausted and disappointed, with their lonely goalkeeper standing far back inside the net."
     },
     {
       "task_number": 4,
@@ -1180,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Now that the game clock has hit zero and the initial burst of celebration is wrapping up, good sportsmanship routines will probably kick in across the field within the next minute. The coaches—or team captains—will call both squads toward the centre line to line up and shake hands, meaning pink number fifteen or six will likely reach down first to help their frustrated teammate, number three, back onto his feet and pat him on the shoulder. Even though the Visitors lost six to four, four goals shows they put up a competitive fight, so their coach will probably gather them afterward near the sideline to highlight what went right and lift their spirits. Meanwhile, the jubilant blue Home players will jog over to thank their cheering supporters by the bleachers before heading out for celebratory post-game pizza or cold drinks."
     },
     {
       "task_number": 5,
@@ -1231,7 +1235,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your boss has asked you to buy new office chairs. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your boss that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
-      "compare_step2_prompt": "Your boss is suggesting another chair. Persuade your boss that what you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your boss is suggesting another chair. Persuade your boss that what you chose is more suitable by comparing the two.",
+      "sample_answer": "David, I noticed you picked out the Economy Task Chair at $40 with a basic fabric seat and two comfort adjustments, and I totally understand wanting to keep our office furniture budget down. However, spending $110 on the Ergonomic Comfort Office Chair—just $70 more per desk—is a far smarter investment for our team. First, our staff sit for nearly eight hours every single day, and that $40 economy chair doesn't even offer proper lumbar support, whereas the Ergonomic Comfort chair specifically provides excellent back support along with four ways to adjust for individual comfort instead of just two. Second, its vinyl-and-plastic construction wipes clean effortlessly and resists tearing way longer than cheap fabric seats, which stain and wear thin within a year. Preventing back strain and avoiding early replacements will easily save us more than $70!"
     },
     {
       "task_number": 6,
@@ -1239,7 +1244,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your co-worker, Alex, needs help with a project. You made plans to meet with him and discuss the project at 3:00 p.m. However, your boss, Mrs. Smith, has just told you that she needs to meet with you at 3:00 p.m. to discuss a new assignment.\nChoose ONE:EITHER\nTalk to Alex. Explain why you cannot meet with him today.\nOR\nTalk to Mrs. Smith. Explain why you cannot meet with her today."
+      "prompt_text": "Your co-worker, Alex, needs help with a project. You made plans to meet with him and discuss the project at 3:00 p.m. However, your boss, Mrs. Smith, has just told you that she needs to meet with you at 3:00 p.m. to discuss a new assignment.\nChoose ONE:EITHER\nTalk to Alex. Explain why you cannot meet with him today.\nOR\nTalk to Mrs. Smith. Explain why you cannot meet with her today.",
+      "sample_answer": "Hey Alex, I'm so glad I caught you at your desk before three o'clock—I need to apologize because Mrs. Smith literally just stopped by two minutes ago and asked me into her office at 3:00 p.m. sharp to brief me on an urgent new client assignment. Since she's our department manager and needs this kicked off before end of day, I really don't have much wiggle room to say no to her slot. That said, I haven't forgotten how time-sensitive your project troubleshooting is, and I definitely don't want to leave you hanging overnight! My meeting with Mrs. Smith shouldn't run past 3:45, so could I come straight over to your cubicle right at four o'clock—even staying half an hour late if needed—and I'll email you my preliminary notes right now so you can get rolling?"
     },
     {
       "task_number": 7,
@@ -1247,7 +1253,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think Canada should have more public holidays? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think Canada should have more public holidays? Explain your reasons.",
+      "sample_answer": "Yes, I genuinely think Canada would benefit from adding one or two more statutory public holidays, especially during those long stretches of the calendar—like late winter or June—where workers in several provinces go months without a long weekend. First, modern Canadian workplaces have become remarkably intense, with digital connectivity blurring the boundary between office hours and home life, and regular recovery breaks directly reduce employee burnout, sick days, and workplace mistakes. When countries or companies test slightly more generous rest days, productivity per hour often holds steady or actually rises because rested workers come back sharper and far more engaged. Second, three-day weekends give a welcome economic boost to domestic small businesses, regional tourism towns, restaurants, and cultural festivals as families take short road trips or explore local attractions together. Critics understandably point out that small retailers and manufacturers face statutory holiday pay costs, which is a fair concern, yet spacing just one or two predictable holidays cleanly across quiet months allows employers to schedule smoothly well in advance. Overall, prioritizing work-life balance builds healthier families and a more sustainable economy."
     },
     {
       "task_number": 8,
@@ -1256,7 +1263,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You found a lost pet in the park. Call the local animal shelter. Provide a full and clear description of the animal and ask if anyone has lost it.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/3/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hi there, I'm calling from Riverside Park because I just found a very unusual lost pet near the pond path, and I'm hoping someone has already called your shelter looking for it! It looks like a tame pet axolotl—you know, an aquatic salamander—about twenty centimetres long, with pale yellowish-peach skin covered in tiny dark freckles, four little four-toed legs, and a tall, spotted fin running down its tail. It has a wide, flat head with two round black eyes, a gentle little smile, and three bright pink-and-red feathery external gills branching out on each side of its head. I know for sure it belongs to someone because it's actually wearing a small blue collar with a tiny round pink tag or bell under its chin! I gently scooped it into a container of pond water—can an officer pick it up?"
     }
   ],
   "mock_number": 6

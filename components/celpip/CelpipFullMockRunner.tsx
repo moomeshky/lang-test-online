@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
+import { checkIsAdmin } from "@/lib/adminAuth";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
@@ -167,13 +168,22 @@ export default function CelpipFullMockRunner({
 
   // Full Mock Exams run STRICTLY in Official Exam Simulator mode (no Practice Mode)
   const isSimulation = true;
-  // Temporary Admin QA Navigation (Previous / Next / Jump across all mock steps for fast bug testing)
-  const ENABLE_ADMIN_QA_NAV = true;
+  // Admin-only QA Navigation (Previous / Next / Jump across all mock steps — hidden from regular students)
+  const [ENABLE_ADMIN_QA_NAV, setEnableAdminQaNav] = useState(false);
   const modeParam: "simulator" = "simulator";
 
   useEffect(() => {
     setPracticeMode("simulator");
     setExamMode("simulation");
+    let alive = true;
+    checkIsAdmin()
+      .then((res) => {
+        if (alive) setEnableAdminQaNav(Boolean(res?.isAdmin));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
   }, [setPracticeMode, setExamMode]);
 
   // Build ordered official CELPIP timeline:
@@ -250,6 +260,7 @@ export default function CelpipFullMockRunner({
 
   const [readingAnswers, setReadingAnswers] = useState<Record<string, Record<string, number>>>({});
   const [readingChecked, setReadingChecked] = useState<Record<string, boolean>>({});
+  const [mobileReadingTab, setMobileReadingTab] = useState<"passage" | "questions">("passage");
   const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
 
   const [writingTexts, setWritingTexts] = useState<Record<string, string>>({});
@@ -259,6 +270,7 @@ export default function CelpipFullMockRunner({
   // Speaking state
   const [speakingPhase, setSpeakingPhase] = useState<"select" | "prep" | "recording" | "done">("prep");
   const [speakingSecondsLeft, setSpeakingSecondsLeft] = useState<number>(30);
+  const [isStepImageReady, setIsStepImageReady] = useState<boolean>(true);
   const [speakingRecordings, setSpeakingRecordings] = useState<Record<string, { url: string; durationSec: number }>>({});
   const [s5SelectedChoice, setS5SelectedChoice] = useState<number>(0);
   const [micError, setMicError] = useState<string | null>(null);
@@ -296,6 +308,63 @@ export default function CelpipFullMockRunner({
   useEffect(() => {
     setShowListeningTranscript(false);
     setIsTimerPaused(false);
+    setMobileReadingTab("passage");
+
+    // Preload next 2 steps' images/audio in the background for instant transitions
+    if (typeof window !== "undefined") {
+      for (const nxt of [steps[stepIdx + 1], steps[stepIdx + 2]]) {
+        if (!nxt) continue;
+        const imgUrls: string[] = [];
+        const audioUrls: string[] = [];
+        if (nxt.kind === "part_context" && nxt.part.image_url) imgUrls.push(nxt.part.image_url);
+        if (nxt.kind === "listening") {
+          if (nxt.part.image_url) imgUrls.push(nxt.part.image_url);
+          if (nxt.part.audio_url) audioUrls.push(nxt.part.audio_url);
+          for (const seg of nxt.part.audio_segments || []) {
+            if (seg.image_url) imgUrls.push(seg.image_url);
+            if (seg.audio_url) audioUrls.push(seg.audio_url);
+          }
+        }
+        if (nxt.kind === "reading" && nxt.part.image_url) imgUrls.push(nxt.part.image_url);
+        if (nxt.kind === "speaking") {
+          if (nxt.task.image_url) imgUrls.push(nxt.task.image_url);
+          for (const opt of nxt.task.compare_options || []) {
+            if (opt.image_url) imgUrls.push(opt.image_url);
+          }
+          if (nxt.task.compare_counter_option?.image_url) {
+            imgUrls.push(nxt.task.compare_counter_option.image_url);
+          }
+        }
+        for (const u of imgUrls) {
+          try {
+            const preloadImg = new window.Image();
+            preloadImg.src = u;
+          } catch {}
+        }
+        for (const u of audioUrls.slice(0, 2)) {
+          try {
+            const preloadAud = new window.Audio();
+            preloadAud.preload = "metadata";
+            preloadAud.src = u;
+          } catch {}
+        }
+      }
+    }
+
+    const activeStep = steps[stepIdx];
+    const hasSpeakingImage =
+      activeStep?.kind === "speaking" &&
+      Boolean(
+        activeStep.task.image_url ||
+          (activeStep.task.task_number === 5 && activeStep.task.compare_options?.[0]?.image_url)
+      );
+    let imgFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    if (hasSpeakingImage) {
+      setIsStepImageReady(false);
+      imgFallbackTimer = setTimeout(() => setIsStepImageReady(true), 2500);
+    } else {
+      setIsStepImageReady(true);
+    }
 
     if (
       currentStep.kind === "practice_task" &&
@@ -352,6 +421,9 @@ export default function CelpipFullMockRunner({
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+    return () => {
+      if (imgFallbackTimer) clearTimeout(imgFallbackTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx]);
 
@@ -422,6 +494,7 @@ export default function CelpipFullMockRunner({
     if (currentStep.kind !== "speaking") return;
     if (!isSimulation && isTimerPaused) return;
     if (speakingPhase === "done") return;
+    if ((speakingPhase === "prep" || speakingPhase === "select") && !isStepImageReady) return;
 
     if (speakingSecondsLeft <= 0) {
       if (speakingPhase === "select") {
@@ -440,7 +513,7 @@ export default function CelpipFullMockRunner({
     }, 1000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStep, speakingPhase, speakingSecondsLeft, isSimulation, isTimerPaused]);
+  }, [currentStep, speakingPhase, speakingSecondsLeft, isSimulation, isTimerPaused, isStepImageReady]);
 
   // Score calculation & auto-save when reaching final report
   const scoreSummary = useMemo(() => {
@@ -1581,6 +1654,18 @@ export default function CelpipFullMockRunner({
                     </div>
                   </div>
                 ) : null}
+
+                {ENABLE_ADMIN_QA_NAV && (
+                  <div className="pt-3">
+                    <button
+                      type="button"
+                      onClick={markMediaComplete}
+                      className="px-3 py-1.5 rounded bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 text-xs font-bold cursor-pointer"
+                    >
+                      ⚡ رد کردن پخش مدیا و مشاهده سوالات (ویژه مدیر)
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           );
@@ -1869,9 +1954,36 @@ export default function CelpipFullMockRunner({
 
         const cleanReadingTitle = part.title.replace(/^Part\s+\d+:\s*/i, "");
         return (
-          <div dir="ltr" className="grid grid-cols-1 md:grid-cols-2 min-h-[620px] md:h-[650px]">
+          <div dir="ltr" className="flex flex-col">
+            {/* Mobile Sticky Switcher: Passage vs Questions (md:hidden) */}
+            <div className="md:hidden sticky top-0 z-20 grid grid-cols-2 bg-[#e8edf2] border-b border-[#c6cbd1] font-en text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setMobileReadingTab("passage")}
+                className={`py-2.5 px-3 text-center transition cursor-pointer ${
+                  mobileReadingTab === "passage"
+                    ? "bg-white text-[#004f4d] border-b-2 border-[#0d5692]"
+                    : "text-[#53565a] hover:bg-white/50"
+                }`}
+              >
+                📄 Reading Passage
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileReadingTab("questions")}
+                className={`py-2.5 px-3 text-center transition cursor-pointer ${
+                  mobileReadingTab === "questions"
+                    ? "bg-[#eef8f9] text-[#0d5692] border-b-2 border-[#0d5692]"
+                    : "text-[#53565a] hover:bg-white/50"
+                }`}
+              >
+                ❓ Questions ({Object.keys(ansMap).length}/{part.items.length})
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 min-h-[560px] md:h-[650px]">
             {/* Left Pane (50%, Official #f5f5f5 + Independent Scroll) */}
-            <div className="bg-[#f5f5f5] p-5 sm:p-6 border-b md:border-b-0 md:border-r border-[#cccccc] space-y-4 overflow-y-auto">
+            <div className={`${mobileReadingTab === "passage" ? "block" : "hidden"} md:block bg-[#f5f5f5] p-5 sm:p-6 border-b md:border-b-0 md:border-r border-[#cccccc] space-y-4 overflow-y-auto`}>
               <h2 className="text-[22px] font-normal text-[#004f4d] font-en">
                 {formatSectionHeading("Reading Part", part.part_number, part.title)}
               </h2>
@@ -1935,7 +2047,7 @@ export default function CelpipFullMockRunner({
             </div>
 
             {/* Right Pane (50%, Official #eef8f9 Pale Ice-Blue + Independent Scroll) */}
-            <div className="bg-[#eef8f9] p-5 sm:p-6 space-y-5 overflow-y-auto">
+            <div className={`${mobileReadingTab === "questions" ? "block" : "hidden"} md:block bg-[#eef8f9] p-5 sm:p-6 space-y-5 overflow-y-auto`}>
               {beforeClozeItems.length > 0 && (
                 <div className="space-y-4">
                   <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
@@ -2012,6 +2124,7 @@ export default function CelpipFullMockRunner({
                   </button>
                 </div>
               )}
+            </div>
             </div>
           </div>
         );
@@ -2217,7 +2330,11 @@ export default function CelpipFullMockRunner({
               </div>
               {speakingPhase === "select" || speakingPhase === "prep" ? (
                 <div className="text-[22px] font-normal text-[#0d5692] font-mono">
-                  {speakingSecondsLeft}
+                  {!isStepImageReady ? (
+                    <span className="text-xs font-sans text-[#53565a] animate-pulse">Loading visual...</span>
+                  ) : (
+                    speakingSecondsLeft
+                  )}
                 </div>
               ) : speakingPhase === "recording" ? (
                 <div className="w-full h-3.5 bg-[#e9eaec] border border-[#c6cbd1] overflow-hidden">
@@ -2280,7 +2397,13 @@ export default function CelpipFullMockRunner({
                         </div>
                         <div className="flex justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={opt.image_url} alt={opt.name} className="h-44 w-auto max-w-full object-contain" />
+                          <img
+                            src={opt.image_url}
+                            alt={opt.name}
+                            onLoad={() => setIsStepImageReady(true)}
+                            onError={() => setIsStepImageReady(true)}
+                            className="h-44 w-auto max-w-full object-contain"
+                          />
                         </div>
                         <div className="text-center font-bold text-[14px] text-[#111111] font-en">
                           {opt.name} {opt.price ? `(${opt.price})` : ""}
@@ -2379,6 +2502,8 @@ export default function CelpipFullMockRunner({
                       <img
                         src={task.image_url}
                         alt={task.title}
+                        onLoad={() => setIsStepImageReady(true)}
+                        onError={() => setIsStepImageReady(true)}
                         onClick={() => setZoomImageUrl(task.image_url || null)}
                         className="w-full h-auto object-contain cursor-zoom-in"
                       />

@@ -5,15 +5,41 @@ import {
   resolveCrawlerMediaFile,
 } from "@/lib/crawlerBridge";
 
-export async function GET(req: NextRequest) {
-  try {
-    const { searchParams } = new URL(req.url);
-    const relPath = searchParams.get("path") || "";
+const ALLOWED_MEDIA_EXTS = new Set([
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".webp",
+  ".gif",
+  ".svg",
+  ".mp3",
+  ".wav",
+  ".m4a",
+  ".ogg",
+  ".mpeg",
+  ".mp4",
+  ".webm",
+]);
 
+export async function GET(req: NextRequest) {
+  const { searchParams } = new URL(req.url);
+  const relPath = searchParams.get("path") || "";
+
+  try {
     if (!relPath) {
       return NextResponse.json(
         { error: "Missing 'path' query parameter." },
         { status: 400 }
+      );
+    }
+
+    const lowerRel = relPath.toLowerCase().split("?")[0];
+    const dotIdx = lowerRel.lastIndexOf(".");
+    const ext = dotIdx >= 0 ? lowerRel.slice(dotIdx) : "";
+    if (!ALLOWED_MEDIA_EXTS.has(ext)) {
+      return NextResponse.json(
+        { error: "Disallowed media file extension." },
+        { status: 403 }
       );
     }
 

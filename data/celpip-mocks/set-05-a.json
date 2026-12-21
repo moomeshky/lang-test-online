@@ -1125,7 +1125,8 @@
         "Make an appointment with the teacher to discuss the problems and your solutions."
       ],
       "email_tone": "formal",
-      "email_recipient": "Elementary School Teacher"
+      "email_recipient": "Elementary School Teacher",
+      "sample_answer": "Dear Ms. Henderson,\n\nI hope your week is going well. I am writing regarding my son, Leo Bennett, in your Grade 3 class, as he has seemed unusually quiet and unhappy coming home from school over the past three weeks.\n\nWhen we gently talked with him last night, Leo shared two main challenges. Academically, he feels overwhelmed during timed multiplication quizzes and worries about falling behind. Socially, he mentioned feeling left out at recess because his close friend moved away last month and he has struggled to join new playground games.\n\nTo help him regain his confidence, I was wondering if we could pair him with an encouraging classroom buddy for partner activities and recess transitions. At home, my husband and I would also gladly review extra practice math sheets with him for twenty minutes each evening.\n\nCould we schedule a brief meeting next Tuesday or Thursday after school around 3:30 p.m. to discuss Leo's progress and how best to support him together? Please let me know which time works best for you.\n\nWarm regards,\nClaire Bennett"
     },
     {
       "task_number": 2,
@@ -1136,7 +1137,8 @@
       "max_words": 200,
       "prompt_text": "The City Manager is surveying the opinion of the community about family picnics held in public parks. On the one hand, public parks are created for people to enjoy nature. On the other hand, large family gatherings can be noisy and occupy a lot of park space. The City Manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Family picnics should not be allowed in public parks.\nOption B: Family picnics should be allowed in public parks.",
       "option_a": "Family picnics should not be allowed in public parks.",
-      "option_b": "Family picnics should be allowed in public parks."
+      "option_b": "Family picnics should be allowed in public parks.",
+      "sample_answer": "In my opinion, family picnics should definitely continue to be allowed in our city's public parks. Banning families from sharing meals outdoors would defeat the core purpose of taxpayer-funded green spaces.\n\nFirst, public parks serve as essential shared backyards for thousands of residents who live in apartments, condos, or townhouses with little private outdoor space. Gathering on a sunny weekend afternoon with picnic blankets and homemade food offers an affordable, healthy way for multi-generational families to enjoy fresh air and reconnect away from screens.\n\nSecond, lively family picnics foster a welcoming, vibrant sense of community and actually make parks safer by keeping open spaces active and well used throughout the day. Watching neighbours celebrate birthdays or play casual lawn games strengthens civic pride across diverse cultural groups.\n\nAdmittedly, large gatherings can occasionally create noise, litter, or competition for prime shade trees. However, an outright ban is far too extreme; instead, the city can designate specific group-picnic zones, require reservations for parties over twenty people, and enforce existing noise and cleanup bylaws.\n\nFor these reasons, I strongly support keeping public parks open to family picnics."
     }
   ],
   "speaking": [
@@ -1146,7 +1148,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend has just moved into your neighbourhood and wants to know about a good grocery store. Give her advice on which grocery stores are good, which are not good, and why they are good or bad."
+      "prompt_text": "Your friend has just moved into your neighbourhood and wants to know about a good grocery store. Give her advice on which grocery stores are good, which are not good, and why they are good or bad.",
+      "sample_answer": "Hey Maya, welcome again to the neighbourhood—I hope unpacking is going smoothly so far! Since you asked where to do your weekly grocery shopping around here, your absolute best bet is Maple Leaf Market over on Oak Street, just a five-minute drive past the library. Their produce section is fantastic because they stock crisp local vegetables from nearby farms, the store is spotless, and their in-house bakery and butcher counter have great weekend specials if you scan their free loyalty app. If you ever need bulk dry goods like rice, pasta, or canned beans at rock-bottom prices, No Frills by the transit station is also super reliable, though you'll want to go before ten on Saturday mornings to beat the crowds. On the flip side, I'd definitely steer clear of Cornerstone Grocer on Fourth Avenue. Even though it's walking distance, their prices are marked up almost twenty percent, the leafy greens often look wilted, and they rarely open more than one checkout lane, leaving you stuck waiting forever. Stick with Maple Leaf Market and you'll love shopping here!"
     },
     {
       "task_number": 2,
@@ -1154,7 +1157,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you tried a new technology. Maybe you can talk about a new phone, a new computer, or a new GPS. Why did you get it, and how did it change your life?"
+      "prompt_text": "Talk about a time when you tried a new technology. Maybe you can talk about a new phone, a new computer, or a new GPS. Why did you get it, and how did it change your life?",
+      "sample_answer": "About three years ago, right when I started a regional technician job in Calgary, I bought my first smart dashboard GPS unit with live traffic routing. Before getting it, I relied on printed directions and constantly missed highway exits or got stuck in unexpected construction bottlenecks across unfamiliar suburbs, arriving stressed to morning client appointments. Once I mounted that GPS on my windshield, my daily routine changed completely. It automatically rerouted me around winter fender-benders in real time, read street names aloud so I never had to glance down at my phone, and gave accurate arrival estimates I could share with customers. Honestly, it cut at least forty minutes of frustration out of my weekly commute and made driving anywhere in the city effortless."
     },
     {
       "task_number": 3,
@@ -1163,7 +1167,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This scene takes place at a bustling outdoor marine park built around a large blue killer-whale pool. On the wooden dock on the right, two trainers wearing matching red T-shirts and black shorts are leaning out over the water to pet and feed two black-and-white orcas whose heads are rising high above the surface, while a third trainer stands nearby holding a large black bird on his glove. Down on the grey rocks in the bottom-left corner, a red-haired little boy in a yellow sweater is stretching precariously over the water toward a third surfacing whale as his mother holds onto his waist and his father points. Along the raised wooden walkway behind the pool, families watch the show and a grey mascot holds colourful balloons."
     },
     {
       "task_number": 4,
@@ -1172,7 +1177,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Several things look ready to happen next at this marine park. Right away, the anxious mother kneeling on the rocks on the left is going to pull her curious little boy firmly back onto dry ground before he slips in or gets soaked by the whale surfacing inches from his hand. Over by the wooden dock, the two trainers in red shirts will toss fish into the two whales' open mouths and signal them to dive underwater for a big splashy jump that makes the crowd cheer. Meanwhile, along the upper boardwalk, those two excited little girls running toward the grey animal mascot will tug their mother over to grab colourful balloons, while onlookers along the railing snap photos of the whales."
     },
     {
       "task_number": 5,
@@ -1224,7 +1230,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You and your business partner are looking for an office to lease—you will be working alone in the office most of the time, but it will also be used for small meetings with two or three people. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your business partner that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your business partner is suggesting another office. Persuade him that the office you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your business partner is suggesting another office. Persuade him that the office you chose is more suitable by comparing the two.",
+      "sample_answer": "Hey Greg, I took a look at the Original Single Office you suggested, and while natural light and sound insulation are nice, paying $1,400 per month plus buying all our own furniture doesn't make financial sense for us right now. The Bright Double Office I chose is only $1,200 per month—saving us $2,400 a year right off the bat—and it's already bright and fully equipped with large desks, two computer workstations, and seating for four. Since I'll be working solo most days and hosting occasional meetings with two or three clients, having four seats and two workstations ready on day one fits our exact needs without wasting money filling an oversized empty room."
     },
     {
       "task_number": 6,
@@ -1232,7 +1239,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You are the soccer coach at a high school. This year is the first time that your soccer team qualified to compete in the national soccer match, but the competition is in another province. The school principal says that the school cannot afford to pay for the team’s travel and accommodation costs.\nChoose ONE:EITHER\nExplain to the school principal why the team should attend the soccer match.\nOR\nExplain to the team members why they cannot attend the soccer match."
+      "prompt_text": "You are the soccer coach at a high school. This year is the first time that your soccer team qualified to compete in the national soccer match, but the competition is in another province. The school principal says that the school cannot afford to pay for the team’s travel and accommodation costs.\nChoose ONE:EITHER\nExplain to the school principal why the team should attend the soccer match.\nOR\nExplain to the team members why they cannot attend the soccer match.",
+      "sample_answer": "Mr. Patel, thank you for taking a minute to speak with me. I completely understand how tight the school's athletics budget is this spring, especially with out-of-province travel costs, so I'm not asking the administration to shoulder the whole bill alone. However, qualifying for the national championship for the very first time in our high school's history is a once-in-a-lifetime achievement these students have worked toward at dawn practices all year. Missing nationals would crush team morale, whereas representing our school on a national stage will bring tremendous pride to the entire district. If the school can cover even twenty-five percent, parents and local business sponsors have already offered to fundraise the rest through a weekend car wash and tournament raffle."
     },
     {
       "task_number": 7,
@@ -1240,7 +1248,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think that social media such as Facebook, Twitter, and Tumblr should require users to verify their true identity, that is, to provide their real names and other personal information? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think that social media such as Facebook, Twitter, and Tumblr should require users to verify their true identity, that is, to provide their real names and other personal information? Explain your reasons.",
+      "sample_answer": "Personally, I strongly oppose requiring everyone on social media platforms like Facebook, X, or Tumblr to verify their real names and submit personal identification in order to participate. While curbing online harassment sounds appealing in theory, stripping away anonymity creates serious safety and privacy dangers for ordinary citizens. First, legitimate anonymity protects vulnerable voices—including whistleblowers exposing workplace misconduct, survivors escaping domestic abuse, marginalized youth seeking peer support, and citizens living under authoritarian regimes where speaking openly carries real-world retaliation. Forcing legal names onto every profile would silence precisely the people who rely on digital communities most. Second, handing millions of government IDs and home addresses to commercial tech companies turns those databases into massive targets for hackers and identity thieves; we've already seen how frequently major platforms suffer data breaches. Admittedly, anonymous accounts make cyberbullying easier for internet trolls. Even so, platforms can combat abuse effectively through stricter content moderation, optional verified badges, and mute filters without sacrificing every user's fundamental right to privacy online."
     },
     {
       "task_number": 8,
@@ -1249,7 +1258,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You saw an unusual animal by the side of the road. Call the local animal shelter. Provide a full and clear description of the animal and ask if anyone has lost it.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hello, I'm calling Oakville Animal Control because I just pulled over along Riverbend Road near the creek bridge after spotting a really unusual animal sitting in the tall grass right beside the asphalt. It looks almost like a small pinkish-grey aardvark—about the size of a medium dog, completely hairless with wrinkly skin, tall pointed ears, a long pig-like snout, sharp front claws, and a thin tail. What really caught my eye is that its front-right leg is neatly wrapped in a clean white medical bandage, and right now it's sniffing crumbs out of an empty blue-and-orange chip bag on the ground. Because of that bandage, it clearly escaped from a vet clinic, exotic pet owner, or local wildlife sanctuary—has anyone reported losing it today?"
     }
   ],
   "mock_number": 9

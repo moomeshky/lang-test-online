@@ -21,6 +21,7 @@ import {
 import AdminLayout from "@/components/admin/AdminLayout";
 import { loadAllQuestions, type ExamQuestion } from "@/lib/questionsRepo";
 import { getSupabaseClient } from "@/lib/supabase";
+import { getAdminAuthHeaders } from "@/lib/adminAuth";
 import { FlagIcon } from "@/components/FlagIcon";
 
 interface AnalyticsData {
@@ -75,7 +76,8 @@ export default function AdminOverviewPage() {
         // 2. Fetch staged scraper items count
         let stagedCount = 0;
         try {
-          const res = await fetch("/api/admin/scraper-queue");
+          const authHeaders = await getAdminAuthHeaders();
+          const res = await fetch("/api/admin/scraper-queue", { headers: authHeaders });
           if (res.ok) {
             const data = await res.json();
             stagedCount = data.totalStaged || 0;

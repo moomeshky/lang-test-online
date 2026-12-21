@@ -1130,7 +1130,8 @@
         "Explain why you would like to have a shared bookcase.",
         "Propose what you can do to start this project."
       ],
-      "email_tone": "informal"
+      "email_tone": "informal",
+      "sample_answer": "Hi Marcus,\n\nI hope you are having a great week! After visiting a friend’s apartment building across town last Sunday, I spotted a wonderful lobby feature that I would love to suggest setting up here in our building: a shared community bookcase.\n\nThe concept is refreshingly simple. We would place a small bookcase neatly beside the lobby mailboxes operating on a “take a book, leave a book” honour system. Whenever residents finish reading a novel, cookbook, or children’s story in good condition, they can drop it onto the shelf and pick up something new to read completely free of charge.\n\nHaving a book-swap corner here would keep good books out of the recycling bin, save tenants money, and foster a warmer sense of community. Right now, most neighbours hurry past one another in the lobby without chatting, and browsing shared books is an easy, natural conversation starter.\n\nIf management approves the idea, I would gladly donate a sturdy four-shelf oak bookcase from my study, stock it with fifteen paperbacks to kick things off, and tidy the shelves every weekend. Let me know what you think!\n\nBest,\nNolan Brooks (Apt. 408)"
     },
     {
       "task_number": 2,
@@ -1141,7 +1142,8 @@
       "max_words": 200,
       "prompt_text": "General Interest Courses The local community college is asking students what general interest courses they would like offered at the college. The college wants to offer either a basic cooking course or an introductory piano course. You have been asked to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to take a basic cooking course.\nOption B: I would prefer to take an introductory piano course.",
       "option_a": "I would prefer to take a basic cooking course.",
-      "option_b": "I would prefer to take an introductory piano course."
+      "option_b": "I would prefer to take an introductory piano course.",
+      "sample_answer": "Thank you for inviting student feedback on new general interest offerings. Between the two proposed options, I would much prefer to take Option A, a basic cooking course, rather than an introductory piano course.\n\nFirst, learning foundational culinary skills delivers immediate, everyday value for every college student. Many students rely heavily on frozen meals and pricey restaurant delivery apps simply because they feel intimidated by recipe prep and knife skills. Mastering ten or twelve balanced, budget-friendly dishes in a basic cooking class not only improves daily nutrition and energy levels, but also saves hundreds of dollars each month on food expenses.\n\nSecond, a cooking course is far easier to practice and sustain outside class. Every student already has access to a stove and basic kitchenware at home, meaning we can apply each week’s lesson right away at dinnertime and even share meals with roommates or family. By comparison, students enrolled in an introductory piano class cannot realistically practice between sessions unless they purchase a costly keyboard or reserve limited campus practice rooms.\n\nWhile piano lessons undoubtedly offer wonderful artistic enrichment, practical cooking skills benefit health and budgets daily, making Option A my top choice."
     }
   ],
   "speaking": [
@@ -1151,7 +1153,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend wants to volunteer at an animal shelter that looks after cats and dogs. Give her advice on what she should consider before working as a volunteer."
+      "prompt_text": "Your friend wants to volunteer at an animal shelter that looks after cats and dogs. Give her advice on what she should consider before working as a volunteer.",
+      "sample_answer": "Hey Megan, volunteering at an animal shelter is such a rewarding way to spend your free time, and given how much you adore cats and dogs, I know the animals there will love having you around! Before you sign up on the volunteer roster, though, there are three realistic things worth thinking through carefully. First, check your weekly schedule honestly because shelters depend heavily on consistent shift commitments—often early mornings or weekends—and staff spend real time training new volunteers, so they usually ask for at least a three- to six-month commitment. Second, be prepared for the unglamorous physical side of shelter work. People often picture spending two hours cuddling kittens, most beginner shifts actually involve scrubbing kennels, scooping litter boxes, doing laundry, and walking energetic large dogs even when it’s pouring rain or freezing outside. Finally, consider both allergies and your own emotional boundaries: spending hours in enclosed cat rooms can trigger dander allergies you didn’t realize you had, and seeing timid or neglected rescues takes patience—and extreme willpower not to adopt every stray you meet! Ask the coordinator for a quick tour shift first so you know exactly what to expect."
     },
     {
       "task_number": 2,
@@ -1159,7 +1162,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you met someone memorable. Maybe you can talk about meeting a person you admire, a new family member, or someone who became your friend. Who did you meet, how did it make you feel, and why was the event memorable?"
+      "prompt_text": "Talk about a time when you met someone memorable. Maybe you can talk about meeting a person you admire, a new family member, or someone who became your friend. Who did you meet, how did it make you feel, and why was the event memorable?",
+      "sample_answer": "One of the most memorable people I’ve ever met was my elderly next-door neighbour, Mrs. Tremblay, on the evening I moved into my first apartment in Montreal during a heavy January snowstorm. My moving van had gotten stuck briefly in the alley, and I was freezing, exhausted, and surrounded by unpacked cardboard boxes when there was a gentle knock on my door. Standing there was a tiny seventy-eight-year-old woman holding a steaming pot of homemade vegetable soup and two fresh rolls. Over the next hour, we sat on folding chairs while she shared incredible stories from her thirty years working as a newspaper photojournalist across Canada. Her warmth instantly made a strange city feel like home, and that snowy first meeting launched a close friendship I treasure deeply."
     },
     {
       "task_number": 3,
@@ -1168,7 +1172,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This colourful scene takes place beneath the striped canvas roof of a lively circus tent packed with performers and spectators. High overhead near the top left, two acrobats in purple leotards are flying gracefully between trapeze bars, while over on the upper right a man and woman perform mid-air on long green and pink aerial silk ribbons. Right in the middle on a tightrope, one performer does a handstand atop the shoulders of a man riding a unicycle, and beside them another acrobat kneels precariously on a tall stack of purple chairs while a partner below lifts up one more chair. Down on the ring floor, a stilt-walker juggles red balls, a vendor hands pink cotton candy to a customer, a blue-haired clown holds up a pink balloon dog, and excited children point and play."
     },
     {
       "task_number": 4,
@@ -1177,7 +1182,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking closely at the action inside this circus tent, a dramatic moment is about to unfold right in the centre! Notice how that tall tower of four purple chairs is already tilting noticeably while the performer on the ground tries to pass a fifth chair up—the acrobat kneeling on top looks off-balance and will probably wobble or hop down onto a safety mat, which explains why the woman in the yellow shirt on the right is gasping in alarm! High above them, the trapeze artist flying from the left swing is milliseconds away from catching her partner’s outstretched hands in mid-air. Down on the floor, the woman in the purple sweater will hand over her coin and enjoy that fluffy pink cotton candy, while the clown will pass his pink balloon dog to the two delighted kids nearby."
     },
     {
       "task_number": 5,
@@ -1220,7 +1226,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "You are shopping for a telephone for a relative who has difficulty hearing and cannot see very well. You have two options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your friend that your choice is the better choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Your friend is suggesting another telephone. Persuade him that the option you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Your friend is suggesting another telephone. Persuade him that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "For a relative who has trouble both hearing and seeing clearly, choosing the Black BX-40 at $79.99 makes way more sense than going with that Grey AT-100 you picked out! I know the Grey AT-100 looks tempting because it’s only $40.00, look closely at its downsides: it only has a thirty-minute battery life, which means the phone could literally die in the middle of an important family call or emergency if they forget to dock it right away! Plus, it’s described as heavy, making it uncomfortable for an older relative to hold against their ear, and it doesn’t mention a single feature for low vision or hearing loss. By contrast, for forty dollars more, the Black BX-40 is built specifically for our relative’s exact needs, with large, easy-to-see numbers for dialling without squinting and simple, easy-to-use volume control so they can hear callers clearly."
     },
     {
       "task_number": 6,
@@ -1228,7 +1235,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your 15-year-old friend, John, wants to go to an outdoor music festival to see his favourite musician. He has saved up money to buy a ticket. Your friend’s mother does not want him to go because she is worried that he’s too young to go by himself.\nChoose ONE:EITHER\nTalk to John. Explain why he should not go to the music festival.\nOR\nTalk to John’s mother. Explain why she should let John go to the music festival."
+      "prompt_text": "Your 15-year-old friend, John, wants to go to an outdoor music festival to see his favourite musician. He has saved up money to buy a ticket. Your friend’s mother does not want him to go because she is worried that he’s too young to go by himself.\nChoose ONE:EITHER\nTalk to John. Explain why he should not go to the music festival.\nOR\nTalk to John’s mother. Explain why she should let John go to the music festival.",
+      "sample_answer": "Hi Mrs. Miller, thanks for chatting with me for a minute about the outdoor music festival next month. I completely understand why you’re hesitant about letting John go—fifteen still feels pretty young to navigate a big concert crowd all by himself, and as a mom your priority is obviously keeping him safe. At the same time, John worked so responsibly saving up every dollar for this ticket himself to see his favourite musician, so maybe there’s a middle ground that keeps him completely supervised. My older brother and I are actually going to the afternoon daytime stage at that exact same festival, and I’d be more than happy to pick John up, stay right beside him the entire afternoon, and drive him straight back to your door before dark. He can even share his live phone location with you and text every hour so you have total peace of mind!"
     },
     {
       "task_number": 7,
@@ -1236,7 +1244,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Question: Do you think that companies should be allowed to advertise their products and services in public schools? Explain your reasons."
+      "prompt_text": "Question: Do you think that companies should be allowed to advertise their products and services in public schools? Explain your reasons.",
+      "sample_answer": "In my opinion, private corporations should definitely not be allowed to advertise their commercial products and services inside public schools. Public classrooms, hallways, and cafeterias exist to nurture independent critical thinking and healthy development, not to hand marketers a captive audience of impressionable children who are legally required to attend every day. Younger students and even teenagers are especially susceptible to slick branding—whether through sponsored scoreboard banners for sugary soft drinks, branded study apps pushing subscription upgrades, or athletic gear promotions that fuel social pressure among classmates whose families cannot afford expensive name-brand trends. Supporters of school advertising often argue that corporate sponsorships inject much-needed cash for library computers, sports uniforms, or music instruments. Relying on corporate ad dollars, however, creates stark unfairness between affluent suburban schools that attract lucrative sponsors and smaller or lower-income schools that marketers ignore. Even more importantly, adequate school funding is a core responsibility of provincial governments and taxpayers rather than something children should pay for with their attention. Keeping public schools completely commercial-free protects student well-being, spares families unnecessary consumer pressure, and preserves education as a space dedicated purely to learning."
     },
     {
       "task_number": 8,
@@ -1245,7 +1254,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are visiting a toy factory that has an automated assembly line. Call your friend Jim. Describe in detail what you see and ask Jim if he would like to come and see it.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Jim, you’re never going to believe where I am right now—I’m touring an automated toy factory, and the robotic assembly line right in front of me looks straight out of a sci-fi movie! Down at the bottom there’s a big metal bin piled high with unpainted orange toy robot parts, and right above a moving grey conveyor belt, two giant colourful industrial robot arms are putting an action figure together in mid-air! On the left, a massive red robotic arm with yellow hazard stripes and glowing lights is gripping a little orange figure with a yellow star on its chest in a metal claw while attaching its right arm. Simultaneously, a sleek blue robotic arm on the right with three bright green lights is fastening its head and legs with tiny precision tools! Want to come down here and see it in person?"
     }
   ],
   "mock_number": 26

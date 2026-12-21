@@ -81,3 +81,21 @@ export function isStudyVocabSaved(text: string, exam?: string): boolean {
       (!exam || item.exam.toLowerCase() === exam.toLowerCase())
   );
 }
+
+export function removeStudyVocabItem(idOrText: string): void {
+  if (typeof window === "undefined") return;
+  const target = idOrText.trim().toLowerCase();
+  if (!target) return;
+  const existing = loadSavedStudyVocab();
+  const next = existing.filter(
+    (item) =>
+      item.id.toLowerCase() !== target &&
+      item.text.trim().toLowerCase() !== target
+  );
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.dispatchEvent(new CustomEvent("study-vocab-updated"));
+  } catch {
+    // ignore storage errors
+  }
+}

@@ -1131,7 +1131,8 @@
         "Suggest how the problems could be solved."
       ],
       "email_tone": "formal",
-      "email_recipient": "Coffee Shop Manager"
+      "email_recipient": "Coffee Shop Manager",
+      "sample_answer": "Dear Café Manager,\n\nI am writing as a regular customer of Cedar Roast Café to share some constructive feedback regarding the cleanliness of your indoor seating area.\n\nOver the past year, your coffee shop has become my favourite neighbourhood spot to read, get remote laptop work done, and catch up with friends. Your baristas brew fantastic espresso, the large sunny windows create a warm atmosphere, and the location is wonderfully convenient.\n\nRecently, however, almost every time I visit in the afternoon, the unoccupied tables and chairs are covered in sticky coffee rings, pastry crumbs, and leftover mugs from previous guests. During my last four visits, I have had to ask for damp napkins and wipe down both my table and seat myself before unpacking my laptop.\n\nTo keep the dining room as inviting as your drinks, perhaps staff could rotate through a quick five-minute table check every half hour between rushes. Setting up a clearly marked tray-return stand stocked with sanitizing wipes near the exit would also encourage customers to tidy up after themselves.\n\nThank you for your attention to this matter.\n\nSincerely,\nNolan Price"
     },
     {
       "task_number": 2,
@@ -1142,7 +1143,8 @@
       "max_words": 200,
       "prompt_text": "The mayor’s office asked you to respond to an opinion survey about bookstores. Your neighborhood has 3 old bookstores, but there is a plan to build a new and very large bookstore, which will put the little stores out of business. The mayor is conducting a survey before the construction starts. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think we should keep the old bookstores.\nOption B: I think the big new store is a great idea.",
       "option_a": "I think we should keep the old bookstores.",
-      "option_b": "I think the big new store is a great idea."
+      "option_b": "I think the big new store is a great idea.",
+      "sample_answer": "In response to the mayor's neighbourhood survey, I strongly believe we should protect and keep our three existing independent bookstores rather than approving construction of a massive chain superstore.\n\nFirst, our three small bookshops give this neighbourhood irreplaceable charm, character, and personal service. Their knowledgeable owners remember local readers' tastes, recommend hidden gems, and host intimate evening poetry nights and children's story hours that bring neighbours face to face in ways a corporate megastore never replicates.\n\nSecond, supporting independent shops keeps revenue and meaningful jobs circulating right inside our community. Allowing one giant retailer to drive three beloved local businesses into bankruptcy would leave boarded-up storefronts along our main street and reduce genuine variety to uniform bestseller displays.\n\nOf course, proponents of the large store argue it would stock a broader selection under one roof at slightly discounted prices. Even so, residents already have effortless online ordering and our public library whenever they need obscure textbooks, without sacrificing cherished local institutions.\n\nFor the long-term vitality of our community, the city should preserve our neighbourhood bookstores."
     }
   ],
   "speaking": [
@@ -1152,7 +1154,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "A friend is buying her first house. Give her advice on how she should choose a good house to live in. You could advise about the size, number of rooms, location, or anything else you think is important"
+      "prompt_text": "A friend is buying her first house. Give her advice on how she should choose a good house to live in. You could advise about the size, number of rooms, location, or anything else you think is important",
+      "sample_answer": "Priya, congrats on getting pre-approved to buy your very first home—that is such an exciting milestone! Since house hunting can feel overwhelming once you start touring staged listings, focus on location above everything else first. You can always repaint walls or upgrade kitchen cabinets a few years down the road, whereas you can never change a brutal forty-five-minute commute, noisy highway traffic, or being miles away from grocery stores, parks, and reliable transit. Second, think carefully about size and room layout rather than chasing the biggest square footage your bank offers. Stretching your budget to the absolute max leaves you house-poor when property taxes and winter heating bills hit; a bright, well-insulated two- or three-bedroom home gives you plenty of room to live comfortably while still having an extra flex space for a home office or overnight guests. Finally, don't let sleek cosmetic Staging distract you from the bones of the house! Always hire an independent home inspector to check the roof age, furnace, plumbing, and basement foundation for moisture before waiving conditions. Take your time, stick to your budget, and you'll find a place you truly love!"
     },
     {
       "task_number": 2,
@@ -1160,7 +1163,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you got a new job. Maybe you can talk about a job in an office, at a shop, or on a farm. You can also talk about volunteer work, or you can talk about work you did for family or friends. What was the job, how did you feel when you started, and what did you have to do?"
+      "prompt_text": "Talk about a time when you got a new job. Maybe you can talk about a job in an office, at a shop, or on a farm. You can also talk about volunteer work, or you can talk about work you did for family or friends. What was the job, how did you feel when you started, and what did you have to do?",
+      "sample_answer": "One new job I'll always remember was my first summer working at a busy family-owned garden centre just outside Victoria during college. On my very first morning, I felt equal parts thrilled to earn a steady paycheque and terrified that customers would quiz me on Latin plant names when I could barely tell petunias from marigolds! My main duties involved arriving at seven to water hundreds of hanging baskets, unloading heavy bags of potting soil from delivery trucks, sweeping greenhouse walkways, and helping weekend shoppers load shrubs into their trunks. Within a month, thanks to patient coworkers who taught me plant care every afternoon, my nervousness vanished and I genuinely loved helping neighbours plan their gardens."
     },
     {
       "task_number": 3,
@@ -1169,7 +1173,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This colourful illustration depicts an active neighbourhood playground set on a sandy play lot bordered by grassy fields and low apartment buildings. Right in the middle stands a red slide attached to an angled climbing wall dotted with handholds and a rope; down in front of the slide, a little boy in a green T-shirt sits on the ground nursing a scraped knee and pointing toward the climbing wall while an older boy in red kneels sympathetically beside him near an orange basketball. Over on the right, a tall girl hangs from red gymnastics rings while a smaller friend pushes up her feet. Meanwhile, on the left, a smiling woman and toddler feed white pigeons near four children playing soccer."
     },
     {
       "task_number": 4,
@@ -1178,7 +1183,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking closely at the playground action, a couple of moments are sure to play out right away. Down by the bottom of the red slide, that kind older boy in the red shirt will gently help the little boy with the scraped knee stand up and walk him over to an adult so they can clean the cut and put on a bandage. Over by the gymnastics rings on the right, the smaller girl boosting her taller friend's legs looks like she can barely hold the weight much longer, so the hanging girl will soon drop down onto the sand laughing. Meanwhile, even more pigeons will flutter over toward the woman tossing birdseed on the left as the kids behind them kick the soccer ball."
     },
     {
       "task_number": 5,
@@ -1225,7 +1231,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your co-worker Eddie wants to learn how to play a musical instrument, and has asked for your opinion on which instrument he should learn. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade Eddie that your choice is the better choice. If you do not choose an option, the computer will choose one for you.You do not need to speak for this part.",
-      "compare_step2_prompt": "Eddie is suggesting another instrument. Persuade Eddie that the instrument you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Eddie is suggesting another instrument. Persuade Eddie that the instrument you chose is more suitable by comparing the two.",
+      "sample_answer": "Eddie, I have to be honest with you—picking the triangle might seem tempting because it's such a simple instrument, but all it makes is a single high-pitched ringing tone, and since it must be played with other instruments, you won't actually be able to play recognizable melodies on your own at home! An Electric Keyboard is a way better choice for starting out: practicing chords and melodies will really improve your two-hand coordination, you can play along with a singer or sing to your own favourite songs, and best of all, you can plug in headphones anytime so roommates or neighbours won't hear a thing while you practice."
     },
     {
       "task_number": 6,
@@ -1233,7 +1240,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "You work in a retail store. You have a co-worker who always takes a very long lunch break so she can eat with her friend. This means that you always have to take a short lunch break, because the boss has strict rules about what time you must come back\nChoose ONE:EITHER\nTalk to your co-worker. Explain the problem and how you would like to resolve it.\nOR\nTalk to your boss. Explain what the problem is and what you think your boss should do."
+      "prompt_text": "You work in a retail store. You have a co-worker who always takes a very long lunch break so she can eat with her friend. This means that you always have to take a short lunch break, because the boss has strict rules about what time you must come back\nChoose ONE:EITHER\nTalk to your co-worker. Explain the problem and how you would like to resolve it.\nOR\nTalk to your boss. Explain what the problem is and what you think your boss should do.",
+      "sample_answer": "Hey Megan, do you have a quick minute before the afternoon rush? I wanted to chat honestly about our lunch schedule lately because we're running into a pinch point. Since Mr. Grant insists both of us are back on the sales floor by two o'clock sharp, whenever your lunch with your friend runs twenty or twenty-five minutes past one, I end up cramming down my sandwich in fifteen minutes so neither of us gets written up. I totally get wanting unhurried catch-up time, so how about we alternate who takes the twelve-to-one slot and stick strictly to sixty minutes each starting tomorrow? That way we both get a fair, relaxing break without stressing over the clock."
     },
     {
       "task_number": 7,
@@ -1241,7 +1249,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think the government should limit the amount of sugar in drinks and food sold at restaurants and supermarkets to protect people’s health? Explain your reasons."
+      "prompt_text": "Answer the following question. Question: Do you think the government should limit the amount of sugar in drinks and food sold at restaurants and supermarkets to protect people’s health? Explain your reasons.",
+      "sample_answer": "Yes, I firmly believe the government should introduce reasonable limits on excessive added sugar in commercial drinks and processed foods sold in restaurants and supermarkets. Today, hidden sugars are packed not only into soft drinks and desserts, but also into everyday items like pasta sauces, flavoured yogurts, salad dressings, and children's cereals. Because sugar consumption is directly driving rising rates of type 2 diabetes, childhood obesity, and cardiovascular disease, taxpayers across Canada end up bearing billions of dollars in preventable strain on our publicly funded healthcare system. Setting clear maximum thresholds pushes major food corporations to reformulate overly sweet recipes—something countries with sugar regulations have already achieved without consumers noticing a drop in flavour. Furthermore, busy parents shopping on tight budgets shouldn't have to decode confusing chemical names for syrups printed in tiny font on nutrition labels just to protect their kids. Admittedly, critics argue adults should enjoy complete freedom over what they eat and drink. However, sensible caps don't ban anyone from adding a spoonful of sugar to their own coffee at home; they simply stop corporations from Quietly overloading our daily food supply."
     },
     {
       "task_number": 8,
@@ -1250,7 +1259,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You are shopping in a furniture store and see an interesting bed. You have a friend, Jerry, who likes unusual furniture. Call Jerry, describe in detail what the bed is like, and ask him if he would like to consider buying it for his home.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Jerry, I'm browsing inside Westside Furniture right now and I just stopped dead in my tracks in front of a wild modern bed that has your name written all over it! Picture a giant hollow wooden cylinder formed by two huge circular wooden hoops, with wide green, yellow, and bright orange horizontal slats curving overhead and along the sides like a colourful retro tunnel. Tucked inside the frame is a sleek wooden platform mattress made up with bold purple sheets and purple-and-white pillows, paired with a matching cube nightstand. Since you're always hunting for unusual statement furniture for your loft, want me to text you the price tag so you can swing by and test it out today?"
     }
   ],
   "mock_number": 12

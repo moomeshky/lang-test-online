@@ -1125,7 +1125,8 @@
         "Explain who you feel was responsible and why."
       ],
       "email_tone": "formal",
-      "email_recipient": "Police"
+      "email_recipient": "Police",
+      "sample_answer": "Dear Traffic Investigation Officer,\n\nI am writing to submit a witness report regarding the two-vehicle collision I observed yesterday, Tuesday, October 14, at 5:40 p.m. at the intersection of King Street West and Bathurst Street. I was standing on the northeast sidewalk waiting to cross when the crash occurred directly in front of me.\n\nAlthough light rain had left the pavement slightly damp, visibility was clear and traffic lights were operating normally. Two vehicles and three people were involved: a silver Honda Civic carrying a male driver and a female passenger travelled eastbound through a solid green light, while a dark blue pickup truck driven by one man approached westbound to turn left onto Bathurst. Without yielding, the pickup accelerated across the oncoming lane and struck the Civic's front driver-side fender.\n\nIn my view, the pickup truck driver was completely responsible for the accident. Not only did he fail to yield on an unprotected left turn, but I also clearly saw him looking down at his phone screen moments before turning. Please reach out if you need further details.\n\nSincerely,\nDaniel Morrison"
     },
     {
       "task_number": 2,
@@ -1136,7 +1137,8 @@
       "max_words": 200,
       "prompt_text": "Your children’s school provides free school lunches. Usually the lunch is a hamburger, hotdog, or pizza. The children really enjoy the lunches. Some parents want to change the lunches so that the children eat salad or vegetables every day. The school asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words\n\nOption A: I would prefer the lunches stayed the same.\nOption B: I would prefer they changed the lunches.",
       "option_a": "I would prefer the lunches stayed the same.",
-      "option_b": "I would prefer they changed the lunches."
+      "option_b": "I would prefer they changed the lunches.",
+      "sample_answer": "In response to the school lunch survey, I strongly prefer Option B: changing the free lunch menu so students eat fresh salads and vegetables every day instead of regular hamburgers, hot dogs, and pizza.\n\nFirst, nutritious lunches directly improve children's energy and classroom focus. Fast-food items are typically high in sodium, saturated fat, and refined flour, which often leave kids sluggish during afternoon lessons. By contrast, crisp salads paired with grilled chicken, beans, and colourful vegetables provide steady nutrients that keep students alert and active all afternoon.\n\nSecond, serving daily vegetables at school builds lifelong healthy eating habits. Many parents struggle to get picky eaters to try greens at home, yet when children see their classmates enjoying carrot sticks, cucumber bowls, or roasted broccoli together at lunch, positive peer influence normalizes nutritious food early on.\n\nAdmittedly, children love the current comfort foods and might grumble at first, so the kitchen could include tasty dressings and occasional Friday pizza slices to ease the transition. All things considered, switching to vegetable-rich lunches is the best investment in our children's health and learning."
     }
   ],
   "speaking": [
@@ -1146,7 +1148,8 @@
       "title": "Task 1: Giving Advice",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Your friend’s cousin is visiting from abroad, and she loves shopping. Advise your friend on where to take his cousin shopping and which shops are the most interesting."
+      "prompt_text": "Your friend’s cousin is visiting from abroad, and she loves shopping. Advise your friend on where to take his cousin shopping and which shops are the most interesting.",
+      "sample_answer": "Hey Ryan, if your cousin loves shopping and wants places with real personality rather than just generic suburban malls, I'd plan a full two-stop day starting at a major flagship centre and finishing in a walkable boutique neighbourhood. Morning is the best time to take her to the Eaton Centre—or Yorkdale if she's into luxury labels—because she can check out quintessential Canadian brands she probably can't find back home, like Roots for cosy leather goods and fleece, Aritzia for tailored everyday fashion, and Lululemon. After grabbing lunch, though, definitely take her over to Kensington Market and Queen Street West, because that's where the truly memorable, one-of-a-kind shops are! Kensington is packed with curated vintage clothing stores, indie jewellery makers, and quirky record and spice shops tucked inside colourful Victorian houses, while Queen West has local Canadian streetwear designers and cool stationery boutiques. My biggest tip is to go on a weekday afternoon so fitting rooms aren't lined up out the door, and save room for artisanal coffee along the strip—she'll fly home with unique souvenirs nobody else has."
     },
     {
       "task_number": 2,
@@ -1154,7 +1157,8 @@
       "title": "Task 2: Talking about a Personal Experience",
       "prep_seconds": 30,
       "duration_seconds": 60,
-      "prompt_text": "Talk about a time when you helped someone. Maybe you can talk about helping a family member, a classmate, or a total stranger. Where were you, how did you help them, and how did it make you feel?"
+      "prompt_text": "Talk about a time when you helped someone. Maybe you can talk about helping a family member, a classmate, or a total stranger. Where were you, how did you help them, and how did it make you feel?",
+      "sample_answer": "Last January during a freezing snowstorm in Calgary, I noticed my elderly neighbour, Mr. Henderson, standing anxiously on his front porch staring down his steep driveway, which a passing city snowplow had just blocked with a knee-high ridge of heavy, icy snow. Knowing he had recently recovered from hip surgery and needed to get to a morning cardiology appointment, I grabbed my steel shovel and ice scraper right before logging into work and spent forty minutes clearing his entire walkway, steps, and driveway apron, plus brushing off his car. When he came out offering me twenty dollars, I smiled, refused the cash, and just asked him to drive safely. Helping him out left me buzzing with warmth all morning—it reminded me how small neighbourly gestures keep communities tight-knit."
     },
     {
       "task_number": 3,
@@ -1163,7 +1167,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_pic_S_1.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This sunny outdoor scene shows a lively community art fair set up across a wide green park dotted with white canopy tents featuring paintbrush-and-palette emblems and blue flags. Right in the centre foreground, a woman in a purple floral dress is holding her young son's hand while struggling to hold back her brown dog on a blue leash; the excited dog is lunging right toward two grey birds pecking near a red frisbee on the grass. Just behind her on the left, a smiling family of three walks away carrying a newly purchased painting. Over at the large rectangular tent on the right, draped with a bright yellow tablecloth covered in small framed artworks, three vendors are chatting with customers, including a woman inspecting a framed landscape and another shopper listening to an animated artist."
     },
     {
       "task_number": 4,
@@ -1172,7 +1177,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "In this picture, what do you think will most probably happen ?",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_pic_S_2.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Right away, that brown dog straining on the blue leash in the foreground is going to startle the two grey birds into flapping straight up into the sky before it can reach them. Because the woman in the purple dress already has her hands full holding onto her little boy, she'll probably plant her heels and tug firmly on the leash to steer her dog away from the red dish before anyone trips. Over at the busy right-hand art booth, both customers browsing the yellow table look genuinely engaged—the woman holding up the green-framed artwork on the left corner and the woman in the red dress chatting with the gesturing artist will likely buy pieces to take home, just like the happy family walking off on the left, while more park visitors wander between the remaining tents."
     },
     {
       "task_number": 5,
@@ -1221,7 +1227,8 @@
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "The children’s club you volunteer at is planning a field trip for the children aged 8 to 10, and you must help choose where they will go. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade another parent of the club that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
-      "compare_step2_prompt": "Another parent in the club is suggesting another activity for the fieldtrip. Persuade them that the activity you chose is more suitable by comparing the two."
+      "compare_step2_prompt": "Another parent in the club is suggesting another activity for the fieldtrip. Persuade them that the activity you chose is more suitable by comparing the two.",
+      "sample_answer": "Hi Sandra, I heard you suggested Paintball for our eight-to-ten-year-olds' club field trip, and while boys and girls are welcome there, I really think the Children's Farm is a much safer, more inclusive pick for this age group. Notice that the Paintball centre specifically warns that age restrictions apply and advertises letting players use the most powerful paintball gun—honestly, high-impact paintballs can leave painful bruises on eight-year-olds, scare quieter kids, and disqualify our youngest members completely! By contrast, the Children's Farm welcomes every single child in our group for only $10 per person, keeping costs affordable for families. Even better, hands-on activities like feeding the chickens and watching cows being milked are interactive, educational, and guaranteed fun without a single tear or safety waiver headache."
     },
     {
       "task_number": 6,
@@ -1229,7 +1236,8 @@
       "title": "Task 6: Dealing with a Difficult Situation",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your colleague, Adam, is going to visit a client tomorrow. He wants to dress informally to stress his individuality. Your co-worker, Suzanne, believes that formal style is always better.\nChoose ONE:EITHER\nTalk to Suzanne. Explain that informal clothing can be appropriate.\nOR\nTalk to Adam. Explain why formal clothing is better for a business meeting."
+      "prompt_text": "Your colleague, Adam, is going to visit a client tomorrow. He wants to dress informally to stress his individuality. Your co-worker, Suzanne, believes that formal style is always better.\nChoose ONE:EITHER\nTalk to Suzanne. Explain that informal clothing can be appropriate.\nOR\nTalk to Adam. Explain why formal clothing is better for a business meeting.",
+      "sample_answer": "Hey Adam, do you have two minutes before you wrap up your pitch deck for tomorrow's client visit? Suzanne mentioned you were thinking of wearing casual street clothes to showcase your personal style, and while I genuinely admire your creativity around our office, I'd strongly recommend going with sharp business-formal—or at least a tailored blazer and dress shirt—for tomorrow's first meeting. When a corporate client hasn't worked with us yet, first impressions carry huge weight, and dressing too casually can accidentally come across as unprepared or indifferent toward their business, before you even open your laptop. Once you've built trust and landed the account, showing off more relaxed personal flair is totally fine—and you can still wear a distinctive tie, watch, or pocket square tomorrow so your personality shines right alongside your professionalism!"
     },
     {
       "task_number": 7,
@@ -1237,7 +1245,8 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question.Question: Do you think car drivers should re-take the road test every 5 years? Explain your reasons."
+      "prompt_text": "Answer the following question.Question: Do you think car drivers should re-take the road test every 5 years? Explain your reasons.",
+      "sample_answer": "While road safety is critically important, I do not think forcing every licensed driver to retake an in-person road test every five years is a realistic or effective policy. First, think about the sheer logistical bottleneck and financial burden across Canada: provinces already struggle with multi-month backlogs at DriveTest and licensing centres just for new drivers, newcomers, and commercial truckers. Adding tens of millions of experienced commuters into mandatory five-year road exams would overwhelm testing offices, force working people to take unpaid time off, and tack on recurring government fees without targeting the actual causes of crashes. After all, most collisions involving experienced drivers don't happen because someone forgot how to parallel park—they happen because of distracted driving, speeding, or impatience, behaviours people easily hide during a fifteen-minute exam alongside an evaluator. Instead of blanket five-year retesting for everyone, provinces should use targeted, evidence-based measures: mandatory retesting for drivers who accumulate serious demerit points or at-fault collisions, quick online rules-refresher quizzes at renewal when traffic laws change, and medical vision screenings for seniors over eighty."
     },
     {
       "task_number": 8,
@@ -1246,7 +1255,8 @@
       "prep_seconds": 30,
       "duration_seconds": 60,
       "prompt_text": "You want to purchase this rug, but the store won’t let you take a photo. Call a family member. Provide a full and clear description of the rug you wish to buy, and ask your family member if you can buy the rug.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_pic_S_3.jpg"
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Mom, I'm inside that home decor shop downtown and I found the funniest statement rug for the kids' playroom, though store policy won't let me snap a photo! It's a rectangular bright-red rug trimmed with a bold royal-blue border, black fringes running all along the left edge, and a deep half-circle cutout curved out of the right side—almost like it's shaped to wrap right around the front legs of a wooden chair or round table, with two little tassels at the pointed right corners. What makes it really quirky is the centre: there's a big oval light-blue patch woven like a little window or swimming pool, with three cartoon kids' heads—one redhead, one brunette, and one with black hair—peeking their eyes right over the rim! Can I grab it while it's still in stock?"
     }
   ],
   "mock_number": 7
