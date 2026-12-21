@@ -17,7 +17,8 @@ import {
   LayoutGrid,
   Check,
 } from "lucide-react";
-import type { ExamQuestion } from "@/lib/questionsRepo";
+import type { ExamQuestion   resolveSourceType,
+} from "@/lib/questionsRepo";
 import {
   classifyCelpipQuestion,
   getCelpipCategoriesForTask,
@@ -162,6 +163,7 @@ export default function TaskQuestionCatalog({
   const [selectedTopicId, setSelectedTopicId] = useState<string>("all");
   const isCelpipW1 = isCelpip && resolveCelpipCanonicalTask(skill, taskId) === "celpip_w1";
   const [emailToneFilter, setEmailToneFilter] = useState<"all" | "formal" | "informal">("all");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "official" | "recall" | "original">("all");
 
   const publishedQuestions = useMemo(() => {
     return questions.filter((q) => (!q.status ? true : q.status === "published"));
@@ -175,7 +177,7 @@ export default function TaskQuestionCatalog({
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [taskId, searchQuery, activeTab, scoreSort, selectedTopicId, emailToneFilter]);
+  }, [taskId, searchQuery, activeTab, scoreSort, selectedTopicId, emailToneFilter, sourceFilter]);
 
   const { statsMap: remoteStatsMap, resetStatsMap } = useQuestionAttemptHistory(
     exam,
@@ -371,6 +373,10 @@ export default function TaskQuestionCatalog({
         return false;
       }
 
+
+      if (isCelpip && sourceFilter !== "all" && resolveSourceType(item) !== sourceFilter) {
+        return false;
+      }
 
       if (q) {
         const text = `${item.title ? item.title : ""} ${
@@ -596,6 +602,44 @@ export default function TaskQuestionCatalog({
               </span>
             </button>
           )}
+
+          {isCelpip && (
+            <div data-source-pills="true" className="inline-flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: "official", label: "رسمی" },
+                  { id: "recall", label: "تجربه قبلی" },
+                  { id: "original", label: "تالیفی" },
+                ] as const
+              ).map((opt) => {
+                const cnt = publishedQuestions.filter((q) => resolveSourceType(q) === opt.id).length;
+                const active = sourceFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setSourceFilter((prev) => (prev === opt.id ? "all" : opt.id))}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                      active
+                        ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                        : "bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                    <span
+                      dir="ltr"
+                      className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${
+                        active ? "bg-white/20 text-white" : "bg-white text-emerald-700"
+                      }`}
+                    >
+                      {cnt}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
         </div>
 
         {isCelpipW1 && (
