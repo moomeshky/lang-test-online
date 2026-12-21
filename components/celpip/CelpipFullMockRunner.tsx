@@ -381,7 +381,7 @@ export default function CelpipFullMockRunner({
       setStepTimerLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(id);
-  }, [currentStep.kind, currentStep.skill, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
+  }, [currentStep, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
 
   // Speaking prep / select / recording countdown
   const startSpeakingRecording = async (task: MockSpeakingTask) => {
@@ -534,7 +534,7 @@ export default function CelpipFullMockRunner({
         ? `Writing Task ${currentStep.task.task_number}`
         : currentStep.kind === "mic_check"
         ? "Speaking Mic Check"
-        : `Speaking Task ${currentStep.task.task_number}`;
+        : currentStep.kind === "speaking" ? `Speaking Task ${currentStep.task.task_number}` : "Speaking Task 5 Instructions";
 
     saveCelpipMockCheckpoint(mock.slug, {
       slug: mock.slug,
@@ -608,7 +608,7 @@ export default function CelpipFullMockRunner({
           ? `Writing Task ${currentStep.task.task_number}`
           : currentStep.kind === "mic_check"
           ? "Speaking Mic Check"
-          : `Speaking Task ${currentStep.task.task_number}`;
+          : currentStep.kind === "speaking" ? `Speaking Task ${currentStep.task.task_number}` : "Speaking Task 5 Instructions";
 
       saveCelpipMockCheckpoint(mock.slug, {
         slug: mock.slug,

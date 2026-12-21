@@ -219,7 +219,7 @@ function normalizeInputItem(item: RawQuestionPayload) {
     title,
     difficulty,
     is_prediction: isPrediction,
-      ...(item.question_number !== undefined && item.question_number !== null && String(item.question_number).trim() !== "" ? { question_number: String(item.question_number).trim() } : {}),
+      ...(String((item as Record<string, unknown>).question_number ?? "").trim() !== "" ? { question_number: String((item as Record<string, unknown>).question_number).trim() } : {}),
     status,
     curation_tier: curationTier,
     quality_score: qualityScore,
