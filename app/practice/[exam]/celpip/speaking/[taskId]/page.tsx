@@ -660,7 +660,7 @@ function CelpipSpeakingContent() {
             : 0;
 
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4 overflow-x-hidden">
+        <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4 overflow-x-hidden">
             
 
             {/* Question Navigator Carousel with Back to List Button */}
@@ -1261,7 +1261,7 @@ function CelpipSpeakingContent() {
                     className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
                     onClick={() => setZoomImageUrl(null)}
                 >
-                    <div className="relative max-w-5xl max-h-[90vh] bg-white p-3 rounded-2xl shadow-2xl">
+                    <div className="relative max-w-7xl max-h-[90vh] bg-white p-3 rounded-2xl shadow-2xl">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                             src={zoomImageUrl}

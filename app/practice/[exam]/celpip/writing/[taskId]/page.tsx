@@ -324,7 +324,7 @@ function CelpipWritingContent() {
 
     // Runner View
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-4 py-4 overflow-x-hidden">
+        <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4 overflow-x-hidden">
             
 
             {/* Question Navigator Carousel with Back to List Button */}

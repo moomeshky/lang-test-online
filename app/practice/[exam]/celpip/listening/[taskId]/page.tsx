@@ -409,7 +409,7 @@ function CelpipListeningContent() {
     }
 
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-[980px] w-full mx-auto px-3 sm:px-4 py-4">
+        <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4">
             
 
             {questions.length > 0 && (

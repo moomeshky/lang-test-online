@@ -486,7 +486,7 @@ export default function TaskQuestionCatalog({
 
   return (
     <div
-      className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5 pb-20"
+      className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5 pb-20"
       dir="rtl"
     >
       {/* ۱. هدر بالای تسک */}
