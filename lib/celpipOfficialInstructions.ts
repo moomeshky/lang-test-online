@@ -127,7 +127,7 @@ export const CELPIP_READING_PRACTICE_TASK = {
   instruction:
     "Using the drop-down menu (▾), choose the best option according to the information given in the message.",
   passage:
-    "Canada is surrounded on three sides by oceans.\n\nTo the north, the Arctic Ocean borders Yukon, Northwest Territories, and Nunavut.\n\nOff the west coast of British Columbia is the Pacific Ocean.\n\nThe Atlantic Ocean, meanwhile, sits to the east of Canada's Maritime provinces, which include Nova Scotia, New Brunswick, and Prince Edward Island.",
+    "Canada is surrounded on three sides by oceans. To the north, the Arctic Ocean borders Yukon, Northwest Territories, and Nunavut. Off the west coast of British Columbia is the Pacific Ocean. The Atlantic Ocean, meanwhile, sits to the east of Canada's Maritime provinces, which include Nova Scotia, New Brunswick, and Prince Edward Island.",
   statementPrefix: "1. Which province is on the Pacific Ocean?",
   options: [
     "British Columbia",
