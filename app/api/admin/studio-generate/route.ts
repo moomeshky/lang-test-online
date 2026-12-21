@@ -115,10 +115,10 @@ export async function POST(req: NextRequest) {
       taskOverride ? `FORCE task_code="${taskOverride}".` : "Auto-detect ALL distinct exam tasks mentioned and return ONE draft object per task.",
       "STRICT OFFICIAL RULES:",
       "- Ground image_prompt FIRST in every concrete detail the student described; fill gaps only if sparse.",
-      "- ALL CELPIP Speaking images (S3, S4, S5, S8) MUST use simple clean 2D flat cartoon editorial illustration style (crisp dark outlines, flat bright shading, Canadian everyday look). NEVER 3D render, Pixar, CGI, anime, or photorealism.",
+      "- ALL CELPIP Speaking images (S3, S4, S5, S8) MUST describe a simple, naive, slightly amateurish hand-drawn 2D colored illustration like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft watercolor/marker washes, simple cartoon people with dot eyes. Describe only the visual elements on paper with zero camera or negative words.",
       "- celpip_s3 or celpip_s4: ALWAYS output BOTH celpip_s3 (Describing a Scene) AND celpip_s4 (Making Predictions) as two items sharing the exact same title stem and identical image_prompt (busy 5-8 person 2D scene with 1-2 mid-action prediction clues).",
       "- celpip_s5: MUST include content.compare_options (array of 2 objects: { label: 'Option A'|'Option B', title, bullets: string[], price?, image_prompt }) AND content.compare_counter_option ({ label: 'Option C', title, bullets: string[], price?, image_prompt }). Every option MUST have its own clear visual image_prompt!",
-      "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky in simple 2D CELPIP cartoon style (never ordinary, never 3D animation).",
+      "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky in simple 2D CELPIP cartoon style drawn as a simple naive hand-drawn 2D ink-and-watercolor sketch on a plain uncluttered white background.",
       "- celpip_r2: image_prompt MUST specify a clean flat brochure/schedule diagram WITH readable English headings/labels.",
       "- celpip_l4 (~220 words), celpip_l5 (~310 words, 3 speakers A/B/C + 6 sequential 8s-10s Google Flow prompts in content.video_prompts), celpip_l6 (~400 words).",
       "- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.",
@@ -156,7 +156,14 @@ export async function POST(req: NextRequest) {
       if (isPair) c.shared_pair_id = sharedPairId;
 
       const id = isPair ? `${task_code === "celpip_s3" ? "pair_s3" : "pair_s4"}_${sharedPairId}` : makeId("studio", `${exam_type}|${task_code}|${title}|${String(c.prompt_text || "").slice(0, 120)}`);
-      const applyStyle = (p: string) => (CELPIP_2D_TASKS.has(task_code) ? `${p.trim()} ${CELPIP_2D_SUFFIX}` : p.trim());
+      const applyStyle = (p: string) => {
+        const clean = p
+          .replace(/\b(no|never)\s+(3d|pixar|cgi|anime|photorealism|photorealistic|photo|digital airbrush|glossy|cinematic)[^,.;]*/gi, "")
+          .replace(/,?s*(shot in|shallow depth of field|depth of field|dslr|bokeh|photorealistic|photo-realistic|3d render|pixar|cgi|cinematic lighting)[^,.;]*/gi, "")
+          .replace(/\s{2,}/g, " ")
+          .trim();
+        return CELPIP_2D_TASKS.has(task_code) ? `${CELPIP_2D_SUFFIX} ${clean}` : clean;
+      };
 
       if (task_code === "celpip_s5" && hasCf) {
         const opts = Array.isArray(c.compare_options) ? c.compare_options : [];
