@@ -2167,31 +2167,27 @@ export default function CelpipFullMockRunner({
       
       {/* ================= STEP: SPEAKING TASK 5 INSTRUCTIONS ================= */}
       {currentStep.kind === "speaking_s5_instructions" && (
-        <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
-          <div className="border-b-2 border-[#004f4d] pb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
-              Speaking Task 5: Comparing and Persuading
-            </h2>
-            <span className="text-[13px] font-semibold text-[#53565a]">
-              Selection: 60s • Prep: 60s • Recording: 60s
-            </span>
-          </div>
-
-          <div className="flex items-start gap-2 text-[15px] font-bold text-[#0d5692]">
-            <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+        <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-8 font-en">
+          <div className="flex items-center gap-2.5 text-[#3f4458]">
+            <span className="w-6 h-6 rounded-full bg-[#3f4458] text-white text-[13px] font-bold italic inline-flex items-center justify-center shrink-0 font-serif">
               i
             </span>
-            <span>This task has two stages before you speak. Read the instructions carefully before clicking Next.</span>
+            <h2 className="text-[28px] font-normal tracking-tight">Instructions</h2>
           </div>
 
-          <ul className="list-disc pl-8 space-y-3 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-[820px]">
-            <li>First, you will see two options. You have 60 seconds to choose ONE option that you prefer.</li>
-            <li>Next, you will be shown a third option chosen by someone else (such as a family member or colleague).</li>
-            <li>You will have 60 seconds to prepare your response and 60 seconds to speak.</li>
-            <li>Persuade the other person that your choice is better by comparing both options with specific details.</li>
-          </ul>
+          <div className="space-y-1 text-[20px] font-semibold text-[#0d5692] leading-[1.6]">
+            <p>This task is made up of THREE parts:</p>
+            <p>1. Choose an option</p>
+            <p>2. Preparation time</p>
+            <p>3. Speaking</p>
+          </div>
+
+          <p className="text-[20px] font-semibold text-[#0d5692]">
+            Click next to continue.
+          </p>
         </div>
       )}
+
 
       {/* ================= STEP: SPEAKING ================= */}
       {currentStep.kind === "speaking" && (() => {
