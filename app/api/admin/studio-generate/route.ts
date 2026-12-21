@@ -68,6 +68,30 @@ async function uploadToBucket(
   return { url: supabase.storage.from(BUCKET).getPublicUrl(storagePath).data.publicUrl };
 }
 
+const STUDIO_GEMINI_MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3.1-flash-lite",
+  "gemini-2.5-flash-lite",
+];
+async function fetchGeminiWithFallback(apiKey: string, payload: unknown): Promise<Response> {
+  let lastRes: Response | null = null;
+  for (const model of STUDIO_GEMINI_MODELS) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      }
+    );
+    if (res.ok) return res;
+    lastRes = res;
+    if (![404, 429, 500, 502, 503, 504].includes(res.status)) return res;
+  }
+  return lastRes as Response;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const auth = await requireAdmin(req);
@@ -104,11 +128,7 @@ export async function POST(req: NextRequest) {
     const parts: Array<Record<string, unknown>> = [{ text: `${sys}\n\nUSER INPUT:\n${text || "(see attached screenshot)"}` }];
     if (imageBase64) parts.push({ inline_data: { mime_type: imageMime, data: imageBase64.replace(/^data:[^;]+;base64,/, "") } });
 
-    const gRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ contents: [{ role: "user", parts }], generationConfig: { temperature: 0.4, responseMimeType: "application/json" } }),
-    });
+    const gRes = await fetchGeminiWithFallback(encodeURIComponent(apiKey), { contents: [{ role: "user", parts }], generationConfig: { temperature: 0.4, responseMimeType: "application/json" } });
     if (!gRes.ok) throw new Error(`Gemini error ${gRes.status}`);
     const gJson = await gRes.json();
     const rawStr = String(gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "[]").replace(/^```json\s*/i, "").replace(/\s*```$/, "").trim();
@@ -190,7 +210,7 @@ export async function POST(req: NextRequest) {
         curation_tier: "Needs Review" as const,
         quality_score: 0,
         audit_notes: "Created via Admin Question Studio v2 (pending review).",
-        content: c,
+        content: { ...c, source_type: "recall" },
       });
     }
 
