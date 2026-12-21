@@ -166,7 +166,7 @@ export default function ProgressiveAuthModal({
     }
 
     try {
-      const returnUrl = typeof window !== "undefined" ? window.location.href : "/dashboard";
+      const returnUrl = typeof window !== "undefined" ? window.location.pathname + window.location.search : "/dashboard";
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
@@ -233,6 +233,7 @@ export default function ProgressiveAuthModal({
           email: email.trim(),
           password,
           options: {
+            emailRedirectTo: `${typeof window !== "undefined" ? window.location.origin : ""}/auth/callback`,
             data: {
               full_name: fullName.trim(),
             },

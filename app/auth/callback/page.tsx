@@ -7,10 +7,23 @@ import { checkHasStudyPlan } from "@/lib/studyPlanStorage";
 import { isWhitelistedAdminEmail } from "@/lib/adminAuth";
 import { syncGuestDataToAccount } from "@/lib/guestSyncService";
 
+
+function safeReturnPath(raw: string | null): string | null {
+  if (!raw) return null;
+  if (raw.startsWith("/") && !raw.startsWith("//")) return raw;
+  try {
+    const parsed = new URL(raw);
+    if (typeof window !== "undefined" && parsed.origin === window.location.origin) {
+      return parsed.pathname + parsed.search + parsed.hash;
+    }
+  } catch {}
+  return null;
+}
+
 function CallbackHandler() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const returnTo = searchParams.get("returnTo");
+  const returnTo = safeReturnPath(searchParams.get("returnTo"));
   const [status, setStatus] = useState("در حال تأیید ورود...");
   const [isMounted, setIsMounted] = useState(false);
 
@@ -39,7 +52,7 @@ function CallbackHandler() {
           if (!userSession?.user) return;
           const u = userSession.user;
           const email = u.email || "";
-          const isAdmin = isWhitelistedAdminEmail(email);
+          const isAdmin = u.app_metadata?.role === "admin" || isWhitelistedAdminEmail(email);
           try {
             localStorage.setItem(
               "lang_auth_user",
@@ -70,8 +83,10 @@ function CallbackHandler() {
           }
         } else {
           // If no session yet, wait briefly or listen for onAuthStateChange
-          const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, newSession) => {
+          let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
+          const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
             if (newSession) {
+              if (fallbackTimer) clearTimeout(fallbackTimer);
               subscription.unsubscribe();
               syncSessionUser(newSession);
               try {
@@ -91,9 +106,10 @@ function CallbackHandler() {
           });
 
           // Timeout fallback
-          setTimeout(() => {
-            router.push("/dashboard");
-          }, 3000);
+          fallbackTimer = setTimeout(() => {
+            subscription.unsubscribe();
+            router.push("/auth/login");
+          }, 8000);
         }
       } catch {
         router.push("/dashboard");

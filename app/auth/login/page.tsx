@@ -53,7 +53,7 @@ function LoginForm() {
         if (session) {
           if (session.user) {
             const email = session.user.email || "";
-            const isAdmin = isWhitelistedAdminEmail(email);
+            const isAdmin = session.user.app_metadata?.role === "admin" || isWhitelistedAdminEmail(email);
             try {
               localStorage.setItem(
                 "lang_auth_user",
