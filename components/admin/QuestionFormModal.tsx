@@ -35,6 +35,10 @@ export default function QuestionFormModal({
   const [durationSeconds, setDurationSeconds] = useState(initialData?.duration_seconds || 60);
   const [difficulty, setDifficulty] = useState<Difficulty>(initialData?.difficulty || "Medium");
   const [isPrediction, setIsPrediction] = useState(initialData?.is_prediction || false);
+  const [sourceType, setSourceType] = useState<"official" | "recall" | "original">(
+    (initialData?.metadata?.source_type as "official" | "recall" | "original") ||
+      (initialData?.is_prediction ? "recall" : "official")
+  );
   const [questionNumber, setQuestionNumber] = useState(initialData?.question_number != null ? String(initialData.question_number) : "");
   const [isSaving, setIsSaving] = useState(false);
 
@@ -76,6 +80,7 @@ export default function QuestionFormModal({
       metadata: {
         ...initialData?.metadata,
         frequency: finalPrediction ? "high" : "standard",
+        source_type: sourceType,
         difficulty: difficulty.toLowerCase() as any,
       },
       prep_seconds: prepSeconds,
@@ -341,6 +346,21 @@ export default function QuestionFormModal({
               />
               <span>سوال پیش‌بینی / جدید (نمایش بعد از ۲۸ سوال ماک)</span>
             </label>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
+                نوع منبع سوال
+              </label>
+              <select
+                value={sourceType}
+                onChange={(e) => setSourceType(e.target.value as "official" | "recall" | "original")}
+                className="w-full px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs"
+              >
+                <option value="official">رسمی</option>
+                <option value="recall">تجربه قبلی</option>
+                <option value="original">تالیفی</option>
+              </select>
+            </div>
+
           </div>
 
           </div>
