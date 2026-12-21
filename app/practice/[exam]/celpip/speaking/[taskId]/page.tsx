@@ -1297,6 +1297,43 @@ function CelpipSpeakingContent() {
     );
 }
 
+
+function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
+  let s = String(raw || "").replace(/\r\n/g, "\n").trim();
+  if (taskNumber === 7) {
+    s = s.replace(/\s*(Question\s*:)/gi, "\n\n$1");
+  }
+  if (taskNumber === 6) {
+    // Ensure EITHER / OR sit on their own clean lines
+    s = s.replace(/\s+(EITHER\b)/gi, "\n\n$1");
+    s = s.replace(/\s+(OR\b)/gi, "\n\n$1");
+    const lines = s.split(/\n/);
+    return (
+      <>
+        {lines.map((line, idx) => {
+          const trimmed = line.trim();
+          const isOption = /^(EITHER|OR)\b/i.test(trimmed);
+          return (
+            <span
+              key={idx}
+              className={
+                isOption
+                  ? "block font-bold text-[#0f172a] dark:text-white my-1.5"
+                  : trimmed
+                  ? "block"
+                  : "block h-2"
+              }
+            >
+              {trimmed || " "}
+            </span>
+          );
+        })}
+      </>
+    );
+  }
+  return <span className="whitespace-pre-line">{s}</span>;
+}
+
 export default function CelpipSpeakingTaskPage() {
     return (
         <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading Speaking Task...</div>}>
