@@ -17,8 +17,8 @@ import {
   LayoutGrid,
   Check,
 } from "lucide-react";
-import type { ExamQuestion   resolveSourceType,
-} from "@/lib/questionsRepo";
+import type { ExamQuestion } from "@/lib/questionsRepo";
+import { resolveSourceType } from "@/lib/questionsRepo";
 import {
   classifyCelpipQuestion,
   getCelpipCategoriesForTask,
