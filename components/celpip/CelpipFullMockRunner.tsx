@@ -105,6 +105,22 @@ function formatSpeakingPrompt(taskNum: number, raw?: string): string {
     .trim();
 }
 
+
+function formatWritingTask2LeftPrompt(raw: string): string {
+  let s = String(raw || "").replace(/\r\n/g, "\n").trim();
+  // Remove duplicate instructions + word count + Option A/B from left pane
+  s = s.replace(/\n*Choose the option that you prefer[\s\S]*$/i, "");
+  s = s.replace(/\n*Option\s*A\s*:[\s\S]*$/i, "");
+  s = s.replace(/\n*Option\s*B\s*:[\s\S]*$/i, "");
+  s = s.replace(/\s*Write\s+(?:about\s+)?\d+\s*[-–]\s*\d+\s+words\.?/gi, "");
+  s = s.trim();
+  // Separate opening title ending in "Survey" from the scenario paragraph
+  s = s.replace(/^([A-Z][^\n.!?]{3,60}\bSurvey)\s+(?!\n)/, "$1\n\n");
+  // Also ensure a clean break after a leading colon/header line if present
+  s = s.replace(/^([^\n]{5,70}:)\s+(?!\n)/, "$1\n\n");
+  return s.trim();
+}
+
 export default function CelpipFullMockRunner({
   mock,
 }: CelpipFullMockRunnerProps) {
@@ -1983,7 +1999,7 @@ export default function CelpipFullMockRunner({
                 className="text-[14px] text-[#222222] leading-[1.65] whitespace-pre-line font-en"
                 dir="ltr"
               >
-                <span className="whitespace-pre-line">{task.prompt_text}</span>
+                <span className="whitespace-pre-line">{task.task_number === 2 ? formatWritingTask2LeftPrompt(task.prompt_text) : task.prompt_text}</span>
               </div>
             </div>
 

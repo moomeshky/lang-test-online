@@ -423,7 +423,7 @@ function CelpipWritingContent() {
                                 className="text-[14px] text-[#3d4145] leading-[1.65] font-en"
                                 dir="ltr"
                             >
-                                <p className="whitespace-pre-line leading-relaxed">{topicText}</p>
+                                <p className="whitespace-pre-line leading-relaxed">{isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText}</p>
 
                                 {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
                                 {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
@@ -662,6 +662,22 @@ function CelpipWritingContent() {
             />
         </div>
     );
+}
+
+
+function formatWritingTask2LeftPrompt(raw: string): string {
+  let s = String(raw || "").replace(/\r\n/g, "\n").trim();
+  // Remove duplicate instructions + word count + Option A/B from left pane
+  s = s.replace(/\n*Choose the option that you prefer[\s\S]*$/i, "");
+  s = s.replace(/\n*Option\s*A\s*:[\s\S]*$/i, "");
+  s = s.replace(/\n*Option\s*B\s*:[\s\S]*$/i, "");
+  s = s.replace(/\s*Write\s+(?:about\s+)?\d+\s*[-–]\s*\d+\s+words\.?/gi, "");
+  s = s.trim();
+  // Separate opening title ending in "Survey" from the scenario paragraph
+  s = s.replace(/^([A-Z][^\n.!?]{3,60}\bSurvey)\s+(?!\n)/, "$1\n\n");
+  // Also ensure a clean break after a leading colon/header line if present
+  s = s.replace(/^([^\n]{5,70}:)\s+(?!\n)/, "$1\n\n");
+  return s.trim();
 }
 
 export default function CelpipWritingTaskPage() {
