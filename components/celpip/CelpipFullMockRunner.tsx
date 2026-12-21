@@ -237,6 +237,16 @@ export default function CelpipFullMockRunner({
   useEffect(() => {
     setShowListeningTranscript(false);
     setIsTimerPaused(false);
+
+    if (
+      currentStep.kind === "practice_task" &&
+      (currentStep.skill === "reading" || currentStep.skill === "listening")
+    ) {
+      setStepTimerLeft(60);
+      setTimerSyncedStepIdx(stepIdx);
+      return;
+    }
+
     setMicError(null);
     stopActiveRecording();
 
@@ -288,10 +298,14 @@ export default function CelpipFullMockRunner({
 
   // Countdown effect for Listening / Reading / Writing (guarded by timerSyncedStepIdx so entering a new step NEVER auto-skips!)
   useEffect(() => {
+    const isPracticeTimed =
+      currentStep.kind === "practice_task" &&
+      (currentStep.skill === "reading" || currentStep.skill === "listening");
     if (
       currentStep.kind !== "listening" &&
       currentStep.kind !== "reading" &&
-      currentStep.kind !== "writing"
+      currentStep.kind !== "writing" &&
+      !isPracticeTimed
     ) {
       return;
     }
@@ -307,7 +321,7 @@ export default function CelpipFullMockRunner({
       setStepTimerLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(id);
-  }, [currentStep.kind, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
+  }, [currentStep.kind, currentStep.skill, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
 
   // Speaking prep / select / recording countdown
   const startSpeakingRecording = async (task: MockSpeakingTask) => {
@@ -958,7 +972,7 @@ export default function CelpipFullMockRunner({
               );
             })()}
 
-            {(currentStep.kind === "reading" || currentStep.kind === "writing") && (
+            {(currentStep.kind === "reading" || currentStep.kind === "writing" || (currentStep.kind === "practice_task" && (currentStep.skill === "reading" || currentStep.skill === "listening"))) && (
               <div className="text-[13px] font-en text-[#222222]">
                 <span>Time Remaining: </span>
                 <span
