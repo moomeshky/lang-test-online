@@ -127,34 +127,33 @@ function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
   let s = String(raw || "").replace(/\r\n/g, "\n").trim();
   if (taskNumber === 7) {
     s = s.replace(/\s*(Question\s*:)/gi, "\n\n$1").replace(/^\n+/, "");
+    return <span className="whitespace-pre-line">{s}</span>;
   }
   if (taskNumber === 6) {
-    // Ensure EITHER / OR sit on their own clean lines
-    s = s.replace(/\s+(EITHER\b)/gi, "\n\n$1");
-    s = s.replace(/\s+(OR\b)/gi, "\n\n$1");
-    const lines = s.split(/\n/);
+    // Split Choose ONE:, EITHER, Option 1, OR, Option 2 onto their exact official lines
+    s = s.replace(/\s*(Choose\s+ONE\s*:)/gi, "\n$1\n");
+    s = s.replace(/\s*:?\s*(EITHER)\b\s*/gi, "\n$1\n");
+    s = s.replace(/\s+(OR)\b\s*/gi, "\n$1\n");
+    s = s.replace(/\n{2,}/g, "\n").trim();
+    const lines = s.split("\n").map((l) => l.trim()).filter(Boolean);
     return (
-      <>
+      <span className="block space-y-1 text-[#111827]">
         {lines.map((line, idx) => {
-          const trimmed = line.trim();
-          const prevTrimmed = idx > 0 ? lines[idx - 1].trim() : "";
-          const isOption = /^(EITHER|OR)\b/i.test(trimmed) || /^(EITHER|OR)\s*$/i.test(prevTrimmed);
+          const isLabel = /^(Choose\s+ONE\s*:?|EITHER|OR)$/i.test(line);
           return (
             <span
               key={idx}
               className={
-                isOption
-                  ? "block font-extrabold text-[#000000] my-1.5"
-                  : trimmed
-                  ? "block"
-                  : "block h-2"
+                isLabel
+                  ? "block font-normal text-[#1f2937]"
+                  : "block font-bold text-[#111827]"
               }
             >
-              {trimmed || " "}
+              {line}
             </span>
           );
         })}
-      </>
+      </span>
     );
   }
   return <span className="whitespace-pre-line">{s}</span>;
