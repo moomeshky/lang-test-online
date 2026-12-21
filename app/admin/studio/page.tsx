@@ -28,6 +28,9 @@ export default function AdminStudioPage() {
   const [tgBusy, setTgBusy] = useState(false);
   const [watching, setWatching] = useState(false);
   const [watchMsg, setWatchMsg] = useState("");
+  const [syncLimit, setSyncLimit] = useState(20);
+  const [syncRunning, setSyncRunning] = useState(false);
+  const [syncLog, setSyncLog] = useState<string[]>([]);
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
@@ -86,7 +89,7 @@ export default function AdminStudioPage() {
       if (watching) {
         await fetch("http://127.0.0.1:8000/api/capture/stop", { method: "POST" });
         setWatching(false);
-        setWatchMsg("?????? ????? ??.");
+        setWatchMsg("شکارچی متوقف شد.");
       } else {
         const hdrs = await authHeaders();
         const exam = examOverride === "auto" ? "auto" : examOverride;
@@ -95,15 +98,48 @@ export default function AdminStudioPage() {
           method: "POST",
           headers: hdrs,
         });
-        if (!r.ok) throw new Error("????? ?? pteCrawler ??? ???? 8000 ?????? ???.");
+        if (!r.ok) throw new Error("اتصال به pteCrawler روی پورت 8000 برقرار نشد.");
         setWatching(true);
-        setWatchMsg("???? ???! ?? Win+Shift+S ??? ?? ?? ????? ?? ?? ?????? ? ??????? ????? ?? ???? ??????.");
+        setWatchMsg("فعال شد! با Win+Shift+S عکس بگیر تا خودکار به استودیو ارسال شود.");
       }
     } catch (e) {
-      setWatchMsg(e instanceof Error ? e.message : "??? ?? ????? ?? pteCrawler");
+      setWatchMsg(e instanceof Error ? e.message : "خطا در اتصال به pteCrawler");
     }
   };
 
+
+  
+  const startQueueSync = async () => {
+    try {
+      setSyncLog(["در حال اتصال به pteCrawler..."]);
+      const hdrs = await authHeaders();
+      const targetUrl = typeof window !== "undefined" ? window.location.origin : "https://lang-test-online.vercel.app";
+      const r = await fetch(`http://127.0.0.1:8000/api/studio-sync/start?limit=${syncLimit}&url=${encodeURIComponent(targetUrl)}`, {
+        method: "POST",
+        headers: hdrs,
+      });
+      const d = await r.json();
+      if (!r.ok || !d?.ok) throw new Error(d?.error || "شروع ارسال صف انجام نشد.");
+      setSyncRunning(true);
+      const timer = setInterval(async () => {
+        try {
+          const sr = await fetch("http://127.0.0.1:8000/api/studio-sync/status");
+          const sd = await sr.json();
+          if (Array.isArray(sd.log)) setSyncLog(sd.log);
+          if (!sd.running) {
+            clearInterval(timer);
+            setSyncRunning(false);
+          }
+        } catch {
+          clearInterval(timer);
+          setSyncRunning(false);
+        }
+      }, 2000);
+    } catch (e) {
+      setSyncRunning(false);
+      setSyncLog([e instanceof Error ? e.message : "خطا در اتصال به pteCrawler روی پورت 8000"]);
+    }
+  };
 
   const handleTelegramScan = async () => {
     setTgBusy(true); setError(""); setWarnings([]);
@@ -207,6 +243,22 @@ export default function AdminStudioPage() {
           {tgBusy ? "در حال اسکن..." : "اسکن و ساخت سوالات استاندارد"}
         </button>
       </div>
+
+      <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
+        <div className="flex flex-wrap gap-3 items-center">
+          <span className="text-sm font-bold whitespace-nowrap">ارسال صف pteCrawler به استودیو:</span>
+          <select value={syncLimit} onChange={(e) => setSyncLimit(Number(e.target.value))} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
+            {[5, 10, 20, 50].map((n) => <option key={n} value={n}>{n} سوال بعدی</option>)}
+          </select>
+          <button type="button" disabled={syncRunning} onClick={startQueueSync} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50">
+            {syncRunning ? "در حال ارسال صف..." : "ارسال صف تلگرام به استودیو"}
+          </button>
+        </div>
+        {syncLog.length > 0 && (
+          <pre dir="ltr" className="max-h-48 overflow-y-auto rounded-xl bg-slate-900 text-emerald-300 text-xs p-3 whitespace-pre-wrap">{syncLog.join("\n")}</pre>
+        )}
+      </div>
+
 
       <div className="space-y-4">
         {rows.map((r) => (
