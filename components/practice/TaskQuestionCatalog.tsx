@@ -162,7 +162,7 @@ export default function TaskQuestionCatalog({
   const [showTopicPanel, setShowTopicPanel] = useState<boolean>(false);
   const [selectedTopicId, setSelectedTopicId] = useState<string>("all");
   const isCelpipW1 = isCelpip && resolveCelpipCanonicalTask(skill, taskId) === "celpip_w1";
-  const [emailToneFilter, setEmailToneFilter] = useState<"all" | "formal" | "informal">("all");
+  const [emailToneFilter, sourceFilter, setEmailToneFilter] = useState<"all" | "formal" | "informal">("all");
   const [sourceFilter, setSourceFilter] = useState<"all" | "official" | "recall" | "original">("all");
 
   const publishedQuestions = useMemo(() => {
@@ -409,7 +409,7 @@ export default function TaskQuestionCatalog({
     isPte,
     isCelpip,
     isCelpipW1,
-    emailToneFilter,
+    emailToneFilter, sourceFilter,
     selectedTopicId,
     questionTopicMap,
   ]);
