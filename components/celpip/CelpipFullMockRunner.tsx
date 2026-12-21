@@ -2373,7 +2373,7 @@ export default function CelpipFullMockRunner({
                   <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                     i
                   </span>
-                  <span className="whitespace-pre-line">{formatSpeakingPrompt(task.task_number, task.prompt_text)}</span>
+                  <span className="whitespace-pre-line">{renderFormattedSpeakingPrompt(task.task_number, task.prompt_text)}</span>
                 </div>
 
                 {task.image_url ? (
