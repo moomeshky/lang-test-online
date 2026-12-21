@@ -121,6 +121,7 @@ export interface ListeningAudioSegment {
 }
 
 export interface QuestionContent {
+  source_type?: "official" | "recall" | "original";
   prompt_text?: string;
   passage_text?: string;
   document_2?: string;
