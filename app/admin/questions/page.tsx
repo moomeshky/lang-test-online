@@ -37,6 +37,7 @@ import {
   type SkillKey,
   type Difficulty,
   type ExamQuestion,
+  resolveSourceType,
 } from "@/lib/questionsRepo";
 import { FlagIcon } from "@/components/FlagIcon";
 import BulkQuestionImporter from "@/components/admin/BulkQuestionImporter";
@@ -58,6 +59,7 @@ export default function AdminQuestionsPage() {
   const [selectedFrequency, setSelectedFrequency] = useState<string>("all");
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
+  const [selectedSource, setSelectedSource] = useState<string>("all");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkBusy, setBulkBusy] = useState(false);
 
@@ -183,6 +185,7 @@ export default function AdminQuestionsPage() {
         if (freq !== selectedFrequency) return false;
       }
       if (selectedStatus !== "all" && (q.status || "published") !== selectedStatus) return false;
+      if (selectedSource !== "all" && resolveSourceType(q) !== selectedSource) return false;
       if (selectedDifficulty !== "all" && q.difficulty.toLowerCase() !== selectedDifficulty.toLowerCase()) {
         return false;
       }
@@ -196,7 +199,7 @@ export default function AdminQuestionsPage() {
       }
       return true;
     });
-  }, [questions, selectedExam, selectedSkill, selectedFrequency, selectedDifficulty, selectedStatus, searchQuery]);
+  }, [questions, selectedExam, selectedSkill, selectedFrequency, selectedDifficulty, selectedStatus, selectedSource, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
   const paginatedQuestions = useMemo(() => {
@@ -434,6 +437,16 @@ export default function AdminQuestionsPage() {
                 <option value="all">همه وضعیت‌ها</option>
                 <option value="published">منتشرشده</option>
                 <option value="quarantined">قرنطینه</option>
+              </select>
+              <select
+                value={selectedSource}
+                onChange={(e) => setSelectedSource(e.target.value)}
+                className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700"
+              >
+                <option value="all">همه منابع</option>
+                <option value="official">رسمی</option>
+                <option value="recall">تجربه قبلی</option>
+                <option value="original">تالیفی</option>
               </select>
             </div>
           </div>

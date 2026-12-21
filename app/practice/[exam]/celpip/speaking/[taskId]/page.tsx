@@ -22,6 +22,7 @@ import {
     loadQuestionsByTask,
     findTask,
     type ExamQuestion,
+  resolveSourceType,
 } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
@@ -325,6 +326,7 @@ function CelpipSpeakingContent() {
     );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [sourceFilter, setSourceFilter] = useState<"all" | "official" | "recall" | "original">("all");
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
 
     // Task 5 has 3 official stages: 60s Selection -> 60s Preparation -> 60s Recording
@@ -665,7 +667,40 @@ function CelpipSpeakingContent() {
 
             {/* Question Navigator Carousel with Back to List Button */}
             {questions.length > 0 && (
-                <QuestionNavigatorBar
+                
+            {/* sourceFilterBar */}
+            <div dir="rtl" className="flex flex-wrap items-center gap-1.5 px-1">
+              {(
+                [
+                  { id: "all", label: "همه" },
+                  { id: "official", label: "رسمی" },
+                  { id: "recall", label: "تجربه قبلی" },
+                  { id: "original", label: "تالیفی" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setSourceFilter(opt.id);
+                    const nextIdx =
+                      opt.id === "all"
+                        ? 0
+                        : questions.findIndex((q) => resolveSourceType(q) === opt.id);
+                    if (nextIdx >= 0) setCurrentIndex(nextIdx);
+                  }}
+                  className={`px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                    sourceFilter === opt.id
+                      ? "bg-slate-900 text-white border-slate-900"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  {opt.label} ({opt.id === "all" ? questions.length : questions.filter((q) => resolveSourceType(q) === opt.id).length})
+                </button>
+              ))}
+            </div>
+
+            <QuestionNavigatorBar
                     currentIndex={currentIndex}
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
