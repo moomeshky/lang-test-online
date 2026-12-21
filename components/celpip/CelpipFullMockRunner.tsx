@@ -67,6 +67,7 @@ type MockStep =
   | { kind: "reading"; part: MockReadingPart; index: number }
   | { kind: "writing"; task: MockWritingTask; index: number }
   | { kind: "mic_check" }
+  | { kind: "speaking_s5_instructions" }
   | { kind: "speaking"; task: MockSpeakingTask; index: number }
   | { kind: "report" };
 
@@ -174,7 +175,12 @@ export default function CelpipFullMockRunner({
       arr.push({ kind: "skill_instructions", skill: "speaking" });
       arr.push({ kind: "mic_check" });
       arr.push({ kind: "practice_task", skill: "speaking" });
-      mock.speaking.forEach((task, index) => arr.push({ kind: "speaking", task, index }));
+      mock.speaking.forEach((task, index) => {
+        if (task.task_number === 5) {
+          arr.push({ kind: "speaking_s5_instructions" });
+        }
+        arr.push({ kind: "speaking", task, index });
+      });
     }
     arr.push({ kind: "report" });
     return arr;
@@ -2117,6 +2123,35 @@ export default function CelpipFullMockRunner({
               {micError}
             </div>
           )}
+        </div>
+      )}
+
+      
+      {/* ================= STEP: SPEAKING TASK 5 INSTRUCTIONS ================= */}
+      {currentStep.kind === "speaking_s5_instructions" && (
+        <div dir="ltr" className="bg-white min-h-[580px] p-8 sm:p-10 space-y-6 font-en">
+          <div className="border-b-2 border-[#004f4d] pb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
+              Speaking Task 5: Comparing and Persuading
+            </h2>
+            <span className="text-[13px] font-semibold text-[#53565a]">
+              Selection: 60s • Prep: 60s • Recording: 60s
+            </span>
+          </div>
+
+          <div className="flex items-start gap-2 text-[15px] font-bold text-[#0d5692]">
+            <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+              i
+            </span>
+            <span>This task has two stages before you speak. Read the instructions carefully before clicking Next.</span>
+          </div>
+
+          <ul className="list-disc pl-8 space-y-3 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-[820px]">
+            <li>First, you will see two options. You have 60 seconds to choose ONE option that you prefer.</li>
+            <li>Next, you will be shown a third option chosen by someone else (such as a family member or colleague).</li>
+            <li>You will have 60 seconds to prepare your response and 60 seconds to speak.</li>
+            <li>Persuade the other person that your choice is better by comparing both options with specific details.</li>
+          </ul>
         </div>
       )}
 
