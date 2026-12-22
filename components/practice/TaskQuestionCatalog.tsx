@@ -574,37 +574,9 @@ export default function TaskQuestionCatalog({
             );
           })}
 
-          {isCelpip && topicCategoryStats.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowTopicPanel((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none max-w-full border ${
-                showTopicPanel || selectedTopicId !== "all"
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-2xs"
-                  : "bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-950/70"
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">
-                {selectedTopicObj
-                  ? `موضوع: ${selectedTopicObj.labelFa}`
-                  : "دسته‌بندی موضوعی"}
-              </span>
-              <span
-                dir="ltr"
-                className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
-                  showTopicPanel || selectedTopicId !== "all"
-                    ? "bg-white/20 text-white"
-                    : "bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300"
-                }`}
-              >
-                {topicCategoryStats.length}
-              </span>
-            </button>
-          )}
-
           {isCelpip && (
             <div data-source-pills="true" className="inline-flex flex-wrap items-center gap-1.5">
+              <span className="hidden sm:inline-block h-5 w-px bg-emerald-200 dark:bg-emerald-800/70 mx-1" aria-hidden="true" />
               {(
                 [
                   { id: "official", label: "رسمی" },
@@ -638,6 +610,33 @@ export default function TaskQuestionCatalog({
                 );
               })}
             </div>
+          )}
+
+          {isCelpip && topicCategoryStats.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowTopicPanel((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none max-w-full border ${
+                showTopicPanel || selectedTopicId !== "all"
+                  ? "bg-emerald-700 text-white border-emerald-700 shadow-2xs"
+                  : "bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">
+                {selectedTopicObj ? selectedTopicObj.labelFa : "دسته‌بندی موضوعی"}
+              </span>
+              <span
+                dir="ltr"
+                className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
+                  showTopicPanel || selectedTopicId !== "all"
+                    ? "bg-white/20 text-white"
+                    : "bg-white text-emerald-700"
+                }`}
+              >
+                {topicCategoryStats.length}
+              </span>
+            </button>
           )}
 
         </div>
@@ -684,96 +683,41 @@ export default function TaskQuestionCatalog({
         )}
 
         {isCelpip && showTopicPanel && topicCategoryStats.length > 0 && (
-          <div className="p-3.5 rounded-xl bg-surface/80 border border-indigo-200/80 dark:border-indigo-900/70 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-text-main">
-                <LayoutGrid className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                <span>انتخاب دسته‌بندی موضوعی تمرین‌ها</span>
-                <span className="text-[11px] font-normal text-text-muted hidden sm:inline">
-                  — موضوع مورد نظر خود را انتخاب کنید تا فقط تمرین‌های مرتبط نمایش داده شوند
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowTopicPanel(false)}
-                className="p-1 rounded-lg text-text-muted hover:text-text-main hover:bg-card transition cursor-pointer"
-                aria-label="بستن پنل دسته‌بندی موضوعی"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedTopicId("all");
-                }}
-                className={`flex items-center justify-between gap-2 p-3 rounded-xl border text-right transition cursor-pointer ${
-                  selectedTopicId === "all"
-                    ? "border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 shadow-2xs"
-                    : "border-card-border bg-card hover:border-indigo-300 dark:hover:border-indigo-700"
-                }`}
-              >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-text-main">
-                    <span>📚</span>
-                    <span className="truncate">همه موضوعات</span>
-                  </div>
-                  <div className="text-[11px] text-text-muted font-en mt-0.5 truncate" dir="ltr">
-                    All Topics
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-surface text-text-main border border-card-border">
-                    {publishedQuestions.length} تمرین
+          <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-emerald-100 dark:border-emerald-900/50">
+            <button
+              type="button"
+              onClick={() => setSelectedTopicId("all")}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+                selectedTopicId === "all"
+                  ? "bg-emerald-600 text-white border-emerald-600"
+                  : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-50"
+              }`}
+            >
+              <span>همه موضوعات</span>
+              <span dir="ltr" className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${selectedTopicId === "all" ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-700"}`}>
+                {publishedQuestions.length}
+              </span>
+            </button>
+            {topicCategoryStats.map(({ category, count }) => {
+              const isSelected = selectedTopicId === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => setSelectedTopicId((prev) => (prev === category.id ? "all" : category.id))}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
+                    isSelected
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-emerald-200 dark:border-emerald-800 hover:bg-emerald-50"
+                  }`}
+                >
+                  <span>{category.labelFa}</span>
+                  <span dir="ltr" className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${isSelected ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-700"}`}>
+                    {count}
                   </span>
-                  {selectedTopicId === "all" && (
-                    <Check className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                  )}
-                </div>
-              </button>
-
-              {topicCategoryStats.map(({ category, count, solvedCount: catSolved }) => {
-                const isSelected = selectedTopicId === category.id;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedTopicId(category.id);
-                    }}
-                    className={`flex items-center justify-between gap-2 p-3 rounded-xl border text-right transition cursor-pointer ${
-                      isSelected
-                        ? "border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 shadow-2xs"
-                        : "border-card-border bg-card hover:border-indigo-300 dark:hover:border-indigo-700"
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-text-main">
-                        <span>{category.emoji}</span>
-                        <span className="truncate">{category.labelFa}</span>
-                      </div>
-                      <div className="text-[11px] text-text-muted font-en mt-0.5 truncate" dir="ltr">
-                        {category.labelEn}
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-end gap-1 shrink-0">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${category.accentClass}`}
-                      >
-                        {count} تمرین
-                      </span>
-                      {catSolved > 0 && (
-                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                          {catSolved} انجام‌شده
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                </button>
+              );
+            })}
           </div>
         )}
 
