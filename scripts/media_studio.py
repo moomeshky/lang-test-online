@@ -1,5 +1,5 @@
 import re
-CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D watercolor and ink pen cartoon illustration, like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft pastel watercolor washes, simple cartoon people with dot eyes, drawn on paper:"
+CELPIP_2D_SUFFIX = "Simple amateurish 2D flat digital cartoon illustration in the style of early-2000s ESL textbook clipart, uniform thin black digital outlines, flat solid and simple gradient color fills, bright everyday colors, slightly stiff cartoon human proportions, clean uncluttered light background, even flat lighting:"
 
 CELPIP_2D_TASKS = {"celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"}
 CELPIP_S8_EXTRA = "isolated on a plain uncluttered white background, simple sketchy shadows"
@@ -7,7 +7,7 @@ CELPIP_S8_EXTRA = "isolated on a plain uncluttered white background, simple sket
 def apply_celpip_2d_style(prompt: str, task_type: str) -> str:
     t = (task_type or "").lower().strip()
     s = (prompt or "").strip()
-    if not any(k in t for k in ("celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "pair_s3", "pair_s4", "s3", "s4", "s5", "s8")):
+    if not any(k in t for k in ("celpip_s3", "celpip_s4", "celpip_s8", "pair_s3", "pair_s4", "s3", "s4", "s8")):
         return s
     # Strip photography/camera phrasing that forces realistic photos
     for pat in (
