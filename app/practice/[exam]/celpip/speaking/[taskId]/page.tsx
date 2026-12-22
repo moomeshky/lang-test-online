@@ -579,7 +579,7 @@ function CelpipSpeakingContent() {
                     wpm: wpm,
                     pause_count: pause_count,
                     recorded_seconds: Math.round(Number(transData.duration || 0)),
-                    target_duration_seconds: taskNum === 1 || taskNum === 7 ? 90 : 60,
+                    target_duration_seconds: Number(taskNum) === 1 || Number(taskNum) === 7 ? 90 : 60,
                     target_benchmark: "CLB 9",
                     user_id: userId,
                     audio_url: audioUrl,
