@@ -92,6 +92,36 @@ async function fetchGeminiWithFallback(apiKey: string, payload: unknown): Promis
   return lastRes as Response;
 }
 
+
+function normTitleTokens(s: string): Set<string> {
+  const stop = new Set(["the", "a", "an", "in", "on", "at", "of", "to", "for", "and", "or", "with", "scene", "unusual", "busy"]);
+  return new Set(
+    String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !stop.has(w))
+  );
+}
+
+function isDuplicateTitle(newTitle: string, existingTitles: string[]): string | null {
+  const nt = String(newTitle || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const nSet = normTitleTokens(newTitle);
+  for (const ex of existingTitles) {
+    const et = String(ex || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (!et) continue;
+    if (nt && nt === et) return ex;
+    const eSet = normTitleTokens(ex);
+    if (nSet.size >= 2 && eSet.size >= 2) {
+      let overlap = 0;
+      for (const w of nSet) if (eSet.has(w)) overlap++;
+      if (overlap / Math.min(nSet.size, eSet.size) >= 0.75) return ex;
+    }
+  }
+  return null;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const auth = await requireAdmin(req);
