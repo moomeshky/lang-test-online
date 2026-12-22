@@ -455,9 +455,10 @@ function CelpipSpeakingContent() {
     const imageKeyElements =
         currentQ?.content?.image_key_elements || currentQ?.content?.key_points || [];
     const sampleAnswer = currentQ?.content?.sample_answer || "";
-    const faTranslation = currentQ?.content?.fa_translation || "";
-    const shablons = currentQ?.content?.shablons || [];
-    const suggestedVocab = currentQ?.content?.suggested_vocab || [];
+    const faTranslation = currentQ?.content?.fa_translation || currentQ?.content?.explanation_fa || "";
+    const _defaultGuide = DEFAULT_CELPIP_SPEAKING_GUIDES[Number(taskNum) || 1] || DEFAULT_CELPIP_SPEAKING_GUIDES[1];
+    const shablons = (currentQ?.content?.shablons && currentQ.content.shablons.length > 0) ? currentQ.content.shablons : _defaultGuide.shablons;
+    const suggestedVocab = (currentQ?.content?.suggested_vocab && currentQ.content.suggested_vocab.length > 0) ? currentQ.content.suggested_vocab : _defaultGuide.vocab;
     const compareOptions = currentQ?.content?.compare_options || [];
     const compareCounterOption = currentQ?.content?.compare_counter_option || null;
     const compareStep1Prompt = currentQ?.content?.compare_step1_prompt || "";
@@ -1396,6 +1397,76 @@ function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
   }
   return <span className="whitespace-pre-line">{s}</span>;
 }
+
+
+const DEFAULT_CELPIP_SPEAKING_GUIDES: Record<number, { shablons: { label: string; phrase: string; fa: string }[]; vocab: string[] }> = {
+  1: {
+    shablons: [
+      { label: "Opening", phrase: "Hey [Name], I heard that you're thinking about... Here are a few practical tips that could really help.", fa: "شروع صمیمانه برای دوست" },
+      { label: "Advice 1", phrase: "First of all, I'd strongly recommend... because it will save you a lot of time and stress.", fa: "پیشنهاد اول با دلیل" },
+      { label: "Advice 2", phrase: "Another great idea is to... That way, you'll be much better prepared.", fa: "پیشنهاد دوم" },
+      { label: "Closing", phrase: "I hope these tips help! Let me know if you want to chat more before you go.", fa: "پایان‌بندی دوستانه" },
+    ],
+    vocab: ["strongly recommend", "practical approach", "in the long run", "pay off", "make sure to", "if I were in your shoes"],
+  },
+  2: {
+    shablons: [
+      { label: "Hook", phrase: "A memorable time when I experienced this was about [time] ago when...", fa: "شروع خاطره" },
+      { label: "Details", phrase: "At first, I felt quite [emotion], but things quickly took a turn when...", fa: "جزئیات و احساسات" },
+      { label: "Reflection", phrase: "Looking back, that experience really taught me the value of...", fa: "نتیجه‌گیری شخصی" },
+    ],
+    vocab: ["unforgettable", "caught off guard", "turned out to be", "looking back", "lesson learned", "gradually"],
+  },
+  3: {
+    shablons: [
+      { label: "Overview", phrase: "In this picture, I can see a lively [location] with several people doing different activities.", fa: "نمای کلی صحنه" },
+      { label: "Foreground", phrase: "In the foreground, on the left/right, there is...", fa: "پیش‌زمینه" },
+      { label: "Background", phrase: "Toward the back of the scene, someone is...", fa: "پس‌زمینه" },
+    ],
+    vocab: ["in the foreground", "in the background", "adjacent to", "appears to be", "bustling", "meanwhile"],
+  },
+  4: {
+    shablons: [
+      { label: "Prediction 1", phrase: "Based on what I see, it looks like [person] is just about to...", fa: "پیش‌بینی اول" },
+      { label: "Prediction 2", phrase: "In addition, because [clue], I predict that...", fa: "پیش‌بینی دوم با سرنخ" },
+      { label: "Outcome", phrase: "Overall, a few minutes from now, the situation will probably...", fa: "جمع‌بندی احتمالی" },
+    ],
+    vocab: ["is about to", "most likely", "in all likelihood", "as a result", "probably", "within moments"],
+  },
+  5: {
+    shablons: [
+      { label: "Stance", phrase: "Hi [Name], I know you prefer [Option C], but I really think [My Choice] is a much better fit for us.", fa: "شروع متقاعدسازی" },
+      { label: "Contrast", phrase: "While [Option C] offers..., [My Choice] is far more practical because...", fa: "مقایسه مستقیم" },
+      { label: "Persuasion", phrase: "So overall, choosing [My Choice] would definitely give us better value.", fa: "دعوت به تصمیم" },
+    ],
+    vocab: ["on the other hand", "far more practical", "better value", "long-term benefits", "while it's true that", "all things considered"],
+  },
+  6: {
+    shablons: [
+      { label: "Empathy", phrase: "Hi [Name], I really appreciate your perspective, and this is a tough situation for both of us.", fa: "همدلی اولیه" },
+      { label: "Explanation", phrase: "Unfortunately, the main reason I have to suggest this is that...", fa: "توضیح دلیل" },
+      { label: "Compromise", phrase: "How about we meet halfway and... That way, everyone feels respected.", fa: "پیشنهاد مصالحه" },
+    ],
+    vocab: ["completely understand", "delicate situation", "meet halfway", "compromise", "fair solution", "appreciate your patience"],
+  },
+  7: {
+    shablons: [
+      { label: "Opinion", phrase: "In my opinion, I strongly agree/disagree with the idea that...", fa: "موضع شفاف" },
+      { label: "Reason 1", phrase: "First and foremost, this matters because...", fa: "دلیل اصلی" },
+      { label: "Reason 2", phrase: "Furthermore, from a practical standpoint, ...", fa: "دلیل دوم" },
+      { label: "Closing", phrase: "For these reasons, I firmly believe that...", fa: "جمع‌بندی قاطع" },
+    ],
+    vocab: ["firmly believe", "first and foremost", "compelling reason", "on balance", "consequently", "in the long term"],
+  },
+  8: {
+    shablons: [
+      { label: "Call Opening", phrase: "Hi [Name], you're not going to believe what I'm looking at right now!", fa: "شروع تماس تلفنی" },
+      { label: "Describe", phrase: "It looks like a bizarre mix of... with [unusual details].", fa: "توصیف شیء/صحنه عجیب" },
+      { label: "Question", phrase: "Should I take a photo or come see you about it?", fa: "پایان طبیعی" },
+    ],
+    vocab: ["bizarre", "eye-catching", "resembles", "covered in", "oddly shaped", "stand out"],
+  },
+};
 
 export default function CelpipSpeakingTaskPage() {
     return (
