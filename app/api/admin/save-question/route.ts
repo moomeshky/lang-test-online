@@ -364,7 +364,6 @@ export async function DELETE(req: NextRequest) {
     if (errFlat && errFlat.code !== "42P01" && errFlat.code !== "PGRST205") {
       console.warn("[save-question] legacy questions delete notice:", errFlat.message);
     }
-    }
 
     return NextResponse.json({ success: true, message: "سوال با موفقیت حذف گردید." });
   } catch (err: unknown) {
