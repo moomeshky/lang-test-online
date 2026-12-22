@@ -340,6 +340,8 @@ function CelpipSpeakingContent() {
 
     const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
     const [recordedUrl, setRecordedUrl] = useState<string | null>(null);
+    const [liveBrowserTranscript, setLiveBrowserTranscript] = useState<string>("");
+    const [actualRecordedSec, setActualRecordedSec] = useState<number>(0);
     const [isEvaluating, setIsEvaluating] = useState(false);
     const [evaluationResult, setEvaluationResult] = useState<SpeakingEvaluationResponse | null>(null);
     const [transcriptionResult, setTranscriptionResult] = useState<{
@@ -371,6 +373,8 @@ function CelpipSpeakingContent() {
     const resetEvaluationState = () => {
         setRecordedBlob(null);
         setRecordedUrl(null);
+        setLiveBrowserTranscript("");
+        setActualRecordedSec(0);
         setIsEvaluating(false);
         setEvaluationResult(null);
         setTranscriptionResult(null);
@@ -483,10 +487,19 @@ function CelpipSpeakingContent() {
         setIsEvaluating(true);
         setEvaluationError(null);
         try {
-            // 1. Transcribe audio via Whisper
+            // 1. Transcribe audio via Whisper / Gemini STT
             const formData = new FormData();
-            formData.append("file", recordedBlob, "speaking_recording.webm");
+            const isWav = recordedBlob.type.includes("wav");
+            formData.append("file", recordedBlob, isWav ? "speaking_recording.wav" : "speaking_recording.webm");
             formData.append("language", "en");
+            const effectiveDuration =
+                actualRecordedSec > 0
+                    ? actualRecordedSec
+                    : Math.max(1, totalRecSec - recordSeconds);
+            formData.append("duration", String(effectiveDuration));
+            if (liveBrowserTranscript.trim()) {
+                formData.append("transcript", liveBrowserTranscript.trim());
+            }
 
             const transRes = await fetch("/api/ai/transcribe-audio", {
                 method: "POST",
@@ -706,7 +719,7 @@ function CelpipSpeakingContent() {
             )}
 
             <ParagonExamFrame
-                title={`Speaking Task ${taskNum}: ${currentQ?.task_title || taskMeta.title}`}
+                title={`Speaking Task ${taskNum}: ${(currentQ?.task_title || taskMeta.title).replace(/^Task\s+\d+:\s*/i, "")}`}
                 rightHeaderContent={
                     <div className="flex flex-wrap items-center gap-2.5 text-[12px] font-en">
                         {!isSimulation && (
@@ -1131,9 +1144,11 @@ function CelpipSpeakingContent() {
                                         setRecordSeconds(totalRecSec);
                                         setPhase("prep");
                                     }}
-                                    onRecordingComplete={(blob, url) => {
+                                    onRecordingComplete={(blob, url, _mime, liveText, recSec) => {
                                         setRecordedBlob(blob);
                                         setRecordedUrl(url);
+                                        if (liveText) setLiveBrowserTranscript(liveText);
+                                        if (recSec) setActualRecordedSec(recSec);
                                         setPhase("finished");
                                     }}
                                 />
