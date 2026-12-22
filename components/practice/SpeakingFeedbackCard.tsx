@@ -1169,7 +1169,7 @@ export default function SpeakingFeedbackCard({
           <div className="p-6 rounded-xl bg-surface/60 border border-card-border flex flex-col items-center justify-center gap-2 text-center">
             <Loader2 className="w-6 h-6 animate-spin text-primary" />
             <p className="text-xs sm:text-sm font-bold text-text-main">
-              در حال محاسبه نمرات Content، Pronunciation و Oral Fluency...
+              در حال محاسبه نمرات Content/Coherence، Vocabulary، Listenability و Task Fulfillment...
             </p>
           </div>
         )}
