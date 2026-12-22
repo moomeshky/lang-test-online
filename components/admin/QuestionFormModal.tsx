@@ -164,13 +164,13 @@ export default function QuestionFormModal({
             const orig = (initOpts?.[i] || {}) as Record<string, unknown>;
             const card = s5Opts[i];
             const specsArr = card.specsText.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-            return { ...orig, title: card.title, name: card.title, price: card.price || undefined, specs: specsArr, bullets: specsArr, image_url: card.image_url || undefined };
+            return { ...orig, id: String(orig.id || (i === 0 ? 'opt-a' : 'opt-b')), badge: String(orig.badge || (i === 0 ? 'Option A' : 'Option B')), title: card.title, name: card.title, price: card.price || undefined, specs: specsArr, bullets: specsArr, image_url: card.image_url || undefined };
           }),
           compare_counter_option: (() => {
             const orig = (initCounter || {}) as Record<string, unknown>;
             const card = s5Opts[2];
             const specsArr = card.specsText.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
-            return { ...orig, title: card.title, name: card.title, price: card.price || undefined, specs: specsArr, bullets: specsArr, image_url: card.image_url || undefined };
+            return { ...orig, id: String(orig.id || 'opt-c'), badge: String(orig.badge || 'Alternative Choice'), title: card.title, name: card.title, price: card.price || undefined, specs: specsArr, bullets: specsArr, image_url: card.image_url || undefined };
           })(),
         } : {}),
         passage_text: passageText,

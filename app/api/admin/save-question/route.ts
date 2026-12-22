@@ -365,6 +365,25 @@ export async function DELETE(req: NextRequest) {
       console.warn("[save-question] legacy questions delete notice:", errFlat.message);
     }
 
+    
+    // Auto-sync shared image between paired S3 <-> S4 questions
+    for (const savedRow of normalizedRows) {
+      const pairId = (savedRow.content as Record<string, unknown> | undefined)?.shared_pair_id;
+      if (!pairId) continue;
+      const newImg = (savedRow.content as Record<string, unknown> | undefined)?.image_url;
+      const { data: siblings } = await sb
+        .from("exam_questions")
+        .select("id, content")
+        .eq("content->>shared_pair_id", String(pairId))
+        .neq("id", savedRow.id);
+      for (const sib of siblings || []) {
+        await sb
+          .from("exam_questions")
+          .update({ content: { ...(sib.content || {}), image_url: newImg ?? null } })
+          .eq("id", sib.id);
+      }
+    }
+
     return NextResponse.json({ success: true, message: "سوال با موفقیت حذف گردید." });
   } catch (err: unknown) {
     return NextResponse.json(
