@@ -60,6 +60,8 @@ export default function AdminQuestionsPage() {
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedSource, setSelectedSource] = useState<string>("all");
+  const [selectedTask, setSelectedTask] = useState<string>("all");
+  const [taskNumFilter, setTaskNumFilter] = useState<string>("");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bulkBusy, setBulkBusy] = useState(false);
 
@@ -176,6 +178,29 @@ export default function AdminQuestionsPage() {
   };
 
   // Filtered list
+  const availableTasks = useMemo(() => {
+    const s = new Set<string>();
+    for (const q of questions) {
+      if (selectedExam !== "all" && q.exam_type !== selectedExam) continue;
+      if (selectedSkill !== "all" && q.skill !== selectedSkill) continue;
+      if (q.task_code) s.add(q.task_code);
+    }
+    return Array.from(s).sort();
+  }, [questions, selectedExam, selectedSkill]);
+
+  const taskPositionMap = useMemo(() => {
+    const map = new Map<string, number>();
+    const counters = new Map<string, number>();
+    for (const q of questions) {
+      if ((q.status || "published") !== "published") continue;
+      const k = q.task_code || "";
+      const next = (counters.get(k) || 0) + 1;
+      counters.set(k, next);
+      map.set(q.id, next);
+    }
+    return map;
+  }, [questions]);
+
   const filteredQuestions = useMemo(() => {
     return questions.filter((q) => {
       if (selectedExam !== "all" && q.exam_type !== selectedExam) return false;
@@ -186,6 +211,13 @@ export default function AdminQuestionsPage() {
       }
       if (selectedStatus !== "all" && (q.status || "published") !== selectedStatus) return false;
       if (selectedSource !== "all" && resolveSourceType(q) !== selectedSource) return false;
+      if (selectedTask !== "all" && q.task_code !== selectedTask) return false;
+      if (taskNumFilter.trim()) {
+        const want = taskNumFilter.trim().replace(/^#+/, "");
+        const pos = String(taskPositionMap.get(q.id) || "");
+        const qnum = String(q.question_number || "").replace(/^#+/, "");
+        if (pos !== want && qnum !== want) return false;
+      }
       if (selectedDifficulty !== "all" && q.difficulty.toLowerCase() !== selectedDifficulty.toLowerCase()) {
         return false;
       }
@@ -199,7 +231,7 @@ export default function AdminQuestionsPage() {
       }
       return true;
     });
-  }, [questions, selectedExam, selectedSkill, selectedFrequency, selectedDifficulty, selectedStatus, selectedSource, searchQuery]);
+  }, [questions, selectedExam, selectedSkill, selectedFrequency, selectedDifficulty, selectedStatus, selectedSource, selectedTask, taskNumFilter, taskPositionMap, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / pageSize));
   const paginatedQuestions = useMemo(() => {
@@ -402,33 +434,25 @@ export default function AdminQuestionsPage() {
 
               {/* Frequency Filter */}
               <select
-                value={selectedFrequency}
-                onChange={(e) => {
-                  setSelectedFrequency(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none"
+                value={selectedTask}
+                onChange={(e) => setSelectedTask(e.target.value)}
+                className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700"
               >
-                <option value="all">تکرار / فرکانس</option>
-                <option value="high">پرتکرار (Real Exam 🔥)</option>
-                <option value="medium">متوسط (Medium)</option>
-                <option value="standard">استاندارد (Standard)</option>
+                <option value="all">همه تسک‌ها</option>
+                {availableTasks.map((tc) => (
+                  <option key={tc} value={tc}>{tc}</option>
+                ))}
               </select>
 
               {/* Difficulty Filter */}
-              <select
-                value={selectedDifficulty}
-                onChange={(e) => {
-                  setSelectedDifficulty(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none"
-              >
-                <option value="all">سطح دشواری</option>
-                <option value="easy">Easy (ساده)</option>
-                <option value="medium">Medium (متوسط)</option>
-                <option value="hard">Hard (دشوار)</option>
-              </select>
+              <input
+                type="text"
+                dir="ltr"
+                value={taskNumFilter}
+                onChange={(e) => setTaskNumFilter(e.target.value)}
+                placeholder="شماره # (مثلاً 34)"
+                className="w-36 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-700"
+              />
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
@@ -485,7 +509,7 @@ export default function AdminQuestionsPage() {
                     <th className="py-3 px-4 font-bold text-start">آزمون و مهارت</th>
                   <th className="py-3 px-4 font-bold text-start">عنوان تسک و سوال</th>
                   <th className="py-3 px-4 font-bold text-start">بخشی از متن پرامپت</th>
-                  <th className="py-3 px-4 font-bold text-start">فرکانس و سطح</th>
+                  <th className="py-3 px-4 font-bold text-start">شماره و منبع</th>
                   <th className="py-3 px-4 font-bold text-center">وضعیت</th>
                   <th className="py-3 px-4 font-bold text-center">عملیات</th>
                 </tr>
