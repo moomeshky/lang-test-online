@@ -1056,7 +1056,7 @@ export default function CelpipFullMockRunner({
   return (
     <div className="min-h-[calc(100vh-4rem)] w-full bg-[#f4f5f7] dark:bg-slate-950 py-5 px-2 sm:px-4">
       {/* Official Paragon CELPIP-General Centered 980px Exam Window */}
-      <div className="max-w-[980px] w-full mx-auto bg-white border border-[#cccccc] shadow-sm flex flex-col">
+      <div className="max-w-7xl w-full mx-auto bg-white border border-[#cccccc] shadow-sm flex flex-col">
         {/* Official Top Silver-Grey Header Bar (44px) */}
         <div
           dir="ltr"

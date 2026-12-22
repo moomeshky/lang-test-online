@@ -49,7 +49,7 @@ function CelpipMockRunnerPageContent() {
 
   if (isLoading) {
     return (
-      <div className="max-w-4xl mx-auto p-12 text-center space-y-3" dir="rtl">
+      <div className="max-w-7xl mx-auto p-12 text-center space-y-3" dir="rtl">
         <div className="w-10 h-10 border-4 border-[var(--theme-primary)] border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-sm font-bold text-text-main">در حال آماده‌سازی آزمون کامل ماک {mockId.toUpperCase()}...</p>
       </div>
