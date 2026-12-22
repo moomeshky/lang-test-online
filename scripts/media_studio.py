@@ -1,5 +1,5 @@
 import re
-CELPIP_2D_SUFFIX = "Simple amateurish 2D flat digital cartoon illustration in the style of early-2000s ESL textbook clipart, uniform thin black digital outlines, flat solid and simple gradient color fills, bright everyday colors, slightly stiff cartoon human proportions, clean uncluttered light background, even flat lighting:"
+CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, simple everyday cartoon people and objects, clean uncluttered light background:"
 
 CELPIP_2D_TASKS = {"celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"}
 CELPIP_S8_EXTRA = "isolated on a plain uncluttered white background, simple sketchy shadows"
@@ -355,6 +355,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 c = dict(row.get("content") or {})
                 prompt = apply_celpip_2d_style(c.get("image_prompt") or make_free_image_prompt(row), str(row.get("task_type") or row.get("task") or row.get("question_type") or row.get("part") or row.get("section") or row.get("id") or ""))
                 print("FINAL IMG PROMPT:", prompt, flush=True)
+                if any(k in str(row.get("task_code") or row.get("task_type") or row.get("id") or "").lower() for k in ("celpip_s3", "celpip_s4", "celpip_s8", "pair_s3", "pair_s4")) and "simple naive hand-drawn 2d colored cartoon" not in prompt.lower():
+                    prompt = f"{CELPIP_2D_SUFFIX} {prompt.strip()}"
+                print("FORCED 2D PROMPT:", prompt, flush=True)
                 img_bytes, ct, ext = generate_free_image_bytes(prompt)
                 path = f"images/{qid}.{ext}"
                 SB.storage.from_(BUCKET).upload(path, img_bytes, {"content-type": ct, "upsert": "true"})

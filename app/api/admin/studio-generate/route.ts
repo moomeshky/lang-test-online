@@ -5,7 +5,7 @@ import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
-const CELPIP_2D_SUFFIX = "Simple amateurish 2D flat digital cartoon illustration in the style of early-2000s ESL textbook clipart, uniform thin black digital outlines, flat solid and simple gradient color fills, bright everyday colors, slightly stiff cartoon human proportions, clean uncluttered light background, even flat lighting:";
+const CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, simple everyday cartoon people and objects, clean uncluttered light background:";
 const BUCKET = "exam-media";
 
 async function requireAdmin(req: NextRequest) {
