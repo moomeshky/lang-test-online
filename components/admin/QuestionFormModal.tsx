@@ -201,7 +201,7 @@ export default function QuestionFormModal({
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
       dir="rtl"
     >
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-2xl w-full flex flex-col overflow-hidden max-h-[92vh]">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-4xl w-full flex flex-col overflow-hidden max-h-[92vh]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -424,7 +424,7 @@ export default function QuestionFormModal({
             
           
           {isS5Task && (
-            <div className="rounded-xl border border-amber-300/70 bg-amber-50/40 dark:bg-amber-950/20 p-3 space-y-2.5">
+            <div className="col-span-full w-full rounded-xl border border-amber-300/70 bg-amber-50/40 dark:bg-amber-950/20 p-3.5 space-y-3">
               <div className="text-[11px] font-bold text-amber-900 dark:text-amber-200">
                 ویرایشگر ۳ کارت مقایسه (Speaking Task 5 — Option A / B / C)
               </div>
@@ -459,7 +459,7 @@ export default function QuestionFormModal({
           )}
 
           {/* Direct Media Upload / Replace / Delete */}
-          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-2.5">
+          <div className="col-span-full w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3.5 space-y-3">
             <div className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
               مدیریت مستقیم فایل‌های مدیا (عکس / صوت / ویدیو)
             </div>
@@ -516,7 +516,7 @@ export default function QuestionFormModal({
           </div>
 
           {/* Row 6b: Order Number & Prediction Flag (All Exams) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 items-end">
+          <div className="col-span-full w-full grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 items-end">
             <div>
               <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-400 mb-1">
                 شماره ترتیب سوال (برای پیش‌بینی: 29 به بالا)
