@@ -1,5 +1,6 @@
 "use client";
 
+import { getSupabaseClient } from "@/lib/supabase";
 import React, { useState, useEffect } from "react";
 import { Plus, X, Edit3 } from "lucide-react";
 import {
@@ -42,6 +43,39 @@ export default function QuestionFormModal({
   );
   const [questionNumber, setQuestionNumber] = useState(initialData?.question_number != null ? String(initialData.question_number) : "");
   const [isSaving, setIsSaving] = useState(false);
+  const [imageUrl, setImageUrl] = useState<string>(initialData?.content?.image_url || "");
+  const [audioUrl, setAudioUrl] = useState<string>(initialData?.content?.audio_url || "");
+  const [videoUrl, setVideoUrl] = useState<string>(initialData?.content?.video_url || "");
+  const [mediaBusy, setMediaBusy] = useState<string | null>(null);
+  const [mediaError, setMediaError] = useState<string>("");
+
+  const handleUploadMedia = async (file: File, kind: "image" | "audio" | "video") => {
+    setMediaBusy(kind);
+    setMediaError("");
+    try {
+      const sb = getSupabaseClient();
+      const token = (await sb?.auth.getSession())?.data.session?.access_token;
+      if (!token) throw new Error("نشست ادمین یافت نشد.");
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("kind", kind);
+      fd.append("questionId", initialData?.id || "new");
+      const res = await fetch("/api/admin/upload-exam-media", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: fd,
+      });
+      const d = await res.json();
+      if (!res.ok || !d?.success) throw new Error(d?.error || "آپلود ناموفق بود");
+      if (kind === "image") setImageUrl(d.url);
+      if (kind === "audio") setAudioUrl(d.url);
+      if (kind === "video") setVideoUrl(d.url);
+    } catch (err) {
+      setMediaError(err instanceof Error ? err.message : "خطا در آپلود فایل");
+    } finally {
+      setMediaBusy(null);
+    }
+  };
 
   const availableTasks = getTasks(examType, skill);
 
@@ -75,6 +109,9 @@ export default function QuestionFormModal({
         ...initialData?.content,
         source_type: sourceType,
         prompt_text: promptText,
+        image_url: imageUrl || undefined,
+        audio_url: audioUrl || undefined,
+        video_url: videoUrl || undefined,
         passage_text: passageText,
         sample_answer: sampleAnswer,
         options: initialData?.content?.options,
@@ -324,6 +361,64 @@ export default function QuestionFormModal({
               </select>
             </div>
             
+          
+          {/* Direct Media Upload / Replace / Delete */}
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-2.5">
+            <div className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
+              مدیریت مستقیم فایل‌های مدیا (عکس / صوت / ویدیو)
+            </div>
+            {mediaError && <div className="text-[11px] text-rose-600 font-bold">{mediaError}</div>}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300">تصویر سوال</div>
+                {imageUrl && <img src={imageUrl} alt="preview" className="w-full h-20 object-cover rounded" />}
+                <div className="flex gap-1.5">
+                  <label className="flex-1 text-center px-2 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold cursor-pointer">
+                    {mediaBusy === "image" ? "..." : imageUrl ? "جایگزینی" : "آپلود"}
+                    <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && handleUploadMedia(e.target.files[0], "image")} />
+                  </label>
+                  {imageUrl && (
+                    <button type="button" onClick={() => setImageUrl("")} className="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[11px] font-bold cursor-pointer">
+                      حذف
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300">فایل صوتی</div>
+                {audioUrl && <audio controls src={audioUrl} className="w-full h-8" />}
+                <div className="flex gap-1.5">
+                  <label className="flex-1 text-center px-2 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold cursor-pointer">
+                    {mediaBusy === "audio" ? "..." : audioUrl ? "جایگزینی" : "آپلود"}
+                    <input type="file" accept="audio/*" className="hidden" onChange={(e) => e.target.files?.[0] && handleUploadMedia(e.target.files[0], "audio")} />
+                  </label>
+                  {audioUrl && (
+                    <button type="button" onClick={() => setAudioUrl("")} className="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[11px] font-bold cursor-pointer">
+                      حذف
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300">ویدیو (MP4)</div>
+                {videoUrl && <video controls src={videoUrl} className="w-full h-20 rounded bg-black" />}
+                <div className="flex gap-1.5">
+                  <label className="flex-1 text-center px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold cursor-pointer">
+                    {mediaBusy === "video" ? "..." : videoUrl ? "جایگزینی" : "آپلود"}
+                    <input type="file" accept="video/*" className="hidden" onChange={(e) => e.target.files?.[0] && handleUploadMedia(e.target.files[0], "video")} />
+                  </label>
+                  {videoUrl && (
+                    <button type="button" onClick={() => setVideoUrl("")} className="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[11px] font-bold cursor-pointer">
+                      حذف
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Row 6b: Order Number & Prediction Flag (All Exams) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 items-end">
             <div>
