@@ -1311,7 +1311,7 @@ export default function CelpipFullMockRunner({
               <span>{info.partsSummaryEn}</span>
             </div>
 
-            <ul className="list-disc pl-8 space-y-3 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-[820px]">
+            <ul className="list-disc pl-8 space-y-3 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-none">
               {info.bulletsEn.map((b, idx) => (
                 <li key={idx}>{b}</li>
               ))}
@@ -1341,7 +1341,7 @@ export default function CelpipFullMockRunner({
             </div>
 
             {info && (
-              <ul className="list-disc pl-8 space-y-3.5 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-[820px] pt-2">
+              <ul className="list-disc pl-8 space-y-3.5 text-[15px] font-bold text-[#0d5692] leading-relaxed max-w-none pt-2">
                 {info.bodyEn.map((line, idx) => (
                   <li key={idx}>{line}</li>
                 ))}
@@ -1369,7 +1369,7 @@ export default function CelpipFullMockRunner({
             </div>
 
             {part.context_intro && (
-              <p className="text-[14.5px] sm:text-[15px] text-[#111111] leading-relaxed max-w-[840px]">
+              <p className="text-[14.5px] sm:text-[15px] text-[#111111] leading-relaxed max-w-none">
                 {part.context_intro}
               </p>
             )}
@@ -1803,7 +1803,7 @@ export default function CelpipFullMockRunner({
               </div>
             </div>
 
-            <div className="space-y-4 max-w-[820px] pt-1">
+            <div className="space-y-4 max-w-none pt-1">
               {segEntries.map(({ item, idx }) => {
                 const selected = partAnsMap[item.id];
                 const hasInlineBlank = isPart456 && item.prompt.includes("_____");
