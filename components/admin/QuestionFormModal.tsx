@@ -48,6 +48,53 @@ export default function QuestionFormModal({
   const [videoUrl, setVideoUrl] = useState<string>(initialData?.content?.video_url || "");
   const [mediaBusy, setMediaBusy] = useState<string | null>(null);
   const [mediaError, setMediaError] = useState<string>("");
+  const isS5Task = String(taskCode || "").toLowerCase().includes("s5") || String(initialData?.task_code || "").toLowerCase().includes("s5");
+  type S5Card = { title: string; price: string; specsText: string; image_url: string };
+  const toS5Card = (o: Record<string, unknown> | undefined): S5Card => ({
+    title: String(o?.title || o?.name || ""),
+    price: String(o?.price || ""),
+    specsText: Array.isArray(o?.specs || o?.bullets) ? ((o?.specs || o?.bullets) as string[]).join("\n") : "",
+    image_url: String(o?.image_url || ""),
+  });
+  const initOpts = (initialData?.content as Record<string, unknown> | undefined)?.compare_options as Record<string, unknown>[] | undefined;
+  const initCounter = (initialData?.content as Record<string, unknown> | undefined)?.compare_counter_option as Record<string, unknown> | undefined;
+  const [s5Opts, setS5Opts] = useState<[S5Card, S5Card, S5Card]>([
+    toS5Card(initOpts?.[0]),
+    toS5Card(initOpts?.[1]),
+    toS5Card(initCounter),
+  ]);
+
+  const handleUploadS5Image = async (file: File, idx: 0 | 1 | 2) => {
+    const slot = idx === 0 ? "opt1" : idx === 1 ? "opt2" : "optC";
+    setMediaBusy(slot);
+    setMediaError("");
+    try {
+      const sb = getSupabaseClient();
+      const token = (await sb?.auth.getSession())?.data.session?.access_token;
+      if (!token) throw new Error("نشست ادمین یافت نشد.");
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("kind", "image");
+      fd.append("questionId", initialData?.id || "new");
+      fd.append("slot", slot);
+      const res = await fetch("/api/admin/upload-exam-media", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: fd,
+      });
+      const d = await res.json();
+      if (!res.ok || !d?.success) throw new Error(d?.error || "آپلود ناموفق بود");
+      setS5Opts((prev) => {
+        const next = [...prev] as [S5Card, S5Card, S5Card];
+        next[idx] = { ...next[idx], image_url: d.url };
+        return next;
+      });
+    } catch (err) {
+      setMediaError(err instanceof Error ? err.message : "خطا در آپلود عکس کارت S5");
+    } finally {
+      setMediaBusy(null);
+    }
+  };
 
   const handleUploadMedia = async (file: File, kind: "image" | "audio" | "video") => {
     setMediaBusy(kind);
@@ -112,6 +159,20 @@ export default function QuestionFormModal({
         image_url: imageUrl || undefined,
         audio_url: audioUrl || undefined,
         video_url: videoUrl || undefined,
+        ...(isS5Task ? {
+          compare_options: [0, 1].map((i) => {
+            const orig = (initOpts?.[i] || {}) as Record<string, unknown>;
+            const card = s5Opts[i];
+            const specsArr = card.specsText.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+            return { ...orig, title: card.title, name: card.title, price: card.price || undefined, specs: specsArr, bullets: specsArr, image_url: card.image_url || undefined };
+          }),
+          compare_counter_option: (() => {
+            const orig = (initCounter || {}) as Record<string, unknown>;
+            const card = s5Opts[2];
+            const specsArr = card.specsText.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+            return { ...orig, title: card.title, name: card.title, price: card.price || undefined, specs: specsArr, bullets: specsArr, image_url: card.image_url || undefined };
+          })(),
+        } : {}),
         passage_text: passageText,
         sample_answer: sampleAnswer,
         options: initialData?.content?.options,
@@ -362,6 +423,41 @@ export default function QuestionFormModal({
             </div>
             
           
+          {isS5Task && (
+            <div className="rounded-xl border border-amber-300/70 bg-amber-50/40 dark:bg-amber-950/20 p-3 space-y-2.5">
+              <div className="text-[11px] font-bold text-amber-900 dark:text-amber-200">
+                ویرایشگر ۳ کارت مقایسه (Speaking Task 5 — Option A / B / C)
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                {([0, 1, 2] as const).map((idx) => {
+                  const card = s5Opts[idx];
+                  const slot = idx === 0 ? "opt1" : idx === 1 ? "opt2" : "optC";
+                  const label = idx === 0 ? "Option A" : idx === 1 ? "Option B" : "Option C (مخالف)";
+                  return (
+                    <div key={idx} className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                      <div className="text-[10px] font-extrabold text-slate-500">{label}</div>
+                      {card.image_url && <img src={card.image_url} alt={card.title || label} className="w-full h-20 object-cover rounded" />}
+                      <div className="flex gap-1">
+                        <label className="flex-1 text-center px-2 py-1 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold cursor-pointer">
+                          {mediaBusy === slot ? "..." : card.image_url ? "جایگزینی عکس" : "آپلود عکس"}
+                          <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && handleUploadS5Image(e.target.files[0], idx)} />
+                        </label>
+                        {card.image_url && (
+                          <button type="button" onClick={() => setS5Opts((prev) => { const n = [...prev] as [S5Card, S5Card, S5Card]; n[idx] = { ...n[idx], image_url: "" }; return n; })} className="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[10px] font-bold cursor-pointer">
+                            حذف
+                          </button>
+                        )}
+                      </div>
+                      <input type="text" dir="ltr" placeholder="Title" value={card.title} onChange={(e) => setS5Opts((prev) => { const n = [...prev] as [S5Card, S5Card, S5Card]; n[idx] = { ...n[idx], title: e.target.value }; return n; })} className="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] bg-white dark:bg-slate-800" />
+                      <input type="text" dir="ltr" placeholder="Price (optional)" value={card.price} onChange={(e) => setS5Opts((prev) => { const n = [...prev] as [S5Card, S5Card, S5Card]; n[idx] = { ...n[idx], price: e.target.value }; return n; })} className="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[11px] bg-white dark:bg-slate-800" />
+                      <textarea rows={3} dir="ltr" placeholder="One spec per line..." value={card.specsText} onChange={(e) => setS5Opts((prev) => { const n = [...prev] as [S5Card, S5Card, S5Card]; n[idx] = { ...n[idx], specsText: e.target.value }; return n; })} className="w-full px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[10px] bg-white dark:bg-slate-800" />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Direct Media Upload / Replace / Delete */}
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3 space-y-2.5">
             <div className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
