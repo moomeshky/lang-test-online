@@ -1266,7 +1266,7 @@ function CelpipSpeakingContent() {
                                                         key={i}
                                                         className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 font-semibold text-[11px]"
                                                     >
-                                                        {voc.word} {voc.fa ? `(${voc.fa})` : ""}
+                                                        {typeof voc === "string" ? voc : `${voc.word}${voc.fa ? ` (${voc.fa})` : ""}`}
                                                     </span>
                                                 ))}
                                             </div>
