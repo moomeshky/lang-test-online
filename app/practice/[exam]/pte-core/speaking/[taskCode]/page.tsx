@@ -1211,7 +1211,11 @@ function PteCoreSpeakingContent() {
               hideManualStartButton={shouldHideManualStart}
               autoStopSeconds={totalDuration}
               allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
-              onStartRecording={() => setStatus("recording")}
+              onStartRecording={() => {
+                setIsPrepPaused(false);
+                setPrepSeconds(0);
+                setStatus("recording");
+              }}
               onStopRecording={() => setStatus("completed")}
               onReset={() => {
                 resetEvaluationState();

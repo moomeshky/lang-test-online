@@ -1116,6 +1116,21 @@ function CelpipSpeakingContent() {
                                     isRecordingExternal={phase === "recording"}
                                     autoStopSeconds={totalRecSec}
                                     allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
+                                    onStartRecording={() => {
+                                        setIsTimerPaused(false);
+                                        setPrepSeconds(0);
+                                        setPhase("recording");
+                                    }}
+                                    onStopRecording={() => {
+                                        setPhase("finished");
+                                    }}
+                                    onReset={() => {
+                                        resetEvaluationState();
+                                        setIsTimerPaused(false);
+                                        setPrepSeconds(totalPrepSec);
+                                        setRecordSeconds(totalRecSec);
+                                        setPhase("prep");
+                                    }}
                                     onRecordingComplete={(blob, url) => {
                                         setRecordedBlob(blob);
                                         setRecordedUrl(url);
