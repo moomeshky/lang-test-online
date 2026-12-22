@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
         const base64Audio = Buffer.from(arrayBuffer).toString("base64");
         const rawMime = (audioFile.type || "audio/webm").split(";")[0];
 
-        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${geminiKey}`;
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`;
         const resp = await fetch(geminiUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -221,7 +221,7 @@ export async function POST(req: NextRequest) {
             ],
             generationConfig: {
               temperature: 0.0,
-              maxOutputTokens: 500,
+              maxOutputTokens: 2048,
             },
           }),
         });
@@ -284,7 +284,7 @@ export async function POST(req: NextRequest) {
             },
             body: JSON.stringify({
               model: "google/gemini-2.5-flash",
-              max_tokens: 500,
+              max_tokens: 2048,
               temperature: 0.0,
               messages: [
                 {
@@ -321,7 +321,7 @@ export async function POST(req: NextRequest) {
             },
             body: JSON.stringify({
               model: "google/gemini-2.5-flash",
-              max_tokens: 500,
+              max_tokens: 2048,
               temperature: 0.0,
               messages: [
                 {
