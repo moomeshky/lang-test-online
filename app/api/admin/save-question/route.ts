@@ -319,6 +319,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // 3. Auto-sync shared image_url between paired S3 <-> S4 rows
+    for (const savedRow of examQuestionsRecords) {
+      const contentObj = savedRow.content as Record<string, unknown> | undefined;
+      const pairId = contentObj?.shared_pair_id;
+      if (!pairId) continue;
+      const newImg = contentObj?.image_url ?? null;
+      const { data: siblings } = await supabase
+        .from("exam_questions")
+        .select("id, content")
+        .eq("content->>shared_pair_id", String(pairId))
+        .neq("id", savedRow.id);
+      for (const sib of siblings || []) {
+        await supabase
+          .from("exam_questions")
+          .update({ content: { ...(sib.content || {}), image_url: newImg } })
+          .eq("id", sib.id);
+      }
+    }
+
     const firstId = savedIds[0] || normalized[0]?.qId;
 
     return NextResponse.json({
