@@ -1515,16 +1515,8 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
     return Number.isFinite(n) && n > 0 ? n : 999999;
   };
   return arr.sort((a, b) => {
-    const aExtra =
-      Boolean(a.is_prediction) ||
-      /^(pair_|studio_|tg_)/i.test(String(a.id || ""))
-        ? 1
-        : 0;
-    const bExtra =
-      Boolean(b.is_prediction) ||
-      /^(pair_|studio_|tg_)/i.test(String(b.id || ""))
-        ? 1
-        : 0;
+    const aExtra = resolveSourceType(a) !== "official" ? 1 : 0;
+    const bExtra = resolveSourceType(b) !== "official" ? 1 : 0;
     if (aExtra !== bExtra) return aExtra - bExtra;
     const an = parseOrderNum(a.question_number);
     const bn = parseOrderNum(b.question_number);
