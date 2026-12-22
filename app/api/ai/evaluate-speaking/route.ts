@@ -1198,6 +1198,8 @@ export async function POST(req: NextRequest) {
       ? payload.transcript
       : (rawPayload.transcribedText as string)
       ? (rawPayload.transcribedText as string)
+      : (rawPayload.text as string)
+      ? (rawPayload.text as string)
       : ""
   ).trim();
 
@@ -1669,31 +1671,58 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
       }
     } else if (geminiKey) {
       const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${geminiKey}`;
-      const res = await fetch(geminiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [{ text: `${guardedSystemPrompt}\n\n${userPrompt}` }],
-            },
-          ],
-          generationConfig: {
-            temperature: 0.1,
-            responseMimeType: "application/json",
-          },
-        }),
-      });
+      let lastGemErr: unknown = null;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const res = await fetch(geminiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  role: "user",
+                  parts: [{ text: `${guardedSystemPrompt}\n\n${userPrompt}` }],
+                },
+              ],
+              generationConfig: {
+                temperature: 0.1,
+                responseMimeType: "application/json",
+              },
+            }),
+          });
 
-      if (!res.ok) {
-        throw new Error(`Gemini error: ${res.status}`);
+          if (!res.ok) {
+            const errBody = await res.text().catch(() => "");
+            throw new Error(`Gemini error ${res.status}: ${errBody.slice(0, 200)}`);
+          }
+
+          const data = await res.json();
+          const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (!candidateText.trim()) {
+            throw new Error("Gemini returned empty response text");
+          }
+          // Verify JSON parses cleanly before exiting retry loop
+          const maybeCleaned = candidateText
+            .trim()
+            .replace(/^```json\s*/i, "")
+            .replace(/^```\s*/i, "")
+            .replace(/```$/, "")
+            .trim();
+          JSON.parse(maybeCleaned);
+          rawText = maybeCleaned;
+          lastGemErr = null;
+          break;
+        } catch (gemErr) {
+          lastGemErr = gemErr;
+          console.warn(`[evaluate-speaking] Gemini attempt ${attempt} failed:`, gemErr);
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 800));
+          }
+        }
       }
-
-      const data = await res.json();
-      rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text
-        ? data.candidates[0].content.parts[0].text
-        : "";
+      if (!rawText.trim() && lastGemErr) {
+        throw lastGemErr;
+      }
     }
 
     const cleaned = rawText

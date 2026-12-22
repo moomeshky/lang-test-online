@@ -509,7 +509,7 @@ function CelpipSpeakingContent() {
             const transData = await transRes.json();
             if (!transRes.ok) throw new Error(transData.error || "خطا در پیاده‌سازی صدا با Whisper");
 
-            const transcript = transData.transcript || "";
+            const transcript = String(transData.transcript || transData.text || transData.transcribedText || transData.data?.transcript || "").trim();
             const wpm = transData.wpm || 0;
             const pause_count = transData.pause_count || 0;
             const duration = transData.duration || (currentQ?.duration_seconds ?? taskDef?.duration ?? 60);
