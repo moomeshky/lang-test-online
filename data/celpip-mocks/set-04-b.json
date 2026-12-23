@@ -1193,7 +1193,7 @@
       "prep_seconds": 60,
       "duration_seconds": 60,
       "prompt_text": "Your friend recently got a new job and wants to look more professional—he has asked you to help him choose a new pair of glasses. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.\n\nOption A (Full Frame Glasses): simple and elegant lines; comes in black and silver; full frame design; free cleaning when needed.\nOption B (Half-Frame Glasses): lightweight; comes in black and blue; half-frame design; offers a discount coupon for a friend.",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_1.jpg",
+      "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/celpip_s5_set04b_glasses_opt1_1798002464913.jpeg?v=1798002465214",
       "compare_options": [
         {
           "id": "opt-a",
@@ -1205,7 +1205,7 @@
             "full frame design",
             "free cleaning when needed"
           ],
-          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_1.jpg"
+          "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/celpip_s5_set04b_glasses_opt1_1798002464913.jpeg?v=1798002465214"
         },
         {
           "id": "opt-b",
@@ -1217,7 +1217,7 @@
             "half-frame design",
             "offers a discount coupon for a friend"
           ],
-          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_2.jpg"
+          "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/celpip_s5_set04b_glasses_opt2_1798002469955.jpeg?v=1798002471827"
         }
       ],
       "compare_counter_option": {
@@ -1229,7 +1229,7 @@
           "good for colour lenses",
           "comes with a free case"
         ],
-        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/4/B/speaking/images/CE_S_compare_3.jpg"
+        "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/celpip_s5_set04b_glasses_optC_1798002474182.jpeg?v=1798002474405"
       },
       "compare_step1_prompt": "Your friend recently got a new job and wants to look more professional—he has asked you to help him choose a new pair of glasses. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade your friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
       "compare_step2_prompt": "Your friend is suggesting another pair of glasses. Persuade him that the glasses you chose are more suitable by comparing the two.",
