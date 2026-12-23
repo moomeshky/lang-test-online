@@ -495,10 +495,10 @@ export default function TaskQuestionCatalog({
           <Link
             href={backHref ? backHref : defaultBack}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-card-border bg-surface hover:bg-surface/80 text-text-main font-bold text-xs transition shrink-0"
-            title="بازگشت به فهرست مهارت‌ها"
+            title="انتخاب تسک دیگر در این مهارت"
           >
             <ArrowRight className="w-3.5 h-3.5" />
-            <span>بازگشت</span>
+            <span>انتخاب تسک</span>
           </Link>
 
           <div className="h-4 w-px bg-card-border shrink-0 hidden sm:block" />
@@ -542,103 +542,116 @@ export default function TaskQuestionCatalog({
 
       {/* ۲. نوار فیلترها و جستجو */}
       <div className="p-4 rounded-2xl ui-card shadow-2xs space-y-3.5">
-        <div className="flex flex-wrap items-center gap-2">
-          {QUICK_TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            const count = tabCounts[tab.id];
-
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none max-w-full ${
-                  isActive
-                    ? "bg-primary text-white shadow-2xs border border-primary"
-                    : "bg-surface text-text-muted hover:text-text-main border border-card-border"
-                }`}
-              >
-                {tab.icon}
-                <span className="truncate">{tab.labelFa}</span>
-                <span
-                  dir="ltr"
-                  className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
-                    isActive
-                      ? "bg-white/20 text-white"
-                      : "bg-background text-text-main"
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-
-          {isCelpip && (
-            <div data-source-pills="true" className="inline-flex flex-wrap items-center gap-1.5">
-              <span className="hidden sm:inline-block h-5 w-px bg-emerald-200 dark:bg-emerald-800/70 mx-1" aria-hidden="true" />
-              {(
-                [
-                  { id: "official", label: "رسمی" },
-                  { id: "recall", label: "تجربه قبلی" },
-                  { id: "original", label: "تالیفی" },
-                ] as const
-              ).map((opt) => {
-                const cnt = publishedQuestions.filter((q) => resolveSourceType(q) === opt.id).length;
-                const active = sourceFilter === opt.id;
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* 1. Status Segmented Control (single-select) */}
+            <div
+              role="tablist"
+              aria-label="فیلتر وضعیت تمرین"
+              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-surface border border-card-border"
+            >
+              {QUICK_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
+                const count = tabCounts[tab.id];
+                const shortLabel = tab.id === "all" ? "همه" : tab.labelFa;
                 return (
                   <button
-                    key={opt.id}
+                    key={tab.id}
                     type="button"
-                    onClick={() => setSourceFilter((prev) => (prev === opt.id ? "all" : opt.id))}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                      active
-                        ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                        : "bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer select-none whitespace-nowrap ${
+                      isActive
+                        ? "bg-primary text-white shadow-2xs"
+                        : "text-text-muted hover:text-text-main hover:bg-card"
                     }`}
                   >
-                    <span>{opt.label}</span>
+                    {tab.icon && !isActive ? tab.icon : null}
+                    <span>{shortLabel}</span>
                     <span
                       dir="ltr"
-                      className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-                        active ? "bg-white/20 text-white" : "bg-white text-emerald-700"
+                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold font-en ${
+                        isActive ? "bg-white/20 text-white" : "bg-background text-text-muted"
                       }`}
                     >
-                      {cnt}
+                      {count}
                     </span>
                   </button>
                 );
               })}
             </div>
-          )}
 
+            {/* 2. Source Checkboxes (auto-hide zero-count options) */}
+            {isCelpip && (() => {
+              const sourceOpts = (
+                [
+                  { id: "official", label: "رسمی" },
+                  { id: "recall", label: "تجربه قبلی" },
+                  { id: "original", label: "تالیفی" },
+                ] as const
+              )
+                .map((opt) => ({
+                  ...opt,
+                  cnt: publishedQuestions.filter((q) => resolveSourceType(q) === opt.id).length,
+                }))
+                .filter((opt) => opt.cnt > 0 || sourceFilter === opt.id);
+              if (sourceOpts.length <= 1) return null;
+              return (
+                <div
+                  data-source-pills="true"
+                  className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl bg-surface/70 border border-card-border"
+                >
+                  <span className="text-[11px] font-bold text-text-muted">منبع:</span>
+                  {sourceOpts.map((opt) => {
+                    const checked = sourceFilter === opt.id;
+                    return (
+                      <label
+                        key={opt.id}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-text-main cursor-pointer select-none whitespace-nowrap"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => setSourceFilter((prev) => (prev === opt.id ? "all" : opt.id))}
+                          className="w-3.5 h-3.5 rounded accent-emerald-600 cursor-pointer"
+                        />
+                        <span>{opt.label}</span>
+                        <span dir="ltr" className="text-[10px] font-mono text-text-muted font-en">
+                          ({opt.cnt})
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              );
+            })()}
+          </div>
+
+          {/* 3. Standalone Topic Drawer Button */}
           {isCelpip && topicCategoryStats.length > 0 && (
             <button
               type="button"
               onClick={() => setShowTopicPanel((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none max-w-full border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none border shrink-0 ${
                 showTopicPanel || selectedTopicId !== "all"
-                  ? "bg-emerald-700 text-white border-emerald-700 shadow-2xs"
-                  : "bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+                  ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+                  : "bg-card text-text-main border-card-border hover:border-emerald-400"
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-              <span className="truncate">
-                {selectedTopicObj ? selectedTopicObj.labelFa : "دسته‌بندی موضوعی"}
-              </span>
+              <span>{selectedTopicObj ? selectedTopicObj.labelFa : "موضوعات"}</span>
               <span
                 dir="ltr"
-                className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono font-bold shrink-0 font-en ${
-                  showTopicPanel || selectedTopicId !== "all"
-                    ? "bg-white/20 text-white"
-                    : "bg-white text-emerald-700"
+                className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold font-en ${
+                  showTopicPanel || selectedTopicId !== "all" ? "bg-white/20 text-white" : "bg-surface text-text-muted"
                 }`}
               >
                 {topicCategoryStats.length}
               </span>
+              <span className="text-[10px] leading-none">{showTopicPanel ? "▴" : "▾"}</span>
             </button>
           )}
-
         </div>
 
         {isCelpipW1 && (
@@ -790,6 +803,7 @@ export default function TaskQuestionCatalog({
               setActiveTab("all");
               setSelectedTopicId("all");
               setEmailToneFilter("all");
+              setSourceFilter("all");
             }}
             className="text-xs font-bold text-primary hover:opacity-80 cursor-pointer"
           >
