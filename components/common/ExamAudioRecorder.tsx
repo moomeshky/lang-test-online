@@ -256,6 +256,7 @@ export default function ExamAudioRecorder({
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const isMountedRef = useRef<boolean>(true);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameRef = useRef<number | null>(null);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -328,7 +329,7 @@ export default function ExamAudioRecorder({
     }
     if (
       mediaRecorderRef.current &&
-      mediaRecorderRef.current.state === "recording"
+      mediaRecorderRef.current.state !== "inactive"
     ) {
       try {
         mediaRecorderRef.current.stop();
@@ -385,6 +386,7 @@ export default function ExamAudioRecorder({
         },
       });
 
+      if (!isMountedRef.current) { stream.getTracks().forEach((t) => t.stop()); return; }
       streamRef.current = stream;
 
       // ۲. پخش صدای بیپ رسمی شروع ضبط (در کل وب‌سایت)
@@ -534,7 +536,9 @@ export default function ExamAudioRecorder({
   }, [hardCapSeconds, recordingDuration, status, stopRecording]);
 
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
+      isMountedRef.current = false;
       cleanupMediaResources();
     };
   }, [cleanupMediaResources]);

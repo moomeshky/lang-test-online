@@ -482,6 +482,26 @@ export default function CelpipFullMockRunner({
   }, [currentStep, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
 
   // Speaking prep / select / recording countdown
+  
+  // celpip-mock-mic-unmount-cleanup: Always release microphone when leaving full mock runner
+  useEffect(() => {
+    return () => {
+      try {
+        if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
+          mediaRecorderRef.current.stop();
+        }
+      } catch {}
+      try {
+        mediaStreamRef.current?.getTracks().forEach((t) => t.stop());
+      } catch {}
+      mediaStreamRef.current = null;
+      mediaRecorderRef.current = null;
+      try {
+        instructionAudioRef.current?.pause();
+      } catch {}
+    };
+  }, []);
+
   const startSpeakingRecording = async (task: MockSpeakingTask) => {
     setMicError(null);
     setSpeakingPhase("recording");

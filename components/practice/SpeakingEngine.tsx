@@ -107,6 +107,7 @@ export default function SpeakingEngine({
   const timer = useCountdown();
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const isMountedSpeakingRef = useRef<boolean>(true);
   const recogRef = useRef<SpeechRec | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const startedAtRef = useRef(0);
@@ -134,7 +135,7 @@ export default function SpeakingEngine({
     setMicError("");
     setTab("practice");
     timer.reset(0);
-    return cleanup;
+    return () => { isMountedSpeakingRef.current = false; cleanup(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.id]);
 
@@ -156,6 +157,7 @@ export default function SpeakingEngine({
           autoGainControl: true,
         },
       });
+      if (!isMountedSpeakingRef.current) { stream.getTracks().forEach((t) => t.stop()); return; }
       streamRef.current = stream;
       chunksRef.current = [];
 
