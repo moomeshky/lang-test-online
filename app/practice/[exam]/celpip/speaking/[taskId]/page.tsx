@@ -885,11 +885,7 @@ function CelpipSpeakingContent() {
                                                                 alt={opt.name}
                                                                 onLoad={() => setIsImageReady(true)}
                                                                 onError={() => setIsImageReady(true)}
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation();
-                                                                    setZoomImageUrl(opt.image_url!);
-                                                                }}
-                                                                className="w-full h-full object-contain cursor-zoom-in"
+                                                                className="w-full h-full object-contain select-none"
                                                                 loading="eager"
                                                             />
                                                         </div>
@@ -967,8 +963,7 @@ function CelpipSpeakingContent() {
                                                         <img
                                                             src={slot.opt.image_url}
                                                             alt={slot.opt.name || "Comparison Option"}
-                                                            onClick={() => setZoomImageUrl(slot.opt.image_url!)}
-                                                            className="max-h-full max-w-full object-contain cursor-zoom-in rounded-lg"
+                                                            className="w-full h-full object-contain select-none"
                                                             loading="eager"
                                                         />
                                                     </div>
