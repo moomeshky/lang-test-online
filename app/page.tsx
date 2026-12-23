@@ -65,7 +65,7 @@ export default function LanguagePortalPage() {
   return (
     <main
       dir="rtl"
-      className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-12 bg-background text-foreground"
+      className="relative w-full overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-12 bg-background text-foreground"
     >
       {/* Subtle Ambient Gradient Backdrop */}
       <div
