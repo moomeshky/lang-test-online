@@ -163,43 +163,9 @@ function CelpipDashboardContent() {
 
     return (
         <div data-exam="celpip" className="space-y-5">
-            <StudyPaceWidget overrideExam="celpip" />
+            
 
             {/* Single Clean Row: 4 Always-Visible Skill Tabs + Meta Pill */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="انتخاب مهارت">
-                    {CELPIP_SKILLS.map((sk) => {
-                        const SkIcon = sk.icon;
-                        const isAct = sk.id === activeSkill;
-                        return (
-                            <button
-                                key={sk.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={isAct}
-                                onClick={() => handleSkillSelect(sk.id)}
-                                className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
-                                    isAct
-                                        ? "bg-gradient-to-l from-rose-600 to-rose-500 text-white border-rose-600 shadow-sm shadow-rose-600/20"
-                                        : "bg-card text-text-muted border-card-border hover:border-rose-300 hover:text-text-main"
-                                }`}
-                            >
-                                <SkIcon className="w-4 h-4 shrink-0" />
-                                <span dir="ltr" className="font-en font-extrabold">{sk.title}</span>
-                                <span className={`hidden sm:inline text-[11px] font-semibold ${isAct ? "text-rose-100" : "text-text-muted"}`}>
-                                    {sk.faTitle}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
-                <span
-                    dir="ltr"
-                    className="text-xs font-en font-bold px-3 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800/60 shrink-0"
-                >
-                    {currentSection.totalTasks} • {currentSection.durationBadge}
-                </span>
-            </div>
 
             {/* Balanced Symmetric Task Grid */}
             <div className={`grid gap-4 ${currentSection.gridCols}`}>
@@ -263,6 +229,10 @@ function CelpipDashboardContent() {
                         </Link>
                     );
                 })}
+            </div>
+
+            <div className="pt-2">
+                <StudyPaceWidget overrideExam="celpip" />
             </div>
         </div>
     );

@@ -481,6 +481,44 @@ export default function TopNav() {
         </div>
 
         {/* ۲. چپ: تغییر حالت آزمون، بانک لغات، پروفایل و دارک‌مود */}
+        
+          {/* Always-Visible Compact Skill Tabs (English-only, all internal exam pages) */}
+          {!isRoot && !isOnMocks && (
+            <nav
+              data-testid="top-nav-skill-tabs"
+              aria-label="Exam Skills"
+              dir="ltr"
+              className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-surface border border-card-border shrink-0"
+            >
+              {SKILL_KEYS.map((sKey) => {
+                const meta = getSkillMeta(sKey, examKey);
+                const active = activeSkillKey === sKey;
+                const modeSuffix =
+                  practiceMode === "simulator" || practiceMode === "practice"
+                    ? `&mode=${practiceMode}`
+                    : "";
+                const href = `${examHubBase}?skill=${sKey}${modeSuffix}`;
+                return (
+                  <button
+                    key={sKey}
+                    type="button"
+                    onClick={() => {
+                      setQuerySkill(sKey);
+                      router.push(href);
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-en font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                      active
+                        ? "bg-primary text-white shadow-2xs"
+                        : "text-text-muted hover:text-text-main hover:bg-card"
+                    }`}
+                  >
+                    {meta.title}
+                  </button>
+                );
+              })}
+            </nav>
+          )}
+
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {!isRoot && !hasUniversalModeBar && (
             <div
