@@ -488,11 +488,11 @@ export default function TopNav() {
               data-testid="top-nav-skill-tabs"
               aria-label="Exam Skills"
               dir="ltr"
-              className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-surface border border-card-border shrink-0"
+              className="hidden md:flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface border border-card-border shadow-inner shrink-0"
             >
               {SKILL_KEYS.map((sKey) => {
                 const meta = getSkillMeta(sKey, examKey);
-                const active = activeSkillKey === sKey;
+                const active = activeSkillKey ? activeSkillKey === sKey : (pathname === examHubBase && sKey === "speaking");
                 const modeSuffix =
                   practiceMode === "simulator" || practiceMode === "practice"
                     ? `&mode=${practiceMode}`
@@ -509,7 +509,7 @@ export default function TopNav() {
                     className={`px-3.5 py-1.5 rounded-lg text-[13px] font-en font-black tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
                         ? "bg-gradient-to-b from-primary to-rose-700 text-white shadow-[0_3px_0_rgba(136,19,55,0.65),0_6px_12px_rgba(190,18,60,0.22)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
-                        : "text-text-main/80 hover:text-text-main hover:bg-card hover:shadow-xs"
+                        : "text-text-main font-black bg-card/60 border border-card-border/70 shadow-[0_2px_0_rgba(15,23,42,0.08)] hover:bg-card hover:-translate-y-[1px]"
                     }`}
                   >
                     {meta.title}
