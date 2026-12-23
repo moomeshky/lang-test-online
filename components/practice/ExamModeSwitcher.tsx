@@ -105,7 +105,7 @@ export default function ExamModeSwitcher({
     <div
       dir="rtl"
       data-exam={resolvedExamKey}
-      className={`w-full min-h-[44px] py-1.5 flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-colors ${className}`}
+      className={`w-full min-h-[48px] px-3 py-2 rounded-2xl border flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-all ${!isMocksPage && !isSimulation ? "bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800/50" : !isMocksPage && isSimulation ? "bg-rose-50/70 dark:bg-rose-950/25 border-rose-200 dark:border-rose-800/50" : "bg-card border-card-border"} ${className}`}
     >
       {/* 1. Right Side (RTL): Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
       <div
@@ -166,6 +166,23 @@ export default function ExamModeSwitcher({
       {/* 2. Center: Dynamic Persian Status Text (Full Mode Explanation) */}
       
 ​
+      {/* 2. Concise 1-line mode indicator */}
+      {!isMocksPage && (
+        <div data-testid="mode-short-desc" className="flex-1 min-w-[200px] flex items-center justify-center sm:justify-start">
+          {isSimulation ? (
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">
+              <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
+              شبیه‌ساز تسک: تایمر رسمی و قفل راهنما تا ثبت پاسخ
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+              <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+              تمرین آزاد: تایمر قابل توقف و دسترسی کامل به راهنما
+            </span>
+          )}
+        </div>
+      )}
+
       {/* 3. Left Side (RTL): Exam Guide Modal Trigger */}
       {showGuideButton && (
         <div className="shrink-0 self-end md:self-center">

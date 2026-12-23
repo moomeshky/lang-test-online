@@ -477,138 +477,7 @@ export default function TopNav() {
             </div>
           )}
 
-          {/* منوی کشویی انتخاب مهارت (Compact Skill Dropdown) */}
-          {!isRoot && (
-            <div className="relative hidden md:block shrink-0" ref={skillDropdownRef}>
-              <button
-                type="button"
-                onClick={() => {
-                  setSkillDropdownOpen((prev) => !prev);
-                  setExamDropdownOpen(false);
-                  setUserDropdownOpen(false);
-                }}
-                aria-expanded={skillDropdownOpen}
-                aria-haspopup="menu"
-                aria-label="انتخاب مهارت"
-                className={`inline-flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 rounded-xl border text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeSkillMeta || isOnMocks
-                    ? "bg-primary/10 border-primary/30 text-primary hover:bg-primary/15"
-                    : "bg-surface border-card-border text-text-main hover:bg-surface/80"
-                }`}
-              >
-                <span className="text-sm leading-none shrink-0">
-                  {isOnMocks
-                    ? "🎯"
-                    : activeSkillMeta
-                    ? activeSkillMeta.icon
-                    : "📚"}
-                </span>
-                <span dir="ltr" className="font-en font-extrabold tracking-tight">
-                  {isOnMocks
-                    ? "Full Mocks"
-                    : activeSkillMeta
-                    ? activeSkillMeta.title
-                    : "Skills"}
-                </span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-text-muted shrink-0 transition-transform ${
-                    skillDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {skillDropdownOpen && (
-                <div
-                  className="absolute start-0 mt-2 w-56 rounded-2xl bg-card border border-card-border shadow-xl p-1.5 space-y-1 z-[70]"
-                  role="menu"
-                >
-                  <div className="px-2.5 pt-1 pb-1.5 border-b border-card-border flex items-center justify-between text-[11px] text-text-muted">
-                    <span className="font-bold text-text-main">
-                      مهارت‌های{" "}
-                      <span dir="ltr" className="font-en">
-                        {activeBrand.shortName}
-                      </span>
-                    </span>
-                    <span className="text-[10px] bg-surface px-1.5 py-0.5 rounded border border-card-border">
-                      ۴ مهارت
-                    </span>
-                  </div>
-
-                  {SKILL_KEYS.map((s) => {
-                    const modeSuffix =
-                      practiceMode === "simulator" || practiceMode === "practice"
-                        ? `&mode=${practiceMode}`
-                        : "";
-                    const href = `${examHubBase}?skill=${s}${modeSuffix}`;
-                    const active = activeSkillKey === s;
-                    const meta = getSkillMeta(s, examKey);
-                    return (
-                      <button
-                        key={s}
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          setQuerySkill(s);
-                          setSkillDropdownOpen(false);
-                          router.push(href);
-                        }}
-                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
-                          active
-                            ? "bg-primary text-white font-bold shadow-2xs"
-                            : "text-text-main hover:bg-surface/80"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="text-sm leading-none shrink-0">
-                            {meta.icon}
-                          </span>
-                          <span dir="ltr" className="font-en font-extrabold">
-                            {meta.title}
-                          </span>
-                        </div>
-                        <span
-                          className={`text-[11px] whitespace-nowrap shrink-0 ${
-                            active ? "text-white/90" : "text-text-muted"
-                          }`}
-                        >
-                          {meta.subFa}
-                        </span>
-                      </button>
-                    );
-                  })}
-
-                  {(examKey === "celpip" || examKey === "pte") && (
-                    <div className="pt-1 mt-1 border-t border-card-border">
-                      <Link
-                        href={
-                          examKey === "pte"
-                            ? "/practice/pte-core/mocks"
-                            : "/practice/celpip/mocks"
-                        }
-                        role="menuitem"
-                        onClick={() => setSkillDropdownOpen(false)}
-                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition ${
-                          isOnMocks
-                            ? "bg-rose-900 text-white shadow-2xs"
-                            : "bg-rose-950/5 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 hover:bg-rose-900/15"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span>🎯</span>
-                          <span dir="ltr" className="font-en font-extrabold">
-                            Full Mocks
-                          </span>
-                        </div>
-                        <span className="text-[11px] whitespace-nowrap">
-                          {examKey === "celpip" ? "۲۸ آزمون ماک" : "آزمون کامل ماک"}
-                        </span>
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+          
         </div>
 
         {/* ۲. چپ: تغییر حالت آزمون، بانک لغات، پروفایل و دارک‌مود */}
@@ -787,29 +656,29 @@ export default function TopNav() {
             </div>
           )}
 ​
-          {/* دکمه تغییر تم تاریک/روشن (در حالت شبیه‌ساز آزمون روی تم روشن قفل می‌شود) */}
+          {/* دکمه تغییر تم تاریک/روشن (فقط در آزمون ماک روی تم روشن قفل می‌شود) */}
           <button
             type="button"
-            disabled={practiceMode === "simulator" || isOnMocks}
+            disabled={isOnMocks}
             onClick={() => {
-              if (practiceMode === "simulator" || isOnMocks) return;
+              if (isOnMocks) return;
               toggleDarkMode();
             }}
             aria-label="Toggle theme"
             className={`w-9 h-9 rounded-xl border flex items-center justify-center transition shrink-0 ${
-              practiceMode === "simulator" || isOnMocks
+              isOnMocks
                 ? "bg-amber-50 border-amber-200 text-amber-600 cursor-not-allowed opacity-85"
                 : "bg-surface hover:bg-surface/80 border-card-border cursor-pointer text-text-main"
             }`}
             title={
-              practiceMode === "simulator" || isOnMocks
-                ? "در حالت شبیه‌ساز آزمون و ماک، تم روشن رسمی قفل است"
+              isOnMocks
+                ? "در محیط آزمون ماک، تم روشن رسمی قفل است"
                 : isDarkMode
                 ? "تغییر به تم روشن"
                 : "تغییر به تم تاریک"
             }
           >
-            {practiceMode === "simulator" || isOnMocks
+            {isOnMocks
               ? "☀️"
               : isDarkMode
               ? "☀️"

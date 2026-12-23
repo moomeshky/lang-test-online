@@ -95,10 +95,21 @@ const PlatformContext = createContext<PlatformContextType | undefined>(
   undefined
 );
 
+function isFullMockPathname(pathname: string): boolean {
+  const lower = pathname.toLowerCase();
+  return (
+    lower.startsWith("/practice/celpip/mocks") ||
+    lower.startsWith("/practice/pte-core/mocks") ||
+    lower.startsWith("/mock-exam")
+  );
+}
+
 function RouteThemeSync({
   onExamDetected,
+  onMockRouteChanged,
 }: {
   onExamDetected: (exam: ExamType) => void;
+  onMockRouteChanged: (isMock: boolean) => void;
 }) {
   const pathname = usePathname() || "";
   useEffect(() => {
@@ -106,7 +117,8 @@ function RouteThemeSync({
     if (detected) {
       onExamDetected(detected);
     }
-  }, [pathname, onExamDetected]);
+    onMockRouteChanged(isFullMockPathname(pathname));
+  }, [pathname, onExamDetected, onMockRouteChanged]);
 
   return null;
 }
@@ -124,6 +136,12 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
   const [examMode, setExamModeState] = useState<ExamMode>("practice");
   const [practiceMode, setPracticeModeState] = useState<PracticeMode>("practice");
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isMockRoute, setIsMockRoute] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return isFullMockPathname(window.location.pathname);
+    }
+    return false;
+  });
   const [examDate, setExamDateState] = useState<string>("");
   const [dailyGoalMinutes, setDailyGoalMinutesState] = useState<number>(60);
   const [studiedMinutesToday, setStudiedMinutesToday] = useState<number>(15);
@@ -175,9 +193,8 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
       document.body.setAttribute("data-exam", currentExamSlug);
       document.documentElement.setAttribute("data-mode", resolvedMode);
       document.body.setAttribute("data-mode", resolvedMode);
-      // Lock light theme strictly in Official Exam Simulator & Full Mock modes
-      const isSimulatorLockedLight = resolvedMode === "simulator";
-      const effectiveDark = isSimulatorLockedLight ? false : isDarkMode;
+      // Lock light theme strictly in Full Mock Exam routes only (Task Simulator allows night mode)
+      const effectiveDark = isMockRoute ? false : isDarkMode;
       if (mounted) {
         if (effectiveDark) {
           document.documentElement.classList.add("dark");
@@ -190,7 +207,7 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         }
       }
     }
-  }, [currentExamSlug, isDarkMode, practiceMode, examMode, mounted]);
+  }, [currentExamSlug, isDarkMode, isMockRoute, practiceMode, examMode, mounted]);
 
   const openAuthModal = useCallback((reason: AuthTriggerReason = "save_report") => {
     setAuthModalReason(reason);
@@ -534,13 +551,16 @@ export function PlatformProvider({ children }: { children: React.ReactNode }) {
         suppressHydrationWarning
         data-exam={currentExamSlug}
         className={
-          mounted && isDarkMode
+          mounted && !isMockRoute && isDarkMode
             ? "dark min-h-screen bg-background text-foreground transition-colors"
             : "min-h-screen bg-background text-foreground transition-colors"
         }
       >
         <Suspense fallback={null}>
-          <RouteThemeSync onExamDetected={handleExamDetected} />
+          <RouteThemeSync
+            onExamDetected={handleExamDetected}
+            onMockRouteChanged={setIsMockRoute}
+          />
         </Suspense>
         {children}
         {mounted && (
