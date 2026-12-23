@@ -840,7 +840,7 @@ function CelpipSpeakingContent() {
                                         dir="ltr"
                                         className="whitespace-pre-line leading-relaxed"
                                     >
-                                        {phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)}
+                                        {splitS5PromptParagraphs(phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)).map((para, pi) => (<p key={pi} className={pi > 0 ? "mt-2.5" : ""}>{para}</p>))}
                                     </p>
                                     {!isSimulation && (
                                         <div className="mt-3 flex justify-start">
