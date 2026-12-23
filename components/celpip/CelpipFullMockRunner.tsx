@@ -2379,44 +2379,48 @@ export default function CelpipFullMockRunner({
                     If you do not choose, the computer will choose one for you. You do not need to speak for this part.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
-                    {task.compare_options!.map((opt, oi) => (
+                    {task.compare_options!.map((opt, oi) => {
+                      const rawSpecs = Array.isArray(opt.specs) ? opt.specs.filter(Boolean) : [];
+                      const hasPriceInSpecs = opt.price ? rawSpecs.some((x) => x.includes(opt.price!.replace(/[^0-9]/g, ""))) : true;
+                      const displaySpecs = !hasPriceInSpecs && opt.price ? [opt.price, ...rawSpecs] : rawSpecs;
+                      return (
                       <label
                         key={oi}
-                        className={`p-5 cursor-pointer space-y-3 transition flex flex-col ${
+                        className={`p-4 cursor-pointer space-y-3 transition flex flex-col ${
                           s5SelectedChoice === oi ? "bg-[#eef8f9]/60" : "bg-white hover:bg-[#f7f7f7]"
                         }`}
                       >
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <input
                             type="radio"
                             name={`s5-choice-${task.section}`}
                             checked={s5SelectedChoice === oi}
                             onChange={() => setS5SelectedChoice(oi)}
-                            className="w-[18px] h-[18px] accent-[#0d5bd9] cursor-pointer"
+                            className="w-[18px] h-[18px] accent-[#0d5bd9] cursor-pointer shrink-0"
                           />
+                          <span className="font-bold text-[16px] text-[#111111] font-en leading-snug">
+                            {opt.name}
+                          </span>
                         </div>
-                        <div className="flex justify-center">
+                        <div className="w-full h-[260px] sm:h-[340px] lg:h-[380px] flex items-center justify-center bg-white overflow-hidden">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={opt.image_url}
                             alt={opt.name}
                             onLoad={() => setIsStepImageReady(true)}
                             onError={() => setIsStepImageReady(true)}
-                            className="h-44 w-auto max-w-full object-contain"
+                            className="w-full h-full object-contain"
                           />
                         </div>
-                        <div className="text-center font-bold text-[14px] text-[#111111] font-en">
-                          {opt.name} {opt.price ? `(${opt.price})` : ""}
-                        </div>
-                        {Array.isArray(opt.specs) && opt.specs.length > 0 && (
-                          <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#222222] font-en">
-                            {opt.specs.map((sp, si) => (
+                        {displaySpecs.length > 0 && (
+                          <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#222222] font-en">
+                            {displaySpecs.map((sp, si) => (
                               <li key={si}>{sp}</li>
                             ))}
                           </ul>
                         )}
                       </label>
-                    ))}
+                    );})}
                   </div>
                   <div className="pt-2 flex justify-center">{renderBenchPrepSpeakingCard()}</div>
                 </div>
@@ -2432,24 +2436,21 @@ export default function CelpipFullMockRunner({
                   <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
                     {task.compare_counter_option && (
                       <div className="p-5 space-y-3">
-                        <div className="text-center font-bold text-[15px] text-[#111111] font-en">
-                          {task.compare_counter_option.badge || "Your Family's Choice"}
+                        <div className="font-bold text-[16px] text-[#111111] font-en leading-snug">
+                          {task.compare_counter_option.name}
                         </div>
                         <div className="flex justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={task.compare_counter_option.image_url}
                             alt={task.compare_counter_option.name}
-                            className="h-44 w-auto max-w-full object-contain"
+                            className="w-full h-[260px] sm:h-[340px] lg:h-[380px] object-contain"
                           />
                         </div>
-                        <div className="font-bold text-[14px] text-[#111111] font-en">
-                          {task.compare_counter_option.name}{" "}
-                          {task.compare_counter_option.price ? `(${task.compare_counter_option.price})` : ""}
-                        </div>
+
                         {Array.isArray(task.compare_counter_option.specs) &&
                           task.compare_counter_option.specs.length > 0 && (
-                            <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#222222] font-en">
+                            <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#222222] font-en">
                               {task.compare_counter_option.specs.map((sp, si) => (
                                 <li key={si}>{sp}</li>
                               ))}
@@ -2459,22 +2460,20 @@ export default function CelpipFullMockRunner({
                     )}
                     {chosenCard && (
                       <div className="p-5 space-y-3">
-                        <div className="text-center font-bold text-[15px] text-[#111111] font-en">
-                          Your Choice
+                        <div className="font-bold text-[16px] text-[#111111] font-en leading-snug">
+                          {chosenCard.name}
                         </div>
                         <div className="flex justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={chosenCard.image_url}
                             alt={chosenCard.name}
-                            className="h-44 w-auto max-w-full object-contain"
+                            className="w-full h-[260px] sm:h-[340px] lg:h-[380px] object-contain"
                           />
                         </div>
-                        <div className="font-bold text-[14px] text-[#111111] font-en">
-                          {chosenCard.name} {chosenCard.price ? `(${chosenCard.price})` : ""}
-                        </div>
+
                         {Array.isArray(chosenCard.specs) && chosenCard.specs.length > 0 && (
-                          <ul className="list-disc pl-5 space-y-1 text-[13px] text-[#222222] font-en">
+                          <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#222222] font-en">
                             {chosenCard.specs.map((sp, si) => (
                               <li key={si}>{sp}</li>
                             ))}

@@ -860,42 +860,25 @@ function CelpipSpeakingContent() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         {compareOptions.slice(0, 2).map((opt, idx) => {
                                             const isSelected = selectedCompareIdx === idx;
+                                            const rawSpecs = Array.isArray(opt.specs) ? opt.specs.filter(Boolean) : [];
+                                            const hasPrice = opt.price ? rawSpecs.some((x) => x.includes(opt.price!.replace(/[^0-9]/g, ""))) : true;
+                                            const displaySpecs = !hasPrice && opt.price ? [opt.price, ...rawSpecs] : rawSpecs;
                                             return (
                                                 <div
                                                     key={opt.id || idx}
                                                     onClick={() => setSelectedCompareIdx(idx)}
-                                                    className={`relative rounded-2xl p-4 border-2 transition-all cursor-pointer flex flex-col gap-3 ${
+                                                    className={`relative rounded-xl p-4 border-2 transition-all cursor-pointer flex flex-col gap-3 ${
                                                         isSelected
-                                                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 shadow-md ring-2 ring-indigo-500/20"
-                                                            : "border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-300"
+                                                            ? "border-indigo-600 dark:border-indigo-400 bg-indigo-50/40 dark:bg-indigo-950/30 shadow-md"
+                                                            : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-300"
                                                     }`}
                                                 >
-                                                    <div className="flex items-start justify-between gap-2">
-                                                        <div>
-                                                            <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 mb-1">
-                                                                {opt.badge || `Option ${idx === 0 ? "A" : "B"}`}
-                                                            </span>
-                                                            <h3 className="text-sm font-black text-slate-900 dark:text-white leading-snug">
-                                                                {opt.name}
-                                                            </h3>
-                                                        </div>
-                                                        <div className="text-right shrink-0">
-                                                            {opt.price && (
-                                                                <span className="text-sm font-black text-emerald-700 dark:text-emerald-400">
-                                                                    {opt.price}
-                                                                </span>
-                                                            )}
-                                                            {isSelected && (
-                                                                <div className="flex items-center justify-end gap-1 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">
-                                                                    <CheckCircle2 className="w-3.5 h-3.5" />
-                                                                    <span>Your Choice</span>
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    </div>
+                                                    <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                                                        {opt.name}
+                                                    </h3>
 
                                                     {opt.image_url && (
-                                                        <div className="w-full h-48 sm:h-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center overflow-hidden p-2">
+                                                        <div className="w-full h-[260px] sm:h-[340px] lg:h-[380px] rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center overflow-hidden">
                                                             {/* eslint-disable-next-line @next/next/no-img-element */}
                                                             <img
                                                                 src={opt.image_url}
@@ -906,17 +889,15 @@ function CelpipSpeakingContent() {
                                                                     e.stopPropagation();
                                                                     setZoomImageUrl(opt.image_url!);
                                                                 }}
-                                                                className="max-h-full max-w-full object-contain cursor-zoom-in rounded-lg"
+                                                                className="w-full h-full object-contain cursor-zoom-in"
                                                                 loading="eager"
                                                             />
                                                         </div>
                                                     )}
 
-                                                    <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
-                                                        {(opt.specs || []).map((spec, sIdx) => (
-                                                            <li key={sIdx} className="leading-relaxed">
-                                                                {spec}
-                                                            </li>
+                                                    <ul className="space-y-1.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 list-disc pl-6">
+                                                        {displaySpecs.map((spec, sIdx) => (
+                                                            <li key={sIdx}>{spec}</li>
                                                         ))}
                                                     </ul>
                                                 </div>
@@ -970,27 +951,15 @@ function CelpipSpeakingContent() {
                                             >
                                                 <div className="flex items-start justify-between gap-2">
                                                     <div>
-                                                        <div className="flex items-center gap-2 flex-wrap mb-1">
-                                                            <span className={`inline-block text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md ${slot.badgeClass}`}>
-                                                                {slot.roleTitle}
-                                                            </span>
-                                                            <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300" dir="rtl">
-                                                                {slot.roleFa}
-                                                            </span>
-                                                        </div>
-                                                        <h3 className="text-sm font-black text-slate-900 dark:text-white leading-snug">
+                                                        <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
                                                             {slot.opt?.name}
                                                         </h3>
                                                     </div>
-                                                    {slot.opt?.price && (
-                                                        <span className="text-sm font-black text-slate-900 dark:text-white shrink-0">
-                                                            {slot.opt.price}
-                                                        </span>
-                                                    )}
+                                                    
                                                 </div>
 
                                                 {slot.opt?.image_url && (
-                                                    <div className="w-full h-48 sm:h-56 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center overflow-hidden p-2">
+                                                    <div className="w-full h-[260px] sm:h-[340px] lg:h-[380px] rounded-lg bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center overflow-hidden">
                                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                                         <img
                                                             src={slot.opt.image_url}
@@ -1002,7 +971,7 @@ function CelpipSpeakingContent() {
                                                     </div>
                                                 )}
 
-                                                <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc pl-4">
+                                                <ul className="space-y-1.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 list-disc pl-6">
                                                     {(slot.opt?.specs || []).map((spec, spIdx) => (
                                                         <li key={spIdx} className="leading-relaxed">
                                                             {spec}
