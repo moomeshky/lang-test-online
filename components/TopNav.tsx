@@ -483,7 +483,7 @@ export default function TopNav() {
         {/* ۲. چپ: تغییر حالت آزمون، بانک لغات، پروفایل و دارک‌مود */}
         
           {/* Always-Visible Compact Skill Tabs (English-only, all internal exam pages) */}
-          {!isRoot && !isOnMocks && (
+          {!isRoot && !/^\/practice\/(?:celpip|pte-core)\/mocks\/[^/]+/.test(pathname) && (
             <nav
               data-testid="top-nav-skill-tabs"
               aria-label="Exam Skills"
