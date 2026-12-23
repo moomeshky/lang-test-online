@@ -492,7 +492,9 @@ export default function TopNav() {
             >
               {SKILL_KEYS.map((sKey) => {
                 const meta = getSkillMeta(sKey, examKey);
-                const active = activeSkillKey ? activeSkillKey === sKey : (pathname === examHubBase && sKey === "speaking");
+                const urlSkill = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("skill") : null;
+                const resolvedSkill = querySkill || urlSkill || activeSkillKey;
+                const active = resolvedSkill ? resolvedSkill === sKey : (pathname === examHubBase && sKey === "speaking");
                 const modeSuffix =
                   practiceMode === "simulator" || practiceMode === "practice"
                     ? `&mode=${practiceMode}`

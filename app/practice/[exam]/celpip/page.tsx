@@ -180,15 +180,15 @@ function CelpipDashboardContent() {
                         <Link
                             key={task.id}
                             href={`${task.href}?mode=${platformMode}`}
-                            className="group relative overflow-hidden rounded-2xl bg-card border border-card-border hover:border-rose-400 dark:hover:border-rose-600 p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-lg hover:shadow-rose-500/10 hover:-translate-y-0.5 transition-all duration-200"
+                            className={`group relative overflow-hidden rounded-2xl bg-card border p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${isSimulation ? "border-rose-200/80 dark:border-rose-900/50 hover:border-rose-500 hover:shadow-rose-500/15" : "border-emerald-200/80 dark:border-emerald-900/50 hover:border-emerald-500 hover:shadow-emerald-500/15"}`}
                         >
-                            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-rose-600 via-rose-500 to-rose-300 opacity-75 group-hover:opacity-100 transition-opacity" />
+                            <div className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l opacity-90 group-hover:opacity-100 transition-opacity ${isSimulation ? "from-rose-600 via-rose-500 to-rose-400" : "from-emerald-600 via-emerald-500 to-teal-400"}`} />
 
                             <div className="space-y-3 pt-0.5">
                                 <div className="flex items-center justify-between gap-2">
                                     <span
                                         dir="ltr"
-                                        className="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 font-en font-black text-sm tracking-tight group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600 transition-colors"
+                                        className={`px-3 py-1 rounded-lg border font-en font-black text-sm tracking-tight transition-colors ${isSimulation ? "bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600" : "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600"}`}
                                     >
                                         {task.label}
                                     </span>
@@ -203,7 +203,7 @@ function CelpipDashboardContent() {
                                 <div className="space-y-1">
                                     <h3
                                         dir="ltr"
-                                        className="text-base font-black text-text-main font-en leading-snug group-hover:text-rose-700 dark:group-hover:text-rose-400 transition-colors text-end"
+                                        className={`text-base font-black text-text-main font-en leading-snug transition-colors text-end ${isSimulation ? "group-hover:text-rose-700 dark:group-hover:text-rose-400" : "group-hover:text-emerald-700 dark:group-hover:text-emerald-400"}`}
                                     >
                                         {task.title}
                                     </h3>
@@ -218,11 +218,11 @@ function CelpipDashboardContent() {
                                     dir="ltr"
                                     className="inline-flex items-center gap-1 text-[11px] font-en font-semibold text-text-muted"
                                 >
-                                    <Clock className="w-3.5 h-3.5 text-rose-500/80 shrink-0" />
+                                    <Clock className={`w-3.5 h-3.5 shrink-0 ${isSimulation ? "text-rose-500" : "text-emerald-500"}`} />
                                     {task.duration}
                                 </span>
-                                <span className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 dark:text-rose-400 group-hover:gap-1.5 transition-all" dir="rtl">
-                                    <span>شروع</span>
+                                <span className={`inline-flex items-center gap-1 text-xs font-extrabold group-hover:gap-1.5 transition-all ${isSimulation ? "text-rose-700 dark:text-rose-400" : "text-emerald-700 dark:text-emerald-400"}`} dir="rtl">
+                                    <span>{isSimulation ? "شروع آزمون" : "تمرین آزاد"}</span>
                                     <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                                 </span>
                             </div>
