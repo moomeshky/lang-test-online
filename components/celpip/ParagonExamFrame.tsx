@@ -11,6 +11,14 @@ export interface ParagonInstructionHeaderProps {
  * Official Paragon CELPIP instruction header with circular blue-grey info icon `i`
  * and deep CELPIP navy blue (#1d557e) bold typography.
  */
+function dedupeTaskHeader(raw?: string): string {
+  if (!raw) return "";
+  let t = String(raw).replace(/\s+/g, " ").trim();
+  t = t.replace(/\b((?:Task|Part)\s*\d+)\s*[:\-–]\s*\1\s*[:\-–]\s*/gi, "$1: ");
+  t = t.replace(/\b((?:Speaking|Writing|Reading|Listening)\s+(?:Task|Part)\s*\d+)\s*[:\-–]\s*(?:Task|Part)\s*\d+\s*[:\-–]\s*/gi, "$1: ");
+  return t.replace(/\s{2,}/g, " ").replace(/[:\-–]\s*[:\-–]/g, ":").trim();
+}
+
 export function ParagonInstructionHeader({
   children,
   className = "",

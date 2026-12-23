@@ -343,7 +343,7 @@ function CelpipWritingContent() {
             )}
 
             <ParagonExamFrame
-                title={`Writing Task ${taskNum}: ${currentQ?.task_title || taskMeta.title}`}
+                title={`Writing Task ${taskNum}: ${(currentQ?.task_title || taskMeta.title).replace(/^Task\s+\d+:\s*/i, "")}`}
                 rightHeaderContent={
                     <div className="flex items-center gap-3 text-[12px] text-[#53565a] font-en">
                         <span>
