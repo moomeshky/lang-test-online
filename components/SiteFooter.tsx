@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -9,7 +9,6 @@ export default function SiteFooter() {
   const pathname = usePathname() || "";
   const visibleExams = getVisibleExamConfigs();
 
-  // Keep active full-screen mock exam runner distraction-free
   if (/^\/practice\/celpip\/mocks\/[^/]+/.test(pathname)) {
     return null;
   }
@@ -24,7 +23,7 @@ export default function SiteFooter() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-3 text-start">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center font-black font-en shadow-xs group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-primary text-white flex items-center justify-center font-black font-en shadow-sm group-hover:scale-105 transition-transform shrink-0">
                 L
               </div>
               <div className="flex flex-col leading-tight">
@@ -32,13 +31,13 @@ export default function SiteFooter() {
                   LinguaPrep AI
                 </span>
                 <span className="text-[11px] text-text-muted">
-                  شبیه‌ساز هوشمند آزمون‌های مهاجرتی
+                  شبیه‌ساز هوشمند آزمون‌های بین‌المللی زبان
                 </span>
               </div>
             </Link>
             <p className="text-xs leading-relaxed text-text-muted max-w-sm">
               پلتفرم جامع تمرین، شبیه‌سازی رسمی و ارزیابی هوشمند هوش مصنوعی برای آزمون‌های
-              مهاجرت به کانادا ({visibleExams.map((e) => e.fullTitle).join(" و ")}).
+              بین‌المللی زبان ({visibleExams.map((e) => e.fullTitle).join(" و ")}).
             </p>
           </div>
 
@@ -90,7 +89,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link href="/practice/celpip/mocks" className="hover:text-rose-700 dark:hover:text-rose-400 font-bold transition">
-                  🎯 ۲۸ آزمون کامل ماک (۱ تا ۲۸)
+                  ۲۸ آزمون کامل ماک (۱ تا ۲۸)
                 </Link>
               </li>
             </ul>
@@ -109,7 +108,7 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link href="/vocabulary" className="hover:text-primary transition font-semibold">
-                  📚 بانک لغات و فلش‌کارت
+                  بانک لغات و فلش‌کارت
                 </Link>
               </li>
               <li>
@@ -132,7 +131,7 @@ export default function SiteFooter() {
             © 2026 <span dir="ltr" className="inline-block font-en font-bold text-text-main">LinguaPrep AI</span> — تمامی حقوق محفوظ است.
           </p>
           <p className="opacity-80">
-            طراحی‌شده برای آمادگی استاندارد آزمون‌های زبان کانادا (IRCC)
+            طراحی‌شده برای آمادگی استاندارد آزمون‌های بین‌المللی زبان
           </p>
         </div>
       </div>
