@@ -62,7 +62,7 @@ export function ParagonExamFrame({
         className="min-h-[44px] px-4 py-1.5 bg-gradient-to-b from-[#eeeef3] to-[#d7dbe0] border-b border-[#c6cbd1] flex flex-wrap items-center justify-between gap-2 select-none"
       >
         <div className="text-[13px] sm:text-[14px] font-semibold text-[#53565a] font-en truncate">
-          {title}
+          {dedupeTaskHeader(title)}
         </div>
         {rightHeaderContent && (
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
