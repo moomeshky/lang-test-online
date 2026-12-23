@@ -241,7 +241,7 @@ export default function QuestionNavigatorBar({
   const pillTrack = (
     <div
       ref={scrollContainerRef}
-      dir="ltr"
+      dir="rtl"
       onWheel={(e) => { if (e.deltaY !== 0) e.currentTarget.scrollLeft += e.deltaY; }}
       className={`flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scroll-smooth ${
         isCustomRow ? "min-w-0 flex-1 px-2 no-scrollbar" : position === "bottom" ? "mt-2" : ""
