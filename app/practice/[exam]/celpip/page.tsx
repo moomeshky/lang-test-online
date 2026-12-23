@@ -162,7 +162,7 @@ function CelpipDashboardContent() {
     const currentSection = CELPIP_SKILLS.find((s) => s.id === activeSkill) || CELPIP_SKILLS[0];
 
     return (
-        <div data-exam="celpip" className="space-y-5">
+        <div data-exam="celpip" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-6">
             
 
             {/* Single Clean Row: 4 Always-Visible Skill Tabs + Meta Pill */}

@@ -16,7 +16,7 @@ export default function SiteFooter() {
   return (
     <footer
       dir="rtl"
-      className="w-full mt-16 border-t border-card-border bg-card/90 text-text-muted transition-colors"
+      className="w-full mt-8 border-t border-card-border bg-card/90 text-text-muted transition-colors"
     >
       <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
