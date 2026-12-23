@@ -108,8 +108,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Part 6: Listening to Viewpoints (6 questions)",
                 ],
                 keyTips: [
-                    "Audio passages play strictly ONCE. Note-taking on official scratch paper is vital.",
-                    "Questions only appear AFTER the audio finishes, so you must capture details while listening.",
+                    "فایل‌های صوتی فقط یک‌بار پخش می‌شوند؛ یادداشت‌برداری روی کاغذهای رسمی آزمون حیاتی است.",
+                    "سوالات فقط پس از پایان فایل صوتی نمایش داده می‌شوند، بنابراین باید جزئیات را حین گوش دادن یادداشت کنید.",
                 ],
             },
             {
@@ -124,8 +124,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Part 4: Reading for Viewpoints (10 questions)",
                 ],
                 keyTips: [
-                    "Skim the questions first before reading the entire long passage.",
-                    "Pay close attention to 'Not Given' options in Part 3.",
+                    "قبل از خواندن متن‌های طولانی، ابتدا سوالات را روزنامه‌وار (Skim) بخوانید.",
+                    "در بخش ۳، به گزینه‌های 'Not Given' دقت ویژه‌ای داشته باشید.",
                 ],
             },
             {
@@ -138,8 +138,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Task 2: Responding to Survey Questions (26 min, 150–200 words)",
                 ],
                 keyTips: [
-                    "Do not exceed 200 words or go below 150 words to avoid score penalties.",
-                    "Copy-paste and browser spellchecker are permanently disabled.",
+                    "برای جلوگیری از کسر نمره، تعداد کلمات نباید کمتر از ۱۵۰ یا بیشتر از ۲۰۰ باشد.",
+                    "قابلیت کپی-پیست و غلط‌یاب مرورگر در آزمون غیرفعال است.",
                 ],
             },
             {
@@ -158,8 +158,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Task 8: Describing an Unusual Situation (30s prep / 60s rec)",
                 ],
                 keyTips: [
-                    "Recording starts automatically when preparation time ends; speak immediately after the beep.",
-                    "Use continuous, fluent Canadian English phrasing with varied vocabulary.",
+                    "ضبط صدا بلافاصله پس از پایان زمان آماده‌سازی شروع می‌شود؛ به محض شنیدن صدای بوق صحبت کنید.",
+                    "از عبارات روان و پیوسته به انگلیسی کانادایی با دایره واژگان متنوع استفاده کنید.",
                 ],
             },
         ],
@@ -478,8 +478,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Niveau C1/C2 : Conférences, exposés scientifiques et discours complexes",
                 ],
                 keyTips: [
-                    "Une seule écoute autorisée : aucune possibilité de réécoute sonore.",
-                    "Aucun point négatif : répondez à toutes les questions sans exception !",
+                    "فقط یک‌بار امکان شنیدن فایل صوتی وجود دارد و امکان پخش مجدد نیست.",
+                    "نمره منفی وجود ندارد؛ به تمام سوالات بدون استثنا پاسخ دهید!",
                 ],
             },
             {
@@ -493,7 +493,7 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Niveau C1/C2 : Textes d'opinion, synthèses et analyses critiques",
                 ],
                 keyTips: [
-                    "Gérez votre temps : ~1 min par question pour les 20 premières, ~2 min pour les questions complexes de fin.",
+                    "زمان خود را مدیریت کنید: حدود ۱ دقیقه برای ۲۰ سوال اول و حدود ۲ دقیقه برای سوالات پیچیده پایانی.",
                 ],
             },
             {
@@ -507,8 +507,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Tâche 3 : Deux opinions contradictoires + prise de position (120 à 180 mots)",
                 ],
                 keyTips: [
-                    "Respectez scrupuleusement la fourchette de mots. Tout texte inférieur au minimum entraîne une sanction sévère.",
-                    "Utilisez des connecteurs logiques variés et soignez la conjugaison des temps du passé.",
+                    "محدوده کلمات را با دقت رعایت کنید. نوشتن کمتر از حد مجاز جریمه سنگینی دارد.",
+                    "از رابط‌های منطقی متنوع استفاده کنید و به صرف درست زمان‌های گذشته توجه ویژه داشته باشید.",
                 ],
             },
             {
@@ -522,8 +522,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Tâche 3 : Expression d'un point de vue argumenté (4 min 30 s dont 1 min 30 prép)",
                 ],
                 keyTips: [
-                    "En tâche 2, vous devez être actif et poser au moins 8 à 10 questions précises et variées.",
-                    "En tâche 3, structurez votre argumentation avec introduction, arguments illustrés et conclusion.",
+                    "در تسک ۲، باید فعال باشید و حداقل ۸ تا ۱۰ سوال دقیق و متنوع بپرسید.",
+                    "در تسک ۳، استدلال خود را با مقدمه، دلایل همراه با مثال و نتیجه‌گیری ساختاردهی کنید.",
                 ],
             },
         ],
@@ -577,8 +577,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Reportages longs et reconnaissance fine de phrases courtes à débit rapide",
                 ],
                 keyTips: [
-                    "PAS DE POINTS NÉGATIFS : Bonne réponse = +1 pt, Mauvaise réponse ou abstention = 0 pt. Répondez à toutes les 40 questions !",
-                    "Chaque enregistrement n'est diffusé qu'une seule fois en mode examen officiel.",
+                    "نمره منفی وجود ندارد: پاسخ درست = +1 امتیاز، پاسخ نادرست یا خالی = 0 امتیاز. به هر ۴۰ سوال پاسخ دهید!",
+                    "در آزمون رسمی، هر فایل صوتی فقط یک بار پخش می‌شود.",
                 ],
             },
             {
@@ -594,8 +594,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Articles de presse (8 QCM) : compréhension approfondie d'articles journalistiques et d'éditoriaux",
                 ],
                 keyTips: [
-                    "Aucun point négatif (+1 pt si juste, 0 pt si faux ou vide) : ne laissez jamais une question sans réponse !",
-                    "Gérez vos 60 minutes : ~1 minute sur les questions courtes et ~2 minutes sur les longs articles de presse.",
+                    "نمره منفی وجود ندارد (+1 برای درست، 0 برای غلط یا خالی): هرگز هیچ سوالی را بی‌پاسخ نگذارید!",
+                    "زمان ۶۰ دقیقه‌ای را مدیریت کنید: حدود ۱ دقیقه برای سوالات کوتاه و حدود ۲ دقیقه برای مقالات مطبوعاتی طولانی.",
                 ],
             },
             {
@@ -608,8 +608,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Section B : Argumentation / Lettre ouverte au rédacteur en chef (~35 min recommandées • 200 mots minimum)",
                 ],
                 keyTips: [
-                    "En Section A, utilisez les temps du passé (passé composé, imparfait, plus-que-parfait), la voix passive et le discours rapporté.",
-                    "En Section B, structurez votre lettre : formule d'appel, reformulation de la thèse, 3 arguments illustrés d'exemples, conclusion et formule de politesse.",
+                    "در بخش A، از زمان‌های گذشته (passé composé, imparfait, plus-que-parfait)، مجهول و نقل‌قول استفاده کنید.",
+                    "در بخش B، نامه خود را ساختاردهی کنید: فرمول خطاب، بازنویسی موضوع، ۳ دلیل همراه با مثال، نتیجه‌گیری و عبارت احترام‌آمیز.",
                 ],
             },
             {
@@ -622,8 +622,8 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
                     "Section B : Présenter une annonce et convaincre un ami hésitant — Informel / Tutoiement (1 min prép + 10 min • argumenter et réfuter)",
                 ],
                 keyTips: [
-                    "Respectez impérativement le registre : Vouvoiement (« Vous ») en Section A et Tutoiement (« Tu ») en Section B !",
-                    "En Section B, rebondissez sur chaque objection de l'examinateur avec des contre-arguments variés et chaleureux.",
+                    "حتماً لحن را رعایت کنید: استفاده از «Vouvoiement» (شما) در بخش A و «Tutoiement» (تو) در بخش B!",
+                    "در بخش B، به هر ایراد ممتحن با استدلال‌های متقابل متنوع و صمیمانه پاسخ دهید.",
                 ],
             },
         ],
