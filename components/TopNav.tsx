@@ -506,10 +506,10 @@ export default function TopNav() {
                       setQuerySkill(sKey);
                       router.push(href);
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-en font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3.5 py-1.5 rounded-lg text-[13px] font-en font-black tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
-                        ? "bg-primary text-white shadow-2xs"
-                        : "text-text-muted hover:text-text-main hover:bg-card"
+                        ? "bg-gradient-to-b from-primary to-rose-700 text-white shadow-[0_3px_0_rgba(136,19,55,0.65),0_6px_12px_rgba(190,18,60,0.22)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
+                        : "text-text-main/80 hover:text-text-main hover:bg-card hover:shadow-xs"
                     }`}
                   >
                     {meta.title}
