@@ -160,6 +160,33 @@ function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
   return <span className="whitespace-pre-line">{s}</span>;
 }
 
+
+function splitS5PromptParagraphs(raw: string): string[] {
+  if (!raw) return [];
+  return raw
+    .replace(/\s+(Using the pictures and information below)/gi, "\n\n$1")
+    .replace(/\s+(If you do not choose)/gi, "\n\n$1")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+function inferS5CounterBadge(prompt: string, existing?: string): string {
+  const ex = String(existing || "").trim();
+  if (ex && /choice|suggestion|preference|pick/i.test(ex) && !/^option\s*[abc]$/i.test(ex)) return ex;
+  const t = String(prompt || "").toLowerCase();
+  if (/\b(wife|husband|spouse|partner)\b/.test(t)) return /\bwife\b/.test(t) ? "Your Wife's Choice" : /\bhusband\b/.test(t) ? "Your Husband's Choice" : "Your Partner's Choice";
+  if (/\b(mom|mother)\b/.test(t)) return "Your Mother's Choice";
+  if (/\b(dad|father)\b/.test(t)) return "Your Father's Choice";
+  if (/\b(family|parents)\b/.test(t)) return "Your Family's Choice";
+  if (/\b(boss|manager|supervisor)\b/.test(t)) return "Your Boss's Choice";
+  if (/\b(colleague|coworker|co-worker)\b/.test(t)) return "Your Colleague's Choice";
+  if (/\b(sister|brother|sibling)\b/.test(t)) return /\bsister\b/.test(t) ? "Your Sister's Choice" : "Your Brother's Choice";
+  if (/\b(niece|nephew|son|daughter|child)\b/.test(t)) return "Their Choice";
+  if (/\b(neighbor|neighbour)\b/.test(t)) return "Your Neighbour's Choice";
+  if (/\bfriend\b/.test(t)) return "Your Friend's Choice";
+  return "Alternative Choice";
+}
+
 export default function CelpipFullMockRunner({
   mock,
 }: CelpipFullMockRunnerProps) {
@@ -2373,7 +2400,7 @@ export default function CelpipFullMockRunner({
                     <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                       i
                     </span>
-                    <span>{task.compare_step1_prompt || task.prompt_text}</span>
+                    <span className="space-y-2.5 block">{splitS5PromptParagraphs(task.compare_step1_prompt || task.prompt_text).map((para, pi) => (<span key={pi} className="block">{para}</span>))}</span>
                   </div>
                   <p className="text-[13px] font-bold text-[#222222] font-en">
                     If you do not choose, the computer will choose one for you. You do not need to speak for this part.
@@ -2430,14 +2457,19 @@ export default function CelpipFullMockRunner({
                     <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
                       i
                     </span>
-                    <span>{task.compare_step2_prompt || task.prompt_text}</span>
+                    <span className="space-y-2.5 block">{splitS5PromptParagraphs(task.compare_step2_prompt || task.prompt_text).map((para, pi) => (<span key={pi} className="block">{para}</span>))}</span>
                   </div>
                   {/* Exact BenchPrep Order: LEFT = Counter/Family's Choice, RIGHT = Your Choice */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
                     {task.compare_counter_option && (
                       <div className="p-5 space-y-3">
-                        <div className="font-bold text-[16px] text-[#111111] font-en leading-snug">
-                          {task.compare_counter_option.name}
+                        <div className="space-y-0.5">
+                          <div className="text-[13px] font-bold uppercase tracking-wide text-[#0d5692] font-en">
+                            {inferS5CounterBadge(task.compare_step1_prompt || task.prompt_text, task.compare_counter_option.badge)}
+                          </div>
+                          <div className="font-bold text-[16px] text-[#111111] font-en leading-snug">
+                            {task.compare_counter_option.name}
+                          </div>
                         </div>
                         <div className="flex justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -2460,8 +2492,13 @@ export default function CelpipFullMockRunner({
                     )}
                     {chosenCard && (
                       <div className="p-5 space-y-3">
-                        <div className="font-bold text-[16px] text-[#111111] font-en leading-snug">
-                          {chosenCard.name}
+                        <div className="space-y-0.5">
+                          <div className="text-[13px] font-bold uppercase tracking-wide text-emerald-700 font-en">
+                            Your Choice
+                          </div>
+                          <div className="font-bold text-[16px] text-[#111111] font-en leading-snug">
+                            {chosenCard.name}
+                          </div>
                         </div>
                         <div className="flex justify-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}

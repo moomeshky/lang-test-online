@@ -951,6 +951,9 @@ function CelpipSpeakingContent() {
                                             >
                                                 <div className="flex items-start justify-between gap-2">
                                                     <div>
+                                                        <div className={`text-xs font-extrabold uppercase tracking-wide ${sIdx === 0 ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>
+                                                            {sIdx === 0 ? "Your Choice" : inferS5CounterBadge(compareStep1Prompt || currentQ?.content?.prompt_text || "", slot.opt?.badge)}
+                                                        </div>
                                                         <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
                                                             {slot.opt?.name}
                                                         </h3>
@@ -1436,6 +1439,33 @@ const DEFAULT_CELPIP_SPEAKING_GUIDES: Record<number, { shablons: { label: string
     vocab: ["bizarre", "eye-catching", "resembles", "covered in", "oddly shaped", "stand out"],
   },
 };
+
+
+function splitS5PromptParagraphs(raw: string): string[] {
+  if (!raw) return [];
+  return raw
+    .replace(/\s+(Using the pictures and information below)/gi, "\n\n$1")
+    .replace(/\s+(If you do not choose)/gi, "\n\n$1")
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+function inferS5CounterBadge(prompt: string, existing?: string): string {
+  const ex = String(existing || "").trim();
+  if (ex && /choice|suggestion|preference|pick/i.test(ex) && !/^option\s*[abc]$/i.test(ex)) return ex;
+  const t = String(prompt || "").toLowerCase();
+  if (/\b(wife|husband|spouse|partner)\b/.test(t)) return /\bwife\b/.test(t) ? "Your Wife's Choice" : /\bhusband\b/.test(t) ? "Your Husband's Choice" : "Your Partner's Choice";
+  if (/\b(mom|mother)\b/.test(t)) return "Your Mother's Choice";
+  if (/\b(dad|father)\b/.test(t)) return "Your Father's Choice";
+  if (/\b(family|parents)\b/.test(t)) return "Your Family's Choice";
+  if (/\b(boss|manager|supervisor)\b/.test(t)) return "Your Boss's Choice";
+  if (/\b(colleague|coworker|co-worker)\b/.test(t)) return "Your Colleague's Choice";
+  if (/\b(sister|brother|sibling)\b/.test(t)) return /\bsister\b/.test(t) ? "Your Sister's Choice" : "Your Brother's Choice";
+  if (/\b(niece|nephew|son|daughter|child)\b/.test(t)) return "Their Choice";
+  if (/\b(neighbor|neighbour)\b/.test(t)) return "Your Neighbour's Choice";
+  if (/\bfriend\b/.test(t)) return "Your Friend's Choice";
+  return "Alternative Choice";
+}
 
 export default function CelpipSpeakingTaskPage() {
     return (
