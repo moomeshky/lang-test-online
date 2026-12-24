@@ -10,7 +10,8 @@ const MODELS = [
 ];
 
 const SUPPORTED_TASKS = new Set([
-  "celpip_r1", "celpip_r3", "celpip_r4",
+  "celpip_r1", "celpip_r2", "celpip_r3", "celpip_r4",
+  "celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l5", "celpip_l6",
   "celpip_s1", "celpip_s2", "celpip_s3", "celpip_s4",
   "celpip_s5", "celpip_s6", "celpip_s7", "celpip_s8",
   "celpip_w1", "celpip_w2",
@@ -42,6 +43,33 @@ Return ONLY valid JSON:
 {"title":"Short 3-5 word title","passage_text":"Realistic letter/email (~250-320 words)","inline_cloze_text":"Short reply email (~130-160 words) with blanks [7], [8], [9], [10], [11]","mcq_items":[{"id":"r1-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
 Rules: EXACTLY 11 mcq_items (r1-q1..q6 comprehension, r1-q7..q11 cloze blanks [7]..[11]). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
   }
+  
+  if (taskCode === "celpip_r2") {
+    return `Create ONE brand-new CELPIP Reading Part 2 (Apply a Diagram) exam set (CLB 8-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","passage_text":"Clean structured brochure/schedule text with 3-4 clear labeled sections (prices, times, locations, rules)","inline_cloze_text":"Subject: ...\nTo: ...\nFrom: ...\nHi ..., [1] ... [2] ... [3] ... [4] ... [5] ... (email with 5 blanks)","mcq_items":[{"id":"r2-q1","prompt":"Blank #1","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}],"diagram_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 660\" width=\"1100\" height=\"660\" font-family=\"Arial, Helvetica, sans-serif\">...</svg>"}
+Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks [1]..[5], r2-q6..q8 comprehension). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". diagram_svg MUST be clean readable light-background vector SVG matching passage_text verbatim with zero overlapping text.${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (taskCode === "celpip_l5") {
+    return `Create ONE brand-new CELPIP Listening Part 5 (Discussion / Video Scenario) exam set (CLB 9-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word workplace meeting title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","transcript":"Realistic 3-speaker workplace discussion (~450-550 words) labeled Speaker 1 (Woman): ..., Speaker 2 (Man): ..., Speaker 3 (Manager): ...","mcq_items":[{"id":"l5-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 8 mcq_items. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (["celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
+    const qCount = taskCode === "celpip_l1" ? 8 : taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 6;
+    const style =
+      taskCode === "celpip_l1" ? "3-segment everyday problem-solving dialogue between Man and Woman" :
+      taskCode === "celpip_l2" ? "casual daily life conversation between two friends/colleagues" :
+      taskCode === "celpip_l3" ? "expert interview or informative presentation" :
+      taskCode === "celpip_l4" ? "Canadian radio news report monologue" :
+      "nuanced analytical viewpoints monologue";
+    return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} Listening exam set (${style}, CLB 8-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","transcript":"Complete natural Canadian English script (~300-450 words) with clear speaker labels if dialogue","mcq_items":[{"id":"${taskCode}-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY ${qCount} mcq_items. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+  }
+
   if (taskCode === "celpip_r3") {
     return `Create ONE brand-new CELPIP Reading Part 3 (Information) exam set (CLB 9-12).
 Return ONLY valid JSON:
@@ -146,6 +174,11 @@ export async function POST(req: NextRequest) {
         const j = JSON.parse(txt.replace(/```json|```/g, "").trim());
         if (!j?.title) continue;
         if (taskCode === "celpip_r1" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 11)) continue;
+        if (taskCode === "celpip_r2" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 8)) continue;
+        if (taskCode === "celpip_l1" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 8)) continue;
+        if ((taskCode === "celpip_l2" || taskCode === "celpip_l4") && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 5)) continue;
+        if ((taskCode === "celpip_l3" || taskCode === "celpip_l6") && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 6)) continue;
+        if (taskCode === "celpip_l5" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 8)) continue;
         if (taskCode === "celpip_r3" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 9)) continue;
         if (taskCode === "celpip_r4" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 10)) continue;
         if (taskCode === "celpip_s5" && (!Array.isArray(j.compare_options) || j.compare_options.length < 2 || !j.compare_counter_option)) continue;
@@ -163,6 +196,21 @@ export async function POST(req: NextRequest) {
     const shortId = crypto.randomBytes(6).toString("hex");
     const id = `orig_${taskCode}_${shortId}`;
     const content: Record<string, any> = { ...parsed, source_type: "original" };
+    if (taskCode === "celpip_r2" && typeof parsed.diagram_svg === "string" && parsed.diagram_svg.includes("<svg")) {
+      const cleanSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' + parsed.diagram_svg.slice(parsed.diagram_svg.indexOf("<svg"), parsed.diagram_svg.lastIndexOf("</svg>") + 6);
+      const sp = `images/${id}_r2_${Date.now()}.svg`;
+      const { error: upErr } = await auth.sb.storage.from("exam-media").upload(sp, Buffer.from(cleanSvg, "utf8"), { contentType: "image/svg+xml", upsert: true });
+      if (!upErr) {
+        content.image_url = `${auth.sb.storage.from("exam-media").getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+      }
+      delete content.diagram_svg;
+    }
+    if (taskCode === "celpip_l5") {
+      content.video_url = content.video_url || "";
+      content.audio_url = content.audio_url || "";
+    } else if (taskCode.startsWith("celpip_l")) {
+      content.audio_url = content.audio_url || "";
+    }
     if (parsed.inline_cloze_text) content.document_2 = parsed.inline_cloze_text;
 
     const row = {

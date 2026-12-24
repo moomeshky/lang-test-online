@@ -215,7 +215,7 @@ export default function AdminStudioPage() {
             </p>
           </div>
           <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-            CELPIP: R1, R3, R4, S1–S8, W1–W2
+            CELPIP: کامل ۲۰ تسک (R1–R4, L1–L6, S1–S8, W1–W2)
           </span>
         </div>
 
@@ -226,8 +226,15 @@ export default function AdminStudioPage() {
             className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
           >
             <option value="celpip_r1">CELPIP Reading — Part 1 (Correspondence)</option>
+            <option value="celpip_r2">CELPIP Reading — Part 2 (Apply a Diagram • Auto SVG)</option>
             <option value="celpip_r3">CELPIP Reading — Part 3 (Information)</option>
             <option value="celpip_r4">CELPIP Reading — Part 4 (Viewpoints)</option>
+            <option value="celpip_l1">CELPIP Listening — Part 1 (Problem Solving)</option>
+            <option value="celpip_l2">CELPIP Listening — Part 2 (Daily Life Conversation)</option>
+            <option value="celpip_l3">CELPIP Listening — Part 3 (Information)</option>
+            <option value="celpip_l4">CELPIP Listening — Part 4 (News Item)</option>
+            <option value="celpip_l5">CELPIP Listening — Part 5 (Video Discussion Slot)</option>
+            <option value="celpip_l6">CELPIP Listening — Part 6 (Viewpoints)</option>
             <option value="celpip_s1">CELPIP Speaking — Task 1 (Advice)</option>
             <option value="celpip_s2">CELPIP Speaking — Task 2 (Experience)</option>
             <option value="celpip_s3">CELPIP Speaking — Task 3 (Scene)</option>
