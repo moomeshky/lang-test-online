@@ -42,10 +42,7 @@ export default function AdminStudioPage() {
     let alive = true;
     (async () => {
       try {
-        const { data } = await supabase.auth.getSession();
-        const token = data?.session?.access_token;
-        if (!token) return;
-        const res = await fetch("/api/admin/studio-recent", { headers: { Authorization: `Bearer ${token}` } });
+        const res = await fetch("/api/admin/studio-recent", { headers: await authHeaders() });
         if (!res.ok) return;
         const json = await res.json();
         if (alive && Array.isArray(json.rows)) {
