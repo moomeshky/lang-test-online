@@ -912,8 +912,8 @@ function CelpipListeningContent() {
                                                             )
                                                         )
                                                     ) : (
-                                                        <span className="inline-flex flex-wrap items-center gap-1.5">
-                                                            <span>{item.stem}</span>
+                                                        <span className="inline">
+                                                            <span className="mr-1.5">{item.stem}</span>
                                                             <CelpipInlineDropdown
                                                                 paragon
                                                                 value={userChoiceIdx}
