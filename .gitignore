@@ -44,3 +44,4 @@ next-env.d.ts
 scripts/scraper_agent/output/
 __pycache__/
 *.pyc
+s5_uploads/
