@@ -985,24 +985,53 @@ function CelpipSpeakingContent() {
                     )}
 
                     {/* Non-Task-5 Official Paragon Prompt Bar */}
-                    {!hasStructuredTask5 && (
-                        <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-2.5" dir="ltr">
-                            <ParagonInstructionHeader>
-                                <span className="whitespace-pre-line font-bold">{promptText}</span>
-                            </ParagonInstructionHeader>
-                            {/* در آزمون رسمی سلپیپ، صورت سوال گفتاری فقط روی صفحه خوانده می‌شود و پخش صوتی ندارد؛ در حالت تمرین آزاد فعال است */}
-                            {!isSimulation && (
-                                <div className="pl-7 flex justify-start">
-                                    <NaturalAudioPlayer
-                                        key={currentQ?.id || currentIndex}
-                                        text={promptText}
-                                        voice="en-CA-LiamNeural"
-                                        label="Listen to Prompt (Practice Mode)"
-                                    />
+                    {!hasStructuredTask5 && (() => {
+                        const normalizedPrompt = String(promptText || "").replace(/\r\n/g, "\n").trim();
+                        if (taskNum === "7") {
+                            const qMatch = normalizedPrompt.match(/^([\s\S]*?)\bQuestion\s*:\s*([\s\S]+)$/i);
+                            const headerLine = (qMatch?.[1] || "").trim() || "Answer the following question.";
+                            const questionBody = (qMatch?.[2] || normalizedPrompt).trim();
+                            return (
+                                <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-3" dir="ltr">
+                                    <ParagonInstructionHeader>
+                                        <span className="font-bold">{headerLine}</span>
+                                    </ParagonInstructionHeader>
+                                    <p className="pl-7 text-[14.5px] sm:text-[15px] text-[#111827] leading-relaxed font-en font-semibold">
+                                        <strong className="font-extrabold text-[#000000]">Question: </strong>
+                                        {questionBody}
+                                    </p>
+                                    {!isSimulation && (
+                                        <div className="pl-7 flex justify-start">
+                                            <NaturalAudioPlayer
+                                                key={currentQ?.id || currentIndex}
+                                                text={`${headerLine} Question: ${questionBody}`}
+                                                voice="en-CA-LiamNeural"
+                                                label="Listen to Prompt (Practice Mode)"
+                                            />
+                                        </div>
+                                    )}
                                 </div>
-                            )}
-                        </div>
-                    )}
+                            );
+                        }
+                        return (
+                            <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-2.5" dir="ltr">
+                                <ParagonInstructionHeader>
+                                    <span className="whitespace-pre-line font-bold">{normalizedPrompt}</span>
+                                </ParagonInstructionHeader>
+                                {/* در آزمون رسمی سلپیپ، صورت سوال گفتاری فقط روی صفحه خوانده می‌شود و پخش صوتی ندارد؛ در حالت تمرین آزاد فعال است */}
+                                {!isSimulation && (
+                                    <div className="pl-7 flex justify-start">
+                                        <NaturalAudioPlayer
+                                            key={currentQ?.id || currentIndex}
+                                            text={normalizedPrompt}
+                                            voice="en-CA-LiamNeural"
+                                            label="Listen to Prompt (Practice Mode)"
+                                        />
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })()}
 
                     {/* Official Paragon Speaking Main Area: 58/42 Split for Visual Tasks (3, 4, 8) or Centered Card for Text Tasks */}
                     <div

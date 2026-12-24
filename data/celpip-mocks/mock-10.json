@@ -1248,7 +1248,7 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question Question: Do you think that if a family has young children, both parents should go out to work? Explain your reasons.",
+      "prompt_text": "Answer the following question.\n\nQuestion: Do you think that if a family has young children, both parents should go out to work? Explain your reasons.",
       "sample_answer": "In my opinion, there shouldn't be a one-size-fits-all expectation that both parents must work outside the home when raising young children; rather, families deserve the flexibility to choose whichever arrangement best supports their financial stability and well-being. That said, in today's Canadian economy, having both parents in the workforce often brings undeniable advantages. With steep housing, grocery, and utility costs in most cities, dual incomes reduce household financial stress and help families save for emergencies and future education. Furthermore, licensed early-childhood centres give toddlers valuable opportunities to socialize with peers while allowing both parents—especially mothers—to maintain career momentum and financial independence. On the other hand, if a family can comfortably afford to live on one income—or if one parent works flexible remote hours—having a parent at home during those formative early years can deepen family bonds and eliminate exhausting daycare drop-off routines. Ultimately, instead of pressuring families either way, society should focus on affordable childcare and flexible parental leave so every household can make the choice that genuinely works for their kids."
     },
     {

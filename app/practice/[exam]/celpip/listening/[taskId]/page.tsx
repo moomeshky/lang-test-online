@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense, useMemo } from "react";
+import React, { useState, useEffect, Suspense, useMemo, useRef } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { Headphones, Check, X, Clock, Eye, EyeOff, RotateCcw, Users, Lock, Volume2, Video, Image as ImageIcon } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
@@ -155,12 +155,29 @@ function CelpipListeningContent() {
     const [showTranscriptInPractice, setShowTranscriptInPractice] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [timeLeft, setTimeLeft] = useState<number>(taskMeta.defaultSeconds);
-    const [isTimerPaused, setIsTimerPaused] = useState(false);
+    const [isTimerPaused, setIsTimerPaused] = useState<boolean>(() => taskNum === "5");
+    const [videoDurationSec, setVideoDurationSec] = useState<number | null>(null);
+    const [autoUnpauseDone, setAutoUnpauseDone] = useState<boolean>(false);
+    const [userToggledTimerManually, setUserToggledTimerManually] = useState<boolean>(false);
+    const questionOpenedAtRef = useRef<number>(Date.now());
 
     const isPart456 = taskNum === "4" || taskNum === "5" || taskNum === "6";
     const isPart123 = taskNum === "1" || taskNum === "2" || taskNum === "3";
 
+    const resolveValidDuration = (q?: ExamQuestion) => {
+        const rawDur = q?.duration_seconds;
+        if (typeof rawDur === "number" && rawDur >= 120) return rawDur;
+        return taskMeta.defaultSeconds;
+    };
+
+    const isQuestionTask5Video = (q?: ExamQuestion) =>
+        taskNum === "5" ||
+        q?.task_code === "celpip_l5" ||
+        Boolean(q?.content?.video_url);
+
     const resetQuestionState = (q?: ExamQuestion) => {
+        const isVideoTask = isQuestionTask5Video(q);
+        questionOpenedAtRef.current = Date.now();
         setSelectedAnswers({});
         setRevealedItems({});
         setRevealedQuestionText({});
@@ -170,8 +187,11 @@ function CelpipListeningContent() {
         setSimQTimer(30);
         setShowTranscriptInPractice(false);
         setIsSubmitted(false);
-        setIsTimerPaused(false);
-        setTimeLeft(q?.duration_seconds || taskMeta.defaultSeconds);
+        setUserToggledTimerManually(false);
+        setVideoDurationSec(null);
+        setAutoUnpauseDone(false);
+        setIsTimerPaused(isVideoTask);
+        setTimeLeft(resolveValidDuration(q));
     };
 
     useEffect(() => {
@@ -251,9 +271,46 @@ function CelpipListeningContent() {
         ];
     }, [currentQ]);
 
+    const isTask5VideoExercise = isQuestionTask5Video(currentQ);
+
+    // Fallback: if video metadata takes >4s or has no videoUrl in Task 5, default video duration to 120s
+    useEffect(() => {
+        if (view !== "runner" || isLoading || !currentQ || isSimulation || isSubmitted) return;
+        if (!isTask5VideoExercise || userToggledTimerManually || autoUnpauseDone || videoDurationSec !== null) return;
+        const fallbackId = setTimeout(() => {
+            setVideoDurationSec((prev) => (prev === null ? 120 : prev));
+        }, 4000);
+        return () => clearTimeout(fallbackId);
+    }, [view, isLoading, currentQ, isSimulation, isSubmitted, isTask5VideoExercise, userToggledTimerManually, autoUnpauseDone, videoDurationSec]);
+
+    // Auto-unpause Practice Mode timer once elapsed time since opening equals the exact video duration
+    useEffect(() => {
+        if (view !== "runner" || isSimulation || isSubmitted || !isTask5VideoExercise) return;
+        if (userToggledTimerManually || autoUnpauseDone || videoDurationSec === null) return;
+
+        const checkElapsed = () => {
+            const elapsedSec = (Date.now() - questionOpenedAtRef.current) / 1000;
+            if (elapsedSec >= videoDurationSec) {
+                setAutoUnpauseDone(true);
+                setIsTimerPaused(false);
+                return true;
+            }
+            return false;
+        };
+
+        if (checkElapsed()) return;
+        const intervalId = setInterval(() => {
+            if (checkElapsed()) {
+                clearInterval(intervalId);
+            }
+        }, 500);
+        return () => clearInterval(intervalId);
+    }, [view, isSimulation, isSubmitted, isTask5VideoExercise, userToggledTimerManually, autoUnpauseDone, videoDurationSec]);
+
     // Countdown timer
     useEffect(() => {
-        if (view !== "runner" || isSubmitted) return;
+        if (view !== "runner" || isLoading || !currentQ || isSubmitted) return;
+        if (isSimulation && Boolean(videoUrl || audioUrl || audioSegments[0]?.audio_url) && !simSegDone[activeSegmentIdx]) return;
         if (!isSimulation && isTimerPaused) return;
         if (timeLeft <= 0) {
             handleSubmitPart();
@@ -264,7 +321,19 @@ function CelpipListeningContent() {
         }, 1000);
         return () => clearInterval(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [view, isSubmitted, isSimulation, isTimerPaused, timeLeft]);
+    }, [
+        view,
+        isLoading,
+        currentQ,
+        isSubmitted,
+        isSimulation,
+        videoUrl,
+        audioUrl,
+        activeSegmentIdx,
+        simSegDone,
+        isTimerPaused,
+        timeLeft,
+    ]);
 
     const handleStartPractice = (idx: number, _q: ExamQuestion) => {
         if (!questions[idx]) return;
@@ -435,7 +504,11 @@ function CelpipListeningContent() {
                             <>
                                 <button
                                     type="button"
-                                    onClick={() => setIsTimerPaused((p) => !p)}
+                                    onClick={() => {
+                                        setUserToggledTimerManually(true);
+                                        setAutoUnpauseDone(true);
+                                        setIsTimerPaused((p) => !p);
+                                    }}
                                     className="px-2.5 py-0.5 bg-white hover:bg-slate-50 border border-[#b8bec6] text-[#333] font-bold text-[11px] rounded-none transition cursor-pointer"
                                     dir="rtl"
                                 >
@@ -783,6 +856,9 @@ function CelpipListeningContent() {
                                 key={`${currentQ?.id || currentIndex}-vid`}
                                 videoSrc={videoUrl}
                                 isSimulation={false}
+                                onDurationKnown={(durSec) => {
+                                    setVideoDurationSec(durSec);
+                                }}
                             />
                         ) : activeTrackAudioUrl ? (
                             <div className="bg-[#dcdfe5] border border-[#c6cbd1] rounded-md p-3.5 space-y-2">

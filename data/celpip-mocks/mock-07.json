@@ -1242,7 +1242,7 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question.Question: Do you think car drivers should re-take the road test every 5 years? Explain your reasons.",
+      "prompt_text": "Answer the following question.\n\nQuestion: Do you think car drivers should re-take the road test every 5 years? Explain your reasons.",
       "sample_answer": "While road safety is critically important, I do not think forcing every licensed driver to retake an in-person road test every five years is a realistic or effective policy. First, think about the sheer logistical bottleneck and financial burden across Canada: provinces already struggle with multi-month backlogs at DriveTest and licensing centres just for new drivers, newcomers, and commercial truckers. Adding tens of millions of experienced commuters into mandatory five-year road exams would overwhelm testing offices, force working people to take unpaid time off, and tack on recurring government fees without targeting the actual causes of crashes. After all, most collisions involving experienced drivers don't happen because someone forgot how to parallel park—they happen because of distracted driving, speeding, or impatience, behaviours people easily hide during a fifteen-minute exam alongside an evaluator. Instead of blanket five-year retesting for everyone, provinces should use targeted, evidence-based measures: mandatory retesting for drivers who accumulate serious demerit points or at-fault collisions, quick online rules-refresher quizzes at renewal when traffic laws change, and medical vision screenings for seniors over eighty."
     },
     {

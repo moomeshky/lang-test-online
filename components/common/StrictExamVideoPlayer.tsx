@@ -8,6 +8,8 @@ interface StrictExamVideoPlayerProps {
   isSimulation: boolean;
   label?: string;
   autoPlay?: boolean;
+  onPlayStart?: () => void;
+  onDurationKnown?: (durationSeconds: number) => void;
   onPlaybackComplete?: () => void;
   className?: string;
 }
@@ -24,6 +26,8 @@ export default function StrictExamVideoPlayer({
   isSimulation,
   label = "▶ پخش ویدیوی رسمی جلسه (Watch Once)",
   autoPlay = false,
+  onPlayStart,
+  onDurationKnown,
   onPlaybackComplete,
   className = "",
 }: StrictExamVideoPlayerProps) {
@@ -84,6 +88,14 @@ export default function StrictExamVideoPlayer({
           playsInline
           preload="metadata"
           src={videoSrc}
+          onLoadedMetadata={(e) => {
+            const dur = e.currentTarget.duration;
+            if (Number.isFinite(dur) && dur > 0) {
+              onDurationKnown?.(Math.ceil(dur));
+            }
+          }}
+          onPlay={() => onPlayStart?.()}
+          onEnded={() => onPlaybackComplete?.()}
           className="w-full rounded-xl bg-black aspect-video border border-slate-200 dark:border-slate-700"
         />
       </div>

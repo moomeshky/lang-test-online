@@ -1595,6 +1595,29 @@ export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
     typeof q.quality_score === "number" ? q.quality_score : 100;
   const auditNotes = q.audit_notes ? q.audit_notes : "";
 
+  const CELPIP_STANDARD_DURATIONS: Record<string, number> = {
+    celpip_l1: 480,
+    celpip_l2: 300,
+    celpip_l3: 360,
+    celpip_l4: 300,
+    celpip_l5: 480,
+    celpip_l6: 480,
+    celpip_r1: 660,
+    celpip_r2: 540,
+    celpip_r3: 600,
+    celpip_r4: 780,
+    celpip_w1: 1620,
+    celpip_w2: 1560,
+    celpip_s1: 90,
+    celpip_s7: 90,
+  };
+  const tcLower = (q.task_code || "").trim().toLowerCase();
+  const expectedCelpipDur = CELPIP_STANDARD_DURATIONS[tcLower];
+  const normalizedDurationSeconds =
+    expectedCelpipDur && (!q.duration_seconds || q.duration_seconds <= 60)
+      ? expectedCelpipDur
+      : q.duration_seconds;
+
   return {
     ...q,
     title: cleanTitle,
@@ -1603,6 +1626,7 @@ export function normalizeExamQuestion(q: ExamQuestion): ExamQuestion {
     curation_tier: curationTier,
     quality_score: qualityScore,
     audit_notes: auditNotes,
+    duration_seconds: normalizedDurationSeconds,
     content: c,
     metadata,
   };

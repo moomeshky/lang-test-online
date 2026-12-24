@@ -127,7 +127,20 @@ function formatWritingTask2LeftPrompt(raw: string): string {
 function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
   let s = String(raw || "").replace(/\r\n/g, "\n").trim();
   if (taskNumber === 7) {
-    s = s.replace(/\s*(Question\s*:)/gi, "\n\n$1").replace(/^\n+/, "");
+    const qMatch = s.match(/^([\s\S]*?)\bQuestion\s*:\s*([\s\S]+)$/i);
+    if (qMatch) {
+      const headerLine = qMatch[1].trim() || "Answer the following question.";
+      const questionBody = qMatch[2].trim();
+      return (
+        <span className="block space-y-2.5">
+          <span className="block font-bold text-[#0d5692]">{headerLine}</span>
+          <span className="block font-semibold text-[#111827]">
+            <strong className="font-extrabold text-[#000000]">Question: </strong>
+            {questionBody}
+          </span>
+        </span>
+      );
+    }
     return <span className="whitespace-pre-line">{s}</span>;
   }
   if (taskNumber === 6) {

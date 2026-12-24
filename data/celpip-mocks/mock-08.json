@@ -1247,7 +1247,7 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think the government should remove public artworks if some people think they are offensive? Explain your reasons.",
+      "prompt_text": "Answer the following question.\n\nQuestion: Do you think the government should remove public artworks if some people think they are offensive? Explain your reasons.",
       "sample_answer": "In my view, governments should generally resist removing public artworks simply because certain residents find them offensive, unless an installation crosses a clear legal threshold into hate speech or incitement to violence. Public art in a diverse democratic society like Canada isn't meant solely to match everyone's living-room decor—some of its greatest value lies in sparking debate, challenging comfortable assumptions, and reflecting complex historical or cultural realities. Because offence is deeply subjective, pulling down sculptures or murals whenever complaints arise creates a dangerous slippery slope toward censorship, leaving artists afraid to create anything bold or thought-provoking. Furthermore, civic artworks are typically commissioned through public panels and taxpayer money, so tearing them out wastes community resources. Of course, monuments celebrating hatred against marginalized communities require thoughtful review. Even then, adding educational plaques, commissioning counter-installations nearby, or hosting town-hall discussions usually teaches far more than quietly erasing controversy from public view. Ultimately, mature communities grow stronger by engaging critically with provocative art rather than banning it."
     },
     {

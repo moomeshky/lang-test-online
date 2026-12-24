@@ -1242,7 +1242,7 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think junk food should be banned from college campuses? Explain your reasons.",
+      "prompt_text": "Answer the following question.\n\nQuestion: Do you think junk food should be banned from college campuses? Explain your reasons.",
       "sample_answer": "In my view, junk food should definitely not be banned from college campuses. First and foremost, college students are adults who have the right to make their own everyday choices about what they eat. Whether someone grabs a chocolate bar before an afternoon seminar or shares a basket of fries with friends after a late-night exam, policing adult diets on campus feels overly controlling and impractical. In reality, a campus ban wouldn't magically force students to eat kale—it would simply push them across the street to off-campus convenience stores and delivery apps while depriving campus student unions of cafeteria revenue. Second, the real reason many students rely on chips, pop, and fast food isn't a lack of willpower; it's cost and convenience. Right now, a fresh salad or protein wrap in most college cafeterias costs nearly twice as much as a slice of pizza or a bag of chips, and healthy counters often close early in the evening. Rather than banning treats, colleges should lower the prices of nutritious grab-and-go meals, keep salad bars open later, and display clear nutrition info so students can choose balanced options naturally."
     },
     {

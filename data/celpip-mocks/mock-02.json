@@ -1250,7 +1250,7 @@
       "title": "Task 7: Expressing Opinions",
       "prep_seconds": 30,
       "duration_seconds": 90,
-      "prompt_text": "Answer the following question. Question: Do you think all university students should study abroad for a year, if there is sufficient funding? Explain your reasons.",
+      "prompt_text": "Answer the following question.\n\nQuestion: Do you think all university students should study abroad for a year, if there is sufficient funding? Explain your reasons.",
       "sample_answer": "While studying abroad is undeniably a rewarding experience, I don't think every single university student should be required to spend a full year overseas, even if generous funding were available to cover the tuition and travel costs. First of all, students have vastly different academic realities and personal responsibilities. Many university learners in Canada are mature students, part-time caregivers for aging relatives, or parents raising young children, and uprooting their lives for twelve months simply isn't practical regardless of scholarships. Likewise, students in tightly sequenced co-op programs such as nursing, engineering, or education often need local clinical placements and provincial licensing hours that don't transfer cleanly from foreign institutions. Second, forcing reluctant students abroad defeats the whole purpose of cultural immersion; someone dealing with severe anxiety or zero interest in living overseas won't magically thrive just because the flight is paid for. Instead of making a year abroad mandatory for everyone, universities should keep international exchanges completely optional while offering funded short-term summer seminars so students who genuinely want global exposure can take full advantage."
     },
     {

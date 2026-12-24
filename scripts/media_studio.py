@@ -1,8 +1,9 @@
+import time
 import urllib.request
 import re
 CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, simple everyday cartoon people and objects, clean uncluttered light background:"
 
-CELPIP_2D_TASKS = {"celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8"}
+CELPIP_2D_TASKS = {"celpip_s3", "celpip_s4", "celpip_s8"}
 CELPIP_S8_EXTRA = "isolated on a plain uncluttered white background, simple sketchy shadows"
 
 def apply_celpip_2d_style(prompt: str, task_type: str) -> str:
@@ -173,15 +174,38 @@ def make_free_image_prompt(row):
     resp = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
     return resp["candidates"][0]["content"]["parts"][0]["text"].strip()
 
+
+def upload_to_storage(sp, b, ct):
+    sp = sp.lstrip("/")
+    SB.storage.from_("exam-media").upload(sp, b, {"content-type": ct, "upsert": "true"})
+    return SB.storage.from_("exam-media").get_public_url(sp) + f"?v={int(time.time())}"
+
+def update_row_content(qid, c):
+    SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+
 def generate_free_image_bytes(prompt):
+    import urllib.error
+    try:
+        return _generate_free_image_bytes_once(prompt)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            print("429 rate limit, waiting 6s and retrying...", flush=True)
+            time.sleep(6)
+            return _generate_free_image_bytes_once(prompt)
+        raise
+
+def _generate_free_image_bytes_once(prompt):
     cf_acc = ENV.get("CLOUDFLARE_ACCOUNT_ID")
     cf_tok = ENV.get("CLOUDFLARE_API_TOKEN")
     if cf_acc and cf_tok:
-        url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-        body = json.dumps({"prompt": prompt, "steps": 4}).encode("utf-8")
-        req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {cf_tok}", "Content-Type": "application/json"})
-        resp = json.loads(urllib.request.urlopen(req, timeout=90).read().decode("utf-8"))
-        return base64.b64decode(resp["result"]["image"]), "image/png", "png"
+        try:
+            url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+            body = json.dumps({"prompt": prompt, "steps": 4}).encode("utf-8")
+            req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {cf_tok}", "Content-Type": "application/json"})
+            resp = json.loads(urllib.request.urlopen(req, timeout=90).read().decode("utf-8"))
+            return base64.b64decode(resp["result"]["image"]), "image/png", "png"
+        except Exception as _cf_err:
+            print(f"Cloudflare failed ({_cf_err}), falling back to Pollinations...", flush=True)
     q = urllib.parse.quote(prompt[:480])
     url = f"https://image.pollinations.ai/prompt/{q}?width=768&height=576&nologo=true"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -262,13 +286,15 @@ async function loadRows(){
     const c = r.content || {};
     const prompts = Array.isArray(c.video_prompts) ? c.video_prompts : [];
     const imgSrc = c.image_url ? `${c.image_url}${c.image_url.includes('?')?'&':'?'}v=${bust}` : '';
+    const s5Opts = r.task_code==='celpip_s5' ? [...(c.compare_options||[]), ...(c.compare_counter_option?[c.compare_counter_option]:[])] : [];
+    const s5Grid = s5Opts.length ? '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;">' + s5Opts.map((o,i)=>'<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">'+(o?.name||o?.title||('Option '+(i+1)))+'</div>'+(o?.image_url?'<a href="'+o.image_url+'" target="_blank"><img src="'+o.image_url+(o.image_url.includes('?')?'&':'?')+'v='+bust+'" style="width:100%;height:150px;object-fit:cover;border-radius:6px;"/></a>':'<div style="height:150px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:11px;">بدون عکس</div>')+'</div>').join('') + '</div>' : '';
     return `<div class="card">
       <div class="row">
         <div style="flex:1;min-width:260px;">
           <div class="title">${esc(r.title || r.id)}</div>
           <div class="meta">${esc(r.id)} | ${esc(r.task_code)}${c.shared_pair_id ? ` | pair:${esc(c.shared_pair_id)}` : ''}</div>
           <div class="badges">
-            <span class="b ${c.image_url?'y':''}">${c.image_url?'عکس دارد':'بدون عکس'}</span>
+            <span class="b ${(r.task_code==='celpip_s5'?([c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length===3):!!c.image_url)?'y':''}">${r.task_code==='celpip_s5'?(`${[c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length}/3 عکس`):(c.image_url?'عکس دارد':'بدون عکس')}</span>
             <span class="b ${c.audio_url?'y':''}">${c.audio_url?'صدا دارد':'بدون صدا'}</span>
             <span class="b ${c.video_url?'y':''}">${c.video_url?'ویدیو دارد':'بدون ویدیو'}</span>
           </div>
@@ -278,11 +304,13 @@ async function loadRows(){
           <button class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
           <label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>
           <button onclick="genAudio('${r.id}', this)">تولید صدا</button>
+          <button type="button" style="background:#0284c7;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="buildL5Video('${r.id}', this)">ساخت ویدیوی L5</button>
           <label class="btn vidbtn">آپلود MP4<input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)"></label>
           <button class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>
           <button style="background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="deleteRow('${r.id}', this)">حذف</button>
         </div>
       </div>
+      ${s5Grid}
       <div style="margin-top:8px;display:grid;gap:6px;">
         <input id="t_${r.id}" value="${esc(r.title||'')}" placeholder="عنوان سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;" />
         <textarea id="p_${r.id}" rows="2" placeholder="متن سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;">${esc(c.prompt_text||c.prompt||'')}</textarea>
@@ -298,13 +326,23 @@ async function loadRows(){
   }).join('');
 }
 function copyText(t){ navigator.clipboard.writeText(t); showLog('کپی شد.'); }
+async function buildL5Video(id, btn){
+  btn.disabled = true; btn.textContent = 'در حال ساخت...';
+  showLog('Building L5 video + 3-person photo for ' + id + ' (takes ~60s)...');
+  try {
+    const res = await fetch('/api/build-l5-video', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const d = await res.json();
+    showLog(d.ok ? 'L5 Video ready! ' + (d.url||'') : (d.error || 'Error'));
+    await loadRows();
+  } finally { btn.disabled = false; btn.textContent = 'ساخت ویدیوی L5'; }
+}
 async function autoGenImg(id, btn){
   btn.disabled = true; btn.textContent = 'در حال ساخت...';
   showLog(`Generating image for ${id}...`);
   try {
     const res = await fetch('/api/generate-image', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
-    showLog(d.ok ? `Generated & synced (${d.synced||0} pair)!\n${d.url}` : (d.error || 'Error'));
+    showLog(d.s5 ? `S5: ${d.generated||0}/3 photos generated` + ((d.errors&&d.errors.length)?'\n'+d.errors.join('\n'):'') : (d.ok ? `Generated & synced (${d.synced||0} pair)!\n${d.url}` : (d.error || 'Error')));
     await loadRows();
   } finally { btn.disabled = false; btn.textContent = 'تولید خودکار عکس'; }
 }
@@ -410,6 +448,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(ln)
         qs = urllib.parse.parse_qs(u.query)
         try:
+            if u.path == "/api/build-l5-video":
+                import subprocess, sys
+                qid = json.loads(body.decode("utf-8"))["id"]
+                proc = subprocess.run([sys.executable, "scripts/build_l5_video.py", qid, "--new-bg"], capture_output=True, text=True, timeout=300)
+                if proc.returncode != 0:
+                    return self._json({"ok": False, "error": (proc.stderr or proc.stdout or "Failed")[-300:]})
+                row2 = get_row(qid)
+                return self._json({"ok": True, "url": (row2.get("content") or {}).get("video_url", "")})
             if u.path == "/api/generate-image":
                 qid = json.loads(body.decode("utf-8"))["id"]
                 row = get_row(qid)
@@ -427,27 +473,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     c = dict(row.get("content") or {})
                     opts = list(c.get("compare_options") or [])
                     generated = 0
+                    errs = []
                     for idx, opt in enumerate(opts):
-                        if isinstance(opt, dict) and opt.get("title"):
-                            pr = opt.get("image_prompt") or f"{opt.get('title')}, {', '.join((opt.get('bullets') or [])[:3])}"
+                        if isinstance(opt, dict) and (opt.get("name") or opt.get("title")):
+                            label = opt.get("name") or opt.get("title") or ""; raw_ip = str(opt.get("image_prompt") or ""); pr = f"{label}, {', '.join((opt.get('specs') or opt.get('bullets') or [])[:3])}" if (not raw_ip or re.search(r"cartoon|illustrat|watercolor|hand-drawn|ink line|sketch|drawing", raw_ip, re.I)) else raw_ip
                             photo_pr = f"Clean realistic daylight product photo, natural lighting, no text overlays: {pr}"
                             print(f"S5 OPT {idx+1} PROMPT:", photo_pr, flush=True)
                             b, ct, ext = generate_free_image_bytes(photo_pr)
-                            url = upload_to_storage(f"images/{qid}_opt{idx+1}{ext}", b, ct)
+                            url = upload_to_storage(f"images/{qid}_opt{idx+1}.{ext.lstrip('.')}", b, ct)
                             opts[idx] = {**opt, "image_prompt": pr, "image_url": url}
+                            time.sleep(2.5)
                             generated += 1
                     c["compare_options"] = opts
                     co = c.get("compare_counter_option")
-                    if isinstance(co, dict) and co.get("title"):
-                        pr = co.get("image_prompt") or f"{co.get('title')}, {co.get('reason') or ''}"
+                    if isinstance(co, dict) and (co.get("name") or co.get("title")):
+                        clabel = co.get("name") or co.get("title") or ""; raw_cp = str(co.get("image_prompt") or ""); pr = f"{clabel}, {', '.join((co.get('specs') or co.get('bullets') or [])[:3])}" if (not raw_cp or re.search(r"cartoon|illustrat|watercolor|hand-drawn|ink line|sketch|drawing", raw_cp, re.I)) else raw_cp
                         photo_pr = f"Clean realistic daylight product photo, natural lighting, no text overlays: {pr}"
                         print("S5 OPT C PROMPT:", photo_pr, flush=True)
                         b, ct, ext = generate_free_image_bytes(photo_pr)
-                        url = upload_to_storage(f"images/{qid}_optC{ext}", b, ct)
+                        url = upload_to_storage(f"images/{qid}_optC.{ext.lstrip('.')}", b, ct)
                         c["compare_counter_option"] = {**co, "image_prompt": pr, "image_url": url}
                         generated += 1
                     update_row_content(qid, c)
-                    return self._json({"ok": True, "generated": generated, "s5": True})
+                    return self._json({"ok": generated > 0, "generated": generated, "errors": errs, "s5": True, "error": "; ".join(errs)})
                 qid = json.loads(body.decode("utf-8"))["id"]
                 row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
                 c = dict(row.get("content") or {})
