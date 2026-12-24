@@ -20,6 +20,73 @@ const SUPPORTED_TASKS = new Set([
 const norm = (s: unknown) =>
   String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+function normalizeClozeText(text: string, minNum: number, maxNum: number): string {
+  return String(text || "").replace(/\[(\d{1,2})\]|\((\d{1,2})\)|__(\d{1,2})__/g, (full, a, b, c) => {
+    const n = Number(a || b || c);
+    if (n >= minNum && n <= maxNum) return `${n}.`;
+    return full;
+  });
+}
+
+function getClozeRange(taskCode: string): [number, number] | null {
+  if (taskCode === "celpip_r1") return [7, 11];
+  if (taskCode === "celpip_r2") return [1, 5];
+  if (taskCode === "celpip_r4") return [6, 10];
+  return null;
+}
+
+function normalizeMcqItems(taskCode: string, items: any[]): { ok: boolean; items: any[] } {
+  const expected =
+    taskCode === "celpip_r1" ? 11 :
+    taskCode === "celpip_r4" ? 10 :
+    taskCode === "celpip_r3" ? 9 :
+    taskCode === "celpip_r2" || taskCode === "celpip_l1" || taskCode === "celpip_l5" ? 8 :
+    taskCode === "celpip_l3" || taskCode === "celpip_l6" ? 6 :
+    taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 0;
+
+  if (expected === 0) return { ok: true, items: [] };
+  if (!Array.isArray(items) || items.length !== expected) return { ok: false, items: [] };
+
+  const optCount = taskCode === "celpip_r3" ? 5 : 4;
+  const letterMap: Record<string, string> = { A: "1", B: "2", C: "3", D: "4", E: "5" };
+  const cleaned: any[] = [];
+
+  for (let idx = 0; idx < items.length; idx++) {
+    const q = items[idx] || {};
+    const qNum = idx + 1;
+    const opts = Array.isArray(q.options)
+      ? q.options.map((o: any) => String(o || "").trim()).filter(Boolean)
+      : [];
+    if (taskCode !== "celpip_r3" && opts.length !== optCount) return { ok: false, items: [] };
+
+    let ans = String(q.correct_answer ?? "").trim();
+    if (letterMap[ans.toUpperCase()]) ans = letterMap[ans.toUpperCase()];
+    const ansNum = Number(ans);
+    if (!Number.isInteger(ansNum) || ansNum < 1 || ansNum > optCount) return { ok: false, items: [] };
+
+    const isCloze =
+      (taskCode === "celpip_r1" && qNum >= 7) ||
+      (taskCode === "celpip_r2" && qNum <= 5) ||
+      (taskCode === "celpip_r4" && qNum >= 6);
+
+    let prompt = String(q.prompt || "").trim();
+    if (isCloze) {
+      prompt = `Blank ${qNum}`;
+    } else if (!prompt || /^question\s*\d+$/i.test(prompt)) {
+      return { ok: false, items: [] };
+    }
+
+    cleaned.push({
+      id: `${taskCode.replace("celpip_", "")}-q${qNum}`,
+      prompt,
+      options: taskCode === "celpip_r3" ? ["A", "B", "C", "D", "E"] : opts,
+      correct_answer: String(ansNum),
+      explanation_fa: String(q.explanation_fa || "").trim(),
+    });
+  }
+  return { ok: true, items: cleaned };
+}
+
 async function requireAdmin(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -40,22 +107,24 @@ function buildPrompt(taskCode: string, avoidList: string, topicHint: string, see
   if (taskCode === "celpip_r1") {
     return `Create ONE brand-new CELPIP Reading Part 1 (Correspondence) exam set (CLB 8-12).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (~250-320 words)","inline_cloze_text":"Short reply email (~130-160 words) with blanks [7], [8], [9], [10], [11]","mcq_items":[{"id":"r1-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 11 mcq_items (r1-q1..q6 comprehension, r1-q7..q11 cloze blanks [7]..[11]). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (~250-320 words)","inline_cloze_text":"Short reply email (~130-160 words) with exact inline blank markers 7. 8. 9. 10. 11. (NO brackets around numbers)","mcq_items":[{"id":"r1-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
   }
-  
+
   if (taskCode === "celpip_r2") {
     return `Create ONE brand-new CELPIP Reading Part 2 (Apply a Diagram) exam set (CLB 8-12).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Clean structured brochure/schedule text with 3-4 clear labeled sections (prices, times, locations, rules)","inline_cloze_text":"Subject: ...\nTo: ...\nFrom: ...\nHi ..., [1] ... [2] ... [3] ... [4] ... [5] ... (email with 5 blanks)","mcq_items":[{"id":"r2-q1","prompt":"Blank #1","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}],"diagram_svg":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1100 660\" width=\"1100\" height=\"660\" font-family=\"Arial, Helvetica, sans-serif\">...</svg>"}
-Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks [1]..[5], r2-q6..q8 comprehension). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". diagram_svg MUST be clean readable light-background vector SVG matching passage_text verbatim with zero overlapping text.${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"Clean structured brochure/schedule text with 3-4 clear labeled sections (prices, times, locations, rules)","inline_cloze_text":"Subject: ...\\nTo: ...\\nFrom: ...\\nHi ..., 1. ... 2. ... 3. ... 4. ... 5. ... (email with exact markers 1. 2. 3. 4. 5., NO brackets)","mcq_items":[{"id":"r2-q1","prompt":"Blank 1","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}],"diagram_svg":"<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 1100 660\\" width=\\"1100\\" height=\\"660\\" font-family=\\"Arial, Helvetica, sans-serif\\">...</svg>"}
+Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks "Blank 1".."Blank 5", r2-q6..q8 full comprehension questions). Inside inline_cloze_text, blanks MUST be written EXACTLY as 1. , 2. , 3. , 4. , 5. (NO [1] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". diagram_svg MUST be clean readable light-background vector SVG matching passage_text verbatim with zero overlapping text.${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (taskCode === "celpip_l5") {
     return `Create ONE brand-new CELPIP Listening Part 5 (Discussion / Video Scenario) exam set (CLB 9-12).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word workplace meeting title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","transcript":"Realistic 3-speaker workplace discussion (~450-550 words) labeled Speaker 1 (Woman): ..., Speaker 2 (Man): ..., Speaker 3 (Manager): ...","mcq_items":[{"id":"l5-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 8 mcq_items. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word workplace meeting title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","transcript":"Realistic 3-speaker workplace discussion (~450-550 words) labeled Speaker 1 (Woman): ..., Speaker 2 (Man): ..., Speaker 3 (Manager): ...","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (["celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
     const qCount = taskCode === "celpip_l1" ? 8 : taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 6;
     const style =
@@ -66,8 +135,8 @@ Rules: EXACTLY 8 mcq_items. 4 options each. correct_answer MUST be "1"|"2"|"3"|"
       "nuanced analytical viewpoints monologue";
     return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} Listening exam set (${style}, CLB 8-12).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","transcript":"Complete natural Canadian English script (~300-450 words) with clear speaker labels if dialogue","mcq_items":[{"id":"${taskCode}-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY ${qCount} mcq_items. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","transcript":"Complete natural Canadian English script (~300-450 words) with clear speaker labels if dialogue","mcq_items":[{"id":"${taskCode}-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r3") {
@@ -76,36 +145,42 @@ Return ONLY valid JSON:
 {"title":"Short 3-5 word title","passage_text":"A. (~95 words)\\n\\nB. (~95 words)\\n\\nC. (~95 words)\\n\\nD. (~95 words)","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
 Rules: 4 labeled paragraphs A..D. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (taskCode === "celpip_r4") {
     return `Create ONE brand-new CELPIP Reading Part 4 (Viewpoints) exam set (CLB 9-12).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Editorial (~380-450 words, 4 paragraphs, two competing expert viewpoints)","inline_cloze_text":"Reader comment (~130 words) with blanks [6], [7], [8], [9], [10]","mcq_items":[{"id":"r4-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"3","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 10 mcq_items (r4-q1..q5 comprehension, r4-q6..q10 blanks [6]..[10]). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"Editorial (~380-450 words, 4 paragraphs, two competing expert viewpoints)","inline_cloze_text":"Reader comment (~130 words) with exact inline blank markers 6. 7. 8. 9. 10. (NO brackets around numbers)","mcq_items":[{"id":"r4-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"3","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 10 mcq_items (r4-q1..q5 full comprehension questions, r4-q6..q10 "Blank 6".."Blank 10"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 6. , 7. , 8. , 9. , 10. (NO [6] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (taskCode === "celpip_s5") {
     return `Create ONE brand-new CELPIP Speaking Task 5 (Comparing and Persuading) exam set.
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","prompt_text":"Scenario with Using the pictures and information below... If you do not choose an option...","compare_step1_prompt":"Same step 1 prompt","compare_step2_prompt":"Your friend/family/boss is suggesting another option. Persuade them that your choice is better.","compare_options":[{"id":"opt-a","name":"Short Option A Title","badge":"Option A","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},{"id":"opt-b","name":"Short Option B Title","badge":"Option B","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."}],"compare_counter_option":{"id":"opt-c","name":"Short Option C Title","badge":"Your Friend's Choice","price":"","specs":["spec 1","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},"sample_answer":"CLB 9+ persuasive 60s spoken response","explanation_fa":"نکته کوتاه فارسی"}
 Rules: Each of the 3 options MUST have a short clean name (no price in name) and at least 3 distinct concise specs. image_prompt MUST describe a REAL photograph.${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (["celpip_s3", "celpip_s4", "celpip_s8"].includes(taskCode)) {
     return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task.
 Return ONLY valid JSON:
 {"title":"Short 3-5 word scene title","prompt_text":"Official CELPIP-style instruction prompt","image_prompt":"Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, clean uncluttered light background: (detailed lively scene with clear actions)","sample_answer":"CLB 9+ spoken response (~140 words)","explanation_fa":"نکته کوتاه فارسی"}
 Rules: Do NOT use photography words in image_prompt; keep it simple 2D cartoon.${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (taskCode === "celpip_w1") {
     return `Create ONE brand-new CELPIP Writing Task 1 (Email) prompt.
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","sample_answer":"CLB 9+ email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
 ${hint}${avoid}\nSeed: ${seed}`;
   }
+
   if (taskCode === "celpip_w2") {
     return `Create ONE brand-new CELPIP Writing Task 2 (Survey Response) prompt.
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","sample_answer":"CLB 9+ survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
 ${hint}${avoid}\nSeed: ${seed}`;
   }
+
   return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task (CLB 9+ quality).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","prompt_text":"Realistic official-style CELPIP prompt","sample_answer":"CLB 9+ natural spoken response","explanation_fa":"نکته کوتاه فارسی"}
@@ -148,6 +223,7 @@ export async function POST(req: NextRequest) {
     .eq("task_code", taskCode);
   const seen = new Set((existing || []).map((r) => norm(r.title)));
 
+  const clozeRange = getClozeRange(taskCode);
   const createdRows: any[] = [];
   const warnings: string[] = [];
 
@@ -173,16 +249,29 @@ export async function POST(req: NextRequest) {
         const txt = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const j = JSON.parse(txt.replace(/```json|```/g, "").trim());
         if (!j?.title) continue;
-        if (taskCode === "celpip_r1" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 11)) continue;
-        if (taskCode === "celpip_r2" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 8)) continue;
-        if (taskCode === "celpip_l1" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 8)) continue;
-        if ((taskCode === "celpip_l2" || taskCode === "celpip_l4") && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 5)) continue;
-        if ((taskCode === "celpip_l3" || taskCode === "celpip_l6") && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 6)) continue;
-        if (taskCode === "celpip_l5" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 8)) continue;
-        if (taskCode === "celpip_r3" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 9)) continue;
-        if (taskCode === "celpip_r4" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 10)) continue;
-        if (taskCode === "celpip_s5" && (!Array.isArray(j.compare_options) || j.compare_options.length < 2 || !j.compare_counter_option)) continue;
-        if (seen.has(norm(j.title))) { warnings.push(`Skipped duplicate title: ${j.title}`); continue; }
+
+        if (taskCode === "celpip_s5") {
+          if (!Array.isArray(j.compare_options) || j.compare_options.length < 2 || !j.compare_counter_option) continue;
+          const allOpts = [...j.compare_options, j.compare_counter_option];
+          if (allOpts.some((o: any) => !o?.name || !Array.isArray(o?.specs) || o.specs.length < 3)) continue;
+        } else {
+          const check = normalizeMcqItems(taskCode, j.mcq_items);
+          if (!check.ok) continue;
+          if (check.items.length > 0) j.mcq_items = check.items;
+        }
+
+        if (clozeRange && typeof j.inline_cloze_text === "string") {
+          const fixedCloze = normalizeClozeText(j.inline_cloze_text, clozeRange[0], clozeRange[1]);
+          const missingBlank = Array.from({ length: clozeRange[1] - clozeRange[0] + 1 }, (_, k) => clozeRange[0] + k)
+            .some((n) => !new RegExp(`(^|\\s)${n}\\.(\\s|$)`).test(fixedCloze));
+          if (missingBlank) continue;
+          j.inline_cloze_text = fixedCloze;
+        }
+
+        if (seen.has(norm(j.title))) {
+          warnings.push(`Skipped duplicate title: ${j.title}`);
+          continue;
+        }
         parsed = j;
         break;
       } catch {}
@@ -196,6 +285,7 @@ export async function POST(req: NextRequest) {
     const shortId = crypto.randomBytes(6).toString("hex");
     const id = `orig_${taskCode}_${shortId}`;
     const content: Record<string, any> = { ...parsed, source_type: "original" };
+
     if (taskCode === "celpip_r2" && typeof parsed.diagram_svg === "string" && parsed.diagram_svg.includes("<svg")) {
       const cleanSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' + parsed.diagram_svg.slice(parsed.diagram_svg.indexOf("<svg"), parsed.diagram_svg.lastIndexOf("</svg>") + 6);
       const sp = `images/${id}_r2_${Date.now()}.svg`;
