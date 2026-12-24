@@ -1,7 +1,8 @@
-﻿import crypto from "crypto";
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "@/lib/questionsRepo";
+import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
@@ -195,7 +196,17 @@ export async function POST(req: NextRequest) {
         return CELPIP_2D_TASKS.has(task_code) ? `${CELPIP_2D_SUFFIX} ${clean}` : clean;
       };
 
-      if (task_code === "celpip_s5" && hasCf) {
+      if (task_code === "celpip_r2") {
+        try {
+          const svg = await composeHybridR2BrochureSvg({ title, content: c });
+          const sp = `images/${id}_r2_${Date.now()}.svg`;
+          const { error: upErr } = await supabase.storage.from(BUCKET).upload(sp, Buffer.from(svg, "utf8"), { contentType: "image/svg+xml", upsert: true });
+          if (upErr) warnings.push(`celpip_r2 upload: ${upErr.message}`);
+          else c.image_url = `${supabase.storage.from(BUCKET).getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+        } catch (r2Err) {
+          warnings.push(`celpip_r2 brochure: ${r2Err instanceof Error ? r2Err.message : String(r2Err)}`);
+        }
+      } else if (task_code === "celpip_s5" && hasCf) {
         const opts = Array.isArray(c.compare_options) ? c.compare_options : [];
         for (let i = 0; i < opts.length; i++) {
           const opt = opts[i];

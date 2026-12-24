@@ -531,7 +531,7 @@ function CelpipReadingContent() {
                             </div>
                         )}
 
-                        {currentQ?.content?.passage_text && (
+                        {currentQ?.content?.passage_text && !(taskNum === "2" && (currentQ?.content?.image_url || currentQ?.metadata?.image_url)) && (
                             <div
                                 data-selectable-study-text="true"
                                 data-study-unlocked={isSubmitted ? "true" : undefined}
