@@ -200,6 +200,23 @@ export default function AdminStudioPage() {
     }
   };
 
+  const [genBusyId, setGenBusyId] = useState<string | null>(null);
+  const handleAutoGenMedia = async (id: string) => {
+    setGenBusyId(id); setError("");
+    try {
+      const res = await fetch("/api/admin/studio-gen-media", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id, action: "generate_image" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) throw new Error(data?.error || "خطا در تولید مدیا");
+      setRows((prev) => prev.map((x) => (x.id === id ? { ...x, content: data.content } : x)));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Generation failed");
+    } finally { setGenBusyId(null); }
+  };
+
   const handleUploadMedia = async (id: string, field: string, file?: File | null) => {
     if (!file) return;
     setError("");
@@ -470,6 +487,14 @@ export default function AdminStudioPage() {
                     className="px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100"
                   >
                     {expandedId === r.id ? "بستن محتوا" : "مشاهده محتوا"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={genBusyId === r.id}
+                    onClick={() => handleAutoGenMedia(r.id)}
+                    className="px-2.5 py-1.5 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                  >
+                    {genBusyId === r.id ? "در حال ساخت..." : (r.task_code === "celpip_r2" ? "ساخت SVG" : "تولید خودکار عکس")}
                   </button>
                   <label className="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
                     آپلود عکس
