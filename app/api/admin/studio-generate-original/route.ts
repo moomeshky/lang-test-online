@@ -1,0 +1,198 @@
+﻿import crypto from "crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+
+const MODELS = [
+  "gemini-3.5-flash-lite",
+  "gemini-flash-lite-latest",
+  "gemini-3.1-flash-lite",
+  "gemini-2.5-flash-lite",
+];
+
+const SUPPORTED_TASKS = new Set([
+  "celpip_r1", "celpip_r3", "celpip_r4",
+  "celpip_s1", "celpip_s2", "celpip_s3", "celpip_s4",
+  "celpip_s5", "celpip_s6", "celpip_s7", "celpip_s8",
+  "celpip_w1", "celpip_w2",
+]);
+
+const norm = (s: unknown) =>
+  String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+async function requireAdmin(req: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return { ok: false as const, status: 500, error: "Supabase env missing" };
+  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
+  if (!token) return { ok: false as const, status: 401, error: "Unauthorized" };
+  const sb = createClient(url, key, { auth: { persistSession: false } });
+  const { data, error } = await sb.auth.getUser(token);
+  if (error || !data?.user) return { ok: false as const, status: 401, error: "Invalid token" };
+  if (data.user.app_metadata?.role !== "admin") return { ok: false as const, status: 403, error: "Forbidden" };
+  return { ok: true as const, sb };
+}
+
+function buildPrompt(taskCode: string, avoidList: string, topicHint: string, seed: string): string {
+  const hint = topicHint ? `\nPreferred topic/theme: ${topicHint}` : "";
+  const avoid = avoidList ? `\nAvoid repeating these existing titles: ${avoidList}` : "";
+
+  if (taskCode === "celpip_r1") {
+    return `Create ONE brand-new CELPIP Reading Part 1 (Correspondence) exam set (CLB 8-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (~250-320 words)","inline_cloze_text":"Short reply email (~130-160 words) with blanks [7], [8], [9], [10], [11]","mcq_items":[{"id":"r1-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 11 mcq_items (r1-q1..q6 comprehension, r1-q7..q11 cloze blanks [7]..[11]). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (taskCode === "celpip_r3") {
+    return `Create ONE brand-new CELPIP Reading Part 3 (Information) exam set (CLB 9-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","passage_text":"A. (~95 words)\\n\\nB. (~95 words)\\n\\nC. (~95 words)\\n\\nD. (~95 words)","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: 4 labeled paragraphs A..D. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (taskCode === "celpip_r4") {
+    return `Create ONE brand-new CELPIP Reading Part 4 (Viewpoints) exam set (CLB 9-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","passage_text":"Editorial (~380-450 words, 4 paragraphs, two competing expert viewpoints)","inline_cloze_text":"Reader comment (~130 words) with blanks [6], [7], [8], [9], [10]","mcq_items":[{"id":"r4-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"3","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 10 mcq_items (r4-q1..q5 comprehension, r4-q6..q10 blanks [6]..[10]). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (taskCode === "celpip_s5") {
+    return `Create ONE brand-new CELPIP Speaking Task 5 (Comparing and Persuading) exam set.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","prompt_text":"Scenario with Using the pictures and information below... If you do not choose an option...","compare_step1_prompt":"Same step 1 prompt","compare_step2_prompt":"Your friend/family/boss is suggesting another option. Persuade them that your choice is better.","compare_options":[{"id":"opt-a","name":"Short Option A Title","badge":"Option A","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},{"id":"opt-b","name":"Short Option B Title","badge":"Option B","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."}],"compare_counter_option":{"id":"opt-c","name":"Short Option C Title","badge":"Your Friend's Choice","price":"","specs":["spec 1","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},"sample_answer":"CLB 9+ persuasive 60s spoken response","explanation_fa":"نکته کوتاه فارسی"}
+Rules: Each of the 3 options MUST have a short clean name (no price in name) and at least 3 distinct concise specs. image_prompt MUST describe a REAL photograph.${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (["celpip_s3", "celpip_s4", "celpip_s8"].includes(taskCode)) {
+    return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word scene title","prompt_text":"Official CELPIP-style instruction prompt","image_prompt":"Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, clean uncluttered light background: (detailed lively scene with clear actions)","sample_answer":"CLB 9+ spoken response (~140 words)","explanation_fa":"نکته کوتاه فارسی"}
+Rules: Do NOT use photography words in image_prompt; keep it simple 2D cartoon.${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (taskCode === "celpip_w1") {
+    return `Create ONE brand-new CELPIP Writing Task 1 (Email) prompt.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","sample_answer":"CLB 9+ email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+${hint}${avoid}\nSeed: ${seed}`;
+  }
+  if (taskCode === "celpip_w2") {
+    return `Create ONE brand-new CELPIP Writing Task 2 (Survey Response) prompt.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","sample_answer":"CLB 9+ survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+${hint}${avoid}\nSeed: ${seed}`;
+  }
+  return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task (CLB 9+ quality).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word title","prompt_text":"Realistic official-style CELPIP prompt","sample_answer":"CLB 9+ natural spoken response","explanation_fa":"نکته کوتاه فارسی"}
+${hint}${avoid}\nSeed: ${seed}`;
+}
+
+export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.ok) return NextResponse.json({ success: false, error: auth.error }, { status: auth.status });
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return NextResponse.json({ success: false, error: "Missing GEMINI_API_KEY" }, { status: 500 });
+
+  const body = await req.json();
+  const taskCode = String(body.taskCode || "").toLowerCase().trim();
+  const count = Math.max(1, Math.min(5, Number(body.count) || 1));
+  const topicHint = String(body.topicHint || "").trim();
+  const publishNow = Boolean(body.publishNow);
+
+  if (!SUPPORTED_TASKS.has(taskCode)) {
+    return NextResponse.json({ success: false, error: `Unsupported taskCode: ${taskCode}` }, { status: 400 });
+  }
+
+  const { data: tpl } = await auth.sb
+    .from("exam_questions")
+    .select("*")
+    .eq("task_code", taskCode)
+    .eq("status", "published")
+    .eq("content->>source_type", "official")
+    .limit(1)
+    .single();
+
+  if (!tpl) {
+    return NextResponse.json({ success: false, error: `No official template found for ${taskCode}` }, { status: 404 });
+  }
+
+  const { data: existing } = await auth.sb
+    .from("exam_questions")
+    .select("title")
+    .eq("task_code", taskCode);
+  const seen = new Set((existing || []).map((r) => norm(r.title)));
+
+  const createdRows: any[] = [];
+  const warnings: string[] = [];
+
+  for (let i = 1; i <= count; i++) {
+    const prompt = buildPrompt(taskCode, [...seen].slice(-30).join("; "), topicHint, `${i}-${Date.now()}`);
+    let parsed: any = null;
+
+    for (const model of MODELS) {
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(45000),
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 4096 },
+            }),
+          }
+        );
+        if (!res.ok) continue;
+        const txt = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const j = JSON.parse(txt.replace(/```json|```/g, "").trim());
+        if (!j?.title) continue;
+        if (taskCode === "celpip_r1" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 11)) continue;
+        if (taskCode === "celpip_r3" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 9)) continue;
+        if (taskCode === "celpip_r4" && (!Array.isArray(j.mcq_items) || j.mcq_items.length !== 10)) continue;
+        if (taskCode === "celpip_s5" && (!Array.isArray(j.compare_options) || j.compare_options.length < 2 || !j.compare_counter_option)) continue;
+        if (seen.has(norm(j.title))) { warnings.push(`Skipped duplicate title: ${j.title}`); continue; }
+        parsed = j;
+        break;
+      } catch {}
+    }
+
+    if (!parsed) {
+      warnings.push(`Failed to generate valid item #${i} for ${taskCode}`);
+      continue;
+    }
+
+    const shortId = crypto.randomBytes(6).toString("hex");
+    const id = `orig_${taskCode}_${shortId}`;
+    const content: Record<string, any> = { ...parsed, source_type: "original" };
+    if (parsed.inline_cloze_text) content.document_2 = parsed.inline_cloze_text;
+
+    const row = {
+      id,
+      exam_type: tpl.exam_type,
+      skill: tpl.skill,
+      task_code: tpl.task_code,
+      task_title: tpl.task_title,
+      question_number: `#OR-${shortId.slice(0, 4).toUpperCase()}`,
+      title: String(parsed.title).trim(),
+      status: publishNow ? "published" : "quarantined",
+      is_prediction: false,
+      prep_seconds: tpl.prep_seconds,
+      duration_seconds: tpl.duration_seconds,
+      content,
+    };
+
+    const { error: iErr } = await auth.sb.from("exam_questions").insert(row);
+    if (iErr) {
+      warnings.push(`DB insert failed for ${id}: ${iErr.message}`);
+      continue;
+    }
+    seen.add(norm(parsed.title));
+    createdRows.push(row);
+  }
+
+  return NextResponse.json({
+    success: true,
+    rows: createdRows,
+    warnings,
+    createdCount: createdRows.length,
+  });
+}

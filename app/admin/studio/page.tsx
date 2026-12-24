@@ -31,6 +31,11 @@ export default function AdminStudioPage() {
   const [syncLimit, setSyncLimit] = useState(20);
   const [syncRunning, setSyncRunning] = useState(false);
   const [syncLog, setSyncLog] = useState<string[]>([]);
+  const [origTask, setOrigTask] = useState("celpip_r3");
+  const [origCount, setOrigCount] = useState(2);
+  const [origTopic, setOrigTopic] = useState("");
+  const [origPublish, setOrigPublish] = useState(false);
+  const [origBusy, setOrigBusy] = useState(false);
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
@@ -167,10 +172,113 @@ export default function AdminStudioPage() {
     setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "published" } : r)));
   };
 
+
+  const handleGenerateOriginal = async () => {
+    setOrigBusy(true); setError(""); setWarnings([]);
+    try {
+      const res = await fetch("/api/admin/studio-generate-original", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({
+          taskCode: origTask,
+          count: origCount,
+          topicHint: origTopic,
+          publishNow: origPublish,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در ساخت سوال تالیفی");
+      setRows((prev) => [...(data.rows || []), ...prev]);
+      setWarnings(data.warnings || []);
+      setOrigTopic("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error");
+    } finally {
+      setOrigBusy(false);
+    }
+  };
+
   return (
     <AdminLayout activeTab="studio">
     <div dir="rtl" className="max-w-5xl mx-auto space-y-6" onPaste={handlePaste}>
       <h1 className="text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
+
+      {/* کارخانه ساخت سوال تالیفی (Original) */}
+      <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-extrabold text-indigo-950 dark:text-indigo-200">
+              کارخانه ساخت سوال تالیفی (Original)
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+              ساخت استاندارد و ضدتکراری با برچسب تالیفی — قرارگیری خودکار بعد از ۲۸ سوال رسمی
+            </p>
+          </div>
+          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+            CELPIP: R1, R3, R4, S1–S8, W1–W2
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <select
+            value={origTask}
+            onChange={(e) => setOrigTask(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+          >
+            <option value="celpip_r1">CELPIP Reading — Part 1 (Correspondence)</option>
+            <option value="celpip_r3">CELPIP Reading — Part 3 (Information)</option>
+            <option value="celpip_r4">CELPIP Reading — Part 4 (Viewpoints)</option>
+            <option value="celpip_s1">CELPIP Speaking — Task 1 (Advice)</option>
+            <option value="celpip_s2">CELPIP Speaking — Task 2 (Experience)</option>
+            <option value="celpip_s3">CELPIP Speaking — Task 3 (Scene)</option>
+            <option value="celpip_s4">CELPIP Speaking — Task 4 (Predictions)</option>
+            <option value="celpip_s5">CELPIP Speaking — Task 5 (Comparing)</option>
+            <option value="celpip_s6">CELPIP Speaking — Task 6 (Difficult)</option>
+            <option value="celpip_s7">CELPIP Speaking — Task 7 (Opinions)</option>
+            <option value="celpip_s8">CELPIP Speaking — Task 8 (Unusual)</option>
+            <option value="celpip_w1">CELPIP Writing — Task 1 (Email)</option>
+            <option value="celpip_w2">CELPIP Writing — Task 2 (Survey)</option>
+          </select>
+
+          <input
+            type="number"
+            min={1}
+            max={5}
+            value={origCount}
+            onChange={(e) => setOrigCount(Math.max(1, Math.min(5, Number(e.target.value) || 1)))}
+            className="w-20 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm text-center font-bold"
+            title="تعداد سوال (۱ تا ۵)"
+          />
+
+          <input
+            type="text"
+            value={origTopic}
+            onChange={(e) => setOrigTopic(e.target.value)}
+            placeholder="موضوع پیشنهادی (اختیاری، فارسی یا انگلیسی)..."
+            className="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm"
+          />
+
+          <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={origPublish}
+              onChange={(e) => setOrigPublish(e.target.checked)}
+              className="w-4 h-4 accent-indigo-600 rounded"
+            />
+            <span>انتشار مستقیم</span>
+          </label>
+
+          <button
+            type="button"
+            disabled={origBusy}
+            onClick={handleGenerateOriginal}
+            className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
+          >
+            {origBusy ? "در حال ساخت..." : "ساخت سوال تالیفی"}
+          </button>
+        </div>
+      </div>
+
 
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-4">
         <textarea
