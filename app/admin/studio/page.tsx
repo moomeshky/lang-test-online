@@ -1,5 +1,5 @@
 ﻿"use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import AdminLayout from "@/components/admin/AdminLayout";
 
@@ -37,6 +37,27 @@ export default function AdminStudioPage() {
   const [origPublish, setOrigPublish] = useState(false);
   const [origBusy, setOrigBusy] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const { data } = await supabase.auth.getSession();
+        const token = data?.session?.access_token;
+        if (!token) return;
+        const res = await fetch("/api/admin/studio-recent", { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (alive && Array.isArray(json.rows)) {
+          setRows((prev) => {
+            const seen = new Set(prev.map((x) => x.id));
+            return [...prev, ...json.rows.filter((x: StudioRow) => !seen.has(x.id))];
+          });
+        }
+      } catch {}
+    })();
+    return () => { alive = false; };
+  }, []);
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
