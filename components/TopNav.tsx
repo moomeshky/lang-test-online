@@ -329,12 +329,19 @@ export default function TopNav() {
     ? getSkillMeta(activeSkillKey, examKey)
     : null;
 
+  const isPteTheme = examKey === "pte";
+  const topHeaderBorderClass = !isRoot
+    ? isPteTheme
+      ? "border-t-2 border-t-indigo-600"
+      : "border-t-2 border-t-rose-600"
+    : "";
+
   return (
     <header
       dir="rtl"
       data-exam={activeBrand.dataExam}
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
-      className="sticky top-0 z-[60] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200"
+      className={`sticky top-0 z-[60] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200 ${topHeaderBorderClass}`}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-1.5 sm:gap-3 min-w-0">
         {/* ۱. راست: لوگو + منوی کشویی آزمون */}
@@ -510,7 +517,9 @@ export default function TopNav() {
                     }}
                     className={`px-3.5 py-1.5 rounded-lg text-[13px] font-en font-black tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
-                        ? "bg-gradient-to-b from-primary to-rose-700 text-white shadow-[0_3px_0_rgba(136,19,55,0.65),0_6px_12px_rgba(190,18,60,0.22)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
+                        ? isPteTheme
+                          ? "bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_3px_0_rgba(49,46,129,0.7),0_6px_12px_rgba(67,56,202,0.24)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
+                          : "bg-gradient-to-b from-primary to-rose-700 text-white shadow-[0_3px_0_rgba(136,19,55,0.65),0_6px_12px_rgba(190,18,60,0.22)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
                         : "text-text-main font-black bg-card/60 border border-card-border/70 shadow-[0_2px_0_rgba(15,23,42,0.08)] hover:bg-card hover:-translate-y-[1px]"
                     }`}
                   >

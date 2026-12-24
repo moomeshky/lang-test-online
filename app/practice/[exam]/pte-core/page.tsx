@@ -12,6 +12,7 @@ import {
   Clock,
 } from "lucide-react";
 import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
+import { FlagIcon } from "@/components/FlagIcon";
 import {
   getQuestionCountForTask,
   fetchRemoteTaskCounts,
@@ -306,13 +307,65 @@ function PteCoreDashboardContent() {
 
   const currentSection =
     PTE_SKILLS.find((s) => s.id === activeSkill) || PTE_SKILLS[0];
+  const ActiveIcon = currentSection.icon;
 
   return (
     <div
       data-exam="pte-core"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-6"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-5"
     >
-      {/* Balanced Symmetric Task Grid — Matching CELPIP Task Cards 1:1 */}
+      {/* نوار هویت بصری اختصاصی Pearson PTE Core (کاراکتر آبی نیلی و فیروزه‌ای مدرن پیرسون) */}
+      <div
+        className="relative overflow-hidden rounded-2xl border border-indigo-200/85 dark:border-indigo-900/65 bg-gradient-to-l from-indigo-50/95 via-card to-sky-50/55 dark:from-indigo-950/45 dark:via-card dark:to-slate-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, rgba(79,70,229,0.08) 1px, transparent 0)",
+          backgroundSize: "18px 18px",
+        }}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="h-10 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-800/70 flex items-center justify-center gap-1.5 shrink-0 shadow-2xs">
+            <FlagIcon country="ca" className="w-4 h-3 rounded-xs object-cover" />
+            <FlagIcon country="gb" className="w-4 h-3 rounded-xs object-cover" />
+            <span
+              dir="ltr"
+              className="font-en font-black text-xs text-indigo-700 dark:text-indigo-300 tracking-tight"
+            >
+              PTE
+            </span>
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1
+                dir="ltr"
+                className="text-sm sm:text-base font-black text-text-main font-en tracking-tight"
+              >
+                Pearson PTE Core
+              </h1>
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100/85 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border border-indigo-200/75 dark:border-indigo-800/60">
+                ارزیابی کامپیوتری Pearson AI
+              </span>
+            </div>
+            <p className="text-[11px] text-text-muted truncate">
+              {currentSection.faTitle} — تسک‌های تلفیقی و زمان‌بندی استاندارد پیرسون کور
+            </p>
+          </div>
+        </div>
+
+        <div
+          dir="ltr"
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-indigo-200/80 dark:border-indigo-800/60 text-xs font-en font-bold text-indigo-800 dark:text-indigo-200 shrink-0"
+        >
+          <ActiveIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+          <span>{currentSection.title}</span>
+          <span className="text-indigo-300 dark:text-indigo-700">•</span>
+          <span>{currentSection.totalTasks}</span>
+          <span className="text-indigo-300 dark:text-indigo-700">•</span>
+          <span>{currentSection.durationBadge}</span>
+        </div>
+      </div>
+
+      {/* Balanced Symmetric Task Grid — PTE Core Royal Indigo & Cyan Character */}
       <div className={`grid gap-4 ${currentSection.gridCols}`}>
         {currentSection.tasks.map((task) => {
           const canonical = canonicalTaskCode(
@@ -334,37 +387,24 @@ function PteCoreDashboardContent() {
             <Link
               key={task.code}
               href={`${task.href}?mode=${platformMode}`}
-              className={`group relative overflow-hidden rounded-2xl bg-card border p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 ${
-                isSimulation
-                  ? "border-rose-200/80 dark:border-rose-900/50 hover:border-rose-500 hover:shadow-rose-500/15"
-                  : "border-emerald-200/80 dark:border-emerald-900/50 hover:border-emerald-500 hover:shadow-emerald-500/15"
-              }`}
+              className="group relative overflow-hidden rounded-2xl bg-card border border-indigo-200/85 dark:border-indigo-900/55 hover:border-indigo-500 dark:hover:border-indigo-400 p-5 pr-6 flex flex-col justify-between gap-4 shadow-xs hover:shadow-lg hover:shadow-indigo-500/15 hover:-translate-y-0.5 transition-all duration-200"
             >
-              <div
-                className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l opacity-90 group-hover:opacity-100 transition-opacity ${
-                  isSimulation
-                    ? "from-rose-600 via-rose-500 to-rose-400"
-                    : "from-emerald-600 via-emerald-500 to-teal-400"
-                }`}
-              />
+              {/* خط عمودی سمت راست اختصاصی PTE Core (متمایز از نوار افقی بالای کارت‌های CELPIP) */}
+              <div className="absolute inset-y-3 right-0 w-1.5 rounded-l-full bg-gradient-to-b from-indigo-600 via-blue-500 to-cyan-400 opacity-90 group-hover:opacity-100 group-hover:inset-y-0 group-hover:rounded-none transition-all duration-200" />
 
               <div className="space-y-3 pt-0.5">
                 <div className="flex items-center justify-between gap-2">
                   <span
                     dir="ltr"
-                    className={`px-3 py-1 rounded-lg border font-en font-black text-sm tracking-tight transition-colors ${
-                      isSimulation
-                        ? "bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600"
-                        : "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600"
-                    }`}
+                    className="px-3 py-1 rounded-lg border font-mono font-black text-sm tracking-tight transition-colors bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600"
                   >
                     {task.label}
                   </span>
                   <span
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface text-text-muted font-bold text-[11px] border border-card-border"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50/60 dark:bg-indigo-950/40 text-text-muted font-bold text-[11px] border border-indigo-200/70 dark:border-indigo-900/55"
                     dir="rtl"
                   >
-                    <span className="font-mono text-text-main">
+                    <span className="font-mono text-indigo-800 dark:text-indigo-200">
                       {questionCount}
                     </span>{" "}
                     تمرین
@@ -374,11 +414,7 @@ function PteCoreDashboardContent() {
                 <div className="space-y-1">
                   <h3
                     dir="ltr"
-                    className={`text-base font-black text-text-main font-en leading-snug transition-colors text-end ${
-                      isSimulation
-                        ? "group-hover:text-rose-700 dark:group-hover:text-rose-400"
-                        : "group-hover:text-emerald-700 dark:group-hover:text-emerald-400"
-                    }`}
+                    className="text-base font-black text-text-main font-en leading-snug transition-colors text-end group-hover:text-indigo-700 dark:group-hover:text-indigo-300"
                   >
                     {task.name}
                   </h3>
@@ -391,26 +427,27 @@ function PteCoreDashboardContent() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-card-border flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-indigo-100 dark:border-indigo-950/70 flex items-center justify-between gap-2">
                 <span
                   dir="ltr"
                   className="inline-flex items-center gap-1 text-[11px] font-en font-semibold text-text-muted"
                 >
-                  <Clock
-                    className={`w-3.5 h-3.5 shrink-0 ${
-                      isSimulation ? "text-rose-500" : "text-emerald-500"
-                    }`}
-                  />
+                  <Clock className="w-3.5 h-3.5 shrink-0 text-indigo-500 dark:text-sky-400" />
                   {task.duration}
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 text-xs font-extrabold group-hover:gap-1.5 transition-all ${
                     isSimulation
                       ? "text-rose-700 dark:text-rose-400"
-                      : "text-emerald-700 dark:text-emerald-400"
+                      : "text-indigo-700 dark:text-sky-400"
                   }`}
                   dir="rtl"
                 >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                      isSimulation ? "bg-rose-600" : "bg-emerald-500"
+                    }`}
+                  />
                   <span>{isSimulation ? "شروع آزمون" : "تمرین آزاد"}</span>
                   <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                 </span>

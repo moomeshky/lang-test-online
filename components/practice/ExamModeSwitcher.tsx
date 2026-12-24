@@ -149,7 +149,11 @@ export default function ExamModeSwitcher({
             onClick={handleSelectMock}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isMocksPage
-                ? "bg-rose-900 text-white shadow-2xs"
+                ? resolvedExamKey === "pte-core"
+                  ? "bg-indigo-900 text-white shadow-2xs"
+                  : "bg-rose-900 text-white shadow-2xs"
+                : resolvedExamKey === "pte-core"
+                ? "text-indigo-800 dark:text-indigo-300 hover:bg-indigo-900/10"
                 : "text-rose-800 dark:text-rose-300 hover:bg-rose-900/10"
             }`}
             aria-checked={isMocksPage}

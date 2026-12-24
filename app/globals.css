@@ -29,28 +29,32 @@
   --theme-surface: #0f172a;
 }
 
-/* تغییر هوشمند پالت رنگی بر اساس آزمون فعال */
+/* تغییر هوشمند پالت رنگی و بوم صفحه بر اساس کاراکتر هر آزمون */
 [data-exam="pte-core"],
 [data-exam="pte"] {
-  --theme-primary: #0f766e;
-  --theme-accent: #14b8a6;
-  --theme-surface: #f0fdfa;
+  --background: #f3f6fc;
+  --theme-primary: #4338ca;
+  --theme-accent: #0284c7;
+  --theme-surface: #eef2ff;
 }
 .dark [data-exam="pte-core"],
 [data-exam="pte-core"].dark,
 .dark [data-exam="pte"],
 [data-exam="pte"].dark {
-  --theme-surface: #042f2e;
+  --background: #070b18;
+  --theme-surface: #1e1b4b;
 }
 
 [data-exam="celpip"] {
+  --background: #fcf8f9;
   --theme-primary: #be123c;
   --theme-accent: #f43f5e;
   --theme-surface: #fff1f2;
 }
 .dark [data-exam="celpip"],
 [data-exam="celpip"].dark {
-  --theme-surface: #4c0519;
+  --background: #0e080c;
+  --theme-surface: #3b0717;
 }
 
 [data-exam="tcf-canada"],
