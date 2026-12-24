@@ -1521,6 +1521,11 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
     const an = parseOrderNum(a.question_number);
     const bn = parseOrderNum(b.question_number);
     if (an !== bn) return an - bn;
+    if (aExtra === 1) {
+      const at = Date.parse(String((a as { created_at?: string }).created_at || "")) || 0;
+      const bt = Date.parse(String((b as { created_at?: string }).created_at || "")) || 0;
+      if (at !== bt) return at - bt;
+    }
     return String(a.id || "").localeCompare(String(b.id || ""));
   });
 }
