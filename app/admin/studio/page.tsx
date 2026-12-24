@@ -3,6 +3,22 @@ import React, { useState, useEffect } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import AdminLayout from "@/components/admin/AdminLayout";
 
+
+function getMissingMedia(r: StudioRow): string[] {
+  const c = r.content || {};
+  const t = r.task_code;
+  const missing: string[] = [];
+  if (["celpip_r2", "celpip_s3", "celpip_s4", "celpip_s8"].includes(t) && !c.image_url) missing.push("عکس");
+  if (t === "celpip_s5") {
+    const opts = Array.isArray(c.compare_options) ? c.compare_options : [];
+    const cnt = [opts[0]?.image_url, opts[1]?.image_url, c.compare_counter_option?.image_url].filter(Boolean).length;
+    if (cnt < 3) missing.push(`${3 - cnt} عکس`);
+  }
+  if (["celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(t) && !c.audio_url) missing.push("صوت");
+  if (t === "celpip_l5" && !c.video_url) missing.push("ویدیو");
+  return missing;
+}
+
 interface StudioRow {
   id: string;
   exam_type: string;
@@ -436,14 +452,29 @@ export default function AdminStudioPage() {
                   >
                     {expandedId === r.id ? "بستن محتوا" : "مشاهده محتوا"}
                   </button>
-                  <button
-                type="button"
-                onClick={() => handlePublish(r.id)}
-                disabled={r.status === "published"}
-                className={`px-4 py-1.5 rounded-xl text-xs font-bold text-white ${r.status === "published" ? "bg-emerald-700" : "bg-emerald-600 hover:bg-emerald-500"}`}
-              >
-                {r.status === "published" ? "منتشر شد" : "انتشار در سایت"}
-              </button>
+                  {(() => {
+                  const missing = r.status === "published" ? [] : getMissingMedia(r);
+                  if (missing.length > 0) {
+                    return (
+                      <span
+                        title="ابتدا فایل مدیا را در media_studio.py اضافه کنید (تگ تالیفی حفظ می‌شود)"
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700"
+                      >
+                        نیاز به {missing.join(" و ")} (استودیو)
+                      </span>
+                    );
+                  }
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => handlePublish(r.id)}
+                      disabled={r.status === "published"}
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold text-white ${r.status === "published" ? "bg-emerald-700" : "bg-emerald-600 hover:bg-emerald-500"}`}
+                    >
+                      {r.status === "published" ? "منتشر شد" : "انتشار در سایت"}
+                    </button>
+                  );
+                })()}
                   <button
                     type="button"
                     onClick={() => handleDelete(r.id)}
