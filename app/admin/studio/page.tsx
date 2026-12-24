@@ -453,7 +453,39 @@ export default function AdminStudioPage() {
             ) : (
               r.content?.image_url && <img src={r.content.image_url} alt={r.title} className="max-h-60 rounded-xl border" />
             )}
-            {r.content?.prompt_text && <div dir="ltr" className="text-sm bg-slate-50 dark:bg-slate-800 p-3 rounded-xl whitespace-pre-wrap">{r.content.prompt_text}</div>}
+            {expandedId === r.id && (
+              <div dir="ltr" className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-4 space-y-3 text-left text-xs text-slate-800 dark:text-slate-100">
+                {r.content?.prompt_text && <div><div className="font-bold text-slate-500 mb-1">Prompt</div><div className="whitespace-pre-wrap">{r.content.prompt_text}</div></div>}
+                {r.content?.passage_text && <div><div className="font-bold text-slate-500 mb-1">Passage</div><div className="whitespace-pre-wrap max-h-56 overflow-y-auto bg-white dark:bg-slate-900 p-2.5 rounded-lg border">{r.content.passage_text}</div></div>}
+                {(r.content?.inline_cloze_text || r.content?.document_2) && <div><div className="font-bold text-slate-500 mb-1">Reply / Cloze Text</div><div className="whitespace-pre-wrap max-h-48 overflow-y-auto bg-white dark:bg-slate-900 p-2.5 rounded-lg border">{r.content.inline_cloze_text || r.content.document_2}</div></div>}
+                {(r.content?.audio_script || r.content?.transcript) && <div><div className="font-bold text-slate-500 mb-1">Transcript / Script</div><div className="whitespace-pre-wrap max-h-56 overflow-y-auto bg-white dark:bg-slate-900 p-2.5 rounded-lg border">{r.content.audio_script || r.content.transcript}</div></div>}
+                {r.content?.audio_url && <audio controls src={r.content.audio_url} className="w-full" />}
+                {r.content?.video_url && <video controls src={r.content.video_url} className="w-full max-h-64 rounded-lg border" />}
+                {Array.isArray(r.content?.email_bullets) && r.content.email_bullets.length > 0 && <div><div className="font-bold text-slate-500 mb-1">Email Bullets ({r.content.email_tone || ""})</div><ul className="list-disc pl-5 space-y-0.5">{r.content.email_bullets.map((b: any, i: number) => <li key={i}>{String(b)}</li>)}</ul></div>}
+                {Array.isArray(r.content?.survey_options) && r.content.survey_options.length > 0 && <div><div className="font-bold text-slate-500 mb-1">Survey Options</div><ul className="list-disc pl-5 space-y-0.5">{r.content.survey_options.map((b: any, i: number) => <li key={i}>{typeof b === "string" ? b : JSON.stringify(b)}</li>)}</ul></div>}
+                {Array.isArray(r.content?.mcq_items) && r.content.mcq_items.length > 0 && (
+                  <div>
+                    <div className="font-bold text-slate-500 mb-1">Questions ({r.content.mcq_items.length})</div>
+                    <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                      {r.content.mcq_items.map((q: any, qi: number) => (
+                        <div key={qi} className="bg-white dark:bg-slate-900 p-2.5 rounded-lg border space-y-1">
+                          <div className="font-semibold">{qi + 1}. {q.prompt}</div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px]">
+                            {(q.options || []).map((opt: any, oi: number) => {
+                              const isAns = String(oi + 1) === String(q.correct_answer);
+                              return <div key={oi} className={isAns ? "font-bold text-emerald-700 dark:text-emerald-400" : "text-slate-600 dark:text-slate-300"}>{oi + 1}) {opt}{isAns ? " ✓" : ""}</div>;
+                            })}
+                          </div>
+                          {q.explanation_fa && <div dir="rtl" className="text-right text-[11px] text-sky-700 dark:text-sky-300">{q.explanation_fa}</div>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {r.content?.sample_answer && <div><div className="font-bold text-slate-500 mb-1">Sample Answer</div><div className="whitespace-pre-wrap max-h-48 overflow-y-auto bg-white dark:bg-slate-900 p-2.5 rounded-lg border">{r.content.sample_answer}</div></div>}
+                {r.content?.explanation_fa && <div dir="rtl" className="text-right text-sky-700 dark:text-sky-300">{r.content.explanation_fa}</div>}
+              </div>
+            )}
             {r.content?.image_prompt && <div dir="ltr" className="text-xs bg-slate-50 dark:bg-slate-800 p-3 rounded-xl"><b>Image Prompt:</b> {r.content.image_prompt}</div>}
             {Array.isArray(r.content?.video_prompts) && r.content.video_prompts.length > 0 && (
               <div className="space-y-1">
