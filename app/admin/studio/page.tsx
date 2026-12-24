@@ -200,6 +200,25 @@ export default function AdminStudioPage() {
     }
   };
 
+  const handleUploadMedia = async (id: string, field: string, file?: File | null) => {
+    if (!file) return;
+    setError("");
+    try {
+      const hdrs = await authHeaders();
+      delete (hdrs as Record<string, string>)["Content-Type"];
+      const fd = new FormData();
+      fd.append("id", id);
+      fd.append("field", field);
+      fd.append("file", file);
+      const res = await fetch("/api/admin/studio-upload-media", { method: "POST", headers: hdrs, body: fd });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) throw new Error(data?.error || "خطا در آپلود فایل");
+      setRows((prev) => prev.map((x) => (x.id === id ? { ...x, content: data.content } : x)));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Upload failed");
+    }
+  };
+
   const handlePublish = async (id: string) => {
     setError("");
     try {
@@ -452,6 +471,18 @@ export default function AdminStudioPage() {
                   >
                     {expandedId === r.id ? "بستن محتوا" : "مشاهده محتوا"}
                   </button>
+                  <label className="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                    آپلود عکس
+                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "image_url", e.target.files?.[0])} />
+                  </label>
+                  <label className="px-2.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                    MP3
+                    <input type="file" accept="audio/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "audio_url", e.target.files?.[0])} />
+                  </label>
+                  <label className="px-2.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer">
+                    MP4
+                    <input type="file" accept="video/mp4" className="hidden" onChange={(e) => handleUploadMedia(r.id, "video_url", e.target.files?.[0])} />
+                  </label>
                   {(() => {
                   const missing = r.status === "published" ? [] : getMissingMedia(r);
                   if (missing.length > 0) {
@@ -489,13 +520,15 @@ export default function AdminStudioPage() {
                 {r.content.compare_options.map((o: any, i: number) => (
                   <div key={i} className="rounded-xl border p-2 space-y-1 bg-slate-50 dark:bg-slate-800">
                     <div className="text-xs font-bold">{o.label || `Option ${i+1}`}: {o.title}</div>
-                    {o.image_url && <img src={o.image_url} alt={o.title || "option"} className="w-full h-36 object-cover rounded-lg border" />}
+                    {o.image_url && <img src={o.image_url} alt={o.name || o.title || "option"} className="w-full h-36 object-cover rounded-lg border" />}
+                    <label className="inline-block px-2 py-1 rounded bg-indigo-600 text-white text-[10px] font-bold cursor-pointer">آپلود عکس<input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, `s5_opt_${i}`, e.target.files?.[0])} /></label>
                   </div>
                 ))}
                 {r.content?.compare_counter_option && (
                   <div className="rounded-xl border p-2 space-y-1 bg-slate-50 dark:bg-slate-800">
                     <div className="text-xs font-bold">{r.content.compare_counter_option.label || "Option C"}: {r.content.compare_counter_option.title}</div>
-                    {r.content.compare_counter_option.image_url && <img src={r.content.compare_counter_option.image_url} alt={r.content.compare_counter_option.title || "counter"} className="w-full h-36 object-cover rounded-lg border" />}
+                    {r.content.compare_counter_option.image_url && <img src={r.content.compare_counter_option.image_url} alt={r.content.compare_counter_option.name || r.content.compare_counter_option.title || "counter"} className="w-full h-36 object-cover rounded-lg border" />}
+                    <label className="inline-block px-2 py-1 rounded bg-indigo-600 text-white text-[10px] font-bold cursor-pointer">آپلود عکس<input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "s5_counter", e.target.files?.[0])} /></label>
                   </div>
                 )}
               </div>
