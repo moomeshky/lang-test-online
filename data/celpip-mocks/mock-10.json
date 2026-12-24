@@ -1189,15 +1189,16 @@
       "title": "Task 5: Comparing and Persuading",
       "prep_seconds": 60,
       "duration_seconds": 60,
-      "prompt_text": "Your boss wants to congratulate everyone on the company’s anniversary by giving gift cards to all employees. You find two suitable options.Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Urban Grocery Store Gift Card $40 for in-stor purchases no expiry date also accepted by the small coffee shop within the grocery store Top Style Hair Salon Gift Card $45 Haircut can be used at any location in the city can be used for buying shampoo and conditioner",
+      "prompt_text": "Your boss wants to congratulate everyone on the company's anniversary by giving gift cards to all employees. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_1.jpg",
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Urban Grocery Store Gift Card $40 for in-stor purchases",
+          "name": "Urban Grocery Store Gift Card",
           "badge": "Option A",
-          "price": "$40",
+          "price": "",
           "specs": [
+            "$40 for in-store purchases",
             "no expiry date",
             "also accepted by the small coffee shop within the grocery store"
           ],
@@ -1205,11 +1206,11 @@
         },
         {
           "id": "opt-b",
-          "name": "Top Style Hair Salon Gift Card $45",
+          "name": "Top Style Hair Salon Gift Card",
           "badge": "Option B",
-          "price": "$45",
+          "price": "",
           "specs": [
-            "Haircut",
+            "$45 Haircut",
             "can be used at any location in the city",
             "can be used for buying shampoo and conditioner"
           ],
@@ -1218,15 +1219,17 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Co-Worker's Suggested Gift Card",
-        "badge": "Co-Worker's Choice",
+        "name": "Bungee Jump Discount",
+        "badge": "Your Co-worker's Choice",
         "price": "",
         "specs": [
-          "Compare your selected gift card with the alternative option shown in the image and persuade your co-worker why your choice is better."
+          "$20 discount off of the $120 bungee jump",
+          "limited time offer: November 1-November 15",
+          "cannot be used with other coupons"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_3.jpg"
       },
-      "compare_step1_prompt": "Your boss wants to congratulate everyone on the company’s anniversary by giving gift cards to all employees. You find two suitable options.Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step1_prompt": "Your boss wants to congratulate everyone on the company's anniversary by giving gift cards to all employees. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the next section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
       "compare_step2_prompt": "Your co-worker is suggesting another gift card. Persuade your co-worker that the option you chose is more suitable by comparing the two.",
       "sample_answer": "Rachel, that extreme bungee-jumping experience voucher you picked looks exciting if someone loves adrenaline sports, but honestly, leaping headfirst off a platform over a rocky river gorge would terrify at least two-thirds of our coworkers—and plenty of staff couldn't even use it for health or comfort reasons! For a company-wide anniversary gift, the $40 Urban Grocery Store Gift Card is way more inclusive and practical. Every single employee buys groceries every week, it's also accepted at the cosy coffee shop right inside the grocery store for morning lattes and pastries, and since it has no expiry date, nobody feels rushed to spend it before a deadline."
     },
