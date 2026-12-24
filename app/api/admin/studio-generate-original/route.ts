@@ -20,11 +20,18 @@ const SUPPORTED_TASKS = new Set([
 const norm = (s: unknown) =>
   String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
-function normalizeClozeText(text: string, minNum: number, maxNum: number): string {
-  return String(text || "").replace(/\[(\d{1,2})\]|\((\d{1,2})\)|__(\d{1,2})__/g, (full, a, b, c) => {
-    const n = Number(a || b || c);
-    if (n >= minNum && n <= maxNum) return `${n}.`;
-    return full;
+function normalizeClozeText(text: string, minNum: number, maxNum: number, mode: "blank" | "underscore" = "blank"): string {
+  let s = String(text || "")
+    .replace(/(\d{1,2})\.\s*\[\[BLANK:\d{1,2}\]\]/g, "$1.")
+    .replace(/(\d{1,2})\.\s*_{2,}/g, "$1.")
+    .replace(/\[(\d{1,2})\]|\((\d{1,2})\)|__(\d{1,2})__/g, (full, a, b, c) => {
+      const n = Number(a || b || c);
+      return n >= minNum && n <= maxNum ? `${n}.` : full;
+    });
+  return s.replace(/(^|[\s(])(\d{1,2})\.(?!\s*\[\[BLANK:|\s*_)/g, (full, pre, nStr) => {
+    const n = Number(nStr);
+    if (n < minNum || n > maxNum) return full;
+    return mode === "blank" ? `${pre}${n}. [[BLANK:${n}]]` : `${pre}${n}. _____`;
   });
 }
 
@@ -306,7 +313,8 @@ export async function POST(req: NextRequest) {
       content.transcript = content.audio_script;
       content.audio_only_questions = true;
     }
-    if (parsed.inline_cloze_text) content.document_2 = parsed.inline_cloze_text;
+    if (parsed.inline_cloze_text && clozeRange) content.document_2 = normalizeClozeText(parsed.inline_cloze_text, clozeRange[0], clozeRange[1], "underscore");
+    else if (parsed.inline_cloze_text) content.document_2 = parsed.inline_cloze_text;
 
     const row = {
       id,
