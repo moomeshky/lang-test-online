@@ -170,14 +170,14 @@ Rules: Do NOT use photography words in image_prompt; keep it simple 2D cartoon.$
   if (taskCode === "celpip_w1") {
     return `Create ONE brand-new CELPIP Writing Task 1 (Email) prompt.
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","sample_answer":"CLB 9+ email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+{"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","email_recipient":"e.g. Store Manager","email_tone":"formal|semi-formal|informal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"],"sample_answer":"CLB 9+ email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
 ${hint}${avoid}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_w2") {
     return `Create ONE brand-new CELPIP Writing Task 2 (Survey Response) prompt.
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","sample_answer":"CLB 9+ survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+{"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","survey_options":["Option A: ...","Option B: ..."],"sample_answer":"CLB 9+ survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
 ${hint}${avoid}\nSeed: ${seed}`;
   }
 
@@ -300,6 +300,11 @@ export async function POST(req: NextRequest) {
       content.audio_url = content.audio_url || "";
     } else if (taskCode.startsWith("celpip_l")) {
       content.audio_url = content.audio_url || "";
+    }
+    if (taskCode.startsWith("celpip_l")) {
+      content.audio_script = content.audio_script || content.transcript || "";
+      content.transcript = content.audio_script;
+      content.audio_only_questions = true;
     }
     if (parsed.inline_cloze_text) content.document_2 = parsed.inline_cloze_text;
 
