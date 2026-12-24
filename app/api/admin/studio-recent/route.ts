@@ -14,12 +14,12 @@ export async function GET(req: NextRequest) {
   const { data, error } = await sb
     .from("exam_questions")
     .select("*")
-    .or("id.like.orig_%,status.eq.quarantined")
+    .eq("status", "quarantined")
     .order("created_at", { ascending: false })
     .limit(50);
 
   if (error) {
-    const fallback = await sb.from("exam_questions").select("*").like("id", "orig_%").limit(50);
+    const fallback = await sb.from("exam_questions").select("*").eq("status", "quarantined").limit(50);
     return NextResponse.json({ rows: fallback.data || [] });
   }
   return NextResponse.json({ rows: data || [] });
