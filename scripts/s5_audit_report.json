@@ -1,0 +1,213 @@
+{
+  "checked": 177,
+  "skipped": 1,
+  "issues": [
+    {
+      "idx": 2,
+      "num": "#CR-3633",
+      "id": "crawler_003a03db77b6512c",
+      "slot": "A",
+      "name": "Industrial District",
+      "severity": "warn",
+      "issue": "The image shows a modern, bright, high-end office interior with large glass windows and clean white walls, which contradicts the card name 'Industrial District' (implying an older or industrial setting, supported by the build year 1910)."
+    },
+    {
+      "idx": 6,
+      "num": "#CR-3734",
+      "id": "crawler_1b12677e3ba39a76",
+      "slot": "B",
+      "name": "BlueFly Smart Phone",
+      "severity": "bad",
+      "issue": "none | The image shows a basic feature phone with a physical keypad, which contradicts the 'Smart Phone' name and the 'thousands of free apps' bullet point."
+    },
+    {
+      "idx": 21,
+      "num": "#CR-3779",
+      "id": "crawler_e0413ad89645b818",
+      "slot": "C",
+      "name": "Paintball",
+      "severity": "warn",
+      "issue": "The bullet 'use the most powerful paintball gun' is inappropriate for a children's club field trip as it promotes aggression and safety concerns. | none"
+    },
+    {
+      "idx": 24,
+      "num": "#CR-3876",
+      "id": "crawler_f1e24292c0bc40bc",
+      "slot": "C",
+      "name": "Co-Worker's Suggested Gift Card",
+      "severity": "bad",
+      "issue": "The card only contains 1 generic instruction bullet instead of at least 3 content-specific comparison points (e.g., store variety, convenience, price). | The image shows a generic envelope and blank card on a desk, which lacks specific visual cues related to an anniversary gift card or the co-worker's suggested option."
+    },
+    {
+      "idx": 25,
+      "num": "#CR-4332",
+      "id": "crawler_f37a2fa586abad9c",
+      "slot": "B",
+      "name": "The Natural Look",
+      "severity": "warn",
+      "issue": "There is a typo/fragment in the bullets ('pla' before 'plastic plant pots on wheels')."
+    },
+    {
+      "idx": 25,
+      "num": "#CR-4332",
+      "id": "crawler_f37a2fa586abad9c",
+      "slot": "C",
+      "name": "The Pot Look",
+      "severity": "warn",
+      "issue": "Typo present in the bullets ('nee')."
+    },
+    {
+      "idx": 30,
+      "num": "#CR-4906",
+      "id": "crawler_0f456a8ff402cb17",
+      "slot": "C",
+      "name": "Reliable Old-Fashioned RV",
+      "severity": "bad",
+      "issue": "The card name 'Reliable Old-Fashioned RV' mentions 'RV' (Recreational Vehicle), which makes no sense for a backyard patio swing. | The image shows a standard 3-seat backyard patio canopy swing, but the name 'Reliable Old-Fashioned RV' is completely inappropriate and mismatched."
+    },
+    {
+      "idx": 33,
+      "num": "#CR-5076",
+      "id": "crawler_24eb96e33aa5fb4d",
+      "slot": "B",
+      "name": "Instax Mini 9",
+      "severity": "bad",
+      "issue": "The bullet 'Instant photos (35cm*50cm)' contains a factual error; the Instax Mini film size is 54mm x 86mm (approx 2in x 3in), not 35cm x 50cm, which is an impossibly large size for this camera. | none"
+    },
+    {
+      "idx": 35,
+      "num": "#CR-5149",
+      "id": "crawler_3082de5e80e2aab1",
+      "slot": "C",
+      "name": "Morning Classes",
+      "severity": "bad",
+      "issue": "The image shows a photography class with multiple cameras and a tripod, which heavily contradicts the card name 'Morning Classes' for a college study program and matches the 'Evening Photography Classes' card instead."
+    },
+    {
+      "idx": 45,
+      "num": "#CR-4941",
+      "id": "crawler_8fd04a336afb18a6",
+      "slot": "A",
+      "name": "Coffee machine:",
+      "severity": "warn",
+      "issue": "The bullet 'Can be mounted on the wall' is unrealistic for a standard countertop coffee machine of this size and type. | none"
+    },
+    {
+      "idx": 45,
+      "num": "#CR-4941",
+      "id": "crawler_8fd04a336afb18a6",
+      "slot": "B",
+      "name": "Cereal dispenser:",
+      "severity": "warn",
+      "issue": "The bullet 'Can be mounted on the wall' contradicts the provided image, which shows a countertop model with a base stand. | The image shows a countertop cereal dispenser, while the bullet points suggest a wall-mounted unit."
+    },
+    {
+      "idx": 46,
+      "num": "#CR-5200",
+      "id": "crawler_97dc2f11b9f6f2a0",
+      "slot": "A",
+      "name": "Pottery Workshop",
+      "severity": "warn",
+      "issue": "The bullet 'Duration:' is incomplete and lacks a value. | none"
+    },
+    {
+      "idx": 46,
+      "num": "#CR-5200",
+      "id": "crawler_97dc2f11b9f6f2a0",
+      "slot": "B",
+      "name": "Cooking Class",
+      "severity": "warn",
+      "issue": "One bullet contains a formatting error ('Location: local college Duration' should be split into separate bullets)."
+    },
+    {
+      "idx": 47,
+      "num": "#CR-5195",
+      "id": "crawler_98ed67c198b2a1e6",
+      "slot": "A",
+      "name": "Budget Lawn Seats",
+      "severity": "bad",
+      "issue": "Bullet formatting is corrupted: 'Free hotdog Game takes 2.' appears to be a botched merge of multiple ideas ('Free hotdog' and 'Game takes 2 hours' or similar), and '5 hours Seats in last row' awkwardly combines duration and seating location."
+    },
+    {
+      "idx": 47,
+      "num": "#CR-5195",
+      "id": "crawler_98ed67c198b2a1e6",
+      "slot": "B",
+      "name": "Premium Front-Row Access",
+      "severity": "warn",
+      "issue": "Bullet formatting issue: \"Free beer Match takes\" appears merged or cut off incorrectly."
+    },
+    {
+      "idx": 47,
+      "num": "#CR-5195",
+      "id": "crawler_98ed67c198b2a1e6",
+      "slot": "C",
+      "name": "Standing-Room Soccer Match",
+      "severity": "bad",
+      "issue": "The bullet 'Free pizza Game takes 1.' is garbled and seems to combine two separate thoughts or has a typo at the end."
+    },
+    {
+      "idx": 50,
+      "num": "#CR-4564",
+      "id": "crawler_a2808b5be6c6c8fb",
+      "slot": "C",
+      "name": "Eye Frames Sunglasses",
+      "severity": "warn",
+      "issue": "The first bullet says 'Oval shaped frame', but the image clearly shows round-shaped frames."
+    },
+    {
+      "idx": 51,
+      "num": "#CR-5150",
+      "id": "crawler_af1c5fee78d1bea4",
+      "slot": "C",
+      "name": "Air Travel Itinerary",
+      "severity": "bad",
+      "issue": "The bullets describe air travel between major European cities, but the provided image shows a transatlantic flight itinerary between London and New York, which is irrelevant to a 'Europe Trip' comparison. | The image depicts a flight between London (LHR) and New York (JFK), which contradicts the context of a 'Europe Trip' internal travel comparison."
+    },
+    {
+      "idx": 52,
+      "num": "#CR-4973",
+      "id": "crawler_bc6ee077367379d6",
+      "slot": "A",
+      "name": "Distant Seafood Buffet",
+      "severity": "bad",
+      "issue": "The image logo says 'Bontemps Poboys and Specialty Meats', which does not match the card name 'Distant Seafood Buffet'."
+    },
+    {
+      "idx": 52,
+      "num": "#CR-4973",
+      "id": "crawler_bc6ee077367379d6",
+      "slot": "B",
+      "name": "Accessible Meat Seafood",
+      "severity": "warn",
+      "issue": "none | The image shows a logo for 'Crab Plate Premium', which does not match the card name 'Accessible Meat Seafood'."
+    },
+    {
+      "idx": 53,
+      "num": "#CR-4701",
+      "id": "crawler_c0476e3a565da3f0",
+      "slot": "C",
+      "name": "Cost Way Ultrasonic Humidifier",
+      "severity": "warn",
+      "issue": "The bullet '3 USB ports for charging' is highly unrealistic and likely hallucinated for a standard home air humidifier, making the comparison task illogical. | The image shows a standard, simple ultrasonic humidifier, which contradicts the '3 USB ports' feature listed in the bullets."
+    },
+    {
+      "idx": 57,
+      "num": "#CR-5168",
+      "id": "crawler_e0c4eb26077b2301",
+      "slot": "A",
+      "name": "Standard Office Package",
+      "severity": "bad",
+      "issue": "The image only shows 3 bullet points, whereas the card data specifies 4 bullets (\"Benefits: dental and vision\" is missing from the image)."
+    },
+    {
+      "idx": 57,
+      "num": "#CR-5168",
+      "id": "crawler_e0c4eb26077b2301",
+      "slot": "C",
+      "name": "Ice Cream Job",
+      "severity": "bad",
+      "issue": "The third bullet 'Benefits:' is left trailing with no actual benefit listed on that line, and the actual benefit ('free ice cream for family') is incorrectly hanging as a separate bullet or cut off weirdly. Also, text on the image ('Working hours: weekends only 10am-10pm, Wage: $30/hr, No vacation time, Benefits:') does not include the benefit text written on the card completely. | The image shows a chalkboard sign in front of a store, but the text on the chalkboard ends abruptly at 'Benefits:' and cuts off the last bullet point entirely."
+    }
+  ]
+}

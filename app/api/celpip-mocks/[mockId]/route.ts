@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
 
-const VALID_MOCK_ID = /^set-(0[1-9]|1[0-4])-[ab]$/;
+const VALID_MOCK_ID = /^mock-(0[1-9]|1[0-9]|2[0-8])$/;
 
 export async function GET(
   _req: NextRequest,

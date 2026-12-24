@@ -1,0 +1,1258 @@
+{
+  "slug": "mock-28",
+  "title": "CELPIP Mock Test 28",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Parking Ticket Understand Upset",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Can I help? Oh, you got a parking ticket! WOMAN: Yes, and I don’t understand it. I live here. On this street! Well, as of a week ago. MAN: Yeah... I’ve seen you around, at the post office and the corner store. Welcome to the neighborhood! But … do you have a parking permit? WOMAN: I need a parking permit? Even though I live here? That doesn’t sound right. Are you sure? MAN: Yes. You have to purchase a parking permit in order to park on the street. We used to be able to buy them online, but now you have to go to City Hall in person. They’re about fifty dollars. WOMAN: Oh really? I didn’t know that... Thanks...",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Oh, hello again! What? What? You got another parking ticket? WOMAN: Yes! And I have a parking permit. I bought one right away, after you told me. MAN: May I take a look? Ah. You were parked on the wrong side of the street. WOMAN: What? I have to have a permit to park on the street where I live AND I have to park on a certain side of the street?? That’s ridiculous! MAN: Actually, I’m afraid it’s even worse than that. Some days, sometimes, you have to be on this side, and some days, sometimes, you have to be on the other side. You have to look at the signs. It’s so the snow removal equipment can get at all the snow. WOMAN: I see. That makes sense. I didn’t realize that.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_3.mp3",
+          "transcript": "MAN: Any parking tickets lately? WOMAN: No, but I’m finding that having a car is more trouble than it’s worth! I usually take the bus to work. I bought my car just for emergencies, occasional trips out of the city on the weekend, and maybe some shopping. But the insurance, the permit, and having to move my car all the time... MAN: I know exactly what you mean. I’m the same way. Except I take the subway to work every day. WOMAN: Hey, why don’t we share a car? I could sell my car, and we could go fifty-fifty on yours. Or vice versa. MAN: Actually, that’s an interesting idea. If you sell your car, I could add you to my insurance policy. Then we could split the maintenance costs, the license plate fee, the parking permit … WOMAN: Yes! We probably won’t want the car at the same time. And we could split the costs according to how many kilometers we drive it. MAN: I like the idea! You’re planning to stay in this neighbourhood? WOMAN: I am! MAN: Well, let’s think about it and meet again in a few days. WOMAN: Excellent!",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Can I help? Oh, you got a parking ticket! WOMAN: Yes, and I don’t understand it. I live here. On this street! Well, as of a week ago. MAN: Yeah... I’ve seen you around, at the post office and the corner store. Welcome to the neighborhood! But … do you have a parking permit? WOMAN: I need a parking permit? Even though I live here? That doesn’t sound right. Are you sure? MAN: Yes. You have to purchase a parking permit in order to park on the street. We used to be able to buy them online, but now you have to go to City Hall in person. They’re about fifty dollars. WOMAN: Oh really? I didn’t know that... Thanks...\n\n[Section 2]\nMAN: Oh, hello again! What? What? You got another parking ticket? WOMAN: Yes! And I have a parking permit. I bought one right away, after you told me. MAN: May I take a look? Ah. You were parked on the wrong side of the street. WOMAN: What? I have to have a permit to park on the street where I live AND I have to park on a certain side of the street?? That’s ridiculous! MAN: Actually, I’m afraid it’s even worse than that. Some days, sometimes, you have to be on this side, and some days, sometimes, you have to be on the other side. You have to look at the signs. It’s so the snow removal equipment can get at all the snow. WOMAN: I see. That makes sense. I didn’t realize that.\n\n[Section 3]\nMAN: Any parking tickets lately? WOMAN: No, but I’m finding that having a car is more trouble than it’s worth! I usually take the bus to work. I bought my car just for emergencies, occasional trips out of the city on the weekend, and maybe some shopping. But the insurance, the permit, and having to move my car all the time... MAN: I know exactly what you mean. I’m the same way. Except I take the subway to work every day. WOMAN: Hey, why don’t we share a car? I could sell my car, and we could go fifty-fifty on yours. Or vice versa. MAN: Actually, that’s an interesting idea. If you sell your car, I could add you to my insurance policy. Then we could split the maintenance costs, the license plate fee, the parking permit … WOMAN: Yes! We probably won’t want the car at the same time. And we could split the costs according to how many kilometers we drive it. MAN: I like the idea! You’re planning to stay in this neighbourhood? WOMAN: I am! MAN: Well, let’s think about it and meet again in a few days. WOMAN: Excellent!",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "She received a parking ticket.",
+            "She lost her parking permit.",
+            "She forgot where she parked.",
+            "She has to go to City Hall."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why is the woman upset?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "fearful",
+            "confused",
+            "excited",
+            "angry"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "How does the woman feel about the man’s information?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "followed the man’s advice",
+            "called a snow removal company",
+            "ignored the parking ticket",
+            "read the parking rules"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What’s the woman done since their first conversation?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "frustrated",
+            "pleased",
+            "depressed",
+            "bored"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "How does the woman feel about the man’s answer at first?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/images/CE_option_1.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/images/CE_option_2.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/images/CE_option_3.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What do the parking rules allow?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "a comparison",
+            "a possible solution",
+            "future problems",
+            "possible consequences"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "What are the man and woman discussing?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "every day",
+            "on weekends",
+            "once a month",
+            "never"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "When does the man usually use his car?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "using the same car",
+            "selling their cars",
+            "driving around the area",
+            "taking the subway to work"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What are they thinking of doing?",
+          "segment_index": 2,
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman on a neighbourhood street."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Name Floral Company Hire",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_4.mp3",
+          "transcript": "MAN: Hi Jillian. What’s the name of the floral company you always hire to ship flowers to your mom? I want to send flowers to my aunt, but I’m baffled about which service to choose. WOMAN: In June, my mom got sick, and I used ShipLove to send her a get-well bouquet. It lasted over 2 weeks but was a bit pricey. So, for Thanksgiving I picked Flovely. I saved about 30 percent on the order, but the flowers died in 4 days. As I always say, buy nice or buy twice. MAN: Thanks! I’ll check both, especially their service areas. My aunt lives close to here, but in a very remote wooded area, away from the city centre. I’m wondering if they’ll deliver to her home. WOMAN: I’m sure they will—all flower businesses hire large shipping companies to deliver for them. Just make sure you place your order a few days in advance. MAN: That’s good to hear. Did you order a dozen roses, their most popular item? Next Friday is my aunt’s 70th birthday, and I’d like to give her something more than just roses. Maybe a nice bouquet with a gift, but all the gifts I’ve researched were stuffed toys. WOMAN: I ordered large mixed bouquets both times, but I know Flovely offers lots of gift options, like mugs, chocolates, and even paintings from local artists. They also have houseplants, dried bouquets, and tropical arrangements. MAN: Did you say houseplants? I’d love to get my aunt a potted plant. She has such a green thumb and enjoys growing things in her garden. A potted plant would remind her of me year-round, unlike toys or a box of chocolates. WOMAN: Another option is buying a flower delivery subscription as a gift for your aunt. That way she’d be getting fresh bouquets every week or month for a year. You’d get a hefty discount and free delivery. My neighbour ordered that from ShipLove for his wife and she was ecstatic! MAN: That sounds great! So many options to look at. I’ll make sure I place my order by Monday. WOMAN: Let me know what you settle on!"
+        }
+      ],
+      "transcript": "MAN: Hi Jillian. What’s the name of the floral company you always hire to ship flowers to your mom? I want to send flowers to my aunt, but I’m baffled about which service to choose. WOMAN: In June, my mom got sick, and I used ShipLove to send her a get-well bouquet. It lasted over 2 weeks but was a bit pricey. So, for Thanksgiving I picked Flovely. I saved about 30 percent on the order, but the flowers died in 4 days. As I always say, buy nice or buy twice. MAN: Thanks! I’ll check both, especially their service areas. My aunt lives close to here, but in a very remote wooded area, away from the city centre. I’m wondering if they’ll deliver to her home. WOMAN: I’m sure they will—all flower businesses hire large shipping companies to deliver for them. Just make sure you place your order a few days in advance. MAN: That’s good to hear. Did you order a dozen roses, their most popular item? Next Friday is my aunt’s 70th birthday, and I’d like to give her something more than just roses. Maybe a nice bouquet with a gift, but all the gifts I’ve researched were stuffed toys. WOMAN: I ordered large mixed bouquets both times, but I know Flovely offers lots of gift options, like mugs, chocolates, and even paintings from local artists. They also have houseplants, dried bouquets, and tropical arrangements. MAN: Did you say houseplants? I’d love to get my aunt a potted plant. She has such a green thumb and enjoys growing things in her garden. A potted plant would remind her of me year-round, unlike toys or a box of chocolates. WOMAN: Another option is buying a flower delivery subscription as a gift for your aunt. That way she’d be getting fresh bouquets every week or month for a year. You’d get a hefty discount and free delivery. My neighbour ordered that from ShipLove for his wife and she was ecstatic! MAN: That sounds great! So many options to look at. I’ll make sure I place my order by Monday. WOMAN: Let me know what you settle on!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "a major celebration",
+            "a gift delivery",
+            "a shipping company",
+            "a flower subscription"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What is the conversation mainly about?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "Its bouquets last longer.",
+            "It delivers to more areas.",
+            "It is less expensive.",
+            "It offers fewer gift options."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What is most likely true about Flovely?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "She dislikes potted plants.",
+            "It’s a Thanksgiving tradition.",
+            "She lives far from the city.",
+            "It’s for a special occasion."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why is the man sending flowers to his aunt?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "a dried bouquet",
+            "a tropical arrangement",
+            "a dozen roses",
+            "a mixed bouquet"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What did the woman purchase for her mother?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "gardening",
+            "chocolates",
+            "painting",
+            "plush toys"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What does the man say his aunt likes?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a conversation between two colleagues. The conversation takes place at the office."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Jude Wondering Help Solve",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_5.mp3",
+          "transcript": "M: Hey, Jude, I’m wondering if you can help me solve a mystery. W: Sure, what’s up? M: You know how the garbage pickup comes every Wednesday morning? Well, lately, every week when I go to bring my trash cans back in at around noon, I see that a lot of my garbage has been thrown all over the place. W: Oh, that’s not good! And then you have to pick it all up. That must take a while! M: Yes! This has been going on for some time now. I haven’t noticed any suspicious behaviour in the neighbourhood, which leaves the garbage collectors as potential suspects. Although, I doubt they would toss around my garbage. W: No, I agree, that’s unlikely. M: And I can’t imagine any kids doing it. They’d have to make a point of coming over in the middle of the night or getting up early in the morning before the pickup. I suppose it’s possible, but... W: I’m thinking no. I know all the kids in this neighbourhood. How long did you say this has been going on? M: A few weeks. Not at all during the winter...maybe just since the beginning of spring? W: Oh! Raccoons! I’ll bet raccoons are coming and going through your garbage, finding whatever they can to eat--and leaving a mess! M: Raccoons? W: Yes, they’re about cat-sized, very fluffy, look like they’re wearing a mask, and have rings around their tails. Really cute, actually, and they love garbage! And every spring, there seems to be more of them! That’s why we all put our garbage out in the morning, and NOT the night before! M: Oh! I didn’t realize that! I’ve been putting it out in the evening, just before I go to work. I arrive back home around two in the morning, so getting up at six or seven to put it out would be like getting up in the middle of the night for me! W: I see. Well, you could try putting heavy bricks on the lids. That works. Or, I’ve seen some trash cans that have a latch. Raccoons can be quite clever, so something simple might not work. You could go to the hardware store and see what they’ve got. M: I’ll do that! Thanks, you’ve solved the mystery!"
+        }
+      ],
+      "transcript": "M: Hey, Jude, I’m wondering if you can help me solve a mystery. W: Sure, what’s up? M: You know how the garbage pickup comes every Wednesday morning? Well, lately, every week when I go to bring my trash cans back in at around noon, I see that a lot of my garbage has been thrown all over the place. W: Oh, that’s not good! And then you have to pick it all up. That must take a while! M: Yes! This has been going on for some time now. I haven’t noticed any suspicious behaviour in the neighbourhood, which leaves the garbage collectors as potential suspects. Although, I doubt they would toss around my garbage. W: No, I agree, that’s unlikely. M: And I can’t imagine any kids doing it. They’d have to make a point of coming over in the middle of the night or getting up early in the morning before the pickup. I suppose it’s possible, but... W: I’m thinking no. I know all the kids in this neighbourhood. How long did you say this has been going on? M: A few weeks. Not at all during the winter...maybe just since the beginning of spring? W: Oh! Raccoons! I’ll bet raccoons are coming and going through your garbage, finding whatever they can to eat--and leaving a mess! M: Raccoons? W: Yes, they’re about cat-sized, very fluffy, look like they’re wearing a mask, and have rings around their tails. Really cute, actually, and they love garbage! And every spring, there seems to be more of them! That’s why we all put our garbage out in the morning, and NOT the night before! M: Oh! I didn’t realize that! I’ve been putting it out in the evening, just before I go to work. I arrive back home around two in the morning, so getting up at six or seven to put it out would be like getting up in the middle of the night for me! W: I see. Well, you could try putting heavy bricks on the lids. That works. Or, I’ve seen some trash cans that have a latch. Raccoons can be quite clever, so something simple might not work. You could go to the hardware store and see what they’ve got. M: I’ll do that! Thanks, you’ve solved the mystery!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "Why is the man’s garbage not getting picked up?",
+            "Where is the man’s garbage being taken?",
+            "Who is throwing the man’s garbage around?",
+            "When is the man’s garbage being thrown around?"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "What is the main mystery?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "It’s a good neighbourhood.",
+            "It’s not a safe neighbourhood.",
+            "The neighbourhood kids are mean.",
+            "She wishes there were more kids."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What does the woman think about the neighbourhood?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "He does not like children.",
+            "He is unfamiliar with specific wildlife.",
+            "He knows the garbage collectors.",
+            "He moved in a few weeks ago."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What does the conversation suggest about the man?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "He finds it suits his schedule best.",
+            "He often forgets in the mornings.",
+            "He thought he was supposed to.",
+            "He is too busy in the mornings."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the man put his garbage out the night before the pickup?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "They are friendly.",
+            "They are smart.",
+            "They are ugly.",
+            "They are rare."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "What does the woman say about raccoons?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "They can lift heavy bricks.",
+            "They are active at around noon.",
+            "They are usually smaller than cats.",
+            "They have a unique appearance."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "What does the conversation say about raccoons?",
+          "segment_index": 0,
+          "correct_index": 3
+        }
+      ],
+      "context_intro": "You will hear a conversation between two neighbours. The man asks the woman for some help."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Daisy Owned Cherished Fitherstone",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_6.mp3",
+      "transcript": "Daisy, a dog owned and cherished by Deb Fitherstone, went missing Thursday night. Fitherstone had arranged for Daisy to be looked after by a neighbour. However, instead of just letting the dog out occasionally throughout the day as instructed, the neighbour took Daisy to her home nearby for some extended company. Unfortunately, the dog wandered away. The dog is elderly, and confusion and fatigue likely played a role in its inability to find its way either back to the neighbour’s house or back home. A frantic search by both the neighbour and, upon her return, Deb, was unsuccessful. The next day, seeing the ‘MISSING DOG’ posters on telephone poles, Genevieve Genereau put her own dog’s excellent nose to the test. While on their daily walk, Genevieve said enthusiastically to Snookums, “Go find Daisy! Where’s Daisy? Where is she?” Snookums, who did not know Daisy, did understand the enthusiasm of “Go find…!” and “Where is…?” Half an hour later, after finding several half-finished fast food meals, Snookums led Genevieve off the road into the bush to Daisy, curled up in a hole, uninjured, but unable to climb back out. Daisy and Deb were successfully reunited and Daisy is doing well.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The neighbour decided to take Daisy home with her because _____",
+          "options": [
+            "Daisy tried to follow her home.",
+            "Daisy enjoyed being at her house.",
+            "she felt sorry for the dog being alone all day.",
+            "she was tired of coming to the house all day."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The report indicates that Snookums _____",
+          "options": [
+            "eats a lot of garbage.",
+            "goes for several walks a day.",
+            "is friends with Daisy.",
+            "is good at tracking by scent."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "The report suggests that Daisy _____",
+          "options": [
+            "knew her way home.",
+            "was missing overnight.",
+            "was found by her owner.",
+            "found her friend Snookums."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "The news report ends with _____",
+          "options": [
+            "a resolution.",
+            "a regret.",
+            "a call for help.",
+            "a recommendation."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The news item is about _____",
+          "options": [
+            "an unfortunate dog.",
+            "an irresponsible dog owner.",
+            "a new dog-sitting service.",
+            "a professional dog walker."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a news item about an area resident."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Ellen Move Agenda Jane",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Ellen: Let’s move on to the next item on our agenda. Jane, you suggested we start a Children’s Book Club. Could you tell us what you had in mind for that? Jane: Sure. Well, we already have our Storytime for very young children. One of us reads a story and... [Seth and Ellen nod slightly] well, you both know what goes on during Storytime. The goal is to awaken a love of books. I’m thinking that a Children’s Book Club could continue where that leaves off. Seth: So you imagine something similar to a Regular Book Club? The group decides on a book, everyone reads it, and they would discuss at the next book club meeting. Jane: Precisely. I’d even thought about having refreshments – maybe juice and cookies, or something -- but I’ve changed my mind on that point. I think that the books should be the joy, happiness, enough! Ellen: Well, we don’t allow food and drink in the library, so that would send a mixed signal. My concern is that there’s such a wide range of reading skills and preferences among children. Do you think we should have several groups, according to age? Jane: Yes, maybe one for the eight- to ten-year-olds, another for eleven- to twelve-year-olds? Seth: And then we could have a Teen Club, and split that as well: one group for the thirteen- to fourteen-year-olds, and another for the fifteen- to seventeen-year-olds. That way, everyone’s covered. Ellen: Wouldn’t having four different clubs add significantly to the work load? We can’t afford to pay overtime. Jane: Not significantly, no. Wouldn’t half an hour be long enough for a book club meeting? Seth: Yes, but who’s going to be at the desk when you’re leading the book club? We can’t exactly run it as a self-service. Jane: True enough. Well, maybe one of our student helpers would love to lead the clubs. Or maybe we could assign each club to a different student helper. Ellen: Okay, so it sounds like we’re agreed to try it, and we don’t need to go to the Board for this, so...I’ll approach our student helpers. Jane, could you prepare a flyer that we can put up on the bulletin board? And perhaps you and Seth could put together a list of book suggestions. Seth: We have more girls than boys, and we want to appeal to both. Curious George comes to mind, but that might not be at the right level… Harriet the Spy would be a good choice for the older group…",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What are the people discussing? _____",
+          "options": [
+            "a staffing problem",
+            "a new idea",
+            "a purchasing decision",
+            "a new book"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "Why does Jane only briefly describe what happens at Storytime? _____",
+          "options": [
+            "The others already know.",
+            "They haven’t decided yet.",
+            "She doesn’t know for sure.",
+            "It would take too long otherwise."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What do Ellen and Jane agree about? ? _____",
+          "options": [
+            "set a minimum reading level for the book club",
+            "no children under 10 years of age in the book club",
+            "divide the book club children into three groups",
+            "no refreshments at book club meetings"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Why does Ellen suggest several groups? _____",
+          "options": [
+            "to involve more student helpers as leaders",
+            "to accommodate all of their members",
+            "to encourage certain reading preferences",
+            "to accommodate different reading levels"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "At what age is someone eligible to join the regular book club? _____",
+          "options": [
+            "sixteen",
+            "eighteen",
+            "twenty",
+            "twenty-one"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Why does Ellen mention workload? _____",
+          "options": [
+            "She is concerned about burn-out.",
+            "She would like to hire another librarian.",
+            "She is concerned about their budget.",
+            "She would like to hire a student helper."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "Why does Seth mention the book ’Curious George’? ? _____",
+          "options": [
+            "He thinks it would look good on the flyer.",
+            "He thinks it is more suited to girls than boys.",
+            "He thinks it will appeal to both boys and girls.",
+            "He thinks it is at the right reading level."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "How does the meeting end? _____",
+          "options": [
+            "They divide the labour.",
+            "They will think about it further.",
+            "They decide not to proceed.",
+            "They will take it to the Board."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will watch a discussion among three library employees - two women and one man. The discussion is part of their weekly staff meeting which takes place in a room in the library."
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Increasing Concern Violence Society",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/listening/CE_main_best_7.mp3",
+      "transcript": "Increasing concern about violence in our society often leads to a consideration of violence on television. This is not surprising since the average Canadian adult watches 30 hours of television per week, that’s 4-5 hours per day. The statistics are even worse for children, who watch up to 8 hours a day. Television broadcasters in Canada must provide a rating for most of the programs they broadcast, including American and other foreign programs, that includes consideration of the violent content in the program. The rating system, which has been in effect since 1997, indicates the intended audience age group of the program. Some people think that simply informing people is not enough. They think that programs with gratuitous violence or, worse, violence intended to entertain, should be prohibited from broadcast. Advocates of such a change in policy refer to studies showing that viewers of such violence, especially children, may become less sensitive to the pain and suffering of others, may become more fearful of the world, and may themselves be more likely to behave in a violent way. Furthermore, refuting the catharsis argument, which claims that watching violence defuses a tendency to behave violently, such advocates point to sports events: violence increases, rather than decreases, when major sports events, which often include violence, are broadcast. On the other hand, advocates of the status quo claim that prohibiting the broadcast of programs with excessive violence amounts to censorship. They argue that as long as people are able to make an informed choice -- and the rating system enables such a choice -- such censorship is not justified. Television ratings systems consider not only violence, however. Sweden has recently adopted a new rating system for its televised broadcasts to highlight gender bias: to get an A rating, a movie must pass the Bechdel test (named after a cartoonist), which means it must (1) have at least two named female characters, (2) who talk to each other, (3) about something other than a man. Since its introduction, many people have been surprised to discover just how many programs fail the test. Although Sweden’s new rating system will certainly enable informed choice, it remains to be seen whether it will result in a decrease in gender bias in society at large, which is, presumably, its ultimate goal. Many people would argue that the rating system in Canada with respect to violence has not achieved its ultimate goal.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "The passage is mainly about _____",
+          "options": [
+            "the amount of violence in our society.",
+            "how much television Canadians watch.",
+            "Sweden’s new rating system for television.",
+            "the rationale for television rating systems."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "The speaker believes that people _____",
+          "options": [
+            "are inherently violent.",
+            "watch too much television.",
+            "are unaffected by television.",
+            "enjoy sports more than television."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Canadian television broadcasters must indicate _____",
+          "options": [
+            "how much violence the program contains.",
+            "what age group the program would suit.",
+            "which gender any violence is directed at.",
+            "whether the program has been censored."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Advocates for change are mostly concerned with _____",
+          "options": [
+            "the effects on impressionable viewers.",
+            "discrepancies in the rating system.",
+            "American television programming.",
+            "the number of daily TV viewing hours."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Many televised programs in Sweden are _____",
+          "options": [
+            "based on popular cartoon series.",
+            "censored the same way as in Canada.",
+            "free of pointless violence.",
+            "generally unflattering to women."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "Many Canadians believe that the television rating system ? _____",
+          "options": [
+            "is ineffectual in reducing violence in Canada.",
+            "has been in place longer than necessary.",
+            "should be modelled after the American system.",
+            "seems to target gender bias more than violence."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a presentation about television rating systems."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Dear Alex,\n\nYou weren’t at yesterday’s game! In all our years playing together, I haven’t seen you miss a single match! I hope all is well. A few other players were home with the flu yesterday. Hopefully you didn’t catch it too!\n\nAnyways, I was wondering if you could answer a few questions for me about the entrepreneurship training program your organization offers. I heard you talking about it and it sounds like it might be just what I need. I checked out the program’s website, but I still have some questions before applying.\n\nI’ll be retiring soon, and I want to start my own business. My dad used to have a floral business when I was growing up, and I’ve always wanted to open my own flower shop, too. However, I currently lack an understanding of how to handle budgeting. Also, does the training offer any advice on which kinds of businesses are profitable and how to create a financially sound business plan? I don’t want to waste my money, so I’d like to know if my business has a chance of being successful before going ahead with it. Also, does the training include advice on how to get financial assistance? I have some savings, but not enough to cover everything I would need. I’d like to know what my options are.\n\nAccording to the website, the next training session, Mondays from 1:00 p.m. to 5:00 p.m., starts soon. However, as you know, I’m a teacher, so I’ll still be working full-time then. The end of the year is busy with exams, report card preparation, and parent-teacher meetings, so I have even less free time than usual. By any chance, is the program ever offered in the evenings or on weekends, or, even better, online?\n\nMy last question is about the cost. The website says fees for the training can be waived for those who qualify, but it didn’t mention any further details. How would I find out if I qualify to attend for free? Are there any documents I need to send in with my application?\n\nThanks for any help you can give, and I hope to see you in good health next week! We play the Titans, so the coach says we’ll be needing our hardest hitter!\n\nHope to see you soon,\n\nHalma Sean",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Why did Halma write this letter?",
+          "options": [
+            "to apply for a new training program",
+            "to request advice about retirement",
+            "to invite Alex to join a sports team",
+            "to get information about a program"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "What does Halma say is her weak area?",
+          "options": [
+            "training staff",
+            "managing money",
+            "saving for retirement",
+            "studying for exams"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "In her retirement, Halma hopes to",
+          "options": [
+            "begin a new type of career.",
+            "take over her dad’s business.",
+            "have more time for sports.",
+            "study at the local university."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Halma probably",
+          "options": [
+            "visits her dad’s flower shop often.",
+            "joined a new sports team recently.",
+            "prefers taking courses in person.",
+            "works primarily during the day."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "What is true about the training discussed?",
+          "options": [
+            "It is designed for retired individuals.",
+            "Some members of the team missed it.",
+            "Some people can attend without paying.",
+            "The program is only offered once a year."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "check the program website",
+            "send Alex her documents",
+            "wait for Alex’s response",
+            "register for the program"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "others missed the game too",
+            "the game had been cancelled",
+            "we ended up losing the game",
+            "some players went home early"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "my company offers",
+            "you signed up for",
+            "I previously attended",
+            "we have next week"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "unique start-up ideas",
+            "retirement planning options",
+            "business finance topics",
+            "profitable saving strategies"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "full-time",
+            "internet",
+            "in-class",
+            "morning"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "paying in advance",
+            "providing documentation",
+            "being charged",
+            "having the qualifications"
+          ],
+          "correct_index": 2
+        }
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. [[BLANK:7]] . Anyways, I am glad you contacted me about the training 8. [[BLANK:8]] . I think it will be very useful for you. To answer your first question, the training does cover 9. [[BLANK:9]] . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. [[BLANK:10]] format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. [[BLANK:11]] , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. _____ . Anyways, I am glad you contacted me about the training 8. _____ . I think it will be very useful for you. To answer your first question, the training does cover 9. _____ . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. _____ format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. _____ , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex"
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "To: slapshotyouthhockeycamp@jaw.ca\nFrom: David.Steeles@email.nw\n\nGood afternoon,\n\nMy twins are signed up for 3 weeks of hockey camp and just completed their first week. The new [[BLANK:1]] was a big incentive for us to choose your camp again. We were relieved that their age group is now [[BLANK:2]], as last year scheduling was difficult. The expense was difficult, however, the savings for registering [[BLANK:3]] more than made up for this. But, we do have a problem now. I wanted my girls to sign up for [[BLANK:4]], for the whole time, since it is run by a former professional. However, they?ve now decided they?d like to try a different skill. Also, your brochure had mentioned that all staff [[BLANK:5]]. Unfortunately, this was not the case with their coach. Given these two factors, I am hoping my daughters can switch their skill choice for the second and third weeks. Thanks in advance.\n\nSincerely,\n\nDavid Steeles",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/10/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "living here",
+            "making coffee",
+            "finding coffee",
+            "learning things"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "the brew",
+            "the water measurement",
+            "the grind size",
+            "the chamber pressure"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "not packing the grounds",
+            "using ground coffee",
+            "not using a filter-funnel",
+            "brewing coffee at the right temperature"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "the exact pressure the exact timings and pressure the exact timings the exact timings and heat",
+          "options": [
+            "helpful.",
+            "irrational.",
+            "irritated.",
+            "confused."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "What should Jane write in her reply?",
+          "options": [
+            "Her disappointment in her son",
+            "An appreciation note for her son",
+            "A new recipe to make coffee",
+            "Her plans to visit her son"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The coffee raises in the",
+          "options": [
+            "funnel.",
+            "boiler chamber.",
+            "collector chamber.",
+            "top chamber."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q7",
+          "prompt": "What is for sale at the camps?",
+          "options": [
+            "food and drinks",
+            "hockey equipment and jerseys",
+            "private locker rentals",
+            "advance first aid kits"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q8",
+          "prompt": "What does David Steeles most likely believe?",
+          "options": [
+            "The camp fees are far too expensive even with a discount.",
+            "A coach's career background is a worthwhile consideration.",
+            "All coaches should focus on teaching the exact same skill.",
+            "The arena renovation made the camp harder to reach."
+          ],
+          "correct_index": 1
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "To: Jane Lynn From: Roger Lynn Subject: Questions about preparing coffee Hey Mom, How are you? I really miss you and dad. Life here is different and to keep up I have to be good at everything. Honestly, I really had no idea that [1 _____] would be such a hard task for me until I had to do it on my own. Thank you for the amazing coffee making method that you sent me last weekend. It was really helpful and I did try making it yesterday. You would be surprised that I did manage to get the [2 _____] perfect as you do despite using an electric grinder. I was following each of the instructions but I only realized it later that I had skipped the part of [3 _____] as done in espresso. However, the rim was clean and I managed to make coffee _____ . But mom, you forgot that I don’t have a stove here. I had to seek the help of the internet to know"
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. Riding Mountain National Park in southern Manitoba has a government designation recognizing the 1000 square miles of parkland that is home to three different ecosystems: grasslands, boreal forests, and deciduous forests. Clear Lake, the largest lake in the park, is a common boating site. The townsite of Wasagaming, the only town located in the park, is a popular summer tourist destination with quaint shops, a log cabin museum, a theatre, and a Parks Canada interpretation centre. Further enticing nature lovers to the region are a number of private cottages near the town and in the surrounding areas.\n\nB. Riding Mountain was originally the site of a trading post established by the Hudson’s Bay Company in 1741. It was there that some of the first Canadian explorers residing in the area began trading with the First Nations people. Henry Houle Hind, a surveyor for the Canadian government, documented the area’s rich natural resources. Soon afterwards, the preservation of the forest became a key priority, and the logging work that had been going on was halted. Subsequently, Riding Mountain officially became a national park on May 30, 1933. The infrastructure and roads were completed in 1934 by labourers employed through Canada’s depression relief programs.\n\nC. A prominent individual associated with early conservation efforts in Riding Mountain was Archibald Belaney. He was better known as Grey Owl, the First Nations name and identity he adopted. He lived in a secluded cabin with two beavers, Jelly Roll and Rawhide. Grey Owl worked to ensure the protection of the existing beaver colonies in the parkland. Despite his efforts, circumstances for the beavers became precarious due to the drought-like conditions in the park. After 6 months of working towards saving the decimated beaver population, he was forced to find more suitable living conditions in Saskatchewan. To this day, Grey Owl’s cabin is maintained as a tourist attraction.\n\nD. Currently, Riding Mountain continues to draw from its long history. The interpretation centre strives to connect nature enthusiasts with the landscape by providing information about the area’s diverse ecosystems, in addition to the ongoing work by environmentalists to preserve them. Although many tourists flock to the park for its numerous outdoor activities, like boating, golf, tennis, and camping, many are unaware of the efforts being made by local Indigenous groups, scientists, and government workers to ensure the long-term sustainability of the park for future generations.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "The park is home to a variety of vegetation due to its distinct environments.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "The educational facility in Riding Mountain highlights official conservation work.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "A historic home associated with Riding Mountain’s past brings in visitors.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "The park and neighbouring areas have cabins for overnight stays.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Some of Riding Mountain’s development occurred as part of a financial recovery initiative.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Historically, Riding Mountain has experienced severe weather conditions.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Commerce between",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Investor Education\n\nCanadian high school curriculum should instill more life skills in students. A number of high schools teach practical skills such as carpentry and work-related skills such as keyboarding. Some already include personal money management courses, but why not add financial investing? Teenagers who can tell a hammer from a screwdriver should also be able to tell a Guaranteed Income Certificate from a Canada Savings Bond.\n\nThe rationale is that today’s young adults need strong financial skills to help them understand the concept of saving and building return on their savings. Too many parents of this generation have, unfortunately, been remiss in preparing for their retirement which means there will be little for their children to inherit. To improve their prospects, high school teenagers need to learn financial investing.\n\nI suggested this to a school superintendent, and he said it would smack of capitalist elitism: “Our job is to graduate socially-responsible, law-abiding citizens, not to help society’s top one percent increase their surplus wealth.”\n\nBut shouldn’t every socially responsible citizen invest in order to stave off dependence on welfare programs in old age? What’s elitist about saving money?\n\nMy wife and I took up the subject with our kid’s Finance teacher. Why not, my wife suggested, teach kids how to invest in an asset that grows rather than diminishes in value?\n\nThe teacher said that the curriculum, created before the era of do-it-yourself online investing, still treated investing as a specialized profession for the few rather than a personal life skill for all. “It would never fly with the parents’ committee, but I’d love to assign an investment simulation. I’d have students set up a practice account at an online brokerage, research and buy a handful of stocks or funds, and see who earns the most.”\n\n“Wouldn’t that be playing into a capitalist agenda?” I asked, playing devil’s advocate.\n\n“No, I think we’d be protecting them from capitalism--well, from greedy financial advisors anyway. You could present your idea to the Department of Education, you know. They are the curriculum experts.”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "The main issue discussed is whether or not",
+          "options": [
+            "children should be protected from capitalism.",
+            "investment is an appropriate course of study.",
+            "parents will allow their kids to invest.",
+            "schools encourage an elitist curriculum."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "With which prediction would the author agree?",
+          "options": [
+            "Do-it-yourself investors will need advisors.",
+            "Elderly people will outlive their savings.",
+            "Parents will have more investment income.",
+            "Parents will have more investment income. Workers will have better pension plans."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "The parents’ committee would likely agree with the",
+          "options": [
+            "author.",
+            "author’s wife.",
+            "superintendent.",
+            "Finance teacher."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "The superintendent would agree that",
+          "options": [
+            "capitalism is important for success.",
+            "investment concerns only the wealthy.",
+            "schools should cater to the elite.",
+            "up-to-date curriculum is essential."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "retirement investments should be diversified.",
+            "elitism should be taught in high schools.",
+            "governments should redistribute wealth.",
+            "public accountability should be valued."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "allow external experts to teach courses",
+            "listen to parents or ignore their suggestions",
+            "mediate conflicts or remain neutral",
+            "take educational risks or the safe route"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "afraid of change",
+            "worried about self-image",
+            "forgetful of duties",
+            "forgetful of duties unsure of their finances"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "surveyed a large population",
+            "done insufficient research",
+            "talked with investment experts",
+            "stated incorrect facts"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "capitalizing on",
+            "disinterest in",
+            "influence on",
+            "control of"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "Capitalist elitism",
+            "investment knowledge",
+            "social responsibility",
+            "welfare dependence"
+          ],
+          "correct_index": 1
+        }
+      ],
+      "inline_cloze_text": "This is yet another tired debate about whether schools should 6. [[BLANK:6]] . Too many people seem 7. [[BLANK:7]] and reluctant to step on the toes of stakeholders, be they parents, teachers or administrators. Maybe that’s why for a decade the Young Success organization has been pairing up high school teachers with volunteer mentors from the financial community. The mentors guide students through a competitive classroom-based simulation of buying and selling equities on the Toronto Stock Exchange. Clearly the author has 8. [[BLANK:8]] . Young Success programs are popular with high school business departments and students, but some stakeholders resent the private sector’s 9. [[BLANK:9]] public education. Take for example the superintendent whose radical view attributes 10. [[BLANK:10]] only to the already wealthy. This simply isn’t true.",
+      "secondary_passage": "This is yet another tired debate about whether schools should 6. _____ . Too many people seem 7. _____ and reluctant to step on the toes of stakeholders, be they parents, teachers or administrators. Maybe that’s why for a decade the Young Success organization has been pairing up high school teachers with volunteer mentors from the financial community. The mentors guide students through a competitive classroom-based simulation of buying and selling equities on the Toronto Stock Exchange. Clearly the author has 8. _____ . Young Success programs are popular with high school business departments and students, but some stakeholders resent the private sector’s 9. _____ public education. Take for example the superintendent whose radical view attributes 10. _____ only to the already wealthy. This simply isn’t true."
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Your co-worker is looking for a good book to read. He has asked you to recommend a book to him because you are known as someone who likes to read.\n\nWrite an email to your co-worker. Your email should do the following things:",
+      "email_bullets": [
+        "Briefly describe the book you are recommending",
+        "Explain why you recommend this book",
+        "Invite your co-worker to ask questions about the book"
+      ],
+      "email_tone": "informal",
+      "email_recipient": "Co-Worker",
+      "sample_answer": "Hi Trevor,\n\nSince you mentioned yesterday that you are hunting for an engaging new read, I immediately thought of *The Martian* by Andy Weir—one of the hardest books to put down that I have read in years!\n\nIt is a fast-paced survival novel about an astronaut named Mark Watney who is accidentally left behind on Mars after a fierce dust storm forces his crew to evacuate, believing he did not survive. Stranded completely alone on a barren planet with limited supplies, Watney has to rely on botany, duct-tape engineering, and sheer stubbornness to grow food and establish contact with NASA millions of kilometres away.\n\nI am recommending it because, even if you do not normally read science fiction, it never feels dry or overly technical. Watney tells much of the story through witty, self-deprecating log entries that had me laughing out loud on the train, while every unexpected mechanical setback keeps the suspense sky-high. It is refreshingly optimistic and absorbing after a busy workday.\n\nFeel free to swing by my desk at lunch if you have any questions about the style or pacing—I am also happy to lend you my paperback copy!\n\nCheers,\nLiam"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "New Apartments Survey Your local government is planning to build new apartment buildings near the city centre and is considering two options. One option is several apartment buildings with four floors each. The other option is one apartment building with 25 floors. The government office is conducting a survey among residents to learn their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer several apartment buildings with four floors each.\nOption B: I prefer one apartment building with 25 floors.",
+      "option_a": "I prefer several apartment buildings with four floors each.",
+      "option_b": "I prefer one apartment building with 25 floors.",
+      "sample_answer": "In response to the city’s residential planning survey, I strongly prefer Option A, constructing several four-storey apartment buildings, rather than building a single twenty-five-storey tower near the city centre.\n\nFirst, low-rise four-floor buildings preserve a welcoming, human-scale streetscape that blends naturally into established downtown neighbourhoods. Taller twenty-five-floor towers cast long afternoon shadows over surrounding streets, block skyline views, and often create chilly wind tunnels at sidewalk level, whereas smaller buildings allow abundant natural sunlight to reach pedestrians, trees, and ground-floor cafés.\n\nSecond, living in smaller four-storey complexes fosters far stronger neighbourly connection and day-to-day convenience. When only a few dozen households share an entrance and courtyard, residents quickly recognize one another by name, look out for deliveries, and build genuine community trust. Practically speaking, residents on the third or fourth floor can easily take the stairs during power outages or busy mornings instead of waiting ten minutes for overcrowded high-rise elevators.\n\nAdmittedly, concentrating units into one twenty-five-storey high-rise leaves a smaller building footprint on a single lot. Nevertheless, spreading homes across attractive four-floor buildings creates a warmer, more livable urban community, making Option A far preferable."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your cousin has started working in an office. The job’s long hours in front of a computer give him a headache and make him feel tired. Advise your cousin on how he can avoid headaches and drowsiness when working long hours at a computer.",
+      "sample_answer": "Hey Ryan, I heard from your mom that those long eight-hour stretches staring at spreadsheets in your new office job have been giving you bad headaches and afternoon drowsiness! That actually happened to me during my first desk job too, and a few simple daily habits cleared it right up. First, practice what optometrists call the 20-20-20 rule: every twenty minutes, look away from your monitor at something at least twenty feet across the room—or out a window—for twenty full seconds so your eye muscles can actually relax. Also raise your screen to eye level and turn on the warm night-light filter slightly to cut harsh fluorescent glare. Second, to beat that heavy mid-afternoon drowsiness, don’t stay glued to your chair for four hours straight; stand up once an hour to stretch your shoulders, and spend fifteen minutes of your lunch break taking a brisk walk outside in the fresh air, which wakes your brain up way better than scrolling on your phone at your desk. Finally, keep a refillable water bottle beside your keyboard—mild dehydration is a huge hidden trigger for office headaches, whereas chugging extra sugary coffee just leads to a 3:00 p.m. crash!"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you met someone for the first time. Maybe you could talk about meeting your spouse, a friend, or a co-worker. Who did you meet, how did you meet him or her, and what did you think about him or her when you first met?",
+      "sample_answer": "I still vividly remember the first time I met my close friend and coworker, Mateo, on my very first morning at an engineering firm in Calgary three years ago. I had arrived ten minutes early for new-hire orientation feeling pretty stiff and nervous in a brand-new blazer, and when I walked over to the refreshment table, Mateo and I both reached for the very last blueberry muffin at the exact same second. Instead of making it awkward, he grinned, grabbed a plastic knife, and dramatically split the muffin cleanly down the middle so we could each have half. My immediate impression was that he was unusually warm, quick-witted, and completely down-to-earth. We ended up sitting together all morning, and he’s been my closest friend at work ever since."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This lively illustration shows a crowded outdoor carnival midway lined with four red-and-yellow striped game booths. Starting from the far left booth, a boy shoots a basketball toward a hoop, while next door a man aims a toy rifle at red targets beside a bearded father standing with his daughter clutching a pink unicorn prize. At the third booth, a mother and young boy use little fishing rods over a pool of yellow rubber ducks in front of giant plush prizes, and at the rightmost booth one child climbs a rope ladder while another boy tumbles onto a thick blue safety mat. Along the walkway in front, a boy riding on his dad’s shoulders is accidentally dripping pink ice cream onto his father’s bald head, a man walks by holding two ears of corn, a couple shares skewered snacks, and joyful kids carry cotton candy and a huge stuffed dog."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Based on everything happening along this carnival walkway, a few funny and exciting moments are right around the corner. Down in the bottom-left corner, that poor father carrying his son on his shoulders already looks miserable as melted pink ice cream drips down his forehead, so he is definitely about to lift his son down onto the pavement and hunt for napkins to wipe off his head! Over at the rope-climbing game on the far right, the boy slipping off the ladder will bounce safely onto the soft blue padded mat without getting hurt, while the climber beside him looks poised to reach the top rung and win one of those stuffed cat toys. Meanwhile, at the duck-pond booth, the little boy holding the rod with the attendant’s help will hook a yellow rubber duck and pick out a plush prize."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You and a co-worker have decided to take guitar lessons in the evenings after work, so you are searching for a suitable music school. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part. Jim’s Guitar School $40 an hour New instructor each lesson Lessons available on Wednesdays only 1-hour drive from your workplace Beautiful Music $25 an hour Lessons available every day of the week Walking distance from your workplace",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Jim’s Guitar School $40 an hour New instructor each lesson Lessons available on Wednesdays only",
+          "badge": "Option A",
+          "price": "$40",
+          "specs": [
+            "1-hour drive from your workplace"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Beautiful Music $25 an hour Lessons available every day of t",
+          "badge": "Option B",
+          "price": "$25",
+          "specs": [
+            "Beautiful Music $25 an hour Lessons available every day of the week Walking distance from your workplace"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Comparing and Persuading North End Guitar Workshop Grey AT-1",
+        "badge": "Alternative Choice",
+        "price": "$20",
+        "specs": [
+          "Comparing and Persuading North End Guitar Workshop Grey AT-100 $20 an hour Instructors are self-taught Lessons available Monday – Friday 10-minute drive from your workplace"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You and a co-worker have decided to take guitar lessons in the evenings after work, so you are searching for a suitable music school. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your co-worker is suggesting another music school. Persuade your co-worker that the music school you chose is more suitable by comparing the two.",
+      "sample_answer": "When you compare the two guitar schools side by side, choosing Beautiful Music at $25 an hour is honestly a way smarter investment for us than going to the North End Guitar Workshop! Sure, North End is $20 an hour, saving five bucks per lesson isn’t worth the trade-offs. First off, North End’s instructors are completely self-taught, meaning we risk picking up sloppy hand posture and bad technique right from day one, whereas Beautiful Music gives us proper professional instruction. Second, look at the location and convenience after a long workday: Beautiful Music is literally within walking distance of our office, so we can stroll right over at five o’clock without sitting in evening rush-hour traffic or hunting for parking like we’d have to on a ten-minute drive to North End. Plus, Beautiful Music offers lessons seven days a week instead of just Monday to Friday, giving us total scheduling flexibility!"
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your birthday is week and you are hosting a dinner. You have invited your friend, who is excited to come to your birthday party. However, your aunt insists that the party should be for family only, to make it more private and comfortable.\nChoose ONE:EITHER\nTalk to your aunt. Explain why your friend is still invited to the party.\nOR\nTalk to your friend. Explain why he is no longer invited to the party.",
+      "sample_answer": "Hi Aunt Linda, thanks for calling—I know your heart is in the right place and that you’re suggesting a family-only dinner because you want everyone to relax and catch up comfortably. That said, since I’m the one hosting my birthday dinner this week, my friend David is definitely still invited and coming along. I invited him two weeks ago, and he’s already rearranged his evening schedule and bought a gift; calling him up days before the party to uninvite him just because he isn’t blood family would be really hurtful and unfair. Honestly, David is one of the warmest, most polite people I know—he gets along wonderfully with older relatives, so I promise the dinner will still feel completely relaxed and intimate. Plus, how about we also plan a quiet family-only Sunday brunch at your place later this month so we get both?"
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Question: Do you think that everyone should pay taxes towards improving a city’s public transportation system? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe that every taxpayer in a city—whether they ride the bus daily or drive their own car—should contribute taxes toward improving public transportation. A reliable, modern transit network of subways, light rail, and frequent buses is fundamental civic infrastructure, much like public hospitals, streetlights, or schools, which citizens fund collectively even if they do not personally use them every single week. In fact, dedicated drivers actually gain some of the most immediate everyday benefits from strong transit investments: every full commuter train or express bus takes dozens of private vehicles off arterial roads during rush hour, directly cutting traffic jams, shortening car commutes, reducing pothole wear on highways, and lowering urban air pollution. Beyond traffic relief, accessible public transit fuels the entire local economy by enabling retail workers, students, seniors, and hospital staff to travel affordably across town to jobs and shops. If transit upgrades were funded solely through rider fares, ticket prices would skyrocket so high that working residents would be priced out or forced back into cars, worsening gridlock for everyone. Sharing the cost fairly across the tax base creates a cleaner, faster, and more prosperous city for all residents."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at a park and you see an interesting sight. Call your friend Liz and describe what you see. Ask her if she would like to meet you at the park.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Liz, are you free right now? I’m taking a walk through Elmwood Park and I’m watching the funniest, most chaotic scene unfold right beside a park bench on the hill! There’s a balloon vendor dressed in a crisp white short-sleeved shirt, a little red bow tie, and a dark cap who just handed a bright red balloon to an excited little boy in a yellow t-shirt. The catch is that the vendor stepped away from his wooden two-wheeled cart—which has a blue helium tank strapped to the back—and the huge cluster of a dozen giant red, blue, green, orange, yellow, and purple helium balloons tied to the top has literally lifted the entire wooden cart right up off the grass into mid-air! Do you want to come meet me at the park and see how he gets it back down?"
+    }
+  ],
+  "mock_number": 28
+}

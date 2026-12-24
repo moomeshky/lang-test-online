@@ -1,0 +1,1260 @@
+{
+  "slug": "mock-24",
+  "title": "CELPIP Mock Test 24",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Living Apartment Cold Bought",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Hello, how can I help you? MAN: Well, I’m living in an apartment, and I’m always cold. I bought an extra heater, but it’s not helping. Someone suggested that the problem is the windows. WOMAN: That could be. When you look closely at the windows, do you see double layers of glass, with some space between the layers, or is there just one sheet of glass? MAN: Just one. And I have noticed that I’m especially cold when I stand in front of them. Even when the curtains are closed. I’ve even seen frost on them! WOMAN: So they’re not double-paned. And probably old. Have you asked your landlord to replace them? MAN: That would be a waste of time.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_2.mp3",
+          "transcript": "WOMAN: Well, there are a few things I can suggest. First, you can caulk the edges. MAN: I’m sorry? WOMAN: Caulk is . . . like toothpaste, but thicker. It comes in a cardboard tube, and you use a special tool to squeeze it out... MAN: Ah, I know what you mean. The tool works like a gun. You use it to squeeze the white stuff along the top, sides, and bottom of the window. It fills the crack between the wooden trim and the wall. WOMAN: Exactly. Another solution is to put plastic over your windows. We have kits that include the plastic as well as tape that’s sticky on both sides. MAN: Surely a thin sheet of plastic won’t do much good . . . WOMAN: You’d be surprised. It’s not the plastic so much as the four inches of air you’ll trap between the glass and the plastic. It’s the air that acts as an insulator.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_3.mp3",
+          "transcript": "MAN: I’ll take the caulk, but not the kit. If I cover my windows with plastic, I won’t be able to open them. WOMAN: That’s true. Another solution is to get some really good curtains. Specifically, thermal curtains. MAN: What are thermal curtains? WOMAN: They’re special curtains made with a layer of foam. The layer of foam acts as an insulator, keeping the warmth in and the cold out. MAN: And you sell those curtains here? WOMAN: We do have a few, but to be honest, you’d be better off going to the drapery store downtown. They have a good variety of fabrics, designs, and colours. I can give you the address. MAN: I’d appreciate that. Thanks!",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Hello, how can I help you? MAN: Well, I’m living in an apartment, and I’m always cold. I bought an extra heater, but it’s not helping. Someone suggested that the problem is the windows. WOMAN: That could be. When you look closely at the windows, do you see double layers of glass, with some space between the layers, or is there just one sheet of glass? MAN: Just one. And I have noticed that I’m especially cold when I stand in front of them. Even when the curtains are closed. I’ve even seen frost on them! WOMAN: So they’re not double-paned. And probably old. Have you asked your landlord to replace them? MAN: That would be a waste of time.\n\n[Section 2]\nWOMAN: Well, there are a few things I can suggest. First, you can caulk the edges. MAN: I’m sorry? WOMAN: Caulk is . . . like toothpaste, but thicker. It comes in a cardboard tube, and you use a special tool to squeeze it out... MAN: Ah, I know what you mean. The tool works like a gun. You use it to squeeze the white stuff along the top, sides, and bottom of the window. It fills the crack between the wooden trim and the wall. WOMAN: Exactly. Another solution is to put plastic over your windows. We have kits that include the plastic as well as tape that’s sticky on both sides. MAN: Surely a thin sheet of plastic won’t do much good . . . WOMAN: You’d be surprised. It’s not the plastic so much as the four inches of air you’ll trap between the glass and the plastic. It’s the air that acts as an insulator.\n\n[Section 3]\nMAN: I’ll take the caulk, but not the kit. If I cover my windows with plastic, I won’t be able to open them. WOMAN: That’s true. Another solution is to get some really good curtains. Specifically, thermal curtains. MAN: What are thermal curtains? WOMAN: They’re special curtains made with a layer of foam. The layer of foam acts as an insulator, keeping the warmth in and the cold out. MAN: And you sell those curtains here? WOMAN: We do have a few, but to be honest, you’d be better off going to the drapery store downtown. They have a good variety of fabrics, designs, and colours. I can give you the address. MAN: I’d appreciate that. Thanks!",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "His home isn’t warm enough.",
+            "He wants to buy new curtains.",
+            "His space heater isn’t working.",
+            "He wants to buy new windows."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why did the man come to talk with the woman?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "whether they have two sheets of glass",
+            "whether they have curtains on them",
+            "whether they get frost on them",
+            "whether they are new or old"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What does the woman ask about the man’s windows?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "He does not mind cold weather.",
+            "He will not replace the windows.",
+            "He does not use his time wisely.",
+            "He will not get his heater back."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What is most likely true of the landlord?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/images/CE_option_1.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/images/CE_option_2.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/images/CE_option_3.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What does the woman tell the man to do?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "He’s enthusiastic.",
+            "He’s confused.",
+            "He’s doubtful.",
+            "He’s curious."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What does the man think of the plastic kits?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "He wants to open his windows.",
+            "He thinks the plastic will just tear.",
+            "He thinks his curtains are enough.",
+            "He wants to try the crack filler first."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Why doesn’t the man buy the plastic kit?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "The colours are dull.",
+            "The fabric lacks foam.",
+            "The price is too high.",
+            "The selection is limited."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "What does the woman think about the curtains she has for sale?",
+          "segment_index": 2,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "buy warmer winter clothes",
+            "make some new curtains",
+            "buy new curtains downtown",
+            "visit another home supplies store"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What will the man likely do next?",
+          "segment_index": 2,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman. The woman works at a home supplies store. The man is a store customer."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Help Blender Like Start",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Hello. Can I help you find something? MAN: Hi. Yeah, I need to buy a blender. I’d like to start making my own smoothies at home. I’ve tried using my food processor, but the result is just too lumpy. What do you recommend? WOMAN: Well, we have lots of blenders to choose from. You’ll need to think about capacity, power, durability, and cost. Will you be making a smoothie just for yourself, or for several people? MAN: It’s just for one, but I don’t want something that’s too small. I’d like to make a big smoothie. You know, something that’ll replace my breakfast and fill me up until lunchtime. WOMAN: Okay. Now, what about ice? Do you plan to put ice into your smoothie? Some of these blenders are not really that good at crushing ice. MAN: Yeah, I definitely want to be able to add ice to my drink. Maybe some fruit and berries, too, for flavour. Plus protein powder, which is why my wife and kids won’t touch it. WOMAN: Some almonds are great in smoothies, too. Well, I think that narrows it down to these two blenders, the Smoothie Master and the Samurai. They’re very similar, but the Samurai is a little more powerful. MAN: That name’s pretty cool. And with a name like that, of course it’s more powerful. What else can you tell me about it? WOMAN: Well, it’s very easy to clean. It comes with a great little recipe book, and the website has lots of tips and useful information. Actually, this is the one I have, and I love it. MAN: Okay, you’ve convinced me. I’ll take it. How long is the warranty? WOMAN: It’s got a 2-year replacement warranty. That means if you have any problems with it, just bring it back in with the receipt, and we’ll replace it. After your warranty expires, you can get replacement parts here in our store, such as new blades. MAN: That’s great. Thanks very much for your help. I can’t wait to get home and try it out!"
+        }
+      ],
+      "transcript": "WOMAN: Hello. Can I help you find something? MAN: Hi. Yeah, I need to buy a blender. I’d like to start making my own smoothies at home. I’ve tried using my food processor, but the result is just too lumpy. What do you recommend? WOMAN: Well, we have lots of blenders to choose from. You’ll need to think about capacity, power, durability, and cost. Will you be making a smoothie just for yourself, or for several people? MAN: It’s just for one, but I don’t want something that’s too small. I’d like to make a big smoothie. You know, something that’ll replace my breakfast and fill me up until lunchtime. WOMAN: Okay. Now, what about ice? Do you plan to put ice into your smoothie? Some of these blenders are not really that good at crushing ice. MAN: Yeah, I definitely want to be able to add ice to my drink. Maybe some fruit and berries, too, for flavour. Plus protein powder, which is why my wife and kids won’t touch it. WOMAN: Some almonds are great in smoothies, too. Well, I think that narrows it down to these two blenders, the Smoothie Master and the Samurai. They’re very similar, but the Samurai is a little more powerful. MAN: That name’s pretty cool. And with a name like that, of course it’s more powerful. What else can you tell me about it? WOMAN: Well, it’s very easy to clean. It comes with a great little recipe book, and the website has lots of tips and useful information. Actually, this is the one I have, and I love it. MAN: Okay, you’ve convinced me. I’ll take it. How long is the warranty? WOMAN: It’s got a 2-year replacement warranty. That means if you have any problems with it, just bring it back in with the receipt, and we’ll replace it. After your warranty expires, you can get replacement parts here in our store, such as new blades. MAN: That’s great. Thanks very much for your help. I can’t wait to get home and try it out!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "extended warranties",
+            "food products",
+            "recipe books",
+            "small appliances"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What kind of items does the woman sell?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "he and his wife",
+            "just his kids",
+            "just himself",
+            "the whole family"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Who does the man plan to make smoothies for?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "almonds",
+            "chopped bananas",
+            "protein powder",
+            "berries"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "What does the woman like to add to her smoothies?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "the lower cost",
+            "the better durability",
+            "the extra features",
+            "the greater capacity"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why does the man finally choose one blender over the other?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "excited to try his new blender",
+            "happy to have a blender again",
+            "worried his blender will break down",
+            "uncertain of how to use his blender"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "How does the man feel about making smoothies at home?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a conversation that takes place at a department store."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Like Help Arrived Wondering",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Hello. We’d like some help, please. We just arrived and we’re wondering what to see here. MAN: You’ve come to the right place. Halifax offers lots of exciting things to keep you busy. How long are you visiting for? WOMAN: Well, our cruise ship just arrived this morning, and it leaves early tomorrow for Charlottetown. So just today. MAN: OK then. You’ll want the main tourist highlights and recommendations for some good local food. One of Halifax’s most popular attractions is the Public Gardens. They are especially beautiful right now with the rhododendrons and azaleas. Take a look at this map. It’s just a short walk up Spring Garden Road, and on the way you’ll find charming boutiques and superb local crafts. WOMAN: We have lots of lovely gardens in Florida. Is there something historic we should see? MAN: Oh yes, there’s Citadel Hill right in the center of downtown. It has displays showing how the original settlers lived in the 1700s. At noon every day the soldiers set off a real canon, and you’ll see the changing of the guard, traditional uniforms, and even hear bagpipes. WOMAN: That sounds like fun. We certainly don’t have live bagpipes back home! And what about along the waterfront? There must be something historic to explore there. Is that famous ship around? What’s it called? The Bluenose? Can we tour through that? MAN: Unfortunately the Bluenose is being repaired just now, but there are other ships you can sail on around the harbour. Would you like tickets for the dinner and dance combo this evening on one of those sailing ships? WOMAN: Well, we’ve actually had enough of being on the water with this cruise! I just wanted to see the real Bluenose since it’s so famous. It would be nice to eat on dry land for a change, so where would you suggest we get a typical Nova Scotian dinner? MAN: Just next door is our best seafood restaurant with a traditional Nova Scotian menu. Be sure to try something with lobster, especially the fish chowder. If you’re feeling adventurous, try the baked Digby scallops with fiddleheads, and blueberry grunt for dessert. WOMAN: We’ll try there, although I’m not sure about being adventurous since we’re back on the ship tomorrow! Thanks for all your help."
+        }
+      ],
+      "transcript": "WOMAN: Hello. We’d like some help, please. We just arrived and we’re wondering what to see here. MAN: You’ve come to the right place. Halifax offers lots of exciting things to keep you busy. How long are you visiting for? WOMAN: Well, our cruise ship just arrived this morning, and it leaves early tomorrow for Charlottetown. So just today. MAN: OK then. You’ll want the main tourist highlights and recommendations for some good local food. One of Halifax’s most popular attractions is the Public Gardens. They are especially beautiful right now with the rhododendrons and azaleas. Take a look at this map. It’s just a short walk up Spring Garden Road, and on the way you’ll find charming boutiques and superb local crafts. WOMAN: We have lots of lovely gardens in Florida. Is there something historic we should see? MAN: Oh yes, there’s Citadel Hill right in the center of downtown. It has displays showing how the original settlers lived in the 1700s. At noon every day the soldiers set off a real canon, and you’ll see the changing of the guard, traditional uniforms, and even hear bagpipes. WOMAN: That sounds like fun. We certainly don’t have live bagpipes back home! And what about along the waterfront? There must be something historic to explore there. Is that famous ship around? What’s it called? The Bluenose? Can we tour through that? MAN: Unfortunately the Bluenose is being repaired just now, but there are other ships you can sail on around the harbour. Would you like tickets for the dinner and dance combo this evening on one of those sailing ships? WOMAN: Well, we’ve actually had enough of being on the water with this cruise! I just wanted to see the real Bluenose since it’s so famous. It would be nice to eat on dry land for a change, so where would you suggest we get a typical Nova Scotian dinner? MAN: Just next door is our best seafood restaurant with a traditional Nova Scotian menu. Be sure to try something with lobster, especially the fish chowder. If you’re feeling adventurous, try the baked Digby scallops with fiddleheads, and blueberry grunt for dessert. WOMAN: We’ll try there, although I’m not sure about being adventurous since we’re back on the ship tomorrow! Thanks for all your help.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "a map of the city",
+            "directions to craft shops",
+            "restaurant suggestions",
+            "advice on what to do"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "What does the woman want from the man?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "She can shop on her way.",
+            "She doesn’t have a car.",
+            "She has enough time to walk.",
+            "She wants some exercise."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "Why does the man recommend that she walk to the gardens?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "explore famous gardens",
+            "taste local food",
+            "tour old houses",
+            "visit historic sites"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What does the woman want to do first?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "It offers a harbour cruise.",
+            "It’s well-known internationally.",
+            "It has a famous seafood restaurant.",
+            "It’s recommended by the man."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why is the woman interested in the Bluenose?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "She already has tickets for dinner.",
+            "She doesn’t like the idea of dancing.",
+            "She doesn’t want to eat on a ship.",
+            "She thinks the tickets cost too much"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Why does the woman refuse the dinner and dance tickets the man offers?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "She doesn’t like seafood.",
+            "She suffers from food allergies.",
+            "She is already full from lunch.",
+            "She wants to avoid travel sickness."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "Why will the woman be careful with her food at dinner?",
+          "segment_index": 0,
+          "correct_index": 3
+        }
+      ],
+      "context_intro": "You will hear a conversation between a woman and a man about tourist sites."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Despite Financial Troubles Experienced",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_6.mp3",
+      "transcript": "Despite financial troubles experienced by bike-sharing programs in Montreal and Toronto, Ottawa is planning to introduce a similar program. The program would enable people to rent a bike from a number of self-serve stations for short-term use. The city plans to subsidize the program with a $60,000 grant, which would fund the construction of ten solar-powered park-and-pay stations across the city. The grant would also fund the purchase of the bicycles themselves, which feature three speeds, comfortable seats, reflectors and lights, a luggage carrier, and a lock. Operating costs are expected to be covered by user fees. It is hoped that the program will foster healthy transit alternatives by reducing the use of automobiles and their consequent pollution and parking problems. Opponents of the program aren’t convinced that user fees will be sufficient to cover operating costs: either they’ll be too high to afford or too low to cover expenses. At a recent city council meeting, one councillor argued that people should have to buy their own bikes, and the existing public transit system could use the budget to expand and improve its efficiency.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The purpose of the news item is to _____",
+          "options": [
+            "provide information.",
+            "provide entertainment.",
+            "solicit information",
+            "solicit assistance."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The grant will pay for _____",
+          "options": [
+            "the park-and-pay stations only.",
+            "the three-speed bicycles only.",
+            "the stations and the bicycles.",
+            "the operating expenses."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "The bicycle program aims to provide _____",
+          "options": [
+            "a greener option of city transport.",
+            "revenue for the city’s other programs.",
+            "new technology for public transportation.",
+            "increased business throughout the city."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "The city councillor thinks _____",
+          "options": [
+            "the program’s user fees are too high",
+            "city funds should be spent elsewhere.",
+            "people will not use the bicycles much",
+            "the program will reduce transit issues."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The main issue with bicycle-sharing programs is _____",
+          "options": [
+            "they cost a lot to manage.",
+            "people misuse the bikes.",
+            "they cause parking problems.",
+            "the bikes are uncomfortable."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a news item about a community development issue."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Fred Audrey Janesh Thoughts",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Fred: So, Audrey, Janesh: any thoughts about whether we should go with the parade float or the exhibition? The parade’s not for another month, but we need to make up our minds by the end of the week. Audrey: I have some serious concerns about the parade float. A flatbed trailer isn’t nearly the same size as the floor our kids usually do their routines on. Plus there’s nothing to stop them from just falling off of the trailer. Janesh: Maybe we could put the balance beams on there, and they can do their flips and stuff on there. Although, the truck will still be moving. Fred: We could just have them sit there, on the mats or on the beams—but I don’t think we should put all of our equipment onto the trailer—and if we just have them sit there, that doesn’t really show people what we’re all about. Audrey: Well, I guess they could show off their shiny new gold medals, but I agree. We’re a gymnastics club, we should be showing them gymnastics! Janesh: Yeah, and if we have the kids just do their simple, easy routines, that’ll make us look pretty pathetic. We need to show our best stuff! Fred: But hundreds of people go see the parade. If we have an exhibition and no one comes, that defeats our purpose. We need to recover our numbers! Audrey: Fred, I think your glory days of the 90s are over. Gymnastics just isn’t as popular as it used to be. Janesh: Look, maybe we can rent a central location, rather than the gym we usually use. Then maybe more people will turn out. Perhaps we could rent a gym at one of the downtown elementary schools. Fred: But then only one school will know about it. What about the high school? They have at least four times as many students, and they’d spread the word. Audrey: Even better, what about if we did it the same night as parent-teacher interviews? It’s on a Monday night, so our gymnasts would be available for sure. Janesh: That is a brilliant idea! Once the parents see what our kids can do . . I mean, parents talk to each other all the time! And parents that have high school aged kids usually have younger kids as well. Audrey: And we can get the media to cover it. I can handle that. Fred: I’ll look into renting the gym. I don’t think it’ll cost more than the parade entry fee and renting the flatbed trailer . . . Everyone: Awesome!",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What is the purpose of their meeting? _____",
+          "options": [
+            "to assess two past events",
+            "to plan two future events",
+            "to decide between two activities",
+            "to figure out how to combine two activities"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What reason is given for rejecting the parade float? _____",
+          "options": [
+            "expense",
+            "date",
+            "safety",
+            "attendance"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Why is hosting an exhibition deemed preferable? _____",
+          "options": [
+            "It enables a more authentic display of the sport.",
+            "Most of their gymnasts would prefer it.",
+            "They have organized several exhibitions before.",
+            "It is what most people expect of a gymnastics club."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "What does the discussion suggest about the club’s gymnasts? _____",
+          "options": [
+            "They participate in other sports.",
+            "They take part in competitions.",
+            "They started training at a young age.",
+            "They intend to become coaches."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "How has the club changed since the 1990s? _____",
+          "options": [
+            "Enrollment has declined.",
+            "There are more male gymnasts.",
+            "Competitiveness has declined.",
+            "There are fewer sponsors."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "What does the discussion suggest the three coaches want to do? _____",
+          "options": [
+            "satisfy the parents of their current members",
+            "add an educational element to their sport",
+            "try out a larger gym for their club practices",
+            "attract children and teenagers as new members"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What does Audrey intend to do? _____",
+          "options": [
+            "call a journalist",
+            "speak to parents",
+            "speak to teachers",
+            "call their gymnasts"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What is the main reason they chose the high school? _____",
+          "options": [
+            "It is located close to their gymnastics club.",
+            "It will allow them to reach more potential customers.",
+            "It will be holding a special advertising event on Monday.",
+            "It is attended by many of their current gymnasts."
+          ],
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will watch a discussion among three people, one man and two women. They are coaches at a gymnastics club."
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Sable Island Remote Located",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/listening/CE_main_best_7.mp3",
+      "transcript": "Sable Island, a remote island located 300 km southeast of Halifax, has long been romanticized in many Canadians’ minds as a place where wild horses run free. Brought to the Atlantic provinces by British and French colonists in the eighteenth century, these draft horses once served as farm animals, but were eventually abandoned on the island. Today, Parks Canada released a report suggesting that these famous horses may be in danger of extinction. Parks Canada spokeswoman, Sheila McNeil, says that according to a recent study commissioned by the department of Species at Risk, there are a variety of factors that may lead to the horses’ extinction in the future. One concern is inbreeding, as these horses have become more susceptible to disease. Another concern is the extreme coastal weather, because the conditions can produce heavy snowfalls which will bury the horses’ food source. Each of these issues are more concerning because the horses’ population is so low. If anything were to cause their numbers to decrease further, they’re that much closer to extinction. McNeil reports that Parks Canada is reviewing the data and, as it stands, Parks Canada feels the horses should remain on the island. Contrary to McNeil, Biologist Malcolm Watson argues that the horse population is higher than ever, and that these horses are ecologically intrusive to the island’s natural species. Watson believes they should be removed from the island. He says that the horses threaten plant and animal species by stomping on nests and destroying vegetation as they race around the island. He claims that because Sable Island is now a national park, the legislation requires it be kept pristine, and inhabited only by indigenous species. Therefore, since the horses are not native to Sable Island, Parks Canada has a duty to remove them in order to protect the fragile ecosystem. Moreover, he asserts that the horses are living in appalling conditions, and should be relocated and better cared for. Nova Scotia resident, Janet Lowe, has heard this argument before and is not too worried. She remembers back in the 1960s when similar concerns were voiced and, at that time, the government ordered the horses be removed from the island. However, due to public outcry, the Prime Minister dropped the removal order and even put laws in place making it illegal for humans to interfere with the horse population. Lowe finds Watson’s argument hypocritical. She says that throughout history, humans have been the most invasive species on the planet, altering and destroying ecosystems for centuries. She thinks that the horses are a far less invasive species, and that the laws enacted in the 60s should be respected.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "The horses of Sable Island _____",
+          "options": [
+            "often appear in Canadian media",
+            "work as farm animals on the island.",
+            "are managed by people on the island.",
+            "were originally foreign to the island."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Parks Canada is concerned about the horses because _____",
+          "options": [
+            "they are damaging the island’s ecosystem.",
+            "they are not giving birth as often as before.",
+            "a report states they could be endangered.",
+            "food sources on the island have disappeared."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Biologist Malcolm Watson believes the horses _____",
+          "options": [
+            "should be considered indigenous to the island.",
+            "are quickly dropping in numbers.",
+            "help control the island’s vegetation.",
+            "interfere with the island’s natural environment."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Nova Scotia resident Janet Lowe argues _____",
+          "options": [
+            "draft horses should be removed from the island.",
+            "the law protecting the horses should be changed.",
+            "people pose a much greater threat than horses.",
+            "there is historical evidence of the horses’ damage."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "All three people would probably agree that the horses _____",
+          "options": [
+            "should be protected from extinction.",
+            "should be relocated to the mainland.",
+            "need to be domesticated by humans.",
+            "are best left alone on the island."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "Nova Scotia resident Janet Lowe’s position would be to _____",
+          "options": [
+            "overturn the laws protecting the horses.",
+            "allow the horses to remain on the island.",
+            "let the horses eventually become extinct.",
+            "have Parks Canada relocate the horses."
+          ],
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a presentation about a wildlife issue."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Hi Mom and Dad,\n\nI’m happy to report that I have arrived safely in Mozambique. After an exhausting flight, I was met at the airport by the volunteer coordinator for Global Habitat Organization, who drove me to the village of Nahino, where the school-building project that I’m working on is taking place.\n\nYou wouldn’t believe the weather here. Last week was so hot that a few of the other volunteers became ill. Our supervisor said that this heat wave was really extreme and that he was not surprised to see some people were affected by it. Apparently, the weather is back to normal now, but it still feels pretty hot and humid to me.\n\nDespite the hot weather, we’ve made impressive progress. The frame of the school is completed, and we’ll start on the roof next week. This organization has extensive experience getting volunteers and local people to work together efficiently, and, while most of us are completely untrained when it comes to building, we’re all willing to learn and to work hard. The local construction workers know all about the best types of structures and materials to use in this climate. I’m learning a lot about how their ventilation systems work.\n\nWe’re confident that the school will be open by September. Sixty students from the village have already enrolled, and two full-time teachers have been hired. It’s so exciting to see the kids who will be attending the school come by almost every day to watch our progress and help in any way they can. It’s fantastic to be working on a project that will help so many people, and I’m already thinking of volunteering for another project next summer.\n\nYesterday, we took a break from the project and went into the city for some entertainment. We sampled the local cuisine at a restaurant, and, afterwards, we went dancing, so I had an opportunity to meet some local people and get to know some of the other volunteers better. Bill and Katie have become two of my friends here, and we’re planning a short excursion to see more of this fabulous country before returning home. After this experience, we’re all somewhat reluctant to return to our dull classes in the fall.\n\nHope you’re having a good summer,\n\nMike",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Mike is in Mozambique",
+          "options": [
+            "for a school exchange program.",
+            "to do some volunteering.",
+            "as a project coordinator.",
+            "to study engineering."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "The weather",
+          "options": [
+            "halted the progress of activities.",
+            "improved as the project went along.",
+            "caused high tidal waves.",
+            "didn’t bother Mike at all."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Local workers on the project",
+          "options": [
+            "resent foreign intervention.",
+            "rely on foreign building expertise.",
+            "do not interact with volunteers much.",
+            "direct much of the building activities."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Mike is contemplating",
+          "options": [
+            "participating in similar projects in the future.",
+            "teaching at the school he’s working on.",
+            "working with the children in the village.",
+            "returning in the summer for the opening."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Bill and Katie",
+          "options": [
+            "have been Mike’s long-time friends.",
+            "are Mike’s classmates.",
+            "met Mike during the project.",
+            "met at a local restaurant."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "to return home.",
+            "to socialize with the locals.",
+            "to tour the country.",
+            "to work at the school."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "didn’t mind the accommodations",
+            "didn’t have to walk to the village",
+            "didn’t miss the flight",
+            "didn’t get sick"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "teaching in the local village",
+            "working on the school all day",
+            "eating the local food nearby",
+            "going into the city"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "being inexperienced",
+            "the language barriers",
+            "the accommodations",
+            "socializing"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "begin university",
+            "start your new job",
+            "return to your career",
+            "go back to university"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "going on a trip",
+            "volunteering",
+            "socializing",
+            "dancing"
+          ],
+          "correct_index": 0
+        }
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Mike,\n\nIt’s good to hear you 7. [[BLANK:7]] even though some of your fellow volunteers did. The weather was probably a factor, so be sure to drink lots of water, especially when 8. [[BLANK:8]] Also, you really shouldn’t worry about 9. [[BLANK:9]] as long as you try to learn as much as you can about construction. You are only in your first year of engineering. You can use what you learned when you 10. [[BLANK:10]] in the fall. Finally, it’s great to hear that you are 11. [[BLANK:11]] with your new friends, but be sure to plan it carefully and find out about safety issues before you go.\n\nLove,\n\nMom",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Mike,\n\nIt’s good to hear you 7. _____ even though some of your fellow volunteers did. The weather was probably a factor, so be sure to drink lots of water, especially when 8. _____ Also, you really shouldn’t worry about 9. _____ as long as you try to learn as much as you can about construction. You are only in your first year of engineering. You can use what you learned when you 10. _____ in the fall. Finally, it’s great to hear that you are 11. _____ with your new friends, but be sure to plan it carefully and find out about safety issues before you go.\n\nLove,\n\nMom"
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Garbage Collection To: Mr. Boudreau From: Ella Fineberg Dear Mr. Boudreau, Thank you for your inquiry about the Oakridge Waste Program, and welcome to the city. I’ve attached an information flyer that should answer your questions. Your cooperation would be greatly appreciated in order to help our waste program [1 _____] The collection schedule shows that your area, Oakridge Centre, has pick-up on Tuesdays and Fridays. Please note that there’s no pick-up on Wednesdays in any neighbourhood, but you have the option of [2 _____] , if necessary.Cardboard of all sizes is recyclable, whereas small boxboard used in products like [3 _____] goes in your organic green bin. Regarding plants that were sprayed with pesticides, the dead plants go into organics, but the empty pesticide container [4 _____] . Finally, any item that cannot be recycled or is not considered organic waste should be",
+      "inline_cloze_text": "Subject: Garbage Collection\nTo: Mr. Boudreau <boudreau@dundermifflin.com>\nFrom: Ella Fineberg <efineberg@cityofoakridge.com>\n\nDear Mr. Boudreau,\n\nThank you for your inquiry about the Oakridge Waste Program, and welcome to the city. I?ve attached an information flyer that should answer your questions. Your cooperation would be greatly appreciated in order to help our waste program [[BLANK:1]]. The collection schedule shows that your area, Oakridge Centre, has pick-up on Tuesdays and Fridays. Please note that there?s no pick-up on Wednesdays in any neighbourhood, but you have the option of [[BLANK:2]], if necessary. Cardboard of all sizes is recyclable, whereas small boxboard used in products like [[BLANK:3]] goes in your organic green bin. Regarding plants that were sprayed with pesticides, the dead plants go into organics, but the empty pesticide container [[BLANK:4]]. Finally, any item that cannot be recycled or is not considered organic waste should be [[BLANK:5]]. I understand your opinion that the Waste Diversion Program can be inconvenient, but we recently extended our pick-ups to twice a week to assist our residents in reducing waste.\n\nRegards,\n\nElla Fineberg",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "meet its garbage reduction target",
+            "increase drop-offs to the dump",
+            "educate the public about hazardous waste",
+            "develop a more convenient pick-up schedule"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "changing collection schedules",
+            "arranging a special pick-up",
+            "requesting Thursdays instead",
+            "taking trash to the landfill"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "egg cartons",
+            "food boxes",
+            "beverage cartons",
+            "shipping boxes"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "cannot go in the trash",
+            "goes into the recycling",
+            "isn’t dangerous waste",
+            "should go in the dump"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "reused if possible",
+            "disposed of safely",
+            "placed in the garbage",
+            "picked up separately"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "reused if possible disposed of safely placed in the garbage picked up separately",
+          "options": [
+            "His pick-up schedule has changed.",
+            "He would like stricter regulations.",
+            "He is a new resident of the city.",
+            "He was fined for not sorting his waste."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Who is Ms. Fineberg?",
+          "options": [
+            "a neighbour",
+            "a city employee",
+            "an environmentalist",
+            "a garbage collector"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "What will Mr. Boudreau probably do next?",
+          "options": [
+            "stop participating in the program",
+            "review the attached flyer",
+            "file a complaint with the city",
+            "bring his waste to the dump"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. Two worldwide youth organizations that have been popular in Canada for more than a century are Boy Scouts and Girl Guides. Scouting groups started up in Ontario and Nova Scotia shortly after Lord Baden Powell founded the Boy Scouts Association in England in 1907. Around the same time, the Canadian Girl Guides Company began in Ontario. Both groups organize sports, games, and outdoor activities, such as camping, in order to promote the emotional, physical, and spiritual wellbeing of youths. Both attract enthusiastic leaders, usually former Guides or Scouts themselves.\n\nB. Scouts and Guides have similar organizational structures and goals. They serve children and young adults within the ages of 5 to 17 in five separate age groups. No evaluation or criteria other than age affects moving from one group to another. Whereas Guides attracts ages 7 to 11, Scouts is popular with ages 5 to 10. By the teenage years, interest wanes significantly. Since 1992, all sections of Scouts have been coed, whereas Guides continues to be exclusively girls. Guides enrolments didn’t suffer from Scouts broadening their market; however, Scouts experienced criticism for including girls.\n\nC. Membership was brisk through much of the twentieth century, although it has declined significantly in recent years. In Canada, Girl Guides experienced a membership decline of more than 50% by 2012. Scouts Canada reached its peak in 1965 with 285,000 members but has since decreased by 70%. Why were these programs so interesting to youths in the past? For many it was a way to make friends, have fun, and enjoy the outdoors. It was camping and ghost stories, earning badges, attending national and international jamborees, and wearing a uniform that identified you as one of the group. The youths of the twenty-first century are more interested in internet-based activities. Both Guides and Scouts are now trying to adapt to the interests of today’s youth.\n\nD. Most of the Scouts and Guides groups are run by dedicated adults who go through an interview, reference check, and police check, followed by a training program. It’s not an easy volunteer job, requiring the planning of weekly meetings, organizing camping trips, managing young personalities, and attending periodic training weekends. In the past, parents were often the leaders, but nowadays they are too busy balancing jobs, chores, and their children’s sports or music events. It remains to be seen whether these two immensely popular youth organizations of the twentieth century will endure through the twenty-first.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Scouts has educational goals that help boys achieve academic recognition.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "The future of the two youth organizations is uncertain.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Children in both organizations enjoyed the social activities.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Guide and Scout leaders offer their services at no charge.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "The Scouts and Guides are considering unifying as one co-ed organization.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Parents who were Guides or Scouts encourage their children to join.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Leaders were often members of one of the organizations. The correct o",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Account aggregators are apps that let you see and track all your savings and expenditures together in one place. One example is Florida-based Wealth.com, which collects a whopping 7 years’ worth of transactions from your bank accounts, credit cards, and investments and serves it up in tantalizing pie charts.\n\n“Wealth.com lets me analyze my spending patterns,” says customer Adrienne Hyslop. “It showed me how much I was spending on lattes and banking fees. It helped me stick to a budget, be thrifty, and save for my kids’ college education.”\n\nBut finance columnist Elsa Balka counsels caution. “Read your banking contract,” she says. “Using an aggregator involves disclosing your client number and password to a third party. That puts you in default of your online banking agreement. By voluntarily sharing this data with a party other than the bank, you void the bank’s guarantee that it will insure your investments against any possible fraudulent use.” Ms. Balka adds that account aggregators are typically US companies, storing your data across the border where it’s not subject to Canadian laws.\n\nConsumer ombudsman Laurelei Reynolds has investigated the convenient “in-house” aggregators provided by the big banks themselves, such as Hexagon Bank’s quick-and-easy MoneyViewer app, integrated into the financial giant’s online banking platform. Customers who click the MoneyViewer link automatically launch an aggregator whose use is covered by a separate section of the online banking contract. There, Reynolds finds complex stipulations that compromise the consumer’s legal right to compensation if data or identity theft occurs. “Yes, MoneyViewer is bank-friendly, not ‘third-party,’” she concedes. “Still, bear in mind, if a consumer must breach her contract in order to use the product or service that the contract promises to provide, then the contract is unfair.”\n\nThat’s welcome news to Roald Weiss, CEO of Wealth.com. “Our security protocols are state-of-the-art,” Weiss says. “We use the same encryption techniques as the army. The real reason the big banks don’t want you using our product is that we reveal their hidden fees. We show you what they’re actually charging.”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "What is the author’s attitude towards account aggregators?",
+          "options": [
+            "positive",
+            "concerned",
+            "neutral",
+            "angry"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "One stated disadvantage of aggregators is that they",
+          "options": [
+            "collect only seven years’ worth of banking data.",
+            "share client financial information with other banks.",
+            "nullify the bank’s account protection commitment.",
+            "offer different contracts to Americans and Canadians."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Who would Laurelei Reynolds most likely agree with?",
+          "options": [
+            "the finance columnist",
+            "the CEO of Wealth.com",
+            "Hexagon Bank",
+            "Wealth.com customers"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "An appropriate title would be “Account Aggregators:",
+          "options": [
+            "Can they help you save money?\"",
+            "Does your bank approve of them?\"",
+            "Is one kind better than another?\"",
+            "Should you really be using them?\""
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "consumers should keep close track of their expenses.",
+            "identity theft is more prevalent in the US than in Canada.",
+            "personal banking documents deserve careful reading.",
+            "the benefits of online banking outweigh the risks."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "find a better banking package",
+            "spend money instead of invest it",
+            "demand stricter security protocols",
+            "use cash instead of credit cards"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "change the online bank contracts",
+            "gain access to bank customer data",
+            "put financial institutions’ assets at risk",
+            "amalgamate more data than their own apps"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "customer",
+            "investment",
+            "password",
+            "product"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "dishonest",
+            "greedy",
+            "unhelpful",
+            "discriminatory"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "honesty is the best policy",
+            "it’s best to look before you leap",
+            "money doesn’t grow on trees",
+            "every cloud has a silver lining"
+          ],
+          "correct_index": 1
+        }
+      ],
+      "inline_cloze_text": "This is an interesting comment from the corporate chief executive officer. He seems to think the big banks hate aggregators only because these apps give bank customers good reasons to 6. [[BLANK:6]] But it’s more than that. As anyone can glean from the article, banks dislike how these apps 7. [[BLANK:7]] . So it seems strange that some banks are providing their clients with their own version of these apps. Presumably this is because the banks feel the 8. [[BLANK:8]] you know is better than the one you don’t. At any rate, similar to At any rate, similar to the consumer advocate quoted, I find Hexagon’s use of an in-house aggregator 9. [[BLANK:9]] . The whole situation just serves to remind bank customers that 10. [[BLANK:10]] .",
+      "secondary_passage": "This is an interesting comment from the corporate chief executive officer. He seems to think the big banks hate aggregators only because these apps give bank customers good reasons to 6. _____ But it’s more than that. As anyone can glean from the article, banks dislike how these apps 7. _____ . So it seems strange that some banks are providing their clients with their own version of these apps. Presumably this is because the banks feel the 8. _____ you know is better than the one you don’t. At any rate, similar to At any rate, similar to the consumer advocate quoted, I find Hexagon’s use of an in-house aggregator 9. _____ . The whole situation just serves to remind bank customers that 10. _____ ."
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You recently stayed at a hotel with your family. This was your first time staying at that hotel and you were very unhappy with your experience.\n\nWrite an email to the hotel manager in about 150–200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Describe your unpleasant experience.",
+        "Ask the manager to repay you in some way.",
+        "Suggest how things could be improved."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Hotel Manager",
+      "sample_answer": "Dear Hotel Manager,\n\nI am writing to express my strong dissatisfaction with my family’s recent two-night stay in Room 314 at your hotel from October 14 to October 16. As first-time guests celebrating a long weekend together, we expected clean, restful accommodations, yet our experience fell far short of basic hospitality standards.\n\nUpon checking in, we discovered stained pillowcases on one bed and a malfunctioning air-conditioning unit that rattled loudly throughout both nights without cooling the room. Worse still, maintenance crews began loud drilling in the corridor directly outside our door at 6:30 a.m. on Saturday morning. Although I reported both issues to the front desk twice, no technician ever visited our room and we were told no alternate rooms were available.\n\nGiven how exhausted and uncomfortable my family was during our stay, I believe a partial refund of at least fifty percent of our room charges—or an equivalent credit—is fair compensation. Moving forward, I urge your team to enforce thorough pre-arrival housekeeping and mechanical inspections and restrict noisy corridor repairs until after 9:30 a.m.\n\nI look forward to your prompt response.\n\nSincerely,\n Gregory Patel"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Community Library Survey Your local library is surveying the community on ways to raise funds so that the library can remain open 7 days a week. There are two options being considered. One option is to increase fines for overdue books. The other option is to charge library members a small annual fee. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer an increase in the fines for overdue books.\nOption B: I prefer to pay the library an annual membership fee.",
+      "option_a": "I prefer an increase in the fines for overdue books.",
+      "option_b": "I prefer to pay the library an annual membership fee.",
+      "sample_answer": "In response to the community library’s funding survey, I strongly prefer Option A, increasing fines for overdue books, rather than charging every member an annual fee.\n\nFirst and foremost, public libraries exist to guarantee free, equitable access to knowledge for every resident regardless of income. Even a modest annual membership fee could discourage low-income families, retirees on fixed pensions, and young students from renewing their cards—the very neighbours who rely most heavily on library books and study spaces. By contrast, higher late fines are completely avoidable: anyone who returns or renews borrowed materials on time continues to use the library seven days a week at zero cost.\n\nSecond, raising overdue penalties creates a practical secondary benefit for everyone by motivating borrowers to return popular titles promptly. Too often, high-demand novels and children’s books sit forgotten on home nightstands for weeks, leaving long hold lists frustrated. Fair late fees encourage personal accountability while generating steady supplementary funds.\n\nAdmittedly, an annual fee offers library administrators a more predictable revenue stream on paper. Nevertheless, preserving barrier-free access for responsible readers is essential, making Option A the fairest solution."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend is sick with a bad cold. Give her advice on what she should and should not do so that she can feel better soon.",
+      "sample_answer": "Oh no, Priya, I’m so sorry to hear you came down with such a nasty cold—your voice sounds totally wiped out! If you want to kick this quickly, the single best thing you should do right now is take the next two days completely off and prioritize deep, uninterrupted sleep so your immune system can actually fight the virus. Keep a big mug beside the couch and drink plenty of warm fluids all day—hot water with honey, lemon, and sliced ginger or a bowl of salty chicken broth works wonders for soothing a scratchy throat and loosening congestion. Running a cool-mist humidifier in your bedroom tonight and gargling warm salt water before bed will also help you breathe way easier. On the flip side, do not try to tough it out by going into the office or squeezing in a gym workout; pushing your body when you’re run down just drags a three-day cold out into a two-week sinus infection, plus your coworkers won’t thank you for sharing the germs! Also avoid coffee and alcohol since they dehydrate you. Rest up, and text me if you need soup dropped at your door!"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when someone influenced you in a positive way. Maybe you can talk about your parents, a celebrity figure, or a teacher who motivated you. Who influenced you, how did they influence you, and why do you remember it well?",
+      "sample_answer": "Someone who influenced me in a lasting, positive way was my Grade 11 chemistry and debate teacher, Mr. Kowalski. Back in high school, I was painfully quiet and avoided speaking up in class whenever I could because I worried my ideas weren’t polished enough. One afternoon after marking one of my essays, Mr. Kowalski pulled me aside and told me I had sharp analytical instincts and asked me to fill an open spot on the school debate team. Even though I protested at first, he stayed thirty minutes late twice a week to practice arguments with me until my stage fright faded. That experience sticks with me vividly today because his belief completely transformed my self-confidence and pushed me toward a career where I lead client presentations every week."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This detailed scene takes place in a busy outdoor parking lot bordered by a brick building where four people are lined up along the sidewalk waiting to pay at a black parking kiosk. Along the upper row of parked cars, a uniformed parking officer holding a notepad is speaking with two frustrated people beside a purple car near a blue accessible stall, while further down a helpful young man assists an older shopper loading white grocery bags behind an orange hatchback. Out in the main driving lane, a woman in a green SUV is driving forward following a yellow arrow and waving out her window. Meanwhile, near the bottom left, a light-blue Volkswagen Beetle is reversing out of its spot right beside two pedestrians standing by a maroon car, and a man in a grey suit talks on his phone in the bottom-right corner."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Looking at what’s unfolding in this parking lot, a near-collision is very likely about to happen right in the middle of the lane. Because the driver of the green SUV is looking sideways and waving instead of watching ahead while the light-blue Beetle is backing straight out of its stall with exhaust puffing from the tailpipe, one of them is going to have to slam on the brakes—especially with that man in the striped sweater already pointing to warn them. Up near the purple car, despite the argument, the parking enforcement officer will almost certainly finish writing that ticket and hand it over. Meanwhile, the young man by the orange car will finish loading the older person’s shopping bags into the trunk, and the woman at the payment machine will collect her ticket receipt."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your office manager has asked you to help choose office plants for the reception area. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. The Elegant Look • $60 per plant • grows about 5 cm a year • sturdy tall wooden floor planters • needs lots of natural light but little water The Natural Look • $50 per plant • easy to move around • plastic plant pots on wheels • needs to be trimmed every 2 weeks",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "The Elegant Look • $60 per plant • grows about 5 cm a year •",
+          "badge": "Option A",
+          "price": "$60 per plant",
+          "specs": [
+            "The Elegant Look • $60 per plant • grows about 5 cm a year • sturdy tall wooden floor planters • needs lots of natural light but little water"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "The Natural Look • $50 per plant • easy to move around • pla",
+          "badge": "Option B",
+          "price": "$50 per plant",
+          "specs": [
+            "The Natural Look • $50 per plant • easy to move around • plastic plant pots on wheels • needs to be trimmed every 2 weeks"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "The Pot Look • $15 per plant • small plastic plant pot • nee",
+        "badge": "Your Family’s Choice",
+        "price": "$15 per plant",
+        "specs": [
+          "The Pot Look • $15 per plant • small plastic plant pot • needs to be replanted every month • needs natural light and lots of water"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your office manager has asked you to help choose office plants for the reception area. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your co-worker is suggesting another office plant. Persuade them that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "I really think we should go with The Elegant Look for our reception area rather than The Pot Look that you’re suggesting. Sure, The Pot Look is cheaper upfront at $15 per plant compared to $60 for The Elegant Look, but think about the appearance and maintenance in a professional front lobby. First off, The Pot Look comes in a tiny plastic pot that’s going to look cheap to visiting clients, whereas The Elegant Look comes in sturdy, tall wooden floor planters that instantly make our reception space look polished and welcoming. Even worse, The Pot Look needs lots of water and actually has to be replanted every single month—nobody in our office has time for messy monthly repotting! By comparison, The Elegant Look grows slowly at just five centimetres a year and needs very little water alongside our lobby’s natural light, making it way smarter long term."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You are going on vacation with your cousin and your friend. The flight attendant on the plane you boarded tells you that the flight is too full and offers the three of you $500 each, in cash, to take a different flight the morning. Your cousin doesn’t want to miss one night of the vacation and therefore wants to refuse the $500. Your friend says the extra money will help pay for the vacation.\nChoose ONE:EITHER\nTalk to your cousin. Explain why it is best to take the flight tomorrow morning.\nOR\nTalk to your friend. Explain why it is best to stay on this flight.",
+      "sample_answer": "Hey Jordan, hear me out for a second before we turn the flight attendant down—taking tomorrow morning’s flight and pocketing $500 cash each is honestly a no-brainer for us! Think about it: between the three of us, that’s $1,500 in cash handed straight to us right now. Five hundred dollars each will easily pay for almost all of our restaurant dinners, beach excursions, and taxis for the entire trip! I totally get that you’re bummed about arriving half a day later, by the time this evening flight lands and we get through baggage claim and check into the resort, it’ll already be dark and we’d mostly just unpack and go to sleep anyway. Leaving first thing tomorrow morning means we barely miss any actual sunshine, and our whole vacation suddenly feels upgraded and stress-free. Let’s take the deal before another row grabs it!"
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think the government should spend taxpayers’ money on researching and developing environmentally friendly energy options, such as solar power? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe the government should invest taxpayers’ money in researching and developing clean, renewable energy technologies such as solar, wind, and next-generation battery storage. First, early-stage scientific research often requires substantial upfront funding over many years before becoming commercially profitable, meaning private corporations frequently hesitate to take on those financial risks alone. Public funding bridges that gap—much like government research historically laid the groundwork for the internet and modern medicine—accelerating breakthroughs that bring down clean-electricity costs for everyday households. Second, transitioning away from fossil fuels delivers massive long-term savings for taxpayers themselves. Extreme wildfires, flooding, and air-pollution-related respiratory illnesses already cost Canadian healthcare systems and emergency budgets billions of dollars every year; investing proactively in clean energy addresses the root cause rather than endlessly paying for damage repair. Finally, domestic green-energy innovation creates high-paying engineering, manufacturing, and installation jobs right here at home so Canada exports clean technology rather than falling behind global competitors. As long as grants are awarded transparently with clear performance milestones, public investment in renewable energy pays dividends for both our economy and future generations."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at a mall and you see a store that you think your sister, Katherine, might like. Call Katherine and describe in detail what the store looks like. Ask her if she would like to go there.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Katherine, I’m over at Westgate Mall right now and I just walked into the quirkiest shop that you have got to see—it’s actually a robotic pet store! There’s a friendly bearded guy in a green vest standing behind a bright blue counter, and every single animal inside is an adorable grey mechanical robot with little antennas on its head. Right on the tiled floor in front of the register, three little robot puppies are hanging out with toy balls and a bone, while over on the left four robot kittens are sitting inside a bright yellow cat tree next to shelves of mechanical pet gear. There are even three robotic birds perched in hanging round hoops from the ceiling, plus a robot bunny and mouse with an exercise wheel on a wall shelf! Do you want to meet me here and check it out?"
+    }
+  ],
+  "mock_number": 24
+}

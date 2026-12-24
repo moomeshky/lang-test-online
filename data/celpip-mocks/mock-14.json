@@ -1,0 +1,1266 @@
+{
+  "slug": "mock-14",
+  "title": "CELPIP Mock Test 14",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Bought Bicycles Guess Carefully",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Hello! I bought one of your bicycles last week. I guess I didn’t look at it carefully enough, because yesterday when I had to ride home in the rain, I realized it doesn’t have any of those . . . uh . . . things that cover the wheels . . . you know . . . fenders. My clothes got all wet and dirty. WOMAN: I’m sorry to hear that! None of the bikes we sell include fenders. They have to be purchased on their own. MAN: Really? I just assumed they’d be part of the bike, like the handlebars. WOMAN: I’m afraid not. [pause] We do have packages that include front and back fenders, and all the hardware you need to install them yourself. MAN: All right, I guess I need to buy that package.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_2.mp3",
+          "transcript": "WOMAN: Hello again! Oh . . . is there a problem with the fenders you bought? MAN: No, they’re fine, but I had to ride home last night in the dark, and then I realized that the bike doesn’t have a light. WOMAN: Yes, they’re extra as well. We have battery-operated lights that go on the front of the bike—they’re white—and we have reflector lights that go on the back—they’re red. MAN: This is ridiculous! Soon you’ll be selling bikes and saying the wheels and seats are extra! Speaking of which, the seat on the bike is narrow and hard. It’s uncomfortable. WOMAN: I can special order a seat for you that’s wider and has more cushioning. MAN: How much is it? WOMAN: Well, it is expensive—$70—but this padded seat cover is only $17. MAN: Hm . . . I have a long ride . . . Can I return the seat cover if it doesn’t do the job? WOMAN: Well, we’re supposed to allow returns only on equipment that’s still brand new, but if you try it only for a few minutes and keep the original packaging, I suppose that it will be okay.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_3.mp3",
+          "transcript": "MAN: It’s me again. I’d like to get that seat you mentioned. If I order it today, when will it be here? WOMAN: Friday. Would you like it in black or grey? MAN: Black, please. Now, while I’m here, is there any other important thing that didn’t come with the bike? WOMAN: The only other thing I can think of is that some people like to have a small horn or bell to warn pedestrians of their approach. MAN: Oh, that’s a good idea. I don’t want to run into anyone by accident! I’ll buy whichever is loudest. WOMAN: That would be the horn. Will there be anything else? MAN: No, I’m not thrilled about how much all this is costing, but I’m happy to finally have everything I need.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Hello! I bought one of your bicycles last week. I guess I didn’t look at it carefully enough, because yesterday when I had to ride home in the rain, I realized it doesn’t have any of those . . . uh . . . things that cover the wheels . . . you know . . . fenders. My clothes got all wet and dirty. WOMAN: I’m sorry to hear that! None of the bikes we sell include fenders. They have to be purchased on their own. MAN: Really? I just assumed they’d be part of the bike, like the handlebars. WOMAN: I’m afraid not. [pause] We do have packages that include front and back fenders, and all the hardware you need to install them yourself. MAN: All right, I guess I need to buy that package.\n\n[Section 2]\nWOMAN: Hello again! Oh . . . is there a problem with the fenders you bought? MAN: No, they’re fine, but I had to ride home last night in the dark, and then I realized that the bike doesn’t have a light. WOMAN: Yes, they’re extra as well. We have battery-operated lights that go on the front of the bike—they’re white—and we have reflector lights that go on the back—they’re red. MAN: This is ridiculous! Soon you’ll be selling bikes and saying the wheels and seats are extra! Speaking of which, the seat on the bike is narrow and hard. It’s uncomfortable. WOMAN: I can special order a seat for you that’s wider and has more cushioning. MAN: How much is it? WOMAN: Well, it is expensive—$70—but this padded seat cover is only $17. MAN: Hm . . . I have a long ride . . . Can I return the seat cover if it doesn’t do the job? WOMAN: Well, we’re supposed to allow returns only on equipment that’s still brand new, but if you try it only for a few minutes and keep the original packaging, I suppose that it will be okay.\n\n[Section 3]\nMAN: It’s me again. I’d like to get that seat you mentioned. If I order it today, when will it be here? WOMAN: Friday. Would you like it in black or grey? MAN: Black, please. Now, while I’m here, is there any other important thing that didn’t come with the bike? WOMAN: The only other thing I can think of is that some people like to have a small horn or bell to warn pedestrians of their approach. MAN: Oh, that’s a good idea. I don’t want to run into anyone by accident! I’ll buy whichever is loudest. WOMAN: That would be the horn. Will there be anything else? MAN: No, I’m not thrilled about how much all this is costing, but I’m happy to finally have everything I need.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/images/CE_option_1.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/images/CE_option_2.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/images/CE_option_3.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "What does the man want?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "Certain bicycle parts are sold separately.",
+            "The store doesn’t sell what he needs.",
+            "Some parts have fallen off his bike.",
+            "His new bicycle is broken already."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What surprises the man?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "one",
+            "two",
+            "three",
+            "four"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "How many kinds of lights does the woman describe?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "a replacement battery",
+            "a narrow reflector strip",
+            "a softer type of seat",
+            "a helmet with a light"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "What does the man want?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "special orders",
+            "opened items",
+            "used merchandise",
+            "bicycle accessories"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What does the store refuse to take back?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "to order an item",
+            "to pick up a special order",
+            "to get advice about his bike",
+            "to exchange an item"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Why does the man return to the shop this time?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "The woman says it's necessary.",
+            "He likes the sound of it.",
+            "It matches his bike.",
+            "It is a precaution."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "What drives the man’s decision to buy a horn?",
+          "segment_index": 2,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "He is quite excited.",
+            "He is very unhappy.",
+            "He has mixed feelings.",
+            "He has hidden feelings."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What best describes the man in the end?",
+          "segment_index": 2,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman. The man is a customer at a store, and the woman works at the store."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Looks Like Summer Doesn",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_4.mp3",
+          "transcript": "MAN: Hi Janice. It looks like summer’s over, doesn’t it? WOMAN: Yes, it does. Pretty soon it’ll be time for nice warm fires in the fireplace, right? MAN: Yeah. Hey, you know that old tree in my backyard? The one that keeps its needles all year long? I forget what it’s called, but it looks like a Christmas tree. WOMAN: Your evergreen is a fir tree. I love looking at it through my kitchen window when I’m doing the dishes. The birds enjoy the tree, too, especially the sparrows. MAN: Well, I know nothing about trees or birds, but this tree looks kind of old. Maybe it should be cut down before a strong wind or a storm takes it down. What do you think? WOMAN: Well, it’s easy enough to cut down because it’s a softwood tree. But do you really want to cut down your beautiful fir tree? MAN: Well, you know we just had a woodstove installed, and I thought it would be good for firewood! However, John across the street said this kind of wood isn’t good for woodstoves. What do you think? WOMAN: I agree with John because softwood has a lot of resin, or sticky sap. When it burns, it messes up the inside of your chimney. This causes a problem that has to be cleaned out by a chimney cleaning specialist or you’ll have a chimney fire. MAN: Wow, I’m glad I asked you! You sure know a lot about firewood! Doesn’t the chimney have to be cleaned out every year, though, for safety and insurance reasons? WOMAN: Definitely, but your chimney will stay cleaner if you burn only hardwood. All that firewood we have stacked beside our garage is hardwood. Take some of that, if you like, because we have more than enough. MAN: That’s very generous of you, but Mary wants us to have our own woodpile. I thought cutting down that tree would be a good start. WOMAN: Well, although it’s your tree, I really love it! Perhaps you could take a big stack of our firewood in exchange for leaving the tree as it is? Then we’ll all be happy!"
+        }
+      ],
+      "transcript": "MAN: Hi Janice. It looks like summer’s over, doesn’t it? WOMAN: Yes, it does. Pretty soon it’ll be time for nice warm fires in the fireplace, right? MAN: Yeah. Hey, you know that old tree in my backyard? The one that keeps its needles all year long? I forget what it’s called, but it looks like a Christmas tree. WOMAN: Your evergreen is a fir tree. I love looking at it through my kitchen window when I’m doing the dishes. The birds enjoy the tree, too, especially the sparrows. MAN: Well, I know nothing about trees or birds, but this tree looks kind of old. Maybe it should be cut down before a strong wind or a storm takes it down. What do you think? WOMAN: Well, it’s easy enough to cut down because it’s a softwood tree. But do you really want to cut down your beautiful fir tree? MAN: Well, you know we just had a woodstove installed, and I thought it would be good for firewood! However, John across the street said this kind of wood isn’t good for woodstoves. What do you think? WOMAN: I agree with John because softwood has a lot of resin, or sticky sap. When it burns, it messes up the inside of your chimney. This causes a problem that has to be cleaned out by a chimney cleaning specialist or you’ll have a chimney fire. MAN: Wow, I’m glad I asked you! You sure know a lot about firewood! Doesn’t the chimney have to be cleaned out every year, though, for safety and insurance reasons? WOMAN: Definitely, but your chimney will stay cleaner if you burn only hardwood. All that firewood we have stacked beside our garage is hardwood. Take some of that, if you like, because we have more than enough. MAN: That’s very generous of you, but Mary wants us to have our own woodpile. I thought cutting down that tree would be a good start. WOMAN: Well, although it’s your tree, I really love it! Perhaps you could take a big stack of our firewood in exchange for leaving the tree as it is? Then we’ll all be happy!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "to ask about cleaning a chimney",
+            "to ask about a woodstove",
+            "to discuss one of his trees",
+            "to learn about buying wood"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What is the man’s purpose in talking to the woman?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "He wants to give the woman the wood.",
+            "He's worried the tree might fall down.",
+            "He'll use the tree for a Christmas tree.",
+            "His wife expects him to burn the tree."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why does the man want to cut down his tree?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "His woodstove is dirty.",
+            "He burns softwood.",
+            "His wife likes a clean house.",
+            "He needs house insurance."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why does the man need his chimney cleaned?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "how to store firewood",
+            "how to avoid a chimney fire",
+            "how to save on fire insurance",
+            "how to cut down a tree"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What information has the man learned?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "take some of her wood",
+            "remove the tree now",
+            "build his own woodpile",
+            "burn the softwood quickly"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What solution does the woman suggest?",
+          "segment_index": 0,
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a conversation between two neighbours."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Meeting Wanted Advice Teach",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_5.mp3",
+          "transcript": "MAN: Thank you for meeting with me. I wanted to ask for your advice about how to teach my kids some financial responsibility. They keep coming to me for money because they keep exceeding their maximum internet allotment. Every time they ask me, I give them my credit card to make the purchase. Oh my! WOMAN: I take it your children are teenagers? I would advise not giving a credit card to a child. The concept of buying on credit would be beyond their comprehension. MAN: I have two children. One is fifteen, the other is ten. Both have problems understanding money, but yes, only the teenager uses the credit card. WOMAN: I see. What have you done to this point to teach them financial responsibility? MAN: Well, I remind them that money doesn’t grow on trees, that I can’t keep giving them money. WOMAN: And then you do just that? Keep giving them money? MAN: Well, yes. They don’t have jobs . . . WOMAN: They should! They should have chores, jobs at home that they need to do in order to get their allowance. You give them an allowance, right? MAN: Well, actually . . . I thought that would be the wrong thing to do — to just give them money every week WOMAN: Only part of it should be given, no matter what. The rest of it should be earned. It should be payment for doing the assigned chores. If they have never had to work for the money they get, you can see why they don’t value it, right? MAN: Yes, you’re right . . . I did try giving them chores to do at one time, but they just . . . didn’t do them. We got into awful fights. WOMAN: If they don’t do their chores, then they shouldn’t get paid. You should withhold that portion of their allowance. If they had to work for their money, and if you insisted they put some of it aside for Savings, some for Charity, and the rest for Fun. . . MAN: Then they would develop some self-discipline. They would learn that money doesn’t grow on trees! WOMAN: Exactly! And if they know there’s only so much they can earn, they would choose more carefully how to spend it."
+        }
+      ],
+      "transcript": "MAN: Thank you for meeting with me. I wanted to ask for your advice about how to teach my kids some financial responsibility. They keep coming to me for money because they keep exceeding their maximum internet allotment. Every time they ask me, I give them my credit card to make the purchase. Oh my! WOMAN: I take it your children are teenagers? I would advise not giving a credit card to a child. The concept of buying on credit would be beyond their comprehension. MAN: I have two children. One is fifteen, the other is ten. Both have problems understanding money, but yes, only the teenager uses the credit card. WOMAN: I see. What have you done to this point to teach them financial responsibility? MAN: Well, I remind them that money doesn’t grow on trees, that I can’t keep giving them money. WOMAN: And then you do just that? Keep giving them money? MAN: Well, yes. They don’t have jobs . . . WOMAN: They should! They should have chores, jobs at home that they need to do in order to get their allowance. You give them an allowance, right? MAN: Well, actually . . . I thought that would be the wrong thing to do — to just give them money every week WOMAN: Only part of it should be given, no matter what. The rest of it should be earned. It should be payment for doing the assigned chores. If they have never had to work for the money they get, you can see why they don’t value it, right? MAN: Yes, you’re right . . . I did try giving them chores to do at one time, but they just . . . didn’t do them. We got into awful fights. WOMAN: If they don’t do their chores, then they shouldn’t get paid. You should withhold that portion of their allowance. If they had to work for their money, and if you insisted they put some of it aside for Savings, some for Charity, and the rest for Fun. . . MAN: Then they would develop some self-discipline. They would learn that money doesn’t grow on trees! WOMAN: Exactly! And if they know there’s only so much they can earn, they would choose more carefully how to spend it.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "His children use their credit cards too much.",
+            "His children refuse to do their chores.",
+            "His children want to get casual jobs.",
+            "His children need to handle money better."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "What problem does the man have?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "His children put too many purchases on his credit card.",
+            "He is delighted that his children do their chores.",
+            "He is surprised by the products his children choose.",
+            "His children waste money on things they never use."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What does the man likely mean when he says, “Oh my?”",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "A child could lose the credit cards.",
+            "A child cannot understand the concepts involved.",
+            "A child is too young for the responsibility.",
+            "A child cannot control their spending habits."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Why does the woman discourage giving credit cards to a child?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "one that corresponds to age",
+            "one that supplements a part-time job",
+            "part guaranteed income and part reward",
+            "part weekly payment and part annual bonus"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "What kind of allowance does the woman suggest?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "They proved too young to do chores properly.",
+            "They acquired time-consuming part-time jobs.",
+            "They argued with him about doing the chores.",
+            "They needed to spend more time on schoolwork."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Why does the man stop assigning chores to his kids?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "to illustrate wise and unwise uses of an allowance",
+            "to explain how an allowance should be allocated",
+            "to suggest that working is not very enjoyable",
+            "to provide ideas for increasing an allowance"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "Why does the woman mention savings and fun?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman. The woman is a child behaviour expert and the man is a father."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Pine Lake Resident Noticed",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_6.mp3",
+      "transcript": "When Pine Lake resident Kim Chu noticed what she thought was a dog stranded on a chunk of floating ice, she paddled out in her kayak to provide help. As she approached, she realized it was a fox! ’I wasn’t keen on having a wild animal in the kayak with me,’ Chu said. ’It didn’t look sick, but you never know.’ She thought maybe it would just step onto the prow for a ride back to shore, but the animal backed away at Chu’s approach, then paced back and forth, clearly distressed. She returned to shore, tied a Styrofoam surf board to her kayak, put some food on it, then paddled back out. ’I pulled up beside the ice, then just waited,’ Chu said. Eventually the fox stepped onto the board and started nibbling. Chu carefully paddled away, back toward shore. ’The little fox just surfed its way back, behind me!’ she said. Chu speculates that the fox chased after some geese only to discover that the ice had shifted away from shore. ’And I don’t blame it for not wanting to swim back,’ she said.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The story is about _____",
+          "options": [
+            "a puzzling sport.",
+            "an innovative rescue.",
+            "a common occurrence.",
+            "an unlikely accident."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Chu was concerned about _____",
+          "options": [
+            "being injured or infected.",
+            "hitting the ice.",
+            "tipping the kayak.",
+            "getting too cold or too wet."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "The food was provided to _____",
+          "options": [
+            "reward.",
+            "confuse.",
+            "distract.",
+            "attract."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "The fox got to shore on a _____",
+          "options": [
+            "kayak.",
+            "piece of wood.",
+            "surfboard.",
+            "chunk of ice."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "Chu mentions geese _____",
+          "options": [
+            "as part of a possible explanation.",
+            "to tell a different story.",
+            "to raise an interesting question.",
+            "as response to a question."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a news item about a Pine Lake resident."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: April Supershop Opening Block",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Ron: So . . . it’s official! This April, a Supershop is opening up . . . just a block from us. Jeremy: Well that’s great, there goes half our customers! Who’s gonna shop here when “grocery heaven” is up the street? We won’t stand a chance! Tina: Actually, I think we’ll be OK! I mean, sure, a Supershop offers a lot more variety than us, and customers probably like to be able to buy clothes for their kids in the same place as their milk, but, we offer a different form of convenience. Ron: Like what? We offer far fewer products. Tina: Well, yeah. We might not have the space to offer as much selection, but what if what we do offer is exactly what the customer wants, it saves them time! It’s way quicker to find what you want in our store than in one with endless aisles and every kind of dish detergent under the sun. Jeremy: True. But we still need a plan. I don’t want to just sit in this chair and watch our customers pass by on their way to the Supershop. Ron: Well, we’re already open all day every day, so extending our store hours isn’t possible. But I agree with Tina . . . we want to make sure we stock exactly what the customer wants. Tina: Yeah, so . . . we’d probably have to make a few changes, since what we sell now is the same as what you’d find in a Supershop. But I’m thinking . . . we’re located in a culturally diverse community . . . we have people from all over the map that shop here. What if we were to specialize in international foods? Jeremy: It’s true, this is a really diverse area. Actually, just the other day, there was a man who moved to Canada recently from Ethiopia. He was telling me - he drives across town every week to pick up fresh injera – it’s an Ethiopian bread he misses. What if we were to go to his supplier and stock injera bread in our store? He could buy it here from us! Way more convenient! Ron: This could actually work. (laughs) I don’t imagine you’ll be able to find injera bread at the Supershop anytime soon. Maybe we could even start a survey . . . ask our customers what products they’d like to purchase, but can’t find at a regular grocery store. Tina: Great idea! See, we’ve got nothing to worry about . . . (laughs) It’s the Supershop that should watch out for us! Jeremy: Yeah . . . !",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What are the three owners discussing? _____",
+          "options": [
+            "creating space to sell more products",
+            "extending store hours to include nights",
+            "preventing a large store from opening",
+            "losing customers to a future competitor"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What type of products does their store mainly sell? _____",
+          "options": [
+            "international foods",
+            "typical grocery items",
+            "specialty food products",
+            "freshly baked goods"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Why does the man in red speak about sitting in his chair? _____",
+          "options": [
+            "to remind others that it is broken and must be fixed",
+            "to show that he is tired of discussing the situation",
+            "to suggest a way to improve customer satisfaction",
+            "to indicate he wants to act before there is a problem"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Where do many of their customers come from originally? _____",
+          "options": [
+            "across town",
+            "Ethiopia",
+            "other countries",
+            "Canada"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What is the woman’s attitude throughout the discussion? _____",
+          "options": [
+            "excited",
+            "cautious",
+            "positive",
+            "negative"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Which statement would the woman likely agree with? _____",
+          "options": [
+            "Smaller can sometimes be better.",
+            "It’s impossible to please everyone.",
+            "Variety is usually more convenient.",
+            "Copying large stores makes sense."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "How does the discussion end? _____",
+          "options": [
+            "with a decision",
+            "in confusion",
+            "with a new question",
+            "in a hurry"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What will the owners likely do next? _____",
+          "options": [
+            "advertise to attract new customers",
+            "add clothing items to their store",
+            "get opinions from their regular customers",
+            "move their store to a different location"
+          ],
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will watch a discussion between three people: two men and one woman. They are the owners of a family-run convenience store. The conversation is taking place in the break room."
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Canadian Labour Stipulates Lowest",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/listening/CE_main_best_7.mp3",
+      "transcript": "You will hear a presentation about a controversial wage issue. Canadian labour law stipulates the lowest hourly rate employers can pay their employees. Any increase in this minimum wage invariably draws attention, which invariably sparks suggestions that Canada implement a maximum wage. Philosopher Judith Meyer argues that such a proposal is consistent with principles of justice. There is a limit to how hard people can work, so there should be a limit to how much they are paid. If it is impossible for someone to work twenty times harder than everyone else, then that person shouldn’t be paid twenty times more than everyone else. Meyer points out that many high-income earners in Canada are paid two hundred times the average Canadian. She also points out that limiting the pay of CEOs, or Chief Executive Officers, to one hundred times the minimum wage would still enable them to make about $1.5 million per year. Sociologist Michael Mishin counters that effort shouldn’t be the measuring stick. Using athletes’ exorbitant high incomes as an example, he suggests that it doesn’t matter if someone works harder than everyone else to run a hundred metres in under ten seconds. If that doesn’t contribute to society in any way, why should we pay the person anything at all, let alone more than everyone else? Measuring contribution to society, however, requires consensus about values, and Mishin admits such a consensus is unlikely. Economist Ethel Ellis presents yet another view. If we reduce the income of our high-income earners, we reduce the amount of money they can put back into circulation by spending, she says. However, this assumption that money trickles down from high-income earners to the rest of us is challenged by several studies. Furthermore, Ellis says, if we reduce the income of our high-income earners, we reduce the amount of taxes they pay. That is a consequence we should think very carefully about. Cynics respond, however, that high-income earners are already paying reduced taxes because they know very well how to take advantage of loopholes in the tax laws. Yet another argument against a wage ceiling is that it would reduce the drive to do more and to do better. A worst case scenario is that the high-income earners would leave and move to a country without a wage ceiling. Recalling Meyer’s point, though, surely $1.5 million per year provides motivation enough. And if not, perhaps people should re-evaluate their priorities. As they say, money can’t buy happiness—and I can certainly attest to that!",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "What is the presentation mainly about? _____",
+          "options": [
+            "whether there should be a maximum wage",
+            "how high a maximum wage should be",
+            "whether the minimum wage should be raised",
+            "why the minimum wage should be eliminated"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "According to the speaker, what happens whenever the minimum wage is increased? _____",
+          "options": [
+            "People complain that it is still too low.",
+            "People start to work harder at their jobs.",
+            "People begin talking about a maximum wage.",
+            "People question the government’s motives"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "What does philosopher Judith Meyer think about wage ceilings? _____",
+          "options": [
+            "They should take into account the type of job.",
+            "They are a fair concept to implement in Canada.",
+            "They should be applied only to high-level CEOs.",
+            "They are interesting to consider only in theory."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "What does sociologist Michael Mishin most likely believe? _____",
+          "options": [
+            "There is a consensus about what is a fair wage.",
+            "A person's effort should determine their wage.",
+            "Few people work as hard as professional athletes do.",
+            "It is difficult to agree on what benefits society."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "According to the speaker, what have several studies shown? _____",
+          "options": [
+            "Wealth does not flow from the rich to the poor.",
+            "High-income earners seldom cheat on their taxes.",
+            "High-income earners invest more than they spend.",
+            "Reduced tax revenue will have little consequence."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "What does the speaker suggest about herself? _____",
+          "options": [
+            "She opposes the idea of a maximum wage.",
+            "She has had money but not happiness.",
+            "She thinks most people are not motivated by money.",
+            "She is mainly driven by potential financial gains."
+          ],
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a presentation about a controversial wage issue."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Dear Ms. Green,\n\nI am sorry to bother you, as I know you are very busy, but I would like to change my vacation time request. I asked to take the first 2 weeks of July off, but now, if it is okay, I would like the first 2 weeks of August instead.\n\nThe rule is that no changes may be made once requests have been submitted in writing, but I think that requiring requests to be made in January is a little unreasonable. It is difficult for some people to know, 6 months in advance, what their summer plans will be. I understand that time is needed to hire temporary replacements to take care of things while people are away. I am also aware that everyone needs to coordinate their vacation plans in a way that ensures no single department is understaffed. However, I believe 2 or 3 months’ notice should be sufficient. According to my friends, that’s the amount of notice required by other places of employment here in Canada. The reason I am changing my request is that I had originally planned to take a trip to Japan during the first 2 weeks of July. However, I have now decided to go to Africa instead, and that tour is scheduled for the first 2 weeks of August. My husband and his retired parents have already made a non-refundable deposit for the trip to Africa for the four of us, and they are really looking forward to it. In fact, my husband, who will be taking a solo business trip to Mexico afterwards, bought six suitcases yesterday and has already started planning everything. I do not want to disappoint my family with news that I cannot get the time off. As I am still giving 5 months’ notice, I hope it will be sufficient. Please let me know at your earliest convenience whether I can change my vacation time to the first 2 weeks of August, as I will need to either finalize the booking with Global Travel Agency or try to get our non-refundable deposit back!\n\nThank you,\n\nElse Birch",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Else, Thank you for your recent email asking me to [7 _____] I would like to assure you that I very much appreciate your comments about our policy. You are certainly not the first employee here at The Fabulous Furniture Company to 8. have difficu",
+      "inline_cloze_text": "Dear Else,\n\nThank you for your recent email asking me to [[BLANK:7]]. I would like to assure you that I very much appreciate your comments about our policy. You are certainly not the first employee here at The Fabulous Furniture Company to [[BLANK:8]] the requirements. I am aware, as your email suggests, that other companies are [[BLANK:9]] policies. Given the information you have provided, I?m pleased to say that I have decided to make an exception and [[BLANK:10]]. I do hope you enjoy your adventure ? I myself have wanted to visit [[BLANK:11]] for some time now!\n\nRegards,\n\nMs. Green",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "It was unnecessary for the writer to mention the",
+          "options": [
+            "date of her initial request.",
+            "expected period of absence.",
+            "name of the travel agency.",
+            "type of deposit she made."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Mrs. Birch accepts that",
+          "options": [
+            "advance notice of vacation is required.",
+            "most departments are understaffed.",
+            "replacement workers are unavailable.",
+            "6 months’ notice is the minimum."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Mrs. Birch disagrees with the",
+          "options": [
+            "changes not allowed\" rule.",
+            "no other employment\" rule.",
+            "requests must be in writing\" rule.",
+            "6 months’ notice\" rule."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "The trip to Africa",
+          "options": [
+            "is offered only in the summer.",
+            "occurs when July is over.",
+            "takes 4 weeks in total.",
+            "will depart from Japan."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Mrs. Birch’s travel plans include",
+          "options": [
+            "family members.",
+            "her closest friends.",
+            "only her husband.",
+            "her co-workers."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "In general, Mrs. Birch seems",
+          "options": [
+            "confused.",
+            "happy.",
+            "pressured.",
+            "sorry."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Blank #7 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "change the dates you’ll be away",
+            "confirm your travel insurance",
+            "give you extra time off work",
+            "revise our vacation policy"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "have difficulty meeting",
+            "insist on changes to",
+            "need an explanation of",
+            "refuse to follow"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "different in terms of their",
+            "ignoring such vacation",
+            "now changing such strict",
+            "popular because of their"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "approve 2 months’ vacation",
+            "forward your message upwards",
+            "grant your revised request",
+            "hire your temporary replacement"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "Africa",
+            "Canada",
+            "Japan",
+            "Mexico"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "From: amalane@redmail.com To: llance@greenmail.com Subject: Gardening Hey Lucy, Any interest in planting a vegetable garden? It’d be a great way to get cheap, nutritious food. I know you’re not a fan of dirt, but it could be fun! Check out the brochure! Since we’re first time gardeners, I’d suggest starting with something simple. Obviously, we’d want to avoid growing [1 _____] . Also, our yard is very sunny, so it could be difficult to grow [2 _____] . Of course, we’d definitely need to plant pumpkin, since, as you know, I love pumpkin pies. We could work something out even though they require [3 _____] For fresh pies, I accept the challenge!Let’s check out the gardening centre after dinner. It sounds like the [4 _____] place in town. Also, I’ll stop by the library for a gardening guide since the brochure doesn’t provide complete information for each plant. The brochure mentions harvest time for only [5 _____] . That’s something we’d definitely need to know! Best, Alan",
+      "inline_cloze_text": "From: amalane@redmail.com\nTo: llance@greenmail.com\nSubject: Gardening Hey Lucy, Any interest in planting a vegetable garden? It’d be a great way to get cheap, nutritious food. I know you’re not a fan of dirt, but it could be fun! Check out the brochure! Since we’re first time gardeners, I’d suggest starting with something simple. Obviously, we’d want to avoid growing [[BLANK:1]] . Also, our yard is very sunny, so it could be difficult to grow [[BLANK:2]] . Of course, we’d definitely need to plant pumpkin, since, as you know, I love pumpkin pies. We could work something out even though they require [[BLANK:3]] For fresh pies, I accept the challenge!Let’s check out the gardening centre after dinner. It sounds like the [[BLANK:4]] place in town. Also, I’ll stop by the library for a gardening guide since the brochure doesn’t provide complete information for each plant. The brochure mentions harvest time for only [[BLANK:5]] . That’s something we’d definitely need to know! Best, Alan",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "watermelon",
+            "peas",
+            "tomatoes",
+            "carrots"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "spinach",
+            "peas",
+            "watermelon",
+            "carrots"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "plenty of space",
+            "warm and dry soil",
+            "lots of shade",
+            "specialized seed compost"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "most helpful",
+            "busiest",
+            "largest",
+            "most popular"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "carrots and spinach",
+            "watermelon and peas",
+            "spinach and tomatoes",
+            "pumpkin and carrots"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "What does Alan want Lucy to do?",
+          "options": [
+            "call the garden centre for information",
+            "research the harvest time of each plant",
+            "make a pumpkin pie for dinner",
+            "plant a vegetable garden with him"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Why does Alan think a garden is a good idea?",
+          "options": [
+            "He knows Lucy would enjoy it.",
+            "It is an affordable way to eat healthy food.",
+            "It will fill empty space in their yard.",
+            "He feels they don’t eat enough healthy food."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "Why did Alan attach the brochure to his email?",
+          "options": [
+            "to show her the new gardening centre in town",
+            "to provide examples of things they can grow",
+            "to encourage Lucy to plant a garden again",
+            "to explain what he’ll be doing this summer"
+          ],
+          "correct_index": 1
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A With most Canadians living in the southern part of the country, much of Canada’s 9.9 million square kilometres is uninhabited. Consequently, outdoor wilderness activities—such as hunting, fishing, camping, hiking, and canoeing—are suitable pastimes. Of these, camping has the widest appeal. More than one third of Canadian households contain camping equipment, and about one quarter of the population camps each and every year. More than 37 national parks plus innumerable provincial parks and private campgrounds regularly attract camping enthusiasts and issue thousands of permits each year.\n\nB .The most common camping choices in Canada range from posh, fully-equipped motorhomes to rustic wilderness camping with whatever the hiker can carry in a backpack. The most lavish option, the 6- to 13-metre-long motorhome, consumes tremendous amounts of fuel and requires large parking spaces in campgrounds. These campers should reserve their campsites well in advance. Retired couples sometimes take a year or more to travel around North America this way, perhaps in a cavalcade of up to a hundred vehicles. Another option is the RV trailer, which is shorter but requires a towing vehicle. RV trailers are far cheaper than motorhomes but still provide the conveniences of home.\n\nC. In Canada, motorhomes and RVs are costly to buy or rent and to use. For those requiring a cheaper alternative and willing to forgo homey conveniences, the lightweight tent trailer is a possibility. Typically costing less than $10,000, it’s easy to pull and manoeuvre. Essentially, it’s a collapsible tent-like structure mounted on a rectangular four-sided box attached to two wheels. The interior varies with the model, the more expensive ones including a rustic kitchen, beds, running water, and an electrical hookup. More stable than a tent, which sits on the ground, its construction may still lead to camper discomfort during extreme weather.\n\nD. Less restrictive and more economical than other mobile accommodations, tents can be used along designated hiking trails or in established campgrounds; though, regulations prevent tenters from pitching a tent anywhere they choose. Travellers driving or biking along the Trans-Canada highway, for example, will notice campgrounds that cater to motorhomes, tent trailers, and tenters. Some campgrounds have running water and showers, whereas others have only outhouses and outdoor cold-water taps. Reservations are accepted for any type of camping. Websites and books are available with detailed information about campsites in each province, facilitating vacation planning for adventurous campers.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Camping’s popularity in Canada is evidenced by the percentage of frequent campers.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Certain types of camping cannot be done spontaneously.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Some people who prefer one style of camping enjoy travelling in groups.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Camping is a growing trend among wilderness enthusiasts.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Campers should check where they are permitted to set up camp.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Campsites can be found across the length of Canada.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "People who",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "Language Decline\n\nThe numbers are in, and they’re grim: Three thousand of the world’s seven thousand languages are in decline and expected to perish by around 2100. While the most prevalent languages are taking a firmer hold across the globe, the extinction rate for languages is 25 per year. Charting language demise, UNESCO ranks dwindling languages on a scale ranging from “vulnerable” to “critically endangered.” The question is how, or whether, UNESCO or sovereign governments should intervene?\n\nConcerned language preservation organizations include the Canadian Association for Language Diversity (CALD), a charity whose goal is to prevent language extinctions. IALD spokesperson Norman Reideger says all endangered languages should be saved. “For individuals, language fosters a sense of personal identity. Language extinction means loss of priceless, irreplaceable cultural knowledge—the grammar, music, narratives, and even medical knowledge embedded in a language. A linguistically diverse planet is a healthy planet.”\n\nConcordia University linguistics professor Marianne Houseman deplores such use of biodiversity rhetoric in linguistics discourse. “Life is life, and language is language,” she clarifies. Houseman is skeptical about whether speakers of endangered languages benefit from linguistic preservation, noting that those who abandon their language may be acting in their own best interests by adapting to a naturally evolving socio-economic climate. “Whose needs are served by government-funded social—or socio-linguistic—engineering schemes?” asks Houseman, “Their proponents are typically nationalist regimes advancing their own territorial, political and economic agendas.”\n\nAnnalisa Ducharme, a Memorial University doctoral candidate, points out that a confounding factor is variation within a language. “One language can have multiple dialects—regional varieties,” says Ducharme, “If an endangered language is to be artificially propped up with government funded schools and preschools, as they do with some First Nation languages in Canada, then which—whose—version of the language should be deemed “essential” and therefore worth saving?”As well as First Nation languages, Duchenne points to French, which “has many dialects worth sustaining. Globally, France, Louisiana, and Africa have their own versions. In New Brunswick, French dialects include Quebecois, Acadian, and Chiac, a sub-dialect that blends Acadian French, English, and [aboriginal] Mi’kmaq.”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Annalisa Ducharme most likely objects to",
+          "options": [
+            "inflated claims about language preservation outcomes.",
+            "public programs to revitalize dying languages for political reasons.",
+            "denials about the rate of language extinction.",
+            "a simplistic categorization or definition of a language."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Marianne Houseman thinks language preservation programs should be",
+          "options": [
+            "modified.",
+            "continued.",
+            "consolidated.",
+            "abandoned."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Who holds directly opposing viewpoints?",
+          "options": [
+            "Ducharme and UNESCO",
+            "Houseman and Reideger",
+            "Reideger and Ducharme",
+            "Ducharme and Houseman"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Question 4",
+          "options": [
+            "investments in language immersion schools are defensible.",
+            "language preservation policies deserve public attention.",
+            "people stand to gain from speaking a lingua franca.",
+            "dying languages are a priceless cultural resource."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "hampered by the link between language and identity.",
+            "fraught with an array of sociopolitical complications.",
+            "warranted on the basis of disturbing global statistics.",
+            "essential for the sake of preserving indigenous cultures."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "the next generation",
+            "linguistic researchers",
+            "a range of First Nation groups",
+            "Michif speakers"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "professor",
+            "graduate student",
+            "CALD representative",
+            "United Nations"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "continue evolving",
+            "grow more diverse",
+            "make a comeback",
+            "become official"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "language standardization efforts",
+            "aggressive nationalist agendas",
+            "likely to proliferate",
+            "indulgent charity campaigns"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "unnecessary",
+            "linguistic",
+            "essential",
+            "arbitrary"
+          ],
+          "correct_index": 3
+        }
+      ],
+      "inline_cloze_text": "I’m Metis, of French and Cree descent. Having just 1,000 remaining speakers, Michif, the language of my people, is being sustained through Canadian federal government funded programs like those described in the article. The goal is to save it through transmission to 6. [[BLANK:6]] . I have two points. First, I remind the 7. [[BLANK:7]] that historically, the demise of Michif was anything but an organic process; Michif endured systematic government efforts to erase it. Michif therefore merits government efforts to help it 8. [[BLANK:8]] . I strongly disagree with the notion that language-targeted government redress and reconciliation programs are 9. [[BLANK:9]] . Second, Michif has several dialects; we chose to revitalize two. While Ms Ducharme may think targeting languages for revival is 10. [[BLANK:10]] , we think Michif is worth reviving.",
+      "secondary_passage": "I’m Metis, of French and Cree descent. Having just 1,000 remaining speakers, Michif, the language of my people, is being sustained through Canadian federal government funded programs like those described in the article. The goal is to save it through transmission to 6. _____ . I have two points. First, I remind the 7. _____ that historically, the demise of Michif was anything but an organic process; Michif endured systematic government efforts to erase it. Michif therefore merits government efforts to help it 8. _____ . I strongly disagree with the notion that language-targeted government redress and reconciliation programs are 9. _____ . Second, Michif has several dialects; we chose to revitalize two. While Ms Ducharme may think targeting languages for revival is 10. _____ , we think Michif is worth reviving."
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You have recently moved to another province and need your internet service set up. You chose the company you would like to go with and made an appointment. However, nobody arrived at the scheduled time.\n\nWrite an email to the company in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Explain the problem.",
+        "Tell them why you need internet service.",
+        "Suggest what the company should do now."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Internet Company",
+      "sample_answer": "Dear Customer Support Team,\n\nI am writing to express my frustration regarding a missed fibre-internet installation appointment (Order #55418) at my new apartment in Halifax yesterday, Thursday, October 15.\n\nHaving just relocated here from Ontario earlier this week, I selected your company specifically because your representative guaranteed prompt setup. My confirmed appointment window was between 9:00 a.m. and 1:00 p.m., and I stayed home unpacking within earshot of my buzzer the entire day. Unfortunately, no technician ever arrived, nor did anyone call or text to explain the delay.\n\nGetting connected immediately is critical for me because I start working remotely full-time as a systems analyst this Monday morning at 8:30 a.m., which requires stable high-speed internet for client video conferences and secure cloud servers. Without home internet, I am also burning through mobile data trying to update provincial utilities and banking records.\n\nTo resolve this fairly, please dispatch a priority technician tomorrow morning, waive the $75 installation fee, and apply a service credit to my first monthly bill for the wasted day.\n\nI look forward to your urgent confirmation today.\n\nSincerely,\nHannah Reid"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Your English instructor has assigned a final project. It will involve doing online research and presenting a 15-minute speech to the class. This project can be done either individually or in groups of three. Your instructor has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to work by myself on the final project.\nOption B: I want to do the project in a group of three.",
+      "option_a": "I want to work by myself on the final project.",
+      "option_b": "I want to do the project in a group of three.",
+      "sample_answer": "For our upcoming English final project, I would much rather complete the online research and 15-minute presentation in a group of three than work entirely by myself.\n\nFirst, collaborating with two classmates produces a far deeper, more engaging presentation for the whole class. Delivering a solo fifteen-minute speech can feel repetitive for listeners, whereas three teammates can divide subtopics cleanly, cross-check credible online sources together, and switch speakers naturally every five minutes to keep audience energy high.\n\nSecond, preparing in a small team eases public-speaking nerves while building practical teamwork skills that employers across Canada value every day. Rehearsing slides aloud in front of supportive group members makes it much easier to refine unclear arguments, trim wordy notes, and manage timing smoothly before presentation day.\n\nAdmittedly, group projects occasionally run into scheduling headaches or uneven workloads when one member procrastinates. However, with a compact team of just three students, setting clear research deadlines and a shared document on day one keeps everyone accountable without complicated coordination.\n\nFor both stronger academic quality and lower stress, working in a group of three is my clear preference."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend is worried about making a good impression on her first day at her new job. Give her advice about what she should and should not do on her first day.",
+      "sample_answer": "Jenna, take a deep breath—they picked you out of dozens of applicants for a reason, so you already belong there! To make a genuinely great first-day impression tomorrow, start with a few simple habits. Definitely plan to arrive ten or fifteen minutes early dressed slightly more polished than the everyday office dress code, and carry a small notebook and pen everywhere you go. People are going to throw tons of names, software logins, and team workflows at you on day one; jotting them down shows you're organized and saves you from awkwardly asking the exact same setup question three times by Thursday. Also, smile warmly, ask curious questions about how different departments collaborate, and say yes if teammates invite you out or into the breakroom for lunch! As for what you definitely shouldn't do: keep your phone tucked away on silent unless you're on break, resist saying \"At my old company we did it way faster this way\" before you understand why their current systems exist, and steer completely clear of any office gossip if a coworker vents about management. Just stay upbeat, observant, and friendly, and you'll crush your first day!"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you had to learn something new. Maybe you can talk about a time when you learned a new skill, a new language, or a new lesson. What was it, when did it happen, and how did it make you feel?",
+      "sample_answer": "Two winters ago, right after moving to Montreal, I decided to finally learn how to ice skate at age twenty-seven so I wouldn't spend four snowy months stuck indoors while my new friends went skating every weekend. During my very first Saturday morning adult lesson at the neighbourhood rink, my ankles wobbled nonstop and I clung desperately to the wooden boards while fearless six-year-olds glided circles around me! Honestly, falling twice on cold ice bruised my ego at first and made me feel super awkward. Still, I practiced balance and snowplow stops twice a week for a month, and the first evening I glided smoothly across an outdoor park rink under string lights, I felt proud and truly at home in winter."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This warm family scene takes place inside a bright kitchen where two parents and five children are happily baking cookies and tidying up together. Around the kitchen table on the left, a smiling mother in a red sweater holds a large bowl of dough while a boy wearing a blue apron stirs yellow batter beside a little girl in pink perched on a stool licking a spoon. Right at the front corner of the table, two eager kids are reaching out toward a metal tray lined with freshly baked cookies. Over by the counter on the right, the father wears blue rubber gloves and passes a washed plate to a barefoot boy in a red apron sitting right up on the countertop."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Plenty of lively family moments are about to happen in this busy kitchen. First, the two kids reaching across the front of the table are definitely going to snatch a couple of warm cookies onto their red plates before their mother playfully tells them not to spoil their dinner. Right behind them, the boy stirring the yellow mixing bowl and his mom will spoon another batch of cookie dough onto a baking sheet for the oven, while the little girl on the stool gets batter smudged across her cheeks. Over on the right side, the dad in rubber gloves and the boy sitting on the counter will dry the last few dishes with that green towel so everyone can share fresh cookies together."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You are a teacher at the local elementary school. You need to plan a field trip for the kids. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade a co-worker that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part. Train Ride - Ride a 100-year-old train - Learn about the history and future of railway transportation - $5 per child Aquarium Explorer - Just opened in your city last month - Learn about sea creatures and marine ecosystems - $10 per child, includes lunch",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Train Ride",
+          "badge": "Option A",
+          "price": "$5 per child",
+          "specs": [
+            "Ride a 100-year-old train",
+            "Learn about the history and future of railway transportation",
+            "$5 per child"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Aquarium Explorer",
+          "badge": "Option B",
+          "price": "$10 per child",
+          "specs": [
+            "Just opened in your city last month",
+            "Learn about sea creatures and marine ecosystems",
+            "$10 per child, includes lunch"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "City Hall Tour",
+        "badge": "Your co-worker’s Choice",
+        "price": "",
+        "specs": [
+          "See government officers at work",
+          "Sit and watch a city council meeting",
+          "Free for everyone"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You are a teacher at the local elementary school. You need to plan a field trip for the kids. There are two choices. Using the pictures and information, choose the option that you prefer. In the part, you will need to persuade a co-worker that this is the best choice. If you do not choose, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your co-worker is suggesting another field trip.Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Claire, I get why the City Hall Tour caught your attention since admission is free for everyone, but asking thirty energetic elementary school kids to quietly watch government officers at work and sit still through a formal city council meeting is honestly going to leave them fidgeting and bored within fifteen minutes! Aquarium Explorer is a much better fit for their age group: it just opened in our city last month, so the kids will be buzzing with excitement to explore a brand-new attraction and learn hands-on about sea creatures and marine ecosystems. Plus, at just $10 per child with lunch included, families get awesome educational value without even having to pack lunches that morning."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You are taking a college course and have a group project due week. One of your group members, Andy, has not completed his part of the project because he has been busy at work. He wants to ask for an extension. The instructor, Ms. Pratt, said that she would only give extensions for special situations.\nChoose ONE:EITHER\nTalk to Andy. Explain why he must complete his work.\nOR\nTalk to Ms. Pratt. Explain why your group should get an extension.",
+      "sample_answer": "Andy, we really need to talk honestly about our group presentation due next week. I know your work shifts have been brutal lately, but asking Ms. Pratt for an extension right now is way too risky—she made it crystal clear on the syllabus that extensions are strictly reserved for documented emergencies, not busy work schedules, and if she says no on Thursday, all four of us will tank our grade with an incomplete project. Instead of gambling on an extension, let's hop on a video call at eight tonight for forty-five minutes: I'll help you map out your slide outline and key sources so you can knock out your section cleanly over the next two evenings."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think that all Canadian citizens over 18 years old must be required to vote in government elections? Explain your reasons.",
+      "sample_answer": "Although low voter turnout during elections can be frustrating to watch, I don't believe all Canadian citizens over eighteen should be legally required to vote. In a free democratic society like Canada, political participation derives its value from genuine personal conviction, and freedom of expression reasonably includes the right to abstain if a citizen feels unrepresented by every party on the ballot. Forcing reluctant or completely uninformed residents into polling booths under threat of government fines wouldn't suddenly create thoughtful civic engagement; many people would simply check the top name on the paper or spoil their ballots just to avoid a penalty, distorting election results rather than strengthening democracy. Furthermore, fining non-voters tends to punish vulnerable Canadians disproportionately—such as single parents juggling multiple shift jobs, isolated seniors facing winter mobility barriers, or remote residents lacking updated identification documents. Admittedly, countries like Australia achieve over ninety percent turnout through compulsory voting laws. Even so, Canada would be much better served by expanding high-school civics classes, offering flexible advance and online voting options, and inspiring citizens positively rather than turning a democratic right into a legal obligation."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at an interior decorating store and see an interesting wallpaper design. Your friend, Laura, has been wanting to change the look of her room. Call Laura and describe in detail what the wallpaper design looks like, and ask if she would be interested in using it for her room.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/7/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Laura, I popped into Crown Interiors on my lunch break and spotted the prettiest botanical wallpaper roll that immediately made me think of your bedroom makeover! It has a warm, soft cream-peach background with slender curling green vines and bright green leaves climbing vertically in gentle waves, and fluttering right between the vines are vivid patterned butterflies with crisp black outlines in royal blue, sunny yellow, magenta-pink, bright orange, and turquoise, mixed with little red and purple flowers. It feels super airy, cheerful, and nature-inspired without overwhelming the room, especially if you used it as an accent wall behind your headboard. Want me to grab a free sample swatch so you can tape it against your wall tonight?"
+    }
+  ],
+  "mock_number": 14
+}

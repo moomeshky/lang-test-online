@@ -1,0 +1,1430 @@
+{
+  "totals": {
+    "READY": 99,
+    "NEEDS_FIX": 48,
+    "EMPTY_STUB": 115
+  },
+  "summary": {
+    "celpip_l1": {
+      "READY": 1,
+      "NEEDS_FIX": 1,
+      "EMPTY_STUB": 18
+    },
+    "celpip_l2": {
+      "READY": 0,
+      "NEEDS_FIX": 3,
+      "EMPTY_STUB": 19
+    },
+    "celpip_l3": {
+      "READY": 0,
+      "NEEDS_FIX": 1,
+      "EMPTY_STUB": 19
+    },
+    "celpip_l4": {
+      "READY": 0,
+      "NEEDS_FIX": 1,
+      "EMPTY_STUB": 19
+    },
+    "celpip_l5": {
+      "READY": 0,
+      "NEEDS_FIX": 2,
+      "EMPTY_STUB": 19
+    },
+    "celpip_l6": {
+      "READY": 0,
+      "NEEDS_FIX": 1,
+      "EMPTY_STUB": 19
+    },
+    "celpip_r1": {
+      "READY": 0,
+      "NEEDS_FIX": 2,
+      "EMPTY_STUB": 1
+    },
+    "celpip_r2": {
+      "READY": 0,
+      "NEEDS_FIX": 3,
+      "EMPTY_STUB": 0
+    },
+    "celpip_r3": {
+      "READY": 0,
+      "NEEDS_FIX": 2,
+      "EMPTY_STUB": 0
+    },
+    "celpip_r4": {
+      "READY": 0,
+      "NEEDS_FIX": 4,
+      "EMPTY_STUB": 0
+    },
+    "celpip_s1": {
+      "READY": 13,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "celpip_s2": {
+      "READY": 11,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "celpip_s5": {
+      "READY": 0,
+      "NEEDS_FIX": 9,
+      "EMPTY_STUB": 0
+    },
+    "celpip_s6": {
+      "READY": 6,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "celpip_s7": {
+      "READY": 7,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "celpip_s8": {
+      "READY": 3,
+      "NEEDS_FIX": 19,
+      "EMPTY_STUB": 1
+    },
+    "celpip_w1": {
+      "READY": 15,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "celpip_w2": {
+      "READY": 14,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "fib_rw": {
+      "READY": 1,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "sst": {
+      "READY": 1,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "tcf_ce": {
+      "READY": 7,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "tcf_ee2": {
+      "READY": 15,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "tef_a": {
+      "READY": 3,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "tef_b": {
+      "READY": 1,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    },
+    "tef_eo1": {
+      "READY": 1,
+      "NEEDS_FIX": 0,
+      "EMPTY_STUB": 0
+    }
+  },
+  "ready": [
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_l1",
+      "id": "crawler_l_1_s16_a",
+      "title": "Problem Solving:  (Section)"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_e78767b7f14e",
+      "title": "Giving Advice to a Friend Preparing for an"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_bee675f8a7a5",
+      "title": "Advice for Returning to Hometown"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_8a606a5f3f3e",
+      "title": "Preparing for an Important Exam"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_44e0618904a1",
+      "title": "Advising a Neighboring Musician"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_b04bea841493",
+      "title": "Advice on First Canadian Winter"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_4c57f7735343",
+      "title": "Preparing for Tomorrow's Exam"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_ac19a9cfc8ca",
+      "title": "Advice for Moving Abroad"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_4a136d785ba3",
+      "title": "Advising a Friend Moving to a New City"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_a351688da8a7",
+      "title": "Giving Exam Preparation Advice to a Friend"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_2613e496cc2a",
+      "title": "Decluttering a Small Apartment"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_8b8135a75967",
+      "title": "Advice on Cleaning a Dorm Room"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_3824e427d372",
+      "title": "Giving Advice on Adapting to a New City"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s1",
+      "id": "studio_5c7cbbd374d5",
+      "title": "Surviving Your First Canadian Winter"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_044d4fe4ae35",
+      "title": "A Special Memorable Purchase"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_177c3929a1ea",
+      "title": "Memorable Car Trip"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_9f866f0ad0c7",
+      "title": "Sharing a Memorable Food Experience"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_23634fdee35d",
+      "title": "Saving Up for an Expensive Item"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_0cfe03bed1a2",
+      "title": "A Major Life-Changing Decision"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_c5a482b62ab6",
+      "title": "An Accidental Discovery"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_d252b6f08c04",
+      "title": "A Time When You Helped Someone"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_f57b8fa54bde",
+      "title": "Helping Someone in Need"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_a38ac78ddb78",
+      "title": "Discovering a New Neighborhood Shop"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_8fcba6ee3ce7",
+      "title": "Reconnecting with a Childhood Friend"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s2",
+      "id": "studio_5f6e4f267c2f",
+      "title": "A Major Life-Changing Decision"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s6",
+      "id": "studio_9299f571137c",
+      "title": "Dealing with an Untidy Roommate"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s6",
+      "id": "studio_5e5d2e3d53fb",
+      "title": "Handling a Group Project Conflict"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s6",
+      "id": "studio_17fb1b075450",
+      "title": "Roommate Cleaning Conflict"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s6",
+      "id": "studio_5358dd912cd7",
+      "title": "Resolving Accommodation Conflict"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s6",
+      "id": "studio_a98e3cc93f7d",
+      "title": "Choosing a Farewell Gift Strategy"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s6",
+      "id": "studio_f198b169955b",
+      "title": "Addressing Loud Pets and a Visiting Cousin"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_9ba6eb434ce4",
+      "title": "Screen Time for Toddlers"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_2072d89f13fd",
+      "title": "Extracurricular Activities for Children"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_44b83fdde0f7",
+      "title": "Public Figures and Personal Conduct"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_bccb30b232fc",
+      "title": "Encouraging Children to Read Books vs. Usi"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_b2666dba3ed5",
+      "title": "Banning Vehicles in Downtown Areas"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_7e85a1896d36",
+      "title": "Mandatory Arts Classes in High Schools"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s7",
+      "id": "studio_90a17f6cf30c",
+      "title": "Coal-Fired vs. Solar Electricity"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s8",
+      "id": "studio_442ca60ee550",
+      "title": "Explaining the Bizarre Office Desk Monster"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s8",
+      "id": "studio_aa11d7349395",
+      "title": "Unusual Display at the Shopping Centre Par"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_s8",
+      "id": "studio_2b726e812656",
+      "title": "An Unusual Office Scene with Animals"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_948df8680f23",
+      "title": "Delayed Work Reward Gift Card"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_4dd1df71e535",
+      "title": "Email to Restaurant Manager Regarding Diet"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_cc3b94826026",
+      "title": "Delayed Gift Card from HR"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_0fa1ff4777bd",
+      "title": "Rescheduling Furniture Delivery"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_1120656da88b",
+      "title": "Inquiring About Delayed Performance Reward"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_cd403c303ac2",
+      "title": "Complaining About Defective Laptop Repair "
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_b9d046b65313",
+      "title": "Inquiring About a Laptop Repair Warranty"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_dabbf2bc8506",
+      "title": "Complaining About Defective Pants"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_adf0aae835fd",
+      "title": "Inquiring About Painting Classes"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_c36f5e30e198",
+      "title": "Email Regarding Delayed Gift Card"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_82e33aa0128a",
+      "title": "Inquiring About an Online Course Platform "
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_f4c63312a559",
+      "title": "Requesting a Schedule Change for a Fitness"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_596a1a12d05f",
+      "title": "Complaint Regarding Damaged Furniture Deli"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_d0a110d772a7",
+      "title": "Email to HR Regarding Delayed Gift Card"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w1",
+      "id": "studio_26d258b37d39",
+      "title": "Requesting a Schedule Change for a Gym Yog"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_5f0059fe7e5f",
+      "title": "Conference Transportation Options"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_c00f423981c4",
+      "title": "Community Centre Space Allocation"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_d144b158ce11",
+      "title": "Choosing a Community Study Space: Shared L"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_e235796f3d30",
+      "title": "Work-Related Conference Transportation"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_66bebc6c17a7",
+      "title": "Scheduling Workplace Safety Training"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_8195cc720485",
+      "title": "High School Lunchtime Campus Policies"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_a63bba8ade02",
+      "title": "Transportation Options for Work Conference"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_fba6820daed8",
+      "title": "Community Centre Additional Space: Fitness"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_4d6a3334decf",
+      "title": "Community Center Library Improvements"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_2e184a64489e",
+      "title": "Conference Travel Options for Colleagues"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_4f4098d01e6e",
+      "title": "Community Proposal: Renaming Neighborhood "
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_162eaf8719b5",
+      "title": "Renaming Neighborhood Streets"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_36c44a8ec10c",
+      "title": "Choosing Travel Arrangements for Conferenc"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "celpip_w2",
+      "id": "studio_e3ad2b0f33c8",
+      "title": "Community Facility: Swimming Pool vs. Libr"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "fib_rw",
+      "id": "pte-core-fib_rw-fc3d5f",
+      "title": "Part 2: Reading"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "sst",
+      "id": "pte-core-summarize-spoken-text-c2e035",
+      "title": "Part 3: Listening"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-6b84a3",
+      "title": "TCF Canada Placement Check"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-219df4",
+      "title": "Get thefull practice set"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-f5a295",
+      "title": "Practice shows you the format.A structured"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-7684e7",
+      "title": "Free TEF and TCF practice tests"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-30ef5f",
+      "title": "TCF Canada Demo Mock Exam"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-2692a8",
+      "title": "Where can I find a free TEF Canada practic"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ce",
+      "id": "tcf-canada-tcf-reading-b2d089",
+      "title": "How many sections are in TCF Canada?"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-c53f00",
+      "title": "Writing section page"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tcf-canada-tcf-ee2-1659c8",
+      "title": "Exam questions,answered."
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-371ed3",
+      "title": "Free TEF practice"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tcf-canada-tcf-ee2-4e48be",
+      "title": "Are unofficial TCF sample questions the sa"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-c11130",
+      "title": "TEF Canada Demo Mock Exam"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tcf-canada-tcf-ee2-d386ba",
+      "title": "Still have exam questions?Ask them live."
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-258e5b",
+      "title": "Listening section page"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tcf-canada-tcf-ee2-867488",
+      "title": "Are these sample questions from a real TEF"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tcf-canada-tcf-ee2-50227a",
+      "title": "Are practice-test scores the same as offic"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-a47e8d",
+      "title": "TEF Canada practice test: sample questions"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-5220ed",
+      "title": "Reading section page"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tcf-canada-tcf-ee2-666fe2",
+      "title": "TCF Canada practice test"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-afdd8f",
+      "title": "More TEF Canada practice test questions, n"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-a6302d",
+      "title": "TEF Canada Placement Check"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tcf_ee2",
+      "id": "tef-canada-tcf-ee2-39a87b",
+      "title": "Fewer than 100 questions"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tef_a",
+      "id": "tef-canada-tef-a-20bd48",
+      "title": "Learn More AboutAllTEF Canada ExamModules"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tef_a",
+      "id": "tef-canada-tef-a-2ab232",
+      "title": "TEF Listening Section Simplified: Importan"
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tef_a",
+      "id": "tef-canada-tef-a-3a097a",
+      "title": "Prepare yourself for section A of the TEF "
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tef_b",
+      "id": "tef-canada-tef-b-30f26c",
+      "title": "Prepare yourself for section B of the TEF "
+    },
+    {
+      "bucket": "READY",
+      "missing": [],
+      "task": "tef_eo1",
+      "id": "tef-canada-tef-eo1-8feb3c",
+      "title": "Speaking section page"
+    }
+  ],
+  "needsFix": [
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l1",
+      "id": "studio_f5b8f82305fa",
+      "title": "Visiting a Library for a History Class Ass"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l2",
+      "id": "studio_a42576613960",
+      "title": "Planning a Community Conference"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l2",
+      "id": "studio_68cc6a53555f",
+      "title": "Returning a Winter Jacket"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l2",
+      "id": "studio_a6310e071b36",
+      "title": "Enrolling a Child in Daycare"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l3",
+      "id": "studio_29de4cb227f3",
+      "title": "Comparing Different Types of Daycare Cente"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l4",
+      "id": "studio_6eb8ac536a26",
+      "title": "New Discount Retail Store Opening in the N"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l5",
+      "id": "studio_efea360691e9",
+      "title": "Coordinating Travel Arrangements for a Tor"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l5",
+      "id": "studio_1bdec9d65804",
+      "title": "Company Wellness Program and Fitness Optio"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "audio_url"
+      ],
+      "task": "celpip_l6",
+      "id": "studio_6cd0179d3832",
+      "title": "Perspectives on Employee Well-Being and Wo"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "inline_cloze_text"
+      ],
+      "task": "celpip_r1",
+      "id": "studio_8fe78b431b78",
+      "title": "Email to Municipality Regarding a Tree Rep"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "inline_cloze_text"
+      ],
+      "task": "celpip_r1",
+      "id": "studio_701599d59c82",
+      "title": "Replacing a Troublesome Yard Tree"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "inline_cloze_text"
+      ],
+      "task": "celpip_r2",
+      "id": "studio_97281e5e7427",
+      "title": "Snowboarding Resort Vacation Booking Sched"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "inline_cloze_text"
+      ],
+      "task": "celpip_r2",
+      "id": "studio_0aef3124f15c",
+      "title": "Choosing Gift Baskets for Family"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)",
+        "inline_cloze_text"
+      ],
+      "task": "celpip_r2",
+      "id": "studio_97d817d661c9",
+      "title": "Montreal Urban Farming and Bee Keeping Wor"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)"
+      ],
+      "task": "celpip_r3",
+      "id": "studio_1d2488d8871d",
+      "title": "The History of Canadian Coins"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)"
+      ],
+      "task": "celpip_r3",
+      "id": "studio_1c8f44fe8a42",
+      "title": "The Historical Introduction of Camels in B"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)"
+      ],
+      "task": "celpip_r4",
+      "id": "studio_db46db6bd288",
+      "title": "Urban Expansion and Wildlife Habitats"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)"
+      ],
+      "task": "celpip_r4",
+      "id": "studio_244f37ea730d",
+      "title": "Adaptive Management Styles in Modern Busin"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)"
+      ],
+      "task": "celpip_r4",
+      "id": "studio_e68fa3aa1d72",
+      "title": "The Evolution and Consumer Perception of R"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "mcq_items(0)"
+      ],
+      "task": "celpip_r4",
+      "id": "studio_13338d7e202d",
+      "title": "Impact of Long-Distance Running on Knee Jo"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_specs(<3)",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_def6a05b7c82",
+      "title": "Choosing a Learning Aid Gift for Sister's "
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_image",
+        "optB_specs(<3)",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_2bbf202ecc2e",
+      "title": "Choosing an Iron for a Friend"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_specs(<3)",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_879ce7cba287",
+      "title": "Choosing a Cooling System for a New Home"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_specs(<3)",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_f262da5c849e",
+      "title": "Choosing an Iron: Traditional vs. Modern"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_specs(<3)",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_af1ff0d55642",
+      "title": "Choosing a Sister's Birthday Educational G"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_specs(<3)",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_ab47d00975f1",
+      "title": "Choosing Neighborhood Investment: Bookstor"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_image",
+        "optA_specs(<3)",
+        "optB_image",
+        "optB_specs(<3)",
+        "optC_image",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_258559a81291",
+      "title": "Choosing a Video Game Console"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_specs(<3)",
+        "optB_specs(<3)",
+        "optC_image",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_d0acca6ef1e8",
+      "title": "Choosing Travel Blankets"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "optA_image",
+        "optA_specs(<3)",
+        "optB_image",
+        "optB_specs(<3)",
+        "optC_image",
+        "optC_specs(<3)"
+      ],
+      "task": "celpip_s5",
+      "id": "studio_fca7ade7bcd6",
+      "title": "Choosing an Iron"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_c9cb1b30fe9f7c51",
+      "title": "Unusual Building Along Commute"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_7d54ab7752b1c479",
+      "title": "Unique Painting of Strange Bird"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_700ab192e0a1af67",
+      "title": "Unusual Furniture Piece in Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_284ff128814a0a5f",
+      "title": "Unique Store Coffee Table"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_5818ed15dec99478",
+      "title": "Highway Hazard in Western Canada"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_30db488ea81e2dce",
+      "title": "Students' Unusual Tree Protest"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_13746ee76c01494c",
+      "title": "Strange Roadside Sight"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_45b73479b0dcef24",
+      "title": "Boy's Unusual Activity in Park"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_dec64ede6eecf117",
+      "title": "Interesting Couch for Mom"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_1eef2df178438e65",
+      "title": "Unusual Chair in a Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_b4b1884f3adcea3e",
+      "title": "Interesting Hat at Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_fe8f2120d95bed82",
+      "title": "Unusual Clock in a Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_2fdb556ea0a062a0",
+      "title": "Painting Seen at Art Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_5c4a37bf5d22fb0b",
+      "title": "Strange Chair at Furniture Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_4ebcb8f206ca5940",
+      "title": "Detailed Unusual Umbrella"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_ff5d7693ec4db384",
+      "title": "Unusual Tea Set in a Store"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_dbed951601c2ecf9",
+      "title": "Strange Animal on African Safari"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_81d79102d038e973",
+      "title": "Comparing Two Interesting Trip Hotels"
+    },
+    {
+      "bucket": "NEEDS_FIX",
+      "missing": [
+        "sample_answer",
+        "image_prompt"
+      ],
+      "task": "celpip_s8",
+      "id": "crawler_548574862a602def",
+      "title": "Out-of-the-Ordinary City Adventure"
+    }
+  ],
+  "emptyStubIds": [
+    "crawler_l_1_s24_a",
+    "crawler_l_1_s19_a",
+    "crawler_l_1_s18_a",
+    "crawler_l_1_s17_a",
+    "crawler_l_1_s22_a",
+    "crawler_l_1_s21_a",
+    "crawler_l_1_s33_a",
+    "crawler_l_1_s29_a",
+    "crawler_l_1_s28_a",
+    "crawler_l_1_s26_a",
+    "crawler_l_1_s25_a",
+    "crawler_l_1_s23_a",
+    "crawler_l_1_s20_a",
+    "crawler_l_1_s27_a",
+    "crawler_l_1_s31_a",
+    "crawler_l_1_s32_a",
+    "crawler_l_1_s30_a",
+    "crawler_l_1_s15_a",
+    "crawler_l_2_s15_a",
+    "crawler_l_2_s19_a",
+    "crawler_l_2_s21_a",
+    "crawler_l_2_s23_a",
+    "crawler_l_2_s25_a",
+    "crawler_l_2_s26_a",
+    "crawler_l_2_s29_a",
+    "crawler_l_2_s32_a",
+    "crawler_l_2_s18_a",
+    "crawler_l_2_s31_a",
+    "crawler_l_2_s20_a",
+    "crawler_l_2_s22_a",
+    "crawler_l_2_s24_a",
+    "crawler_l_2_s17_a",
+    "crawler_l_2_s28_a",
+    "crawler_l_2_s27_a",
+    "crawler_l_2_s16_a",
+    "crawler_l_2_s30_a",
+    "crawler_l_2_s33_a",
+    "crawler_l_3_s15_a",
+    "crawler_l_3_s19_a",
+    "crawler_l_3_s21_a",
+    "crawler_l_3_s29_a",
+    "crawler_l_3_s32_a",
+    "crawler_l_3_s27_a",
+    "crawler_l_3_s24_a",
+    "crawler_l_3_s22_a",
+    "crawler_l_3_s20_a",
+    "crawler_l_3_s26_a",
+    "crawler_l_3_s18_a",
+    "crawler_l_3_s17_a",
+    "crawler_l_3_s23_a",
+    "crawler_l_3_s28_a",
+    "crawler_l_3_s30_a",
+    "crawler_l_3_s33_a",
+    "crawler_l_3_s25_a",
+    "crawler_l_3_s31_a",
+    "crawler_l_3_s16_a",
+    "crawler_l_4_s20_a",
+    "crawler_l_4_s25_a",
+    "crawler_l_4_s16_a",
+    "crawler_l_4_s17_a",
+    "crawler_l_4_s18_a",
+    "crawler_l_4_s24_a",
+    "crawler_l_4_s31_a",
+    "crawler_l_4_s30_a",
+    "crawler_l_4_s28_a",
+    "crawler_l_4_s26_a",
+    "crawler_l_4_s32_a",
+    "crawler_l_4_s27_a",
+    "crawler_l_4_s29_a",
+    "crawler_l_4_s23_a",
+    "crawler_l_4_s21_a",
+    "crawler_l_4_s15_a",
+    "crawler_l_4_s22_a",
+    "crawler_l_4_s19_a",
+    "crawler_l_4_s33_a",
+    "crawler_l_5_s29_a",
+    "crawler_l_5_s15_a",
+    "crawler_l_5_s17_a",
+    "crawler_l_5_s20_a",
+    "crawler_l_5_s18_a",
+    "crawler_l_5_s19_a",
+    "crawler_l_5_s21_a",
+    "crawler_l_5_s22_a",
+    "crawler_l_5_s30_a",
+    "crawler_l_5_s31_a",
+    "crawler_l_5_s32_a",
+    "crawler_l_5_s33_a",
+    "crawler_l_5_s23_a",
+    "crawler_l_5_s24_a",
+    "crawler_l_5_s25_a",
+    "crawler_l_5_s26_a",
+    "crawler_l_5_s27_a",
+    "crawler_l_5_s28_a",
+    "crawler_l_5_s16_a",
+    "crawler_l_6_s26_a",
+    "crawler_l_6_s28_a",
+    "crawler_l_6_s27_a",
+    "crawler_l_6_s33_a",
+    "crawler_l_6_s17_a",
+    "crawler_l_6_s31_a",
+    "crawler_l_6_s30_a",
+    "crawler_l_6_s18_a",
+    "crawler_l_6_s22_a",
+    "crawler_l_6_s25_a",
+    "crawler_l_6_s29_a",
+    "crawler_l_6_s23_a",
+    "crawler_l_6_s21_a",
+    "crawler_l_6_s24_a",
+    "crawler_l_6_s32_a",
+    "crawler_l_6_s19_a",
+    "crawler_l_6_s20_a",
+    "crawler_l_6_s15_a",
+    "crawler_l_6_s16_a",
+    "studio_e88686e6eadc",
+    "studio_40676f3cdc94"
+  ]
+}

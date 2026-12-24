@@ -1,3 +1,4 @@
+import urllib.request
 import re
 CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, simple everyday cartoon people and objects, clean uncluttered light background:"
 
@@ -70,6 +71,53 @@ TASK_VISUAL_RULES = {
     "celpip_r2": "OFFICIAL CELPIP R2 DIAGRAM: Bright, crisp, organized flat informational brochure, flyer, schedule, or comparison chart WITH clear readable English headings, short labels, prices, and bullet sections (text IS required for R2).",
     "describe_image": "INFORMATIVE VISUAL: Crisp, uncluttered real-world scene, chart, or visual with clear focal elements to describe.",
 }
+
+def get_row(qid):
+    return SB.table("exam_questions").select("*").eq("id", qid).single().execute().data
+
+def generate_r2_svg(row):
+    api_key = ENV.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Missing GEMINI_API_KEY in .env.local")
+    c = dict(row.get("content") or {})
+    title = str(row.get("title") or "Informational Brochure").strip()
+    text = str(c.get("passage_text") or c.get("passage") or c.get("document_2") or c.get("prompt_text") or "").strip()
+    if len(text) < 30:
+        raise RuntimeError("No readable passage_text found to build R2 SVG diagram.")
+    prompt = f"""Create a clean, crisp, modern, official CELPIP Reading Part 2 informational brochure/schedule/diagram as a SINGLE standalone SVG.
+Rules:
+- Root element MUST be: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" font-family="Arial, Helvetica, sans-serif">
+- Light clean white/slate card layout with a dark header banner, distinct colored section boxes/tables, clear typography, zero overlapping text.
+- Include ALL key facts, names, locations, times, prices, and rules EXACTLY as written in the source text below. Do NOT invent fake numbers or gibberish.
+- Output ONLY the raw <svg>...</svg> markup (no markdown fences, no commentary).
+
+Title: {title}
+Source text:
+{text[:3000]}"""
+
+    models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"]
+    svg_text = None
+    last_err = None
+    for model in models:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+            body = json.dumps({
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.15, "maxOutputTokens": 4096},
+            }).encode("utf-8")
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            txt = data["candidates"][0]["content"]["parts"][0]["text"]
+            txt = re.sub(r"^```(?:svg|xml|html)?|```$", "", txt.strip(), flags=re.I | re.M).strip()
+            if "<svg" in txt and "</svg>" in txt:
+                svg_text = txt[txt.index("<svg"):txt.rindex("</svg>") + 6]
+                break
+        except Exception as e:
+            last_err = e
+    if not svg_text:
+        raise RuntimeError(f"Gemini SVG generation failed: {last_err}")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n' + svg_text).encode("utf-8")
 
 def sync_pair_image(qid, new_url, new_prompt=None):
     row = SB.table("exam_questions").select("id, task_code, content").eq("id", qid).single().execute().data
@@ -232,6 +280,7 @@ async function loadRows(){
           <button onclick="genAudio('${r.id}', this)">تولید صدا</button>
           <label class="btn vidbtn">آپلود MP4<input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)"></label>
           <button class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>
+          <button style="background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="deleteRow('${r.id}', this)">حذف</button>
         </div>
       </div>
       <div style="margin-top:8px;display:grid;gap:6px;">
@@ -241,7 +290,9 @@ async function loadRows(){
         <div><button class="sec" onclick="saveEdit('${r.id}', this)">ذخیره ویرایش</button></div>
       </div>
       ${r.audit_notes ? `<div class="note">${esc(r.audit_notes)}</div>` : ''}
-      ${imgSrc ? `<div style="margin-top:8px;"><img src="${esc(imgSrc)}" style="max-height:160px;border-radius:8px;border:1px solid #334155;" onerror="this.outerHTML='<span style=&quot;color:#fca5a5;font-size:12px;&quot;>لینک فعلی تصویر خراب است (404)</span>'"></div>` : ''}
+      ${(function(){const tx=[c.transcript,c.audio_script,c.dialogue,c.script,c.passage_text].find(x=>typeof x==="string"&&x.trim())||(Array.isArray(c.segments)?c.segments.map(sg=>sg&&((sg.transcript||sg.text)||"")).filter(Boolean).join("\n\n"):"")||"";return tx?"<div style=\"margin-top:10px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;font-size:12px;line-height:1.6;max-height:180px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left;\"><div style=\"font-weight:700;color:#93c5fd;margin-bottom:4px;\">Transcript / Script:</div>"+esc(tx)+"</div>":"";})()}
+      ${c.audio_url ? `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><audio controls preload="none" src="${esc(c.audio_url)}" style="height:36px;max-width:100%;" onerror="this.nextElementSibling.style.display='inline'"></audio><span style="display:none;color:#fca5a5;font-size:12px;">لینک فعلی فایل صوتی خراب است (404)</span><a href="${esc(c.audio_url)}" target="_blank" style="font-size:11px;color:#60a5fa;">باز کردن فایل صوتی</a></div>` : ""}
+      ${imgSrc ? `<div style="margin-top:8px;"><a href="${esc(imgSrc)}" target="_blank" rel="noopener" title="باز کردن عکس در اندازه اصلی" style="display:inline-block;"><img src="${esc(imgSrc)}" style="max-height:240px;max-width:100%;border-radius:8px;border:1px solid #334155;cursor:zoom-in;" onerror="this.parentElement.outerHTML='<span style=&quot;color:#fca5a5;font-size:12px;&quot;>لینک فعلی تصویر خراب است (404)</span>'"></a><div style="margin-top:4px;"><a href="${esc(imgSrc)}" target="_blank" rel="noopener" style="font-size:11px;color:#60a5fa;">باز کردن عکس با اندازه کامل ↗</a></div></div>` : ''}
       ${prompts.length ? `<div class="prompts"><b>Google Flow Prompts:</b>\n${prompts.map((p,i)=>`[${i+1}] ${esc(p)}`).join('\n\n')}</div><div style="margin-top:6px;"><button class="sec" onclick="copyText(${JSON.stringify(prompts.join('\n\n'))})">کپی پرامپت‌های Flow</button></div>` : ''}
     </div>`;
   }).join('');
@@ -312,6 +363,16 @@ async function publishRow(id, btn){
     await loadRows();
   } finally { btn.disabled = false; btn.textContent = 'انتشار در سایت'; }
 }
+async function deleteRow(id, btn) {
+  if (!confirm('آیا مطمئن هستی که سوال ' + id + ' برای همیشه از Supabase حذف شود؟')) return;
+  btn.disabled = true; btn.textContent = 'در حال حذف...';
+  try {
+    const res = await fetch('/api/delete', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const d = await res.json();
+    showLog(d.ok ? 'Deleted ' + id + '!' : (d.error || 'Error'));
+    await loadRows();
+  } finally { btn.disabled = false; btn.textContent = 'حذف'; }
+}
 loadRows();
 </script>
 </body></html>"""
@@ -351,12 +412,63 @@ class Handler(http.server.BaseHTTPRequestHandler):
         try:
             if u.path == "/api/generate-image":
                 qid = json.loads(body.decode("utf-8"))["id"]
+                row = get_row(qid)
+                if (row.get("task_code") or row.get("task_type") or "") == "celpip_r2":
+                    svg_bytes = generate_r2_svg(row)
+                    import time as _t
+                    sp = f"images/{qid}_r2_{int(_t.time())}.svg"
+                    SB.storage.from_("exam-media").upload(sp, svg_bytes, {"content-type": "image/svg+xml", "upsert": "true"})
+                    url = SB.storage.from_("exam-media").get_public_url(sp) + f"?v={int(_t.time())}"
+                    c = dict(row.get("content") or {})
+                    c["image_url"] = url
+                    SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+                    return self._json({"ok": True, "url": url, "synced": 0})
+                if (row.get("task_code") or row.get("task_type") or "") == "celpip_s5":
+                    c = dict(row.get("content") or {})
+                    opts = list(c.get("compare_options") or [])
+                    generated = 0
+                    for idx, opt in enumerate(opts):
+                        if isinstance(opt, dict) and opt.get("title"):
+                            pr = opt.get("image_prompt") or f"{opt.get('title')}, {', '.join((opt.get('bullets') or [])[:3])}"
+                            photo_pr = f"Clean realistic daylight product photo, natural lighting, no text overlays: {pr}"
+                            print(f"S5 OPT {idx+1} PROMPT:", photo_pr, flush=True)
+                            b, ct, ext = generate_free_image_bytes(photo_pr)
+                            url = upload_to_storage(f"images/{qid}_opt{idx+1}{ext}", b, ct)
+                            opts[idx] = {**opt, "image_prompt": pr, "image_url": url}
+                            generated += 1
+                    c["compare_options"] = opts
+                    co = c.get("compare_counter_option")
+                    if isinstance(co, dict) and co.get("title"):
+                        pr = co.get("image_prompt") or f"{co.get('title')}, {co.get('reason') or ''}"
+                        photo_pr = f"Clean realistic daylight product photo, natural lighting, no text overlays: {pr}"
+                        print("S5 OPT C PROMPT:", photo_pr, flush=True)
+                        b, ct, ext = generate_free_image_bytes(photo_pr)
+                        url = upload_to_storage(f"images/{qid}_optC{ext}", b, ct)
+                        c["compare_counter_option"] = {**co, "image_prompt": pr, "image_url": url}
+                        generated += 1
+                    update_row_content(qid, c)
+                    return self._json({"ok": True, "generated": generated, "s5": True})
+                qid = json.loads(body.decode("utf-8"))["id"]
                 row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
                 c = dict(row.get("content") or {})
                 prompt = apply_celpip_2d_style(c.get("image_prompt") or make_free_image_prompt(row), str(row.get("task_type") or row.get("task") or row.get("question_type") or row.get("part") or row.get("section") or row.get("id") or ""))
                 print("FINAL IMG PROMPT:", prompt, flush=True)
                 if any(k in str(row.get("task_code") or row.get("task_type") or row.get("id") or "").lower() for k in ("celpip_s3", "celpip_s4", "celpip_s8", "pair_s3", "pair_s4")) and "simple naive hand-drawn 2d colored cartoon" not in prompt.lower():
-                    prompt = f"{CELPIP_2D_SUFFIX} {prompt.strip()}"
+                    for _pat in (
+                        r",?\s*with a\s+blurred\s+background[^,.]*",
+                        r",?\s*blurred\s+background[^,.]*",
+                        r"\b(?:a\s+)?close-?up,?\s*",
+                        r"\b(?:hyper[- ]?)?realistic\s+eye-?level\s+photo(?:graph)?\s+(?:of\s+)?",
+                        r"\b(?:hyper[- ]?)?realistic\s+photo(?:graph)?\s+(?:of\s+|captures\s+)?",
+                        r"\b(?:hyper[- ]?)?realistic\b",
+                        r"\beye-?level\s+photo(?:graph)?\b",
+                        r"\bphoto(?:graph)?\s+of\b",
+                        r"\bbokeh\b",
+                        r"\bshallow\s+depth\s+of\s+field\b",
+                    ):
+                        prompt = re.sub(_pat, " ", prompt, flags=re.IGNORECASE)
+                    prompt = re.sub(r"\s{2,}", " ", prompt).strip(" ,.")
+                    prompt = f"{CELPIP_2D_SUFFIX} {prompt}"
                 print("FORCED 2D PROMPT:", prompt, flush=True)
                 img_bytes, ct, ext = generate_free_image_bytes(prompt)
                 path = f"images/{qid}.{ext}"
@@ -415,6 +527,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if u.path == "/api/publish":
                 qid = json.loads(body.decode("utf-8"))["id"]
                 SB.table("exam_questions").update({"status": "published", "curation_tier": "Standard", "audit_notes": "Published via Media Studio"}).eq("id", qid).execute()
+                return self._json({"ok": True})
+            if u.path == "/api/delete":
+                qid = json.loads(body.decode("utf-8"))["id"]
+                SB.table("exam_questions").delete().eq("id", qid).execute()
                 return self._json({"ok": True})
         except Exception as e:
             return self._json({"ok": False, "error": str(e)}, code=500)

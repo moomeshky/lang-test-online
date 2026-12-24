@@ -1,0 +1,1263 @@
+{
+  "slug": "mock-10",
+  "title": "CELPIP Mock Test 10",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Having Problem Eyes Itchy",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Good morning. Can I help you? MAN: I’m having a problem with my eyes. They are red and really itchy and driving me crazy. I’m wondering if you can recommend something. WOMAN: I can see your eyes look really sore. Have you gone to your doctor? MAN: No, not yet. I thought I’d get some drops to make the problem go away as quick as possible. WOMAN: Well, we have over-the-counter eye drops that might help. MAN: What does over-the-counter mean? WOMAN: It means that the product doesn’t require a prescription. Usually an over-the-counter product is much less expensive, but it can be just as good as the prescription. MAN: That’s what I want. Which eye drops should I get? WOMAN: Well, this brand is usually effective. But, it depends on what’s wrong with your eyes. If you have an infection, for example, you really should see your doctor. MAN: OK. I’ll get these, but if they don’t help in a few days, I’ll see the doctor.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Hi. I was here a few days ago and got some eye drops. WOMAN: Yes, I remember. Did the drops help? MAN: Not as much as I hoped, so I took your advice and went to the doctor. He gave me this prescription. WOMAN: Do you have a health plan that covers your prescriptions? MAN: No, I don’t. So how much will these drops cost? WOMAN: $30. These are really good eye drops. They should take care of your problem quite quickly. MAN: Yeah, but $30 is a lot. The other eye drops were only $10 and they made my eyes feel a little better. Why is this prescription so much more expensive? WOMAN: Well, I think it’s just the way pharmaceutical companies set their prices. However, your doctor knows the best medicine to solve your problem, so you can trust that these are excellent eye drops. I’ll have them ready for you in ten minutes.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Your eye drops are ready. Use the drops every day for the next seven days. Put two drops in each eye three times a day. Try to space the time out evenly over the course of the day. MAN: I can do that, no problem. WOMAN: The easiest way to get the drops into your eye is to pull out the bottom eyelid and squeeze in the two drops. Then close the eye and rub very gently to move the drops around. Then do the other eye. MAN: That sounds really hard, but I’ll give it a try. I don’t like anything getting near my eyes. WOMAN: You should see a lot of improvement in two or three days. These are really good drops. MAN: Great. Thanks for your help.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Good morning. Can I help you? MAN: I’m having a problem with my eyes. They are red and really itchy and driving me crazy. I’m wondering if you can recommend something. WOMAN: I can see your eyes look really sore. Have you gone to your doctor? MAN: No, not yet. I thought I’d get some drops to make the problem go away as quick as possible. WOMAN: Well, we have over-the-counter eye drops that might help. MAN: What does over-the-counter mean? WOMAN: It means that the product doesn’t require a prescription. Usually an over-the-counter product is much less expensive, but it can be just as good as the prescription. MAN: That’s what I want. Which eye drops should I get? WOMAN: Well, this brand is usually effective. But, it depends on what’s wrong with your eyes. If you have an infection, for example, you really should see your doctor. MAN: OK. I’ll get these, but if they don’t help in a few days, I’ll see the doctor.\n\n[Section 2]\nMAN: Hi. I was here a few days ago and got some eye drops. WOMAN: Yes, I remember. Did the drops help? MAN: Not as much as I hoped, so I took your advice and went to the doctor. He gave me this prescription. WOMAN: Do you have a health plan that covers your prescriptions? MAN: No, I don’t. So how much will these drops cost? WOMAN: $30. These are really good eye drops. They should take care of your problem quite quickly. MAN: Yeah, but $30 is a lot. The other eye drops were only $10 and they made my eyes feel a little better. Why is this prescription so much more expensive? WOMAN: Well, I think it’s just the way pharmaceutical companies set their prices. However, your doctor knows the best medicine to solve your problem, so you can trust that these are excellent eye drops. I’ll have them ready for you in ten minutes.\n\n[Section 3]\nWOMAN: Your eye drops are ready. Use the drops every day for the next seven days. Put two drops in each eye three times a day. Try to space the time out evenly over the course of the day. MAN: I can do that, no problem. WOMAN: The easiest way to get the drops into your eye is to pull out the bottom eyelid and squeeze in the two drops. Then close the eye and rub very gently to move the drops around. Then do the other eye. MAN: That sounds really hard, but I’ll give it a try. I don’t like anything getting near my eyes. WOMAN: You should see a lot of improvement in two or three days. These are really good drops. MAN: Great. Thanks for your help.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "She makes more money from them.",
+            "She prefers them to prescriptions.",
+            "The man is unfamiliar with them.",
+            "The man wants cheap eye drops."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why does the woman explain about over-the-counter products?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "He should consider visiting his doctor.",
+            "He should try her brand of eye drops.",
+            "He should wait for a few more days.",
+            "He should get an eyeglass prescription."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What advice did the woman give the man?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "It is difficult to find an eye doctor.",
+            "He wants something immediately.",
+            "His prescription is too expensive.",
+            "They’re better than prescription drops."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "Why does the man buy over-the-counter eye drops?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "He has a new prescription.",
+            "His eye drops are all gone.",
+            "He wants to get advice.",
+            "His eye dropper didn't work."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "Why does the man return to the pharmacy?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "It's more expensive than at other pharmacies.",
+            "He heard that the price was less.",
+            "His health plan doesn't cover eye drops.",
+            "It's more costly than his previous purchase."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "Why is the man upset about the price?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/images/CE_option_1.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/images/CE_option_2.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/images/CE_option_3.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Which picture best fits the woman’s instructions?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "He must apply the drops frequently.",
+            "He worries about touching his eyes.",
+            "The other drops had no instructions.",
+            "The woman needed to be clearer."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Why does the man think the instructions are difficult?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "She works at an eye doctor's office.",
+            "She knows people benefit from instruction.",
+            "He has been using it in a wrong way.",
+            "The prescription is difficult to read."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "Why does the woman tell the man how to use the eye drops?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman in a pharmacy. The man is asking about eye drops. The pharmacist shows him different types of non-prescription drops."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Lineup Customer Service Like",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Wow, that was quite the lineup for Customer Service. I’d like to return this purchase and get my money back. MAN: Sorry you had to wait so long. We’re short-staffed today, and the manager is off sick. Is there anything wrong with the printer? WOMAN: No, it’s a great machine, and a really good deal too—an all-in-one printer, scanner, copier, and fax for about $90. What’s not to like? The thing is, I won’t really use it because my son just bought me one exactly like it. MAN: So it’s not needed any more. Okay, our return policy is that we refund the purchase price of returned electronic devices if they’re brought back in new condition within 30 days. Do you have your receipt with you? WOMAN: Right here—sorry, it got a bit crumpled in my wallet. I bought the printer on August 9th, just ten days ago. So it’s covered under your return policy, right? MAN: Let’s take a look inside and see. All the original packaging is here . . . the serial number on the printer matches the one on the box . . . you’ve brought the instruction manual, USB cable, telephone line cord. Where are the ink cartridges? WOMAN: They’re inside the printer. I installed them already. They work just great, and there’s still lots of ink in them. MAN: No worries. We’ll take this printer back for you. If you give me your Visa card, I can reimburse you. WOMAN: I see on the receipt that I was also persuaded to buy a one-year warranty for $10. And there was also some sort of $9 charge called an “Eco-Fee.” What’s that? MAN: It’s a fee the government collects at all stores, province-wide, to help pay for recycling and safe disposal of electronic items. We’ll refund your Eco-Fee as well as the warranty. The $14 in sales tax will also be credited back to your account. WOMAN: Wow, $90 for the printer . . . plus $33 in warranties, eco-fees, and taxes. That’s a lot of hidden fees. Now that I think about it, that purchase wasn’t such a bargain after all."
+        }
+      ],
+      "transcript": "WOMAN: Wow, that was quite the lineup for Customer Service. I’d like to return this purchase and get my money back. MAN: Sorry you had to wait so long. We’re short-staffed today, and the manager is off sick. Is there anything wrong with the printer? WOMAN: No, it’s a great machine, and a really good deal too—an all-in-one printer, scanner, copier, and fax for about $90. What’s not to like? The thing is, I won’t really use it because my son just bought me one exactly like it. MAN: So it’s not needed any more. Okay, our return policy is that we refund the purchase price of returned electronic devices if they’re brought back in new condition within 30 days. Do you have your receipt with you? WOMAN: Right here—sorry, it got a bit crumpled in my wallet. I bought the printer on August 9th, just ten days ago. So it’s covered under your return policy, right? MAN: Let’s take a look inside and see. All the original packaging is here . . . the serial number on the printer matches the one on the box . . . you’ve brought the instruction manual, USB cable, telephone line cord. Where are the ink cartridges? WOMAN: They’re inside the printer. I installed them already. They work just great, and there’s still lots of ink in them. MAN: No worries. We’ll take this printer back for you. If you give me your Visa card, I can reimburse you. WOMAN: I see on the receipt that I was also persuaded to buy a one-year warranty for $10. And there was also some sort of $9 charge called an “Eco-Fee.” What’s that? MAN: It’s a fee the government collects at all stores, province-wide, to help pay for recycling and safe disposal of electronic items. We’ll refund your Eco-Fee as well as the warranty. The $14 in sales tax will also be credited back to your account. WOMAN: Wow, $90 for the printer . . . plus $33 in warranties, eco-fees, and taxes. That’s a lot of hidden fees. Now that I think about it, that purchase wasn’t such a bargain after all.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "a retail sales clerk",
+            "a store manager",
+            "a repair technician",
+            "a customer service clerk"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Who is the woman talking to?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "A favour was returned.",
+            "A request was granted.",
+            "An offer was considered.",
+            "A complaint was registered."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What happened in this conversation?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "to take out the sales receipt",
+            "to see what the problem is",
+            "to replace the ink cartridges",
+            "to ensure nothing’s missing"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "Why does the man open the box?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "a merchandise exchange",
+            "a full reimbursement",
+            "an added discount",
+            "a partial credit"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What does the woman get?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "checked the bill for mistakes",
+            "taken additional costs into account",
+            "requested more of a discount",
+            "asked for a warranty"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What should the woman have done differently?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman at a department store."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Welcome King Landscaping Having",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Hi. Welcome to King’s Landscaping. What can I do for you? MAN: Hi there! I’m having a problem with a tree in my backyard. I thought maybe I should ask an expert. WOMAN: You’ve come to the right place! Our landscapers have over 20 years of experience. What seems to be the problem? MAN: I have a very large maple tree, and I think it’s rotting. It has fungus growth all over the trunk and it has recently started to bend a little, like it’s falling over. It blocks a lot of light to my living room windows anyways, so I thought maybe now is the time to remove it. WOMAN: Large fungus growth sounds like heart rot disease. That’s common in maple trees. It will decay maples from the inside out, often causing a hollow inside. I would recommend getting one of our tree removal experts to come look at it and give you a price estimate. MAN: That’s what I think, too. I have a neighbour who offered to remove it for free, but the tree is very close to a power line, so I don’t want any accidents. Also, there might be some difficulty with removing the tree. I live on a steep hillside overlooking a lake, and my backyard is quite small. WOMAN: I agree with you. Removing trees around power lines can be dangerous and should only be handled by professionals. The space of the property shouldn’t be a problem, though. We have several ways that we can remove a tree if there is limited space. We can saw it into many pieces, or if your property is close to the water, we can bring in a boat to haul the tree. MAN: Oh, great. Now, what about the remaining stump of the tree? The tree is pretty big—I would say the stump is at least 3 feet in diameter. WOMAN: We grind it down to the ground, and then you can just let lawn grow over it. Are you or any of your neighbours gardeners? We usually leave the wood chips from the stump to place around flowerbeds. MAN: I’m not, but some of my neighbours are and I’m sure they would love that. Wonderful! Let’s book a time this week for someone to come out and take a look."
+        }
+      ],
+      "transcript": "WOMAN: Hi. Welcome to King’s Landscaping. What can I do for you? MAN: Hi there! I’m having a problem with a tree in my backyard. I thought maybe I should ask an expert. WOMAN: You’ve come to the right place! Our landscapers have over 20 years of experience. What seems to be the problem? MAN: I have a very large maple tree, and I think it’s rotting. It has fungus growth all over the trunk and it has recently started to bend a little, like it’s falling over. It blocks a lot of light to my living room windows anyways, so I thought maybe now is the time to remove it. WOMAN: Large fungus growth sounds like heart rot disease. That’s common in maple trees. It will decay maples from the inside out, often causing a hollow inside. I would recommend getting one of our tree removal experts to come look at it and give you a price estimate. MAN: That’s what I think, too. I have a neighbour who offered to remove it for free, but the tree is very close to a power line, so I don’t want any accidents. Also, there might be some difficulty with removing the tree. I live on a steep hillside overlooking a lake, and my backyard is quite small. WOMAN: I agree with you. Removing trees around power lines can be dangerous and should only be handled by professionals. The space of the property shouldn’t be a problem, though. We have several ways that we can remove a tree if there is limited space. We can saw it into many pieces, or if your property is close to the water, we can bring in a boat to haul the tree. MAN: Oh, great. Now, what about the remaining stump of the tree? The tree is pretty big—I would say the stump is at least 3 feet in diameter. WOMAN: We grind it down to the ground, and then you can just let lawn grow over it. Are you or any of your neighbours gardeners? We usually leave the wood chips from the stump to place around flowerbeds. MAN: I’m not, but some of my neighbours are and I’m sure they would love that. Wonderful! Let’s book a time this week for someone to come out and take a look.",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "He has an unhealthy tree in his yard.",
+            "He saw a tree fall down.",
+            "He wants some tree branches removed.",
+            "He wants several trees cut down."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why did the man call the woman?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "The tree is in a difficult place.",
+            "The tree is too tall and wide.",
+            "The neighbour has an injury.",
+            "He dislikes his neighbour."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "Why won’t the man allow his neighbour to help?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "that her company is used to small backyards",
+            "that the power lines can be moved easily",
+            "that the tree stump will be cut to grass level",
+            "that the tree removal won’t be too expensive"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Which of the woman’s suggestions is the man most pleased with?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "because wood chips from the tree are good for gardens",
+            "because her company might get some garden work",
+            "because the tree might destroy the surrounding gardens",
+            "because they can plant flowers where the tree was"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the woman ask if the man and his neighbours are gardeners?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "It makes his living room dark.",
+            "It shades his whole house.",
+            "It makes his backyard feel too small.",
+            "It drops too many leaves on his grass."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Why is the man happy that the tree will be cut down?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "An expert will visit the man's garden.",
+            "An expert will cut down the tree this week.",
+            "The man will book an appointment this week.",
+            "The woman will discuss the tree with her experts."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "What decision do they make at the end of the conversation?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a conversation where a man gets information about landscaping."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Recently Neighborhood Yard Sale",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_6.mp3",
+      "transcript": "Recently, at a neighborhood yard sale, book enthusiast Dale Mackenzie discovered a literary treasure. At the yard sale, Mackenzie bought several books for just $5.00. When he returned home, he noticed that one of the books, an old copy of Emma by the famous English novelist Jane Austen, was a rare first edition of the novel. Curious about the value of the book, Mackenzie looked up an antique book dealer on the internet. “I thought the book might be worth about fifty dollars,” said Mackenzie. But, much to his surprise, he found out that a first edition of Emma, like the one he bought at the yard sale, was valued at approximately ten thousand dollars. Mackenzie plans to sell the novel through an internet auction site. He wants to donate half of the profits to the public library—which is in need of a new reading room. “I love books,” said Mackenzie, “and would really like to improve our public library so that other booklovers can have a quiet place to go and read.” With the remaining money, Mackenzie plans to take a vacation to Germany to visit one of the world’s largest annual book fairs.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "Mackenzie found a book that _____",
+          "options": [
+            "was a rare German edition of a novel.",
+            "was autographed by the author.",
+            "he donated to the library.",
+            "was very well known but rare."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Mackenzie found the book _____",
+          "options": [
+            "during a trip abroad.",
+            "at a yard sale.",
+            "on an internet site.",
+            "at an antique book shop."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "Mackenzie was surprised _____",
+          "options": [
+            "by the value of the book.",
+            "by what he found in the book.",
+            "that the book was available online.",
+            "that the library did not have this book."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "Mackenzie decided to _____",
+          "options": [
+            "give the book to the library.",
+            "keep the book himself.",
+            "sell the book online.",
+            "buy the book from the antique dealer."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "Mackenzie also plans to _____",
+          "options": [
+            "build a new library for his town.",
+            "visit a book sale in Germany.",
+            "read the book one more time.",
+            "build a reading room in his house."
+          ],
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a news item about a surprising book."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Jake Guys Seen Month",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Jake: Hey guys, have you seen next month’s schedule? It was posted last night. Gene: Yeah, and I noticed that I’m scheduled for three weekends in a row. Same thing happened to me last month. I didn’t say anything about it because I didn’t want to rock the boat, but I really need a weekend off next month. Jill: That doesn’t seem very fair. I wonder what’s going on with scheduling. Jake: Well, maybe it’s because most of us and the other supervisors have children and you’re single, Gene. I mean, it can be really hard to work weekends when you have family responsibilities. My wife works most weekends—I have to be home. Jill: But Jake, that’s not really fair. I mean, he probably has other responsibilities too. Just because he doesn’t have kids doesn’t mean he should work almost every weekend. Jake: Listen, I wouldn’t be happy either. Have you talked to the boss about it, Gene? Gene: Yes, but he said he can’t do much about it because it’s already been posted. It’s up to me to find someone to change with. He also said that because I have the most seniority, he likes to have me there on busy weekends. There’s a lot of sports equipment rentals and special orders and stuff, but you guys could totally handle that. Jill: Yeah, I think any of us could cover the weekends. I actually think it would be good for us to get used to the busy weekend rush. It can’t be any busier than the mornings that we get stock. I mean, it took us hours to put away the hockey equipment and the snowboards last Wednesday! Gene: I wanted to get away for a ski weekend with some friends next month. I wanted test out the downhill skis I bought here last week. Would someone be able to switch shifts with me? I would very happily do two evening shifts in exchange for a weekend shift. Jake: I’m sorry, Gene. I would if I could, but I have family coming in, visiting next weekend and my wife’s working. And my son has a hockey tournament the weekend after that. I actually reserved these weekends off months ago. Jill: I could switch shifts with you next weekend. Would you be willing to take two day shifts for me at the end of the month, though? My son has a field trip, and my daughter has a school play, and I’d really like to go! Gene: Oh, thanks a million, Jill! I’ll go talk to Mr. Smith right now.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What problem are the colleagues discussing? _____",
+          "options": [
+            "a new boss",
+            "work hours",
+            "a family issue",
+            "overtime shifts"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "What type of store do they work in? _____",
+          "options": [
+            "a sports arena",
+            "a department store",
+            "a sporting goods retailer",
+            "a ski and snowboard resort"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Why does Gene, the older man, want a weekend off? _____",
+          "options": [
+            "to take a short trip",
+            "to spend time with family",
+            "to relax at home",
+            "to go buy new skis"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "Why does the boss give Gene more weekend shifts? _____",
+          "options": [
+            "Only Gene is qualified to do the work.",
+            "His colleagues can't do special orders.",
+            "Gene has to order the ski equipment.",
+            "Gene is the most experienced supervisor."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "How does Jake, the younger man, feel about Gene working weekends? _____",
+          "options": [
+            "He thinks Gene needs time with his family.",
+            "Gene's lifestyle makes it easier for him.",
+            "He thinks Gene gets the quietest shifts.",
+            "He would prefer to work weekends himself."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Why does the woman switch shifts with Gene? _____",
+          "options": [
+            "She enjoys working weekends.",
+            "She owes Gene a favour.",
+            "It's less busy on weekends.",
+            "It helps both of them out."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "How will their boss likely feel about the switch? _____",
+          "options": [
+            "accepting",
+            "discontent",
+            "surprised",
+            "irritated"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "How do the colleagues treat each other? _____",
+          "options": [
+            "They’re considerate.",
+            "They’re argumentative.",
+            "They’re indifferent.",
+            "They’re unaccommodating."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will watch a conversation among three employees, two men and one woman, in a company’s break room. They are discussing an issue at work."
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Welcome Chat Radio Agenda",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/listening/CE_main_best_7.mp3",
+      "transcript": "Welcome to Chat Radio. On today’s agenda is the topic of green bins: are they a success or a failure? Started two years ago, the green bin program is a waste management strategy implemented to reduce the amount of garbage sent to municipal landfills. As part of the program, individuals are asked to separate their compostable waste, such as food and yard waste, into green bins provided by the city. The bins are collected on a weekly basis and, rather than taken to a landfill, are brought to a facility that turns the waste into compost. Although generally well received, the program has had its share of criticism For example, for Judith Knightley, a busy mother of three, the green bins are a nightmare. Knightley complains that, not only is it time consuming to sort the copious amount of garbage produced by a large family, but the bins are also unsanitary, attracting both animals and bugs. Although the green bin is not obligatory, since the program began, regular garbage pick-up has been reduced to bi-monthly, leaving many, like Knightly, feeling forced into its use. In contrast, Kirk Beauregard, an avid gardener, is thrilled with the city’s initiative. Beauregard, who, for many years, has composted his own garbage in a backyard composter, is glad to see the city catching up. He insists that composting is an easy way to turn waste into a valuable product, a product used by many farmers and gardeners in place of chemical fertilizers. While Beauregard acknowledges that backyard composting might not be enjoyed by everyone, he sees the green bin program as a way to make the composting of one’s own garbage accessible to everyone. Councillor Trudy Volkov, on the other hand, argues, regardless of like or dislike, that the program was necessary. With the city’s rapid population growth, finding an economical way to manage the incredible amount of garbage being produced was essential. According to Volkov, city council was faced with two choices: either build a new landfill, or decrease the amount of waste brought to the current landfill. For Volkov, the green bin is a win-win solution. Not only is the waste diverted from the landfill, but it is converted into a useful product whose sale can help defray some of the costs of running the program.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "The radio show is discussing green bins because _____",
+          "options": [
+            "the city’s composting program is controversial.",
+            "household garbage reduction is impossible.",
+            "people are refusing to separate their garbage.",
+            "they have been popular for many years."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Knightley uses the green bin because _____",
+          "options": [
+            "compost is a great material for her garden soil.",
+            "she has garbage pickup every two weeks.",
+            "she believes the program is a good initiative.",
+            "her children enjoy learning about composting."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Beauregarde, the gardener, thinks _____",
+          "options": [
+            "backyard composters are better than green bins.",
+            "composting with green bins is easier for people.",
+            "learning to compost can be challenging for some.",
+            "backyard composting is more costly than green bins."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Volkov, the councillor, believes the green bin program is _____",
+          "options": [
+            "a costly waste of taxpayer’s money.",
+            "an educational undertaking for residents.",
+            "an efficient fix to the city’s problem.",
+            "an adequate way to tackle food waste."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Volkov and Beauregarde would agree that _____",
+          "options": [
+            "the green bin program creates something useful.",
+            "chemical fertilizers are harmful to the environment.",
+            "the city’s waste problem was getting out of control.",
+            "there are many problems with the green bin program."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "Without the green bin program, it’s likely that _____",
+          "options": [
+            "regular garbage collection would still be bi-weekly.",
+            "the mother would purchase a backyard composter.",
+            "a second garbage dump would need to be built.",
+            "the gardener would have difficulty finding compost."
+          ],
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a presentation about a city compost initiative."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Dear Peter,\n\nI feel bad about not being there for my little brother’s big day today—you’re finally sixteen! At last you can learn to drive! You’ll soon be receiving a package in the mail that will hopefully make up for my absence. I won’t ruin the surprise, but it’s something to do with music. I found it during my travels in South America. Speaking of music, Mom and Dad said you’re getting really good at guitar! I guess those lessons paid off. I always wanted to learn as well, but I was never as passionate about music as you. You’ll have to teach me some chords when I get back home next month. As for me, traveling has been incredible. I’ve just spent the past week exploring the Ecuadorian Amazon with local guides. The rainforest grows on you. At first, I found it a bit intimidating with the deadly insects and intense weather changes. But soon I started seeing the beauty of it all; I could peer under a leaf and come across rainbow-coloured insects, and, when looking overhead, I could see a flock of beautiful, colourful parrots passing by. Everything has been great so far, except when I was bitten by a black ant the size of my thumb. Apparently it’s called a Bullet Ant because being bitten feels like getting shot! It certainly was the worst pain I’ve ever experienced. Still, I took a picture of it anyway and also one of my swollen arm. I’m fine now and ready for more adventures. I’m currently in Quito, the capital city of Ecuador and also my final stop. It was only a 20-minute plane ride from the rainforest. The weather is pleasantly different: dry and cool. The people are amazing! Everyone is very welcoming and helpful. When I first got here, I didn’t have a map, so I walked into a store and asked the shop owner where my hostel was. She couldn’t really speak English, so she locked up her shop and took me all the way there, which was 2 kilometres away! Amazing! If only people were like that back home! I can’t wait to see you. I promise we’ll celebrate your birthday properly when I return! Susie",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Hey Susie,You’re right that I [7 _____] now. The trouble is that it’s really expensiv",
+      "inline_cloze_text": "Hey Susie,\n\nYou?re right that I [[BLANK:7]] now. The trouble is that it?s really expensive. Since you?ll be home soon, I figured out a great solution. You can teach me in exchange for the [[BLANK:8]] you want. I?m sorry to hear about your nasty experience in the jungle. I just googled the ant! It looks huge, and I read that its bite can be [[BLANK:9]]. You may want to see a doctor when you get home. By the way, I wonder if that Ecuadorian shopkeeper was just [[BLANK:10]] because you were a foreigner. Do you think she would shut up her business and [[BLANK:11]] if you lived in Quito?\n\nFinally, Mom says to email her and tell her when your flight gets in.\n\nLove,\n\nPeter",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Susie",
+          "options": [
+            "will be back for Peter’s birthday.",
+            "sent Peter a birthday gift.",
+            "will travel to South America.",
+            "forgot Peter’s birthday."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Peter",
+          "options": [
+            "has had some guitar lessons.",
+            "is teaching guitar lessons.",
+            "hopes to play the guitar.",
+            "got a guitar from his parents."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Susie",
+          "options": [
+            "visited the jungle with Ecuadorian guides.",
+            "is traveling with friends to the local jungle.",
+            "enjoyed the warm jungle weather.",
+            "was shot during her trip to the rainforest."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Susie",
+          "options": [
+            "fell instantly in love with the rainforest.",
+            "enjoyed the rainforest’s weather.",
+            "delighted in the sounds of the rainforest.",
+            "began to enjoy the rainforest."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "Susie is now",
+          "options": [
+            "packing to return home.",
+            "enjoying the last part of her trip.",
+            "flying to the capital city.",
+            "exploring the Ecuadorian jungle."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "In Quito, Susie was surprised by the",
+          "options": [
+            "people’s goodwill.",
+            "distance to the hostel.",
+            "cooler weather.",
+            "availability of maps."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "want to visit Ecuador",
+            "am learning guitar",
+            "can learn to drive",
+            "am celebrating my birthday"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "driving lessons",
+            "package",
+            "guitar lessons",
+            "foreign adventures"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "harmful",
+            "harmless",
+            "itchy",
+            "insignificant"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "being friendly",
+            "selling a map",
+            "asking for help",
+            "being uncooperative"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "show the way",
+            "give directions",
+            "take a rest",
+            "find a map"
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Job Application To: Michael Jenson From: Alfonso Copelli Dear Michael, It was a pleasure to meet you yesterday. Thank you for dropping off your [1 _____] for the position of cashier at Alfonso’s Groceries. Based on your prior [2 _____] experience, I’d like to invite you for an interview. My company will soon be opening two more locations, and I need to increase my team. I’m seeking an employee who is already familiar with [3 _____] is a quick learner, and has good interpersonal skills. I am also looking for people who are good at [4 _____] , which may come in handy when greeting customers. Could you please provide the name and contact information for your current supervisor at [5 _____] for a reference? I will be holding interviews next Tuesday afternoon between 1:00 p.m. - 6:00 p.m. Please let me know what time is most convenient for you. The interview will likely last 30 to 45 minutes. Kind regards, Alfonso Copelli",
+      "inline_cloze_text": "Subject: Job Application\nTo: Michael Jenson\nFrom: Alfonso Copelli\nDear Michael, It was a pleasure to meet you yesterday. Thank you for dropping off your [[BLANK:1]] for the position of cashier at Alfonso’s Groceries. Based on your prior [[BLANK:2]] experience, I’d like to invite you for an interview. My company will soon be opening two more locations, and I need to increase my team. I’m seeking an employee who is already familiar with [[BLANK:3]] is a quick learner, and has good interpersonal skills. I am also looking for people who are good at [[BLANK:4]] , which may come in handy when greeting customers. Could you please provide the name and contact information for your current supervisor at [[BLANK:5]] for a reference? I will be holding interviews next Tuesday afternoon between 1:00 p.m. - 6:00 p.m. Please let me know what time is most convenient for you. The interview will likely last 30 to 45 minutes. Kind regards, Alfonso Copelli",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "contact",
+            "invitation",
+            "application",
+            "advertisement"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "customer service",
+            "employee training",
+            "sales marketing",
+            "active volunteering"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "cash registers",
+            "commercial policies",
+            "grocery stock",
+            "imported products"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "additional languages",
+            "managing others",
+            "marketing reports",
+            "using computers"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "City Foods",
+            "Drumwood High",
+            "FoodSafe",
+            "Willow Video"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "Michael applied for the job",
+          "options": [
+            "in person.",
+            "online.",
+            "through a friend.",
+            "through a recruiter."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "Alfonso’s Groceries is",
+          "options": [
+            "reorganizing.",
+            "expanding.",
+            "relocating.",
+            "downsizing."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "The purpose of the email is to",
+          "options": [
+            "arrange an interview.",
+            "discuss a new reference.",
+            "inquire about a service.",
+            "offer someone a job."
+          ],
+          "correct_index": 0
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A.There are many National Historic Sites in Canada, but few are as popular as the Fortress of Louisbourg in Cape Breton, Nova Scotia. It’s the third most popular Parks Canada site in the Atlantic Provinces, and the tenth Canada wide. Louisbourg attracts almost 200,000 visitors annually, partly because of its location near the world-famous Cape Breton Highlands National Park, but also because of its history. In the 17th and 18th centuries, the French and British competed for control of Atlantic Canada and its thriving cod fisheries based in Louisbourg. At this time, Louisbourg was a centre of commerce that traded cod for manufactured goods from France, New England, and the West Indies, making this maritime resource the region’s primary driver for economic growth.\n\nB. Construction of the fortified seaport of Louisbourg began in 1713. It became an important military base with a permanent garrison and a settled French population of about 8,000 by 1744. However, it kept changing hands between France and Britain, depending on which country won the most recent war. In 1745 the British won, and the French population returned to France. Three years later, Louisbourg reverted to France, and the French population returned to Louisbourg. In 1758 the British attacked yet again, re-capturing the fortress in only seven weeks. This time British domination was permanent. The fortifications were destroyed and the town abandoned. This, plus the capture of Quebec in 1759 and Montreal in 1760, ended France’s power in North America.\n\nC. In the early 1960s, the Government of Canada began a $25 million project to reconstruct about one-quarter of the original Louisbourg town and fortifications. The buildings, yards, gardens, and streets were recreated as they were in 1744. At first there was extensive archaeological excavation, uncovering millions of artifacts as well as the ruins of fortifications and buildings. Enough information was uncovered on site and discovered in archives in France, Britain, the United States, and Canada to recreate the fortress with accuracy. Louisbourg is North America’s largest historic reconstruction.\n\nD. Nowadays tourists can enjoy the lavishly reconstructed fortress. In the summer, 150 costumed actors are onsite. Men, women, and children in their period-style clothes act out activities representing society from poor labourers to the very rich. There are engineers, musicians, soldiers, merchants, street vendors, bakers, servants, and fishermen. Visitors can listen to music and stories, watch dances, and observe activities such as lace-making, cooking, gardening, and animal care. They can watch soldiers load and shoot a musket or fire a cannon. Visiting Louisbourg is stepping back 250 years in history.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Today’s Louisbourg accurately reconstructs what life was like there in 1744.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "In the 18th century, both France and Britain wanted to control Louisbourg.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Louisburg is the most popular historical site in Canada.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Today’s visitors are entertained by numerous re-enactments.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Fish was the most important commodity of 18th century Louisbourg . The co",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "It’s a tradition. Thousands of Canadian children don skates and train in minor hockey leagues, some from the time they learn to walk. Good sportsmanship and teamwork are supposed to be the main lessons learned, but they’ve recently been overshadowed by the drive to win at any cost. Nowadays, belligerent parents, sometimes captured on YouTube, yell at their offspring to “hit harder” on the ice while they fight amongst themselves in the stands. Parents exchange insults, shoves, punches, slaps, and threats. Homicides have even occurred.\n\nOnly a small fraction of parents are guilty of this hockey madness, but their actions carry broad repercussions, including costly litigation, wasted resources, and damage to the reputation of a time-honoured sport. Now minor hockey organizations in most provinces try to safeguard players’ enthusiasm by making parents pass a “respect in sports” course before their kids hit the ice.\n\nAt a recent community awareness event hosted by Sports4Kids, most parents interviewed bemoaned the current state of minor hockey, insisting that problems caused by a few were ruining things for everyone. Fredericton parent Janis Fanshaw said both her sons started playing at age 5, burned out after multiple injuries, and now, to her disappointment, shun all team sports. She blames her sons’ injuries on “hockey parents who bullied their kids to bully mine.” Former hockey parent Meg Nakamura felt her daughter had a milder experience with bullies, but a fair bit of peer pressure. “She eventually turned to soccer instead,” Nakamura recalled.\n\nAddressing the 100 attendees, Sports4Kids director Luigi Pubnico offered this advice to parents: “Let kids choose their own sports. They’ll not only get off the couch and get moving, they’ll excel at doing what they love. Just don’t let them develop big egos—they’re a lifelong hindrance.” In the subsequent open-mic discussion, one parent, Jose Aldana, insisted that even reluctantly playing any competitive sport will give kids the self-discipline they need to succeed in life. However, self-described “recovering hockey dad” Steve Kosinski said, “Organized sports destroy a kid’s spirit and bring out the worst in parents. Just forget organized sports entirely until your kid’s at least eighteen.”",
+      "secondary_passage": "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank. I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke [6 _____]",
+      "inline_cloze_text": "I was one of the parents at the meeting, and, as one can glean from the article, the majority of parents who spoke [[BLANK:6]] minor hockey?s present state. This being said, it?s hard to buy into Kosinski?s [[BLANK:7]]. Minor hockey was a disaster for my kids. However, consistent with what the Sports4Kids representative says, I think that?s because they [[BLANK:8]] sport. In contrast, I completely disagree with one of his points and would argue that it?s entirely possible for kids to [[BLANK:9]]. My overall takeaway from the article is that parents should strive to be [[BLANK:10]].",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "According to the article, minor hockey improves players’",
+          "options": [
+            "activity level.",
+            "self-esteem.",
+            "peer relationships.",
+            "self-discipline."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "What is one result of hockey madness?",
+          "options": [
+            "fraudulent lawsuits",
+            "injured hockey coaches",
+            "parental training",
+            "more soccer teams"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "According to the writer, what is the primary source of peer pressure?",
+          "options": [
+            "aggressive guardians",
+            "egotistical coaches",
+            "competitive siblings",
+            "organized sports"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Who would most want hockey parents to take the course?",
+          "options": [
+            "Janice Fanshaw",
+            "Steve Kosinski",
+            "Meg Nakamura",
+            "Luigi Pubnico"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Hockey madness can harm a child’s",
+          "options": [
+            "personal reputation.",
+            "competitive spirit.",
+            "motivation to exercise.",
+            "passion for sports."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "argued in support of",
+            "felt frustrated with",
+            "regretted their role in",
+            "were unsure how to fix"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "spiteful predictions",
+            "angry accusations",
+            "pessimistic outlook",
+            "vengeful perspective"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "had difficulty choosing a",
+            "were modest about their",
+            "wanted to play a different",
+            "needed a less competitive"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "choose hockey but still be bullied",
+            "develop egos but still succeed",
+            "make choices on their own",
+            "play well but still want to quit"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "aggressive fans",
+            "sideline coaches",
+            "supportive spectators",
+            "leaders in the community"
+          ],
+          "correct_index": 2
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You and your co-worker often have lunch in a nearby park. However, there have been too many birds in the park lately, especially the pigeons who want your food. The situation is spoiling your lunch break.\n\nWrite an email to the local newspaper in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Describe the importance of the park to you and your colleagues.",
+        "Explain how the birds have affected you.",
+        "Suggest what the newspaper’s readers, or city officials and park managers,can do to improve the situation."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Local Newspaper",
+      "sample_answer": "Dear Editor,\n\nI am writing as a longtime downtown office worker to draw public attention to a growing nuisance in Victoria Park that is ruining lunch breaks for dozens of local employees.\n\nFor years, Victoria Park has been a treasured midday retreat where my coworkers and I step away from computer screens, enjoy fresh air, and eat lunch together among the trees. Having an inviting green space nearby does wonders for workplace morale and mental health.\n\nLately, however, huge flocks of aggressive pigeons have completely taken over the seating areas. The moment anyone unwraps a sandwich, twenty or thirty birds swarm the bench, flapping inches from our faces, pecking at bags, and leaving unsanitary droppings across picnic tables. Many colleagues have given up and started eating indoors again.\n\nI hope your newspaper can remind readers that tossing bread crumbs harms wildlife habits and spoils shared spaces. At the same time, city park managers should install covered bird-proof garbage bins, sanitize tables more frequently, and post clear \"Do Not Feed Wildlife\" signs with fines.\n\nSincerely,\nMarcus Vance"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You live in an apartment building. The apartment management wants to improve the security of the building. One option is to install a new lock in each apartment, the other option is to install more security cameras in the building. The management is surveying your opinion on these security improvement plans. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I choose to have a new lock for my apartment.\nOption B: I choose to have more cameras in the building.",
+      "option_a": "I choose to have a new lock for my apartment.",
+      "option_b": "I choose to have more cameras in the building.",
+      "sample_answer": "Between the two proposed security upgrades for our apartment building, I strongly prefer installing additional security cameras rather than replacing individual apartment door locks.\n\nFirst, security cameras protect the shared areas where almost all building security incidents actually take place, including the main lobby, mailroom, underground parking garage, and side entrances. Lately, parcel theft near the mailboxes and strangers slipping in behind residents have been far bigger concerns than anyone picking individual suite deadbolts.\n\nSecond, visible high-definition cameras act as an immediate deterrent while providing clear video evidence if vandalism, break-ins, or unauthorized entry ever occur. Knowing common hallways and entry doors are monitored around the clock gives every resident greater peace of mind coming home after dark.\n\nOf course, upgrading individual apartment locks would add an extra layer of protection at each unit's threshold. However, our current deadbolts are already sturdy and functional, whereas blind spots in shared corridors leave the entire building vulnerable before an intruder even reaches a hallway.\n\nTherefore, expanding our building's camera network is the smarter investment for everyone's safety."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Recently, your office was moved to a location outside of town, meaning that your co-worker Sally—a part-time employee and student—needs to buy a car. However, she cannot afford a car right now. Give her advice on how to handle the situation.",
+      "sample_answer": "Hey Sally, I totally get why you're stressed about the office moving out past the edge of town—juggling part-time shifts on top of university tuition makes buying and insuring a car completely unrealistic right now, and you definitely shouldn't take on high-interest debt just to commute! First, check our office chat channel today to set up a carpool rotation. At least three full-time teammates live right near the university district, and most drivers are super happy to pick someone up along the way if you pitch in thirty or forty dollars a month toward gas. Second, look into combining the regional express bus with a cheap secondhand bike or folding scooter; the Route 42 bus stops about a ten-minute ride from the new business park, and buses have front bike racks. Finally, sit down honestly with our manager this week. Since you're part-time, ask if you can either work remotely on administrative tasks once a week or group your hours into two full eight-hour days instead of four short shifts, cutting your travel trips right in half!"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you worked on a project in or around your home. Maybe you can talk about when you built something, fixed something, or cleaned something. What type of work was it, how did it turn out, and what made it memorable?",
+      "sample_answer": "Last May, my dad and I spent a muddy Saturday building three raised cedar garden beds from scratch in my backyard. Neither of us is a professional carpenter, so we laid planks across two sawhorses, measured twice, drilled heavy corner brackets together, and hauled twenty wheelbarrows of rich compost soil in a chilly spring drizzle. Despite getting soaked to our socks, the beds turned out rock-solid and surprisingly level along the back fence. By late July, they were overflowing with cherry tomatoes, basil, and crisp snap peas. What made that weekend so memorable wasn't just saving money on fresh produce—it was laughing with my dad over lukewarm thermos coffee in the rain and sharing our very first homegrown salad together."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture captures a lively, welcoming hotel lobby centred around a curved reception counter. Behind the desk on the left, a smiling blonde clerk is holding up a room key for a mother in a bright pink sweater whose young daughter is holding her hand while pulling a little purple rolling suitcase and clutching a teddy bear. Next to them, a male receptionist at a computer is checking in a traveller wearing cargo shorts. Right in the foreground, a happy young couple with luggage and a camera slung around the man's neck stands arm in arm smiling outward. Meanwhile, guests relax on sofas beside a glowing stone fireplace on the left, and an older couple reads a newspaper with coffee on the right."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "In the next minute or two, the mother and her little girl at the front counter will take their room key, roll their green and purple suitcases toward the elevator hallway, and head upstairs to settle into their room. Right in the foreground, that cheerful young couple wearing the camera will probably ask a passerby to take a vacation photo of them in the lobby before stepping up to check in next. Over on the right side of the reception desk, the man in cargo shorts will finish signing his registration form, grab his grey duffel bag off the floor, and walk down the hall, while the older couple on the right finishes their coffee and chats quietly."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your boss wants to congratulate everyone on the company’s anniversary by giving gift cards to all employees. You find two suitable options.Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Urban Grocery Store Gift Card $40 for in-stor purchases no expiry date also accepted by the small coffee shop within the grocery store Top Style Hair Salon Gift Card $45 Haircut can be used at any location in the city can be used for buying shampoo and conditioner",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Urban Grocery Store Gift Card $40 for in-stor purchases",
+          "badge": "Option A",
+          "price": "$40",
+          "specs": [
+            "no expiry date",
+            "also accepted by the small coffee shop within the grocery store"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Top Style Hair Salon Gift Card $45",
+          "badge": "Option B",
+          "price": "$45",
+          "specs": [
+            "Haircut",
+            "can be used at any location in the city",
+            "can be used for buying shampoo and conditioner"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Co-Worker's Suggested Gift Card",
+        "badge": "Co-Worker's Choice",
+        "price": "",
+        "specs": [
+          "Compare your selected gift card with the alternative option shown in the image and persuade your co-worker why your choice is better."
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your boss wants to congratulate everyone on the company’s anniversary by giving gift cards to all employees. You find two suitable options.Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your co-worker is suggesting another gift card. Persuade your co-worker that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Rachel, that extreme bungee-jumping experience voucher you picked looks exciting if someone loves adrenaline sports, but honestly, leaping headfirst off a platform over a rocky river gorge would terrify at least two-thirds of our coworkers—and plenty of staff couldn't even use it for health or comfort reasons! For a company-wide anniversary gift, the $40 Urban Grocery Store Gift Card is way more inclusive and practical. Every single employee buys groceries every week, it's also accepted at the cosy coffee shop right inside the grocery store for morning lattes and pastries, and since it has no expiry date, nobody feels rushed to spend it before a deadline."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your co-worker Denny asked you to help him meet the deadline for an important project this weekend, but you have already promised to help your friend Samantha move. However, Denny might be fired if he does not finish the project on time. On the other hand, Samantha cannot move into her apartment without your help.\nChoose ONE:EITHER\nTalk to Denny. Explain why you cannot help him.\nOR\nTalk to Samantha. Explain why you cannot help her.",
+      "sample_answer": "Samantha, I am so sorry to make this phone call, especially when I promised weeks ago to help you move into your new apartment tomorrow. Something genuinely urgent just came up at the office—my coworker Denny fell way behind on a major client deliverable due Monday morning, and our director warned him today that he'll actually lose his job if we don't pull together this weekend to finish it. Because I can't let a colleague get fired when I know how to fix his section, I have to work Saturday. However, I will never leave you stranded: I've already booked and paid for two professional movers to meet your truck at nine tomorrow morning, and I'll come Sunday afternoon to help unpack."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question Question: Do you think that if a family has young children, both parents should go out to work? Explain your reasons.",
+      "sample_answer": "In my opinion, there shouldn't be a one-size-fits-all expectation that both parents must work outside the home when raising young children; rather, families deserve the flexibility to choose whichever arrangement best supports their financial stability and well-being. That said, in today's Canadian economy, having both parents in the workforce often brings undeniable advantages. With steep housing, grocery, and utility costs in most cities, dual incomes reduce household financial stress and help families save for emergencies and future education. Furthermore, licensed early-childhood centres give toddlers valuable opportunities to socialize with peers while allowing both parents—especially mothers—to maintain career momentum and financial independence. On the other hand, if a family can comfortably afford to live on one income—or if one parent works flexible remote hours—having a parent at home during those formative early years can deepen family bonds and eliminate exhausting daycare drop-off routines. Ultimately, instead of pressuring families either way, society should focus on affordable childcare and flexible parental leave so every household can make the choice that genuinely works for their kids."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Some teenagers in your neighbour’s backyard are doing something a little strange. You decide to call your friend and tell her about what you are seeing. Explain in detail what you think the teenagers are doing and why it’s strange.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/5/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Hannah, you won't believe what the teenagers next door are doing in the Hendersons' backyard right now—I'm literally watching them out my kitchen window! Five kids are trying to string up a full-sized red canoe between two tall evergreen trees like some kind of giant backyard hammock. One girl in a purple shirt is balanced at the top of a black stepladder wrapping thick yellow rope high around the left tree trunk, while a boy in an orange shirt is sitting straddling the wooden fence tying the canoe's bow high up the other tree so the whole boat hangs at a steep angle! Three barefoot friends are just grinning beside two paddles on the grass—it's hilarious, though somebody's definitely going to tumble onto the lawn!"
+    }
+  ],
+  "mock_number": 10
+}

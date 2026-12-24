@@ -79,11 +79,11 @@ export interface MockSpeakingTask {
 }
 
 export interface CelpipMockTest {
-  slug: string; // e.g. "set-01-a"
-  set_number: number; // 1..14
-  variant: "A" | "B";
-  title: string; // "CELPIP Mock — Set 1 • Test A"
-  source_title: string;
+  slug: string; // e.g. "mock-01"
+  set_number?: number; // 1..14
+  variant?: "A" | "B";
+  title: string; // "CELPIP Mock Test 1"
+  source_title?: string;
   duration_minutes: number;
   listening: MockListeningPart[];
   reading: MockReadingPart[];
@@ -94,8 +94,8 @@ export interface CelpipMockTest {
 export interface CelpipMockSummary {
   slug: string;
   mock_number?: number;
-  set_number: number;
-  variant: "A" | "B";
+  set_number?: number;
+  variant?: "A" | "B";
   title: string;
   duration_minutes: number;
   counts: {

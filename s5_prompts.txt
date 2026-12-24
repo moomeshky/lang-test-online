@@ -1,0 +1,109 @@
+=== #34 | Comparing: College Study Program for Sister (crawler_3082de5e80e2aab1) ===
+Option A (Evening Photography Classes):
+Clean realistic daylight photograph of Evening Photography Classes (She has suddenly taken an interest in photography., Convince her that), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Morning Diploma Program):
+Clean realistic daylight photograph of Morning Diploma Program (Program cost: $10,000, Duration: 9 months, Salary after graduation: $30,000 Morning classes), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Photography Certificate Course):
+Clean realistic daylight photograph of Photography Certificate Course, natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #35 | Comparing: Friend's Farewell Party Plans (crawler_3212eb015b16dad5) ===
+Option A (Lively Music Party):
+Clean realistic daylight photograph of Lively Music Party (Cost: $50/person, Location: Close to home, Unlimited food and drinks Live music), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Lakefront Potluck Gathering):
+Clean realistic daylight photograph of Lakefront Potluck Gathering (Cost: $20/person, Location:, 2 hour drive away), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Theme Park Outing):
+Clean realistic daylight photograph of Theme Park Outing (Cost: $60/person, Location: 30 min. drive away, Unlimited access to rides), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #37 | Comparing: Desktop vs. Laptop Computer (crawler_49253e1f6bc17a49) ===
+Option A (Desktop Computer):
+Clean realistic daylight photograph of Desktop Computer (Your brother is recommending a tablet., Convince him that), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Laptop Computer):
+Clean realistic daylight photograph of Laptop Computer (Cost: $700, Warranty: 6 months, Small screen size), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Tablet Alternative):
+Clean realistic daylight photograph of Tablet Alternative, natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #40 | Comparing: Family Winter Sports Activities (crawler_750ce7374ce54bc9) ===
+Option A (Local Ice Hockey):
+Clean realistic daylight photograph of Local Ice Hockey (Cost: $1000, Distance to rink: 2kms, 2 games per week Season length: 4 months), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Weekend Ski Trips):
+Clean realistic daylight photograph of Weekend Ski Trips (Cost: $1500, Distance to ski hill: 100kms Go every weekend Season length: 6 months), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Affordable Family Curling):
+Clean realistic daylight photograph of Affordable Family Curling (Cost: $400, Distance to rink: 4kms, 3 games per week Season length: 5 months), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #42 | Comparing: Camping Hiking Trail Options (crawler_83512b7c0f45c2dd) ===
+Option A (Summit Hiking Expedition):
+Clean realistic daylight photograph of Summit Hiking Expedition (10-hour hike Amazing view from the summit, Natural hot springs on the way, Chance to see bighorn sheep), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Casual Nature Walk):
+Clean realistic daylight photograph of Casual Nature Walk (4 hour walk, Easy path to follow Nice spot for a picnic lunch Lots of birds and deer nearby), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Lakeside Fishing Afternoon):
+Clean realistic daylight photograph of Lakeside Fishing Afternoon, natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #43 | Comparing: Small Business Acquisition Options (crawler_8c142f86f4a2f101) ===
+Option A (University Business Location):
+Clean realistic daylight photograph of University Business Location (Cost: $80,000, Profit: $20,000/year, Location: near a university Can fit 20 customers), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Subway Station Location):
+Clean realistic daylight photograph of Subway Station Location (Cost: $60,000, Profit: $13,000/year, Location: near a subway stop Can fit 15 customers), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Mobile Hotdog Stand):
+Clean realistic daylight photograph of Mobile Hotdog Stand (Cost: $10,000, Profit: $6,000/year, Location: moveable Can serve 20 customers per hour), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #45 | Comparing: Weekend Workshop Options With Friends (crawler_97dc2f11b9f6f2a0) ===
+Option A (Pottery Workshop):
+Clean realistic daylight photograph of Pottery Workshop (Cost: $120 Two, free pots, Location: 1hr. drive away), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Cooking Class):
+Clean realistic daylight photograph of Cooking Class (Cost: $70, Free three-course meal, Location: local college Duration), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Basketweaving Session):
+Clean realistic daylight photograph of Basketweaving Session (Cost: $50 One, free basket, Location: instructor comes to your house), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #46 | Comparing: Weekend Sporting Event Tickets (crawler_98ed67c198b2a1e6) ===
+Option A (Budget Lawn Seats):
+Clean realistic daylight photograph of Budget Lawn Seats (Cost: $20, Free hotdog Game takes 2., 5 hours Seats in last row), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Premium Front-Row Access):
+Clean realistic daylight photograph of Premium Front-Row Access (Cost: $40, Free beer Match takes, 1 hour Seats in first row), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Standing-Room Soccer Match):
+Clean realistic daylight photograph of Standing-Room Soccer Match (Cost: $10, Free pizza Game takes 1., 5 hours No seats), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #50 | Comparing: Europe Trip Car Rental vs. Train (crawler_af1c5fee78d1bea4) ===
+Option A (Comprehensive Car Tour):
+Clean realistic daylight photograph of Comprehensive Car Tour (Your friend is recommending flying between cities., Convince your friend that), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Budget Train Trip):
+Clean realistic daylight photograph of Budget Train Trip (Cost: $1500, Length of trip: 15 days, Accommodations: Hotels ($1000)), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Air Travel Itinerary):
+Clean realistic daylight photograph of Air Travel Itinerary, natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #53 | Comparing: Summer Home Room Renovation Plans (crawler_caa99c838864654f) ===
+Option A (Living Room Makeover):
+Clean realistic daylight photograph of Living Room Makeover (Cost: $4000 New paint and carpets Length of project: 1 month Do it yourself), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Bedroom Window Upgrade):
+Clean realistic daylight photograph of Bedroom Window Upgrade (Cost: $7000 New windows and floor Length of project: 2 weeks Hire professionals), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Kitchen Renovation Project):
+Clean realistic daylight photograph of Kitchen Renovation Project (Cost: $10,000 New cupboards and counters Length of project: 1 week Your uncles will help), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+=== #56 | Comparing: Two Job Offer Packages (crawler_e0c4eb26077b2301) ===
+Option A (Standard Office Package):
+Clean realistic daylight photograph of Standard Office Package (Working hours: 9am-5pm, Wage: $17/hr, Vacation time: 2 weeks), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option B (Evening Wage Package):
+Clean realistic daylight photograph of Evening Wage Package (Working hours: 2pm-10pm, Wage: $23/hr, Vacation time: 1 week), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.
+
+Option C (Ice Cream Job):
+Clean realistic daylight photograph of Ice Cream Job (Working hours: weekends only 10am-10pm, Wage: $30/hr No vacation time, Benefits:), natural lighting, real-world photography, crisp focus, plain uncluttered background, no text overlays.

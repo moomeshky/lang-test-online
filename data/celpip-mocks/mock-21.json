@@ -1,0 +1,1264 @@
+{
+  "slug": "mock-21",
+  "title": "CELPIP Mock Test 21",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Months Explain Haven Garden",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Hello! I’m Mark. WOMAN: Hello! I’m Teresa. You’re new here, yes? I’ve been away for a few months, which would explain why we haven’t met yet. How’s your garden coming along? MAN: Yes, I’m relatively new. And I’m afraid I’m having some troubles already. WOMAN: Oh no! What’s going on? MAN: Someone’s been stealing my tomatoes! WOMAN: Oh no! That’s so sad. Unfortunately, it’s pretty common in a community garden. Sorry to hear that though. MAN: Any idea who’s stealing them? WOMAN: I have no idea. It’s hard to believe it might be a fellow garden member, but you never know! Or sometimes kids like to come through and have a snack. I’ve caught them eating my raspberries a few times. MAN: Do you think I should put a sign up? WOMAN: There’s no harm in trying, but to be honest, I doubt a sign will stop anyone.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Hello again! WOMAN: Hi there! How’s the garden? MAN: Not so good. I put up a sign, but more tomatoes are gone today. I haven’t been able to eat a single ripe tomato! Only the green ones are left. WOMAN: Well, you could pick the green ones and make a green tomato salsa! MAN: I’m not much of a salsa fan. Do you have any other suggestions? WOMAN: This is a sneaky one, but you could sprinkle some baking flour on your green tomatoes. MAN: Baking flour? What good would that do? WOMAN: People will think it’s insecticide or pesticide or something, so they won’t want your tomatoes! MAN: I would never have thought of that! Thanks!",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Hey, how are the tomatoes? MAN: There’s a few red ones! The flour trick seems to be working. But I had a new thought. Maybe rabbits are eating my tomatoes. WOMAN: Hmm. When I think of rabbits in gardens, I think of them eating lettuce and green leafy stuff, but maybe they like tomatoes too. MAN: Anyway, I decided to put a wire fence around my tomato section, you know, out of that silver chicken wire netting. WOMAN: Oh, I’m afraid we have a policy against that sort of thing. There was a vote last year and most people said they didn’t want—well, they didn’t think wire fencing was attractive. MAN: Oh, really? That’s too bad. WOMAN: How about a wooden fence instead? MAN: That would be okay. Sure, I’ll do that then.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Hello! I’m Mark. WOMAN: Hello! I’m Teresa. You’re new here, yes? I’ve been away for a few months, which would explain why we haven’t met yet. How’s your garden coming along? MAN: Yes, I’m relatively new. And I’m afraid I’m having some troubles already. WOMAN: Oh no! What’s going on? MAN: Someone’s been stealing my tomatoes! WOMAN: Oh no! That’s so sad. Unfortunately, it’s pretty common in a community garden. Sorry to hear that though. MAN: Any idea who’s stealing them? WOMAN: I have no idea. It’s hard to believe it might be a fellow garden member, but you never know! Or sometimes kids like to come through and have a snack. I’ve caught them eating my raspberries a few times. MAN: Do you think I should put a sign up? WOMAN: There’s no harm in trying, but to be honest, I doubt a sign will stop anyone.\n\n[Section 2]\nMAN: Hello again! WOMAN: Hi there! How’s the garden? MAN: Not so good. I put up a sign, but more tomatoes are gone today. I haven’t been able to eat a single ripe tomato! Only the green ones are left. WOMAN: Well, you could pick the green ones and make a green tomato salsa! MAN: I’m not much of a salsa fan. Do you have any other suggestions? WOMAN: This is a sneaky one, but you could sprinkle some baking flour on your green tomatoes. MAN: Baking flour? What good would that do? WOMAN: People will think it’s insecticide or pesticide or something, so they won’t want your tomatoes! MAN: I would never have thought of that! Thanks!\n\n[Section 3]\nWOMAN: Hey, how are the tomatoes? MAN: There’s a few red ones! The flour trick seems to be working. But I had a new thought. Maybe rabbits are eating my tomatoes. WOMAN: Hmm. When I think of rabbits in gardens, I think of them eating lettuce and green leafy stuff, but maybe they like tomatoes too. MAN: Anyway, I decided to put a wire fence around my tomato section, you know, out of that silver chicken wire netting. WOMAN: Oh, I’m afraid we have a policy against that sort of thing. There was a vote last year and most people said they didn’t want—well, they didn’t think wire fencing was attractive. MAN: Oh, really? That’s too bad. WOMAN: How about a wooden fence instead? MAN: That would be okay. Sure, I’ll do that then.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "His tomatoes are not growing well.",
+            "Some of his plants are disappearing.",
+            "His gardening tools have been stolen.",
+            "Someone’s been eating his raspberries."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "What is the man unhappy about?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "She is unsurprised.",
+            "She is alarmed.",
+            "She does not believe him.",
+            "She is confused."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What is the woman’s reaction to the man’s news?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "She is suggesting he grow something else.",
+            "She thinks they are the best for cooking.",
+            "She’s trying to make the man feel better.",
+            "She wants to share a green salsa recipe."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "Why does the woman mention green tomatoes?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "It makes them taste better.",
+            "It makes them ripen quickly.",
+            "It makes them grow bigger.",
+            "It makes them look strange."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "Why does the woman suggest sprinkling flour on the tomatoes?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "put up another warning sign",
+            "stop growing red tomatoes",
+            "make his tomatoes seem toxic",
+            "make some green tomato salsa"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What is the man likely to do next?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/images/CE_option_1.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/images/CE_option_2.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/images/CE_option_3.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "What does the man think is responsible for his problem?",
+          "segment_index": 2,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "put out a wire trap to catch any pests",
+            "put up a protective wooden fence",
+            "replace the existing wire fence",
+            "repair the wire mesh around his tomatoes"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "What does the man plan to do?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "safety",
+            "appearance",
+            "seed quality",
+            "water quality"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What are many of the community garden members concerned about?",
+          "segment_index": 2,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You are about to hear a conversation between a man and a woman at a community garden. The man recently joined the community garden; the woman is a council member and gardener."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Busy Like Lots Posting",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_4.mp3",
+          "transcript": "You will hear a phone conversation between a man and a woman. WOMAN: Hello, is David there? MAN: Speaking. WOMAN: Hi David, this is Sandra. How’s it going? MAN: Not too bad. What’s new with you? WOMAN: Not much. Things are busy at work, but you know me: I like it when there’s lots to do. Listen, I saw a job posting today, and I immediately thought of you. I know last month you mentioned you were looking for a career change. MAN: Thanks for thinking of me. I’d love to check it out. Don’t get me wrong, I really enjoy working at the dealership, but ever since I got my realtor’s license last year, I’ve been wanting to make the switch. WOMAN: Well, the ad says that they’re looking for motivated, enthusiastic people, which I think describes you perfectly. It doesn’t mention qualifications, and I can’t see any details on salary. Oh, here, it says compensation TBD, I guess that means “to be determined.” MAN: Yeah, in real estate sales the salary is usually based on commission. Where is the agency located? WOMAN: It’s right in your neighbourhood. The company is Romnax, you know, the one across the street from Superstore on King Street? Think about it, no more commuting. You would definitely save on gas and parking. MAN: Well, if it’s that close to home, I might as well bike to work everyday and get the exercise! Remember? I need to get my training up to speed for the New Year’s bike race . WOMAN: That’s a great idea! And it’s always so expensive to park downtown. So, are you going to apply for the job? MAN: Yeah, I think I will. Can you email me the link? I just updated my resume, so I’ll write a cover letter and apply today. Thanks so much for thinking of me! WOMAN: No problem. But if you get the job, you owe me lunch!"
+        }
+      ],
+      "transcript": "You will hear a phone conversation between a man and a woman. WOMAN: Hello, is David there? MAN: Speaking. WOMAN: Hi David, this is Sandra. How’s it going? MAN: Not too bad. What’s new with you? WOMAN: Not much. Things are busy at work, but you know me: I like it when there’s lots to do. Listen, I saw a job posting today, and I immediately thought of you. I know last month you mentioned you were looking for a career change. MAN: Thanks for thinking of me. I’d love to check it out. Don’t get me wrong, I really enjoy working at the dealership, but ever since I got my realtor’s license last year, I’ve been wanting to make the switch. WOMAN: Well, the ad says that they’re looking for motivated, enthusiastic people, which I think describes you perfectly. It doesn’t mention qualifications, and I can’t see any details on salary. Oh, here, it says compensation TBD, I guess that means “to be determined.” MAN: Yeah, in real estate sales the salary is usually based on commission. Where is the agency located? WOMAN: It’s right in your neighbourhood. The company is Romnax, you know, the one across the street from Superstore on King Street? Think about it, no more commuting. You would definitely save on gas and parking. MAN: Well, if it’s that close to home, I might as well bike to work everyday and get the exercise! Remember? I need to get my training up to speed for the New Year’s bike race . WOMAN: That’s a great idea! And it’s always so expensive to park downtown. So, are you going to apply for the job? MAN: Yeah, I think I will. Can you email me the link? I just updated my resume, so I’ll write a cover letter and apply today. Thanks so much for thinking of me! WOMAN: No problem. But if you get the job, you owe me lunch!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "to arrange a work lunch",
+            "to discuss job listings",
+            "to offer him a position",
+            "to tell him about a job"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Why did the woman call the man?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "make a career change",
+            "get a promotion",
+            "make more money",
+            "study for a new license"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "What does the man want to do?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "lunch breaks",
+            "office location",
+            "parking lots",
+            "employee training"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "What detail does the man want to know more about?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "He is buying a car to commute.",
+            "It could be a major expense.",
+            "The cost isn’t mentioned in the posting.",
+            "The man asked about availability."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why does the woman mention parking?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "get his realtor’s license",
+            "research the agency",
+            "respond to the ad",
+            "take the woman to lunch"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What will the man probably do after the conversation?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a phone conversation between a man and a woman."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Welcome Aquaworld Help Interested",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Welcome to Aquaworld! How can I help you? MAN: Hi! I’m interested in purchasing a fish aquarium. I’m an animal lover and I’ve had all different kinds of pets, but never fish. I’ve always wanted to try owning my own aquarium. WOMAN: Well, you’ve come to the right place! I can certainly help you get started. Now, were you considering a freshwater aquarium, or a saltwater one? MAN: I’ve always wanted a saltwater aquarium. I love tropical fish and coral reefs. But I’ve heard that freshwater tanks are easier for beginners to maintain. WOMAN: That is generally true. However, it’s more the size of your tank setup that will determine how hard it is to take care of. MAN: Right, I see. A big tank is more difficult to take care of than a little one, of course. WOMAN: Actually, that’s a very common misconception! It sounds strange, but the larger the tank, the easier it is to take care of. This is because a larger volume of water helps to maintain temperature changes and the quality of the water. MAN: Wow, I didn’t know that! Do you think I should get saltwater then? WOMAN: If you think this is going to be a serious hobby for you, I would get the aquarium you will enjoy most. It sounds like you want a saltwater tank. Now, to be honest with you, saltwater aquariums generally cost more than freshwater ones, because they tend to require additional equipment. If you want living corals, they usually need special lighting. MAN: I think I will get saltwater. And yes, I’d like corals. They’re so colorful! They’re actually the main reason I’d prefer saltwater to freshwater. So, in addition to a tank, fish, and corals, what are the basics that I need to buy? WOMAN: You will need a good filtration system, which continuously cleans the water. You will also need sand for the tank floor, and marine salt to add to the water. Then you need lighting, and a water test kit, and food for the fish of course. MAN: Okay, sounds good! Would you be able to show me where I could get all these things ? WOMAN: Absolutely. Follow me and we can get started!"
+        }
+      ],
+      "transcript": "WOMAN: Welcome to Aquaworld! How can I help you? MAN: Hi! I’m interested in purchasing a fish aquarium. I’m an animal lover and I’ve had all different kinds of pets, but never fish. I’ve always wanted to try owning my own aquarium. WOMAN: Well, you’ve come to the right place! I can certainly help you get started. Now, were you considering a freshwater aquarium, or a saltwater one? MAN: I’ve always wanted a saltwater aquarium. I love tropical fish and coral reefs. But I’ve heard that freshwater tanks are easier for beginners to maintain. WOMAN: That is generally true. However, it’s more the size of your tank setup that will determine how hard it is to take care of. MAN: Right, I see. A big tank is more difficult to take care of than a little one, of course. WOMAN: Actually, that’s a very common misconception! It sounds strange, but the larger the tank, the easier it is to take care of. This is because a larger volume of water helps to maintain temperature changes and the quality of the water. MAN: Wow, I didn’t know that! Do you think I should get saltwater then? WOMAN: If you think this is going to be a serious hobby for you, I would get the aquarium you will enjoy most. It sounds like you want a saltwater tank. Now, to be honest with you, saltwater aquariums generally cost more than freshwater ones, because they tend to require additional equipment. If you want living corals, they usually need special lighting. MAN: I think I will get saltwater. And yes, I’d like corals. They’re so colorful! They’re actually the main reason I’d prefer saltwater to freshwater. So, in addition to a tank, fish, and corals, what are the basics that I need to buy? WOMAN: You will need a good filtration system, which continuously cleans the water. You will also need sand for the tank floor, and marine salt to add to the water. Then you need lighting, and a water test kit, and food for the fish of course. MAN: Okay, sounds good! Would you be able to show me where I could get all these things ? WOMAN: Absolutely. Follow me and we can get started!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "because his apartment building doesn’t allow pets",
+            "because he’s never owned an aquarium before",
+            "because they are easier to care for than other animals",
+            "because he loved having tropical fish as a child"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why does the man want to purchase a fish aquarium?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "a tank that holds more water",
+            "a tank that holds salt water",
+            "a tank that holds less water",
+            "a tank that holds cooler water"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What kind of tank is easier to maintain?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "because the water requires special chemicals",
+            "because they require constant cleaning",
+            "because they need more specialized equipment",
+            "because they are usually very big tanks"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Why do saltwater aquariums cost more?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "because they are less expensive in the long run",
+            "because they require less additional equipment",
+            "because it is his first time caring for a fish tank",
+            "because she thinks he’ll appreciate it more"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the woman suggest the man get a saltwater tank?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "He thinks coral is easier to look after.",
+            "He thinks coral is beautiful to look at.",
+            "He thinks coral helps keep the tank warm.",
+            "He thinks coral keeps the fish healthy."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Why does the man like coral?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "He will need to buy a special pump.",
+            "He will need to get an installation service.",
+            "He will need to get sand for the aquarium.",
+            "He will need to get vitamins for the fish."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "What else will the man need to get?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman at an aquarium supply store."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Principal Local Winnipeg High",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_6.mp3",
+      "transcript": "The principal at a local Winnipeg high school couldn’t believe his eyes when he discovered a valuable artifact at work. Edward O’Reilly has been working at Winnipeg Secondary School for over 15 years, first as an art teacher, and later as its principal. While moving some office furniture last week, O’Reilly discovered a large, beautiful painting hidden behind an old filing cabinet, once used by his predecessor to store school records. The original painting, lushly coloured with bright watercolours, was painted by the expert hand of legendary painter Alejandra Leland. It was later appraised by local art experts to be valued at approximately ten thousand dollars. Speaking with reporters at a press conference, O’Reilly recalled why he was rearranging his office in the first place. He said that the school janitor had asked him to move the filing cabinet so that he could reach the ceiling vent and do a quick repair. O’Reilly was extremely surprised to find the treasure since he does spring cleaning of his office each year. However, he never thought to look behind the old filing cabinet. The discovery is opportune as now the school has resources to add music to their curriculum.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "Edward O’Reilly _____",
+          "options": [
+            "rarely rearranges his office furniture.",
+            "often repairs his own furniture.",
+            "enjoys collecting watercolour artwork.",
+            "enjoys being surprised."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The old filing cabinet _____",
+          "options": [
+            "was preventing proper air ventilation.",
+            "was hiding a valuable work of art.",
+            "has been emptied by the janitor.",
+            "contained valuable documents."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "The main reason for the press conference was to _____",
+          "options": [
+            "invite the audience to solve a mystery.",
+            "appraise a piece of artwork at ten thousand dollars.",
+            "explain the origins of an old filing cabinet.",
+            "describe the circumstances of a remarkable event."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "The best headline for this news story would be _____",
+          "options": [
+            "“Masterpiece Re-Emerges at a Local High School.”",
+            "“School Principal Paints Outstanding Artwork in Watercolour.”",
+            "“Filing Cabinets Pose Safety Hazard in School Offices.”",
+            "“Missing Painting Recovered Thanks to Joint Effort.”"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The principal intends to _____",
+          "options": [
+            "sell the painting.",
+            "offer art classes.",
+            "become a painter.",
+            "reward the janitor."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a news item about a surprise at a local high school."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Daniel Jerry Washrooms Cleaned",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Daniel: Hey Jerry, the washrooms need to be cleaned. Do you mind doing it before you take your lunchbreak? Jerry: Yeah, sure thing . . . just let me finish sending this text message. It hasn’t been that busy, so I’m sure they’re not that bad. Louise: Don’t worry, Daniel. I did them a couple hours ago, and only a few customers have used them since then. Besides, Jerry’s making plans with his girlfriend. You don’t want to mess up his weekend, do you? Daniel: Sometimes I just don’t understand your generation . . . all your texting and cellphones, you spend so much time with your faces buried in a screen, that you don’t even talk to the people standing right in front of you! When I was a teenager, I would call my girlfriend up, or talk to her face to face! This new age of technology is so impersonal! Louise: You and my mom would get along great! But times change. We save so much time by texting. We can get things done without wasting time chatting on the phone—it’s why our generation is great at multi-tasking! Jerry: Totally. With texting I can make plans with my girlfriend and help customers at the same time. You cannot do that while you’re talking on the phone. Daniel: Well, let’s not forget I didn’t hire you to socialize, I hired you to work. When your face is buried in your phone, you can’t even see the customers! I know you guys aren’t planning to stay here forever, you don’t care about promotions, but if you want to get a decent letter of recommendation from me when you decide to move on, you’ll put your phones away. Jerry: Woah. Sorry Daniel . . . I didn’t realize it bothered you so much. Listen, I really need this reference for my university application. If I don’t get into university, I don’t stand much chance of getting my dream job. I’ll save the texting for my breaks. Louise: I don’t want to mess up my reference either, but I don’t get the problem. We live in a digital world that keeps moving and changing. If you don’t stay connected, it’s hard to get caught up. I’m not just sending silly texts . . . I’m doing my banking, sending emails, researching information. I really don’t see how it interferes with getting my work done . . . but if you insist, I’ll put my phone away. Daniel: Thanks, you two! I may be old fashioned, but so are most of my customers. And I know that they don’t appreciate being served by somebody whose focus is more on their phone than on them.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What is the cause of this workplace conflict? _____",
+          "options": [
+            "differing perspectives",
+            "stringent rules",
+            "technical difficulties",
+            "customer complaints"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "Why does Louise think the washrooms are clean enough? _____",
+          "options": [
+            "She just went to check them.",
+            "Someone else just cleaned them.",
+            "No customers have used them.",
+            "She has cleaned them recently."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "Why is Daniel upset? _____",
+          "options": [
+            "His employees are not serving the customers.",
+            "His staff doesn’t plan on working for him long-term.",
+            "His employees are providing poor customer service.",
+            "The bathrooms are being neglected by cleaning staff."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "How does Louise feel about texting? _____",
+          "options": [
+            "It’s efficient.",
+            "It’s silly.",
+            "It’s private.",
+            "It’s changing."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "According to Louise, what are young people good at today? _____",
+          "options": [
+            "managing their time",
+            "finding out information",
+            "communicating with others",
+            "handling their banking"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Why does Jerry need a good reference? _____",
+          "options": [
+            "for a promotion at work",
+            "for a school application",
+            "to apply for a scholarship",
+            "to get a better job"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What will probably happen after this conversation? _____",
+          "options": [
+            "Jerry will find a new reference.",
+            "Louise will do her banking in person.",
+            "Louise will finally clean the bathroom.",
+            "Jerry will be more attentive at work."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What is the biggest difference between Daniel and his two employees? _____",
+          "options": [
+            "willingness to work hard",
+            "customer service skills",
+            "communication preferences",
+            "social life outside of work"
+          ],
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will watch a discussion among three people, two men and one woman, at a gas station office. They are dealing with an issue at their workplace."
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Calgary-based English Language Teacher",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/listening/CE_main_best_7.mp3",
+      "transcript": "Calgary-based English as a Second Language teacher Mark Dugard has pledged to give up his intimate relationship with his ESL textbooks. Dugard has just embarked on an experiment with a radically outside-the-box language teaching approach called Lexilearn English Language Teaching. Lexilearn-style lessons are based on spontaneous, free-flowing, and undirected student conversations. Publishers’ textbooks and workbooks are shunned, as are syllabi, course outlines, and even lesson plans. Instead, the learning objectives are inductively derived from whatever language naturally emerges from the students. Lexilearn isn’t so much a teaching method as an anti-method. One Lexilearn devotee is Madison Chang, who teaches conversational English at Toronto’s Interglobe Learning Centre. She adopted the Lexilearn approach two years ago and hasn’t looked back. In the past, she says, she would slavishly follow the dialogues, stories, and grammar in the textbook, but now she and her students collaboratively create these texts as they emerge from natural conversations. Chang says students are much more engaged with and take greater pride in texts they’ve authored and grammar they’ve produced themselves. With Lexilearn, Chang feels more attuned to her students, listening intently to everything they say so that she can tease out narratives and extrapolate relevant grammatical structures. Chang says Lexilearn has made her a more creative and engaged teacher, it forces her to think on her feet. But Regina College principal Evan Kasowitz derides the Lexilearn approach as nothing more than a dignified term for “winging it.” Kasowitz, who trains the school’s ESL teachers, notes that the few-and-far-between teachers who succeed with the approach tend to be unusually gifted at making up activities as they go along, even when preparation was obviously needed. Kasowitz also charges that Lexilearn is elitist, because its practitioners must be highly fluent native speakers of English—a rarity among ESL teachers worldwide. And even with an impeccable Lexilearn teacher, the approach still doesn’t work with many students: those wanting test preparation, those from cultures where textbooks are seen as giving credibility to the course, and, finally, Kasowitz says with an ominous tone, teenagers. Don’t ever try Lexilearn in a large classroom of adolescents, Kasowitz warns. It will fail beyond your worst nightmare. Happily for Mark Dugard back in Calgary, his classroom is full of adults. Whether or not Lexilearn becomes a permanent fixture in his classroom, Dugard says the first 15 minutes of his class will always be what he calls “not true Lexilearn, but certainly Lexilearn-esque.” Starting every class with undirected, voluntary conversation, Dugard says, puts the students at ease and prepares them to learn. But that’s not Lexilearn, insists Dugard, it’s just a good warmup.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "Chang and Dugard seem equally interested in _____",
+          "options": [
+            "alternative approaches.",
+            "classroom textbooks.",
+            "grammar structures.",
+            "language assessment."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "Lexilearn suits teachers who _____",
+          "options": [
+            "like to plan their lessons in detail.",
+            "speak English as a second language.",
+            "succeed at spontaneous activities.",
+            "work in a school having final exams."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "What makes Lexilearn different from other approaches? _____",
+          "options": [
+            "Impromptu speeches are assigned.",
+            "Students generate learning materials.",
+            "Teachers listen more attentively.",
+            "Textbooks are culturally appropriate."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "The person opposed to Lexilearn believes it is _____",
+          "options": [
+            "simplistic.",
+            "confusing.",
+            "ineffective.",
+            "unethical."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "Conversational English teacher Madison Chang would likely praise Mark Dugard for _____",
+          "options": [
+            "following lesson plans.",
+            "encouraging chitchat.",
+            "revising his textbooks.",
+            "recording his warmup."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "Regina College would probably attract students seeking _____",
+          "options": [
+            "self-directed learning regimes.",
+            "level-headed school administration.",
+            "native English-speaking teachers.",
+            "structured classroom learning."
+          ],
+          "correct_index": 3
+        }
+      ],
+      "context_intro": "You will hear a presentation about a language learning approach."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "To: Senior Managers, Prairie West Credit Union\n\nFrom: Richard Poole, President and CEO\n\nSubject: MEMO – CONFIDENTIAL: Monitoring computer use\n\nDear Senior Managers,\n\nLike all banks, Prairie West thinks that data security is absolutely necessary. As a result, last month we improved our computer network by dividing it into separate, secure sub-networks for each department. This will ensure that if there is a cyberattack, it will not affect the entire system. We have a very experienced Information Technology (IT) team that knows what to do if a cyberattack happens. However, we will be doing more in the upcoming months.\n\nStudies show that over 64% of employees visit non-work-related websites and over 84% read and send personal emails while they are at work. When employees use our company’s computer network for personal activities, they can negatively impact not only their productivity but also their personal security. Visiting certain websites or downloading attachments can lead to identity theft and put our network at risk. Our system could be infected by harmful programs such as spyware and viruses. The creators of these programs would then have access to sensitive information, such as customers’ credit card and bank account numbers. As you know, our customers depend on that information not becoming public.\n\nLike many organizations, we block certain websites, and we have rules against personal emailing. However, staff do not always follow these policies, and new websites appear more quickly than we can block them. Therefore, starting next month, we will monitor all employees’ internet use. We hope that this will discourage employees from inappropriate online behaviour that puts our company’s data at risk.\n\nWe know that monitoring employees can lead to low staff morale and feelings of distrust, especially if the company doesn’t let the staff know about it first. Therefore, we have decided to inform employees that we will be doing this, even though it would be possible for us to monitor them secretly. Thus, I am asking all senior managers to present the new policy, in detail, to their staff at their next department meeting.\n\nIf any of you would like to speak with me about this request, please contact me. As always, I welcome your feedback and suggestions. Regards,\n\nRichard",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "What recently happened at this company?",
+          "options": [
+            "It suffered a cyberattack.",
+            "It expanded its IT department.",
+            "It experienced many threats.",
+            "It created several networks."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Why is blocking websites ineffective?",
+          "options": [
+            "The company has too many networks.",
+            "The computer systems are too old.",
+            "The internet is growing too quickly.",
+            "The IT team is too busy."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "The memo is quit",
+          "options": [
+            "formal.",
+            "casual.",
+            "entertaining.",
+            "unfriendly."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "The writer is concerned that his decision could lead to",
+          "options": [
+            "disorganized departments.",
+            "dissatisfied employees.",
+            "untrustworthy managers.",
+            "worried customers."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "The writer thinks programs to watch employees should be",
+          "options": [
+            "avoided.",
+            "explained.",
+            "optional.",
+            "free."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "speak to their staff",
+            "talk to their manager",
+            "forward this memo to staff",
+            "attend a meeting with him"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "hiring new IT professionals",
+            "monitoring our staff’s internet use",
+            "updating our virus software",
+            "protecting our customers’ accounts"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "requires network security training",
+            "has made many mistakes in the past",
+            "needs to hire more qualified staff",
+            "is informed about how to respond"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "might be a terrible mistake",
+            "would raise staff morale",
+            "is likely to gain acceptance",
+            "is essential in our business"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "creating personal risks for themselves",
+            "reducing their personal internet use",
+            "sharing private customer information",
+            "improving their productivity online"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "banks are at risk of information theft",
+            "personal online activities are a problem",
+            "professionals are responsible for security",
+            "staff are trying to harm the network"
+          ],
+          "correct_index": 1
+        }
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHello Richard,\n\nI’m writing regarding your memo about 7. [[BLANK:7]] . It’s clear from what you’ve said that our IT department 8. [[BLANK:8]] , and security is obviously important for our business. I agree with you that some type of monitoring 9. [[BLANK:9]] , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. [[BLANK:10]] , and I’m not sure that your solution will change that. Your message suggests that only 11. [[BLANK:11]] . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHello Richard,\n\nI’m writing regarding your memo about 7. _____ . It’s clear from what you’ve said that our IT department 8. _____ , and security is obviously important for our business. I agree with you that some type of monitoring 9. _____ , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. _____ , and I’m not sure that your solution will change that. Your message suggests that only 11. _____ . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations"
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "Subject: Electric Cars\nFrom: Jackson Grey\nTo: Harry Lin\nHi Harry, I’m quite excited about the idea of buying an electric car. I think it’s a great way to contribute towards pollution-free surroundings. I was searching for options online and I think four of them are really worth considering. Firstly, the 2014 Tesla Model S is a long-range battery electric vehicle that uses a single charge to cover around 265 miles. In addition, it takes [[BLANK:1]] compared to other options. However, the 2014 Nissan Leaf is not that costly, though [[BLANK:2]] . I must tell you that it’s not suitable for a long journey, which makes it an inappropriate deal. The next two alternatives have the facility of running on fuel as well. In this league, the 2014 Chevrolet Volt is a popular choice among hybrid options. Interestingly, [[BLANK:3]] . it produces no emission it is the most environment-friendly it incurs no maintenance cost it has the highest speed as long as it is run on battery though the range is mere 38 miles. However, an internal engine ensures [[BLANK:4]] . smooth functioning of its system that less maintenance cost is incurred that the battery is used efficiently the recharging and extending of the range . The final option is the 2014 Toyota Plug-in Prius that runs for just 6 miles on battery but it has a considerable range of covering 540 miles if run otherwise. Although the all-electric range of this car is quite smaller than the average daily US driving distance, it can be easily [[BLANK:5]] . charged from an electric grid bought in monthly installments learnt by the new drivers used for longer journeys Anyway, let me know what you prefer and what will suit our requirements the best. Speak to you soon, Jackson",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/6/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "more time for recharging",
+            "much less cost of maintenance",
+            "much less time to get charged again",
+            "hardly any time to get recharged"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it has a higher maintenance cost",
+            "it has a relatively small-sized battery",
+            "it has more additional costs to meet",
+            "it is more difficult to control"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it produces no emission",
+            "it is the most environment-friendly",
+            "it incurs no maintenance cost",
+            "it has the highest speed"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "smooth functioning of its system",
+            "that less maintenance cost is incurred",
+            "that the battery is used efficiently",
+            "the recharging and extending of the range"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "charged from an electric grid",
+            "bought in monthly installments",
+            "learnt by the new drivers",
+            "used for longer journeys"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Jackson wants to buy electric cars because he supports 6.",
+          "options": [
+            "pollution-free environment.",
+            "efficient use of fuel.",
+            "driving hybrid cars.",
+            "spending less on buying cars."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The option termed as unsuitable by Jackson is 7.",
+          "options": [
+            "2014 Tesla Model S.",
+            "2014 Chevrolet Volt.",
+            "2014 Nissan Leaf.",
+            "2014 Toyota plug-in Prius."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Jackson appears to be 8.",
+          "options": [
+            "helpful.",
+            "miser.",
+            "adventurous.",
+            "considerate."
+          ],
+          "correct_index": 3
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Electric Cars From: Jackson Grey To: Harry Lin Hi Harry, I’m quite excited about the idea of buying an electric car. I think it’s a great way to contribute towards pollution-free surroundings. I was searching for options online and I think four of them are really worth considering. Firstly, the 2014 Tesla Model S is a long-range battery electric vehicle that uses a single charge to cover around 265 miles. In addition, it takes [1 _____] compared to other options. However, the 2014 Nissan Leaf is not that costly, though [2 _____] . I must tell you that it’s not suitable for a long journey, which makes it an inappropriate deal. The next two alternatives have the facility of running on fuel as well. In this league, the 2014 Chevrolet Volt is a popular choice among hybrid options. Interestingly, 3.. it produces no emission it is the most environment-friendly it incurs no maintenance cost it has the highest speed as long as it is run on battery though the range is mere 38 miles. However, an internal engine ensures 4.. smooth functioning of its system that less maintenance cost is incurred that the battery is used efficiently the recharging and extending of the range . The final option is the 2014 Toyota Plug-in Prius that runs for just 6 miles on battery but it has a considerable range of covering 540 miles if run otherwise. Although the all-electric range of this car is quite smaller than the average daily US driving distance, it can be easily 5.. charged from an electric grid bought in monthly installments learnt by the new drivers used for longer journeys Anyway, let me know what you prefer and what will suit our requirements the best. Speak to you soon, Jackson"
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A.In 1951, a report commissioned by Canada’s federal government indicated that professional theatre was moribund, music was present only in churches and schools, and English Canada produced only 14 works of fiction per year. Artists—whether writers, composers, or actors—couldn’t make enough money from their art to support themselves. This famous Massey Report recommended that the government create the Canada Council for the Encouragement of the Arts, Letters, Humanities, and Social Sciences, which was established in 1957. Twenty-one years later, the government divided the Council, making the Social Sciences and Humanities Research Council a separate entity to take over funding for research in the social sciences and humanities.\n\nB.Using the name Canada Council for the Arts, or Canada Council, the organization provides funding for the arts in Canada: dance, media arts, music, theatre, visual arts, writing and publishing, and aboriginal arts. In addition, the Canada Council may provide funds to publishers, concert presenters, and theatres. Writers may apply for a grant to support themselves while they finish a novel; dancers and composers similarly may be awarded subsistence funds for a period of time devoted to the creation of new work. The Canada Council also awards several annual prizes to artists. Perhaps the most well-known are the Governor General’s Literary Awards. Decisions about grants and prizes are made by juries comprised of artists and arts professionals from across the country, about 750 of whom serve on the Canada Council juries each year.\n\nC. In 1986, the Canada Council established the Public Lending Right Commission (PLRC). Public Lending Right ensures that authors receive financial compensation when their books are borrowed through a public library system. The program is intended to offset the injustice of library patrons accessing books for free—that is, without a portion of equivalent purchase price going to the author. Close to $10 billion per year is now paid to about 17,000 Canadian writers. Although similar programs exist in over 30 other countries, the Canadian program is unique in that its focus is solely on Canadian authors.\n\nD. The Canada Council also selectively collects contemporary Canadian art. Currently it has over 17,000 works of art by approximately 3,000 artists in its Art Bank. More than one-third of these paintings, prints, photographs, and sculptures are on exhibit in private and public spaces throughout Canada. The works can also be seen on the Canada Council Art Bank website and the Google Art Project website.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Decisions for Canada Council recipients are essentially democratic.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Government support for the arts in Canada extends back several decades.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Popular authors can enjoy a small income without relying on bookstore sales.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "The Canada Council provides grants for authors to market their books.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "The Canada Council partners with some other organizations in art displays",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "The Canada Council awards provide basic financial assistance during the creative period. The correct option i",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "As Metro Vancouver continues to struggle through a prolonged drought, water reservoirs are so low that officials have banned all lawn watering. Formerly lush neighbourhoods are now brown wastelands, except where residents either illegally water their lawn (as westside gardening enthusiast Darius Smith admits to doing) or replace them with the increasingly popular synthetic ones.\n\nVancouver homeowner, Annette Basi, recently installed artificial grass on her property and, except for the steep price tag, couldn’t be happier. “It’s nylon, it’s fake, but it rocks! It looks like the real deal, it’s always green, and it’s super low maintenance. It’s totally eco-friendly. No sprinkling, no pesticides. Just a bit of vacuuming.”\n\nAcross the border, homeowners in drought-ravaged California have begun installing artificial lawns as officials are now offering them cost rebates as a financial incentive for their installation. But in Vancouver, Nick Lorimer, a city engineer, recommends that a bylaw be passed requiring residents to purchase a permit before installing an artificial lawn or face a hefty fine. “This is already the case in Toronto, and rightly so. Artificial grass has many advantages, but the fibre it’s made from isn’t highly permeable. It doesn’t drain rainwater efficiently, especially if it’s plastic rather than nylon. With heavy rains, these lawns could contribute to flooding,” states Lorimer. The other issue is front lawn encroachments. “On front yards, fake turf often encroaches on city-owned property, hampering street cleaning and snow removal,” says Lorimer.\n\nOttawa resident Joanne Persky would prefer an outright ban on artificial lawns. “They disrupt the ecosystem,” she argues. “Ground vegetation absorbs carbon dioxide and emits oxygen, which is essential for life. It also helps regulate atmospheric temperatures. Natural fibres breathe, synthetics don’t. Also, grass is food, and soil is home to earthworms, insects, and other things birds eat. As for humans, we don’t know, yet, if synthetic lawns are safe. Along with spray-on lawn dyes, artificial grass may prove carcinogenic,” continues Persky.\n\nThe water-conscious alternative, says Persky, is neither artificial nor real grass. “What you need is diverse and hardy natural ground cover,” she insists. “I’ve planted my whole yard with mosses, herbs, and perennial wildflowers. I never water it, and it’s always thriving.”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Nick Lorimer would most likely advise Annette Basi to",
+          "options": [
+            "drain the flood water from her property.",
+            "have nylon grass in her backyard only.",
+            "pay her fine for not having a lawn permit.",
+            "replace her nylon grass with plastic grass."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "California’s water conservation incentives would most likely be supported by",
+          "options": [
+            "Annette Basi.",
+            "Darius Smith.",
+            "Joanne Persky.",
+            "Nick Lorimer."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Joanne Persky’s main point is that",
+          "options": [
+            "spray-on lawns may prove to be carcinogenic.",
+            "artificial grass is detrimental to the environment.",
+            "living ground cover regulates atmospheric heat.",
+            "real lawns are habitat and food for living things."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Compared to Annette Basi, Joanne Persky is more",
+          "options": [
+            "casual.",
+            "ironic",
+            "upbeat.",
+            "formal."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Brown is the New Green: Drought and Aesthetics.",
+            "Dry Lawn or Nylon: Not a Cut and Dried Choice.",
+            "Eco-Friendly Ground Cover: Just Say No to Grass.",
+            "The New Synthetic Lawns: Plastic and Fantastic."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "rather ironic",
+            "on the money",
+            "underestimated",
+            "well-founded"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "Much like in the state of California",
+            "Despite the city of Ottawa’s ban",
+            "On account of Toronto’s incentives",
+            "Because of Vancouver’s rebates"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "are more economical in the long run",
+            "repel both weeds and insects",
+            "contribute to sustaining the planet",
+            "reduce exposure to carcinogens"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "In stark contrast to Mr. Smith",
+            "Based on Ms. Basi’s comments",
+            "Not unlike Mr. Lorimer",
+            "As referred to by Ms. Persky"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "turned into cities",
+            "choked with moss",
+            "sprayed with dye",
+            "unable to breathe"
+          ],
+          "correct_index": 3
+        }
+      ],
+      "inline_cloze_text": "It’s cloudless for the eighth consecutive week, and there’s still no rain in the forecast, so right now Mr. Lorimer’s remarks appear to be 6. [[BLANK:6]] . But, actually, I read this article with considerable interest. 7. [[BLANK:7]] , most of my neighbours have artificial lawns. Aesthetically, they’re perfect, but I’m still not convinced that synthetic is the way to go. Considering that their natural counterparts never truly require pesticides either, Ms. Basi’s implication that fake ground coverings 8. [[BLANK:8]] is frankly bogus. 9. [[BLANK:9]] , I have serious concerns about the incentives in California. As Ms. Persky implies, when massive expanses of land are 10. [[BLANK:10]] , the world will surely be hotter, not better.",
+      "secondary_passage": "It’s cloudless for the eighth consecutive week, and there’s still no rain in the forecast, so right now Mr. Lorimer’s remarks appear to be 6. _____ . But, actually, I read this article with considerable interest. 7. _____ , most of my neighbours have artificial lawns. Aesthetically, they’re perfect, but I’m still not convinced that synthetic is the way to go. Considering that their natural counterparts never truly require pesticides either, Ms. Basi’s implication that fake ground coverings 8. _____ is frankly bogus. 9. _____ , I have serious concerns about the incentives in California. As Ms. Persky implies, when massive expanses of land are 10. _____ , the world will surely be hotter, not better."
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You ordered a pair of glasses online. However, the glasses that the company sent you are too big and they give you headaches.\n\nWrite an email to the customer service department in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Explain the problem with the order.",
+        "Describe how you feel about the company’s mistake.",
+        "Suggest how they can correct the situation."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Customer Service Department",
+      "sample_answer": "Dear Customer Service Team,\n\nI am writing regarding my recent online eyewear order (#GL-93841), which was delivered to my home this past Tuesday. Although I carefully entered my exact prescription, pupillary distance, and medium frame measurements on your website when placing the order, the pair of glasses I received has serious sizing and optical problems.\n\nSpecifically, the frames sent to me are noticeably oversized and slide constantly down my nose whenever I look down at my desk. Far worse, the optical alignment of the lenses appears off-centre—within twenty minutes of putting them on for computer work, I develop eye strain and throbbing headaches that force me to take them off completely.\n\nFrankly, I am very frustrated by this oversight. I rely on prescription glasses all day for my job and paid extra for expedited shipping because your company advertised rigorous quality-control inspections before dispatch.\n\nTo rectify this mistake promptly, please email me a prepaid return shipping label and either rush-ship a properly sized replacement pair with verified lens alignment at no extra charge, or issue a full refund including my original shipping fee.\n\nSincerely,\nTrevor MacLeod"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Work Schedule Survey Your office manager is considering a new work schedule. She is thinking about closing the office at 12:00 p.m. on Fridays. In order to replace lost work hours, however, all employees would have to start work at 8:00 a.m. instead of 9:00 a.m., Monday to Friday. Your manager is surveying all employees to see if they prefer the new work schedule or the old one. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.\nOption B: I would prefer to start work at 8:00 a.m. and finish early on Fridays.",
+      "option_a": "I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.",
+      "option_b": "I would prefer to start work at 8:00 a.m. and finish early on Fridays.",
+      "sample_answer": "In response to our office schedule survey, I strongly prefer Option B: starting work at 8:00 a.m. Monday through Friday so that the office can close at 12:00 p.m. on Fridays. Shifting our morning start by just one hour delivers major benefits for both productivity and work-life balance.\n\nFirst, finishing at noon every Friday gives employees a genuine two-and-a-half-day weekend without reducing total weekly output. Having Friday afternoons free makes it easy to book dentist visits, bank errands, or medical appointments without taking paid time off during busy mid-week projects, allowing everyone to return on Monday morning feeling rested and energized.\n\nSecond, beginning the workday at 8:00 a.m. actually makes weekday mornings smoother and more productive. Commuting before the peak 8:30 a.m. traffic rush cuts down travel time, and that quiet hour between eight and nine—before external phone calls fill up the morning—is ideal for focused work.\n\nAdmittedly, an 8:00 a.m. start could require minor morning routine adjustments for parents managing school drop-offs. Still, having every Friday afternoon off provides far more valuable family flexibility overall.\n\nTherefore, I wholeheartedly support adopting the early-Friday schedule."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "People at your workplace often discuss events in the news. Your co-worker wants to join these discussions, but he doesn’t know a lot about current events. Advise him on different ways he can learn about the news so he can participate in these discussions.",
+      "sample_answer": "It's awesome that you want to jump into those morning news chats around the coffee machine—staying on top of current events is way easier than people think once you build a tiny daily habit! You definitely don't need to sit watching an hour of television news every night. First, try listening to a short daily news podcast during your morning commute or while making breakfast. Shows like CBC's *World Report* give you a balanced ten-minute rundown of major Canadian and international headlines, while a twenty-minute podcast like *Front Burner* dives into one big story everyone is talking about that day. Second, subscribe to one free morning email newsletter that summarizes top business, local, and world stories in quick bullet points you can skim on your phone in five minutes. Third, customize a free news app on your phone with three or four reliable outlets covering local city news, technology, and sports so you get a well-rounded mix rather than random social media rumours. Finally, remember you don't need encyclopedic knowledge to join a workplace conversation—even saying, \"I heard the headline about that this morning; what do you folks make of it?\" gets you right into the discussion naturally!"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you did something with a friend while growing up. Maybe you can talk about going on a trip, attending a party together, or helping them prepare for their first date. What did you do, why did you do it, and how did it make you feel?",
+      "sample_answer": "One of my favourite memories growing up happened the summer I turned twelve in Halifax, when my best friend Ryan and I pitched a tent in his backyard for our very first overnight campout without any adults inside with us. All Friday afternoon, we hauled old blankets, comic books, flashlights, and bowls of popcorn out across the grass, feeling like genuine explorers heading into the wilderness—even though his kitchen back door was only thirty feet away! Around midnight, a sudden summer thunderstorm rolled in with heavy rain drumming loud against the nylon tent roof and flashes of lightning lighting up the walls. Instead of running indoors, we stayed huddled in our sleeping bags telling goofy ghost stories by flashlight until two in the morning. Making it through the storm together made me feel grown-up, brave, and closer to my best friend than ever."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This busy picture shows volunteers preparing food inside a community centre kitchen, clearly marked by a yellow \"Community Centre\" sign hanging above a cork bulletin board in the back left where a woman is pinning up a notice. Across a wide service counter in the background, a line of visitors waits patiently while a smiling older man in a maroon sweater carries out a tray of blue cups. Along the main counter on the left, a woman wearing a green polka-dot apron chops carrots on a cutting board while a blonde girl sitting on a stool grates potatoes beside piles of raw potatoes and two big metal pots; opposite them, a woman stirs batter in a bowl and a man in green rolls out dough. Over on the right, a man in red cracks an egg into a pan on the stove while a boy in blue washes leafy greens."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Several things are about to happen next in this bustling community kitchen. Right away, look at the man in the red T-shirt cracking an egg over the frying pan on the stove—because he's looking up and smiling toward the older man instead of watching his hands, he's very likely going to drop bits of eggshell into the pan or spill egg onto the burner! Meanwhile, the smiling older man carrying the tray of blue drinks will hand out water or juice to the crowd waiting patiently along the service window to hold them over until lunch is ready. Over at the main prep island, the freshly chopped carrots, grated potatoes, and washed leafy greens will go straight into the soup pots and salad bowls, and within twenty minutes the volunteers will start dishing out warm meals to everyone in line."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You and a co-worker, John, are going out for lunch. Another co-worker, Lisa, asked you to bring back a healthy lunch for her. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade John that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Kale Salad - price: $11.99 -made with tomatoes, cucumbers, and kale with a light dressing - very nutritious -low in fat and calories Protein Bowl -price: $11.99 -made with quinoa, avocado, chicken, and tomatoes -very filling and delicious - good balance of protein and healthy fats",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Kale Salad",
+          "badge": "Option A",
+          "price": "$11.99",
+          "specs": [
+            "price: $11.99 -made with tomatoes, cucumbers, and kale with a light dressing",
+            "very nutritious -low in fat and calories"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Protein Bowl -price: $11.99 -made with quinoa, avocado, chicken, and tomatoes -very filling and delicious",
+          "badge": "Option B",
+          "price": "$11.99",
+          "specs": [
+            "good balance of protein and healthy fats"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Burger and Fries",
+        "badge": "Your Co-Worker’s Suggestion",
+        "price": "$15.99",
+        "specs": [
+          "price: $15.99",
+          "made with processed meat and minimal vegetables",
+          "high in fat and calories",
+          "low in nutrients"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You and a co-worker, John, are going out for lunch. Another co-worker, Lisa, asked you to bring back a healthy lunch for her. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade John that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your co-worker, John, is suggesting another lunch to bring back for Lisa. Persuade John that the lunch you chose is more suitable by comparing the two.",
+      "sample_answer": "Hold on, John—Lisa specifically asked us to bring her back a *healthy* lunch, so showing up with a Burger and Fries makes zero sense! Look at what's actually in it: processed meat with minimal vegetables, packed with fat and calories, and low in nutrients—plus it costs fifteen ninety-nine, which is four dollars more expensive than our healthy options! If you're worried a plain salad won't keep her full through our afternoon meetings, the Protein Bowl I picked solves that completely for only eleven ninety-nine. It's made with quinoa, avocado, chicken, and fresh tomatoes, so it's super filling and delicious while still giving her a great balance of lean protein and healthy fats. We save her four dollars and actually bring back the nutritious meal she asked for."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You and two friends, Steven and Alison, see a teenager break the window of a neighbour’s house and run away. Steven wants to tell the teenager’s parents first. Alison wants to tell the neighbour first.\nChoose ONE:EITHER\nTalk to Steven. Explain why you prefer to talk to the neighbour first.\nOR\nTalk to Alison. Explain why you prefer to talk to the parents first.",
+      "sample_answer": "Steven, I hear you about wanting the teenager's parents to hold him accountable, and we should definitely make sure they find out—but I strongly agree with Alison that we need to knock on our neighbour's door first right now. Think about the immediate practical side: there's broken glass scattered inside their front room and an open smashed window! If our neighbour isn't aware yet, their dog or kids could step on shattered glass, rain could blow inside, or the house could be left insecure if they're upstairs working. Telling the homeowner immediately lets them clean up the hazard and secure their property right away. Since we recognize which teenager down the block threw it, we can give our neighbour the details right now and even walk over together so the neighbour and the parents can sort out paying for the window calmly."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think schoolteachers should still teach children how to write by hand, or should they only teach typing? Explain your reasons.",
+      "sample_answer": "In my opinion, schoolteachers should definitely continue teaching children how to write by hand alongside typing, rather than switching exclusively to keyboards. While strong touch-typing skills are obviously indispensable in today's digital workplaces, handwriting plays an irreplaceable role in early childhood brain development. Educational psychology and neuroscience studies consistently demonstrate that physically shaping letters with a pencil strengthens young children's fine motor coordination, letter recognition, reading fluency, and long-term memory retention far more effectively than tapping uniform plastic keys. Even among university students and adults, jotting down handwritten notes helps people synthesize ideas rather than mindlessly transcribing words verbatim. Beyond brain development, handwriting remains a practical everyday life skill whenever screens aren't convenient or charged—whether someone is working through math diagrams on scratch paper, labelling storage boxes, filling out medical forms on a clipboard, or writing a heartfelt condolence or birthday card by hand. Of course, schools shouldn't ignore technology; introducing formal typing lessons around Grade 3 or 4 prepares students well for digital essays and coding. Teaching handwriting first and adding keyboarding shortly afterward gives children the best of both worlds without sacrificing foundational literacy skills."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are visiting your friend Mary at her house, and you really like her newly renovated kitchen shown in the picture. Your other friend, Saida, is currently looking for a new kitchen style for her house. Call Saida and describe in detail what Mary’s kitchen looks like, and ask Saida if she would like to use the same style.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Saida! I'm over visiting Mary right now, and since you're brainstorming styles for your own kitchen renovation, I just had to call and tell you about her wild new setup! At first glance, she has sleek modern grey-and-white cabinets and a smooth grey stove, right until you look at the sink counter—the entire countertop surrounding the oval sink basin is actually a crystal-clear glass-topped aquarium! Underneath the glass surface, the whole counter is filled with water, pebbles, green and purple aquatic plants, and real orange-and-white clownfish swimming right around the outside of the sink bowl while you wash your hands! Even quirkier, sitting up on the windowsill ledge above the faucet are two little grey jester figurines holding a wooden rod with the paper-towel roll hoisted across their shoulders! Would you ever try a bold aquarium counter style like hers?"
+    }
+  ],
+  "mock_number": 21
+}

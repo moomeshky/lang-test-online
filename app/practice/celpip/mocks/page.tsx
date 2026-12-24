@@ -108,7 +108,7 @@ function CelpipMocksHubContent() {
     return mocks
       .map((m, i) => ({
         ...m,
-        displayNumber: m.mock_number ?? (m.set_number - 1) * 2 + (m.variant === "B" ? 2 : 1),
+        displayNumber: m.mock_number ?? Number(String(m.slug).replace(/^mock-0?/, "")) || 0,
         fallbackOrder: i + 1,
       }))
       .filter((m) => {

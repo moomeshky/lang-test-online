@@ -1,0 +1,1260 @@
+{
+  "slug": "mock-16",
+  "title": "CELPIP Mock Test 16",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Looking Ride Passenger Like",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_1.mp3",
+          "transcript": "WOMAN: Hello, is this where I can book a dogsled ride? MAN: It is! Are you looking to ride as a passenger, or would you like to drive your own? WOMAN: I can drive my own dogsled? But . . . I don’t know how . . . MAN: Our dogs are very well trained. I’ll tell you everything you need to know. WOMAN: Okay, sign me up! For the drive, not the ride, that is. MAN: And would you like the hour-long trip or the overnight trip? WOMAN: The hour-long trip please. MAN: That’ll be $75 then. Will you be paying by credit card? WOMAN: Yes. Just give me a second to find it. It always gets lost at the bottom of my purse. Ahh, here it is. MAN: Thanks . . . Now we just need you to read and sign this waiver. Hm . . . I’m afraid your credit card has been declined. WOMAN: Oh. I’m sorry—I forgot I put several souvenirs on it last night. Here, try this card instead.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_2.mp3",
+          "transcript": "WOMAN: Wow! The dogs are big! Are they friendly? MAN: Absolutely . . . they’re real people-pleasers! Ok, now, step onto the sled, yes, like that, and hold on to the handles. Good. Now bend your knees a little bit, and move from side to side, that’s right. That’s what the ride will be like. WOMAN: How do I tell the dogs where to go? MAN: You won’t need to. They’re trained to run on the track around the lake. WOMAN: Around the lake? What if they run onto the lake? I don’t want to fall through the ice! MAN: Don’t worry . . . even if the dogs did run onto the lake, its frozen solid. WOMAN: I don’t know . . . even if ice looks frozen there can still be thin patches. MAN: Well, yes . . . But on this lake, heavy trucks regularly drive over even the thinnest areas . . . so I’m pretty sure it is safe enough for you and few dogs WOMAN: Okay . . . MAN: But if you’re ever nervous and want to stop or slow down, just step with both feet onto the brake.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_3.mp3",
+          "transcript": "WOMAN: Wow! That was amazing! But someone on a snowmobile followed me around the whole time—it was loud! MAN: That was me! We do that for the drive-your-own rides. Just in case. WOMAN: Oh . . . I guess I should say thank you then, but, well, the noise. MAN: Yes, the noise really does carry. If you come back again, maybe you would prefer the dogsled ride. Without the snowmobile, it’s a lot more peaceful. WOMAN: Yes, l’ll definitely consider that. Do you by any chance have a special rate for groups? My daughter’s eighth birthday is coming up . . . she and her friends would love this. MAN: Of course! Come inside and we can discuss the prices.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nWOMAN: Hello, is this where I can book a dogsled ride? MAN: It is! Are you looking to ride as a passenger, or would you like to drive your own? WOMAN: I can drive my own dogsled? But . . . I don’t know how . . . MAN: Our dogs are very well trained. I’ll tell you everything you need to know. WOMAN: Okay, sign me up! For the drive, not the ride, that is. MAN: And would you like the hour-long trip or the overnight trip? WOMAN: The hour-long trip please. MAN: That’ll be $75 then. Will you be paying by credit card? WOMAN: Yes. Just give me a second to find it. It always gets lost at the bottom of my purse. Ahh, here it is. MAN: Thanks . . . Now we just need you to read and sign this waiver. Hm . . . I’m afraid your credit card has been declined. WOMAN: Oh. I’m sorry—I forgot I put several souvenirs on it last night. Here, try this card instead.\n\n[Section 2]\nWOMAN: Wow! The dogs are big! Are they friendly? MAN: Absolutely . . . they’re real people-pleasers! Ok, now, step onto the sled, yes, like that, and hold on to the handles. Good. Now bend your knees a little bit, and move from side to side, that’s right. That’s what the ride will be like. WOMAN: How do I tell the dogs where to go? MAN: You won’t need to. They’re trained to run on the track around the lake. WOMAN: Around the lake? What if they run onto the lake? I don’t want to fall through the ice! MAN: Don’t worry . . . even if the dogs did run onto the lake, its frozen solid. WOMAN: I don’t know . . . even if ice looks frozen there can still be thin patches. MAN: Well, yes . . . But on this lake, heavy trucks regularly drive over even the thinnest areas . . . so I’m pretty sure it is safe enough for you and few dogs WOMAN: Okay . . . MAN: But if you’re ever nervous and want to stop or slow down, just step with both feet onto the brake.\n\n[Section 3]\nWOMAN: Wow! That was amazing! But someone on a snowmobile followed me around the whole time—it was loud! MAN: That was me! We do that for the drive-your-own rides. Just in case. WOMAN: Oh . . . I guess I should say thank you then, but, well, the noise. MAN: Yes, the noise really does carry. If you come back again, maybe you would prefer the dogsled ride. Without the snowmobile, it’s a lot more peaceful. WOMAN: Yes, l’ll definitely consider that. Do you by any chance have a special rate for groups? My daughter’s eighth birthday is coming up . . . she and her friends would love this. MAN: Of course! Come inside and we can discuss the prices.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "to schedule dog training lessons",
+            "to purchase some souvenirs",
+            "to arrange for an overnight trip",
+            "to pay for a dogsled excursion"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "What is the main purpose of this interaction?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "Her card is refused.",
+            "She used a debit card.",
+            "They don’t accept credit cards.",
+            "Her credit card expired."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "What is the problem with her payment?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "falling into the lake",
+            "knowing where to go",
+            "going too fast",
+            "paying for the drive"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "What is the woman’s main concern?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "She moves from side to side.",
+            "She steps on the brake.",
+            "She tells the dogs to stop.",
+            "She pulls the reigns."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "How does she stop the dogsled?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "to scare the woman",
+            "to confuse the woman",
+            "to amuse the woman",
+            "to reassure the woman"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "Why does the man joke about thin ice?",
+          "segment_index": 1,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "for safety reasons",
+            "to give directions",
+            "the woman asked him to",
+            "to help the woman stop"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "Why did the man follow her?",
+          "segment_index": 2,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "She wanted to thank the driver.",
+            "It was very annoying.",
+            "She was interested in driving one.",
+            "It frightened the dogs."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Why did the woman mention the snowmobile?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "Try it only if you can get a special rate.",
+            "It is great for adventurous people.",
+            "Consider riding the sled as a passenger.",
+            "It is more suited to children than adults."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What would the woman likely tell others about her experience?",
+          "segment_index": 2,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a conversation between two people, a man and a woman, who are at a dogsled tour business."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Manaz Home Moment Message",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Hello, may I please speak to Manaz? MAN: Manaz isn’t home at the moment. Can I take a message? WOMAN: I’m calling from The Gazette. Manaz was a subscriber last year, and we’re now offering a special promotion for our former customers. MAN: Oh, I see. Well, Manaz will be home later this afternoon . . . WOMAN: It is a very good deal we are offering. Perhaps you would also be interested. Can I tell you a little bit more about it? MAN: Well, I’m a little bit, um . . . busy . . . but - WOMAN: It will only take a few minutes! MAN: Sure. I guess so. WOMAN: Wonderful! What we’re offering is daily delivery of The Gazette for the price of the weekend papers only. What that means is you’ll get seven days of delivery, for the price of just two days! So today, for a limited time only, it’s a weekly cost of only $3.75. That’s a 50% discount off our normal price of $7.50. MAN: That does sound like a good deal . . . and I do enjoy reading the free Gazette articles available online. It might be nice to have access to the whole newspaper though . . . instead of just one article from each section. But, I’m always wary of promotions that are for a limited time only. When will the price go up? And can I cancel when it does? WOMAN: I understand your concerns. The price will go up after three months, but you can cancel at any time. You’ve really got nothing to lose by trying it out. MAN: Hmm . . . You’ve almost convinced me, but I’d like to talk to Manaz first and we’ll decide together. Can you call us back later this week? WOMAN: Absolutely. I will call later this week. And who should I ask for when I call? MAN: You can ask for either me or Manaz. WOMAN: I don’t know your name. MAN: Oh, of course, yeah. My name is Amir. WOMAN: Thank you, Amir. I will be in touch later this week."
+        }
+      ],
+      "transcript": "WOMAN: Hello, may I please speak to Manaz? MAN: Manaz isn’t home at the moment. Can I take a message? WOMAN: I’m calling from The Gazette. Manaz was a subscriber last year, and we’re now offering a special promotion for our former customers. MAN: Oh, I see. Well, Manaz will be home later this afternoon . . . WOMAN: It is a very good deal we are offering. Perhaps you would also be interested. Can I tell you a little bit more about it? MAN: Well, I’m a little bit, um . . . busy . . . but - WOMAN: It will only take a few minutes! MAN: Sure. I guess so. WOMAN: Wonderful! What we’re offering is daily delivery of The Gazette for the price of the weekend papers only. What that means is you’ll get seven days of delivery, for the price of just two days! So today, for a limited time only, it’s a weekly cost of only $3.75. That’s a 50% discount off our normal price of $7.50. MAN: That does sound like a good deal . . . and I do enjoy reading the free Gazette articles available online. It might be nice to have access to the whole newspaper though . . . instead of just one article from each section. But, I’m always wary of promotions that are for a limited time only. When will the price go up? And can I cancel when it does? WOMAN: I understand your concerns. The price will go up after three months, but you can cancel at any time. You’ve really got nothing to lose by trying it out. MAN: Hmm . . . You’ve almost convinced me, but I’d like to talk to Manaz first and we’ll decide together. Can you call us back later this week? WOMAN: Absolutely. I will call later this week. And who should I ask for when I call? MAN: You can ask for either me or Manaz. WOMAN: I don’t know your name. MAN: Oh, of course, yeah. My name is Amir. WOMAN: Thank you, Amir. I will be in touch later this week.",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "a newspaper subscription",
+            "a book series",
+            "a gym membership",
+            "a telephone plan"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "What does the woman want to sell?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "Manaz was a customer in the past.",
+            "He is a regular customer.",
+            "His name was on her list.",
+            "Manaz filled out an application form."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why is the woman offering Amir this promotion?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "interested",
+            "suspicious",
+            "pleased",
+            "upset"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "How does Amir feel about limited-time promotions?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "She has never heard the name “Amir” before.",
+            "She is interested in the meanings of names.",
+            "She is going to write him an email.",
+            "She would like to call him by his name."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "Why does the woman say, “I don’t know your name”?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "the entire newspaper",
+            "only local news stories",
+            "a selection of articles",
+            "the sports highlights"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "What content does The Gazette publish online?",
+          "segment_index": 0,
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a telephone conversation between a woman and a customer."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Cheryl Minute Heard University",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_5.mp3",
+          "transcript": "MAN: Cheryl, do you have a minute? You might not have heard, but the university has decided to rent out its classrooms to the public when not in use by a course. We’re hoping to raise funds for some much-needed renovations. Diane will continue to book the rooms for our courses, but I’d like you to handle queries from the community. WOMAN: Sure. What’s involved? I’m not too familiar with the booking software. I’ve only used it once. MAN: No worries. First, open the booking form, see? Just ask for their information and fill it in. The person’s name, address, phone number, etc. WOMAN: That’s easy enough. Will they already know which room they want to book? MAN: No, you’ll have to help them figure that out. Just open up the rooms list, here. It lists all the rooms, indicating size, location, and so on. WOMAN: I think I’ll print that list and go check out the rooms around campus. It’ll give me a better idea of what to recommend. MAN: Good idea. For example, if they’re going to give a lecture, they’ll want one of the auditoriums. If they’re holding a workshop, one of the classrooms. And, of course, some classrooms have tables and chairs that can be moved, others have desks bolted into the floor . . . WOMAN: So, let’s say someone is holding a First Aid Certification course, they’d probably want a medium sized classroom and to be able to move the tables and chairs. I think I got it. When I walk around later, I’ll also make note of which rooms are near washrooms, which ones near a main entrance. You never know what people will want. MAN: Excellent. Now the price list is here. WOMAN: Do they send the payment to us? MAN: No, once the booking form is complete, send a copy to them, and a copy to Michael, in Finance. He’ll send them an invoice . . . and follow-up if they don’t pay on time. WOMAN: Okay, anything else? If what they want isn’t available, shall I suggest they contact the Community Center? MAN: No. Tell them you’ll get back to them, then call Diane. She may be able to reschedule the class using the requested room. We really need the revenue, so I’d like to pursue that option first. WOMAN: Okay, no problem!"
+        }
+      ],
+      "transcript": "MAN: Cheryl, do you have a minute? You might not have heard, but the university has decided to rent out its classrooms to the public when not in use by a course. We’re hoping to raise funds for some much-needed renovations. Diane will continue to book the rooms for our courses, but I’d like you to handle queries from the community. WOMAN: Sure. What’s involved? I’m not too familiar with the booking software. I’ve only used it once. MAN: No worries. First, open the booking form, see? Just ask for their information and fill it in. The person’s name, address, phone number, etc. WOMAN: That’s easy enough. Will they already know which room they want to book? MAN: No, you’ll have to help them figure that out. Just open up the rooms list, here. It lists all the rooms, indicating size, location, and so on. WOMAN: I think I’ll print that list and go check out the rooms around campus. It’ll give me a better idea of what to recommend. MAN: Good idea. For example, if they’re going to give a lecture, they’ll want one of the auditoriums. If they’re holding a workshop, one of the classrooms. And, of course, some classrooms have tables and chairs that can be moved, others have desks bolted into the floor . . . WOMAN: So, let’s say someone is holding a First Aid Certification course, they’d probably want a medium sized classroom and to be able to move the tables and chairs. I think I got it. When I walk around later, I’ll also make note of which rooms are near washrooms, which ones near a main entrance. You never know what people will want. MAN: Excellent. Now the price list is here. WOMAN: Do they send the payment to us? MAN: No, once the booking form is complete, send a copy to them, and a copy to Michael, in Finance. He’ll send them an invoice . . . and follow-up if they don’t pay on time. WOMAN: Okay, anything else? If what they want isn’t available, shall I suggest they contact the Community Center? MAN: No. Tell them you’ll get back to them, then call Diane. She may be able to reschedule the class using the requested room. We really need the revenue, so I’d like to pursue that option first. WOMAN: Okay, no problem!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "He wants her to replace another employee.",
+            "He wants her to organize the classroom renovations.",
+            "He wants her to bring a package to someone in Finance.",
+            "He wants her to add a new task to her duties."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Why does the man come speak to the woman?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "It is currently having financial difficulties.",
+            "It makes a lot of money renting rooms.",
+            "It recently purchased new booking software.",
+            "It holds regular first aid courses for students."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "What is likely true about the university?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "a request for more than one room",
+            "a refusal to pay the rental fee",
+            "a request for a room near a washroom",
+            "a complaint about the room sizes"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "What does the woman think might occur?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "so he can prepare the room",
+            "so he can reschedule the classes",
+            "so he can confirm the booking",
+            "so he can send an invoice"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why would she send a copy of the booking form to Michael?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "contact her co-worker",
+            "call the Community Centre",
+            "offer an alternate date",
+            "decline the booking request"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "If the room is already booked, what will the woman do?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "confused",
+            "confident",
+            "angry",
+            "surprised"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "How does the woman feel about the man’s request?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman who work at a university. The man, who is the woman’s supervisor, has stopped to speak to the woman."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Street Magician Carson Witt",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_6.mp3",
+      "transcript": "Street magician Carson Witt has been arrested and charged with stealing from his audiences. The 26-year-old performer has been traveling around Canada for the last four months, amazing people with his sleight of hand. One of his best-known tricks is to ask an audience member for a twenty-dollar bill, rip it into shreds, then pull the same bill unharmed out of an orange. Witt was performing at the Winnipeg Folk Festival when he got caught. Twelve-year-old Patricia Wu had the insight to take a picture of the serial number of her twenty-dollar bill with her dad’s cell phone before she handed it over to Witt. When he returned it to Patricia, she announced it wasn’t the same tracking number. She’d been doing a school project on counterfeit bills and noted that the new $20 bill didn’t have raised ink on the large number of the bill like it should have. She told her father, who alerted security. Witt was found with a stack of fake twenties in his possession. Although this does not happen regularly, police warn festival goers to be careful with their money.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "One of the magician’s tricks involved _____",
+          "options": [
+            "giving away a $20 bill.",
+            "copying a $20 bill.",
+            "making a $20 bill disappear.",
+            "tearing up a $20 bill."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "Before giving the magician money, Patricia _____",
+          "options": [
+            "asked her father for another $20 bill.",
+            "took a picture of her $20 bill.",
+            "took a picture of the magician.",
+            "wrote down the serial number."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "Patricia noticed that the new bill _____",
+          "options": [
+            "had different numbers.",
+            "had bigger numbers.",
+            "had a serial number.",
+            "had the same number."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "Patricia knew about counterfeit from _____",
+          "options": [
+            "a course on currency.",
+            "a museum tour.",
+            "a school project.",
+            "training in fake money."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The magician was in trouble because he _____",
+          "options": [
+            "stole money from the bank.",
+            "stole money from his audience.",
+            "tore a $20 bill into pieces.",
+            "used Patricia's $20 bill in his show."
+          ],
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a news story about a magician."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Women Meeting Room Workplace",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "You will watch a discussion among three colleagues. There are two women and one man. They are in a meeting room at their workplace. Eric: Hey Isabella, Marie. Sorry I’m late. Hey, I hear our company is thinking about having a fundraiser for the children’s hospital. I hope so, as it’s a great cause. I’m ready to get cracking! Isabella: I’m glad to hear your enthusiasm! Yes, it’s our team’s turn to organize the fundraiser. Our manager thinks a worthy recipient is the children’s hospital because some of the wards need refurbishing. Eric: Hmm, that’s interesting. My wife’s a nurse there and she mentioned up-to-date equipment is a priority. But I’m not sure what equipment that is, I could check and find out. Isabella: OK, why don’t we see about changing the purpose and aim at raising money for the children’s hospital, but they can use it according to their priorities list. Is that better? Marie: Yes, much better, Isabella, as that gives us more flexibility. Are we going to have a silent auction? Eric: What’s a silent auction? Marie: Well, it’s a lot less confrontational than a regular auction. Each item is numbered and displayed. And there’s a starting price for each bid. If you’re interested in the item, you put an amount down on a piece of paper—plus your name and phone number—and then fold the piece of paper in half, and put it into the bidding jar. The highest bid at the end wins. Isabella: But I was thinking maybe we could change the bidding system. We could assign bidders a personal code number. They write their number, and their bid, on a chart next to the item that they want. Everyone would see the chart and the bidding amounts, but no names. The traditional silent auction drives me crazy because I never know how much to bid. Marie: Although, I wonder if people will be inclined to bid less because they can see what everybody else is bidding. What I really like about a traditional auction is that if you’re really interested in an item, you just bid really high to ensure that you get it. Eric: On the other hand, if two or three people want it, they can keep bidding higher and higher if they know the amount already bid. Isabella: Exactly. And the revised system would save everyone a lot of time, too. We wouldn’t have to sort through all the bid papers. The highest bid would be crystal clear because we identify the winning bidder by checking our personal codes list. Then buyers pay for the item at the end of the evening, and they take it with them. Marie: Well, do we have to make this decision ourselves, or could we consult the manager? I think we need a buy-in from everyone in order to make such a big change. Isabella: I’ll talk to the manager this afternoon. Let’s meet at the same time tomorrow to start planning the details. Marie and Eric: OK.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What aspect of the fundraiser are the three colleagues debating? _____",
+          "options": [
+            "the recipient of the funds",
+            "the format of the event",
+            "the schedule of the auction",
+            "the purpose of the fundraiser"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "Why are the three colleagues planning a fundraiser? _____",
+          "options": [
+            "Eric’s wife asked the company for help.",
+            "The hospital wards are in bad condition.",
+            "Their company regularly organizes fundraisers.",
+            "The hospital wards are in bad condition."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What stage are the three colleagues at in their planning? _____",
+          "options": [
+            "generating ideas",
+            "finalizing details",
+            "distributing tasks",
+            "awaiting approval"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "What is Eric pleased about? _____",
+          "options": [
+            "the new fundraising strategy",
+            "the chosen recipient of the funds",
+            "the postponed meeting time",
+            "the traditional auction system"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "Which statement is true about a traditional silent auction? _____",
+          "options": [
+            "Bidders know how much each person bids.",
+            "The highest bidders are notified immediately.",
+            "It requires choosing an identification number.",
+            "Bidders can make high bids for items they want."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "Why does Marie dislike the change that Isabella suggested? _____",
+          "options": [
+            "It will make the auction longer.",
+            "It will confuse experienced bidders.",
+            "It will encourage bidders to bid low.",
+            "It will make the auction less efficient."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "Why does Isabella dislike traditional silent auctions? _____",
+          "options": [
+            "The system is difficult to understand.",
+            "The bidding is too competitive.",
+            "Bidders' names are made public.",
+            "It takes too long to process the results."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "How will the group’s indecision be resolved? _____",
+          "options": [
+            "They will do further research.",
+            "They will vote on the matter.",
+            "They will request outside input.",
+            "They will continue the debate later."
+          ],
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will watch a discussion among three colleagues. There are two women and one man. They are in a meeting room at their workplace."
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Morning Welcome Monday Edition",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/listening/CE_main_best_7.mp3",
+      "transcript": "Good morning, and welcome to Monday’s edition of the Daily Buzz. This is Nadia Cooper reporting. Calgary city council is currently negotiating a controversial proposal in relation to the demolition of Henley Car Factory, an abandoned factory located at the east edge of town. Developer George Nelson, of Nelson Development Company, feels that the area has significant economic potential and has put forward a proposal to develop several apartment buildings and retail shops on the newly cleared land. Accordingly, he has requested that the area be rezoned for residential and retail space. However, not all members of the community are happy with this request. Eleanor Wentworth, a high school teacher and mother of two, has spearheaded a campaign against further development in the area, stating that community, rather than economic interests should take precedence. She argues that the area is primarily composed of families with children who need a safe place to play and that, as it is, there is already insufficient green space. Furthermore, she emphasizes that they live in a tight-knit community and fears that a more densely populated neighbourhood could put this at risk, since living in a highly populated area often makes it less likely that one will know their neighbours. As such, Wentworth and her supporters would, instead, like to see the old car factory replaced by a large park. Nelson has countered such criticisms by stating that his proposal does, in fact, leave adequate room for green space. Included in the proposal, is the cleaning up of Stanley creek, a nearby creek which has long been clogged with garbage. The rehabilitated creek would then be turned into a nature walkway for residents. Additionally, Nelson points out that the development of high-density apartment buildings actually helps preserve green space by preventing urban sprawl. Furthermore, with regards to retail operations, he plans for no more than four or five small, family-owned shops. This, he insists, would actually help to build community by maintaining a localized economy. City Council member Emma Orr wonders if there is the potential for compromise within the opposing camps. She believes the factory area is large enough to hold both a medium-sized park as well as several apartment buildings or shops. Since the creek runs in a fairly straight line along the north side of the factory, she suggests that the park be built alongside the creek. This would maintain adequate green space for both a walking trail as well as a play area for children and youth. The rest of the land could then be rezoned for residential and retail purposes. She is currently discussing her proposal with both parties.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "Nelson has requested that city council _____",
+          "options": [
+            "approve a plan to redevelop the vacant land.",
+            "maintain the zoning bylaw for an area of land.",
+            "work to reduce urban sprawl.",
+            "clean up a polluted local creek."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "According to the mother of two, high-density apartment buildings _____",
+          "options": [
+            "are a good option for families with children.",
+            "can help to preserve green space.",
+            "could be built in addition to a park.",
+            "could put her community at risk."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "Stanley Creek _____",
+          "options": [
+            "has been rehabilitated by the surrounding community.",
+            "is an obstacle to development in the area.",
+            "is endangered by the development proposal.",
+            "may be developed into a nature walkway."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Nelson Development Company envisions a _____",
+          "options": [
+            "business community with several large retail chain stores.",
+            "compact community with a vibrant local economy.",
+            "mixed community combining high-rise offices and apartments.",
+            "sprawling residential community for families with children."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "The city councillor believes that _____",
+          "options": [
+            "both economic and community interests can be satisfied.",
+            "development of the area may lead to greenland expansion.",
+            "more rezoning should be done along the north bank of the river.",
+            "Stanley Creek is a problematic location for a park."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "If city council approves Nelson’s current proposal, _____",
+          "options": [
+            "Mother of two, Eleanor Wentworth, will be disappointed.",
+            "City Councillor, Emma Orr, will feel the need for more negotiations.",
+            "Developer Nelson will worry about the building costs.",
+            "The children will be happy with their new play area."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a presentation about community development."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "Dear Scott,\n\nHas everyone adjusted to their new city yet? I know moving to Vancouver might have been difficult on your family, but you made the right choice. You would have been crazy to pass up such an amazing opportunity. That being said, the office sure isn’t the same without you!\n\nAnyways, you’d been asking if I had plans for the “big anniversary,” so I had to write and tell what happened. Since Kelly loves the outdoors, I had the brilliant idea of hiking in Algonquin Park. I say “brilliant” because, as you know, I’m not a nature guy—a fact which might explain why my romantic gesture went so wrong.\n\nWe decided to bring Sparky, figuring he’d love running around off-leash. Big mistake! We’d been hiking for about 2 hours when Sparky, having spotted something interesting, suddenly tore off into the bush. Worried he’d get lost, we went chasing after him. Apparently, however, we should’ve been more worried about ourselves getting lost. By the time we’d caught up with him, the trail was nowhere in sight and we had no idea where we were. While Sparky sat wagging his tail, thinking this was the best game ever, Kelly and I panicked. Since we hadn’t told anyone where we were going, it made no sense to stay put and wait for help. So we decided to keep walking, hoping we’d picked the right direction. Five hours later, with no sight of the trail and a darkening sky, we had our doubts. Amazingly, just as we started to think all was lost, we stumbled across an abandoned ranger cabin. There wasn’t much inside, but it had the essentials: a map, a compass, a few cans of beans, and a bed. Having eaten the last of our food hours ago, we quickly dug into the beans. Then, exhausted, we collapsed into bed. The next morning we used the map and compass to lead us out of the woods. It turns out we’d only been a few kilometres from our car!\n\nNeedless to say, I have no intention of venturing back into the woods any time soon. Make sure to be careful if you do any hiking out there. It’s easier to get lost than you think! Cheers,",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Scott and his family",
+          "options": [
+            "have lived in Vancouver for many years.",
+            "will soon be moving to Vancouver.",
+            "no longer live in Vancouver",
+            "recently moved to Vancouver."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Jim and Kelly went hiking because",
+          "options": [
+            "they both love the outdoors.",
+            "it is something Kelly enjoys.",
+            "Sparky likes to run off-leash.",
+            "Jim loves spending time in nature."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "Jim wrote Scott to",
+          "options": [
+            "ask about his new job in Vancouver.",
+            "warn him about hiking around Vancouver.",
+            "answer a question about his anniversary.",
+            "tell how Sparky saved a bad hiking trip."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Jim and Kelly’s recent anniversary",
+          "options": [
+            "included staying at a cabin they had reserved.",
+            "did not turn out as they had planned.",
+            "was one of their favorite anniversaries ever.",
+            "involved a lot of driving in the car."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "The trouble began when Jim and Kelly",
+          "options": [
+            "realized they had forgotten their map.",
+            "ran out of all their food and water.",
+            "went running into the woods after Sparky.",
+            "decided to bring Sparky to the park."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "had brought a compass with them.",
+            "found shelter before it got dark out.",
+            "had a good sleep the night before.",
+            "parked their car close to the trailhead."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "best employee",
+            "next-door neighbour",
+            "favorite brother",
+            "old roommate"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "find your car",
+            "find Sparky",
+            "eat dinner",
+            "have a great time"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "annoying",
+            "scary",
+            "relieving",
+            "reassuring"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "it was challenging at first",
+            "this may have been a mistake",
+            "the transition went smoothly",
+            "the job is harder than expected"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "chasing Sparky",
+            "eating canned vegetables",
+            "locked up in a cabin",
+            "lost in the woods"
+          ],
+          "correct_index": 3
+        }
+      ],
+      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Jim,\n\nIt’s great to hear from you! I’ve been wondering what my 7. [[BLANK:7]] has been up to without me around. However, I am sorry to hear that you did not 8. [[BLANK:8]] on your anniversary. I can only imagine how 9. [[BLANK:9]] that must have been!As to things here, you are right, 10. [[BLANK:10]] . However, it seems like my family is really starting to like it here. The kids have already made a list of trails and mountains they want to explore. Although, after hearing your story I think we might all take an outdoor education course first. I sure don’t want to end up 11. [[BLANK:11]] like you!\n\nTake care,\n\nScott",
+      "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Jim,\n\nIt’s great to hear from you! I’ve been wondering what my 7. _____ has been up to without me around. However, I am sorry to hear that you did not 8. _____ on your anniversary. I can only imagine how 9. _____ that must have been!As to things here, you are right, 10. _____ . However, it seems like my family is really starting to like it here. The kids have already made a list of trails and mountains they want to explore. Although, after hearing your story I think we might all take an outdoor education course first. I sure don’t want to end up 11. _____ like you!\n\nTake care,\n\nScott"
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Language Courses To: Charlie Veui From: Gerry Nalen Hi Charlie, Remember how we always wanted to learn another language? Well, today I picked up a brochure for the language school down the street from our place. Let’s take a course and travel at the end of the semester! The courses offered are all for learners with [1 _____] . The French course [2 _____] than the others, but they promise that our language will get better fast. Or perhaps you’d prefer German? You’ve always wanted to see Germany, and this course [3 _____] . According to the brochure, [4 _____] . Or we could think about future job opportunities and take American Sign Language. If we took it in the evening, it wouldn’t affect our summer jobs. But when the fall semester starts, [5 _____] . On second thought, I’d rather take something useful for traveling. Oh, I just noticed that the brochure doesn’t mention the price of the courses. I’ll call them. Talk soon, Gerry",
+      "inline_cloze_text": "Subject: Language Courses\nTo: Charlie Veui\nFrom: Gerry Nalen\nHi Charlie, Remember how we always wanted to learn another language? Well, today I picked up a brochure for the language school down the street from our place. Let’s take a course and travel at the end of the semester! The courses offered are all for learners with [[BLANK:1]] . The French course [[BLANK:2]] than the others, but they promise that our language will get better fast. Or perhaps you’d prefer German? You’ve always wanted to see Germany, and this course [[BLANK:3]] . According to the brochure, [[BLANK:4]] . Or we could think about future job opportunities and take American Sign Language. If we took it in the evening, it wouldn’t affect our summer jobs. But when the fall semester starts, [[BLANK:5]] . On second thought, I’d rather take something useful for traveling. Oh, I just noticed that the brochure doesn’t mention the price of the courses. I’ll call them. Talk soon, Gerry",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "r2-q1",
+          "number": 1,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "little experience",
+            "intermediate abilities",
+            "strong speaking skills",
+            "cultural knowledge"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "seems more demanding",
+            "has larger class sizes",
+            "focuses on more skills",
+            "requires less time"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q3",
+          "number": 3,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "is the most intensive option",
+            "includes cultural activities",
+            "has the most frequent classes",
+            "teaches functional language"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r2-q4",
+          "number": 4,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it has the smallest classes",
+            "many people like it",
+            "it requires a lot of study",
+            "enrollment is quite low"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q5",
+          "number": 5,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "there are only morning classes",
+            "it may be too much work",
+            "the course will be finished",
+            "there is a final assessment"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q6",
+          "number": 6,
+          "prompt": "What is Gerry’s relationship to Charlie?",
+          "options": [
+            "roommate",
+            "employee",
+            "teacher",
+            "counselor"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "What are Gerry and Charlie doing in September?",
+          "options": [
+            "getting part-time jobs",
+            "returning to school",
+            "traveling to visit a friend",
+            "taking a trip to Europe"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r2-q8",
+          "number": 8,
+          "prompt": "Why does Gerry want to learn a language?",
+          "options": [
+            "to get a university credit",
+            "to get a job promotion",
+            "to prepare for a trip abroad",
+            "to talk to his German friends"
+          ],
+          "correct_index": 2
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A.On May 8, 1987, Canada introduced the one-dollar coin now known as the “loonie.” It is eleven-sided and gold-coloured (it’s actually bronze-plated nickel). The coin features a design by Ontario wildlife artist Robert Ralph Carmichael—a loon on one side and Queen Elizabeth II on the other. Canada is, after all, still a member of the British Commonwealth. The loon is a water bird common across Canada, known for its ability to swim great distances under water and for its beautiful, haunting call.\n\nB.The loonie wasn’t Canada’s first one-dollar coin. A silver dollar was introduced in 1935, featuring an image of two voyageurs paddling a canoe on one side and, to display Canada’s British connections, an image of Britain’s King George on the other. But the silver dollar—which was made of nickel by 1967—wasn’t used much because of its size and weight (about 23 grams). What was in common use was a green-and-white paper bill. However, the paper bills wore out within a year, which is why the loonie was introduced. It was expected to last twenty years, saving taxpayers $175–250 million.\n\nC.In fact, the Royal Canadian Mint intended to use the same voyageur design for the new coin, but the master dies were lost somewhere between Ottawa and the Winnipeg production facility. The dies were entrusted to a courier service instead of to a high-security service. Worse, apparently no one asked the courier representative who showed up to take possession of the dies for identification. Worse still, designs for both sides of the coin went in the same package instead of in separate packages. For these reasons, the Mint suspected foul play and, fearing counterfeits, decided to go with a new design, that by Carmichael. An investigation by the Royal Canadian Mounted Police concluded, however, that the dies were simply lost in transit.\n\nD.In 1996, the orange-brown two-dollar paper bill was also replaced with a coin. Called a “toonie,” the silver coin has a gold center (actually nickel and bronze) featuring another Canadian animal, a polar bear on an ice floe. Already light, at 7.3 grams, a lighter version was introduced in 2012 by replacing the nickel with steel. A lighter version of the loonie was also introduced. Unfortunately, the lighter coins didn’t work in coin-operated machines, such as vending machines, parking meters, and washers and dryers in laundromats. As a result, many business owners have had to pay thousands of dollars to replace and upgrade their equipment.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "Government officials were afraid that someone would make unauthorized coins.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "By the end of the 20th century, coins replaced two paper bills in Canada.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Replacing paper bills every year was expensive.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "People preferred to carry the lighter silver dollar",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "The animal depicted on a loonie is found throughout Canada.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "The individual who picked up the dies had forgotten to bring identification.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Shopkeepers were unhappy to have paper bills replaced with coins.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Canada’s connection to Britain is dep",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "A recent visit to Canada by Turks and Caicos Premier, Rufus Ewing, resparked interest in Canada’s annexation of the country. Turks and Caicos, a Caribbean archipelago of 40 islands, has been a point of interest in Canada’s history. This most recent debate marks the third time in the last century that Ottawa politicians have pushed to make the territory Canada’s eleventh province. With over 300 kilometres of beaches, the tropical paradise would certainly be a welcome asset.\n\nEwing hailed Canada as a role model of fiscal responsibility from which his country could learn, accolades that resounded in Ottawa on the foreign leader’s recent diplomatic junket to spur bilateral trade and tourism. When asked about the possibility of Turks and Caicos becoming a Canadian province, the Premier skirted the issue. He said he would not dismiss the idea completely, but he also offered us a glimmer of hope with the tantalizing observation that “there is no marriage without some kind of relationship first.”\n\nLiberal politician Peter Goldring is spearheading the latest campaign for the annexation and feels that much of the legwork has already been done. According to Goldring, “Canada has the greatest proportion of foreign investment in Turks and Caicos, and the second highest number of tourists to the country. Annexation would permit further growth in these areas.” Goldring also argues that the island could serve as a gateway to Latin America. “The location would be ideal for military support from Ottawa and particularly for disaster relief,” he adds.\n\nDisappointingly, Conservative politician Janice Bloom calls the whole idea a pipe dream.\n\n“Canada is not in the business of annexing tropical islands,” she claims. “Annexation would be extremely complicated since it would involve changes to the islands’ tax and health care systems.” Bloom contends that the government has more pressing matters.\n\nYet, according to a recent poll, the majority of the islands’ residents support the proposal. Cab driver Ron Douglas says he’d love the opportunity to work in Alberta’s oil industry. However, he admits the primary concern of many locals is that Canada’s rules are too strict. “They go against the laid-back attitude of us islanders.”",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "Ewing visited Ottawa to",
+          "options": [
+            "strengthen economic ties.",
+            "discuss joining Canada.",
+            "study financial policies.",
+            "boost investment in Canada."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "Arguments presented in favour of annexation suggest",
+          "options": [
+            "improved regulations for both countries.",
+            "increased opportunities for both parties.",
+            "increased tourism in both countries.",
+            "improved health care for both parties."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Janice Bloom believes that annexing Turks and Caicos is",
+          "options": [
+            "a shared Canadian dream.",
+            "a pointless proposition.",
+            "a worthy cause to pursue.",
+            "a pressing government issue."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "Inhabitants of Turks and Caicos",
+          "options": [
+            "lead a different lifestyle than Canadians.",
+            "want to speed up the process of joining Canada.",
+            "have high rates of unemployment.",
+            "value their independence from foreign powers."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "in favour of the proposal.",
+            "skeptical about the prospect.",
+            "opposed to the annexation.",
+            "surprised by the reactions."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "enter into business with a Caribbean paradise",
+            "forge new diplomatic ties with Turks and Caicos",
+            "incorporate a group of sunny southern islands",
+            "promote low-cost travel throughout the Caribbean"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "Ewing remained largely silent on the matter",
+            "Goldring felt he has done all that he can",
+            "Bloom thought Ewing has better things to do",
+            "Douglas feared a Canadian job might be too hard"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "feel resentment toward",
+            "desire compensation from",
+            "need an incentive from",
+            "want to avoid relations with"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "arrogantly overconfident Liberal position",
+            "evidently guileful Turks and Caicos Premier",
+            "highly reluctant Turks and Caicos resident",
+            "tersely dismissive Conservative position"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "too late to implement",
+            "an urgent political matter",
+            "an unfeasible scheme",
+            "too burdensome for businesses"
+          ],
+          "correct_index": 2
+        }
+      ],
+      "inline_cloze_text": "I have to admit, reading that Canada could potentially 6. [[BLANK:6]] made my day. To be honest, however, I am not at all surprised that 7. [[BLANK:7]] . Turks and Caicos officials have approached the Canadian government before regarding the issue, and were rejected each time. As Ewing insinuates, they likely 8. [[BLANK:8]] Canada now. I am, however, shocked by the 9. [[BLANK:9]] . You’d think if there was any financial gain to be had, they would be the first on board. However, I do agree with Bloom’s sentiment that at present, it is perhaps 10. [[BLANK:10]]",
+      "secondary_passage": "I have to admit, reading that Canada could potentially 6. _____ made my day. To be honest, however, I am not at all surprised that 7. _____ . Turks and Caicos officials have approached the Canadian government before regarding the issue, and were rejected each time. As Ewing insinuates, they likely 8. _____ Canada now. I am, however, shocked by the 9. _____ . You’d think if there was any financial gain to be had, they would be the first on board. However, I do agree with Bloom’s sentiment that at present, it is perhaps 10. _____"
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "At your workplace, recyclable materials, such as juice boxes, are not separated from the regular garbage. You would like the company to start a recycling program, at least in the cafeteria.\n\nWrite an email to the company in about 150-200 words. Your email should do the following things:",
+      "email_bullets": [
+        "Explain the problem.",
+        "Suggest ways to solve the problem.",
+        "Offer to volunteer and help."
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Your Company",
+      "sample_answer": "Dear Facilities Management Team,\n\nI am writing to highlight an environmental concern in our workplace and propose introducing a simple recycling program, starting in our staff cafeteria. Currently, the cafeteria only provides general waste bins, which means dozens of recyclable juice boxes, aluminum cans, plastic water bottles, and cardboard food containers end up mixed into regular landfill garbage every single lunch hour.\n\nLaunching a cafeteria recycling station would be an inexpensive and effective solution. By placing clearly colour-coded bins—one for beverage containers and plastics, one for paper and cardboard, and a small bin for food scraps—right beside the existing garbage cans, employees could sort their lunch waste effortlessly. Adding simple visual posters with pictures of accepted items above each bin would prevent confusion and keep contamination low.\n\nI would be delighted to volunteer my own time to help get this initiative off the ground. I can design and print the sorting signs, research our municipality's commercial pickup guidelines, and organize a small team of staff volunteers to monitor the bins during the first month.\n\nThank you for considering this practical step toward a greener workplace.\n\nSincerely,\nDaniel Brooks"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Workplace Commuter Survey Your manager is surveying employees' opinions about commuting preferences. It is the company’s 10th year anniversary and your manager would like to offer a gift to all employees. She would like to know if the staff would prefer to receive a free underground parking pass for one year or a free public transit pass for one year. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like the one-year underground parking pass.\nOption B: I would like the one-year public transit pass.",
+      "option_a": "I would like the one-year underground parking pass.",
+      "option_b": "I would like the one-year public transit pass.",
+      "sample_answer": "For our company's tenth anniversary gift, I would strongly prefer Option B: the one-year public transit pass. Offering free annual transit passes is both practical for everyday life and aligned with modern workplace values.\n\nFirst, a year-long transit pass provides tremendous financial relief and versatility beyond daily work commutes. Unlike an office underground parking pass, which is only useful when driving directly to our building, a city transit pass can also be used on evenings and weekends to run errands, attend concerts, or visit friends across town. Furthermore, riding the train or bus lets employees read or unwind instead of battling stressful rush-hour traffic and icy winter roads.\n\nSecond, subsidizing public transit supports environmental sustainability. Encouraging staff to leave their cars at home reduces downtown congestion and lowers our company's collective carbon footprint, while freeing up underground stalls for visiting clients.\n\nOf course, an underground parking pass appeals to employees who drive in from outer suburbs with limited bus routes. Still, even occasional drivers benefit from having unlimited transit access whenever they head downtown.\n\nOverall, the one-year public transit pass is a thoughtful, high-value anniversary gift."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend Lauren and her roommate had planned to go on vacation together. However, they had an argument about what activities to do together. Give Lauren advice on what she should do to solve the problem with her roommate.",
+      "sample_answer": "Hey Lauren, I'm really sorry to hear that you and your roommate had a falling-out over your vacation plans, especially when a trip together is supposed to be something exciting to look forward to. Before either of you considers cancelling, take a breath and invite her to sit down over tea once emotions have cooled off. Start by reminding her how much you value your friendship and that you want both of you to come home happy. A great practical exercise is for each of you to write down your top three must-do activities and then compare lists—you'll probably find at least one or two things you both enjoy, like trying great local restaurants or visiting a beach. More importantly, drop the expectation that travelling together means spending every single hour side by side! If she wants to spend an afternoon touring art museums while you'd rather go kayaking or shopping, split up for four hours and meet up for dinner to swap stories. Mixing shared highlights with guilt-free solo time takes all the pressure off and will save both your vacation and your living situation at home."
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you helped someone. Maybe you can talk about helping a friend, a family member, or a co-worker. Who did you help, how did you help them, what was the result, and how did they react to your kindness?",
+      "sample_answer": "Last January, right after a massive overnight blizzard in Ottawa, I helped my elderly next-door neighbour, Mrs. Kowalski, dig out her car and get to an important specialist appointment. Around seven in the morning, I looked out my kitchen window and saw her standing on her porch staring helplessly at a waist-high snowbank left by the city snowplow across the end of her driveway. I threw on my winter boots, grabbed my heavy shovel, and spent forty minutes clearing her walkway and driveway—and since the roads were still slick, I offered to drive her straight to the medical clinic and wait until she finished. Thanks to that, she made her appointment with five minutes to spare. She was so relieved that her eyes teared up, and the next afternoon she knocked on my door carrying a warm tray of homemade cinnamon buns."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This illustration shows an outdoor rugby field on a grassy hillside with tall goalposts and a modern pavilion building in the distance. In the foreground, several people are gathered underneath a bright yellow pop-up canopy tent surrounded by colourful sports duffel bags on the grass. On the left under the canopy, a woman in a green T-shirt is petting a small brown dog on a leash while sitting next to an injured player in a dark hoodie whose bare knee is scraped and bleeding; that player is reaching into a white first-aid box marked with red crosses. To their right, two teammates sit chatting in folding camp chairs while two older men in red and blue track jackets stand talking at the edge of the tent. Further back on the field, players in red, yellow, and blue uniforms huddle together cheering while two teammates jog nearby."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "Over the next few minutes, the injured player kneeling by the white first-aid kit will pull out antiseptic wipes and an adhesive bandage, and the woman in the green T-shirt will help clean and wrap that bleeding knee while keeping the friendly brown dog calm on its leash. Because that knee scrape looks fresh, the player will likely take a seat on one of the folding chairs under the yellow canopy to rest for a bit. Out on the pitch, the cheering huddle of players in the red, yellow, and blue jerseys looks ready to break apart and take their positions near the goalposts, and the two men in track jackets—who appear to be coaches—will finish their sideline discussion and walk toward the field to oversee the next half of the match while the rested substitutes warm up."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You work for a technology company that makes environmentally friendly home appliances, and your boss wants to create a new logo for the company. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Leaf and circle design - green vines symbolize connection to nature - elegant lines - can fit in different image formats Lightbulb design - creative image - lightbulb is one of the company’s products - background colour can be changed",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Leaf and circle design",
+          "badge": "Option A",
+          "price": "",
+          "specs": [
+            "green vines symbolize connection to nature",
+            "elegant lines",
+            "can fit in different image formats"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Lightbulb design",
+          "badge": "Option B",
+          "price": "",
+          "specs": [
+            "creative image",
+            "lightbulb is one of the company’s products",
+            "background colour can be changed"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Pyramid design",
+        "badge": "Your co-worker’s Choice",
+        "price": "",
+        "specs": [
+          "simple design",
+          "easily recognizable by customers",
+          "abstract and open to interpretation"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "You work for a technology company that makes environmentally friendly home appliances, and your boss wants to create a new logo for the company. You find two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade your co-worker that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Your co-worker is suggesting another logo. Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "I looked at the pyramid logo you suggested, and while a simple geometric shape is easy for customers to recognize, the fact that it's abstract and open to interpretation is actually a drawback for our company. Because we make environmentally friendly home appliances, an abstract pyramid doesn't tell shoppers anything about sustainability or home technology—people could easily mistake it for a consulting firm or a construction brand. That's why the leaf-and-circle design I selected is a much stronger fit. Its green vines immediately symbolize a clear connection to nature, reinforcing our eco-friendly identity at a single glance. At the same time, its clean, elegant lines look sleek and upscale when etched onto stainless-steel appliances, and because it's framed neatly inside a circle, it scales effortlessly across different image formats, from mobile app icons to delivery trucks."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your cousin, Julia, is a scholarship student who has no work experience. To obtain work experience, she needs to drop one of her courses to make time for a part-time job. Her brother, Matt, says that Julia should focus completely on her studies because she needs to complete ten courses per term in order to keep her scholarship.\nChoose ONE:EITHER\nTalk to Julia. Explain why she should focus completely on her studies.\nOR\nTalk to Matt. Explain why Julia should drop a course to make time for a part-time job.",
+      "sample_answer": "Hey Julia, Matt mentioned you're thinking about dropping one of your ten courses this term to pick up a part-time job, and I wanted to share my perspective before the drop deadline passes. I totally get why you're eager to build your resume so you don't graduate with zero work experience—that shows great initiative. However, dropping below ten courses means forfeiting your academic scholarship, and realistically, the wages you'd earn working twelve hours a week at a part-time job won't come anywhere close to replacing thousands of dollars in free tuition. Plus, keeping an prestigious scholarship on your resume already signals tremendous discipline to employers. My advice is to protect your full course load and scholarship during the term, and then gain hands-on work experience through a full-time summer internship from May to August, when your tuition funding won't be jeopardized at all."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think junk food should be banned from college campuses? Explain your reasons.",
+      "sample_answer": "In my view, junk food should definitely not be banned from college campuses. First and foremost, college students are adults who have the right to make their own everyday choices about what they eat. Whether someone grabs a chocolate bar before an afternoon seminar or shares a basket of fries with friends after a late-night exam, policing adult diets on campus feels overly controlling and impractical. In reality, a campus ban wouldn't magically force students to eat kale—it would simply push them across the street to off-campus convenience stores and delivery apps while depriving campus student unions of cafeteria revenue. Second, the real reason many students rely on chips, pop, and fast food isn't a lack of willpower; it's cost and convenience. Right now, a fresh salad or protein wrap in most college cafeterias costs nearly twice as much as a slice of pizza or a bag of chips, and healthy counters often close early in the evening. Rather than banning treats, colleges should lower the prices of nutritious grab-and-go meals, keep salad bars open later, and display clear nutrition info so students can choose balanced options naturally."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You are at an amusement park with your nephew. You are inside an interesting bus, touring the park. Call your niece Beca and describe in detail what the bus looks like, and ask if she would like to come to the park weekend.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/8/B/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Beca! I'm at the amusement park right now with your cousin Leo, and you would not believe the wild tour bus we're riding around the park! The entire inside of the bus is decorated like a giant candy wonderland. Every single passenger seat is shaped like a thick brown chocolate bar—complete with playful bite marks taken right out of the top corners! Down the middle, the aisle floor is painted in pastel blue, white, and pink stripes with tall red-and-white candy-cane poles running to the ceiling and cute little red, yellow, and green gummy-bear statues sitting along the walkway. There's even a performer in a bright yellow lion mascot suit waving between the chocolate seats, colourful ball garlands strung across the windows, and the driver steers from a giant patterned candy-throne seat! Do you want to come back here with us this weekend?"
+    }
+  ],
+  "mock_number": 16
+}

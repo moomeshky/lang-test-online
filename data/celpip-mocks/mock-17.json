@@ -1,0 +1,1267 @@
+{
+  "slug": "mock-17",
+  "title": "CELPIP Mock Test 17",
+  "duration_minutes": 160,
+  "listening": [
+    {
+      "part_number": 1,
+      "section": "celpip_l_part1",
+      "title": "Part 1: Listening to Problem Solving",
+      "topic_title": "Problem Solving: Bought Table Online Store",
+      "duration_seconds": 480,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_1.mp3",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/pic1.jpg",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Conversation Section 1",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_1.mp3",
+          "transcript": "MAN: Hi, how can I help you? WOMAN: Hi. I bought a table from your online store last week and it seems like it got a bit damaged during the delivery. MAN: Ok. Is that the table there? WOMAN: Yeah. We got a great deal and it’s of excellent quality. But when my husband started to assemble it, he noticed the damage. I really like the table, so I’d actually just like to exchange it. Here’s a copy of the invoice. MAN: All right, let’s have a look here . . . Hmmm, I can see the scratch on the top. Were you home when it was delivered? WOMAN: My husband was home, but he only noticed the damage after the truck had left. I tried to do an online return, but the instructions were confusing. MAN: I’m sorry about that. Let me just open your file on the computer. The system is a little slow, so this might take a moment",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/pic1.jpg"
+        },
+        {
+          "index": 1,
+          "label": "Conversation Section 2",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_2.mp3",
+          "transcript": "MAN: Alright. I just need a few more details from you. Did you pay with our store credit card? WOMAN: No, I paid with my debit card. MAN: That’s too bad. If you’d used our credit card, you could’ve received a 15% discount. We also offer an extended warranty on all items purchased with this card, which includes free delivery on your replacement table. The standard warranty doesn’t cover that. WOMAN: That sounds great! Can I apply for a store credit card here? MAN: I’m afraid you can only apply online. When you go to our home page, you’ll see an image of a credit card and next to it there’s a button that says ‘apply’. Just click on that and fill out the details. WOMAN: All right. How long before the card arrives? MAN: You’ll get it in the mail in about 10 business days.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/pic1.jpg"
+        },
+        {
+          "index": 2,
+          "label": "Conversation Section 3",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_3.mp3",
+          "transcript": "MAN: Okay. I checked and it seems like we don’t have the exact same table in stock, my apologies. We have this circular one, which is easy to assemble. Another option is this brown one. It’s more of an office desk, but it’s solid wood. WOMAN: The brown one is nice, but it’s not really what I need. How much is that glass one? MAN: It’s almost the same price as the one you bought. It’s a very popular style. WOMAN: Yeah, it’s pretty nice, but I still prefer the table I got, it’s a nice rectangular wooden table with a drawer. I’m going to shop around, if I can’t find the one I originally bought anywhere else, I’ll come back for this glass one. MAN: No problem, I will hold it for you until the end of today. WOMAN: Sounds good. Thank you.",
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/pic1.jpg"
+        }
+      ],
+      "transcript": "[Section 1]\nMAN: Hi, how can I help you? WOMAN: Hi. I bought a table from your online store last week and it seems like it got a bit damaged during the delivery. MAN: Ok. Is that the table there? WOMAN: Yeah. We got a great deal and it’s of excellent quality. But when my husband started to assemble it, he noticed the damage. I really like the table, so I’d actually just like to exchange it. Here’s a copy of the invoice. MAN: All right, let’s have a look here . . . Hmmm, I can see the scratch on the top. Were you home when it was delivered? WOMAN: My husband was home, but he only noticed the damage after the truck had left. I tried to do an online return, but the instructions were confusing. MAN: I’m sorry about that. Let me just open your file on the computer. The system is a little slow, so this might take a moment\n\n[Section 2]\nMAN: Alright. I just need a few more details from you. Did you pay with our store credit card? WOMAN: No, I paid with my debit card. MAN: That’s too bad. If you’d used our credit card, you could’ve received a 15% discount. We also offer an extended warranty on all items purchased with this card, which includes free delivery on your replacement table. The standard warranty doesn’t cover that. WOMAN: That sounds great! Can I apply for a store credit card here? MAN: I’m afraid you can only apply online. When you go to our home page, you’ll see an image of a credit card and next to it there’s a button that says ‘apply’. Just click on that and fill out the details. WOMAN: All right. How long before the card arrives? MAN: You’ll get it in the mail in about 10 business days.\n\n[Section 3]\nMAN: Okay. I checked and it seems like we don’t have the exact same table in stock, my apologies. We have this circular one, which is easy to assemble. Another option is this brown one. It’s more of an office desk, but it’s solid wood. WOMAN: The brown one is nice, but it’s not really what I need. How much is that glass one? MAN: It’s almost the same price as the one you bought. It’s a very popular style. WOMAN: Yeah, it’s pretty nice, but I still prefer the table I got, it’s a nice rectangular wooden table with a drawer. I’m going to shop around, if I can’t find the one I originally bought anywhere else, I’ll come back for this glass one. MAN: No problem, I will hold it for you until the end of today. WOMAN: Sounds good. Thank you.",
+      "items": [
+        {
+          "id": "l1-q1",
+          "prompt": "",
+          "options": [
+            "to return her table",
+            "to get a discount on a new table",
+            "to trade her table for a new one",
+            "to follow up on a complaint"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_1.mp3",
+          "question_transcript": "Why does the woman go to the store?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q2",
+          "prompt": "",
+          "options": [
+            "It is easy to assemble.",
+            "It was a good price.",
+            "It is poorly made.",
+            "It was bought in store."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_2.mp3",
+          "question_transcript": "Which statement is true about the table?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q3",
+          "prompt": "",
+          "options": [
+            "the woman’s husband",
+            "the man at the store",
+            "the woman",
+            "the delivery staff"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_3.mp3",
+          "question_transcript": "Who is likely responsible for the damage to the table?",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l1-q4",
+          "prompt": "",
+          "options": [
+            "interested",
+            "doubtful",
+            "surprised",
+            "regretful"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_4.mp3",
+          "question_transcript": "How does the woman feel about the store credit card?",
+          "segment_index": 1,
+          "correct_index": 0
+        },
+        {
+          "id": "l1-q5",
+          "prompt": "",
+          "options": [
+            "It can be picked up in the store.",
+            "It offers a cheaper warranty.",
+            "It reduces prices on purchases.",
+            "It provides faster delivery times."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_5.mp3",
+          "question_transcript": "What is true about the store credit card?",
+          "segment_index": 1,
+          "correct_index": 2
+        },
+        {
+          "id": "l1-q6",
+          "prompt": "",
+          "options": [
+            "request her 15% discount",
+            "fill out an online application",
+            "order a replacement card",
+            "put her application in the mail"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_6.mp3",
+          "question_transcript": "What will the woman likely do about the credit card?",
+          "segment_index": 1,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q7",
+          "prompt": "",
+          "options": [
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
+          ],
+          "option_images": [
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/images/CE_option_1.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/images/CE_option_2.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/images/CE_option_3.jpg",
+            "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/images/CE_option_4.jpg"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_7.mp3",
+          "question_transcript": "Which one does the woman like most?",
+          "segment_index": 2,
+          "correct_index": 1
+        },
+        {
+          "id": "l1-q8",
+          "prompt": "",
+          "options": [
+            "go to a different store",
+            "purchase the glass table",
+            "purchase the office desk",
+            "ask the man to order a table"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_8.mp3",
+          "question_transcript": "What will the woman likely do next?",
+          "segment_index": 2,
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman at a furniture store. The man works at the furniture store and the woman is a customer."
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_l_part2",
+      "title": "Part 2: Listening to a Daily Life Conversation",
+      "topic_title": "Daily Conversation: Welcome Ocean Breeze Hotel",
+      "duration_seconds": 300,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_4.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 2: Listening to a Daily Life Conversation",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_4.mp3",
+          "transcript": "WOMAN: Welcome to the Ocean Breeze Hotel. How may I help you? MAN: Hi. Can I please get two rooms together for tonight? Side-by-side together with a connecting door. My name’s Hank Gruber. WOMAN: Let me see what we have available. We don’t have rooms with connecting doors, but we do have a suite that includes two bedrooms. It also has two bathrooms and a kitchen. That’s probably your best bet. MAN: That might be convenient, but we don’t need a kitchen. How much does the suite cost? WOMAN: It’s $350 for one night, plus taxes. I do have two separate rooms on the sixth floor. Each of these rooms would be $150 plus taxes. Would you prefer these? MAN: Well, the kids are young teenagers, so we want them where we can see them. Would the four of us fit in one of those rooms? WOMAN: There are two queen-size beds in each room, and the bathroom is quite large. For two additional people it would be $25 extra per person. MAN: Well, we may as well go for the suite, then. It’s not much more, and then we can keep an eye on our kids. What about restaurants? Is there something in the hotel? WOMAN: We have complimentary breakfast every morning. For dinner this evening, you should try the Breeze Bar and Grill which serves a variety of food, including burgers and fries. I’m sure everyone will find what they like on the menu. MAN: Oh yeah, that sounds great. What about parking? Oh, and I think you have a pool, right? The kids would love to play around in the pool for a while. WOMAN: Here’s a parking pass to put on your vehicle dashboard. The parking area is behind the hotel. Actually, I’m sorry but the pool is closed this week for repairs. Instead I can provide free movies and internet games on your TV if you like. Your children might like that. MAN: Well, the pool would tire them out more, but we’ll accept your offer anyway. Sign us in for one night in that suite!"
+        }
+      ],
+      "transcript": "WOMAN: Welcome to the Ocean Breeze Hotel. How may I help you? MAN: Hi. Can I please get two rooms together for tonight? Side-by-side together with a connecting door. My name’s Hank Gruber. WOMAN: Let me see what we have available. We don’t have rooms with connecting doors, but we do have a suite that includes two bedrooms. It also has two bathrooms and a kitchen. That’s probably your best bet. MAN: That might be convenient, but we don’t need a kitchen. How much does the suite cost? WOMAN: It’s $350 for one night, plus taxes. I do have two separate rooms on the sixth floor. Each of these rooms would be $150 plus taxes. Would you prefer these? MAN: Well, the kids are young teenagers, so we want them where we can see them. Would the four of us fit in one of those rooms? WOMAN: There are two queen-size beds in each room, and the bathroom is quite large. For two additional people it would be $25 extra per person. MAN: Well, we may as well go for the suite, then. It’s not much more, and then we can keep an eye on our kids. What about restaurants? Is there something in the hotel? WOMAN: We have complimentary breakfast every morning. For dinner this evening, you should try the Breeze Bar and Grill which serves a variety of food, including burgers and fries. I’m sure everyone will find what they like on the menu. MAN: Oh yeah, that sounds great. What about parking? Oh, and I think you have a pool, right? The kids would love to play around in the pool for a while. WOMAN: Here’s a parking pass to put on your vehicle dashboard. The parking area is behind the hotel. Actually, I’m sorry but the pool is closed this week for repairs. Instead I can provide free movies and internet games on your TV if you like. Your children might like that. MAN: Well, the pool would tire them out more, but we’ll accept your offer anyway. Sign us in for one night in that suite!",
+      "items": [
+        {
+          "id": "l2-q1",
+          "prompt": "",
+          "options": [
+            "to request a parking pass",
+            "to ask for directions to the hotel",
+            "to check into the hotel",
+            "to make a reservation for next week"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_9.mp3",
+          "question_transcript": "Why is the man talking to the woman?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l2-q2",
+          "prompt": "",
+          "options": [
+            "to give his children space to play",
+            "to have space for four people",
+            "to have two separate bathrooms",
+            "to keep watch on his children"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "Why does the man want two rooms together",
+          "segment_index": 0,
+          "correct_index": 3
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
+            "a set of rooms with a kitchen",
+            "one large room with room service",
+            "two rooms with a connecting door",
+            "two separate rooms with free internet"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_11.mp3",
+          "question_transcript": "What kind of room does the woman suggest?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q4",
+          "prompt": "",
+          "options": [
+            "eat dinner in the restaurant",
+            "exercise in the pool",
+            "play free internet games",
+            "rest in their own room"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_12.mp3",
+          "question_transcript": "What was the man wishing his children could do?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l2-q5",
+          "prompt": "",
+          "options": [
+            "impressed with the services",
+            "satisfied with the arrangements",
+            "unhappy with the room sizes",
+            "worried that it’s too expensive"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_13.mp3",
+          "question_transcript": "How does the man feel about the hotel?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You will hear a conversation between a man and a woman at a hotel. The woman works at the hotel, and the man is a customer."
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_l_part3",
+      "title": "Part 3: Listening for Information",
+      "topic_title": "Information: Moved Neighbourhood Excited City",
+      "duration_seconds": 360,
+      "audio_only_questions": true,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_5.mp3",
+      "audio_segments": [
+        {
+          "index": 0,
+          "label": "Part 3: Listening for Information",
+          "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_5.mp3",
+          "transcript": "WOMAN: Hi! I just moved to this neighbourhood and I’m excited that there’s a city aquatic centre right here! I’ve never learned how to swim and I’d like to take lessons. MAN: Great! My name’s Matt. I’m a lifeguard here and I teach swimming lessons! What’s your name? WOMAN: I’m Andrea. Nice to meet you! How do I begin swimming lessons? I’m a bit nervous. MAN: Nice to meet you too! Don’t worry, everyone is nervous at first. What level of class you start in will depend on your comfort level. Let me ask you a few questions. Are you comfortable putting your face under water and holding your breath? WOMAN: Yes, I’m pretty comfortable doing that. I can hold my breath under water in the bathtub. MAN: Great! That’s a good first step. Can you blow bubbles with your face in the water, without getting water up your nose? WOMAN: Yes! . . . I can do that. MAN: Perfect. Are you comfortable floating in water? WOMAN: No, definitely not. I fell out of a boat when I was a child and was a bit traumatized. That’s why I have always been scared of water. But I’ve always wanted to learn how to swim, and now is as good a time as any to face my fear! MAN: I agree! Swimming can be really fun if you feel safe in the water. I’m going to recommend you start in Adult Beginner Level One classes. They run on Monday, Wednesday, and Saturday evenings. You can do anywhere from one to three classes a week, for forty-five minutes each. I teach the Saturday evening classes. WOMAN: I can do Wednesdays and Saturdays, so that works perfectly. What will I need to bring? MAN: You’ll need a swimsuit that you can move comfortably in, a towel, and 25 cents for the lockers in the changeroom. I’d also recommend swim goggles, which we sell here. If you want to protect your hair from the chlorine, we also sell swim-caps. WOMAN: Great! I don’t have a swimsuit yet, but I’ll go buy one. MAN: Excellent! Let’s get you signed up for classes!"
+        }
+      ],
+      "transcript": "WOMAN: Hi! I just moved to this neighbourhood and I’m excited that there’s a city aquatic centre right here! I’ve never learned how to swim and I’d like to take lessons. MAN: Great! My name’s Matt. I’m a lifeguard here and I teach swimming lessons! What’s your name? WOMAN: I’m Andrea. Nice to meet you! How do I begin swimming lessons? I’m a bit nervous. MAN: Nice to meet you too! Don’t worry, everyone is nervous at first. What level of class you start in will depend on your comfort level. Let me ask you a few questions. Are you comfortable putting your face under water and holding your breath? WOMAN: Yes, I’m pretty comfortable doing that. I can hold my breath under water in the bathtub. MAN: Great! That’s a good first step. Can you blow bubbles with your face in the water, without getting water up your nose? WOMAN: Yes! . . . I can do that. MAN: Perfect. Are you comfortable floating in water? WOMAN: No, definitely not. I fell out of a boat when I was a child and was a bit traumatized. That’s why I have always been scared of water. But I’ve always wanted to learn how to swim, and now is as good a time as any to face my fear! MAN: I agree! Swimming can be really fun if you feel safe in the water. I’m going to recommend you start in Adult Beginner Level One classes. They run on Monday, Wednesday, and Saturday evenings. You can do anywhere from one to three classes a week, for forty-five minutes each. I teach the Saturday evening classes. WOMAN: I can do Wednesdays and Saturdays, so that works perfectly. What will I need to bring? MAN: You’ll need a swimsuit that you can move comfortably in, a towel, and 25 cents for the lockers in the changeroom. I’d also recommend swim goggles, which we sell here. If you want to protect your hair from the chlorine, we also sell swim-caps. WOMAN: Great! I don’t have a swimsuit yet, but I’ll go buy one. MAN: Excellent! Let’s get you signed up for classes!",
+      "items": [
+        {
+          "id": "l3-q1",
+          "prompt": "",
+          "options": [
+            "public pool",
+            "private pool",
+            "ocean beach club",
+            "lakeside boating club"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_14.mp3",
+          "question_transcript": "Where do the swimming lessons take place?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q2",
+          "prompt": "",
+          "options": [
+            "The swimming lessons are free.",
+            "The lessons fit her schedule.",
+            "She says it’s a good time to learn.",
+            "She heard good reviews of their lessons."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_15.mp3",
+          "question_transcript": "Why does the woman want to learn to swim?",
+          "segment_index": 0,
+          "correct_index": 2
+        },
+        {
+          "id": "l3-q3",
+          "prompt": "",
+          "options": [
+            "She cannot hold her breath under water.",
+            "She has never taken swimming lessons.",
+            "She can only float in the water.",
+            "She is new to the community."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_16.mp3",
+          "question_transcript": "Why is the woman nervous?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q4",
+          "prompt": "",
+          "options": [
+            "to place her in the appropriate class",
+            "to learn more about her physical health",
+            "to discover why she wants lessons",
+            "to find out why she cannot swim"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_17.mp3",
+          "question_transcript": "Why does the man ask the woman so many questions?",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l3-q5",
+          "prompt": "",
+          "options": [
+            "Her parents passed on their fear of water.",
+            "She had a frightening experience on a boat.",
+            "She saw a child have a swimming accident.",
+            "She once suffered an injury while swimming."
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_18.mp3",
+          "question_transcript": "Why is the woman afraid to swim?",
+          "segment_index": 0,
+          "correct_index": 1
+        },
+        {
+          "id": "l3-q6",
+          "prompt": "",
+          "options": [
+            "two mornings a week",
+            "two evenings a week",
+            "three evenings a week",
+            "weekend mornings"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/q_best/CE_best_q_19.mp3",
+          "question_transcript": "When will the woman take classes?",
+          "segment_index": 0,
+          "correct_index": 1
+        }
+      ],
+      "context_intro": "You are about to hear a conversation between a man and a woman. The man is a lifeguard, and the woman is asking him about swimming lessons."
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_l_part4",
+      "title": "Part 4: Listening to a News Item",
+      "topic_title": "News Item: Friday Night Kelowna Couple",
+      "duration_seconds": 300,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_6.mp3",
+      "transcript": "Last Friday night, a Kelowna couple found a surprise while clearing the attic of their heritage house. Alex and Rebecca Castillo found a paper wasp nest in the attic. The nest was built by stinging insects that chew on wood fibre, mix it with their saliva, and spew out a substance they use as a building material. But this was no ordinary wasp nest. It was bright red, blue, and yellow, looking more like a pinata or party balloon than a nest. To solve the mystery, the Castillos didn’t have to look far. In another room of the attic, they found four dusty boxes of old superhero comic books, which the wasps had used as raw material. Most of the comics had been chewed to shreds, but several were still sealed in their original plastic packaging. The Castillos brought the unharmed items to a collector’s shop and were told that one, a rare 1952 Superman comic in mint condition, is worth $1,600 dollars. Resolved to continue working on their house, the Castillos are now deciding whether to keep the item or sell it on eBay.",
+      "items": [
+        {
+          "id": "l4-q1",
+          "prompt": "The Kelowna couple were _____",
+          "options": [
+            "cleaning out their attic.",
+            "moving boxes into the attic.",
+            "removing a wasp nest.",
+            "watching the wasps."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q2",
+          "prompt": "The surprise they found was _____",
+          "options": [
+            "constructed from old paper.",
+            "discarded near the nest.",
+            "owned by a collector.",
+            "used as a party decoration."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l4-q3",
+          "prompt": "While solving the mystery, they discovered _____",
+          "options": [
+            "more wasp nests.",
+            "some old books.",
+            "a large pinata.",
+            "party balloons."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l4-q4",
+          "prompt": "The collector _____",
+          "options": [
+            "offered to sell the item.",
+            "refused to look at the item.",
+            "wanted to buy the item.",
+            "gave a value for the item."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l4-q5",
+          "prompt": "The couple decided to _____",
+          "options": [
+            "delay renovations to their house.",
+            "sell the item to pay for renovations.",
+            "think more about their options.",
+            "look for more items in their attic."
+          ],
+          "correct_index": 2
+        }
+      ],
+      "context_intro": "You will hear a news story about something surprising found by a couple in Kelowna."
+    },
+    {
+      "part_number": 5,
+      "section": "celpip_l_part5",
+      "title": "Part 5: Listening to a Discussion",
+      "topic_title": "Discussion Video: Naomi Agenda Storefront Window",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "video_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/video/CE_L_vidio_sbo_1.mp4",
+      "transcript": "Naomi: So, the first thing on our agenda is the storefront window. The two of you have some concerns? Nathan: Yes, we’ve been concerned about the message we’re sending. For six of the last eight weeks, we’ve been featuring a romance title. But we carry many other genres of fiction. We also carry non-fiction. Tasha: Not only that, but we had fifty copies of the same title in the window. I mean, if we want to feature romance, we should have fifty different titles, one copy of each. Otherwise, it’s psychological manipulation. Naomi: Yes, but the publisher of Love Wins paid us for exclusive use of that window. That’s why we displayed only that title. Nathan: You’ve been using our window for advertising? Since when? Tasha: Oh, I don’t like that at all! I agree with Nathan. I mean, what’s in our window should represent what’s on our shelves. Alternatively, we should put all our best books in our window. Nathan: Isn’t it our ultimate goal to stay in business? By attracting new customers? I mean, sure, by increasing advertising on one title we will increase sales of that title, but . . . Naomi: We need the advertising revenue. It’s as simple as that. Tasha: No, I don’t think it is. I mean, if you are selling our store front display to the highest bidder, I’m afraid that we’re heading in a really bad direction! People will start thinking of us as the romance bookstore! And they won’t think of us when they want to buy literary fiction or nonfiction! Nathan: We’ll start losing customers. And, therefore, we are going to start losing revenue. Couldn’t we, say, have three different bookshelf levels in the window? We could have one for literary fiction, one for genre fiction, and on the last one, we could put non-fiction. Naomi: Why can’t we do that? Because no one will pay to have one copy of a book in a window! Tasha: Yeah, but that’s my point. Our storefront window shouldn’t be for sale! The people who come to this mall do a lot of window browsing. We should be using it to draw them into the store, by showing them what’s inside. Nathan: Would you be willing to try my idea for two months? Just to compare statistics—we could look at how many people come in, we could look at sales, and so on, and then we could come back and revisit the issue . Tasha: Keep in mind that we’re competing with other bookstores. I mean, there are two others right here in this mall. And people expect the stock in the window to represent the stock in the store . Naomi: But publishers pay so much money . . . Okay, let’s try it. For a couple of months. And then we’ll see.",
+      "items": [
+        {
+          "id": "l5-q1",
+          "prompt": "What does the store's collection consist of? _____",
+          "options": [
+            "largely romance novels",
+            "various non-fiction books",
+            "primarily bestselling books",
+            "numerous book genres"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q2",
+          "prompt": "How was the book \"Love Wins\" displayed in the window? _____",
+          "options": [
+            "Fifty copies of that book only were displayed.",
+            "The book was displayed only on the top shelf.",
+            "The book was displayed with other romance titles.",
+            "Ten copies were displayed with other genre titles."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q3",
+          "prompt": "What do Nathan and Tasha agree about? _____",
+          "options": [
+            "The bookstore is not doing well financially.",
+            "The storefront window should display one genre at a time.",
+            "The bookstore is known for its range of titles.",
+            "The storefront window should not be advertising space."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l5-q4",
+          "prompt": "What is Naomi most concerned about? _____",
+          "options": [
+            "pleasing publishers",
+            "beautifying the display",
+            "generating revenue",
+            "satisfying customers"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l5-q5",
+          "prompt": "What is Tasha most concerned about? _____",
+          "options": [
+            "representing the store accurately",
+            "remaining loyal to customers",
+            "staying up-to-date on bestsellers",
+            "designing creative storefront displays"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "l5-q6",
+          "prompt": "What is likely true of the store's staff? _____",
+          "options": [
+            "They would rather work at another bookstore.",
+            "They routinely compile customer statistics.",
+            "They receive sales bonuses from publishers.",
+            "They have a good relationship with authors."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q7",
+          "prompt": "What happens at the end of the discussion? _____",
+          "options": [
+            "They collaborate on a new solution.",
+            "An agreement is reluctantly made.",
+            "They postpone their decision.",
+            "Statistics are used to make a decision."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l5-q8",
+          "prompt": "What is the discussion mainly about? _____",
+          "options": [
+            "advertising opportunities in the store",
+            "creating an attractive window display",
+            "methods for attracting new customers",
+            "appropriate uses of the storefront"
+          ],
+          "correct_index": 3
+        }
+      ],
+      "context_intro": "You will watch a discussion among three business associates, two women and one man. They work at a bookstore"
+    },
+    {
+      "part_number": 6,
+      "section": "celpip_l_part6",
+      "title": "Part 6: Listening for Viewpoints",
+      "topic_title": "Viewpoints: Video Gaming Rises Popularity",
+      "duration_seconds": 480,
+      "audio_only_questions": false,
+      "audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/listening/CE_main_best_7.mp3",
+      "transcript": "As video gaming rises in popularity, the debate about its benefits and risks rages on. Reviled by some as a cause of poor grades and aggressive behaviour in children, video gaming is now just as likely to be touted as a way to develop important skills and facilitate learning. Psychologist Thomas Moreau sees a link between lower grades and frequent, unrestricted recreational video gaming. In his study of 1,500 students ages 8 to 18, those who devoted less time to video gaming boasted consistently higher academic achievement. Moreau is quick to add that these findings should be interpreted cautiously, since academic underachievement and the inclination to play video games could both stem from an unknown cause. Moreau applies similar reasoning to his previous research correlating video gaming and aggression. Moreau can’t say that one causes the other, both might be attributable to a third factor. Thus, for Moreau it’s too soon to say that video games pose a risk to children’s thoughts and emotions, but he does note that 85% percent of video games include violence, and children tend to mimic what they see. Forty-year-old Mike Hornvelt is no child, but he’s an avid gamer. A University of Toronto professor specializing in the history of Canadian education, Dr. Hornvelt believes video games teach people how to learn. Hornvelt says video games engage players in a problem-solving cycle. Hypothesis, experimentation, and eventual deduction are involved as players try different options in an effort to solve a challenging problem. Hornvelt says he enjoys collaborative multi-player games, especially entrepreneurial business startup and management simulations, and he insists that they’ve helped him develop skills such as teamwork, mediation, and self-assessment. Where Moreau and Hornvelt see eye to eye is the claim that video gaming can become habit forming. Moreau points out that the average North American student plays nearly 10,000 hours of video games by the time they graduate college. Even Hornvelt admits that he himself has fallen prey to the lure of interactive technology. The former compulsive 25-hour-a-week gamer now observes a strict weekly limit: four hours, weekends only. A similar ability to self-regulate would be hard to find among children, Moreau notes, arguing that it is mostly up to parents to curb or even stop their child’s video game playing before it gets out of hand. Children’s brains are highly plastic, says Moreau, and excessive game playing at a young age could have lifelong impacts. He recommends that parents not let children under five play video games at all and says a limit of two hours a week is enough for everyone else.",
+      "items": [
+        {
+          "id": "l6-q1",
+          "prompt": "What did Moreau conclude about poor school performance? _____",
+          "options": [
+            "It is worsened by playing violent video games.",
+            "It is correlated to time spent video game playing.",
+            "It is caused by frequent unrestricted video gaming.",
+            "It is improved if students stop playing video games."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q2",
+          "prompt": "What can we conclude from Moreau’s study on video gaming and aggression? _____",
+          "options": [
+            "Aggressive traits lead students to play video games.",
+            "Video gaming and aggressive behaviour are not correlated.",
+            "What prompts video gaming may also cause aggression.",
+            "Playing video games makes adults more aggressive."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q3",
+          "prompt": "What do both experts agree gaming does? _____",
+          "options": [
+            "It has unknowable effects.",
+            "It builds interpersonal skills.",
+            "It tends to become addictive.",
+            "It impedes learning outcomes."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "l6-q4",
+          "prompt": "Which statement would Moreau likely agree with? _____",
+          "options": [
+            "Teenagers are becoming more self-disciplined in video gaming.",
+            "More research into children and video gaming is needed.",
+            "Those over eighteen are less affected by video games.",
+            "Parents are well informed about the impact of video gaming."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "l6-q5",
+          "prompt": "What does Hornvelt believe about video gaming? _____",
+          "options": [
+            "It helps people break the ice and become friends.",
+            "It strengthens one’s ability to self-discipline.",
+            "It promotes youths’ academic performances.",
+            "It supplies practice in reasoning skills."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "l6-q6",
+          "prompt": "What advice would Moreau have for the general public? _____",
+          "options": [
+            "Spend less time playing video games.",
+            "Try to select less violent video games.",
+            "Play more educational video games.",
+            "Don’t let your child play video games."
+          ],
+          "correct_index": 0
+        }
+      ],
+      "context_intro": "You will hear a presentation about video games."
+    }
+  ],
+  "reading": [
+    {
+      "part_number": 1,
+      "section": "celpip_r_part1",
+      "title": "Part 1: Reading Correspondence",
+      "duration_seconds": 660,
+      "passage_text": "To whom it may concern,\n\nMy name is Janet White and I am a tenant at your residential rental property, Garden Plaza, at 257 Pine Street, Apartment 502. I am writing to bring your attention to an ongoing issue regarding a broken heater in my rental unit. Unfortunately, even after numerous complaints, the problem has yet to be solved. As you can imagine, I am feeling very frustrated by the whole ordeal.\n\nTo recap, the heater in the living room of my apartment is broken. The average temperature in this room is between 15–17⁰C during the day and even lower at night. This is unacceptable as the local bylaw states that the landlord must keep the heat in rental apartments at a minimum of 20⁰C from October to April. I often work from home and find it hard to accomplish anything when I am freezing cold. I have had to purchase a small electric heater to keep myself warm which costs me money on my electricity bill. This is unfair because heat is supposed to be included in the rent I pay. In addition to my frustration with insufficient heat, there has been a lack of communication on your end about what has been done to solve the issue. The superintendent has never contacted me to let me know whether anyone has come to check out the heater. I had to call the head office on Tuesday, January 3rd, to find if there had been any attempt to rectify the problem. I was upset to find out that nothing had been done, even after submitting three complaint forms and leaving multiple voicemail messages about the issue.\n\nAt this point I am extremely disgruntled with the situation and the poor service I have received from your company. It has been over 3 weeks that I’ve been trying to deal with this problem. I feel that the manner in which this issue is being handled is completely unacceptable. I would like this situation to be resolved as soon as possible. I would also like to be contacted by your manager or supervisor at Johnson Realty Management to discuss what can be done to make up for the time, money, and frustration this issue has caused me.\n\nSincerely,\n\nJanet White",
+      "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Dear Ms. White, My staff passed on to me your message regarding [7 _____]",
+      "inline_cloze_text": "Dear Ms. White,\n\nMy staff passed on to me your message regarding [[BLANK:7]]. Steps have already been taken to solve the problem, and a replacement heater is on order. Immediately after it arrives, we will make arrangements with you to [[BLANK:8]]. There are several broken heater units in Garden Plaza apartments. Your superintendent has reported these and requested replacements. Our usually [[BLANK:9]] staff have been laid low with the flu. Hence, we are not completing work at our usual fast pace. I apologize for the inconvenience. I can meet with you any afternoon next week to [[BLANK:10]]. Please telephone to make an appointment.\n\nAlice Jefferson\n[[BLANK:11]]\nJohnson Realty Management",
+      "items": [
+        {
+          "id": "r1-q1",
+          "number": 1,
+          "prompt": "Janet wrote this letter because",
+          "options": [
+            "her apartment doesn’t have heat.",
+            "her heater hasn’t been fixed.",
+            "she had to buy a small heater.",
+            "her apartment is overheated."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q2",
+          "number": 2,
+          "prompt": "Janet mentions the local bylaw to",
+          "options": [
+            "show that she’s a lawyer.",
+            "prove that her rent is too high.",
+            "get paid for her heater purchase.",
+            "support her complaint."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q3",
+          "number": 3,
+          "prompt": "How does Janet feel?",
+          "options": [
+            "annoyed",
+            "worried",
+            "relieved",
+            "sad"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q4",
+          "number": 4,
+          "prompt": "Janet wrote this letter to",
+          "options": [
+            "someone at Johnson Realty Management.",
+            "someone at Garden Plaza.",
+            "the superintendent of Garden Plaza.",
+            "the supervisor of Jefferson Realty Management."
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q5",
+          "number": 5,
+          "prompt": "After Janet’s earlier complaints, the superintendent",
+          "options": [
+            "called management.",
+            "left messages on Janet’s phone.",
+            "tried to make repairs.",
+            "did nothing."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r1-q6",
+          "number": 6,
+          "prompt": "Janet expects Johnson Realty to",
+          "options": [
+            "fix her heat today.",
+            "pay for her portable heater.",
+            "get in touch with her.",
+            "move her to a new apartment."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "the temperature in your apartment",
+            "the complaint about your electricity bill",
+            "your purchased electric heater",
+            "your reference to the local bylaw"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r1-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "return",
+            "repair",
+            "install",
+            "purchase"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "considerate",
+            "efficient",
+            "talkative",
+            "over-worked"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r1-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "make an apology",
+            "receive compensation",
+            "discuss the situation",
+            "review the bylaw"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r1-q11",
+          "number": 11,
+          "prompt": "Question 11",
+          "options": [
+            "Secretary",
+            "Janitor",
+            "Technician",
+            "Manager"
+          ],
+          "correct_index": 3
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "section": "celpip_r_part2",
+      "title": "Part 2: Reading to Apply a Diagram",
+      "duration_seconds": 540,
+      "inline_cloze_text": "Subject: Adventure Sports\nTo: Jeffery Lawson\nFrom: Tim Dahmer\nHi Jeff, I’m quite excited about our forthcoming trip to Ontario. It’d be a great chance for us to get away from the hassles of office. You know that I’m an adrenaline junkie and I always want to get a little bit of adventure in my life every now and then. Ontario will just be the right spot for us! So, here they’re. Treetop Trekking is available [[BLANK:1]] among all. I must tell you in case we opt for it; we first have to get trained for four days straight - such a test of patience. A [[BLANK:2]] is whitewater rafting. I’m not sure if you like the idea of going near water, but [[BLANK:3]] , so we’ve a lot to choose from. And there’s also ridge runner. It is something I call an adventure! Just three days of training and we’d be [[BLANK:4]] through the mountain. The price for sure is high, but the thrill makes up for it. Finally, [[BLANK:5]] among all is the microlight flight. There’s a three-day training for the same and even an optional introductory ride with the instructor. Anyway, let me know what you prefer and what suits your budget the best. Speak to you soon, Tim",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/4/A/reading/images/diagram1.jpg",
+      "items": [
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "at the most nominal entry price",
+            "with the shortest training period",
+            "at the nearest location",
+            "with the longest timings per day"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "more economical option with a few days of training",
+            "safer but a more expensive option",
+            "more expensive option with fewer days of training",
+            "more risky option at a lower entry price"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "it has varied levels of difficulty",
+            "it is offered in a number of packages",
+            "it is available on the Ottawa river",
+            "it has two days of training"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "propelled to travel at a high speed",
+            "gliding down a kilometre long roller coaster",
+            "enjoying the scenic view of the resort",
+            "able to get a few hours of travel"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "options": [
+            "the most expensive one",
+            "the most convenient one",
+            "the riskiest one",
+            "the most popular one"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Jeff and Tim are",
+          "options": [
+            "nature lovers.",
+            "adrenaline junkies.",
+            "sports enthusiasts.",
+            "colleagues."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "The main purpose of the trip is to",
+          "options": [
+            "explore Ontario.",
+            "take a break.",
+            "enjoy nature.",
+            "seek thrill and excitement."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "Tim appears to be",
+          "options": [
+            "jovial.",
+            "miser.",
+            "adventurous.",
+            "courageous."
+          ],
+          "correct_index": 2
+        }
+      ],
+      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
+      "secondary_passage": "Subject: Adventure Sports To: Jeffery Lawson From: Tim Dahmer Hi Jeff, I’m quite excited about our forthcoming trip to Ontario. It’d be a great chance for us to get away from the hassles of office. You know that I’m an adrenaline junkie and I always want to get a little bit of adventure in my life every now and then. Ontario will just be the right spot for us! So, here they’re. Treetop Trekking is available [1 _____] among all. I must tell you in case we opt for it; we first have to get trained for four days straight - such a test of patience. A [2 _____] is whitewater rafting. I’m not sure if you like the idea of going near water, but [3 _____] , so we’ve a lot to choose from. And there’s also ridge runner. It is something I call an adventure! Just three days of training and we’d be [4 _____] through the mountain. The price for sure is high, but the thrill makes up for it. Finally, [5 _____] among all is the microlight flight. There’s a three-day training for the same and even an optional introductory ride with the instructor. Anyway, let me know what you prefer and what suits your budget the best. Speak to you soon, Tim"
+    },
+    {
+      "part_number": 3,
+      "section": "celpip_r_part3",
+      "title": "Part 3: Reading for Information",
+      "duration_seconds": 600,
+      "passage_text": "A. Despite the increasing prevalence of purchasing and banking through electronic means, Canadian banknotes—commonly referred to as “carrying cash”—remain an important part of Canadian society. However, with the convenience of carrying cash also comes the risk of counterfeiting, or producing imitation currency without authorization from the government. Counterfeiting accounts for millions of dollars of losses to Canadian businesses and individuals each year. To combat this problem, the Bank of Canada introduced new polymer bills in 2013. These durable new bills are considered to be some of the most secure banknotes in the world.\n\nB.The new series of polymer notes is designed in a way which is meant to portray the Canadian spirit of innovation and to celebrate Canada’s national and international achievements. Each bill depicts a different innovation or event that has been a crucial aspect of Canadian history. The five-dollar bill, for example, illustrates the Canadarm2—an important contribution made to the International Space Station in April, 2001. The twenty-dollar bill depicts the Canadian National Vimy Memorial in honour of the sacrifices made by Canadians during the First World War. The one-hundred-dollar bill shows an insulin bottle to commemorate the 1922 discovery of insulin as a treatment for diabetes by Canadian researchers.\n\nC.In addition to visually representing Canada, the new polymer bills are also designed to be more functional and environmentally friendly. The bills are able to withstand temperatures ranging from -75 to 140 degrees Celsius, are harder to tear, and do not absorb moisture, thereby allowing them to be wiped clean with a damp cloth. These improvements mean that, when properly handled, the new bills last up to 2.5 times longer than their paper predecessors. This increased lifespan and ability to be recycled means that polymer notes accomplish the important goal of reducing environmental impact.\n\nD. Most importantly, the new polymer bills include a wide range of security features that are easy to verify and difficult to counterfeit. These features include raised ink located in various places on the surface of the bill, visual details such as transparent text and metallic features, and hidden numbers that can only be detected using an incandescent light. However, in spite of these innovative features, the best security against counterfeiting is still education. This is why front-line employees in Canadian businesses are taught to be both diligent and cautious when dealing in cash transactions.\n\nE. Not given in any of the above paragraphs.",
+      "items": [
+        {
+          "id": "r3-q1",
+          "number": 1,
+          "prompt": "The new bills display visual representations of important accomplishments.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r3-q2",
+          "number": 2,
+          "prompt": "Polymer notes contain features that make them more durable than paper bills",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r3-q3",
+          "number": 3,
+          "prompt": "Banks are unable to reimburse businesses for losses caused by counterfeiting.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q4",
+          "number": 4,
+          "prompt": "Polymer bills contain improvements that help prevent illegal imitations.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q5",
+          "number": 5,
+          "prompt": "Canadians use multiple forms of payment in their daily lives.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q6",
+          "number": 6,
+          "prompt": "The features on polymer bills took several years to design and develop.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        },
+        {
+          "id": "r3-q7",
+          "number": 7,
+          "prompt": "Polymer bills were d",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r3-q8",
+          "number": 8,
+          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r3-q9",
+          "number": 9,
+          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "correct_index": 4
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "section": "celpip_r_part4",
+      "title": "Part 4: Reading for Viewpoints",
+      "duration_seconds": 780,
+      "passage_text": "In our digitally mediated age, many people seeking direct communion with fellow human beings have joined outdoor running groups, yours truly among them. Interestingly, it seems that the type of running terrain has an impact on fostering genuine human fellowship, among other benefits.\n\nThe Canadian Association of Sports and Movement claims the choice of terrain, be it dirt trail or hard pavement, is immaterial. But sports trainer David Rogers points out that hip and knee joints that routinely pound on dirt trails sustain less compression and, therefore, fewer injuries than those routinely subjected to unyielding asphalt. Granted, habitual pavement pounders may, on their first mountain trail runs, be humbled by the agility and concentration required to navigate around rocks and tree roots. Trail running has its challenges, but it is a healthier pursuit than road running. Away from urban automobile exhaust, a trail’s lush greenery, stunning scenery, and boosted oxygen levels are exhilarating and psychologically restorative. I’m partial to what’s known as the biophilia hypothesis: the desire to affiliate with nature is innate.\n\nI think we need to tell that to search and rescue coordinator Simon Erholz, who is on public record as wishing more runners had an affinity for pavement. Erholz has publicly castigated the many novice trail runners who’ve fallen or lost their way and called for rescue. In this regard, it’s understandable why so many marathoners opt to train on asphalt. “It’s not that I don’t want to admire Mother Nature while I’m running; I just want to put in my daily 10 kilometres with minimal chance of a face plant,” says marathoner Nita Gill. “Also, running near my downtown condo gives me a sense I’m being monitored in a good way.”\n\nMemo to Nita: Safety, like beauty, is in the eye of the beholder. If you fall in a road race, participants will hop over you, single-mindedly fixated on the finish line. But in a trail race, they’ll stop and carry you to the nearest first aid station. To me, if that’s not soul-restoring communion with humanity, I don’t know what is.",
+      "items": [
+        {
+          "id": "r4-q1",
+          "number": 1,
+          "prompt": "What is the main purpose of this article?",
+          "options": [
+            "to challenge expert opinions",
+            "to show the dangers of marathons",
+            "to promote the writer’s hobby",
+            "to describe a new fitness trend"
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q2",
+          "number": 2,
+          "prompt": "According to the article, why is running popular nowadays?",
+          "options": [
+            "It can be tracked with technology.",
+            "It encourages social interaction.",
+            "It can be done in various locations.",
+            "It fosters better overall health."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q3",
+          "number": 3,
+          "prompt": "Which theory does the author state agreement with?",
+          "options": [
+            "Most people prefer running in outdoor settings.",
+            "People require human affiliations for survival.",
+            "People instinctively crave natural surroundings.",
+            "Most people enjoy the solitude of the forest."
+          ],
+          "correct_index": 2
+        },
+        {
+          "id": "r4-q4",
+          "number": 4,
+          "prompt": "What is true about Nita Gill?",
+          "options": [
+            "She considers trail running a tedious exercise.",
+            "She prioritizes track predictability over scenery.",
+            "She calls for increased surveillance for runners.",
+            "She strives to surpass her daily running target."
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q5",
+          "number": 5,
+          "prompt": "Question 5",
+          "options": [
+            "Road racing fosters real human fellowship.",
+            "Trail runners are stronger competitors.",
+            "Race winning is paramount for trail runners.",
+            "Higher safety for road runners is a myth."
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q6",
+          "number": 6,
+          "prompt": "Question 6",
+          "options": [
+            "irrelevant where someone chooses to run",
+            "important to run without digital devices",
+            "clear that running leads to emotional health",
+            "safest to alternate walking with running"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r4-q7",
+          "number": 7,
+          "prompt": "Question 7",
+          "options": [
+            "weather",
+            "air quality",
+            "group composition",
+            "ground underfoot"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q8",
+          "number": 8,
+          "prompt": "Question 8",
+          "options": [
+            "runners need to enjoy the scenery",
+            "trail running is easier on the body",
+            "people need to assess the risks",
+            "all running can be monotonous"
+          ],
+          "correct_index": 1
+        },
+        {
+          "id": "r4-q9",
+          "number": 9,
+          "prompt": "Question 9",
+          "options": [
+            "less agile on the road",
+            "more confident on the trails",
+            "less lonely on the road",
+            "more vulnerable on the trails"
+          ],
+          "correct_index": 3
+        },
+        {
+          "id": "r4-q10",
+          "number": 10,
+          "prompt": "Question 10",
+          "options": [
+            "aggressive",
+            "indifferent",
+            "uninformed",
+            "judgmental"
+          ],
+          "correct_index": 1
+        }
+      ],
+      "inline_cloze_text": "I’m a sidewalk jogger, and my interest was certainly piqued by this article. In general, I had mixed reactions to what was said. Provided one brings the proper equipment and takes appropriate precautions, it is, as one of the author’s sources points out, 6. [[BLANK:6]] . I’ve hit the trails on several occasions, where, as the author implies, the 7. [[BLANK:7]] is constantly changing, forcing you to stay in the moment. I do agree with Rogers that 8. [[BLANK:8]] . However, Nita Gill serves to remind me that I would still be 9. [[BLANK:9]] . Finally, I do want to address the author’s uncharitable comments about road runners. I feel that it’s presumptuous of the author to characterize them as 10. [[BLANK:10]] when other competitors are injured.",
+      "secondary_passage": "I’m a sidewalk jogger, and my interest was certainly piqued by this article. In general, I had mixed reactions to what was said. Provided one brings the proper equipment and takes appropriate precautions, it is, as one of the author’s sources points out, 6. _____ . I’ve hit the trails on several occasions, where, as the author implies, the 7. _____ is constantly changing, forcing you to stay in the moment. I do agree with Rogers that 8. _____ . However, Nita Gill serves to remind me that I would still be 9. _____ . Finally, I do want to address the author’s uncharitable comments about road runners. I feel that it’s presumptuous of the author to characterize them as 10. _____ when other competitors are injured."
+    }
+  ],
+  "writing": [
+    {
+      "task_number": 1,
+      "section": "celpip_w_task1",
+      "title": "Task 1: Writing an Email",
+      "duration_seconds": 1620,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "You have borrowed money from your bank. Now your income has changed.\n\nWrite an email of about 150–200 words to the bank and explain the change in your finances. Make a request to change the amount of money you pay back each month. Your email should include the following things:",
+      "email_bullets": [
+        "the amount of money you borrowed and the current repayment schedule",
+        "why you borrowed the money",
+        "how your income has changed and why it has changed",
+        "how you would like to change the amount of money you pay each month"
+      ],
+      "email_tone": "formal",
+      "email_recipient": "Bank",
+      "sample_answer": "Dear Loan Services Department,\n\nI am writing regarding my personal loan account (#PL-70492) to update you on a recent change in my employment income and request a temporary adjustment to my monthly repayment schedule. Last October, I borrowed $18,000 from your branch to cover urgent basement flood repairs and replace a failed furnace, and I have made every scheduled payment of $550 on the first of each month on time.\n\nUnfortunately, two weeks ago, my employer underwent a company-wide restructuring and reduced all administrative staff from forty hours per week to twenty-eight hours. As a result, my monthly take-home income has dropped by approximately twenty-five percent, making the current $550 installment difficult to sustain alongside my mortgage and utility bills.\n\nBecause I am committed to maintaining my strong repayment record without missing any payments, I would like to request extending my loan term and lowering my monthly payment to $350, effective next month. As soon as my full-time hours are restored, I intend to return to the original schedule.\n\nPlease let me know what income documentation is needed to process this modification.\n\nSincerely,\nMarcus Jennings"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_w_task2",
+      "title": "Task 2: Responding to Survey Questions",
+      "duration_seconds": 1560,
+      "min_words": 150,
+      "max_words": 200,
+      "prompt_text": "Scent-Free Workplace Survey Your manager is surveying your opinion about a scent-free workplace where perfumes and strong smells are not allowed. Many other workplaces in the city already have this policy. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: The workplace should have a scent-free policy.\nOption B: The workplace should allow people to wear scents.",
+      "option_a": "The workplace should have a scent-free policy.",
+      "option_b": "The workplace should allow people to wear scents.",
+      "sample_answer": "I strongly support Option A: implementing a scent-free policy across our workplace. Adopting a fragrance-free standard, as many offices and public buildings in our city already have, is a simple measure that protects employee health and productivity.\n\nFirst, strong perfumes, colognes, and scented lotions pose genuine medical difficulties for many people. In an enclosed office with shared ventilation, lingering artificial fragrances cannot be escaped, frequently triggering severe migraines, dizziness, asthma flare-ups, and allergic reactions among sensitive staff members and visiting clients. Nobody should have to endure physical discomfort or take sick leave simply because a colleague sitting nearby wore heavy cologne.\n\nSecond, a scent-free environment improves daily concentration. Even for employees without clinical allergies, competing floral or musky smells in small meeting rooms can be distracting during long collaborative sessions.\n\nAdmittedly, some individuals enjoy wearing signature fragrances as a form of personal style and confidence. However, employees remain completely free to wear their favourite scents outside office hours on evenings and weekends.\n\nUltimately, prioritizing clean, neutral air ensures an inclusive and comfortable workplace for everyone, making Option A the right choice."
+    }
+  ],
+  "speaking": [
+    {
+      "task_number": 1,
+      "section": "celpip_s_task1",
+      "title": "Task 1: Giving Advice",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Your friend is not sure what to get his mother for her birthday. Give him some advice about what kind of gift he should get her.",
+      "sample_answer": "If you're stuck on what to get your mom for her birthday, don't stress—moms are usually way happier with something thoughtful and personal than something flashy! My best piece of advice is to think about giving her a memorable shared experience rather than another random item that collects dust on a shelf. For instance, you could book the two of you for afternoon high tea at a nice hotel, grab tickets to a live theatre show or concert she'd enjoy, or even plan a cozy afternoon outing to a botanical garden followed by dinner at her favourite restaurant. Most mothers treasure undivided quality time with their adult kids more than anything else. If you'd rather wrap a physical present for her to open, look for a \"everyday luxury\" upgrade—something she uses all the time right now in an ordinary version, but would never splurge on for herself. That could be a super soft cashmere scarf, a relaxing spa massage voucher, a high-end electric kettle if she loves tea, or a digital photo frame pre-loaded with family snapshots. Whatever you pick, pair it with a heartfelt handwritten card telling her how much you appreciate her!"
+    },
+    {
+      "task_number": 2,
+      "section": "celpip_s_task2",
+      "title": "Task 2: Talking about a Personal Experience",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Talk about a time when you created something you liked. Maybe it was a beautiful piece of artwork a delicious meal, or a craft project. What did you create, why did you create it, and what was it like to create it?",
+      "sample_answer": "Last spring, I built a custom cedar herb-and-vegetable planter box from scratch on my apartment patio as a housewarming gift for my older sister. She had just moved into a townhouse with a sunny back deck and mentioned wishing she could grow fresh basil and cherry tomatoes without kneeling on hard concrete, so I decided to surprise her. Over two sunny Saturdays, I measured and sawed untreated Canadian red cedar boards, sanded every edge smooth so there wouldn't be splinters, assembled raised legs at waist height, and lined the interior with breathable landscape fabric. Working with my hands and smelling the fresh cedar shavings felt wonderfully meditative after staring at spreadsheets all week. When I delivered it already planted with rosemary, thyme, and tomato seedlings, my sister was thrilled, and watching it flourish all summer made me genuinely proud."
+    },
+    {
+      "task_number": 3,
+      "section": "celpip_s_task3",
+      "title": "Task 3: Describing a Scene",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_1.jpg",
+      "sample_answer": "This picture captures a warm multi-generational family gathering indoors for a big holiday turkey dinner. Stretching forward from the centre is a long white-tablecloth dining table loaded with a golden roasted turkey on an oval platter, a green salad bowl, gravy, and a baking tray of fresh rolls. Seated on the left side of the table, an older woman in a purple cardigan holds up a glass of white wine while chatting with a dark-haired woman holding a wine bottle, and behind them a little white kitten plays with an orange ball of yarn on the floor. Across the table on the right, a man in a bright blue shirt pulls dishes from an open drawer while two boys help carry cutlery and a stack of white plates. Near the large back window, two men clink red wine glasses while a woman holds a baby beside an older woman in a green polka-dot apron."
+    },
+    {
+      "task_number": 4,
+      "section": "celpip_s_task4",
+      "title": "Task 4: Making Predictions",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "In this picture, what do you think will most probably happen ?",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_2.jpg",
+      "sample_answer": "In just a few moments, all the final dinner preparations in this room are going to come together so the whole family can sit down to eat. The man in the blue sweater and the two helpful boys on the right will finish placing the stack of white plates and silverware around the long table, while the older woman in the green polka-dot apron brings the bowls from the back round table forward. At the same time, the woman holding the red wine bottle on the left will pour drinks for the adults, though she'll probably have to step carefully because that frisky white kitten batting the orange yarn behind her looks ready to dart right around her ankles! Once everyone takes a seat, someone will carve the roast turkey and pass around the salad and warm rolls."
+    },
+    {
+      "task_number": 5,
+      "section": "celpip_s_task5",
+      "title": "Task 5: Comparing and Persuading",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "Your friends want to do something fun together on the weekend, and they asked you to choose an activity. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part. Skating in the Park - socialize and get outdoor exercise at the same time - rent skates ($10) or bring your own - light refreshments at the cafe Bowling - work with your team to win against other teams, or just play for fun - rent shoes ($5) at the bowling alley - full menu available at the restaurant",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_S_compare_1.jpg",
+      "compare_options": [
+        {
+          "id": "opt-a",
+          "name": "Skating in the Park",
+          "badge": "Option A",
+          "price": "$10",
+          "specs": [
+            "socialize and get outdoor exercise at the same time",
+            "rent skates ($10) or bring your own",
+            "light refreshments at the cafe"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Bowling",
+          "badge": "Option B",
+          "price": "$5",
+          "specs": [
+            "work with your team to win against other teams, or just play for fun",
+            "rent shoes ($5) at the bowling alley",
+            "full menu available at the restaurant"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_S_compare_2.jpg"
+        }
+      ],
+      "compare_counter_option": {
+        "id": "opt-c",
+        "name": "Ice swimming",
+        "badge": "Your friend’s Choice",
+        "price": "$15",
+        "specs": [
+          "swim in icy water",
+          "free towel provided after the swim",
+          "$15 for all-day pool access"
+        ],
+        "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_S_compare_3.jpg"
+      },
+      "compare_step1_prompt": "Your friends want to do something fun together on the weekend, and they asked you to choose an activity. You found two suitable options. Using the pictures and information below, choose the option that you prefer. In the section, you will need to persuade a friend that your choice is the better choice. If you do not choose an option, the computer will choose one for you. You do not need to speak for this part.",
+      "compare_step2_prompt": "Another friend is suggesting a different activity. Persuade her that the option you chose is more suitable by comparing the two.",
+      "sample_answer": "Honestly, I saw our friend's suggestion to go ice swimming this weekend, and while fifteen dollars includes all-day pool access and a free towel afterward, jumping into freezing icy water sounds way too extreme for a fun group hangout! Half our friends hate cold water, and nobody can socialize comfortably when everyone is shivering and rushing straight for the locker room after two minutes. That's why choosing bowling is a way better weekend plan for everyone. First of all, shoe rental at the bowling alley is only five dollars—a third of the price of ice swimming—and we stay warm and comfortable indoors regardless of the weather. Second, bowling lets us team up for friendly competition or just laugh and play casually together, and since there's a full restaurant menu right on site, we can order proper food and hang out for hours."
+    },
+    {
+      "task_number": 6,
+      "section": "celpip_s_task6",
+      "title": "Task 6: Dealing with a Difficult Situation",
+      "prep_seconds": 60,
+      "duration_seconds": 60,
+      "prompt_text": "You have become friends with one of your co-workers, Tina. You and two other co-workers, David and Anya, recently overheard your boss saying that Tina will be fired if she does not start working harder. Anya says that you should tell Tina what you heard, but David says that you should not tell Tina what you heard.\nChoose ONE:EITHER\nTalk to Anya. Explain why you will not tell Tina what you heard.\nOR\nTalk to David. Explain why you will tell Tina what you heard.",
+      "sample_answer": "Anya, I thought a lot about what we overheard in the hallway earlier, and I really think David is right—we shouldn't tell Tina what our boss said. I care about Tina as a friend too, so I understand why your instinct is to warn her, especially when her job could be on the line. However, repeating a private management conversation we weren't supposed to hear is a serious breach of workplace confidentiality. If Tina panics and confronts our boss—or accidentally mentions that we tipped her off—it could make her situation ten times worse and destroy our boss's trust in the three of us as well. Instead of passing along office gossip, let's support Tina professionally: I can check in with her over lunch today, ask how her workload is going, and offer to share a couple of time-saving tips on our current project so she naturally steps up her performance."
+    },
+    {
+      "task_number": 7,
+      "section": "celpip_s_task7",
+      "title": "Task 7: Expressing Opinions",
+      "prep_seconds": 30,
+      "duration_seconds": 90,
+      "prompt_text": "Answer the following question. Question: Do you think city governments should provide free wireless internet access to any citizen who needs it? Explain your reasons.",
+      "sample_answer": "Yes, I strongly believe city governments should provide free basic wireless internet access to any resident who needs it. Today, reliable internet connectivity is no longer an optional entertainment perk—it has become essential public infrastructure, much like libraries, streetlights, and clean water. Almost every vital daily task now requires getting online, whether someone is applying for jobs, booking a medical appointment, accessing municipal services, paying utility bills, or completing high school and college assignments. When low-income households, newcomers, or seniors on fixed pensions cannot afford eighty-dollar monthly home internet packages, they end up locked out of educational and economic opportunities, widening inequality across the city. Critics often worry about the cost to taxpayers, yet cities do not need to fund ultra-fast streaming speeds for luxury households; instead, municipalities can partner with telecom providers to offer free basic-speed Wi-Fi across social housing buildings, community centres, transit hubs, and low-income neighbourhoods. Helping unemployed residents apply for work and enabling students to finish homework from home generates long-term economic returns that easily justify the municipal investment."
+    },
+    {
+      "task_number": 8,
+      "section": "celpip_s_task8",
+      "title": "Task 8: Describing an Unusual Situation",
+      "prep_seconds": 30,
+      "duration_seconds": 60,
+      "prompt_text": "You visit a landfill on a field trip with your school. Your friend Sam couldn’t make it. Call her, describe what you see, and ask her if she would like you to take notes for her.",
+      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/9/A/speaking/images/CE_pic_S_3.jpg",
+      "sample_answer": "Hey Sam! We just arrived at the city landfill for our environmental science field trip—sorry you couldn't make it today! Honestly, seeing the sheer scale of waste in person under this bright blue sky is wild. Seagulls are circling everywhere overhead, and right in front of us a giant yellow excavator is scooping through a mountain of garbage—there's even a little purple teddy bear sitting right inside its metal bucket! Looking across the trash piles, you can spot everything people throw out instead of recycling: a cracked flat-screen monitor, boxy old computers, a tilted grey filing cabinet, an upside-down red bicycle, and even a dented pink car buried halfway up the heap. Right near our feet, a mother raccoon and two little baby raccoons are sniffing around an apple core and banana peel. Would you like me to take detailed notes and photos for your report?"
+    }
+  ],
+  "mock_number": 17
+}
