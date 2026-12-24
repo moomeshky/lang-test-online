@@ -36,6 +36,7 @@ export default function AdminStudioPage() {
   const [origTopic, setOrigTopic] = useState("");
   const [origPublish, setOrigPublish] = useState(false);
   const [origBusy, setOrigBusy] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
@@ -166,10 +167,36 @@ export default function AdminStudioPage() {
   };
 
   const handlePublish = async (id: string) => {
-    const sb = getSupabaseClient();
-    if (!sb) return;
-    await sb.from("exam_questions").update({ status: "published", curation_tier: "Standard" }).eq("id", id);
-    setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "published" } : r)));
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id, action: "publish" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در انتشار سوال");
+      setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "published" } : r)));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در انتشار سوال");
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("این سوال برای همیشه از دیتابیس حذف شود؟")) return;
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id, action: "delete" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در حذف سوال");
+      setRows((prev) => prev.filter((r) => r.id !== id));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در حذف سوال");
+    }
   };
 
 
@@ -383,7 +410,15 @@ export default function AdminStudioPage() {
                 <div className="font-bold text-base">{r.title}</div>
                 <div dir="ltr" className="text-xs text-slate-500">{r.exam_type} | {r.task_code} | {r.id}{r.content?.shared_pair_id ? ` | pair:${r.content.shared_pair_id}` : ""}</div>
               </div>
-              <button
+              <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedId((prev) => (prev === r.id ? null : r.id))}
+                    className="px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100"
+                  >
+                    {expandedId === r.id ? "بستن محتوا" : "مشاهده محتوا"}
+                  </button>
+                  <button
                 type="button"
                 onClick={() => handlePublish(r.id)}
                 disabled={r.status === "published"}
@@ -391,6 +426,14 @@ export default function AdminStudioPage() {
               >
                 {r.status === "published" ? "منتشر شد" : "انتشار در سایت"}
               </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(r.id)}
+                    className="px-3 py-1.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer"
+                  >
+                    حذف
+                  </button>
+                </div>
             </div>
             {r.task_code === "celpip_s5" && Array.isArray(r.content?.compare_options) ? (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
