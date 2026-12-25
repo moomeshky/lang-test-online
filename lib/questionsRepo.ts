@@ -1520,7 +1520,7 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
     if (aExtra !== bExtra) return aExtra - bExtra;
     if (aExtra === 0) {
       const mOf = (id: unknown) => {
-        const m = String(id || "").match(/set_(\d{2})_([ab])/i);
+        const m = String(id || "").match(/(?:set|s)_?(\d{2})_([ab])/i);
         return m ? (Number(m[1]) - 1) * 2 + (m[2].toLowerCase() === "b" ? 2 : 1) : 999999;
       };
       const am = mOf(a.id);
