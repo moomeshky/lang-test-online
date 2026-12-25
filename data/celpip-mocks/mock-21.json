@@ -746,7 +746,7 @@
           "correct_index": 1
         }
       ],
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHello Richard,\n\nI’m writing regarding your memo about 7. [[BLANK:7]] . It’s clear from what you’ve said that our IT department 8. [[BLANK:8]] , and security is obviously important for our business. I agree with you that some type of monitoring 9. [[BLANK:9]] , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. [[BLANK:10]] , and I’m not sure that your solution will change that. Your message suggests that only 11. [[BLANK:11]] . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations",
+      "inline_cloze_text": "Hello Richard,\n\nI’m writing regarding your memo about 7. [[BLANK:7]] . It’s clear from what you’ve said that our IT department 8. [[BLANK:8]] , and security is obviously important for our business. I agree with you that some type of monitoring 9. [[BLANK:9]] , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. [[BLANK:10]] , and I’m not sure that your solution will change that. Your message suggests that only 11. [[BLANK:11]] . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHello Richard,\n\nI’m writing regarding your memo about 7. _____ . It’s clear from what you’ve said that our IT department 8. _____ , and security is obviously important for our business. I agree with you that some type of monitoring 9. _____ , but I’m not sure that you’re taking the best approach. As you’ve mentioned, studies show that many employees are currently 10. _____ , and I’m not sure that your solution will change that. Your message suggests that only 11. _____ . However, I think the problem has other causes and other possible solutions which I encourage you to consider. Perhaps you could meet with all the senior managers to discuss other alternatives.\n\nBest,\n\nMatt Lubin\n\nSenior Manager, Operations"
     },
     {
@@ -1449,7 +1449,7 @@
           "id": "opt-a",
           "name": "Kale Salad",
           "badge": "Option A",
-          "price": "$11.99",
+          "price": "",
           "specs": [
             "price: $11.99",
             "made with tomatoes, cucumbers, and kale with a light dressing",
@@ -1462,7 +1462,7 @@
           "id": "opt-b",
           "name": "Protein Bowl",
           "badge": "Option B",
-          "price": "$11.99",
+          "price": "",
           "specs": [
             "price: $11.99",
             "made with quinoa, avocado, chicken, and tomatoes",
@@ -1476,7 +1476,7 @@
         "id": "opt-c",
         "name": "Burger and Fries",
         "badge": "Your Co-Worker’s Suggestion",
-        "price": "$15.99",
+        "price": "",
         "specs": [
           "price: $15.99",
           "made with processed meat and minimal vegetables",

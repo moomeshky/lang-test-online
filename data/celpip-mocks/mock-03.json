@@ -746,7 +746,7 @@
           "correct_index": 0
         }
       ],
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nGreg,\n\nIt goes without saying that I’d love to 7. [[BLANK:7]] Now with my old bones, I’m not so sure that 8. [[BLANK:8]] but even if it’s not, I think we should do it anyway. After all, we have to put the tent to good use! You just email me your travel plans. Also, there’s no need to 9. [[BLANK:9]] I can take care of that, you should keep your savings for tuition.Well, I can’t say I’ve been to Nelson since I sold my business there many years ago. Did you take any photos of 10. [[BLANK:10]] If you did, I’d love to see them. I’m sorry you 11. [[BLANK:11]] I don’t even know if it’s still standing. If it is, it would be a hundred years old.\n\nAnyway, email me as soon as you book the flight over here.\n\nGrandpa",
+      "inline_cloze_text": "Greg,\n\nIt goes without saying that I’d love to 7. [[BLANK:7]] Now with my old bones, I’m not so sure that 8. [[BLANK:8]] but even if it’s not, I think we should do it anyway. After all, we have to put the tent to good use! You just email me your travel plans. Also, there’s no need to 9. [[BLANK:9]] I can take care of that, you should keep your savings for tuition.Well, I can’t say I’ve been to Nelson since I sold my business there many years ago. Did you take any photos of 10. [[BLANK:10]] If you did, I’d love to see them. I’m sorry you 11. [[BLANK:11]] I don’t even know if it’s still standing. If it is, it would be a hundred years old.\n\nAnyway, email me as soon as you book the flight over here.\n\nGrandpa",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nGreg,\n\nIt goes without saying that I’d love to 7. _____ Now with my old bones, I’m not so sure that 8. _____ but even if it’s not, I think we should do it anyway. After all, we have to put the tent to good use! You just email me your travel plans. Also, there’s no need to 9. _____ I can take care of that, you should keep your savings for tuition.Well, I can’t say I’ve been to Nelson since I sold my business there many years ago. Did you take any photos of 10. _____ If you did, I’d love to see them. I’m sorry you 11. _____ I don’t even know if it’s still standing. If it is, it would be a hundred years old.\n\nAnyway, email me as soon as you book the flight over here.\n\nGrandpa"
     },
     {
@@ -1206,7 +1206,7 @@
           "id": "opt-a",
           "name": "Music camp",
           "badge": "Option A",
-          "price": "$150",
+          "price": "",
           "specs": [
             "teaches children basic music symbols and rhythm",
             "offers basic lessons for guitar, flute, and piano based on their preferences",
@@ -1219,7 +1219,7 @@
           "id": "opt-b",
           "name": "Track and field camp",
           "badge": "Option B",
-          "price": "$20",
+          "price": "",
           "specs": [
             "learn about healthy living and safe exercise techniques",
             "helps children stay in shape during the holiday",
@@ -1233,7 +1233,7 @@
         "id": "opt-c",
         "name": "Reading and writing day camp",
         "badge": "Alternative Choice",
-        "price": "$200",
+        "price": "",
         "specs": [
           "learn about creative writing techniques",
           "read each other’s stories and share ideas",

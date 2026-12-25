@@ -1200,7 +1200,7 @@
           "id": "opt-a",
           "name": "Mountain Explorer Red Tent",
           "badge": "Option A",
-          "price": "$250",
+          "price": "",
           "specs": [
             "$250",
             "strong fabric to protect you from the weather",
@@ -1213,7 +1213,7 @@
           "id": "opt-b",
           "name": "Sunrise Blue Tent",
           "badge": "Option B",
-          "price": "$350",
+          "price": "",
           "specs": [
             "$350",
             "mesh roof lets you see the stars from your sleeping bag",
@@ -1227,7 +1227,7 @@
         "id": "opt-c",
         "name": "Classic 1950s Tent",
         "badge": "Your Family’s Choice",
-        "price": "$400",
+        "price": "",
         "specs": [
           "$400",
           "made from heavy, smelly canvas",

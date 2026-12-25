@@ -1446,7 +1446,7 @@
           "id": "opt-a",
           "name": "Black BX-40",
           "badge": "Option A",
-          "price": "$79.99",
+          "price": "",
           "specs": [
             "$79.99",
             "easy to see large numbers",
@@ -1458,7 +1458,7 @@
           "id": "opt-b",
           "name": "Classic DP-20",
           "badge": "Option B",
-          "price": "$99.99",
+          "price": "",
           "specs": [
             "$99.99",
             "display is easy to read",
@@ -1471,7 +1471,7 @@
         "id": "opt-c",
         "name": "Grey AT-100",
         "badge": "Your Friend’s Choice",
-        "price": "$40.00",
+        "price": "",
         "specs": [
           "$40.00",
           "portable, heavy, and sturdy",

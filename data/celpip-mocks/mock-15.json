@@ -1447,7 +1447,7 @@
           "id": "opt-a",
           "name": "Advertise in a magazine",
           "badge": "Option A",
-          "price": "$500 per page",
+          "price": "",
           "specs": [
             "full-page colour advertisement",
             "will be seen by over 10,000 frequent readers",
@@ -1459,7 +1459,7 @@
           "id": "opt-b",
           "name": "Produce a promotional video",
           "badge": "Option B",
-          "price": "$1,000",
+          "price": "",
           "specs": [
             "30-second video",
             "high public exposure to a wide audience",
@@ -1472,7 +1472,7 @@
         "id": "opt-c",
         "name": "Bus Advertisement",
         "badge": "Your Co-Worker’s Choice",
-        "price": "$300",
+        "price": "",
         "specs": [
           "viewed by drivers and pedestrians",
           "easy to see in good weather",

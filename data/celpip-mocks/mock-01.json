@@ -610,7 +610,7 @@
       "duration_seconds": 660,
       "passage_text": "Hi Mea,\n\nI’m sorry for taking so long to reply to your email. As you know, I’ve been very busy this summer with Marco’s university graduation and my family’s visit from Chile. The graduation ceremony was great! Too bad you guys couldn’t make it, but we understand it’s a bit of a drive from Calgary. You were truly missed. My Mum remembers you well from when we were kids. After the celebrations, we took the family sightseeing here in Vancouver. They loved it! They left yesterday for Victoria, and will catch a plane back home from there in three days.\n\nJust when we thought things would slow down, Marco broke the news that he had accepted a job offer in Tokyo. He leaves at the end of the month! He was invited to work at a top engineering firm that specializes in rebuilding cities after large disasters. Needless to say Marco is very excited about it. The firm has been really active in the reconstruction efforts following the 2011 earthquake in Japan, and it’s a great first step into his career, not to mention the opportunity to experience a new culture, and learn a new language. He’s a little apprehensive about communicating in Japanese but the firm has a translator and a tutor to help him.\n\nMarco is over the moon, but Jack and I are having a tougher time with it. We think he’s so young to be so far away, but we know it’s for the best. Just the other day Jack and I were talking about that trip all of us took to Disneyland when the kids were little, do you remember that? It’s been 20 years! Time flies, doesn’t it? Well, get prepared, Cindy is next!\n\nIn any event, we are planning a farewell party for friends next weekend, and Marco cannot imagine not having you, Jason and Cindy there. The party will be at his apartment. He really does not want to leave without saying goodbye to you all. We hope you can make it, after all we haven’t seen you since last Christmas. Let me know so I can get the rooms ready.\n\nWe’ll be in touch,\n\nLove,\n\nMaria",
       "secondary_passage": "Here is a response to the message. Complete the response by filling in the blanks. Hi Maria, This is such wonderful news! Count us in, we would hate to miss [7 _____] We’ll leave [8 _____] at 6 am Saturday morning. We’ll be there by early afternoon. That way if you need any help setting up the [9 _____]",
-      "inline_cloze_text": "Here is a response to the message. Complete the response by filling in the blanks.\n\nHi Maria,\n\nThis is such wonderful news! Count us in, we would hate to miss [[BLANK:7]] We’ll leave [[BLANK:8]] at 6 am Saturday morning. We’ll be there by early afternoon. That way if you need any help setting up the [[BLANK:9]] we’ll be right there to lend a hand.\n\nPlease tell Marco we are so proud of him, even though [[BLANK:10]] Could you also send us a few photos from his [[BLANK:11]]\n\nSee you very soon,\nMea",
+      "inline_cloze_text": "Hi Maria,\n\nThis is such wonderful news! Count us in, we would hate to miss [[BLANK:7]] We’ll leave [[BLANK:8]] at 6 am Saturday morning. We’ll be there by early afternoon. That way if you need any help setting up the [[BLANK:9]] we’ll be right there to lend a hand.\n\nPlease tell Marco we are so proud of him, even though [[BLANK:10]] Could you also send us a few photos from his [[BLANK:11]]\n\nSee you very soon,\nMea",
       "items": [
         {
           "id": "r1-q1",
@@ -1108,7 +1108,7 @@
           "correct_index": 1
         }
       ],
-      "inline_cloze_text": "Here is a comment from a visitor to the website. Complete the comment by choosing the best option for each blank.\n\nI think Mr. Gordon’s idea is truly inspiring! Many people assume his main goal is to [[BLANK:6]] However, as Dr. Ratney’s research shows, this approach [[BLANK:7]] and the positive effects on students’ focus [[BLANK:8]] Rather than trying to [[BLANK:9]] schools should encourage active classrooms—especially for students who [[BLANK:10]]",
+      "inline_cloze_text": "I think Mr. Gordon’s idea is truly inspiring! Many people assume his main goal is to [[BLANK:6]] However, as Dr. Ratney’s research shows, this approach [[BLANK:7]] and the positive effects on students’ focus [[BLANK:8]] Rather than trying to [[BLANK:9]] schools should encourage active classrooms—especially for students who [[BLANK:10]]",
       "secondary_passage": "Interesting article! I’ve been a high school teacher for fifteen years and I am quite dubious of Mr. Gordon’s attempt to 6. _____ Although Dr. Ratney claims that this project 7. _____ I often find the opposite is true. Indeed, it is the students that play soccer or basketball at lunchtime that 8. _____ in the afternoon.It would be a mistake to 9. _____ prior to the end of a busy school day. There is also the question of time management. It simply is not possible to get through the curriculum while the students 10. _____"
     }
   ],
@@ -1199,7 +1199,7 @@
           "id": "opt-a",
           "name": "New Downtown Townhouse",
           "badge": "Option A",
-          "price": "$250,000",
+          "price": "",
           "specs": [
             "$250,000",
             "3 bedrooms and 1 bathroom",
@@ -1212,7 +1212,7 @@
           "id": "opt-b",
           "name": "Detached Home in Quiet Neighbourhood",
           "badge": "Option B",
-          "price": "$300,000",
+          "price": "",
           "specs": [
             "$300,000",
             "3 bedrooms and 3 bathrooms",
@@ -1226,7 +1226,7 @@
         "id": "opt-c",
         "name": "Charming Detached Homeinthe Country",
         "badge": "Your Family’s Choice",
-        "price": "$210,000",
+        "price": "",
         "specs": [
           "$210,000",
           "2 bedrooms and 1 bathroom",

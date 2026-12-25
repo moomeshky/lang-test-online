@@ -1204,7 +1204,7 @@
           "id": "opt-a",
           "name": "Train Ride",
           "badge": "Option A",
-          "price": "$5 per child",
+          "price": "",
           "specs": [
             "Ride a 100-year-old train",
             "Learn about the history and future of railway transportation",
@@ -1216,7 +1216,7 @@
           "id": "opt-b",
           "name": "Aquarium Explorer",
           "badge": "Option B",
-          "price": "$10 per child",
+          "price": "",
           "specs": [
             "Just opened in your city last month",
             "Learn about sea creatures and marine ecosystems",

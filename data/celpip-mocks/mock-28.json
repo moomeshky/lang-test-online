@@ -746,7 +746,7 @@
           "correct_index": 2
         }
       ],
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. [[BLANK:7]] . Anyways, I am glad you contacted me about the training 8. [[BLANK:8]] . I think it will be very useful for you. To answer your first question, the training does cover 9. [[BLANK:9]] . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. [[BLANK:10]] format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. [[BLANK:11]] , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex",
+      "inline_cloze_text": "Hi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. [[BLANK:7]] . Anyways, I am glad you contacted me about the training 8. [[BLANK:8]] . I think it will be very useful for you. To answer your first question, the training does cover 9. [[BLANK:9]] . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. [[BLANK:10]] format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. [[BLANK:11]] , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Halma, Good to hear from you. My daughter graduated yesterday, so I spent the evening at her ceremony. I’m sorry to hear 7. _____ . Anyways, I am glad you contacted me about the training 8. _____ . I think it will be very useful for you. To answer your first question, the training does cover 9. _____ . The teacher is very knowledgeable and would be a great resource for you in this area. Unfortunately, the 10. _____ format you asked about is not currently available. It may be offered in the future. Finally, regarding your request about attending the training without 11. _____ , you’d have to talk to Samantha Robbins, our program director. Her number is 555-261-3379. See you next week! Alex"
     },
     {
@@ -754,7 +754,7 @@
       "section": "celpip_r_part2",
       "title": "Reading Part 2 — Mock 28",
       "duration_seconds": 540,
-      "inline_cloze_text": "Read the following email message about the diagram on the left. Complete the email by filling in the blanks. Select the best choice for each blank from the drop-down menu (▼ ).\nTo: slapshotyouthhockeycamp@jaw.ca From: David.Steeles@email.nw Good afternoon, My twins are signed up for 3 weeks of hockey camp and just completed their first week. The new [[BLANK:1]] was a big incentive for us to choose your camp again. We were relieved that their age group is now [[BLANK:2]] , as last year scheduling was difficult. The expense was difficult, however, the savings for registering [[BLANK:3]] more than made up for this. But, we do have a problem now. I wanted my girls to sign up for [[BLANK:4]] , for the whole time, since it is run by a former professional. However, they’ve now decided they’d like to try a different skill. Also, your brochure had mentioned that all staff [[BLANK:5]] . Unfortunately, this was not the case with their coach. Given these two factors, I am hoping my daughters can switch their skill choice for the second and third weeks. Thanks in advance. Sincerely, David Steeles",
+      "inline_cloze_text": "To: slapshotyouthhockeycamp@jaw.ca From: David.Steeles@email.nw Good afternoon, My twins are signed up for 3 weeks of hockey camp and just completed their first week. The new [[BLANK:1]] was a big incentive for us to choose your camp again. We were relieved that their age group is now [[BLANK:2]] , as last year scheduling was difficult. The expense was difficult, however, the savings for registering [[BLANK:3]] more than made up for this. But, we do have a problem now. I wanted my girls to sign up for [[BLANK:4]] , for the whole time, since it is run by a former professional. However, they’ve now decided they’d like to try a different skill. Also, your brochure had mentioned that all staff [[BLANK:5]] . Unfortunately, this was not the case with their coach. Given these two factors, I am hoping my daughters can switch their skill choice for the second and third weeks. Thanks in advance. Sincerely, David Steeles",
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_14_b.jpg?v=1798214983",
       "items": [
         {
@@ -1449,7 +1449,7 @@
           "id": "opt-a",
           "name": "Jim’s Guitar School",
           "badge": "Option A",
-          "price": "$40 an hour",
+          "price": "",
           "specs": [
             "$40 an hour",
             "New instructor each lesson",
@@ -1462,7 +1462,7 @@
           "id": "opt-b",
           "name": "Beautiful Music",
           "badge": "Option B",
-          "price": "$25 an hour",
+          "price": "",
           "specs": [
             "$25 an hour",
             "Lessons available every day of the week",
@@ -1475,7 +1475,7 @@
         "id": "opt-c",
         "name": "North End Guitar Workshop",
         "badge": "Alternative Choice",
-        "price": "$20 an hour",
+        "price": "",
         "specs": [
           "$20 an hour",
           "Instructors are self-taught",

@@ -746,7 +746,7 @@
           "correct_index": 0
         }
       ],
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Tracy,\n\nIt sounds like you had a really 7. [[BLANK:7]] experience at Le French. I understand why Benny would love to visit France again; both the French and Italian food here 8. [[BLANK:8]] Le French and probably anything you would find in Winnipeg. Even so, remember that Le French is a new restaurant, so maybe you should go there one more time before Benny 9. [[BLANK:9]] . I know that the 10. [[BLANK:10]] was really bad, but it may be that this was not the regular waiter. Having said that, I think we should 11. [[BLANK:11]] , when we meet next month.\n\nTake care,\n\nJoan",
+      "inline_cloze_text": "Hi Tracy,\n\nIt sounds like you had a really 7. [[BLANK:7]] experience at Le French. I understand why Benny would love to visit France again; both the French and Italian food here 8. [[BLANK:8]] Le French and probably anything you would find in Winnipeg. Even so, remember that Le French is a new restaurant, so maybe you should go there one more time before Benny 9. [[BLANK:9]] . I know that the 10. [[BLANK:10]] was really bad, but it may be that this was not the regular waiter. Having said that, I think we should 11. [[BLANK:11]] , when we meet next month.\n\nTake care,\n\nJoan",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Tracy,\n\nIt sounds like you had a really 7. _____ experience at Le French. I understand why Benny would love to visit France again; both the French and Italian food here 8. _____ Le French and probably anything you would find in Winnipeg. Even so, remember that Le French is a new restaurant, so maybe you should go there one more time before Benny 9. _____ . I know that the 10. _____ was really bad, but it may be that this was not the regular waiter. Having said that, I think we should 11. _____ , when we meet next month.\n\nTake care,\n\nJoan"
     },
     {
@@ -1449,7 +1449,7 @@
           "id": "opt-a",
           "name": "Speed Train",
           "badge": "Option A",
-          "price": "$70",
+          "price": "",
           "specs": [
             "round trip ticket: $70",
             "1-hour trip each way",
@@ -1462,7 +1462,7 @@
           "id": "opt-b",
           "name": "Fast Bus",
           "badge": "Option B",
-          "price": "$40",
+          "price": "",
           "specs": [
             "round trip ticket: $40",
             "2-hour trip each way",
@@ -1476,7 +1476,7 @@
         "id": "opt-c",
         "name": "Retro Rental Car",
         "badge": "Your Family’s Choice",
-        "price": "$100 per day",
+        "price": "",
         "specs": [
           "$100 per day plus the cost of gas",
           "3-hour trip one-way",

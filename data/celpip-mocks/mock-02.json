@@ -1448,7 +1448,7 @@
           "id": "opt-a",
           "name": "Industrial District",
           "badge": "Option A",
-          "price": "$10,000 per month",
+          "price": "",
           "specs": [
             "built in 1910",
             "10,000 square feet",
@@ -1461,7 +1461,7 @@
           "id": "opt-b",
           "name": "Downtown Business Centre",
           "badge": "Option B",
-          "price": "$15,000 per month",
+          "price": "",
           "specs": [
             "built in 2012",
             "12,000 square feet",
@@ -1475,7 +1475,7 @@
         "id": "opt-c",
         "name": "Outside the City",
         "badge": "Your boss choice",
-        "price": "$8,000 per month",
+        "price": "",
         "specs": [
           "built in 1930",
           "6,000 square feet",

@@ -32,6 +32,12 @@ const PLACEHOLDER_RE =
 const S5_LEAK_RE =
   /(?:is the better choice|your\s+[a-z'’\s]+(?:choice|suggestion)|eddie[’']s\s+choice|comparing and persuading|alternative option|choose one|option\s+[ab12]\s*:|you think|convince)/i;
 
+const CLOZE_DUP_INTRO_RE =
+  /^\s*(?:Here is a response to the message\.?|Complete the response by filling in the blanks\.?|Here is a comment from a visitor to the website\.?|Complete the comment by choosing the best option for each blank\.?|Read the following email message about the diagram on the left\.?|Complete the email by filling in the blanks\.?|Select the best choice for each blank(?:\s+from the drop-down menu)?[^.\n]*\.?)/i;
+
+const normBullet = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const normDigits = (s) => String(s || "").replace(/[^0-9]/g, "");
+
 const bn = (u) =>
   u ? String(u).split("?")[0].replace(/\/+$/, "").split("/").pop().toLowerCase() : "";
 
@@ -106,6 +112,9 @@ for (let mnum = 1; mnum <= 28; mnum++) {
     if ([1, 2, 4].includes(pn) && clozeNums.size < 5) {
       errors.push(`[R] ${tag} R${pn}: expected >=5 [[BLANK:N]] tokens in inline_cloze_text, got ${clozeNums.size}`);
     }
+    if ([1, 2, 4].includes(pn) && CLOZE_DUP_INTRO_RE.test(cloze)) {
+      errors.push(`[R-CLOZE-INTRO] ${tag} R${pn}: inline_cloze_text starts with duplicated instruction sentence (${JSON.stringify(cloze.slice(0, 80))})`);
+    }
     for (const it of items) {
       if (it.correct_index === null || it.correct_index === undefined) {
         errors.push(`[R] ${tag} R${pn} Q${it.number}: correct_index is null`);
@@ -168,10 +177,26 @@ for (let mnum = 1; mnum <= 28; mnum++) {
       if (specs.length < 1 || specs.length > 4) {
         errors.push(`[S5] ${tag} ${cname}: specs.length=${specs.length} (expected 1..4)`);
       }
+      const seenBullets = new Set();
       for (const [si, sp] of specs.entries()) {
         const s = String(sp || "").trim();
         if (s.length > 110 || S5_LEAK_RE.test(s)) {
           errors.push(`[S5] ${tag} ${cname}.specs[${si}]: leak/overflow ${JSON.stringify(s.slice(0, 70))}`);
+        }
+        const bk = normBullet(s);
+        if (bk && seenBullets.has(bk)) {
+          errors.push(`[S5-DUP] ${tag} ${cname}.specs[${si}]: duplicate normalized bullet ${JSON.stringify(s)}`);
+        }
+        if (bk) seenBullets.add(bk);
+      }
+      const priceStr = String(c.price || "").trim();
+      if (priceStr) {
+        const pDig = normDigits(priceStr);
+        const priceInSpecs = specs.some((sp) =>
+          pDig ? normDigits(sp).includes(pDig) : normBullet(sp).includes(normBullet(priceStr))
+        );
+        if (priceInSpecs) {
+          errors.push(`[S5-DUP-PRICE] ${tag} ${cname}: price ${JSON.stringify(priceStr)} is repeated inside specs[]`);
         }
       }
       if (!img) {
@@ -282,15 +307,35 @@ async function auditSupabaseReadOnly() {
   try {
     const headers = { apikey: key, Authorization: `Bearer ${key}` };
     const liveFilter = "or=(status.is.null,status.eq.published)";
-    const [r3Res, s5Res, w2Res] = await Promise.all([
+    const [r1Res, r2Res, r3Res, r4Res, s5Res, w2Res] = await Promise.all([
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r1&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r3&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r4&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s5&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_w2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
     ]);
 
+    const r1Rows = r1Res.ok ? await r1Res.json() : [];
+    const r2Rows = r2Res.ok ? await r2Res.json() : [];
     const r3Rows = r3Res.ok ? await r3Res.json() : [];
+    const r4Rows = r4Res.ok ? await r4Res.json() : [];
     const s5Rows = s5Res.ok ? await s5Res.json() : [];
     const w2Rows = w2Res.ok ? await w2Res.json() : [];
+
+    const sbCloze = [];
+    for (const [label, rows] of [
+      ["celpip_r1", r1Rows],
+      ["celpip_r2", r2Rows],
+      ["celpip_r4", r4Rows],
+    ]) {
+      for (const r of rows) {
+        const cloze = String(r.content?.inline_cloze_text || "");
+        if (CLOZE_DUP_INTRO_RE.test(cloze)) {
+          sbCloze.push(`${label}/${r.id}`);
+        }
+      }
+    }
 
     const sbR3 = [];
     for (const r of r3Rows) {
@@ -315,6 +360,19 @@ async function auditSupabaseReadOnly() {
           bad.push(`c${idx}.name=${JSON.stringify(nm.slice(0, 45))}`);
         }
         if (sp.length < 1 || sp.length > 4) bad.push(`c${idx}.specs=${sp.length}`);
+        const seenB = new Set();
+        for (const bullet of sp) {
+          const bk = normBullet(bullet);
+          if (bk && seenB.has(bk)) bad.push(`c${idx}.dup_bullet`);
+          if (bk) seenB.add(bk);
+        }
+        const pStr = String(cd.price || "").trim();
+        if (pStr) {
+          const pDig = normDigits(pStr);
+          if (sp.some((x) => (pDig ? normDigits(x).includes(pDig) : normBullet(x).includes(normBullet(pStr))))) {
+            bad.push(`c${idx}.dup_price=${JSON.stringify(pStr)}`);
+          }
+        }
       });
       if (bad.length) sbS5.push(`${r.id} (${r.title}): ${bad.join(" | ")}`);
     }
@@ -326,17 +384,19 @@ async function auditSupabaseReadOnly() {
     }
 
     console.log(`\n📊 Supabase Read-Only Audit Summary (DRY-RUN / NO WRITES):`);
-    console.log(`   - celpip_r3 rows with Statement placeholders: ${sbR3.length}/${r3Rows.length}`);
-    console.log(`   - celpip_s5 rows with leak/specs>4 issues:    ${sbS5.length}/${s5Rows.length}`);
-    console.log(`   - celpip_w2 rows missing survey_options:      ${sbW2.length}/${w2Rows.length}`);
+    console.log(`   - celpip_r1/r2/r4 rows with duplicated cloze intro: ${sbCloze.length}/${r1Rows.length + r2Rows.length + r4Rows.length}`);
+    console.log(`   - celpip_r3 rows with Statement placeholders:       ${sbR3.length}/${r3Rows.length}`);
+    console.log(`   - celpip_s5 rows with leak/dup-bullet/dup-price:    ${sbS5.length}/${s5Rows.length}`);
+    console.log(`   - celpip_w2 rows missing survey_options:            ${sbW2.length}/${w2Rows.length}`);
 
     if (STRICT_SUPABASE) {
+      sbCloze.forEach((x) => errors.push(`[SUPABASE-CLOZE-INTRO] ${x}`));
       sbR3.forEach((x) => errors.push(`[SUPABASE-R3] ${x}`));
       sbS5.forEach((x) => errors.push(`[SUPABASE-S5] ${x}`));
       sbW2.forEach((x) => errors.push(`[SUPABASE-W2] ${x}`));
-    } else if (sbR3.length || sbS5.length || sbW2.length) {
+    } else if (sbCloze.length || sbR3.length || sbS5.length || sbW2.length) {
       warnings.push(
-        `Supabase pending sync (read-only): R3=${sbR3.length}, S5=${sbS5.length}, W2=${sbW2.length} (pass --strict-supabase to fail on DB drift)`
+        `Supabase pending sync (read-only): ClozeIntro=${sbCloze.length}, R3=${sbR3.length}, S5=${sbS5.length}, W2=${sbW2.length} (pass --strict-supabase to fail on DB drift)`
       );
     }
   } catch (err) {

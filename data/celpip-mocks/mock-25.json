@@ -1200,7 +1200,7 @@
           "id": "opt-a",
           "name": "Birthday Clowns",
           "badge": "Option A",
-          "price": "$100",
+          "price": "",
           "specs": [
             "costs $100 for 2 hours",
             "children can watch comedy shows",
@@ -1212,7 +1212,7 @@
           "id": "opt-b",
           "name": "Pottery Making",
           "badge": "Option B",
-          "price": "$120",
+          "price": "",
           "specs": [
             "costs $120 per eight children",
             "paint and decorate the pottery",
@@ -1225,7 +1225,7 @@
         "id": "opt-c",
         "name": "Eating Competition",
         "badge": "Alternative Choice",
-        "price": "$300",
+        "price": "",
         "specs": [
           "costs $300 for a variety of food",
           "children can take leftovers home",

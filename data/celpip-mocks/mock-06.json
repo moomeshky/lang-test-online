@@ -746,7 +746,7 @@
           "correct_index": 1
         }
       ],
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Mr. Brandt,\n\nOn behalf of Gerry Meyer, I would like to thank you for 7. [[BLANK:7]] You argued that the “single passenger” restriction 8. [[BLANK:8]] We understand your concerns. In fact, we initially shared your concerns about this issue. However, research has shown us that our proposed rule will work. We found that the highest risk of accidents occurs when young drivers are driving 9. [[BLANK:9]] In addition,research shows that parents often discourage their teenagers from driving with their friends, so the proposed rule actually 10. [[BLANK:10]] majority opinion.Clearly, we both 11. [[BLANK:11]] Respectfully yours,\n\nMariel Singh",
+      "inline_cloze_text": "Dear Mr. Brandt,\n\nOn behalf of Gerry Meyer, I would like to thank you for 7. [[BLANK:7]] You argued that the “single passenger” restriction 8. [[BLANK:8]] We understand your concerns. In fact, we initially shared your concerns about this issue. However, research has shown us that our proposed rule will work. We found that the highest risk of accidents occurs when young drivers are driving 9. [[BLANK:9]] In addition,research shows that parents often discourage their teenagers from driving with their friends, so the proposed rule actually 10. [[BLANK:10]] majority opinion.Clearly, we both 11. [[BLANK:11]] Respectfully yours,\n\nMariel Singh",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Mr. Brandt,\n\nOn behalf of Gerry Meyer, I would like to thank you for 7. _____ You argued that the “single passenger” restriction 8. _____ We understand your concerns. In fact, we initially shared your concerns about this issue. However, research has shown us that our proposed rule will work. We found that the highest risk of accidents occurs when young drivers are driving 9. _____ In addition,research shows that parents often discourage their teenagers from driving with their friends, so the proposed rule actually 10. _____ majority opinion.Clearly, we both 11. _____ Respectfully yours,\n\nMariel Singh"
     },
     {
@@ -1204,7 +1204,7 @@
           "id": "opt-a",
           "name": "High Back Executive Chair",
           "badge": "Option A",
-          "price": "$150",
+          "price": "",
           "specs": [
             "$150",
             "leather seat",
@@ -1217,7 +1217,7 @@
           "id": "opt-b",
           "name": "Ergonomic Comfort Office Chair",
           "badge": "Option B",
-          "price": "$110",
+          "price": "",
           "specs": [
             "$110",
             "vinyl and plastic",
@@ -1231,7 +1231,7 @@
         "id": "opt-c",
         "name": "Economy Task Chair",
         "badge": "Your Boss’s Choice",
-        "price": "$40",
+        "price": "",
         "specs": [
           "$40",
           "fabric seat",

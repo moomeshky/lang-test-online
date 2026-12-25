@@ -1196,7 +1196,7 @@
           "id": "opt-a",
           "name": "Bright Double Office",
           "badge": "Option A",
-          "price": "$1200 per month",
+          "price": "",
           "specs": [
             "$1200 per month",
             "two computer work stations",
@@ -1209,7 +1209,7 @@
           "id": "opt-b",
           "name": "Modern Single Office",
           "badge": "Option B",
-          "price": "$1300 per month",
+          "price": "",
           "specs": [
             "$1300 per month",
             "one work station",
@@ -1223,7 +1223,7 @@
         "id": "opt-c",
         "name": "Original Single Office",
         "badge": "Alternative Choice",
-        "price": "$1400 per month",
+        "price": "",
         "specs": [
           "$1400 per month",
           "plenty of room for furniture",

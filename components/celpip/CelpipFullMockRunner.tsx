@@ -324,7 +324,7 @@ export default function CelpipFullMockRunner({
   const [stepTimerLeft, setStepTimerLeft] = useState<number>(0);
   const [timerSyncedStepIdx, setTimerSyncedStepIdx] = useState<number>(-1);
   const [isTimerPaused, setIsTimerPaused] = useState<boolean>(false);
-  const [showPracticeNavigator, setShowPracticeNavigator] = useState<boolean>(false);
+  const [showPracticeNavigator, setShowPracticeNavigator] = useState<boolean>(true);
   const [savedReportSlug, setSavedReportSlug] = useState<string | null>(null);
   const [showUnansweredModal, setShowUnansweredModal] = useState<boolean>(false);
 
@@ -1234,6 +1234,8 @@ export default function CelpipFullMockRunner({
                   ? `W${s.task.task_number}`
                   : s.kind === "mic_check"
                   ? "Mic"
+                  : s.kind === "speaking_s5_instructions"
+                  ? "S5-Inst"
                   : s.kind === "speaking"
                   ? `S${s.task.task_number}`
                   : "Report";
@@ -2466,8 +2468,21 @@ export default function CelpipFullMockRunner({
                   <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
                     {task.compare_options!.map((opt, oi) => {
                       const rawSpecs = Array.isArray(opt.specs) ? opt.specs.filter(Boolean) : [];
-                      const hasPriceInSpecs = opt.price ? rawSpecs.some((x) => x.includes(opt.price!.replace(/[^0-9]/g, ""))) : true;
-                      const displaySpecs = !hasPriceInSpecs && opt.price ? [opt.price, ...rawSpecs] : rawSpecs;
+                      const priceDigits = (opt.price || "").replace(/[^0-9]/g, "");
+                      const hasPriceInSpecs = opt.price
+                        ? rawSpecs.some((x) => {
+                            const xDigits = x.replace(/[^0-9]/g, "");
+                            return priceDigits ? xDigits.includes(priceDigits) : x.toLowerCase().includes(opt.price!.toLowerCase());
+                          })
+                        : true;
+                      const combinedSpecs = !hasPriceInSpecs && opt.price ? [opt.price, ...rawSpecs] : rawSpecs;
+                      const seenSpecKeys = new Set<string>();
+                      const displaySpecs = combinedSpecs.filter((sp) => {
+                        const key = sp.toLowerCase().replace(/[^a-z0-9]/g, "");
+                        if (!key || seenSpecKeys.has(key)) return false;
+                        seenSpecKeys.add(key);
+                        return true;
+                      });
                       return (
                       <label
                         key={oi}
@@ -2538,14 +2553,36 @@ export default function CelpipFullMockRunner({
                           />
                         </div>
 
-                        {Array.isArray(task.compare_counter_option.specs) &&
-                          task.compare_counter_option.specs.length > 0 && (
+                        {(() => {
+                          const rawSpecs = Array.isArray(task.compare_counter_option.specs)
+                            ? task.compare_counter_option.specs.filter(Boolean)
+                            : [];
+                          const pDigits = (task.compare_counter_option.price || "").replace(/[^0-9]/g, "");
+                          const hasPrice = task.compare_counter_option.price
+                            ? rawSpecs.some((x) =>
+                                pDigits
+                                  ? x.replace(/[^0-9]/g, "").includes(pDigits)
+                                  : x.toLowerCase().includes(task.compare_counter_option!.price!.toLowerCase())
+                              )
+                            : true;
+                          const combined = !hasPrice && task.compare_counter_option.price
+                            ? [task.compare_counter_option.price, ...rawSpecs]
+                            : rawSpecs;
+                          const seen = new Set<string>();
+                          const deduped = combined.filter((sp) => {
+                            const k = sp.toLowerCase().replace(/[^a-z0-9]/g, "");
+                            if (!k || seen.has(k)) return false;
+                            seen.add(k);
+                            return true;
+                          });
+                          return deduped.length > 0 ? (
                             <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#222222] font-en">
-                              {task.compare_counter_option.specs.map((sp, si) => (
+                              {deduped.map((sp, si) => (
                                 <li key={si}>{sp}</li>
                               ))}
                             </ul>
-                          )}
+                          ) : null;
+                        })()}
                       </div>
                     )}
                     {chosenCard && (
@@ -2567,13 +2604,36 @@ export default function CelpipFullMockRunner({
                           />
                         </div>
 
-                        {Array.isArray(chosenCard.specs) && chosenCard.specs.length > 0 && (
-                          <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#222222] font-en">
-                            {chosenCard.specs.map((sp, si) => (
-                              <li key={si}>{sp}</li>
-                            ))}
-                          </ul>
-                        )}
+                        {(() => {
+                          const rawSpecs = Array.isArray(chosenCard.specs)
+                            ? chosenCard.specs.filter(Boolean)
+                            : [];
+                          const pDigits = (chosenCard.price || "").replace(/[^0-9]/g, "");
+                          const hasPrice = chosenCard.price
+                            ? rawSpecs.some((x) =>
+                                pDigits
+                                  ? x.replace(/[^0-9]/g, "").includes(pDigits)
+                                  : x.toLowerCase().includes(chosenCard.price!.toLowerCase())
+                              )
+                            : true;
+                          const combined = !hasPrice && chosenCard.price
+                            ? [chosenCard.price, ...rawSpecs]
+                            : rawSpecs;
+                          const seen = new Set<string>();
+                          const deduped = combined.filter((sp) => {
+                            const k = sp.toLowerCase().replace(/[^a-z0-9]/g, "");
+                            if (!k || seen.has(k)) return false;
+                            seen.add(k);
+                            return true;
+                          });
+                          return deduped.length > 0 ? (
+                            <ul className="list-disc pl-6 space-y-1.5 text-[15px] leading-relaxed text-[#222222] font-en">
+                              {deduped.map((sp, si) => (
+                                <li key={si}>{sp}</li>
+                              ))}
+                            </ul>
+                          ) : null;
+                        })()}
                       </div>
                     )}
                   </div>

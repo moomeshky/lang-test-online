@@ -611,7 +611,7 @@
       "duration_seconds": 660,
       "passage_text": "Dear Mr. Casio,\n\nI am writing in response to the letter I received this morning. First of all, I would like to tell you that I’ve enjoyed living in Minto Heights this past year and would like to stay another year. However, your letter says the new rent will be $1,500 a month. This is a big increase from the $1,100 I have been paying. Could we come to an agreement that both of us can accept?\n\nMy online research tells me that the rent increase is legal, but the price is unusual. A similar apartment (two bedrooms, 1,300 square feet, 5 years old, one underground parking spot) typically rents for $1,000 per month. This is less than what I’m paying now. In fact, most similar apartments include air conditioning, but mine doesn’t. I read in the newspaper that 4.1% of city apartments are empty this year and 4.4% will be vacant next year. This isn’t surprising, as there are currently 200 new condominium buildings under construction in the city. Good tenants are valuable and hard to find. That’s why I think you should charge the same rent next year. If you raise the rent, you might find someone willing to pay $400 more. However, it is equally possible that you will have an empty apartment earning zero income. I feel that I am the type of tenant you would like to keep. I have always paid my rent on time. I haven’t damaged the apartment. I don’t smoke or play loud music, and I follow the \"no pets\" rule. I have always shovelled the snow off my balcony, as required in the lease. In addition, I have shovelled the front walkway, even though I’m not required to. This has helped to keep your other tenants safe.\n\nIf you agree to renew my lease at the current monthly rate, I will pay the first 3 months’ rent in cash right away and the remainder in postdated cheques. Could you kindly let me know before May 1st if this is acceptable?\n\nSincerely,\n\nDeborah Perrault",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Ms. Perrault,Subject: 7. _____ Thank you for your letter. It certainly isn’t every day that an experienced 8. _____ like me receives 9. _____ such as you have written. I am impressed by your level of detail.I agree with your suggestion in part; however, I will request that you provide 10. _____ now and the balance in postdated cheques. This higher amount will help me feel more secure in the arrangement. If this is OK with you, then I will 11. _____ everything else you mention in your letter and provide you with a new lease.Please let me know as soon as possible. I look forward to your prompt reply.\n\nSincerely,\n\nAntonio P. Casio",
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nDear Ms. Perrault,Subject: 7. [[BLANK:7]] Thank you for your letter. It certainly isn’t every day that an experienced 8. [[BLANK:8]] like me receives 9. [[BLANK:9]] such as you have written. I am impressed by your level of detail.I agree with your suggestion in part; however, I will request that you provide 10. [[BLANK:10]] now and the balance in postdated cheques. This higher amount will help me feel more secure in the arrangement. If this is OK with you, then I will 11. [[BLANK:11]] everything else you mention in your letter and provide you with a new lease.Please let me know as soon as possible. I look forward to your prompt reply.\n\nSincerely,\n\nAntonio P. Casio",
+      "inline_cloze_text": "Dear Ms. Perrault,Subject: 7. [[BLANK:7]] Thank you for your letter. It certainly isn’t every day that an experienced 8. [[BLANK:8]] like me receives 9. [[BLANK:9]] such as you have written. I am impressed by your level of detail.I agree with your suggestion in part; however, I will request that you provide 10. [[BLANK:10]] now and the balance in postdated cheques. This higher amount will help me feel more secure in the arrangement. If this is OK with you, then I will 11. [[BLANK:11]] everything else you mention in your letter and provide you with a new lease.Please let me know as soon as possible. I look forward to your prompt reply.\n\nSincerely,\n\nAntonio P. Casio",
       "items": [
         {
           "id": "r1-q1",
@@ -1203,7 +1203,7 @@
           "id": "opt-a",
           "name": "Modern Coffee Shop",
           "badge": "Option A",
-          "price": "$7 per coffee",
+          "price": "",
           "specs": [
             "$7 per coffee",
             "free internet",
@@ -1216,7 +1216,7 @@
           "id": "opt-b",
           "name": "Cozy Smoothie Shop",
           "badge": "Option B",
-          "price": "$5 per smoothie",
+          "price": "",
           "specs": [
             "$5 per smoothie",
             "outdoor seats available",
@@ -1230,7 +1230,7 @@
         "id": "opt-c",
         "name": "Family Lemonade Stand",
         "badge": "Your Colleague’s Choice",
-        "price": "$3 per lemonade",
+        "price": "",
         "specs": [
           "fast service",
           "$3 per lemonade",

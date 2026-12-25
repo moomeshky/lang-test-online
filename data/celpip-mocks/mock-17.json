@@ -1448,7 +1448,7 @@
           "id": "opt-a",
           "name": "Skating in the Park",
           "badge": "Option A",
-          "price": "$10",
+          "price": "",
           "specs": [
             "socialize and get outdoor exercise at the same time",
             "rent skates ($10) or bring your own",
@@ -1460,7 +1460,7 @@
           "id": "opt-b",
           "name": "Bowling",
           "badge": "Option B",
-          "price": "$5",
+          "price": "",
           "specs": [
             "work with your team to win against other teams, or just play for fun",
             "rent shoes ($5) at the bowling alley",
@@ -1473,7 +1473,7 @@
         "id": "opt-c",
         "name": "Ice swimming",
         "badge": "Your friend’s Choice",
-        "price": "$15",
+        "price": "",
         "specs": [
           "swim in icy water",
           "free towel provided after the swim",

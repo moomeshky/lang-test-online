@@ -1202,7 +1202,7 @@
           "id": "opt-a",
           "name": "Venus Flytrap",
           "badge": "Option A",
-          "price": "$35",
+          "price": "",
           "specs": [
             "costs $35",
             "No scent at all",
@@ -1214,7 +1214,7 @@
           "id": "opt-b",
           "name": "Mixed Bouquet",
           "badge": "Option B",
-          "price": "$35",
+          "price": "",
           "specs": [
             "costs $35",
             "Strong scent",
@@ -1227,7 +1227,7 @@
         "id": "opt-c",
         "name": "Iris Bouquet",
         "badge": "Your Friend’s Choice",
-        "price": "$15",
+        "price": "",
         "specs": [
           "costs $15",
           "Light, subtle scent",

@@ -746,7 +746,7 @@
           "correct_index": 0
         }
       ],
-      "inline_cloze_text": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Mike,\n\nIt’s good to hear you 7. [[BLANK:7]] even though some of your fellow volunteers did. The weather was probably a factor, so be sure to drink lots of water, especially when 8. [[BLANK:8]] Also, you really shouldn’t worry about 9. [[BLANK:9]] as long as you try to learn as much as you can about construction. You are only in your first year of engineering. You can use what you learned when you 10. [[BLANK:10]] in the fall. Finally, it’s great to hear that you are 11. [[BLANK:11]] with your new friends, but be sure to plan it carefully and find out about safety issues before you go.\n\nLove,\n\nMom",
+      "inline_cloze_text": "Hi Mike,\n\nIt’s good to hear you 7. [[BLANK:7]] even though some of your fellow volunteers did. The weather was probably a factor, so be sure to drink lots of water, especially when 8. [[BLANK:8]] Also, you really shouldn’t worry about 9. [[BLANK:9]] as long as you try to learn as much as you can about construction. You are only in your first year of engineering. You can use what you learned when you 10. [[BLANK:10]] in the fall. Finally, it’s great to hear that you are 11. [[BLANK:11]] with your new friends, but be sure to plan it carefully and find out about safety issues before you go.\n\nLove,\n\nMom",
       "secondary_passage": "Select the best choice for each blank from the drop-down menu (🔽).\n\nHi Mike,\n\nIt’s good to hear you 7. _____ even though some of your fellow volunteers did. The weather was probably a factor, so be sure to drink lots of water, especially when 8. _____ Also, you really shouldn’t worry about 9. _____ as long as you try to learn as much as you can about construction. You are only in your first year of engineering. You can use what you learned when you 10. _____ in the fall. Finally, it’s great to hear that you are 11. _____ with your new friends, but be sure to plan it carefully and find out about safety issues before you go.\n\nLove,\n\nMom"
     },
     {
@@ -1204,7 +1204,7 @@
           "id": "opt-a",
           "name": "The Elegant Look",
           "badge": "Option A",
-          "price": "$60 per plant",
+          "price": "",
           "specs": [
             "$60 per plant",
             "grows about 5 cm a year",
@@ -1217,7 +1217,7 @@
           "id": "opt-b",
           "name": "The Natural Look",
           "badge": "Option B",
-          "price": "$50 per plant",
+          "price": "",
           "specs": [
             "$50 per plant",
             "easy to move around",
@@ -1231,7 +1231,7 @@
         "id": "opt-c",
         "name": "The Pot Look",
         "badge": "Your Family’s Choice",
-        "price": "$15 per plant",
+        "price": "",
         "specs": [
           "$15 per plant",
           "small plastic plant pot",

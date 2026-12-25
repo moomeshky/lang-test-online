@@ -862,8 +862,22 @@ function CelpipSpeakingContent() {
                                         {compareOptions.slice(0, 2).map((opt, idx) => {
                                             const isSelected = selectedCompareIdx === idx;
                                             const rawSpecs = Array.isArray(opt.specs) ? opt.specs.filter(Boolean) : [];
-                                            const hasPrice = opt.price ? rawSpecs.some((x) => x.includes(opt.price!.replace(/[^0-9]/g, ""))) : true;
-                                            const displaySpecs = !hasPrice && opt.price ? [opt.price, ...rawSpecs] : rawSpecs;
+                                            const priceDigits = (opt.price || "").replace(/[^0-9]/g, "");
+                                            const hasPrice = opt.price
+                                                ? rawSpecs.some((x) =>
+                                                      priceDigits
+                                                          ? x.replace(/[^0-9]/g, "").includes(priceDigits)
+                                                          : x.toLowerCase().includes(opt.price!.toLowerCase())
+                                                  )
+                                                : true;
+                                            const combinedSpecs = !hasPrice && opt.price ? [opt.price, ...rawSpecs] : rawSpecs;
+                                            const seenSpecKeys = new Set<string>();
+                                            const displaySpecs = combinedSpecs.filter((sp) => {
+                                                const key = sp.toLowerCase().replace(/[^a-z0-9]/g, "");
+                                                if (!key || seenSpecKeys.has(key)) return false;
+                                                seenSpecKeys.add(key);
+                                                return true;
+                                            });
                                             return (
                                                 <div
                                                     key={opt.id || idx}
@@ -972,11 +986,31 @@ function CelpipSpeakingContent() {
                                                 )}
 
                                                 <ul className="space-y-1.5 text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 list-disc pl-6">
-                                                    {(slot.opt?.specs || []).map((spec, spIdx) => (
-                                                        <li key={spIdx} className="leading-relaxed">
-                                                            {spec}
-                                                        </li>
-                                                    ))}
+                                                    {(() => {
+                                                        const rawSpecs = Array.isArray(slot.opt?.specs) ? slot.opt!.specs.filter(Boolean) : [];
+                                                        const pDigits = (slot.opt?.price || "").replace(/[^0-9]/g, "");
+                                                        const hasPrice = slot.opt?.price
+                                                            ? rawSpecs.some((x) =>
+                                                                  pDigits
+                                                                      ? x.replace(/[^0-9]/g, "").includes(pDigits)
+                                                                      : x.toLowerCase().includes(slot.opt!.price!.toLowerCase())
+                                                              )
+                                                            : true;
+                                                        const combined = !hasPrice && slot.opt?.price ? [slot.opt.price, ...rawSpecs] : rawSpecs;
+                                                        const seen = new Set<string>();
+                                                        return combined
+                                                            .filter((sp) => {
+                                                                const k = sp.toLowerCase().replace(/[^a-z0-9]/g, "");
+                                                                if (!k || seen.has(k)) return false;
+                                                                seen.add(k);
+                                                                return true;
+                                                            })
+                                                            .map((spec, spIdx) => (
+                                                                <li key={spIdx} className="leading-relaxed">
+                                                                    {spec}
+                                                                </li>
+                                                            ));
+                                                    })()}
                                                 </ul>
                                             </div>
                                         ));
