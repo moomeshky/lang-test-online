@@ -132,8 +132,53 @@ function parseListeningHtml(html) {
 const errors = [];
 const warnings = [];
 const r2UrlsToCheck = new Set();
+const r2SpeakingSceneUrlsToCheck = new Set();
 const r2ListeningUrlsToCheck = new Set();
 const listeningHtmlCache = {};
+const loadedMocks = [];
+
+const WS_LEAK_RE =
+  /(?:Show Answer|Saved Words|Click here to view|Start Recording|Stop Recording|Preparation Time\s*\d+|Recording \.\.\.|Reset Test|Answer key|Time remaining:|Word Count)/i;
+
+const wordOverlap = (a, b) => {
+  const wa = normOpt(a).split(" ").filter((w) => w.length >= 3);
+  const wbSet = new Set(normOpt(b).split(" ").filter((w) => w.length >= 3));
+  if (!wa.length) return 0;
+  return wa.filter((w) => wbSet.has(w)).length / wa.length;
+};
+
+function parseWritingHtmlW1(html) {
+  const tabs = html.split(/(?=<div[^>]*class="[^"]*\btab\b[^"]*")/i).slice(1);
+  const tab = tabs.find((t) => /Writing\s+Task\s*1\b/i.test(stripTags(t.slice(0, 500))));
+  if (!tab) return null;
+  const bullets = [...tab.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+    .map((m) => stripTags(m[1]))
+    .filter((b) => b.length > 5 && !/click on "NEXT"|53 minutes/i.test(b));
+  const plain = stripTags(tab).replace(/Click here to view sample responses\.?/gi, "");
+  return { bullets, plain };
+}
+
+function parseSpeakingHtmlTasks(html) {
+  const tabs = html.split(/(?=<div[^>]*class="[^"]*\btab\b[^"]*")/i).slice(1);
+  const byTask = {};
+  for (const t of tabs) {
+    const head = stripTags(t.slice(0, 400));
+    const m = head.match(/Speaking\s+Task\s*([1-8])\b/i);
+    if (!m) continue;
+    const tn = parseInt(m[1], 10);
+    if (tn === 5) continue;
+    const imgs = [...t.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)]
+      .map((im) => bn(im[1]))
+      .filter((f) => f && !/logo|icon|video/i.test(f));
+    let plain = stripTags(t);
+    const nextIdx = plain.indexOf("NEXT ");
+    if (nextIdx >= 0) plain = plain.slice(nextIdx + 5);
+    const stopIdx = plain.search(/(?:Preparation Time\s*\d+|Start Recording|Show Answer)/i);
+    if (stopIdx >= 0) plain = plain.slice(0, stopIdx);
+    byTask[tn] = { promptChunk: plain.trim(), images: imgs };
+  }
+  return byTask;
+}
 
 const EXPECTED_L = { 1: 8, 2: 5, 3: 6, 4: 5, 5: 8, 6: 6 };
 const EXPECTED_R = { 1: 11, 2: 8, 3: 9, 4: 10 };
@@ -151,6 +196,7 @@ for (let mnum = 1; mnum <= 28; mnum++) {
   const setNum = d.set_number || Math.ceil(mnum / 2);
   const variant = d.variant || (mnum % 2 === 1 ? "A" : "B");
   const tag = `mock-${String(mnum).padStart(2, "0")} (${String(setNum).padStart(2, "0")}${variant})`;
+  loadedMocks.push({ mnum, setNum, variant, tag, d });
 
   // Listening invariants + DOM alignment (L1–L6)
   verifyListeningInvariants(d, tag, setNum, variant);
@@ -208,6 +254,9 @@ for (let mnum = 1; mnum <= 28; mnum++) {
       }
     }
   }
+
+  // Writing & Speaking (W1, S1–S4, S6–S8) DOM & Structural invariants
+  verifyWritingSpeakingInvariants(d, tag, setNum, variant);
 
   // Speaking invariants + S5 Purity & Anti-Leak
   const sTasks = d.speaking || [];
@@ -424,7 +473,96 @@ function verifyListeningInvariants(d, tag, setNum, variant) {
   }
 }
 
-// 2. HTTP HEAD 200 verification on S5 R2 images + L1–L6 R2 audio/video URLs
+function verifyWritingSpeakingInvariants(d, tag, setNum, variant) {
+  // W1 invariants
+  const w1 = (d.writing || []).find((t) => t.task_number === 1);
+  if (!w1) {
+    errors.push(`[W1] ${tag}: missing Writing Task 1`);
+  } else {
+    const pt = String(w1.prompt_text || "").trim();
+    const bullets = Array.isArray(w1.email_bullets) ? w1.email_bullets : [];
+    const tone = String(w1.email_tone || "").trim().toLowerCase();
+    const recip = String(w1.email_recipient || "").trim();
+    if (pt.length < 80) errors.push(`[W1] ${tag}: short prompt_text (len=${pt.length})`);
+    if (WS_LEAK_RE.test(pt)) errors.push(`[W1] ${tag}: leaked UI text in prompt_text`);
+    if (bullets.length < 3 || bullets.length > 4) {
+      errors.push(`[W1] ${tag}: email_bullets.length=${bullets.length} (expected 3..4)`);
+    }
+    if (!recip) errors.push(`[W1] ${tag}: missing email_recipient`);
+    if (!["formal", "semi-formal", "informal"].includes(tone)) {
+      errors.push(`[W1] ${tag}: invalid email_tone=${JSON.stringify(w1.email_tone)}`);
+    }
+
+    const wHtmlPath = path.join(HTML_DIR, `set_${String(setNum).padStart(2, "0")}_${variant}_writing.html`);
+    if (fs.existsSync(wHtmlPath)) {
+      const hw = parseWritingHtmlW1(fs.readFileSync(wHtmlPath, "utf-8"));
+      if (!hw) {
+        errors.push(`[W1-DOM] ${tag}: failed to parse W1 tab in fresh_html`);
+      } else {
+        const ov = wordOverlap(pt, hw.plain);
+        if (ov < 0.9) {
+          errors.push(`[W1-DOM] ${tag}: prompt overlap=${Math.round(ov * 100)}% (<90%) vs fresh_html`);
+        }
+        if (bullets.length !== hw.bullets.length) {
+          errors.push(`[W1-DOM] ${tag}: bullet count JSON=${bullets.length} vs HTML=${hw.bullets.length}`);
+        } else {
+          bullets.forEach((b, bi) => {
+            if (wordOverlap(b, hw.bullets[bi]) < 0.9) {
+              errors.push(`[W1-DOM] ${tag}: bullet[${bi}] mismatch vs fresh_html`);
+            }
+          });
+        }
+      }
+    }
+  }
+
+  // S1–S4, S6–S8 invariants
+  const sHtmlPath = path.join(HTML_DIR, `set_${String(setNum).padStart(2, "0")}_${variant}_speaking.html`);
+  const sHtmlParsed = fs.existsSync(sHtmlPath)
+    ? parseSpeakingHtmlTasks(fs.readFileSync(sHtmlPath, "utf-8"))
+    : null;
+
+  for (const tn of [1, 2, 3, 4, 6, 7, 8]) {
+    const task = (d.speaking || []).find((t) => t.task_number === tn);
+    if (!task) {
+      errors.push(`[S${tn}] ${tag}: missing Speaking Task ${tn}`);
+      continue;
+    }
+    const pt = String(task.prompt_text || "").trim();
+    const minLen = tn === 4 ? 30 : 45;
+    if (pt.length < minLen) errors.push(`[S${tn}] ${tag}: short prompt_text (len=${pt.length})`);
+    if (WS_LEAK_RE.test(pt)) errors.push(`[S${tn}] ${tag}: leaked UI text in prompt_text`);
+
+    if (tn === 6) {
+      if (!/choose\s+one/i.test(pt) || !/\beither\b/i.test(pt) || !/\bor\b/i.test(pt)) {
+        errors.push(`[S6] ${tag}: missing "Choose ONE / EITHER / OR" structure`);
+      }
+    }
+
+    const isImgTask = [3, 4, 8].includes(tn);
+    const imgUrl = String(task.image_url || "").trim();
+    if (isImgTask) {
+      if (!imgUrl) {
+        errors.push(`[S${tn}] ${tag}: missing image_url`);
+      } else {
+        r2SpeakingSceneUrlsToCheck.add(imgUrl);
+      }
+    }
+
+    if (sHtmlParsed && sHtmlParsed[tn]) {
+      const hs = sHtmlParsed[tn];
+      const ov = wordOverlap(pt, hs.promptChunk);
+      if (ov < 0.85) {
+        errors.push(`[S${tn}-DOM] ${tag}: prompt overlap=${Math.round(ov * 100)}% (<85%) vs fresh_html`);
+      }
+      if (isImgTask && hs.images[0] && bn(imgUrl) !== hs.images[0]) {
+        errors.push(`[S${tn}-DOM] ${tag}: image_url=${bn(imgUrl)} vs HTML=${hs.images[0]}`);
+      }
+    }
+  }
+}
+
+// 2. HTTP HEAD 200 verification on S5 R2 images + S3/S4/S8 R2 images + L1–L6 R2 audio/video URLs
 async function checkR2Images() {
   if (SKIP_NETWORK) {
     console.log("ℹ️  Skipping R2 HTTP HEAD checks (--skip-network).");
@@ -433,15 +571,15 @@ async function checkR2Images() {
   async function verifyBatch(urlSet, label) {
     const urls = [...urlSet];
     let okCount = 0;
-    const batchSize = 16;
+    const batchSize = 8;
     for (let i = 0; i < urls.length; i += batchSize) {
       const batch = urls.slice(i, i + batchSize);
       await Promise.all(
         batch.map(async (u) => {
           try {
             let res = await fetch(u, { method: "HEAD" });
-            if (res.status >= 500) {
-              await new Promise((r) => setTimeout(r, 300));
+            for (let attempt = 1; attempt <= 3 && (res.status === 429 || res.status >= 500); attempt++) {
+              await new Promise((r) => setTimeout(r, 800 * attempt));
               res = await fetch(u, { method: "HEAD" });
             }
             if (res.status === 200) {
@@ -454,10 +592,14 @@ async function checkR2Images() {
           }
         })
       );
+      if (i + batchSize < urls.length) {
+        await new Promise((r) => setTimeout(r, 80));
+      }
     }
     console.log(`✅ ${label} HTTP HEAD 200 verified: ${okCount}/${urls.length}`);
   }
   await verifyBatch(r2UrlsToCheck, "R2 S5 image");
+  await verifyBatch(r2SpeakingSceneUrlsToCheck, "R2 Speaking S3/S4/S8 image");
   await verifyBatch(r2ListeningUrlsToCheck, "R2 Listening L1–L6 media");
 }
 
@@ -483,7 +625,12 @@ async function auditSupabaseReadOnly() {
   try {
     const headers = { apikey: key, Authorization: `Bearer ${key}` };
     const liveFilter = "or=(status.is.null,status.eq.published)";
-    const [l1Res, l2Res, l3Res, l4Res, l5Res, l6Res, r1Res, r2Res, r3Res, r4Res, s5Res, w2Res] = await Promise.all([
+    const [
+      l1Res, l2Res, l3Res, l4Res, l5Res, l6Res,
+      r1Res, r2Res, r3Res, r4Res,
+      w1Res, w2Res,
+      s1Res, s2Res, s3Res, s4Res, s5Res, s6Res, s7Res, s8Res,
+    ] = await Promise.all([
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l1&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l3&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
@@ -494,8 +641,16 @@ async function auditSupabaseReadOnly() {
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r3&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r4&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
-      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s5&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_w1&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_w2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s1&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s3&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s4&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s5&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s6&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s7&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_s8&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
     ]);
 
     const lRowsByPart = [
@@ -510,8 +665,18 @@ async function auditSupabaseReadOnly() {
     const r2Rows = r2Res.ok ? await r2Res.json() : [];
     const r3Rows = r3Res.ok ? await r3Res.json() : [];
     const r4Rows = r4Res.ok ? await r4Res.json() : [];
-    const s5Rows = s5Res.ok ? await s5Res.json() : [];
+    const w1Rows = w1Res.ok ? await w1Res.json() : [];
     const w2Rows = w2Res.ok ? await w2Res.json() : [];
+    const sRowsByTask = {
+      1: s1Res.ok ? await s1Res.json() : [],
+      2: s2Res.ok ? await s2Res.json() : [],
+      3: s3Res.ok ? await s3Res.json() : [],
+      4: s4Res.ok ? await s4Res.json() : [],
+      6: s6Res.ok ? await s6Res.json() : [],
+      7: s7Res.ok ? await s7Res.json() : [],
+      8: s8Res.ok ? await s8Res.json() : [],
+    };
+    const s5Rows = s5Res.ok ? await s5Res.json() : [];
 
     const sbListening = [];
     let totalLRows = 0;
@@ -625,22 +790,99 @@ async function auditSupabaseReadOnly() {
       if (so.length !== 2) sbW2.push(`${r.id} (${r.title}): survey_options=${so.length}`);
     }
 
+    // Match official mock W1 & S1–S4/S6–S8 tasks against live Supabase rows
+    function matchOfficialRow(rows, jsonTask, setNum, variant, isImgTask) {
+      const jImg = bn(jsonTask.image_url);
+      if (isImgTask && jImg) {
+        const byPack = rows.find((r) => {
+          const u = String(r.content?.image_url || "").toLowerCase();
+          return u.includes(`/pack/${setNum}/${String(variant).toLowerCase()}/`) && bn(u) === jImg;
+        });
+        if (byPack) return byPack;
+      }
+      const byMeta = rows.find((r) => {
+        const cm = r.content?.crawler_meta || {};
+        return Number(cm.set_number || cm.set) === Number(setNum) && String(cm.variant || "").toUpperCase() === String(variant).toUpperCase();
+      });
+      if (byMeta) return byMeta;
+      const jp = String(jsonTask.prompt_text || "");
+      let best = null;
+      let bestScore = 0;
+      for (const r of rows) {
+        const rp = String(r.content?.prompt_text || "");
+        if (!rp) continue;
+        const sc = Math.min(wordOverlap(jp, rp), wordOverlap(rp, jp));
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = r;
+        }
+      }
+      return bestScore >= 0.78 ? best : null;
+    }
+
+    const sbW1 = [];
+    const sbSpeakingOther = [];
+    for (const { setNum, variant, tag, d } of loadedMocks) {
+      const w1 = (d.writing || []).find((t) => t.task_number === 1);
+      if (w1) {
+        const row = matchOfficialRow(w1Rows, w1, setNum, variant, false);
+        if (!row) {
+          sbW1.push(`${tag}: no matching published row in celpip_w1`);
+        } else {
+          const sc = row.content || {};
+          const sbB = Array.isArray(sc.email_bullets) ? sc.email_bullets : [];
+          const jB = Array.isArray(w1.email_bullets) ? w1.email_bullets : [];
+          if (!String(sc.email_recipient || "").trim()) sbW1.push(`${row.id}: missing email_recipient`);
+          if (!String(sc.email_tone || "").trim()) sbW1.push(`${row.id}: missing email_tone`);
+          if (sbB.length !== jB.length || jB.some((b, i) => normOpt(b) !== normOpt(sbB[i]))) {
+            sbW1.push(`${row.id}: email_bullets mismatch vs ${tag}`);
+          }
+          if (WS_LEAK_RE.test(String(sc.prompt_text || ""))) sbW1.push(`${row.id}: leaked UI text`);
+        }
+      }
+      for (const tn of [1, 2, 3, 4, 6, 7, 8]) {
+        const st = (d.speaking || []).find((t) => t.task_number === tn);
+        if (!st) continue;
+        const isImg = [3, 4, 8].includes(tn);
+        const row = matchOfficialRow(sRowsByTask[tn] || [], st, setNum, variant, isImg);
+        if (!row) {
+          sbSpeakingOther.push(`celpip_s${tn}/${tag}: no matching published row`);
+        } else {
+          const sc = row.content || {};
+          if (WS_LEAK_RE.test(String(sc.prompt_text || ""))) {
+            sbSpeakingOther.push(`celpip_s${tn}/${row.id}: leaked UI text`);
+          }
+          if (isImg) {
+            const sbImg = String(sc.image_url || "").trim();
+            if (!sbImg || bn(sbImg) !== bn(st.image_url)) {
+              sbSpeakingOther.push(`celpip_s${tn}/${row.id}: image_url=${bn(sbImg) || "MISSING"} vs ${bn(st.image_url)}`);
+            }
+          }
+        }
+      }
+    }
+
+    const totalSOtherRows = Object.values(sRowsByTask).reduce((acc, arr) => acc + arr.length, 0);
     console.log(`\n📊 Supabase Read-Only Audit Summary (DRY-RUN / NO WRITES):`);
     console.log(`   - celpip_l1..l6 rows/items with audio/DOM issues:   ${sbListening.length} issue(s) across ${totalLRows} rows`);
     console.log(`   - celpip_r1/r2/r4 rows with duplicated cloze intro: ${sbCloze.length}/${r1Rows.length + r2Rows.length + r4Rows.length}`);
     console.log(`   - celpip_r3 rows with Statement placeholders:       ${sbR3.length}/${r3Rows.length}`);
-    console.log(`   - celpip_s5 rows with leak/dup-bullet/dup-price:    ${sbS5.length}/${s5Rows.length}`);
+    console.log(`   - celpip_w1 official mocks with metadata/DOM drift: ${sbW1.length}/28 (${w1Rows.length} live rows)`);
     console.log(`   - celpip_w2 rows missing survey_options:            ${sbW2.length}/${w2Rows.length}`);
+    console.log(`   - celpip_s1..s4,s6..s8 official mocks with issues:  ${sbSpeakingOther.length}/196 (${totalSOtherRows} live rows)`);
+    console.log(`   - celpip_s5 rows with leak/dup-bullet/dup-price:    ${sbS5.length}/${s5Rows.length}`);
 
     if (STRICT_SUPABASE) {
       sbListening.forEach((x) => errors.push(`[SUPABASE-L] ${x}`));
       sbCloze.forEach((x) => errors.push(`[SUPABASE-CLOZE-INTRO] ${x}`));
       sbR3.forEach((x) => errors.push(`[SUPABASE-R3] ${x}`));
-      sbS5.forEach((x) => errors.push(`[SUPABASE-S5] ${x}`));
+      sbW1.forEach((x) => errors.push(`[SUPABASE-W1] ${x}`));
       sbW2.forEach((x) => errors.push(`[SUPABASE-W2] ${x}`));
-    } else if (sbListening.length || sbCloze.length || sbR3.length || sbS5.length || sbW2.length) {
+      sbSpeakingOther.forEach((x) => errors.push(`[SUPABASE-S] ${x}`));
+      sbS5.forEach((x) => errors.push(`[SUPABASE-S5] ${x}`));
+    } else if (sbListening.length || sbCloze.length || sbR3.length || sbW1.length || sbW2.length || sbSpeakingOther.length || sbS5.length) {
       warnings.push(
-        `Supabase pending sync (read-only): L=${sbListening.length}, ClozeIntro=${sbCloze.length}, R3=${sbR3.length}, S5=${sbS5.length}, W2=${sbW2.length} (pass --strict-supabase to fail on DB drift)`
+        `Supabase pending sync (read-only): L=${sbListening.length}, ClozeIntro=${sbCloze.length}, R3=${sbR3.length}, W1=${sbW1.length}, W2=${sbW2.length}, S=${sbSpeakingOther.length}, S5=${sbS5.length} (pass --strict-supabase to fail on DB drift)`
       );
     }
   } catch (err) {
