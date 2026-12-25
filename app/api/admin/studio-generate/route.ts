@@ -1,7 +1,8 @@
-﻿import crypto from "crypto";
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "@/lib/questionsRepo";
+import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
@@ -149,7 +150,7 @@ export async function POST(req: NextRequest) {
       "- celpip_s3 or celpip_s4: ALWAYS output BOTH celpip_s3 (Describing a Scene) AND celpip_s4 (Making Predictions) as two items sharing the exact same title stem and identical image_prompt (busy 5-8 person 2D scene with 1-2 mid-action prediction clues).",
       "- celpip_s5: MUST include content.compare_options (array of 2 objects: { label: 'Option A'|'Option B', title, bullets: string[], price?, image_prompt }) AND content.compare_counter_option ({ label: 'Option C', title, bullets: string[], price?, image_prompt }). Every option MUST have its own clear visual image_prompt!",
       "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky in simple 2D CELPIP cartoon style drawn as a simple naive hand-drawn 2D ink-and-watercolor sketch on a plain uncluttered white background.",
-      "- celpip_r2: image_prompt MUST specify a clean flat brochure/schedule diagram WITH readable English headings/labels.",
+      "- celpip_r2: image_prompt MUST specify a clean flat brochure/schedule diagram WITH readable English headings/labels. MUST ALSO include content.inline_cloze_text (an email with headers Subject:/To:/From: and EXACTLY 5 inline blanks written as [[BLANK:1]], [[BLANK:2]], [[BLANK:3]], [[BLANK:4]], [[BLANK:5]]) AND content.mcq_items (array of EXACTLY 8 objects with id 'r2-q1'..'r2-q8', options: 4 distinct strings, correct_answer: '1'|'2'|'3'|'4' (1-based), prompt: 'Blank #1'..'Blank #5' for Q1-Q5 and full comprehension question stems for Q6-Q8, plus explanation_fa).",
       "- celpip_l4 (~220 words), celpip_l5 (~310 words, 3 speakers A/B/C + 6 sequential 8s-10s Google Flow prompts in content.video_prompts), celpip_l6 (~400 words).",
       "- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.",
       'Return ONLY valid JSON array: [{ "exam_type": "celpip"|"pte", "skill": string, "task_code": string, "task_title": string, "title": string, "difficulty": "Easy"|"Medium"|"Hard", "content": { "prompt_text": string, "passage_text"?: string, "audio_script"?: string, "image_prompt"?: string, "video_prompts"?: string[], "compare_options"?: any[], "compare_counter_option"?: any, "sample_answer"?: string, "explanation_fa"?: string } }]',
@@ -195,7 +196,17 @@ export async function POST(req: NextRequest) {
         return CELPIP_2D_TASKS.has(task_code) ? `${CELPIP_2D_SUFFIX} ${clean}` : clean;
       };
 
-      if (task_code === "celpip_s5" && hasCf) {
+      if (task_code === "celpip_r2") {
+        try {
+          const svg = await composeHybridR2BrochureSvg({ title, content: c });
+          const sp = `images/${id}_r2_${Date.now()}.svg`;
+          const { error: upErr } = await supabase.storage.from(BUCKET).upload(sp, Buffer.from(svg, "utf8"), { contentType: "image/svg+xml", upsert: true });
+          if (upErr) warnings.push(`celpip_r2 upload: ${upErr.message}`);
+          else c.image_url = `${supabase.storage.from(BUCKET).getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+        } catch (r2Err) {
+          warnings.push(`celpip_r2 brochure: ${r2Err instanceof Error ? r2Err.message : String(r2Err)}`);
+        }
+      } else if (task_code === "celpip_s5" && hasCf) {
         const opts = Array.isArray(c.compare_options) ? c.compare_options : [];
         for (let i = 0; i < opts.length; i++) {
           const opt = opts[i];

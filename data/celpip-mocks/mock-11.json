@@ -752,12 +752,12 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "inline_cloze_text": "Subject: Restaurant Project\nTo: Laurie Taylor\nFrom: Charles Smith\nHi Laurie, I have been researching about what would be the best place for our upcoming project. I have done a close analysis about which province would be the best for starting a chain of restaurants. According to the statistics, [[BLANK:1]] in Newfoundland and Labrador do not make very high sales percentages, as compared to similar outlets in other regions. But their special food service seems to be [[BLANK:2]] , which makes me sceptical about setting up the chain there. [[BLANK:3]] doesn’t have too many restaurants making high sales but their limited-service eating places are doing the best business in Canada, making substantial contributions to the total percentage.We should, ideally, go in for a place that [[BLANK:4]] Nova Scotia seems to be a good choice. The full-service restaurants are contributing roughly [[BLANK:5]] to the total sales, which isn’t too much. It has a fair share of eating joints but I feel that it would be perfect to start the first few restaurants in the province. Its capital, Halifax is a major economic centre of the region. Also, it would be easy for you to start from your own state! If business picks up, we can open more branches in other regions, as well! Do let me know what you think. I can fly down to discuss locations and prices whenever you deem fit. Look forward to meeting you at the earliest. Best wishes, Charles",
+      "inline_cloze_text": "Subject: Restaurant Project\nTo: Laurie Taylor\nFrom: Charles Smith\n\nHi Laurie, I have been researching about what would be the best place for our upcoming project. I have done a close analysis about which province would be the best for starting a chain of restaurants. According to the statistics, [[BLANK:1]] in Newfoundland and Labrador do not make very high sales percentages, as compared to similar outlets in other regions. But their special food service seems to be [[BLANK:2]], which makes me sceptical about setting up the chain there. [[BLANK:3]] doesn’t have too many restaurants making high sales but their limited-service eating places are doing the best business in Canada, making substantial contributions to the total percentage. We should, ideally, go in for a place that [[BLANK:4]] Nova Scotia seems to be a good choice. The full-service restaurants are contributing roughly [[BLANK:5]] to the total sales, which isn’t too much. It has a fair share of eating joints but I feel that it would be perfect to start the first few restaurants in the province. Its capital, Halifax is a major economic centre of the region. Also, it would be easy for you to start from your own state! If business picks up, we can open more branches in other regions, as well! Do let me know what you think. I can fly down to discuss locations and prices whenever you deem fit. Look forward to meeting you at the earliest. Best wishes, Charles",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/2/A/reading/images/diagram1.jpg",
       "items": [
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q1",
+          "number": 1,
           "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "full-service restaurants",
@@ -768,7 +768,7 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
+          "id": "r2-q2",
           "number": 2,
           "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
@@ -780,8 +780,8 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q3",
+          "number": 3,
           "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "New Brunswick",
@@ -792,8 +792,8 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q4",
+          "number": 4,
           "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "doesn’t have too many famous eateries",
@@ -804,8 +804,8 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q5",
+          "number": 5,
           "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "twenty percent",
@@ -816,8 +816,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q6",
+          "number": 6,
           "prompt": "Laurie and Charles are",
           "options": [
             "friends.",
@@ -828,8 +828,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q7",
+          "number": 7,
           "prompt": "Laurie belongs to",
           "options": [
             "Nova Scotia.",
@@ -840,8 +840,8 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q8",
+          "number": 8,
           "prompt": "Charles is",
           "options": [
             "a business analyst.",
@@ -853,7 +853,7 @@
         }
       ],
       "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Restaurant Project To: Laurie Taylor From: Charles Smith Hi Laurie, I have been researching about what would be the best place for our upcoming project. I have done a close analysis about which province would be the best for starting a chain of restaurants. According to the statistics, [1 _____] in Newfoundland and Labrador do not make very high sales percentages, as compared to similar outlets in other regions. But their special food service seems to be [2 _____] , which makes me sceptical about setting up the chain there. [3 _____] doesn’t have too many restaurants making high sales but their limited-service eating places are doing the best business in Canada, making substantial contributions to the total percentage.We should, ideally, go in for a place that [4 _____] Nova Scotia seems to be a good choice. The full-service restaurants are contributing roughly [5 _____] to the total sales, which isn’t too much. It has a fair share of eating joints but I feel that it would be perfect to start the first few restaurants in the province. Its capital, Halifax is a major economic centre of the region. Also, it would be easy for you to start from your own state! If business picks up, we can open more branches in other regions, as well! Do let me know what you think. I can fly down to discuss locations and prices whenever you deem fit. Look forward to meeting you at the earliest. Best wishes, Charles"
+      "secondary_passage": "Subject: Restaurant Project\nTo: Laurie Taylor\nFrom: Charles Smith\n\nHi Laurie, I have been researching about what would be the best place for our upcoming project. I have done a close analysis about which province would be the best for starting a chain of restaurants. According to the statistics, [1 _____] in Newfoundland and Labrador do not make very high sales percentages, as compared to similar outlets in other regions. But their special food service seems to be [2 _____], which makes me sceptical about setting up the chain there. [3 _____] doesn’t have too many restaurants making high sales but their limited-service eating places are doing the best business in Canada, making substantial contributions to the total percentage. We should, ideally, go in for a place that [4 _____] Nova Scotia seems to be a good choice. The full-service restaurants are contributing roughly [5 _____] to the total sales, which isn’t too much. It has a fair share of eating joints but I feel that it would be perfect to start the first few restaurants in the province. Its capital, Halifax is a major economic centre of the region. Also, it would be easy for you to start from your own state! If business picks up, we can open more branches in other regions, as well! Do let me know what you think. I can fly down to discuss locations and prices whenever you deem fit. Look forward to meeting you at the earliest. Best wishes, Charles"
     },
     {
       "part_number": 3,

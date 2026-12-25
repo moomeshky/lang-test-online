@@ -1,6 +1,7 @@
-﻿import crypto from "crypto";
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 
 const MODELS = [
   "gemini-3.5-flash-lite",
@@ -293,12 +294,24 @@ export async function POST(req: NextRequest) {
     const id = `orig_${taskCode}_${shortId}`;
     const content: Record<string, any> = { ...parsed, source_type: "original" };
 
-    if (taskCode === "celpip_r2" && typeof parsed.diagram_svg === "string" && parsed.diagram_svg.includes("<svg")) {
-      const cleanSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' + parsed.diagram_svg.slice(parsed.diagram_svg.indexOf("<svg"), parsed.diagram_svg.lastIndexOf("</svg>") + 6);
-      const sp = `images/${id}_r2_${Date.now()}.svg`;
-      const { error: upErr } = await auth.sb.storage.from("exam-media").upload(sp, Buffer.from(cleanSvg, "utf8"), { contentType: "image/svg+xml", upsert: true });
-      if (!upErr) {
-        content.image_url = `${auth.sb.storage.from("exam-media").getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+    if (taskCode === "celpip_r2") {
+      try {
+        const hybridSvg = await composeHybridR2BrochureSvg({ title: parsed.title, content });
+        const sp = `images/${id}_r2_${Date.now()}.svg`;
+        const { error: upErr } = await auth.sb.storage.from("exam-media").upload(sp, Buffer.from(hybridSvg, "utf8"), { contentType: "image/svg+xml", upsert: true });
+        if (!upErr) {
+          content.image_url = `${auth.sb.storage.from("exam-media").getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+        }
+      } catch (r2Err) {
+        if (typeof parsed.diagram_svg === "string" && parsed.diagram_svg.includes("<svg")) {
+          const cleanSvg = '<?xml version="1.0" encoding="UTF-8"?>\n' + parsed.diagram_svg.slice(parsed.diagram_svg.indexOf("<svg"), parsed.diagram_svg.lastIndexOf("</svg>") + 6);
+          const sp = `images/${id}_r2_${Date.now()}.svg`;
+          const { error: upErr } = await auth.sb.storage.from("exam-media").upload(sp, Buffer.from(cleanSvg, "utf8"), { contentType: "image/svg+xml", upsert: true });
+          if (!upErr) {
+            content.image_url = `${auth.sb.storage.from("exam-media").getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+          }
+        }
+        warnings.push(`Hybrid R2 photo brochure fallback notice: ${r2Err instanceof Error ? r2Err.message : String(r2Err)}`);
       }
       delete content.diagram_svg;
     }

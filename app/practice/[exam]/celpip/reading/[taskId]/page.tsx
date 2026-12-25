@@ -11,7 +11,12 @@ import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import { loadQuestionsByTask, type ExamQuestion } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
-import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
+import {
+    CelpipInlineDropdown,
+    CelpipClozeText,
+    normalizeClozeBlankTokens,
+    type CelpipClozeItemRef,
+} from "@/components/celpip/CelpipInlineDropdown";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 import { formatReadingPassage } from "@/lib/formatReadingPassage";
 
@@ -58,9 +63,22 @@ interface NormalizedMcqItem {
     explanationFa: string;
 }
 
-function resolveCorrectOptionIndex(options: string[], correctRaw: string | string[] | undefined): number {
+function resolveCorrectOptionIndex(
+    options: string[],
+    correctRaw: string | string[] | undefined,
+    correctIndexFallback?: number
+): number {
     const rawStr = Array.isArray(correctRaw) ? correctRaw[0] : correctRaw;
-    if (!rawStr) return 0;
+    if (rawStr === undefined || rawStr === null || String(rawStr).trim() === "") {
+        if (
+            typeof correctIndexFallback === "number" &&
+            correctIndexFallback >= 0 &&
+            correctIndexFallback < options.length
+        ) {
+            return correctIndexFallback;
+        }
+        return 0;
+    }
     const trimmed = String(rawStr).trim();
     // Direct full-text match
     const exactIdx = options.findIndex((o) => o.trim() === trimmed);
@@ -77,6 +95,13 @@ function resolveCorrectOptionIndex(options: string[], correctRaw: string | strin
     const upper = trimmed.toUpperCase();
     const letterPos = ["A", "B", "C", "D", "E"].indexOf(upper);
     if (letterPos !== -1 && letterPos < options.length) return letterPos;
+    if (
+        typeof correctIndexFallback === "number" &&
+        correctIndexFallback >= 0 &&
+        correctIndexFallback < options.length
+    ) {
+        return correctIndexFallback;
+    }
     return 0;
 }
 
@@ -184,17 +209,36 @@ function CelpipReadingContent() {
         if (!currentQ) return [];
         const rawList = currentQ.content?.mcq_items;
         if (Array.isArray(rawList) && rawList.length > 0) {
+            const rawIds = rawList.map((it, idx) => String((it as any).id || `q-${idx + 1}`));
+            const hasCorruptOrDupIds =
+                new Set(rawIds).size !== rawIds.length ||
+                rawIds.some((rid) => rid.includes("undefined"));
+            const parsedNums = rawIds.map((rid, idx) => {
+                if (hasCorruptOrDupIds) return idx + 1;
+                const m = rid.match(/q(\d+)$/i) || rid.match(/q(\d+)/i);
+                return m ? parseInt(m[1], 10) : idx + 1;
+            });
+            const hasDupNums = new Set(parsedNums).size !== parsedNums.length;
+
             return rawList.map((item, idx) => {
-                const opts = Array.isArray(item.options) && item.options.length > 0 ? item.options : ["A", "B", "C", "D"];
-                const rawId = (item as any).id || `q-${idx + 1}`;
-                const numMatch = String(rawId).match(/q(\d+)/i);
+                const opts =
+                    Array.isArray(item.options) && item.options.length > 0
+                        ? item.options
+                        : ["A", "B", "C", "D"];
+                const cleanId = hasCorruptOrDupIds ? `r${taskNum}-q${idx + 1}` : rawIds[idx];
+                const cleanNumber = hasCorruptOrDupIds || hasDupNums ? idx + 1 : parsedNums[idx];
                 return {
-                    id: rawId,
-                    number: numMatch ? parseInt(numMatch[1], 10) : idx + 1,
+                    id: cleanId,
+                    number: cleanNumber,
                     stem: item.prompt || (item as any).question_stem || `Question ${idx + 1}`,
                     options: opts,
-                    correctIndex: resolveCorrectOptionIndex(opts, item.correct_answer),
-                    explanationFa: item.explanation_fa || "پاسخ صحیح بر اساس شواهد مستقیم متن انتخاب شده است.",
+                    correctIndex: resolveCorrectOptionIndex(
+                        opts,
+                        item.correct_answer,
+                        (item as any).correct_index
+                    ),
+                    explanationFa:
+                        item.explanation_fa || "پاسخ صحیح بر اساس شواهد مستقیم متن انتخاب شده است.",
                 };
             });
         }
@@ -210,9 +254,13 @@ function CelpipReadingContent() {
                 explanationFa: currentQ.content?.explanation_fa || "پاسخ صحیح بر اساس متن رسمی انتخاب شده است.",
             },
         ];
-    }, [currentQ]);
+    }, [currentQ, taskNum]);
 
-    const inlineClozeText = currentQ?.content?.inline_cloze_text || "";
+    const rawInlineClozeText = currentQ?.content?.inline_cloze_text || "";
+    const inlineClozeText = useMemo(
+        () => (rawInlineClozeText ? normalizeClozeBlankTokens(rawInlineClozeText) : ""),
+        [rawInlineClozeText]
+    );
     const clozeBlankNums = useMemo(() => {
         const set = new Set<number>();
         const matches = inlineClozeText.matchAll(/\[\[BLANK:(\d+)\]\]/g);
@@ -531,7 +579,7 @@ function CelpipReadingContent() {
                             </div>
                         )}
 
-                        {currentQ?.content?.passage_text && (
+                        {currentQ?.content?.passage_text && !(taskNum === "2" && (currentQ?.content?.image_url || currentQ?.metadata?.image_url)) && (
                             <div
                                 data-selectable-study-text="true"
                                 data-study-unlocked={isSubmitted ? "true" : undefined}
@@ -578,21 +626,21 @@ function CelpipReadingContent() {
                         {isSubmitted && (
                             <div
                                 dir="rtl"
-                                className="p-4 rounded-2xl bg-gradient-to-l from-emerald-50 to-teal-50 dark:from-emerald-950/60 dark:to-slate-900 border border-emerald-300 dark:border-emerald-800 flex flex-wrap items-center justify-between gap-3"
+                                className="p-3.5 bg-white border border-emerald-400 flex flex-wrap items-center justify-between gap-3"
                             >
                                 <div>
-                                    <div className="text-sm font-black text-emerald-950 dark:text-emerald-200">
+                                    <div className="text-sm font-black text-emerald-900">
                                         نتیجه این بخش: {correctCount} پاسخ صحیح از {mcqItems.length} سوال (
                                         {Math.round((correctCount / Math.max(1, mcqItems.length)) * 100)}%)
                                     </div>
-                                    <p className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
+                                    <p className="text-xs text-emerald-800 mt-0.5">
                                         پاسخ‌های صحیح با رنگ سبز و تحلیل فارسی هر سوال در زیر آن نمایش داده شده است.
                                     </p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => resetQuestionState(currentQ)}
-                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-emerald-300 dark:border-emerald-700 text-xs font-bold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-50 transition cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 border border-emerald-400 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition cursor-pointer"
                                 >
                                     <RotateCcw className="w-3.5 h-3.5" />
                                     <span>تلاش مجدد</span>
@@ -601,20 +649,71 @@ function CelpipReadingContent() {
                         )}
 
                         {/* Official CELPIP Part 2 (Q1-5) inline cloze precedes Q6-8 */}
-                        {inlineClozeText && taskNum === "2" && (
-                            <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2.5">
-                                <div className="flex items-center justify-between text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
-                                    <span>🔽 تکمیل متن ایمیل با منوهای کشویی (Drop-down Menus):</span>
+                        {inlineClozeText && taskNum === "2" && (() => {
+                            const clozeItemsList = mcqItems.filter((it) => clozeBlankNums.has(it.number));
+                            const areClozeRevealed =
+                                isSubmitted ||
+                                (!isSimulation &&
+                                    clozeItemsList.length > 0 &&
+                                    clozeItemsList.every((it) => Boolean(revealedItems[it.id])));
+                            return (
+                                <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white space-y-3">
+                                    {!isSimulation && !isSubmitted && clozeItemsList.length > 0 && (
+                                        <div className="flex items-center justify-end border-b border-[#e5ecf0] pb-2" dir="rtl">
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    const nextVal = !areClozeRevealed;
+                                                    setRevealedItems((prev) => {
+                                                        const copy = { ...prev };
+                                                        clozeItemsList.forEach((it) => {
+                                                            copy[it.id] = nextVal;
+                                                        });
+                                                        return copy;
+                                                    });
+                                                }}
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#f4f9fd] border border-[#b5bec7] text-[#1d557e] text-[11px] font-bold hover:bg-emerald-50 transition cursor-pointer"
+                                            >
+                                                <Eye className="w-3 h-3" />
+                                                <span>
+                                                    {areClozeRevealed
+                                                        ? "مخفی کردن کلید جاهای خالی ایمیل"
+                                                        : "نمایش پاسخ جاهای خالی ایمیل (۱ تا ۵)"}
+                                                </span>
+                                            </button>
+                                        </div>
+                                    )}
+                                    <CelpipClozeText
+                                        paragon
+                                        text={inlineClozeText}
+                                        itemsByNumber={clozeItemsByNumber}
+                                        selectedAnswers={selectedAnswers}
+                                        disabled={isSubmitted}
+                                        isRevealed={isSubmitted}
+                                        revealedItemsMap={!isSimulation ? revealedItems : undefined}
+                                        onSelect={handleSelectOption}
+                                    />
+                                    {areClozeRevealed && clozeItemsList.length > 0 && (
+                                        <div dir="rtl" className="pt-2.5 border-t border-emerald-200 space-y-1.5 text-xs">
+                                            {clozeItemsList.map((it) => (
+                                                <div key={it.id} className="p-2 bg-emerald-50/60 border border-emerald-200">
+                                                    <span className="font-bold text-emerald-900">
+                                                        جای خالی {it.number} ({["A", "B", "C", "D"][it.correctIndex] || "A"} —{" "}
+                                                        <span dir="ltr" className="font-en">{it.options[it.correctIndex]}</span>):
+                                                    </span>{" "}
+                                                    <span className="text-[#333]">{it.explanationFa}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
-                                <CelpipClozeText
-                                    text={inlineClozeText}
-                                    itemsByNumber={clozeItemsByNumber}
-                                    selectedAnswers={selectedAnswers}
-                                    disabled={isSubmitted}
-                                    isRevealed={isSubmitted}
-                                    onSelect={handleSelectOption}
-                                />
-                            </div>
+                            );
+                        })()}
+
+                        {inlineClozeText && taskNum === "2" && standaloneItems.length > 0 && (
+                            <ParagonInstructionHeader className="pt-2 border-t border-[#d5e0e8]">
+                                Using the drop-down menu, choose the best option.
+                            </ParagonInstructionHeader>
                         )}
 
                         {standaloneItems.length > 0 && (
@@ -702,21 +801,60 @@ function CelpipReadingContent() {
                         )}
 
                         {/* Official CELPIP Part 1 (Q7-11) & Part 4 (Q6-10) inline reply/comment drop-downs */}
-                        {inlineClozeText && taskNum !== "2" && (
-                            <div className="p-4 rounded-xl border-2 border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-2.5">
-                                <div className="flex items-center justify-between text-xs font-bold text-indigo-800 dark:text-indigo-300" dir="rtl">
-                                    <span>🔽 تکمیل پاسخ / نظر با منوهای کشویی داخل متن (Drop-down Menus):</span>
+                        {inlineClozeText && taskNum !== "2" && (() => {
+                            const clozeItemsList = mcqItems.filter((it) => clozeBlankNums.has(it.number));
+                            const areClozeRevealed =
+                                isSubmitted ||
+                                (!isSimulation &&
+                                    clozeItemsList.length > 0 &&
+                                    clozeItemsList.every((it) => Boolean(revealedItems[it.id])));
+                            return (
+                                <div className="space-y-3 pt-2 border-t border-[#d5e0e8]">
+                                    <ParagonInstructionHeader>
+                                        {taskNum === "4"
+                                            ? "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank."
+                                            : "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu."}
+                                    </ParagonInstructionHeader>
+                                    <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white space-y-3">
+                                        {!isSimulation && !isSubmitted && clozeItemsList.length > 0 && (
+                                            <div className="flex items-center justify-end border-b border-[#e5ecf0] pb-2" dir="rtl">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        const nextVal = !areClozeRevealed;
+                                                        setRevealedItems((prev) => {
+                                                            const copy = { ...prev };
+                                                            clozeItemsList.forEach((it) => {
+                                                                copy[it.id] = nextVal;
+                                                            });
+                                                            return copy;
+                                                        });
+                                                    }}
+                                                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#f4f9fd] border border-[#b5bec7] text-[#1d557e] text-[11px] font-bold hover:bg-emerald-50 transition cursor-pointer"
+                                                >
+                                                    <Eye className="w-3 h-3" />
+                                                    <span>
+                                                        {areClozeRevealed
+                                                            ? "مخفی کردن کلید جاهای خالی"
+                                                            : "نمایش پاسخ جاهای خالی متن"}
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        )}
+                                        <CelpipClozeText
+                                            paragon
+                                            text={inlineClozeText}
+                                            itemsByNumber={clozeItemsByNumber}
+                                            selectedAnswers={selectedAnswers}
+                                            disabled={isSubmitted}
+                                            isRevealed={isSubmitted}
+                                            revealedItemsMap={!isSimulation ? revealedItems : undefined}
+                                            onSelect={handleSelectOption}
+                                        />
+                                    </div>
                                 </div>
-                                <CelpipClozeText
-                                    text={inlineClozeText}
-                                    itemsByNumber={clozeItemsByNumber}
-                                    selectedAnswers={selectedAnswers}
-                                    disabled={isSubmitted}
-                                    isRevealed={isSubmitted}
-                                    onSelect={handleSelectOption}
-                                />
-                            </div>
-                        )}
+                            );
+                        })()}
                     </div>
                 </div>
                 </div>

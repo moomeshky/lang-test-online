@@ -752,12 +752,12 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "inline_cloze_text": "Subject: Hall for Annual General Meeting\nTo: Jack Wong [email protected]\nFrom: Peter Kull [email protected]\nHi Jack, Further to our discussion for the requirement of a conference hall for the upcoming annual general meeting, I have decided on a few options. The most [[BLANK:1]] of them is the Office Conference Room since we won’t have to spend a penny to hold the meeting there. However, only 30 people can be accommodated in the hall and we are expecting at least 250 people. Since we do not have such a big hall in our office, I think it would create a problem. The next most cost-efficient option is the [[BLANK:2]] . They charge only $50 per hour and 500 people can fit there, which is [[BLANK:3]] . But, here’s the problem. The community hall is non-A/C and we definitely don’t want to put our guests in a state of discomfort. Among other options we can even rent a school auditorium which sits 300 people. This seems to [[BLANK:4]] in terms of cost also as they charge only $80 per hour. However, the place is 30 minutes away from the city centre. As compared to this, the 5-star conference hall is [[BLANK:5]] . But the costs are worth a king’s ransom. I know it is a classy choice but spending $150 per hour would be too much. So, out of all, I think, school auditorium satisfies our purpose the best. Please do consider the venues and let me know what you think so that I can make timely reservations. Regards, Peter",
+      "inline_cloze_text": "Subject: Hall for Annual General Meeting\nTo: Jack Wong <jwong@ubc.ca>\nFrom: Peter Kull <pkull@ubc.ca>\n\nHi Jack, Further to our discussion for the requirement of a conference hall for the upcoming annual general meeting, I have decided on a few options. The most [[BLANK:1]] of them is the Office Conference Room since we won’t have to spend a penny to hold the meeting there. However, only 30 people can be accommodated in the hall and we are expecting at least 250 people. Since we do not have such a big hall in our office, I think it would create a problem. The next most cost-efficient option is the [[BLANK:2]]. They charge only $50 per hour and 500 people can fit there, which is [[BLANK:3]]. But, here’s the problem. The community hall is non-A/C and we definitely don’t want to put our guests in a state of discomfort. Among other options we can even rent a school auditorium which sits 300 people. This seems to [[BLANK:4]] in terms of cost also as they charge only $80 per hour. However, the place is 30 minutes away from the city centre. As compared to this, the 5-star conference hall is [[BLANK:5]]. But the costs are worth a king’s ransom. I know it is a classy choice but spending $150 per hour would be too much. So, out of all, I think, school auditorium satisfies our purpose the best. Please do consider the venues and let me know what you think so that I can make timely reservations. Regards, Peter",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/8/A/reading/images/diagram1.jpg",
       "items": [
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q1",
+          "number": 1,
           "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "economical",
@@ -768,7 +768,7 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
+          "id": "r2-q2",
           "number": 2,
           "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
@@ -780,8 +780,8 @@
           "correct_index": 3
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q3",
+          "number": 3,
           "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "not sufficient at all",
@@ -792,8 +792,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q4",
+          "number": 4,
           "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "be a good choice",
@@ -804,8 +804,8 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q5",
+          "number": 5,
           "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "rather expensive",
@@ -816,8 +816,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q6",
+          "number": 6,
           "prompt": "Jack and Peter are",
           "options": [
             "colleagues.",
@@ -828,9 +828,9 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
-          "prompt": "The most uneconom",
+          "id": "r2-q7",
+          "number": 7,
+          "prompt": "The most uneconomical option is",
           "options": [
             "Office conference room.",
             "High-school auditorium.",
@@ -840,8 +840,8 @@
           "correct_index": 2
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q8",
+          "number": 8,
           "prompt": "Peter appears to be",
           "options": [
             "concerned.",
@@ -853,7 +853,7 @@
         }
       ],
       "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Hall for Annual General Meeting To: Jack Wong [email protected] From: Peter Kull [email protected] Hi Jack, Further to our discussion for the requirement of a conference hall for the upcoming annual general meeting, I have decided on a few options. The most [1 _____] of them is the Office Conference Room since we won’t have to spend a penny to hold the meeting there. However, only 30 people can be accommodated in the hall and we are expecting at least 250 people. Since we do not have such a big hall in our office, I think it would create a problem. The next most cost-efficient option is the [2 _____] . They charge only $50 per hour and 500 people can fit there, which is [3 _____] . But, here’s the problem. The community hall is non-A/C and we definitely don’t want to put our guests in a state of discomfort. Among other options we can even rent a school auditorium which sits 300 people. This seems to [4 _____] in terms of cost also as they charge only $80 per hour. However, the place is 30 minutes away from the city centre. As compared to this, the 5-star conference hall is [5 _____] . But the costs are worth a king’s ransom. I know it is a classy choice but spending $150 per hour would be too much. So, out of all, I think, school auditorium satisfies our purpose the best. Please do consider the venues and let me know what you think so that I can make timely reservations. Regards, Peter"
+      "secondary_passage": "Subject: Hall for Annual General Meeting\nTo: Jack Wong <jwong@ubc.ca>\nFrom: Peter Kull <pkull@ubc.ca>\n\nHi Jack, Further to our discussion for the requirement of a conference hall for the upcoming annual general meeting, I have decided on a few options. The most [1 _____] of them is the Office Conference Room since we won’t have to spend a penny to hold the meeting there. However, only 30 people can be accommodated in the hall and we are expecting at least 250 people. Since we do not have such a big hall in our office, I think it would create a problem. The next most cost-efficient option is the [2 _____]. They charge only $50 per hour and 500 people can fit there, which is [3 _____]. But, here’s the problem. The community hall is non-A/C and we definitely don’t want to put our guests in a state of discomfort. Among other options we can even rent a school auditorium which sits 300 people. This seems to [4 _____] in terms of cost also as they charge only $80 per hour. However, the place is 30 minutes away from the city centre. As compared to this, the 5-star conference hall is [5 _____]. But the costs are worth a king’s ransom. I know it is a classy choice but spending $150 per hour would be too much. So, out of all, I think, school auditorium satisfies our purpose the best. Please do consider the venues and let me know what you think so that I can make timely reservations. Regards, Peter"
     },
     {
       "part_number": 3,

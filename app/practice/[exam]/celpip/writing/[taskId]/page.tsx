@@ -95,7 +95,7 @@ function CelpipWritingContent() {
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
     const [text, setText] = useState("");
-    const [selectedOption, setSelectedOption] = useState<"A" | "B">("A");
+    const [selectedOption, setSelectedOption] = useState<"A" | "B" | "">("");
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
     const [isEvaluating, setIsEvaluating] = useState(false);
@@ -148,7 +148,7 @@ function CelpipWritingContent() {
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
-        setSelectedOption("A");
+        setSelectedOption("");
         setView("runner");
         try {
             window.history.pushState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
@@ -171,7 +171,7 @@ function CelpipWritingContent() {
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
-        setSelectedOption("A");
+        setSelectedOption("");
         try {
             window.history.replaceState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
@@ -186,7 +186,7 @@ function CelpipWritingContent() {
     const topicText =
         currentQ?.content?.prompt_text ||
         "Your city is deciding how to use an empty plot of land in your downtown area.";
-    const emailBullets = currentQ?.content?.email_bullets || [];
+    const emailBullets = (currentQ?.content?.email_bullets || []).map((b: string) => String(b || "").replace(/^[-•*\s]+/, "").trim()).filter((b: string) => b.length > 0);
     const faTranslation = currentQ?.content?.fa_translation || "";
     const keyPoints = currentQ?.content?.key_points || [];
     const sampleAnswer = currentQ?.content?.sample_answer || "";
@@ -423,7 +423,7 @@ function CelpipWritingContent() {
                                 className="text-[14px] text-[#3d4145] leading-[1.65] font-en"
                                 dir="ltr"
                             >
-                                <p className="whitespace-pre-line leading-relaxed">{isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText}</p>
+                                <p className="whitespace-pre-line leading-relaxed">{(isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText).replace(/^\s*[•\-*]\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim()}</p>
 
                                 {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
                                 {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
@@ -433,8 +433,8 @@ function CelpipWritingContent() {
                                                 In about 150–200 words, write an email. Your email should do the following things:
                                             </p>
                                         )}
-                                        <ul className="list-disc pl-5 space-y-1 text-xs text-[#333333]">
-                                            {emailBullets.map((b, idx) => (
+                                        <ul className="list-disc pl-5 space-y-1.5 text-[15px] leading-relaxed text-[#333333]">
+                                            {emailBullets.map((b: string, idx: number) => (
                                                 <li key={idx}>{b}</li>
                                             ))}
                                         </ul>
@@ -459,7 +459,7 @@ function CelpipWritingContent() {
                                         type="radio"
                                         name="survey_option"
                                         checked={selectedOption === "A"}
-                                        onChange={() => setSelectedOption("A")}
+                                        onChange={() => setSelectedOption("")}
                                         className="mr-2 accent-indigo-600"
                                     />
                                     <strong>Option A:</strong> {optionAText}
@@ -574,10 +574,7 @@ function CelpipWritingContent() {
                         )}
                     </div>
 
-                    <div className="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-                        <span dir="ltr" className="block text-left">{spec?.instruction}</span>
-                        <span dir="ltr" className="block text-left mt-1">{spec?.helperNote ?? `Target Length: ${minWords}–${maxWords} words`}</span>
-                    </div>
+
                 </div>
 
                     {/* Right Column (67%): Official Paragon Writing Editor */}

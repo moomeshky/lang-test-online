@@ -108,12 +108,18 @@ export default function TaskQuestionCatalog({
     write_email: "WE",
     we: "WE",
     fib_rw: "FIB-RW",
-    reorder_paragraphs: "ROP",
-    ro: "ROP",
-    rop: "ROP",
+    mcm_r: "MCM-R",
+    reorder_paragraphs: "RO",
+    reorder: "RO",
+    ro: "RO",
+    rop: "RO",
     fib_r: "FIB-R",
+    mcs_r: "MCS-R",
     sst: "SST",
+    mcm_l: "MCM-L",
     fib_l: "FIB-L",
+    mcs_l: "MCS-L",
+    smw: "SMW",
     hiw: "HIW",
     wfd: "WFD",
   };
@@ -169,11 +175,32 @@ export default function TaskQuestionCatalog({
     return questions.filter((q) => (!q.status ? true : q.status === "published"));
   }, [questions]);
 
+  const resolveCatalogSource = (
+    item: ExamQuestion
+  ): "official" | "recall" | "original" => {
+    if (isPte) {
+      const explicit =
+        item.content?.source_type ??
+        item.metadata?.source_type ??
+        item.source_type;
+      if (explicit === "original") return "original";
+      const isCoreP = Boolean(
+        item.is_prediction ||
+          item.metadata?.is_prediction ||
+          item.metadata?.is_core_p ||
+          explicit === "recall"
+      );
+      return isCoreP ? "recall" : "official";
+    }
+    return resolveSourceType(item);
+  };
+
   useEffect(() => {
     setSelectedTopicId("all");
     setShowTopicPanel(false);
     setEmailToneFilter("all");
-  }, [taskId, skill]);
+    setSourceFilter("all");
+  }, [taskId, skill, exam]);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -374,7 +401,11 @@ export default function TaskQuestionCatalog({
       }
 
 
-      if (isCelpip && sourceFilter !== "all" && resolveSourceType(item) !== sourceFilter) {
+      if (
+        (isCelpip || isPte) &&
+        sourceFilter !== "all" &&
+        resolveCatalogSource(item) !== sourceFilter
+      ) {
         return false;
       }
 
@@ -465,17 +496,6 @@ export default function TaskQuestionCatalog({
     icon?: React.ReactNode;
   }[] = [
     { id: "all", labelFa: "همه سوالات (All)" },
-    ...(isPte
-      ? [
-          {
-            id: "high_frequency" as QuickFilterTab,
-            labelFa: "پیش‌بینی Core P",
-            icon: (
-              <Flame className="w-3.5 h-3.5 text-orange-500 fill-orange-500" />
-            ),
-          },
-        ]
-      : []),
     { id: "unsolved", labelFa: "تمرین‌نشده" },
     {
       id: "needs_improvement",
@@ -582,20 +602,30 @@ export default function TaskQuestionCatalog({
               })}
             </div>
 
-            {/* 2. Source Checkboxes (auto-hide zero-count options) */}
-            {isCelpip && (() => {
-              const sourceOpts = (
-                [
-                  { id: "official", label: "رسمی" },
-                  { id: "recall", label: "تجربه قبلی" },
-                  { id: "original", label: "تالیفی" },
-                ] as const
-              )
+            {/* 2. Source Checkboxes (CELPIP: رسمی / تجربه قبلی, PTE Core: رسمی / پیش‌بینی Core P) */}
+            {(isCelpip || isPte) && (() => {
+              const rawOpts = [
+                { id: "official" as const, label: "رسمی", alwaysShowForPte: true },
+                {
+                  id: "recall" as const,
+                  label: isPte ? "پیش‌بینی Core P" : "تجربه قبلی",
+                  alwaysShowForPte: true,
+                },
+                { id: "original" as const, label: "تالیفی", alwaysShowForPte: false },
+              ];
+              const sourceOpts = rawOpts
                 .map((opt) => ({
                   ...opt,
-                  cnt: publishedQuestions.filter((q) => resolveSourceType(q) === opt.id).length,
+                  cnt: publishedQuestions.filter(
+                    (q) => resolveCatalogSource(q) === opt.id
+                  ).length,
                 }))
-                .filter((opt) => opt.cnt > 0 || sourceFilter === opt.id);
+                .filter(
+                  (opt) =>
+                    opt.cnt > 0 ||
+                    sourceFilter === opt.id ||
+                    (isPte && opt.alwaysShowForPte && publishedQuestions.length > 0)
+                );
               if (sourceOpts.length <= 1) return null;
               return (
                 <div
@@ -614,7 +644,7 @@ export default function TaskQuestionCatalog({
                           type="checkbox"
                           checked={checked}
                           onChange={() => setSourceFilter((prev) => (prev === opt.id ? "all" : opt.id))}
-                          className="w-3.5 h-3.5 rounded accent-emerald-600 cursor-pointer"
+                          className="w-3.5 h-3.5 rounded accent-primary cursor-pointer"
                         />
                         <span>{opt.label}</span>
                         <span dir="ltr" className="text-[10px] font-mono text-text-muted font-en">

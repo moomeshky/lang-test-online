@@ -1,5 +1,6 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 
 const MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"];
 const CARTOON_RE = /cartoon|illustrat|watercolor|hand-drawn|ink line|sketch|drawing/i;
@@ -84,7 +85,7 @@ export async function POST(req: NextRequest) {
   try {
     const t = String(row.task_code || "").toLowerCase();
     if (t === "celpip_r2") {
-      const svg = await genR2Svg(row);
+      const svg = await composeHybridR2BrochureSvg(row);
       const sp = `images/${id}_r2_${Date.now()}.svg`;
       await sb.storage.from("exam-media").upload(sp, Buffer.from(svg, "utf8"), { contentType: "image/svg+xml", upsert: true });
       c.image_url = `${sb.storage.from("exam-media").getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
