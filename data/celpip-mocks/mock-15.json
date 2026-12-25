@@ -752,12 +752,12 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "inline_cloze_text": "Subject: Burglar alarm types\nTo: Dorothy Lawson\nFrom: Joan Dahmer\nHi Dorothy, I’m appalled at the increasing cases of thefts and robberies in the vicinity, so I think we should take the precautionary measures as soon as possible. I’ve been searching for an appropriate burglar alarm system for our apartment. [[BLANK:1]] that I could find is dummy box type alarm; however, I’m a bit apprehensive about the fact that it can be [[BLANK:2]] . Interestingly, the wired alarm system is comparatively expensive because we’d require [[BLANK:3]] for its installation wireless uses batteries, which makes it cheaper and there’s hardly any hassle in installing it.Then I found this bell-based alarm system which has mainly two segments: external and internal. Basically, it rings a bell as soon as it detects [[BLANK:4]] . Although the external alarm does not ring for more than 20 minutes, the internal one continues for much longer. This can definitely allow us to have more time to take the necessary step. I must tell you that I find the last option most suitable, which is the monitored alarm system. The trouble is less as the entire monitoring [[BLANK:5]] . In case of any contingency, the respective personnel would call us, and if we were busy, they’d call the cops directly. Anyway, let me know what you prefer and what will be the best solution. Speak to you soon, Joan",
+      "inline_cloze_text": "Subject: Burglar alarm types\nTo: Dorothy Lawson\nFrom: Joan Dahmer\n\nHi Dorothy, I’m appalled at the increasing cases of thefts and robberies in the vicinity, so I think we should take the precautionary measures as soon as possible. I’ve been searching for an appropriate burglar alarm system for our apartment. [[BLANK:1]] that I could find is dummy box type alarm; however, I’m a bit apprehensive about the fact that it can be [[BLANK:2]]. Interestingly, the wired alarm system is comparatively expensive because we’d require [[BLANK:3]] for its installation wireless uses batteries, which makes it cheaper and there’s hardly any hassle in installing it. Then I found this bell-based alarm system which has mainly two segments: external and internal. Basically, it rings a bell as soon as it detects [[BLANK:4]]. Although the external alarm does not ring for more than 20 minutes, the internal one continues for much longer. This can definitely allow us to have more time to take the necessary step. I must tell you that I find the last option most suitable, which is the monitored alarm system. The trouble is less as the entire monitoring [[BLANK:5]]. In case of any contingency, the respective personnel would call us, and if we were busy, they’d call the cops directly. Anyway, let me know what you prefer and what will be the best solution. Speak to you soon, Joan",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/3/A/reading/images/diagram1.jpg",
       "items": [
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q1",
+          "number": 1,
           "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "The most economical option",
@@ -768,7 +768,7 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
+          "id": "r2-q2",
           "number": 2,
           "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
@@ -780,8 +780,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q3",
+          "number": 3,
           "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "extra material",
@@ -792,8 +792,8 @@
           "correct_index": 2
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q4",
+          "number": 4,
           "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "a defect in the alarm system",
@@ -804,8 +804,8 @@
           "correct_index": 2
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q5",
+          "number": 5,
           "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "is quite easy to execute",
@@ -816,8 +816,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q6",
+          "number": 6,
           "prompt": "Joan is shocked by",
           "options": [
             "the theft cases in her neighbourhood.",
@@ -828,8 +828,8 @@
           "correct_index": 0
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q7",
+          "number": 7,
           "prompt": "Joan vouched for monitored alarm system due to",
           "options": [
             "its high success rate.",
@@ -840,8 +840,8 @@
           "correct_index": 1
         },
         {
-          "id": "undefined_r2_q2",
-          "number": 2,
+          "id": "r2-q8",
+          "number": 8,
           "prompt": "Dorothy and Joan are",
           "options": [
             "colleagues.",
@@ -853,7 +853,7 @@
         }
       ],
       "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Burglar alarm types To: Dorothy Lawson From: Joan Dahmer Hi Dorothy, I’m appalled at the increasing cases of thefts and robberies in the vicinity, so I think we should take the precautionary measures as soon as possible. I’ve been searching for an appropriate burglar alarm system for our apartment. [1 _____] that I could find is dummy box type alarm; however, I’m a bit apprehensive about the fact that it can be [2 _____] . Interestingly, the wired alarm system is comparatively expensive because we’d require [3 _____] for its installation wireless uses batteries, which makes it cheaper and there’s hardly any hassle in installing it.Then I found this bell-based alarm system which has mainly two segments: external and internal. Basically, it rings a bell as soon as it detects [4 _____] . Although the external alarm does not ring for more than 20 minutes, the internal one continues for much longer. This can definitely allow us to have more time to take the necessary step. I must tell you that I find the last option most suitable, which is the monitored alarm system. The trouble is less as the entire monitoring [5 _____] . In case of any contingency, the respective personnel would call us, and if we were busy, they’d call the cops directly. Anyway, let me know what you prefer and what will be the best solution. Speak to you soon, Joan"
+      "secondary_passage": "Subject: Burglar alarm types\nTo: Dorothy Lawson\nFrom: Joan Dahmer\n\nHi Dorothy, I’m appalled at the increasing cases of thefts and robberies in the vicinity, so I think we should take the precautionary measures as soon as possible. I’ve been searching for an appropriate burglar alarm system for our apartment. [1 _____] that I could find is dummy box type alarm; however, I’m a bit apprehensive about the fact that it can be [2 _____]. Interestingly, the wired alarm system is comparatively expensive because we’d require [3 _____] for its installation wireless uses batteries, which makes it cheaper and there’s hardly any hassle in installing it. Then I found this bell-based alarm system which has mainly two segments: external and internal. Basically, it rings a bell as soon as it detects [4 _____]. Although the external alarm does not ring for more than 20 minutes, the internal one continues for much longer. This can definitely allow us to have more time to take the necessary step. I must tell you that I find the last option most suitable, which is the monitored alarm system. The trouble is less as the entire monitoring [5 _____]. In case of any contingency, the respective personnel would call us, and if we were busy, they’d call the cops directly. Anyway, let me know what you prefer and what will be the best solution. Speak to you soon, Joan"
     },
     {
       "part_number": 3,

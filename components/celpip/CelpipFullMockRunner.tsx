@@ -1934,15 +1934,30 @@ export default function CelpipFullMockRunner({
           clozeBlankSet.add(bNum);
           if (bNum < minClozeBlank) minClozeBlank = bNum;
         }
+        const normalizedItems = part.items.map((it, idx) => {
+          const hasDupOrUndefinedId =
+            !it.id ||
+            String(it.id).includes("undefined") ||
+            part.items.filter((other) => other.id === it.id).length > 1;
+          const hasDupOrInvalidNum =
+            typeof it.number !== "number" ||
+            it.number < 1 ||
+            part.items.filter((other) => other.number === it.number).length > 1;
+          return {
+            ...it,
+            id: hasDupOrUndefinedId ? `r${part.part_number}-q${idx + 1}` : it.id,
+            number: hasDupOrInvalidNum ? idx + 1 : it.number,
+          };
+        });
         const itemsByNum: Record<number, CelpipClozeItemRef> = {};
-        part.items.forEach((it) => {
+        normalizedItems.forEach((it) => {
           itemsByNum[it.number] = {
             id: it.id,
             options: it.options,
             correctIndex: it.correct_index,
           };
         });
-        const sortedItems = [...part.items].sort((a, b) => a.number - b.number);
+        const sortedItems = [...normalizedItems].sort((a, b) => a.number - b.number);
         const beforeClozeItems =
           inlineCloze && clozeBlankSet.size > 0
             ? sortedItems.filter((it) => !clozeBlankSet.has(it.number) && it.number < minClozeBlank)
@@ -2142,8 +2157,9 @@ export default function CelpipFullMockRunner({
                         : "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu."}
                     </span>
                   </div>
-                  <div className="pl-1">
+                  <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white">
                     <CelpipClozeText
+                      paragon
                       text={inlineCloze}
                       itemsByNumber={itemsByNum}
                       selectedAnswers={ansMap}
