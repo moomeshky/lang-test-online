@@ -752,7 +752,7 @@
       "section": "celpip_r_part2",
       "title": "To Customer Service",
       "duration_seconds": 540,
-      "inline_cloze_text": "Subject: To Customer Service\nTo: Fort Robinson Customer Service <fortrobinsoncustomerservice@amail.com>\nFrom: Richard Pascal <richardpascal@amail.com>\n\nDear Fort Robinson Customer Service,\n\nI went to Fort Robinson last week, on August 30th. As an avid hunter, I was looking forward to the chance to [[BLANK:1]] cook traditional food\n\nuse a traditional rifle\n\nlearn local history\n\nwear historical clothing\n\nThe correct option is: 2\n. However, I was disappointed to find that option unavailable due to the [[BLANK:2]] birthday event\n\ncooking workshop\n\nage restriction\n\nsite renovations\n\nThe correct option is: 4\n. That was the primary purpose of my visit, and I had already paid the full price of [[BLANK:3]] $6\n\n$10\n\n$20\n\n$30\n\nThe correct option is: 2\nto enter the grounds. Because of this, I was hoping your organization could grant me free admission in the spring so that I would have another opportunity. By the way, while onsite I noticed children running around excitedly [[BLANK:4]] without supervision\n\non self-guided tours\n\nfollowing the Fort Escape! clues\n\neating cookies and picnic food\n\nThe correct option is: 3\n. I commend you on getting them so excited about history! I am an elementary school French teacher; are such game materials offered in French? How many people are needed for a group discount? Given that [[BLANK:5]] students can enter for free\n\nthe grounds have reopened\n\nthe Fort has bilingual guides\n\nworkshops occur every hour\n\nThe correct option is: 3\n, a visit to the Fort could be a suitable field trip for my students. I look forward to hearing from you.\n\nBest,\n\nRichard Pascal\n\nUsing the drop-down menu (🔽), choose the best option.\n\n6. What is the main purpose of this email?\n\nto complain about a guided tour\n\nto suggest a program change\n\nto make a group reservation\n\nto request free entry to the Fort\n\nThe correct option is: 4\n\n7. What can visitors to the Fort do at no extra cost?\n\ntry on traditional clothing\n\nprepare traditional bread\n\nlisten to a scary story\n\nvisit on their birthday\n\nThe correct option is: 3\n\n8.What does the Fort offer school teachers?\n\nstudy materials for their class level\nfree admission to Fort Robinson\na discount on instructor admission\nworksheets in French and English\n\nThe correct option is: 1",
+      "inline_cloze_text": "Subject: To Customer Service\nTo: Fort Robinson Customer Service <fortrobinsoncustomerservice@amail.com>\nFrom: Richard Pascal <richardpascal@amail.com>\nDear Fort Robinson Customer Service,\nI went to Fort Robinson last week, on August 30th. As an avid hunter, I was looking forward to the chance to [[BLANK:1]] . However, I was disappointed to find that option unavailable due to the [[BLANK:2]] . That was the primary purpose of my visit, and I had already paid the full price of [[BLANK:3]] to enter the grounds. Because of this, I was hoping your organization could grant me free admission in the spring so that I would have another opportunity. By the way, while onsite I noticed children running around excitedly [[BLANK:4]] . I commend you on getting them so excited about history! I am an elementary school French teacher; are such game materials offered in French? How many people are needed for a group discount? Given that [[BLANK:5]] , a visit to the Fort could be a suitable field trip for my students. I look forward to hearing from you.\n\nBest,\n\nRichard Pascal",
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_12_a.jpg?v=1798214982",
       "items": [
         {
@@ -852,9 +852,9 @@
           "correct_index": 0
         }
       ],
-      "passage_text": "Practice Test A - Reading Part 2: Reading to Apply a Diagram\nNEXT\n\nShow Answer\n\nRead the following email message about the diagram on the left. Complete the email by filling in the blanks. Select the best choice for each blank from the drop-down menu (🔽).\n\nSubject: To Customer Service\nTo: Fort Robinson Customer Service <fortrobinsoncustomerservice@amail.com>\nFrom: Richard Pascal <richardpascal@amail.com>\n\nDear Fort Robinson Customer Service,\n\nI went to Fort Robinson last week, on August 30th. As an avid hunter, I was looking forward to the chance to 1.\n\ncook traditional food\n\nuse a traditional rifle\n\nlearn local history\n\nwear historical clothing\n\nThe correct option is: 2\n. However, I was disappointed to find that option unavailable due to the 2.\n\nbirthday event\n\ncooking workshop\n\nage restriction\n\nsite renovations\n\nThe correct option is: 4\n. That was the primary purpose of my visit, and I had already paid the full price of 3.\n\n$6\n\n$10\n\n$20\n\n$30\n\nThe correct option is: 2\nto enter the grounds. Because of this, I was hoping your organization could grant me free admission in the spring so that I would have another opportunity. By the way, while onsite I noticed children running around excitedly 4.\n\nwithout supervision\n\non self-guided tours\n\nfollowing the Fort Escape! clues\n\neating cookies and picnic food\n\nThe correct option is: 3\n. I commend you on getting them so excited about history! I am an elementary school French teacher; are such game materials offered in French? How many people are needed for a group discount? Given that 5.\n\nstudents can enter for free\n\nthe grounds have reopened\n\nthe Fort has bilingual guides\n\nworkshops occur every hour\n\nThe correct option is: 3\n, a visit to the Fort could be a suitable field trip for my students. I look forward to hearing from you.\n\nBest,\n\nRichard Pascal\n\nUsing the drop-down menu (🔽), choose the best option.\n\n6. What is the main purpose of this email?\n\nto complain about a guided tour\n\nto suggest a program change\n\nto make a group reservation\n\nto request free entry to the Fort\n\nThe correct option is: 4\n\n7. What can visitors to the Fort do at no extra cost?\n\ntry on traditional clothing\n\nprepare traditional bread\n\nlisten to a scary story\n\nvisit on their birthday\n\nThe correct option is: 3\n\n8.What does the Fort offer school teachers?\n\nstudy materials for their class level\nfree admission to Fort Robinson\na discount on instructor admission\nworksheets in French and English\n\nThe correct option is: 1",
+      "passage_text": "",
       "secondary_passage": "Subject: Vacuum Cleaners\nTo: Jeffery Lawson\nFrom: Tim Dahmer\n\nDear Jeff, I’ve tried to look for some viable options of vacuum cleaners for our apartment. I observed that brand Dyson offers a wide range of very decently priced equipment. The five that I’ve picked seem to be the best options available. First, the Handheld type caught my attention as [1 _____]. As the name suggests, it has no cord that’d make it convenient to use anywhere in the apartment and can be carried outside to clean the car. Second, Cylinder vacuums offer greater control while they efficiently [2 _____]. But, these days Robot vacuums are very popular and Dyson boasts to offer one with the most powerful suction. Interestingly, it works on the [3 _____], supplemented by a digital motor and a 360-degree vision system. However, if we consider cleaning sofas, I think Upright vacuums seem to be a good alternative as these specialize in [4 _____]. I also found out that other brands of this type are deprived of this technology. Cord-free vacuums are also amazingly transformable. You can use them as a stick or in the hand-held form to [5 _____] and everywhere else. Let me know what you think would be the best deal! Talk to you soon, Tim",
-      "document_2": "Subject: To Customer Service\nTo: Fort Robinson Customer Service <fortrobinsoncustomerservice@amail.com>\nFrom: Richard Pascal <richardpascal@amail.com>\n\nDear Fort Robinson Customer Service,\n\nI went to Fort Robinson last week, on August 30th. As an avid hunter, I was looking forward to the chance to 1. _____ cook traditional food\n\nuse a traditional rifle\n\nlearn local history\n\nwear historical clothing\n\nThe correct option is: 2\n. However, I was disappointed to find that option unavailable due to the 2. _____ birthday event\n\ncooking workshop\n\nage restriction\n\nsite renovations\n\nThe correct option is: 4\n. That was the primary purpose of my visit, and I had already paid the full price of 3. _____ $6\n\n$10\n\n$20\n\n$30\n\nThe correct option is: 2\nto enter the grounds. Because of this, I was hoping your organization could grant me free admission in the spring so that I would have another opportunity. By the way, while onsite I noticed children running around excitedly 4. _____ without supervision\n\non self-guided tours\n\nfollowing the Fort Escape! clues\n\neating cookies and picnic food\n\nThe correct option is: 3\n. I commend you on getting them so excited about history! I am an elementary school French teacher; are such game materials offered in French? How many people are needed for a group discount? Given that 5. _____ students can enter for free\n\nthe grounds have reopened\n\nthe Fort has bilingual guides\n\nworkshops occur every hour\n\nThe correct option is: 3\n, a visit to the Fort could be a suitable field trip for my students. I look forward to hearing from you.\n\nBest,\n\nRichard Pascal\n\nUsing the drop-down menu (🔽), choose the best option.\n\n6. What is the main purpose of this email?\n\nto complain about a guided tour\n\nto suggest a program change\n\nto make a group reservation\n\nto request free entry to the Fort\n\nThe correct option is: 4\n\n7. What can visitors to the Fort do at no extra cost?\n\ntry on traditional clothing\n\nprepare traditional bread\n\nlisten to a scary story\n\nvisit on their birthday\n\nThe correct option is: 3\n\n8.What does the Fort offer school teachers?\n\nstudy materials for their class level\nfree admission to Fort Robinson\na discount on instructor admission\nworksheets in French and English\n\nThe correct option is: 1",
+      "document_2": "Subject: To Customer Service\nTo: Fort Robinson Customer Service <fortrobinsoncustomerservice@amail.com>\nFrom: Richard Pascal <richardpascal@amail.com>\nDear Fort Robinson Customer Service,\nI went to Fort Robinson last week, on August 30th. As an avid hunter, I was looking forward to the chance to 1. _____ . However, I was disappointed to find that option unavailable due to the 2. _____ . That was the primary purpose of my visit, and I had already paid the full price of 3. _____ to enter the grounds. Because of this, I was hoping your organization could grant me free admission in the spring so that I would have another opportunity. By the way, while onsite I noticed children running around excitedly 4. _____ . I commend you on getting them so excited about history! I am an elementary school French teacher; are such game materials offered in French? How many people are needed for a group discount? Given that 5. _____ , a visit to the Fort could be a suitable field trip for my students. I look forward to hearing from you.\n\nBest,\n\nRichard Pascal",
       "mcq_items": [
         {
           "id": "r2-q1",
@@ -918,7 +918,7 @@
         },
         {
           "id": "r2-q6",
-          "prompt": "Question 6",
+          "prompt": "What is the main purpose of this email?",
           "options": [
             "to complain about a guided tour",
             "to suggest a program change",
@@ -930,7 +930,7 @@
         },
         {
           "id": "r2-q7",
-          "prompt": "Question 7",
+          "prompt": "What can visitors to the Fort do at no extra cost?",
           "options": [
             "try on traditional clothing",
             "prepare traditional bread",
@@ -942,7 +942,7 @@
         },
         {
           "id": "r2-q8",
-          "prompt": "Question 8",
+          "prompt": "What does the Fort offer school teachers?",
           "options": [
             "study materials for their class level",
             "free admission to Fort Robinson",
@@ -951,6 +951,120 @@
           ],
           "correct_answer": "1",
           "explanation_fa": ""
+        }
+      ],
+      "questions": [
+        {
+          "number": 1,
+          "id": "r2-q1",
+          "stem": "Blank #1",
+          "prompt": "Blank #1",
+          "options": [
+            "cook traditional food",
+            "use a traditional rifle",
+            "learn local history",
+            "wear historical clothing"
+          ],
+          "correct_index": 1,
+          "correct_answer": "2"
+        },
+        {
+          "number": 2,
+          "id": "r2-q2",
+          "stem": "Blank #2",
+          "prompt": "Blank #2",
+          "options": [
+            "birthday event",
+            "cooking workshop",
+            "age restriction",
+            "site renovations"
+          ],
+          "correct_index": 3,
+          "correct_answer": "4"
+        },
+        {
+          "number": 3,
+          "id": "r2-q3",
+          "stem": "Blank #3",
+          "prompt": "Blank #3",
+          "options": [
+            "$6",
+            "$10",
+            "$20",
+            "$30"
+          ],
+          "correct_index": 1,
+          "correct_answer": "2"
+        },
+        {
+          "number": 4,
+          "id": "r2-q4",
+          "stem": "Blank #4",
+          "prompt": "Blank #4",
+          "options": [
+            "without supervision",
+            "on self-guided tours",
+            "following the Fort Escape! clues",
+            "eating cookies and picnic food"
+          ],
+          "correct_index": 2,
+          "correct_answer": "3"
+        },
+        {
+          "number": 5,
+          "id": "r2-q5",
+          "stem": "Blank #5",
+          "prompt": "Blank #5",
+          "options": [
+            "students can enter for free",
+            "the grounds have reopened",
+            "the Fort has bilingual guides",
+            "workshops occur every hour"
+          ],
+          "correct_index": 2,
+          "correct_answer": "3"
+        },
+        {
+          "number": 6,
+          "id": "r2-q6",
+          "stem": "What is the main purpose of this email?",
+          "prompt": "What is the main purpose of this email?",
+          "options": [
+            "to complain about a guided tour",
+            "to suggest a program change",
+            "to make a group reservation",
+            "to request free entry to the Fort"
+          ],
+          "correct_index": 3,
+          "correct_answer": "4"
+        },
+        {
+          "number": 7,
+          "id": "r2-q7",
+          "stem": "What can visitors to the Fort do at no extra cost?",
+          "prompt": "What can visitors to the Fort do at no extra cost?",
+          "options": [
+            "try on traditional clothing",
+            "prepare traditional bread",
+            "listen to a scary story",
+            "visit on their birthday"
+          ],
+          "correct_index": 2,
+          "correct_answer": "3"
+        },
+        {
+          "number": 8,
+          "id": "r2-q8",
+          "stem": "What does the Fort offer school teachers?",
+          "prompt": "What does the Fort offer school teachers?",
+          "options": [
+            "study materials for their class level",
+            "free admission to Fort Robinson",
+            "a discount on instructor admission",
+            "worksheets in French and English"
+          ],
+          "correct_index": 0,
+          "correct_answer": "1"
         }
       ]
     },
