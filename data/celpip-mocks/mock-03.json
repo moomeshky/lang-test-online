@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Grandpa",
           "options": [
             "is coming to Calgary for a few weeks.",
             "bought Greg a ticket back to Nelson.",
             "used to go camping with Greg.",
             "is moving back to Calgary."
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "Grandpa",
+          "question_text": "Grandpa"
         },
         {
           "id": "r1-q7",
@@ -1027,26 +1029,30 @@
         {
           "id": "r4-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "What is Carol Harvey’s main concern regarding Stephanie Lee’s teaching approach?",
           "options": [
             "it ignores controversy in the scientific community.",
             "it could be misleading for some students.",
             "it ignores the views presented in the textbook.",
             "it lacks a historical perspective."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "What is Carol Harvey’s main concern regarding Stephanie Lee’s teaching approach?",
+          "question_text": "What is Carol Harvey’s main concern regarding Stephanie Lee’s teaching approach?"
         },
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Stephanie Lee justifies her teaching approach by",
           "options": [
             "arguing multiple perspectives ought to be part of learning science.",
             "reiterating that global warming is yet to be scientifically confirmed.",
             "questioning her colleagues’ scientific knowledge.",
             "highlighting how well her students have accepted her approach."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "Stephanie Lee justifies her teaching approach by",
+          "question_text": "Stephanie Lee justifies her teaching approach by"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1147,11 @@
       "prompt_text": "Online vs. Print News Survey\n\nYour local newspaper is experiencing low sales of its newspapers since many readers are now choosing the online version. Its current number of online subscribers is now three times the number of print subscribers. The newspaper has sent a survey to all of its print and online subscribers to see whether there is enough demand to keep the print version.\n\nChoose the option that you prefer. Explain the reasons for your choice. Why do you prefer your choice? Write about 150-200 words.\n\nOption A: Stop producing the print version of the newspaper.\nOption B: Keep producing both the print and online versions.",
       "option_a": "Stop producing the print version of the newspaper.",
       "option_b": "Keep producing both the print and online versions.",
-      "sample_answer": "In my opinion, the newspaper should continue producing both print and online versions. I believe offering both options is essential to meeting readers' different preferences and ensuring that everyone has access to reliable information. To begin with, many people, particularly older adults, still prefer reading printed newspapers. They find it more comfortable to read on paper than on digital screens, especially for extended periods. For example, some elderly readers may not be familiar with digital platforms or may simply enjoy the traditional experience of holding a newspaper. Furthermore, maintaining a print version would help the newspaper reach a wider audience and preserve its traditional identity. Not only would this allow loyal readers to continue enjoying their favorite publication, but it would also provide an alternative during internet outages or technical issues. Admittedly, online newspapers are more convenient, environmentally friendly, and less expensive to distribute. However, this does not mean that printed newspapers have become completely unnecessary. Both formats can serve different audiences and complement each other. All things considered, I strongly support keeping both versions because this approach respects readers' preferences, maintains accessibility, and helps the newspaper retain a broader customer base."
+      "sample_answer": "In my opinion, the newspaper should continue producing both print and online versions. I believe offering both options is essential to meeting readers' different preferences and ensuring that everyone has access to reliable information. To begin with, many people, particularly older adults, still prefer reading printed newspapers. They find it more comfortable to read on paper than on digital screens, especially for extended periods. For example, some elderly readers may not be familiar with digital platforms or may simply enjoy the traditional experience of holding a newspaper. Furthermore, maintaining a print version would help the newspaper reach a wider audience and preserve its traditional identity. Not only would this allow loyal readers to continue enjoying their favorite publication, but it would also provide an alternative during internet outages or technical issues. Admittedly, online newspapers are more convenient, environmentally friendly, and less expensive to distribute. However, this does not mean that printed newspapers have become completely unnecessary. Both formats can serve different audiences and complement each other. All things considered, I strongly support keeping both versions because this approach respects readers' preferences, maintains accessibility, and helps the newspaper retain a broader customer base.",
+      "survey_options": [
+        "Stop producing the print version of the newspaper.",
+        "Keep producing both the print and online versions."
+      ]
     }
   ],
   "speaking": [
@@ -1227,7 +1237,12 @@
         "name": "Alternative Option",
         "badge": "Alternative Choice",
         "price": "",
-        "specs": [],
+        "specs": [
+          "learn about healthy living and safe exercise techniques",
+          "helps children stay in shape during the holiday",
+          "$20 per three-hour day, for a maximum of 8 days",
+          "choose which days you want to attend"
+        ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_S_compare_3.jpg"
       },
       "compare_step1_prompt": "Your niece has a two-week break from school, and to keep her entertained, you are looking at summer camps you could suggest to her. You find two suitable options. Using the pictures and information below, choose the option that you prefer.",

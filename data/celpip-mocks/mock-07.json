@@ -1033,14 +1033,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Which of the following best captures the main idea of the article",
           "options": [
             "Better Than Airworthy, Claims FAA.”",
             "Faulty Engine Still Puzzles Experts.”",
             "Marketing Dream, Safety Nightmare.”",
             "New Technology Cuts Carbon Emissions.”"
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "Which of the following best captures the main idea of the article",
+          "question_text": "Which of the following best captures the main idea of the article"
         },
         {
           "id": "r4-q6",
@@ -1135,7 +1137,11 @@
       "prompt_text": "Your children’s school provides free school lunches. Usually the lunch is a hamburger, hotdog, or pizza. The children really enjoy the lunches. Some parents want to change the lunches so that the children eat salad or vegetables every day. The school asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words\n\nOption A: I would prefer the lunches stayed the same.\nOption B: I would prefer they changed the lunches.",
       "option_a": "I would prefer the lunches stayed the same.",
       "option_b": "I would prefer they changed the lunches.",
-      "sample_answer": "In response to the school lunch survey, I strongly prefer Option B: changing the free lunch menu so students eat fresh salads and vegetables every day instead of regular hamburgers, hot dogs, and pizza.\n\nFirst, nutritious lunches directly improve children's energy and classroom focus. Fast-food items are typically high in sodium, saturated fat, and refined flour, which often leave kids sluggish during afternoon lessons. By contrast, crisp salads paired with grilled chicken, beans, and colourful vegetables provide steady nutrients that keep students alert and active all afternoon.\n\nSecond, serving daily vegetables at school builds lifelong healthy eating habits. Many parents struggle to get picky eaters to try greens at home, yet when children see their classmates enjoying carrot sticks, cucumber bowls, or roasted broccoli together at lunch, positive peer influence normalizes nutritious food early on.\n\nAdmittedly, children love the current comfort foods and might grumble at first, so the kitchen could include tasty dressings and occasional Friday pizza slices to ease the transition. All things considered, switching to vegetable-rich lunches is the best investment in our children's health and learning."
+      "sample_answer": "In response to the school lunch survey, I strongly prefer Option B: changing the free lunch menu so students eat fresh salads and vegetables every day instead of regular hamburgers, hot dogs, and pizza.\n\nFirst, nutritious lunches directly improve children's energy and classroom focus. Fast-food items are typically high in sodium, saturated fat, and refined flour, which often leave kids sluggish during afternoon lessons. By contrast, crisp salads paired with grilled chicken, beans, and colourful vegetables provide steady nutrients that keep students alert and active all afternoon.\n\nSecond, serving daily vegetables at school builds lifelong healthy eating habits. Many parents struggle to get picky eaters to try greens at home, yet when children see their classmates enjoying carrot sticks, cucumber bowls, or roasted broccoli together at lunch, positive peer influence normalizes nutritious food early on.\n\nAdmittedly, children love the current comfort foods and might grumble at first, so the kitchen could include tasty dressings and occasional Friday pizza slices to ease the transition. All things considered, switching to vegetable-rich lunches is the best investment in our children's health and learning.",
+      "survey_options": [
+        "I would prefer the lunches stayed the same.",
+        "I would prefer they changed the lunches."
+      ]
     }
   ],
   "speaking": [

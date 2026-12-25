@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "According to the passage, the transit system ensures reliability by",
           "options": [
             "reducing the number of bus stops on the route",
             "making sure buses start the route on time",
             "reducing the number of cars on the road",
             "improving the transit service computer systems"
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "According to the passage, the transit system ensures reliability by",
+          "question_text": "According to the passage, the transit system ensures reliability by"
         },
         {
           "id": "r1-q7",
@@ -1015,38 +1017,44 @@
         {
           "id": "r4-q3",
           "number": 3,
-          "prompt": "Question 3",
+          "prompt": "Annette Curtis",
           "options": [
             "has called on specialists to help advise on the teachers’ conundrum.",
             "has prohibited after-school interactions between teachers and students.",
             "considers online social media to be a distraction that should be avoided.",
             "will consider student-teacher interactions after-hours as misconduct."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "Annette Curtis",
+          "question_text": "Annette Curtis"
         },
         {
           "id": "r4-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "According to Marissa Lang, social media should be used for",
           "options": [
             "interactions that have been given formal parental consent.",
             "distributing and explaining educational material.",
             "interactions occurring on school premises.",
             "educational and counselling activities approved by the principal."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "According to Marissa Lang, social media should be used for",
+          "question_text": "According to Marissa Lang, social media should be used for"
         },
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Marissa Lang argues that connecting with students online",
           "options": [
             "broadens educational avenues for learning.",
             "makes students more socially aware.",
             "encourages students to study more.",
             "promotes technological education."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "Marissa Lang argues that connecting with students online",
+          "question_text": "Marissa Lang argues that connecting with students online"
         },
         {
           "id": "r4-q6",
@@ -1142,7 +1150,11 @@
       "prompt_text": "A builder wants to buy a popular park in your city. He wants to build two apartment buildings for seniors on the land. You use the park a lot, and your children like the playground and basketballcourt. The city is asking residents to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the builder should buy the park.\nOption B: I think the park should stay as it is.",
       "option_a": "I think the builder should buy the park.",
       "option_b": "I think the park should stay as it is.",
-      "sample_answer": "In response to the city's survey, I strongly believe our neighbourhood park should remain exactly as it is rather than being sold to a private developer.\n\nTo begin with, this park serves as an irreplaceable recreational hub for hundreds of local families every single week. My own children spend hours on the playground swings and shooting hoops on the basketball court after school, getting healthy outdoor exercise and making friends away from television and tablet screens. Removing those facilities would leave young residents with nowhere safe to play nearby.\n\nFurthermore, mature urban green space cannot simply be recreated once it is paved over with concrete. The park's shade trees, open lawns, and walking paths improve air quality, cool our street in summer, and support everyday mental well-being for residents of all ages—including local seniors who stroll there daily.\n\nOf course, expanding affordable senior housing is an important civic priority. However, the city should encourage builders to redevelop vacant commercial plazas or underused parking lots closer to grocery stores and medical clinics instead of sacrificing a thriving community park.\n\nFor everyone's quality of life, please preserve our park."
+      "sample_answer": "In response to the city's survey, I strongly believe our neighbourhood park should remain exactly as it is rather than being sold to a private developer.\n\nTo begin with, this park serves as an irreplaceable recreational hub for hundreds of local families every single week. My own children spend hours on the playground swings and shooting hoops on the basketball court after school, getting healthy outdoor exercise and making friends away from television and tablet screens. Removing those facilities would leave young residents with nowhere safe to play nearby.\n\nFurthermore, mature urban green space cannot simply be recreated once it is paved over with concrete. The park's shade trees, open lawns, and walking paths improve air quality, cool our street in summer, and support everyday mental well-being for residents of all ages—including local seniors who stroll there daily.\n\nOf course, expanding affordable senior housing is an important civic priority. However, the city should encourage builders to redevelop vacant commercial plazas or underused parking lots closer to grocery stores and medical clinics instead of sacrificing a thriving community park.\n\nFor everyone's quality of life, please preserve our park.",
+      "survey_options": [
+        "I think the builder should buy the park.",
+        "I think the park should stay as it is."
+      ]
     }
   ],
   "speaking": [
@@ -1211,6 +1223,7 @@
           "badge": "Option B",
           "price": "",
           "specs": [
+            "Red waistcoat, white shirt, white pants",
             "three pieces",
             "light weight"
           ],

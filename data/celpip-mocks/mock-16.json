@@ -668,14 +668,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "The couple was lucky because they",
           "options": [
             "had brought a compass with them.",
             "found shelter before it got dark out.",
             "had a good sleep the night before.",
             "parked their car close to the trailhead."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "The couple was lucky because they",
+          "question_text": "The couple was lucky because they"
         },
         {
           "id": "r1-q7",
@@ -1033,14 +1035,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to the recent poll, the majority of the islands' residents are",
           "options": [
             "in favour of the proposal.",
             "skeptical about the prospect.",
             "opposed to the annexation.",
             "surprised by the reactions."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "According to the recent poll, the majority of the islands' residents are",
+          "question_text": "According to the recent poll, the majority of the islands' residents are"
         },
         {
           "id": "r4-q6",
@@ -1135,7 +1139,11 @@
       "prompt_text": "Workplace Commuter Survey Your manager is surveying employees' opinions about commuting preferences. It is the company’s 10th year anniversary and your manager would like to offer a gift to all employees. She would like to know if the staff would prefer to receive a free underground parking pass for one year or a free public transit pass for one year. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like the one-year underground parking pass.\nOption B: I would like the one-year public transit pass.",
       "option_a": "I would like the one-year underground parking pass.",
       "option_b": "I would like the one-year public transit pass.",
-      "sample_answer": "For our company's tenth anniversary gift, I would strongly prefer Option B: the one-year public transit pass. Offering free annual transit passes is both practical for everyday life and aligned with modern workplace values.\n\nFirst, a year-long transit pass provides tremendous financial relief and versatility beyond daily work commutes. Unlike an office underground parking pass, which is only useful when driving directly to our building, a city transit pass can also be used on evenings and weekends to run errands, attend concerts, or visit friends across town. Furthermore, riding the train or bus lets employees read or unwind instead of battling stressful rush-hour traffic and icy winter roads.\n\nSecond, subsidizing public transit supports environmental sustainability. Encouraging staff to leave their cars at home reduces downtown congestion and lowers our company's collective carbon footprint, while freeing up underground stalls for visiting clients.\n\nOf course, an underground parking pass appeals to employees who drive in from outer suburbs with limited bus routes. Still, even occasional drivers benefit from having unlimited transit access whenever they head downtown.\n\nOverall, the one-year public transit pass is a thoughtful, high-value anniversary gift."
+      "sample_answer": "For our company's tenth anniversary gift, I would strongly prefer Option B: the one-year public transit pass. Offering free annual transit passes is both practical for everyday life and aligned with modern workplace values.\n\nFirst, a year-long transit pass provides tremendous financial relief and versatility beyond daily work commutes. Unlike an office underground parking pass, which is only useful when driving directly to our building, a city transit pass can also be used on evenings and weekends to run errands, attend concerts, or visit friends across town. Furthermore, riding the train or bus lets employees read or unwind instead of battling stressful rush-hour traffic and icy winter roads.\n\nSecond, subsidizing public transit supports environmental sustainability. Encouraging staff to leave their cars at home reduces downtown congestion and lowers our company's collective carbon footprint, while freeing up underground stalls for visiting clients.\n\nOf course, an underground parking pass appeals to employees who drive in from outer suburbs with limited bus routes. Still, even occasional drivers benefit from having unlimited transit access whenever they head downtown.\n\nOverall, the one-year public transit pass is a thoughtful, high-value anniversary gift.",
+      "survey_options": [
+        "I would like the one-year underground parking pass.",
+        "I would like the one-year public transit pass."
+      ]
     }
   ],
   "speaking": [

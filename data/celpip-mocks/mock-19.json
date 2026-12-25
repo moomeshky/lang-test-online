@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "The primary purpose of this letter is to",
           "options": [
             "apologize to Ara.",
             "collect money from Ara.",
             "explain changes to Ara.",
             "send good wishes to Ara."
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "The primary purpose of this letter is to",
+          "question_text": "The primary purpose of this letter is to"
         },
         {
           "id": "r1-q7",
@@ -1027,26 +1029,30 @@
         {
           "id": "r4-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "Lisa Cranberg believes that",
           "options": [
             "communication technology overuse may lower emotional intelligence.",
             "smartphones may contribute to higher academic achievement.",
             "electronic devices can foster creativity in young people.",
             "children can better multi-task thanks to electronic devices."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "Lisa Cranberg believes that",
+          "question_text": "Lisa Cranberg believes that"
         },
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "What does Dr. Clara Hughes suggest about the effects of technology?",
           "options": [
             "children can benefit from using technological devices.",
             "the impacts of digital devices deserve more attention.",
             "our brains need stimulation from digital devices.",
             "technological devices can harm our memory processes."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "What does Dr. Clara Hughes suggest about the effects of technology?",
+          "question_text": "What does Dr. Clara Hughes suggest about the effects of technology?"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1147,11 @@
       "prompt_text": "Apartment Swimming Pool Survey Your apartment manager is surveying your opinion about the swimming pool in your building. Currently, your building has a swimming pool, but it is really old and needs to be renovated. Some tenants prefer to have a small gym instead of a pool. The apartment manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like to keep the swimming pool.\nOption B: I would like to have a gym.",
       "option_a": "I would like to keep the swimming pool.",
       "option_b": "I would like to have a gym.",
-      "sample_answer": "In response to the building amenities survey, I strongly prefer Option B: converting the space into a small fitness gym instead of renovating the old swimming pool. While a pool can be pleasant occasionally, a modern gym offers far greater daily value for tenants.\n\nFirst, an indoor gym serves a much wider range of residents on an everyday basis. Busy professionals, students, and seniors alike can easily fit in a thirty-minute workout on a treadmill, stationary bike, or set of free weights before work or after dinner without having to change into swimwear and dry off afterward.\n\nSecond, replacing the aging pool is much more financially sensible for the building over the long term. Old indoor pools require costly structural waterproofing, continuous heating, heavy chemical maintenance, and frequent pump repairs—expenses that inevitably drive up monthly rent or condo fees. Quality gym machines, by contrast, are durable, energy-efficient, and inexpensive to maintain.\n\nAdmittedly, a handful of tenants enjoy swimming laps for low-impact exercise. However, our municipal recreation centre just four blocks away already offers an affordable public lap pool.\n\nOverall, building a clean, well-equipped apartment gym is the smartest upgrade for our community."
+      "sample_answer": "In response to the building amenities survey, I strongly prefer Option B: converting the space into a small fitness gym instead of renovating the old swimming pool. While a pool can be pleasant occasionally, a modern gym offers far greater daily value for tenants.\n\nFirst, an indoor gym serves a much wider range of residents on an everyday basis. Busy professionals, students, and seniors alike can easily fit in a thirty-minute workout on a treadmill, stationary bike, or set of free weights before work or after dinner without having to change into swimwear and dry off afterward.\n\nSecond, replacing the aging pool is much more financially sensible for the building over the long term. Old indoor pools require costly structural waterproofing, continuous heating, heavy chemical maintenance, and frequent pump repairs—expenses that inevitably drive up monthly rent or condo fees. Quality gym machines, by contrast, are durable, energy-efficient, and inexpensive to maintain.\n\nAdmittedly, a handful of tenants enjoy swimming laps for low-impact exercise. However, our municipal recreation centre just four blocks away already offers an affordable public lap pool.\n\nOverall, building a clean, well-equipped apartment gym is the smartest upgrade for our community.",
+      "survey_options": [
+        "I would like to keep the swimming pool.",
+        "I would like to have a gym."
+      ]
     }
   ],
   "speaking": [

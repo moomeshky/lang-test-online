@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Mike and his friends are planning",
           "options": [
             "to return home.",
             "to socialize with the locals.",
             "to tour the country.",
             "to work at the school."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "Mike and his friends are planning",
+          "question_text": "Mike and his friends are planning"
         },
         {
           "id": "r1-q7",
@@ -1039,14 +1041,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to Elsa Balka,",
           "options": [
             "consumers should keep close track of their expenses.",
             "identity theft is more prevalent in the US than in Canada.",
             "personal banking documents deserve careful reading.",
             "the benefits of online banking outweigh the risks."
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "According to Elsa Balka,",
+          "question_text": "According to Elsa Balka,"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1145,11 @@
       "prompt_text": "Community Library Survey Your local library is surveying the community on ways to raise funds so that the library can remain open 7 days a week. There are two options being considered. One option is to increase fines for overdue books. The other option is to charge library members a small annual fee. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer an increase in the fines for overdue books.\nOption B: I prefer to pay the library an annual membership fee.",
       "option_a": "I prefer an increase in the fines for overdue books.",
       "option_b": "I prefer to pay the library an annual membership fee.",
-      "sample_answer": "In response to the community library’s funding survey, I strongly prefer Option A, increasing fines for overdue books, rather than charging every member an annual fee.\n\nFirst and foremost, public libraries exist to guarantee free, equitable access to knowledge for every resident regardless of income. Even a modest annual membership fee could discourage low-income families, retirees on fixed pensions, and young students from renewing their cards—the very neighbours who rely most heavily on library books and study spaces. By contrast, higher late fines are completely avoidable: anyone who returns or renews borrowed materials on time continues to use the library seven days a week at zero cost.\n\nSecond, raising overdue penalties creates a practical secondary benefit for everyone by motivating borrowers to return popular titles promptly. Too often, high-demand novels and children’s books sit forgotten on home nightstands for weeks, leaving long hold lists frustrated. Fair late fees encourage personal accountability while generating steady supplementary funds.\n\nAdmittedly, an annual fee offers library administrators a more predictable revenue stream on paper. Nevertheless, preserving barrier-free access for responsible readers is essential, making Option A the fairest solution."
+      "sample_answer": "In response to the community library’s funding survey, I strongly prefer Option A, increasing fines for overdue books, rather than charging every member an annual fee.\n\nFirst and foremost, public libraries exist to guarantee free, equitable access to knowledge for every resident regardless of income. Even a modest annual membership fee could discourage low-income families, retirees on fixed pensions, and young students from renewing their cards—the very neighbours who rely most heavily on library books and study spaces. By contrast, higher late fines are completely avoidable: anyone who returns or renews borrowed materials on time continues to use the library seven days a week at zero cost.\n\nSecond, raising overdue penalties creates a practical secondary benefit for everyone by motivating borrowers to return popular titles promptly. Too often, high-demand novels and children’s books sit forgotten on home nightstands for weeks, leaving long hold lists frustrated. Fair late fees encourage personal accountability while generating steady supplementary funds.\n\nAdmittedly, an annual fee offers library administrators a more predictable revenue stream on paper. Nevertheless, preserving barrier-free access for responsible readers is essential, making Option A the fairest solution.",
+      "survey_options": [
+        "I prefer an increase in the fines for overdue books.",
+        "I prefer to pay the library an annual membership fee."
+      ]
     }
   ],
   "speaking": [
@@ -1198,7 +1206,10 @@
           "badge": "Option A",
           "price": "$60 per plant",
           "specs": [
-            "The Elegant Look • $60 per plant • grows about 5 cm a year • sturdy tall wooden floor planters • needs lots of natural light but little water"
+            "$60 per plant",
+            "grows about 5 cm a year",
+            "sturdy tall wooden floor planters",
+            "needs lots of natural light but little water"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_1.jpg"
         },
@@ -1208,7 +1219,10 @@
           "badge": "Option B",
           "price": "$50 per plant",
           "specs": [
-            "The Natural Look • $50 per plant • easy to move around • plastic plant pots on wheels • needs to be trimmed every 2 weeks"
+            "$50 per plant",
+            "easy to move around",
+            "plastic plant pots on wheels",
+            "needs to be trimmed every 2 weeks"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_2.jpg"
         }
@@ -1219,7 +1233,10 @@
         "badge": "Your Family’s Choice",
         "price": "$15 per plant",
         "specs": [
-          "The Pot Look • $15 per plant • small plastic plant pot • needs to be replanted every month • needs natural light and lots of water"
+          "$15 per plant",
+          "small plastic plant pot",
+          "needs to be replanted every month",
+          "needs natural light and lots of water"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/B/speaking/images/CE_S_compare_3.jpg"
       },

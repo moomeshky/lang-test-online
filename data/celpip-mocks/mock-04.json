@@ -1046,14 +1046,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to Mijung Park, the agency's funding decision should be based on",
           "options": [
             "what is best for preserving the environment",
             "which activities interest residents the most",
             "what is best for British Columbia overall",
             "which activities will earn the most money"
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "According to Mijung Park, the agency's funding decision should be based on",
+          "question_text": "According to Mijung Park, the agency's funding decision should be based on"
         },
         {
           "id": "r4-q6",
@@ -1148,7 +1150,11 @@
       "prompt_text": "Your company wants to allow some employees to work from home. Not everyone can have this choice because some jobs must be done at the office. The company wants to know if this is fair by surveying your opinion about working from home. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: A work-from-home choice is fair.\nOption B: A work-from-home choice is not fair.",
       "option_a": "A work-from-home choice is fair.",
       "option_b": "A work-from-home choice is not fair.",
-      "sample_answer": "In my opinion, allowing employees to work from home, whenever their job responsibilities permit, is a fair and practical policy. I believe this arrangement benefits both employees and employers by creating a healthier work-life balance. To begin with, working remotely gives employees greater flexibility and saves valuable time and money. Without having to commute every day, they can avoid traffic, reduce transportation costs, and spend more time with their families. For example, parents can manage their household responsibilities more easily while still meeting their professional obligations. Furthermore, offering remote work can increase productivity and job satisfaction. Employees often feel more motivated when they have control over their working environment and can avoid unnecessary office distractions. As a result, they may become more focused and efficient. Admittedly, some employees, such as receptionists and maintenance staff, must be physically present at the workplace. However, this does not make the policy unfair. Employers can offer these workers alternative benefits, such as flexible schedules or additional paid leave, to ensure equal treatment. All things considered, I strongly support working from home because it improves employees' quality of life while maintaining workplace productivity and fairness."
+      "sample_answer": "In my opinion, allowing employees to work from home, whenever their job responsibilities permit, is a fair and practical policy. I believe this arrangement benefits both employees and employers by creating a healthier work-life balance. To begin with, working remotely gives employees greater flexibility and saves valuable time and money. Without having to commute every day, they can avoid traffic, reduce transportation costs, and spend more time with their families. For example, parents can manage their household responsibilities more easily while still meeting their professional obligations. Furthermore, offering remote work can increase productivity and job satisfaction. Employees often feel more motivated when they have control over their working environment and can avoid unnecessary office distractions. As a result, they may become more focused and efficient. Admittedly, some employees, such as receptionists and maintenance staff, must be physically present at the workplace. However, this does not make the policy unfair. Employers can offer these workers alternative benefits, such as flexible schedules or additional paid leave, to ensure equal treatment. All things considered, I strongly support working from home because it improves employees' quality of life while maintaining workplace productivity and fairness.",
+      "survey_options": [
+        "A work-from-home choice is fair.",
+        "A work-from-home choice is not fair."
+      ]
     }
   ],
   "speaking": [

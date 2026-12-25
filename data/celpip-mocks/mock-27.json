@@ -1039,14 +1039,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "How does Magali Beauchamp characterize her approach to treating her eczema?",
           "options": [
             "ineffective.",
             "risky.",
             "unconventional.",
             "unapproved."
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "How does Magali Beauchamp characterize her approach to treating her eczema?",
+          "question_text": "How does Magali Beauchamp characterize her approach to treating her eczema?"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1143,11 @@
       "prompt_text": "New Airport Survey The city council is considering two empty sites as possible places to build a new airport. All residents are being asked to complete an opinion survey. One is in the downtown area and the other is 10 km away from the city centre. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the airport should be built in the downtown area.\nOption B: I think the airport should be built far from the downtown area.",
       "option_a": "I think the airport should be built in the downtown area.",
       "option_b": "I think the airport should be built far from the downtown area.",
-      "sample_answer": "In my opinion, the city council should build the new airport 10 kilometres away from the city centre rather than in the downtown area. While a downtown location might seem convenient at first glance, placing an airport outside the urban core is far more practical and responsible.\n\nTo begin with, airports generate substantial aircraft noise and air pollution around the clock. Locating runways in the middle of downtown would severely disrupt the sleep, health, and daily life of thousands of nearby residents and office workers. Building the facility 10 kilometres away keeps residential neighborhoods peaceful and cleaner.\n\nFurthermore, a site outside the city centre offers much more room for future expansion, parking, and safe flight paths. Downtown land is scarce and expensive, meaning an inner-city airport would quickly become overcrowded and worsen already heavy traffic congestion on central streets. With a dedicated express bus or rail link, travellers can easily cover 10 kilometres in under twenty minutes.\n\nAdmittedly, a downtown airport would shorten travel time for business passengers. However, the long-term quality of life and safety of the entire city clearly outweigh a few saved minutes.\n\nFor these reasons, I strongly support the outer site."
+      "sample_answer": "In my opinion, the city council should build the new airport 10 kilometres away from the city centre rather than in the downtown area. While a downtown location might seem convenient at first glance, placing an airport outside the urban core is far more practical and responsible.\n\nTo begin with, airports generate substantial aircraft noise and air pollution around the clock. Locating runways in the middle of downtown would severely disrupt the sleep, health, and daily life of thousands of nearby residents and office workers. Building the facility 10 kilometres away keeps residential neighborhoods peaceful and cleaner.\n\nFurthermore, a site outside the city centre offers much more room for future expansion, parking, and safe flight paths. Downtown land is scarce and expensive, meaning an inner-city airport would quickly become overcrowded and worsen already heavy traffic congestion on central streets. With a dedicated express bus or rail link, travellers can easily cover 10 kilometres in under twenty minutes.\n\nAdmittedly, a downtown airport would shorten travel time for business passengers. However, the long-term quality of life and safety of the entire city clearly outweigh a few saved minutes.\n\nFor these reasons, I strongly support the outer site.",
+      "survey_options": [
+        "I think the airport should be built in the downtown area.",
+        "I think the airport should be built far from the downtown area."
+      ]
     }
   ],
   "speaking": [
@@ -1198,7 +1204,9 @@
           "badge": "Option A",
           "price": "$35",
           "specs": [
-            "Venus Flytrap costs $35 No scent at all Can capture insects"
+            "costs $35",
+            "No scent at all",
+            "Can capture insects"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_S_compare_1.jpg"
         },
@@ -1208,7 +1216,9 @@
           "badge": "Option B",
           "price": "$35",
           "specs": [
-            "Mixed Bouquet costs $35 Strong scent Mix of colourful flowers with green leaves"
+            "costs $35",
+            "Strong scent",
+            "Mix of colourful flowers with green leaves"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_S_compare_2.jpg"
         }
@@ -1219,7 +1229,9 @@
         "badge": "Your Friend’s Choice",
         "price": "$15",
         "specs": [
-          "Iris Bouquet costs $15 Light, subtle scent Purple irises with long stems"
+          "costs $15",
+          "Light, subtle scent",
+          "Purple irises with long stems"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/A/speaking/images/CE_S_compare_3.jpg"
       },

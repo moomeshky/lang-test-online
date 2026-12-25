@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Che and Benny are planning to",
           "options": [
             "celebrate Joan’s birthday at Le French.",
             "see Joan when she gets back from France.",
             "take Joan to a French restaurant.",
             "visit Joan before she comes home."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "Che and Benny are planning to",
+          "question_text": "Che and Benny are planning to"
         },
         {
           "id": "r1-q7",
@@ -1284,14 +1286,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "What is the main theme of the passage",
           "options": [
             "Historic Perspectives\"",
             "An Even Playing Field At Last\"",
             "The Origin of Stereotypes\"",
             "Causes and Solutions\""
           ],
-          "correct_index": 3
+          "correct_index": 3,
+          "stem": "What is the main theme of the passage",
+          "question_text": "What is the main theme of the passage"
         },
         {
           "id": "r4-q6",
@@ -1386,7 +1390,11 @@
       "prompt_text": "Work Schedule Survey You work part-time at a company. Your manager is surveying all part-time staff about a new work schedule. One option is working Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m. The other option is working Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to work Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.\nOption B: I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m.",
       "option_a": "I would prefer to work Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.",
       "option_b": "I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m.",
-      "sample_answer": "Thank you for consulting part-time staff regarding the upcoming schedule changes. Between the two choices, I strongly prefer Option A: working Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.\n\nThe biggest advantage of Option A is that it preserves an uninterrupted two-day weekend. Having both Saturday and Sunday completely free makes it much easier to recharge, attend family gatherings, and plan short out-of-town trips. Under Option B, working every Saturday from 10:00 a.m. to 3:00 p.m. breaks up the middle of the day and effectively eliminates weekend flexibility.\n\nIn addition, starting shifts at 1:00 p.m. three days a week leaves weekday mornings open for personal commitments that can only be handled during regular business hours, such as dental appointments, banking, and my morning college lectures. Commuting shortly after noon is also far faster and less stressful than sitting in peak morning traffic before 10:00 a.m.\n\nAdmittedly, finishing at 3:00 p.m. on Tuesdays and Thursdays would leave early evenings free. However, keeping my Saturdays open and retaining productive weekday mornings aligns much better with a balanced routine, making Option A my clear preference."
+      "sample_answer": "Thank you for consulting part-time staff regarding the upcoming schedule changes. Between the two choices, I strongly prefer Option A: working Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.\n\nThe biggest advantage of Option A is that it preserves an uninterrupted two-day weekend. Having both Saturday and Sunday completely free makes it much easier to recharge, attend family gatherings, and plan short out-of-town trips. Under Option B, working every Saturday from 10:00 a.m. to 3:00 p.m. breaks up the middle of the day and effectively eliminates weekend flexibility.\n\nIn addition, starting shifts at 1:00 p.m. three days a week leaves weekday mornings open for personal commitments that can only be handled during regular business hours, such as dental appointments, banking, and my morning college lectures. Commuting shortly after noon is also far faster and less stressful than sitting in peak morning traffic before 10:00 a.m.\n\nAdmittedly, finishing at 3:00 p.m. on Tuesdays and Thursdays would leave early evenings free. However, keeping my Saturdays open and retaining productive weekday mornings aligns much better with a balanced routine, making Option A my clear preference.",
+      "survey_options": [
+        "I would prefer to work Monday, Wednesday, and Friday from 1:00 p.m. to 6:00 p.m.",
+        "I would prefer to work Tuesday, Thursday, and Saturday from 10:00 a.m. to 3:00 p.m."
+      ]
     }
   ],
   "speaking": [
@@ -1443,7 +1451,10 @@
           "badge": "Option A",
           "price": "$70",
           "specs": [
-            "1-hour trip each way • snacks and drinks available for purchase • washroom, Wi-Fi, and air conditioning on board"
+            "round trip ticket: $70",
+            "1-hour trip each way",
+            "snacks and drinks available for purchase",
+            "washroom, Wi-Fi, and air conditioning on board"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_S_compare_1.jpg"
         },
@@ -1453,7 +1464,10 @@
           "badge": "Option B",
           "price": "$40",
           "specs": [
-            "2-hour trip each way • makes a stop for snacks and drinks • washroom and air conditioning on board"
+            "round trip ticket: $40",
+            "2-hour trip each way",
+            "makes a stop for snacks and drinks",
+            "washroom and air conditioning on board"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_S_compare_2.jpg"
         }
@@ -1464,7 +1478,10 @@
         "badge": "Your Family’s Choice",
         "price": "$100 per day",
         "specs": [
-          "3-hour trip one-way • no radio or air conditioning • need to pay for parking"
+          "$100 per day plus the cost of gas",
+          "3-hour trip one-way",
+          "no radio or air conditioning",
+          "need to pay for parking"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/12/A/speaking/images/CE_S_compare_3.jpg"
       },

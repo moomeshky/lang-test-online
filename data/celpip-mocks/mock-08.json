@@ -1039,14 +1039,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to the passage, the Canadian government requires foreign vessels making the crossing to register with and be monitored by the",
           "options": [
             "Coast Guard.",
             "Aurora Borealis.",
             "Northwest Passage.",
             "US Talisman."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "According to the passage, the Canadian government requires foreign vessels making the crossing to register with and be monitored by the",
+          "question_text": "According to the passage, the Canadian government requires foreign vessels making the crossing to register with and be monitored by the"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1143,11 @@
       "prompt_text": "Your company has extra money to spend on office upgrades. Your boss wants to build 5 additional parking spaces for the employees. One of your co-workers, though, suggests building 30 bike stands to promote a healthy lifestyle instead. The company asked you to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to have more parking spaces.\nOption B: I would prefer to have more bike stands.",
       "option_a": "I would prefer to have more parking spaces.",
       "option_b": "I would prefer to have more bike stands.",
-      "sample_answer": "In my opinion, the company should invest its extra budget in building 30 new bike stands rather than adding 5 parking spaces. I believe this option offers far greater value for both employees and the organization as a whole.\n\nTo begin with, 30 bike stands would directly benefit six times as many employees as 5 additional parking spots. Many staff members live within a short cycling distance of the office, and having secure, dedicated racks would encourage more people to commute by bicycle instead of driving alone.\n\nFurthermore, promoting cycling supports a healthier, more energized workforce. Employees who bike to work regularly tend to experience lower stress levels, better physical fitness, and improved focus throughout the workday. This aligns closely with modern workplace wellness goals and also reduces our company's environmental footprint.\n\nAdmittedly, adding 5 parking spaces would be helpful for a few employees who live far away and rely on their cars. However, five spots would barely ease overall parking congestion, whereas 30 bike stands could meaningfully shift commuter habits and free up existing spaces naturally.\n\nFor these reasons, I strongly support building the bike stands."
+      "sample_answer": "In my opinion, the company should invest its extra budget in building 30 new bike stands rather than adding 5 parking spaces. I believe this option offers far greater value for both employees and the organization as a whole.\n\nTo begin with, 30 bike stands would directly benefit six times as many employees as 5 additional parking spots. Many staff members live within a short cycling distance of the office, and having secure, dedicated racks would encourage more people to commute by bicycle instead of driving alone.\n\nFurthermore, promoting cycling supports a healthier, more energized workforce. Employees who bike to work regularly tend to experience lower stress levels, better physical fitness, and improved focus throughout the workday. This aligns closely with modern workplace wellness goals and also reduces our company's environmental footprint.\n\nAdmittedly, adding 5 parking spaces would be helpful for a few employees who live far away and rely on their cars. However, five spots would barely ease overall parking congestion, whereas 30 bike stands could meaningfully shift commuter habits and free up existing spaces naturally.\n\nFor these reasons, I strongly support building the bike stands.",
+      "survey_options": [
+        "I would prefer to have more parking spaces.",
+        "I would prefer to have more bike stands."
+      ]
     }
   ],
   "speaking": [

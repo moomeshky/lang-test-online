@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "What are senior managers asked to do at their next department meeting?",
           "options": [
             "speak to their staff",
             "talk to their manager",
             "forward this memo to staff",
             "attend a meeting with him"
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "What are senior managers asked to do at their next department meeting?",
+          "question_text": "What are senior managers asked to do at their next department meeting?"
         },
         {
           "id": "r1-q7",
@@ -1284,14 +1286,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Which of the following is the best title for the article",
           "options": [
             "Brown is the New Green: Drought and Aesthetics.",
             "Dry Lawn or Nylon: Not a Cut and Dried Choice.",
             "Eco-Friendly Ground Cover: Just Say No to Grass.",
             "The New Synthetic Lawns: Plastic and Fantastic."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "Which of the following is the best title for the article",
+          "question_text": "Which of the following is the best title for the article"
         },
         {
           "id": "r4-q6",
@@ -1386,7 +1390,11 @@
       "prompt_text": "Work Schedule Survey Your office manager is considering a new work schedule. She is thinking about closing the office at 12:00 p.m. on Fridays. In order to replace lost work hours, however, all employees would have to start work at 8:00 a.m. instead of 9:00 a.m., Monday to Friday. Your manager is surveying all employees to see if they prefer the new work schedule or the old one. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.\nOption B: I would prefer to start work at 8:00 a.m. and finish early on Fridays.",
       "option_a": "I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.",
       "option_b": "I would prefer to start work at 8:00 a.m. and finish early on Fridays.",
-      "sample_answer": "In response to our office schedule survey, I strongly prefer Option B: starting work at 8:00 a.m. Monday through Friday so that the office can close at 12:00 p.m. on Fridays. Shifting our morning start by just one hour delivers major benefits for both productivity and work-life balance.\n\nFirst, finishing at noon every Friday gives employees a genuine two-and-a-half-day weekend without reducing total weekly output. Having Friday afternoons free makes it easy to book dentist visits, bank errands, or medical appointments without taking paid time off during busy mid-week projects, allowing everyone to return on Monday morning feeling rested and energized.\n\nSecond, beginning the workday at 8:00 a.m. actually makes weekday mornings smoother and more productive. Commuting before the peak 8:30 a.m. traffic rush cuts down travel time, and that quiet hour between eight and nine—before external phone calls fill up the morning—is ideal for focused work.\n\nAdmittedly, an 8:00 a.m. start could require minor morning routine adjustments for parents managing school drop-offs. Still, having every Friday afternoon off provides far more valuable family flexibility overall.\n\nTherefore, I wholeheartedly support adopting the early-Friday schedule."
+      "sample_answer": "In response to our office schedule survey, I strongly prefer Option B: starting work at 8:00 a.m. Monday through Friday so that the office can close at 12:00 p.m. on Fridays. Shifting our morning start by just one hour delivers major benefits for both productivity and work-life balance.\n\nFirst, finishing at noon every Friday gives employees a genuine two-and-a-half-day weekend without reducing total weekly output. Having Friday afternoons free makes it easy to book dentist visits, bank errands, or medical appointments without taking paid time off during busy mid-week projects, allowing everyone to return on Monday morning feeling rested and energized.\n\nSecond, beginning the workday at 8:00 a.m. actually makes weekday mornings smoother and more productive. Commuting before the peak 8:30 a.m. traffic rush cuts down travel time, and that quiet hour between eight and nine—before external phone calls fill up the morning—is ideal for focused work.\n\nAdmittedly, an 8:00 a.m. start could require minor morning routine adjustments for parents managing school drop-offs. Still, having every Friday afternoon off provides far more valuable family flexibility overall.\n\nTherefore, I wholeheartedly support adopting the early-Friday schedule.",
+      "survey_options": [
+        "I would prefer to continue working from 9:00 a.m. to 5:00 p.m., Monday to Friday.",
+        "I would prefer to start work at 8:00 a.m. and finish early on Fridays."
+      ]
     }
   ],
   "speaking": [
@@ -1443,8 +1451,10 @@
           "badge": "Option A",
           "price": "$11.99",
           "specs": [
-            "price: $11.99 -made with tomatoes, cucumbers, and kale with a light dressing",
-            "very nutritious -low in fat and calories"
+            "price: $11.99",
+            "made with tomatoes, cucumbers, and kale with a light dressing",
+            "very nutritious",
+            "low in fat and calories"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_1.jpg"
         },
@@ -1454,7 +1464,10 @@
           "badge": "Option B",
           "price": "$11.99",
           "specs": [
-            "good balance of protein and healthy fats"
+            "Costs $11.99",
+            "Made with quinoa, avocado, chicken, and tomatoes",
+            "Very filling and delicious",
+            "Good balance of protein and healthy fats"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_2.jpg"
         }

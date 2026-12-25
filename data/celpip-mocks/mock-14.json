@@ -1027,26 +1027,30 @@
         {
           "id": "r4-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "According to Marianne Houseman",
           "options": [
             "investments in language immersion schools are defensible.",
             "language preservation policies deserve public attention.",
             "people stand to gain from speaking a lingua franca.",
             "dying languages are a priceless cultural resource."
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "According to Marianne Houseman",
+          "question_text": "According to Marianne Houseman"
         },
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to Marianne Houseman, government efforts to preserve endangered languages are",
           "options": [
             "hampered by the link between language and identity.",
             "fraught with an array of sociopolitical complications.",
             "warranted on the basis of disturbing global statistics.",
             "essential for the sake of preserving indigenous cultures."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "According to Marianne Houseman, government efforts to preserve endangered languages are",
+          "question_text": "According to Marianne Houseman, government efforts to preserve endangered languages are"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1145,11 @@
       "prompt_text": "Your English instructor has assigned a final project. It will involve doing online research and presenting a 15-minute speech to the class. This project can be done either individually or in groups of three. Your instructor has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to work by myself on the final project.\nOption B: I want to do the project in a group of three.",
       "option_a": "I want to work by myself on the final project.",
       "option_b": "I want to do the project in a group of three.",
-      "sample_answer": "For our upcoming English final project, I would much rather complete the online research and 15-minute presentation in a group of three than work entirely by myself.\n\nFirst, collaborating with two classmates produces a far deeper, more engaging presentation for the whole class. Delivering a solo fifteen-minute speech can feel repetitive for listeners, whereas three teammates can divide subtopics cleanly, cross-check credible online sources together, and switch speakers naturally every five minutes to keep audience energy high.\n\nSecond, preparing in a small team eases public-speaking nerves while building practical teamwork skills that employers across Canada value every day. Rehearsing slides aloud in front of supportive group members makes it much easier to refine unclear arguments, trim wordy notes, and manage timing smoothly before presentation day.\n\nAdmittedly, group projects occasionally run into scheduling headaches or uneven workloads when one member procrastinates. However, with a compact team of just three students, setting clear research deadlines and a shared document on day one keeps everyone accountable without complicated coordination.\n\nFor both stronger academic quality and lower stress, working in a group of three is my clear preference."
+      "sample_answer": "For our upcoming English final project, I would much rather complete the online research and 15-minute presentation in a group of three than work entirely by myself.\n\nFirst, collaborating with two classmates produces a far deeper, more engaging presentation for the whole class. Delivering a solo fifteen-minute speech can feel repetitive for listeners, whereas three teammates can divide subtopics cleanly, cross-check credible online sources together, and switch speakers naturally every five minutes to keep audience energy high.\n\nSecond, preparing in a small team eases public-speaking nerves while building practical teamwork skills that employers across Canada value every day. Rehearsing slides aloud in front of supportive group members makes it much easier to refine unclear arguments, trim wordy notes, and manage timing smoothly before presentation day.\n\nAdmittedly, group projects occasionally run into scheduling headaches or uneven workloads when one member procrastinates. However, with a compact team of just three students, setting clear research deadlines and a shared document on day one keeps everyone accountable without complicated coordination.\n\nFor both stronger academic quality and lower stress, working in a group of three is my clear preference.",
+      "survey_options": [
+        "I want to work by myself on the final project.",
+        "I want to do the project in a group of three."
+      ]
     }
   ],
   "speaking": [

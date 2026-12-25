@@ -1033,14 +1033,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "Ginny Rousseau feels that",
           "options": [
             "Farming is becoming more common in the area.",
             "The town is a pleasant place to settle down.",
             "People need to go where the jobs are.",
             "It is difficult for newcomers to find work."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "Ginny Rousseau feels that",
+          "question_text": "Ginny Rousseau feels that"
         },
         {
           "id": "r4-q6",
@@ -1135,7 +1137,11 @@
       "prompt_text": "The City Manager is surveying the opinion of the community about family picnics held in public parks. On the one hand, public parks are created for people to enjoy nature. On the other hand, large family gatherings can be noisy and occupy a lot of park space. The City Manager has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Family picnics should not be allowed in public parks.\nOption B: Family picnics should be allowed in public parks.",
       "option_a": "Family picnics should not be allowed in public parks.",
       "option_b": "Family picnics should be allowed in public parks.",
-      "sample_answer": "In my opinion, family picnics should definitely continue to be allowed in our city's public parks. Banning families from sharing meals outdoors would defeat the core purpose of taxpayer-funded green spaces.\n\nFirst, public parks serve as essential shared backyards for thousands of residents who live in apartments, condos, or townhouses with little private outdoor space. Gathering on a sunny weekend afternoon with picnic blankets and homemade food offers an affordable, healthy way for multi-generational families to enjoy fresh air and reconnect away from screens.\n\nSecond, lively family picnics foster a welcoming, vibrant sense of community and actually make parks safer by keeping open spaces active and well used throughout the day. Watching neighbours celebrate birthdays or play casual lawn games strengthens civic pride across diverse cultural groups.\n\nAdmittedly, large gatherings can occasionally create noise, litter, or competition for prime shade trees. However, an outright ban is far too extreme; instead, the city can designate specific group-picnic zones, require reservations for parties over twenty people, and enforce existing noise and cleanup bylaws.\n\nFor these reasons, I strongly support keeping public parks open to family picnics."
+      "sample_answer": "In my opinion, family picnics should definitely continue to be allowed in our city's public parks. Banning families from sharing meals outdoors would defeat the core purpose of taxpayer-funded green spaces.\n\nFirst, public parks serve as essential shared backyards for thousands of residents who live in apartments, condos, or townhouses with little private outdoor space. Gathering on a sunny weekend afternoon with picnic blankets and homemade food offers an affordable, healthy way for multi-generational families to enjoy fresh air and reconnect away from screens.\n\nSecond, lively family picnics foster a welcoming, vibrant sense of community and actually make parks safer by keeping open spaces active and well used throughout the day. Watching neighbours celebrate birthdays or play casual lawn games strengthens civic pride across diverse cultural groups.\n\nAdmittedly, large gatherings can occasionally create noise, litter, or competition for prime shade trees. However, an outright ban is far too extreme; instead, the city can designate specific group-picnic zones, require reservations for parties over twenty people, and enforce existing noise and cleanup bylaws.\n\nFor these reasons, I strongly support keeping public parks open to family picnics.",
+      "survey_options": [
+        "Family picnics should not be allowed in public parks.",
+        "Family picnics should be allowed in public parks."
+      ]
     }
   ],
   "speaking": [

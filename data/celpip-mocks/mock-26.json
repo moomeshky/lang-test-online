@@ -1284,14 +1284,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to Mona Jackman, recent high-profile data breaches have",
           "options": [
             "caused skepticism about computing.",
             "revived use of paper documentation.",
             "become easier to fix systematically.",
             "caused the IT industry to hit a wall."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "According to Mona Jackman, recent high-profile data breaches have",
+          "question_text": "According to Mona Jackman, recent high-profile data breaches have"
         },
         {
           "id": "r4-q6",
@@ -1385,7 +1387,11 @@
       "prompt_text": "General Interest Courses The local community college is asking students what general interest courses they would like offered at the college. The college wants to offer either a basic cooking course or an introductory piano course. You have been asked to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would prefer to take a basic cooking course.\nOption B: I would prefer to take an introductory piano course.",
       "option_a": "I would prefer to take a basic cooking course.",
       "option_b": "I would prefer to take an introductory piano course.",
-      "sample_answer": "Thank you for inviting student feedback on new general interest offerings. Between the two proposed options, I would much prefer to take Option A, a basic cooking course, rather than an introductory piano course.\n\nFirst, learning foundational culinary skills delivers immediate, everyday value for every college student. Many students rely heavily on frozen meals and pricey restaurant delivery apps simply because they feel intimidated by recipe prep and knife skills. Mastering ten or twelve balanced, budget-friendly dishes in a basic cooking class not only improves daily nutrition and energy levels, but also saves hundreds of dollars each month on food expenses.\n\nSecond, a cooking course is far easier to practice and sustain outside class. Every student already has access to a stove and basic kitchenware at home, meaning we can apply each week’s lesson right away at dinnertime and even share meals with roommates or family. By comparison, students enrolled in an introductory piano class cannot realistically practice between sessions unless they purchase a costly keyboard or reserve limited campus practice rooms.\n\nWhile piano lessons undoubtedly offer wonderful artistic enrichment, practical cooking skills benefit health and budgets daily, making Option A my top choice."
+      "sample_answer": "Thank you for inviting student feedback on new general interest offerings. Between the two proposed options, I would much prefer to take Option A, a basic cooking course, rather than an introductory piano course.\n\nFirst, learning foundational culinary skills delivers immediate, everyday value for every college student. Many students rely heavily on frozen meals and pricey restaurant delivery apps simply because they feel intimidated by recipe prep and knife skills. Mastering ten or twelve balanced, budget-friendly dishes in a basic cooking class not only improves daily nutrition and energy levels, but also saves hundreds of dollars each month on food expenses.\n\nSecond, a cooking course is far easier to practice and sustain outside class. Every student already has access to a stove and basic kitchenware at home, meaning we can apply each week’s lesson right away at dinnertime and even share meals with roommates or family. By comparison, students enrolled in an introductory piano class cannot realistically practice between sessions unless they purchase a costly keyboard or reserve limited campus practice rooms.\n\nWhile piano lessons undoubtedly offer wonderful artistic enrichment, practical cooking skills benefit health and budgets daily, making Option A my top choice.",
+      "survey_options": [
+        "I would prefer to take a basic cooking course.",
+        "I would prefer to take an introductory piano course."
+      ]
     }
   ],
   "speaking": [
@@ -1442,7 +1448,9 @@
           "badge": "Option A",
           "price": "$79.99",
           "specs": [
-            "Black BX-40 $79.99 easy to see large numbers easy to use volume control"
+            "costs $79.99",
+            "easy to see large numbers",
+            "easy to use volume control"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_S_compare_1.jpg"
         },
@@ -1452,7 +1460,9 @@
           "badge": "Option B",
           "price": "$99.99",
           "specs": [
-            "Classic DP-20 $99.99 display is easy to read five different features, including voice control"
+            "costs $99.99",
+            "display is easy to read",
+            "five different features, including voice control"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_S_compare_2.jpg"
         }
@@ -1463,7 +1473,9 @@
         "badge": "Your Friend’s Choice",
         "price": "$40.00",
         "specs": [
-          "Grey AT-100 $40.00 portable, heavy, and sturdy 30-minute battery life"
+          "costs $40.00",
+          "portable, heavy, and sturdy",
+          "30-minute battery life"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/B/speaking/images/CE_S_compare_3.jpg"
       },

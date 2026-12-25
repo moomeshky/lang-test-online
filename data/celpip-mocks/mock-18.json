@@ -1170,14 +1170,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to Victor Klein, what is a likely outcome for students who attend Advance University?",
           "options": [
             "They refuse to seek other career paths.",
             "They can afford comprehensive courses.",
             "They prefer a focused university degree.",
             "They are likely to excel in any career."
           ],
-          "correct_index": 3
+          "correct_index": 3,
+          "stem": "According to Victor Klein, what is a likely outcome for students who attend Advance University?",
+          "question_text": "According to Victor Klein, what is a likely outcome for students who attend Advance University?"
         },
         {
           "id": "r4-q6",
@@ -1273,7 +1275,11 @@
       "prompt_text": "\"Printer Survey Your boss thinks paper is unnecessary because everyone has a computer and access to the internet. Your boss wants to take away all the printers so that people use much less paper. Other people think that this will be very inconvenient. Your boss asked you to respond to an opinion survey about whether to keep the printers.\" Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think we should keep the printers in the office.\nOption B: I think we should have a paperless office with no printers.",
       "option_a": "I think we should keep the printers in the office.",
       "option_b": "I think we should have a paperless office with no printers.",
-      "sample_answer": "In response to the office printer survey, I strongly prefer Option A: keeping printers in our workplace rather than eliminating them completely. While cutting down unnecessary paper waste is an admirable environmental goal, removing every printer would create daily operational headaches.\n\nFirst, many essential business tasks still require physical documents. Signed client contracts, government compliance forms, shipping labels, and printed handouts for visiting stakeholders cannot always be handled digitally. If we remove all in-house printers, employees will waste valuable paid work hours driving to commercial print shops whenever an urgent hard copy is required.\n\nSecond, paper remains invaluable for accuracy and eye health during complex reviews. Proofreading dense multi-page financial tables or detailed proposals on paper makes subtle errors far easier to catch and gives employees relief from eight hours of continuous screen glare.\n\nAdmittedly, some staff members print emails or drafts out of habit when digital files would suffice. However, we can dramatically reduce paper consumption without banning printers simply by consolidating down to one shared printer set to double-sided printing by default.\n\nKeeping practical printing access while encouraging mindful usage is the most balanced path forward."
+      "sample_answer": "In response to the office printer survey, I strongly prefer Option A: keeping printers in our workplace rather than eliminating them completely. While cutting down unnecessary paper waste is an admirable environmental goal, removing every printer would create daily operational headaches.\n\nFirst, many essential business tasks still require physical documents. Signed client contracts, government compliance forms, shipping labels, and printed handouts for visiting stakeholders cannot always be handled digitally. If we remove all in-house printers, employees will waste valuable paid work hours driving to commercial print shops whenever an urgent hard copy is required.\n\nSecond, paper remains invaluable for accuracy and eye health during complex reviews. Proofreading dense multi-page financial tables or detailed proposals on paper makes subtle errors far easier to catch and gives employees relief from eight hours of continuous screen glare.\n\nAdmittedly, some staff members print emails or drafts out of habit when digital files would suffice. However, we can dramatically reduce paper consumption without banning printers simply by consolidating down to one shared printer set to double-sided printing by default.\n\nKeeping practical printing access while encouraging mindful usage is the most balanced path forward.",
+      "survey_options": [
+        "I think we should keep the printers in the office.",
+        "I think we should have a paperless office with no printers."
+      ]
     }
   ],
   "speaking": [

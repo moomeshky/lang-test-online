@@ -1039,14 +1039,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "The author considers the practice of parents posting about their children on social media to be a",
           "options": [
             "benefit to families.",
             "contentious issue.",
             "no-win situation.",
             "threat to toddlers."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "The author considers the practice of parents posting about their children on social media to be a",
+          "question_text": "The author considers the practice of parents posting about their children on social media to be a"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1143,11 @@
       "prompt_text": "The mayor’s office asked you to respond to an opinion survey about bookstores. Your neighborhood has 3 old bookstores, but there is a plan to build a new and very large bookstore, which will put the little stores out of business. The mayor is conducting a survey before the construction starts. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think we should keep the old bookstores.\nOption B: I think the big new store is a great idea.",
       "option_a": "I think we should keep the old bookstores.",
       "option_b": "I think the big new store is a great idea.",
-      "sample_answer": "In response to the mayor's neighbourhood survey, I strongly believe we should protect and keep our three existing independent bookstores rather than approving construction of a massive chain superstore.\n\nFirst, our three small bookshops give this neighbourhood irreplaceable charm, character, and personal service. Their knowledgeable owners remember local readers' tastes, recommend hidden gems, and host intimate evening poetry nights and children's story hours that bring neighbours face to face in ways a corporate megastore never replicates.\n\nSecond, supporting independent shops keeps revenue and meaningful jobs circulating right inside our community. Allowing one giant retailer to drive three beloved local businesses into bankruptcy would leave boarded-up storefronts along our main street and reduce genuine variety to uniform bestseller displays.\n\nOf course, proponents of the large store argue it would stock a broader selection under one roof at slightly discounted prices. Even so, residents already have effortless online ordering and our public library whenever they need obscure textbooks, without sacrificing cherished local institutions.\n\nFor the long-term vitality of our community, the city should preserve our neighbourhood bookstores."
+      "sample_answer": "In response to the mayor's neighbourhood survey, I strongly believe we should protect and keep our three existing independent bookstores rather than approving construction of a massive chain superstore.\n\nFirst, our three small bookshops give this neighbourhood irreplaceable charm, character, and personal service. Their knowledgeable owners remember local readers' tastes, recommend hidden gems, and host intimate evening poetry nights and children's story hours that bring neighbours face to face in ways a corporate megastore never replicates.\n\nSecond, supporting independent shops keeps revenue and meaningful jobs circulating right inside our community. Allowing one giant retailer to drive three beloved local businesses into bankruptcy would leave boarded-up storefronts along our main street and reduce genuine variety to uniform bestseller displays.\n\nOf course, proponents of the large store argue it would stock a broader selection under one roof at slightly discounted prices. Even so, residents already have effortless online ordering and our public library whenever they need obscure textbooks, without sacrificing cherished local institutions.\n\nFor the long-term vitality of our community, the city should preserve our neighbourhood bookstores.",
+      "survey_options": [
+        "I think we should keep the old bookstores.",
+        "I think the big new store is a great idea."
+      ]
     }
   ],
   "speaking": [
@@ -1198,6 +1204,8 @@
           "badge": "Option A",
           "price": "",
           "specs": [
+            "play popular jazz songs",
+            "great instrument to play with a band",
             "portable and can be played almost anywhere"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_S_compare_1.jpg"

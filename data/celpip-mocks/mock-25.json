@@ -1141,7 +1141,11 @@
       "prompt_text": "Library or Playground There are plans to improve your city. Two different ideas are being discussed. One is to build a bigger library with more computers and more books. The other is to build a new playground. The playground in your neighborhood now is very small and old. The city planners want to ask the public for their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think the city should build a bigger library.\nOption B: I think the city should build a new playground.",
       "option_a": "I think the city should build a bigger library.",
       "option_b": "I think the city should build a new playground.",
-      "sample_answer": "Regarding the city’s upcoming improvement plans, I strongly believe planners should prioritize Option B, building a modern neighbourhood playground, rather than expanding the central library.\n\nFirst, our current neighbourhood playground is tiny, outdated, and showing visible wear, which poses genuine safety concerns for young children and discourages outdoor activity. At a time when kids spend far too many hours indoors glued to tablets and television screens, providing safe climbing structures, swings, and cushioned play surfaces gives children an inviting place to exercise, develop motor skills, and burn energy every day after school.\n\nSecond, a revitalized playground acts as an irreplaceable outdoor gathering hub for the entire community. While our city already operates a functional library where residents can reserve books or wait briefly for a computer terminal, local parents and grandparents currently lack a welcoming green space nearby where neighbours can chat on benches while their children play together.\n\nAdmittedly, a larger library with extra computers and books would benefit students and job seekers. However, because the library already meets baseline needs whereas our aging playground is inadequate, investing in Option B delivers the most urgent improvement for neighbourhood families."
+      "sample_answer": "Regarding the city’s upcoming improvement plans, I strongly believe planners should prioritize Option B, building a modern neighbourhood playground, rather than expanding the central library.\n\nFirst, our current neighbourhood playground is tiny, outdated, and showing visible wear, which poses genuine safety concerns for young children and discourages outdoor activity. At a time when kids spend far too many hours indoors glued to tablets and television screens, providing safe climbing structures, swings, and cushioned play surfaces gives children an inviting place to exercise, develop motor skills, and burn energy every day after school.\n\nSecond, a revitalized playground acts as an irreplaceable outdoor gathering hub for the entire community. While our city already operates a functional library where residents can reserve books or wait briefly for a computer terminal, local parents and grandparents currently lack a welcoming green space nearby where neighbours can chat on benches while their children play together.\n\nAdmittedly, a larger library with extra computers and books would benefit students and job seekers. However, because the library already meets baseline needs whereas our aging playground is inadequate, investing in Option B delivers the most urgent improvement for neighbourhood families.",
+      "survey_options": [
+        "I think the city should build a bigger library.",
+        "I think the city should build a new playground."
+      ]
     }
   ],
   "speaking": [
@@ -1198,7 +1202,11 @@
           "badge": "Option A",
           "price": "$100",
           "specs": [
-            "2 hours children can watch comedy shows children can be involved in the show and each child receives a balloon shaped like an animal of their choice"
+            "costs $100",
+            "2 hours",
+            "children can watch comedy shows",
+            "children can be involved in the show",
+            "each child receives a balloon shaped like an animal of their choice"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_S_compare_1.jpg"
         },
@@ -1208,7 +1216,9 @@
           "badge": "Option B",
           "price": "$120 per eight",
           "specs": [
-            "Pottery Making costs $120 per eight children paint and decorate the pottery learn to make bowls, plates, or mugs, and children can take home their own creations"
+            "costs $120 per eight children",
+            "paint and decorate the pottery",
+            "learn to make bowls, plates, or mugs, and children can take home their own creations"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_S_compare_2.jpg"
         }
@@ -1219,7 +1229,9 @@
         "badge": "Alternative Choice",
         "price": "$300",
         "specs": [
-          "Comparing and Persuading Your Family Member’s Choice Eating Competition costs $300 for a variety of food children can take leftovers home children can eat as much as they want which includes hamburgers, ice cream, onions, doughnuts, and spaghetti"
+          "Costs $300",
+          "Includes hamburgers, ice cream, onions, doughnuts, and spaghetti",
+          "Children can eat as much as they want and take leftovers home"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_S_compare_3.jpg"
       },

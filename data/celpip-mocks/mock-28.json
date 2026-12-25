@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "Before applying to the program, Halma wants to",
           "options": [
             "check the program website",
             "send Alex her documents",
             "wait for Alex’s response",
             "register for the program"
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "Before applying to the program, Halma wants to",
+          "question_text": "Before applying to the program, Halma wants to"
         },
         {
           "id": "r1-q7",
@@ -1284,14 +1286,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "The school superintendent believed that",
           "options": [
             "retirement investments should be diversified.",
             "elitism should be taught in high schools.",
             "governments should redistribute wealth.",
             "public accountability should be valued."
           ],
-          "correct_index": 3
+          "correct_index": 3,
+          "stem": "The school superintendent believed that",
+          "question_text": "The school superintendent believed that"
         },
         {
           "id": "r4-q6",
@@ -1386,7 +1390,11 @@
       "prompt_text": "New Apartments Survey Your local government is planning to build new apartment buildings near the city centre and is considering two options. One option is several apartment buildings with four floors each. The other option is one apartment building with 25 floors. The government office is conducting a survey among residents to learn their opinion. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150–200 words.\n\nOption A: I prefer several apartment buildings with four floors each.\nOption B: I prefer one apartment building with 25 floors.",
       "option_a": "I prefer several apartment buildings with four floors each.",
       "option_b": "I prefer one apartment building with 25 floors.",
-      "sample_answer": "In response to the city’s residential planning survey, I strongly prefer Option A, constructing several four-storey apartment buildings, rather than building a single twenty-five-storey tower near the city centre.\n\nFirst, low-rise four-floor buildings preserve a welcoming, human-scale streetscape that blends naturally into established downtown neighbourhoods. Taller twenty-five-floor towers cast long afternoon shadows over surrounding streets, block skyline views, and often create chilly wind tunnels at sidewalk level, whereas smaller buildings allow abundant natural sunlight to reach pedestrians, trees, and ground-floor cafés.\n\nSecond, living in smaller four-storey complexes fosters far stronger neighbourly connection and day-to-day convenience. When only a few dozen households share an entrance and courtyard, residents quickly recognize one another by name, look out for deliveries, and build genuine community trust. Practically speaking, residents on the third or fourth floor can easily take the stairs during power outages or busy mornings instead of waiting ten minutes for overcrowded high-rise elevators.\n\nAdmittedly, concentrating units into one twenty-five-storey high-rise leaves a smaller building footprint on a single lot. Nevertheless, spreading homes across attractive four-floor buildings creates a warmer, more livable urban community, making Option A far preferable."
+      "sample_answer": "In response to the city’s residential planning survey, I strongly prefer Option A, constructing several four-storey apartment buildings, rather than building a single twenty-five-storey tower near the city centre.\n\nFirst, low-rise four-floor buildings preserve a welcoming, human-scale streetscape that blends naturally into established downtown neighbourhoods. Taller twenty-five-floor towers cast long afternoon shadows over surrounding streets, block skyline views, and often create chilly wind tunnels at sidewalk level, whereas smaller buildings allow abundant natural sunlight to reach pedestrians, trees, and ground-floor cafés.\n\nSecond, living in smaller four-storey complexes fosters far stronger neighbourly connection and day-to-day convenience. When only a few dozen households share an entrance and courtyard, residents quickly recognize one another by name, look out for deliveries, and build genuine community trust. Practically speaking, residents on the third or fourth floor can easily take the stairs during power outages or busy mornings instead of waiting ten minutes for overcrowded high-rise elevators.\n\nAdmittedly, concentrating units into one twenty-five-storey high-rise leaves a smaller building footprint on a single lot. Nevertheless, spreading homes across attractive four-floor buildings creates a warmer, more livable urban community, making Option A far preferable.",
+      "survey_options": [
+        "I prefer several apartment buildings with four floors each.",
+        "I prefer one apartment building with 25 floors."
+      ]
     }
   ],
   "speaking": [
@@ -1443,6 +1451,9 @@
           "badge": "Option A",
           "price": "$40",
           "specs": [
+            "$40 an hour",
+            "New instructor each lesson",
+            "Lessons available on Wednesdays only",
             "1-hour drive from your workplace"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_1.jpg"
@@ -1453,7 +1464,9 @@
           "badge": "Option B",
           "price": "$25",
           "specs": [
-            "Beautiful Music $25 an hour Lessons available every day of the week Walking distance from your workplace"
+            "costs $25",
+            "Lessons available every day of the week",
+            "Walking distance from your workplace"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_2.jpg"
         }
@@ -1464,7 +1477,10 @@
         "badge": "Alternative Choice",
         "price": "$20",
         "specs": [
-          "Comparing and Persuading North End Guitar Workshop Grey AT-100 $20 an hour Instructors are self-taught Lessons available Monday – Friday 10-minute drive from your workplace"
+          "Costs $20 an hour",
+          "Instructors are self-taught",
+          "Lessons available Monday – Friday",
+          "10-minute drive from your workplace"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/14/B/speaking/images/CE_S_compare_3.jpg"
       },

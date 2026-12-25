@@ -750,7 +750,7 @@
     {
       "part_number": 2,
       "section": "celpip_r_part2",
-      "title": "Purchase Options Sheet To: Leslie Wintergreen < lwintergreen",
+      "title": "Purchase Options Sheet",
       "duration_seconds": 540,
       "inline_cloze_text": "Subject: Purchase Options Sheet To: Leslie Wintergreen < lwintergreen@mailmail.ca > From: Tommy Jones < tommy@tommys-used-cars.com > Dear Leslie Wintergreen, Thank you for visiting our lot yesterday. We are glad that you have chosen Tommy’s for your used car purchase. I’ve researched our wide range of inventory and have created [[BLANK:1]] All the vehicles except the fourth one have [[BLANK:2]] , as indicated. All of the cars [[BLANK:3]] You mentioned that you wanted a car with [[BLANK:4]] , so I would recommend the vehicle pictured in the bottom right corner. Since you feel strongly about buying a car with very low mileage, I am also going to check my friend’s lot on Monday to see what he has available. I will send you the details afterwards. [[BLANK:5]] , please let me know if you’d like to test drive any of these four cars this weekend. Regards, Tommy",
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_08_a.jpg?v=1798214980",
@@ -1284,14 +1284,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "James Connaught and Heather Weiller have opposing viewpoints regarding",
           "options": [
             "government involvement in patent regulations.",
             "life expectancy in economically struggling nations.",
             "monopolistic tendencies among large drug firms.",
             "satisfaction among medical insurance companies."
           ],
-          "correct_index": 2
+          "correct_index": 2,
+          "stem": "James Connaught and Heather Weiller have opposing viewpoints regarding",
+          "question_text": "James Connaught and Heather Weiller have opposing viewpoints regarding"
         },
         {
           "id": "r4-q6",
@@ -1386,7 +1388,11 @@
       "prompt_text": "Barbecues on Balconies Survey Your apartment manager is surveying your opinion about people using barbecues on their apartment balconies. The apartment balconies are small. Some residents think that because barbecues can cause smoke and catch fire, they should not be allowed. However, others think that using barbecues should be allowed because people like to enjoy summer food at their home. Your manager asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Residents should not be allowed to use barbecues on their balconies.\nOption B: Residents should be allowed to use barbecues on their balconies.",
       "option_a": "Residents should not be allowed to use barbecues on their balconies.",
       "option_b": "Residents should be allowed to use barbecues on their balconies.",
-      "sample_answer": "In my opinion, residents should not be allowed to use barbecues on their apartment balconies. While grilling outdoors is an enjoyable summer tradition, safety and neighbourly comfort must come first in a multi-unit residential building with compact balconies.\n\nFirst, operating propane, charcoal, or high-heat grills in tight balcony spaces poses a serious fire hazard. On small balconies, heat and stray sparks sit dangerously close to vinyl siding, patio furniture, and overhead overhangs. Even one distracted cook or grease flare-up can ignite a fire that endangers dozens of families sharing the same structure.\n\nSecond, balcony grilling creates unavoidable smoke and lingering food odours for surrounding units. Because apartment balconies are stacked closely together, thick smoke drifts straight through neighbours' open windows and screen doors, triggering allergies or asthma and ruining freshly washed laundry hanging nearby.\n\nAdmittedly, many tenants look forward to cooking burgers and vegetables outdoors during warm weather. However, management could satisfy that desire safely by setting up one shared barbecue station in a designated courtyard away from building walls.\n\nFor everyone's safety and air quality, Option A is clearly the most responsible policy."
+      "sample_answer": "In my opinion, residents should not be allowed to use barbecues on their apartment balconies. While grilling outdoors is an enjoyable summer tradition, safety and neighbourly comfort must come first in a multi-unit residential building with compact balconies.\n\nFirst, operating propane, charcoal, or high-heat grills in tight balcony spaces poses a serious fire hazard. On small balconies, heat and stray sparks sit dangerously close to vinyl siding, patio furniture, and overhead overhangs. Even one distracted cook or grease flare-up can ignite a fire that endangers dozens of families sharing the same structure.\n\nSecond, balcony grilling creates unavoidable smoke and lingering food odours for surrounding units. Because apartment balconies are stacked closely together, thick smoke drifts straight through neighbours' open windows and screen doors, triggering allergies or asthma and ruining freshly washed laundry hanging nearby.\n\nAdmittedly, many tenants look forward to cooking burgers and vegetables outdoors during warm weather. However, management could satisfy that desire safely by setting up one shared barbecue station in a designated courtyard away from building walls.\n\nFor everyone's safety and air quality, Option A is clearly the most responsible policy.",
+      "survey_options": [
+        "Residents should not be allowed to use barbecues on their balconies.",
+        "Residents should be allowed to use barbecues on their balconies."
+      ]
     }
   ],
   "speaking": [

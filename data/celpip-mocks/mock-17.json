@@ -750,7 +750,7 @@
     {
       "part_number": 2,
       "section": "celpip_r_part2",
-      "title": "Mary’s Party To: Jenny Smith < jsmith@treswell.bc.ca > From:",
+      "title": "Mary’s Party",
       "duration_seconds": 540,
       "inline_cloze_text": "Subject: Mary’s Party To: Jenny Smith < jsmith@treswell.bc.ca > From: Darrell Smith < dsmith@sterlings.ca > Hi Jenny, Mary’s birthday party is this Saturday evening. I think that ordering Earth Crust Pizza will save a lot of running around as there is [[BLANK:1]] . All we need to do is order. They also offer some good deals, and their pizza is cheap and tasty. Mary has a friend who doesn’t eat meat, so we need to include a [[BLANK:2]] or Vegetarian pizza. Earth Crust Pizza also sells pasta and we can order [[BLANK:3]] without meat. Alternatively, we can order a [[BLANK:4]] and ensure that it’s one-quarter Greek. I’ll give them a call and find out. Finally, for each large pizza we buy, we can also get [[BLANK:5]] delivered to us for two bucks.Let me know what you think.Darrell",
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_09_a.jpg?v=1798214981",
@@ -1284,14 +1284,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to the author,",
           "options": [
             "Road racing fosters real human fellowship.",
             "Trail runners are stronger competitors.",
             "Race winning is paramount for trail runners.",
             "Higher safety for road runners is a myth."
           ],
-          "correct_index": 3
+          "correct_index": 3,
+          "stem": "According to the author,",
+          "question_text": "According to the author,"
         },
         {
           "id": "r4-q6",
@@ -1387,7 +1389,11 @@
       "prompt_text": "Scent-Free Workplace Survey Your manager is surveying your opinion about a scent-free workplace where perfumes and strong smells are not allowed. Many other workplaces in the city already have this policy. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: The workplace should have a scent-free policy.\nOption B: The workplace should allow people to wear scents.",
       "option_a": "The workplace should have a scent-free policy.",
       "option_b": "The workplace should allow people to wear scents.",
-      "sample_answer": "I strongly support Option A: implementing a scent-free policy across our workplace. Adopting a fragrance-free standard, as many offices and public buildings in our city already have, is a simple measure that protects employee health and productivity.\n\nFirst, strong perfumes, colognes, and scented lotions pose genuine medical difficulties for many people. In an enclosed office with shared ventilation, lingering artificial fragrances cannot be escaped, frequently triggering severe migraines, dizziness, asthma flare-ups, and allergic reactions among sensitive staff members and visiting clients. Nobody should have to endure physical discomfort or take sick leave simply because a colleague sitting nearby wore heavy cologne.\n\nSecond, a scent-free environment improves daily concentration. Even for employees without clinical allergies, competing floral or musky smells in small meeting rooms can be distracting during long collaborative sessions.\n\nAdmittedly, some individuals enjoy wearing signature fragrances as a form of personal style and confidence. However, employees remain completely free to wear their favourite scents outside office hours on evenings and weekends.\n\nUltimately, prioritizing clean, neutral air ensures an inclusive and comfortable workplace for everyone, making Option A the right choice."
+      "sample_answer": "I strongly support Option A: implementing a scent-free policy across our workplace. Adopting a fragrance-free standard, as many offices and public buildings in our city already have, is a simple measure that protects employee health and productivity.\n\nFirst, strong perfumes, colognes, and scented lotions pose genuine medical difficulties for many people. In an enclosed office with shared ventilation, lingering artificial fragrances cannot be escaped, frequently triggering severe migraines, dizziness, asthma flare-ups, and allergic reactions among sensitive staff members and visiting clients. Nobody should have to endure physical discomfort or take sick leave simply because a colleague sitting nearby wore heavy cologne.\n\nSecond, a scent-free environment improves daily concentration. Even for employees without clinical allergies, competing floral or musky smells in small meeting rooms can be distracting during long collaborative sessions.\n\nAdmittedly, some individuals enjoy wearing signature fragrances as a form of personal style and confidence. However, employees remain completely free to wear their favourite scents outside office hours on evenings and weekends.\n\nUltimately, prioritizing clean, neutral air ensures an inclusive and comfortable workplace for everyone, making Option A the right choice.",
+      "survey_options": [
+        "The workplace should have a scent-free policy.",
+        "The workplace should allow people to wear scents."
+      ]
     }
   ],
   "speaking": [

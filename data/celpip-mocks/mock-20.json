@@ -1039,14 +1039,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to Demi Vazquez, what should employees do",
           "options": [
             "Employees need PIPs for their daily work.",
             "Employees should show initiative.",
             "Employers should set ambitious goals.",
             "Employers need outside resources."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "According to Demi Vazquez, what should employees do",
+          "question_text": "According to Demi Vazquez, what should employees do"
         },
         {
           "id": "r4-q6",
@@ -1142,7 +1144,11 @@
       "prompt_text": "Class Schedule Survey Your college is surveying your opinion about evening class schedules. Currently, evening classes are offered once per week, 3 hours each class. The college is considering changing the schedule to two evenings per week, 1.5 hours each class. The college has asked you to complete an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I want to keep my current schedule of 3-hour classes, once per week.\nOption B: I want to change my schedule to 1.5-hour classes, twice per week.",
       "option_a": "I want to keep my current schedule of 3-hour classes, once per week.",
       "option_b": "I want to change my schedule to 1.5-hour classes, twice per week.",
-      "sample_answer": "In my opinion, the college should change the evening class schedule to two 1.5-hour sessions per week instead of keeping a single 3-hour class. I believe shorter, more frequent classes would significantly improve student learning and engagement.\n\nFirst, maintaining concentration for three consecutive hours in the evening is extremely challenging, especially for students who have already worked a full-time shift during the day. By the third hour, mental fatigue sets in and it becomes much harder to absorb complex material or participate actively in discussions. Splitting the time into two 90-minute sessions would keep energy levels high and make every lecture more productive.\n\nSecond, meeting twice a week reinforces memory retention. Reviewing concepts every few days allows students to practice what they learned, ask timely questions about homework, and stay steadily on track rather than cramming everything into a single weekly sitting.\n\nAdmittedly, coming to campus once a week saves commuting time for students who live far away. However, the quality of learning should be the top priority, and shorter classes lead to far better academic outcomes.\n\nTherefore, I strongly favour switching to the twice-weekly 1.5-hour schedule."
+      "sample_answer": "In my opinion, the college should change the evening class schedule to two 1.5-hour sessions per week instead of keeping a single 3-hour class. I believe shorter, more frequent classes would significantly improve student learning and engagement.\n\nFirst, maintaining concentration for three consecutive hours in the evening is extremely challenging, especially for students who have already worked a full-time shift during the day. By the third hour, mental fatigue sets in and it becomes much harder to absorb complex material or participate actively in discussions. Splitting the time into two 90-minute sessions would keep energy levels high and make every lecture more productive.\n\nSecond, meeting twice a week reinforces memory retention. Reviewing concepts every few days allows students to practice what they learned, ask timely questions about homework, and stay steadily on track rather than cramming everything into a single weekly sitting.\n\nAdmittedly, coming to campus once a week saves commuting time for students who live far away. However, the quality of learning should be the top priority, and shorter classes lead to far better academic outcomes.\n\nTherefore, I strongly favour switching to the twice-weekly 1.5-hour schedule.",
+      "survey_options": [
+        "I want to keep my current schedule of 3-hour classes, once per week.",
+        "I want to change my schedule to 1.5-hour classes, twice per week."
+      ]
     }
   ],
   "speaking": [

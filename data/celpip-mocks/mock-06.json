@@ -674,14 +674,16 @@
         {
           "id": "r1-q6",
           "number": 6,
-          "prompt": "Question 6",
+          "prompt": "The author argues that the proposed one-passenger rule",
           "options": [
             "might stop new drivers from practicing.",
             "will put more new drivers on the road.",
             "may prevent young people from getting around.",
             "will make parents of new drivers more responsible."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "The author argues that the proposed one-passenger rule",
+          "question_text": "The author argues that the proposed one-passenger rule"
         },
         {
           "id": "r1-q7",
@@ -1039,14 +1041,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to the passage, province-wide standardized testing is",
           "options": [
             "outdated.",
             "jeopardized.",
             "invaluable.",
             "divisive."
           ],
-          "correct_index": 3
+          "correct_index": 3,
+          "stem": "According to the passage, province-wide standardized testing is",
+          "question_text": "According to the passage, province-wide standardized testing is"
         },
         {
           "id": "r4-q6",
@@ -1141,7 +1145,11 @@
       "prompt_text": "Your community centre is surveying your opinion on a new event happening every Saturday in the park near your home. There are two events being considered. One suggestion is a vegetable and fruit market. The other suggestion is a second-hand furniture and appliance market. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I would like to have a vegetable and fruit market every Saturday in the park.\nOption B: I would like to have a second-hand furniture and appliance market every Saturday in the park.",
       "option_a": "I would like to have a vegetable and fruit market every Saturday in the park.",
       "option_b": "I would like to have a second-hand furniture and appliance market every Saturday in the park.",
-      "sample_answer": "In my opinion, having a vegetable and fruit market every Saturday in the local park would be a much better choice. I believe it would encourage healthier eating habits and create a stronger sense of community. To begin with, a weekly farmers' market would give residents easy access to fresh, locally grown produce. People could purchase seasonal fruits and vegetables directly from local farmers, often at reasonable prices. For example, families could buy fresh ingredients for their weekly meals while supporting small businesses in the area. This would also encourage people to eat more nutritious food and make healthier lifestyle choices. Furthermore, the market would create a pleasant social atmosphere in the neighborhood. Residents could meet their neighbors, interact with local vendors, and enjoy spending time outdoors. It could also become a popular weekend activity for families. Admittedly, a second-hand furniture and appliance market would help people find affordable household items and reduce waste. However, such purchases are less frequent, whereas fresh produce is something most households need every week. All things considered, I strongly support having a vegetable and fruit market because it promotes healthy living, supports local farmers, and brings the community together."
+      "sample_answer": "In my opinion, having a vegetable and fruit market every Saturday in the local park would be a much better choice. I believe it would encourage healthier eating habits and create a stronger sense of community. To begin with, a weekly farmers' market would give residents easy access to fresh, locally grown produce. People could purchase seasonal fruits and vegetables directly from local farmers, often at reasonable prices. For example, families could buy fresh ingredients for their weekly meals while supporting small businesses in the area. This would also encourage people to eat more nutritious food and make healthier lifestyle choices. Furthermore, the market would create a pleasant social atmosphere in the neighborhood. Residents could meet their neighbors, interact with local vendors, and enjoy spending time outdoors. It could also become a popular weekend activity for families. Admittedly, a second-hand furniture and appliance market would help people find affordable household items and reduce waste. However, such purchases are less frequent, whereas fresh produce is something most households need every week. All things considered, I strongly support having a vegetable and fruit market because it promotes healthy living, supports local farmers, and brings the community together.",
+      "survey_options": [
+        "I would like to have a vegetable and fruit market every Saturday in the park.",
+        "I would like to have a second-hand furniture and appliance market every Saturday in the park."
+      ]
     }
   ],
   "speaking": [

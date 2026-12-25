@@ -1033,14 +1033,16 @@
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "According to the passage, the long-term solution to Canada's reliance on foreign caregivers involves",
           "options": [
             "better budgeting for senior-care programs.",
             "better schooling in childcare programs.",
             "improved protection against harassment.",
             "quicker availability of open work permits."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "According to the passage, the long-term solution to Canada's reliance on foreign caregivers involves",
+          "question_text": "According to the passage, the long-term solution to Canada's reliance on foreign caregivers involves"
         },
         {
           "id": "r4-q6",
@@ -1135,7 +1137,11 @@
       "prompt_text": "Your children’s grade 5 class teacher likes to take the children on field trips to museums or parks. Sometimes the teacher takes the children on public buses. Some parents are unhappy. They say the school should always use school buses even though it is more expensive. You have been asked to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: Public Transit: I think it’s okay for children to travel on public transit.\nOption B: School Buses: I would prefer children only travel on school buses.",
       "option_a": "Public Transit: I think it’s okay for children to travel on public transit.",
       "option_b": "School Buses: I would prefer children only travel on school buses.",
-      "sample_answer": "In my opinion, using public transit for school field trips is a reasonable and practical choice. I believe it helps children develop independence and teaches them valuable skills while keeping transportation costs under control. To begin with, travelling on public buses gives children an opportunity to become familiar with the public transportation system. They can learn how to read schedules, recognize bus stops, and follow basic safety rules. For example, under their teacher’s supervision, students can practice getting on and off the bus safely and behaving appropriately in public places. These experiences can prepare them for everyday situations as they grow older. Furthermore, public transit is generally more affordable than hiring school buses. Schools can use the money saved on transportation for educational activities, learning materials, or other important resources. This would allow more students to participate in enjoyable and educational field trips. Admittedly, school buses may offer greater convenience and make it easier to keep students together. However, with proper supervision and clear safety instructions, public transportation can also be a safe option. All things considered, I support using public transit because it promotes independence, reduces school expenses, and provides children with valuable real-life experiences."
+      "sample_answer": "In my opinion, using public transit for school field trips is a reasonable and practical choice. I believe it helps children develop independence and teaches them valuable skills while keeping transportation costs under control. To begin with, travelling on public buses gives children an opportunity to become familiar with the public transportation system. They can learn how to read schedules, recognize bus stops, and follow basic safety rules. For example, under their teacher’s supervision, students can practice getting on and off the bus safely and behaving appropriately in public places. These experiences can prepare them for everyday situations as they grow older. Furthermore, public transit is generally more affordable than hiring school buses. Schools can use the money saved on transportation for educational activities, learning materials, or other important resources. This would allow more students to participate in enjoyable and educational field trips. Admittedly, school buses may offer greater convenience and make it easier to keep students together. However, with proper supervision and clear safety instructions, public transportation can also be a safe option. All things considered, I support using public transit because it promotes independence, reduces school expenses, and provides children with valuable real-life experiences.",
+      "survey_options": [
+        "Public Transit: I think it’s okay for children to travel on public transit.",
+        "School Buses: I would prefer children only travel on school buses."
+      ]
     }
   ],
   "speaking": [

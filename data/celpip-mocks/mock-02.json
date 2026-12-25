@@ -1272,26 +1272,30 @@
         {
           "id": "r4-q4",
           "number": 4,
-          "prompt": "Question 4",
+          "prompt": "According to Katarina Bakir, the ongoing cuts to government arts funding will likely lead to",
           "options": [
             "a decrease in the number of working artists.",
             "a decrease in government income tax rates.",
             "an increase in the quality and integrity of art.",
             "an increase in private funding for the arts."
           ],
-          "correct_index": 0
+          "correct_index": 0,
+          "stem": "According to Katarina Bakir, the ongoing cuts to government arts funding will likely lead to",
+          "question_text": "According to Katarina Bakir, the ongoing cuts to government arts funding will likely lead to"
         },
         {
           "id": "r4-q5",
           "number": 5,
-          "prompt": "Question 5",
+          "prompt": "The Canadian government has a long history of",
           "options": [
             "eliminating public funding of visual and performing arts.",
             "government commitment to supporting Canadian artists.",
             "increased public participation in local arts orginizations.",
             "private sector funding for the arts across Canada."
           ],
-          "correct_index": 1
+          "correct_index": 1,
+          "stem": "The Canadian government has a long history of",
+          "question_text": "The Canadian government has a long history of"
         },
         {
           "id": "r4-q6",
@@ -1385,7 +1389,11 @@
       "prompt_text": "Childcare Survey You work in a very big office. There is a popular and cheap restaurant in the building. The boss is thinking of removing the restaurant and replacing it with a childcare facility for the working parents in the office.You have been asked to respond to an opinion survey. Choose the option that you prefer. Why do you prefer your choice? Explain the reasons for your choice. Write about 150-200 words.\n\nOption A: I think we should keep the restaurant.\nOption B: I think we should replace the restaurant with a childcare facility.",
       "option_a": "I think we should keep the restaurant.",
       "option_b": "I think we should replace the restaurant with a childcare facility.",
-      "sample_answer": "In my opinion, replacing the restaurant with a childcare facility would be a much better decision. I believe this change would provide valuable support for working parents and create a more family-friendly workplace. To begin with, having childcare services in the office building would save parents considerable time and reduce their daily stress. Instead of travelling to a separate daycare center, employees could drop off their children before work and check on them during breaks. This convenience would allow parents to focus more effectively on their responsibilities. Furthermore, providing childcare would improve employee satisfaction and productivity. Parents would feel more comfortable knowing that their children are nearby and receiving proper care. For instance, employees would be less likely to worry about unexpected childcare arrangements or rush out of the office to deal with family-related issues. Admittedly, keeping the restaurant would be convenient and affordable for all employees. However, people can bring homemade meals or purchase food from nearby restaurants, whereas finding reliable childcare can be much more challenging and expensive. All things considered, I strongly support replacing the restaurant with a childcare facility because it would better meet employees' essential needs and promote a healthier work-life balance."
+      "sample_answer": "In my opinion, replacing the restaurant with a childcare facility would be a much better decision. I believe this change would provide valuable support for working parents and create a more family-friendly workplace. To begin with, having childcare services in the office building would save parents considerable time and reduce their daily stress. Instead of travelling to a separate daycare center, employees could drop off their children before work and check on them during breaks. This convenience would allow parents to focus more effectively on their responsibilities. Furthermore, providing childcare would improve employee satisfaction and productivity. Parents would feel more comfortable knowing that their children are nearby and receiving proper care. For instance, employees would be less likely to worry about unexpected childcare arrangements or rush out of the office to deal with family-related issues. Admittedly, keeping the restaurant would be convenient and affordable for all employees. However, people can bring homemade meals or purchase food from nearby restaurants, whereas finding reliable childcare can be much more challenging and expensive. All things considered, I strongly support replacing the restaurant with a childcare facility because it would better meet employees' essential needs and promote a healthier work-life balance.",
+      "survey_options": [
+        "I think we should keep the restaurant.",
+        "I think we should replace the restaurant with a childcare facility."
+      ]
     }
   ],
   "speaking": [
