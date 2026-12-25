@@ -76,105 +76,6 @@ TASK_VISUAL_RULES = {
 def get_row(qid):
     return SB.table("exam_questions").select("*").eq("id", qid).single().execute().data
 
-def _xml_esc(s):
-    return (
-        str(s or "")
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-        .replace("'", "&apos;")
-    )
-
-def _wrap_words(text, max_chars):
-    words = re.sub(r"\s+", " ", str(text or "")).strip().split(" ")
-    words = [w for w in words if w]
-    lines, cur = [], ""
-    for w in words:
-        if not cur:
-            cur = w
-        elif len(cur) + 1 + len(w) <= max_chars:
-            cur += " " + w
-        else:
-            lines.append(cur)
-            cur = w
-    if cur:
-        lines.append(cur)
-    return lines
-
-def _compress_to_jpeg_data_uri(raw_bytes, ct="image/jpeg"):
-    try:
-        import io
-        from PIL import Image
-        im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
-        im.thumbnail((384, 272))
-        buf = io.BytesIO()
-        im.save(buf, format="JPEG", quality=84, optimize=True)
-        return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-    except Exception:
-        return f"data:{ct};base64," + base64.b64encode(raw_bytes).decode("ascii")
-
-def _fetch_pixabay_data_uri(query, used_urls):
-    px_key = ENV.get("PIXABAY_API_KEY")
-    if not px_key or not str(query or "").strip():
-        return None
-    words = re.sub(r"[^a-zA-Z0-9\s]", " ", str(query)).strip().split()
-    candidates = [" ".join(words[:3]), " ".join(words[:2]), words[0] if words else ""]
-    for q in candidates:
-        if not q:
-            continue
-        try:
-            u = f"https://pixabay.com/api/?key={urllib.parse.quote(px_key)}&q={urllib.parse.quote(q)}&image_type=photo&orientation=horizontal&safesearch=true&per_page=8"
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-            data = json.loads(urllib.request.urlopen(req, timeout=12).read().decode("utf-8"))
-            hits = data.get("hits") or []
-            chosen = next((h for h in hits if h.get("webformatURL") and h["webformatURL"] not in used_urls), hits[0] if hits else None)
-            img_url = (chosen or {}).get("webformatURL") or (chosen or {}).get("previewURL")
-            if not img_url:
-                continue
-            used_urls.add(img_url)
-            ireq = urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"})
-            ibytes = urllib.request.urlopen(ireq, timeout=15).read()
-            if len(ibytes) > 1000:
-                return _compress_to_jpeg_data_uri(ibytes)
-        except Exception:
-            continue
-    return None
-
-def _gen_spot_photo_data_uri(photo_prompt, pixabay_query=None, used_urls=None):
-    if used_urls is None:
-        used_urls = set()
-    clean_pr = (
-        "Clean commercial daylight product or subject photograph, centered subject, crisp focus, plain clean background, "
-        "strictly NO text, NO words, NO letters, NO numbers, NO watermarks: " + str(photo_prompt or "")
-    )[:520]
-    cf_acc = ENV.get("CLOUDFLARE_ACCOUNT_ID")
-    cf_tok = ENV.get("CLOUDFLARE_API_TOKEN")
-    if cf_acc and cf_tok:
-        try:
-            url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-            body = json.dumps({"prompt": clean_pr, "steps": 4, "width": 384, "height": 256}).encode("utf-8")
-            req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {cf_tok}", "Content-Type": "application/json"})
-            resp = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
-            b64 = (resp.get("result") or {}).get("image")
-            if b64:
-                return _compress_to_jpeg_data_uri(base64.b64decode(b64), "image/png")
-        except Exception as cf_err:
-            if not ENV.get("PIXABAY_API_KEY") and "429" in str(cf_err):
-                time.sleep(5)
-                try:
-                    resp = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
-                    b64 = (resp.get("result") or {}).get("image")
-                    if b64:
-                        return _compress_to_jpeg_data_uri(base64.b64decode(b64), "image/png")
-                except Exception:
-                    pass
-    if pixabay_query:
-        px_uri = _fetch_pixabay_data_uri(pixabay_query, used_urls)
-        if px_uri:
-            return px_uri
-    return None
-
 def generate_r2_svg(row):
     api_key = ENV.get("GEMINI_API_KEY")
     if not api_key:
@@ -182,190 +83,42 @@ def generate_r2_svg(row):
     c = dict(row.get("content") or {})
     title = str(row.get("title") or "Informational Brochure").strip()
     text = str(c.get("passage_text") or c.get("passage") or c.get("document_2") or c.get("prompt_text") or "").strip()
-    cloze = str(c.get("inline_cloze_text") or c.get("document_2") or "").strip()
-    mcqs = "\n".join(
-        f"Q{i+1}: {q.get('prompt','')} -> {' | '.join(q.get('options') or [])}"
-        for i, q in enumerate(c.get("mcq_items") or [])
-        if isinstance(q, dict)
-    )
-    if len(text) < 20:
-        raise RuntimeError("No readable passage_text found to build R2 brochure diagram.")
-
-    extract_prompt = f"""You are designing an authentic, visually rich CELPIP Reading Part 2 brochure/catalog/flyer diagram.
-Convert the source material below into a structured JSON specification for our hybrid photo+vector brochure renderer.
-STRICT RULES:
-1. NEVER write "CELPIP", "Reading Part 2", or "Apply a Diagram" in brand_header or brand_subheader! Make it a realistic Canadian business catalog, menu, hotel listing, or event flyer.
-2. Preserve EVERY SINGLE factual detail, price, time, duration, date, phone/website, location, warranty rule, and footnote verbatim so all questions are 100% answerable from the diagram alone.
-3. Choose "layout": "photo_catalog" (3-4 stacked comparison rows with left photo, middle bullets, right price/time box) OR "illustrated_flyer" (2-column flyer cards with photo thumbnails + bottom guidelines box).
-4. Provide 3-4 items in "items", each with a vivid text-free "photo_prompt" describing ONLY the physical object/food/place/activity.
-Return ONLY valid JSON:
-{{"layout":"photo_catalog","brand_header":"...","brand_subheader":"...","accent_color":"#1e3a8a","items":[{{"name":"...","badge_or_price":"...","secondary_meta":"...","rating_stars":0,"bullets":["..."],"photo_prompt":"...","pixabay_query":"2-3 simple English photo nouns"}}],"footer_notes":["..."]}}
+    if len(text) < 30:
+        raise RuntimeError("No readable passage_text found to build R2 SVG diagram.")
+    prompt = f"""Create a clean, crisp, modern, official CELPIP Reading Part 2 informational brochure/schedule/diagram as a SINGLE standalone SVG.
+Rules:
+- Root element MUST be: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" font-family="Arial, Helvetica, sans-serif">
+- Light clean white/slate card layout with a dark header banner, distinct colored section boxes/tables, clear typography, zero overlapping text.
+- Include ALL key facts, names, locations, times, prices, and rules EXACTLY as written in the source text below. Do NOT invent fake numbers or gibberish.
+- Output ONLY the raw <svg>...</svg> markup (no markdown fences, no commentary).
 
 Title: {title}
-Source Text:
-{text[:3200]}
-Questions/Email Context:
-{cloze[:1000]}
-{mcqs[:1200]}"""
+Source text:
+{text[:3000]}"""
 
-    models = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"]
-    spec = None
+    models = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"]
+    svg_text = None
     last_err = None
     for model in models:
         try:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
             body = json.dumps({
-                "contents": [{"parts": [{"text": extract_prompt}]}],
-                "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "maxOutputTokens": 3000},
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.15, "maxOutputTokens": 4096},
             }).encode("utf-8")
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-            with urllib.request.urlopen(req, timeout=35) as resp:
+            with urllib.request.urlopen(req, timeout=30) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            raw_json = re.sub(r"^```json\s*|```$", "", data["candidates"][0]["content"]["parts"][0]["text"].strip(), flags=re.I).strip()
-            parsed = json.loads(raw_json)
-            if isinstance(parsed.get("items"), list) and len(parsed["items"]) >= 2:
-                spec = parsed
+            txt = data["candidates"][0]["content"]["parts"][0]["text"]
+            txt = re.sub(r"^```(?:svg|xml|html)?|```$", "", txt.strip(), flags=re.I | re.M).strip()
+            if "<svg" in txt and "</svg>" in txt:
+                svg_text = txt[txt.index("<svg"):txt.rindex("</svg>") + 6]
                 break
         except Exception as e:
             last_err = e
-    if not spec:
-        raise RuntimeError(f"Gemini R2 spec extraction failed: {last_err}")
-
-    items = spec["items"][:4]
-    used_urls = set()
-    for it in items:
-        q_fallback = it.get("pixabay_query") or " ".join(re.sub(r"[^a-zA-Z0-9\s]", " ", str(it.get("name") or "")).split()[:3])
-        it["photo_uri"] = _gen_spot_photo_data_uri(it.get("photo_prompt") or it.get("name"), q_fallback, used_urls)
-
-    palettes = [
-        ("#1e3a8a", "#eff6ff", "#dbeafe", "#1e40af"),
-        ("#0f5132", "#ecfdf5", "#d1fae5", "#065f46"),
-        ("#7c2d12", "#fff7ed", "#ffedd5", "#9a3412"),
-        ("#155e75", "#ecfeff", "#cffafe", "#0e7490"),
-    ]
-    primary, light_bg, badge_bg, badge_txt = palettes[len(title) % len(palettes)]
-    header_title = re.sub(r"celpip|reading\s+part\s*2|apply\s+a\s+diagram", "", str(spec.get("brand_header") or title), flags=re.I).strip() or title
-    subheader = re.sub(r"celpip|reading\s+part\s*2|apply\s+a\s+diagram", "", str(spec.get("brand_subheader") or ""), flags=re.I).strip()
-
-    W, pad_x = 980, 24
-    inner_w = W - pad_x * 2
-    header_h = 86 if subheader else 68
-    cursor_y = 20 + header_h + 16
-    defs, blocks = [], []
-
-    if spec.get("layout") == "illustrated_flyer":
-        gap = 16
-        card_w = (inner_w - gap) // 2
-        for r in range(0, len(items), 2):
-            pair = items[r:r + 2]
-            heights = []
-            for it in pair:
-                bl_cnt = sum(max(1, len(_wrap_words(b, 50))) for b in (it.get("bullets") or []))
-                m_extra = (22 if it.get("badge_or_price") else 0) + (20 if it.get("secondary_meta") else 0)
-                heights.append(max(255, 154 + m_extra + bl_cnt * 19 + len(it.get("bullets") or []) * 4 + 18))
-            row_h = max(heights)
-            for c_idx, it in enumerate(pair):
-                g_idx = r + c_idx
-                cx = pad_x + c_idx * (card_w + gap)
-                cy = cursor_y
-                tw, th, tx, ty = 148, 104, cx + 14, cy + 48
-                cid = f"r2f_{g_idx}"
-                defs.append(f'<clipPath id="{cid}"><rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="7"/></clipPath>')
-                if it.get("photo_uri"):
-                    p_svg = f'<rect x="{tx-1}" y="{ty-1}" width="{tw+2}" height="{th+2}" rx="8" fill="#e2e8f0" stroke="#cbd5e1"/><image href="{it["photo_uri"]}" x="{tx}" y="{ty}" width="{tw}" height="{th}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>'
-                else:
-                    p_svg = f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="7" fill="{light_bg}" stroke="#cbd5e1"/>'
-                rx, ry, sm = tx + tw + 14, ty + 22, ""
-                if it.get("badge_or_price"):
-                    for pl in _wrap_words(it["badge_or_price"], 28):
-                        sm += f'<text x="{rx}" y="{ry}" fill="{badge_txt}" font-size="14.5" font-weight="800">{_xml_esc(pl)}</text>'
-                        ry += 19
-                    ry += 4
-                if it.get("secondary_meta"):
-                    for sl in _wrap_words(it["secondary_meta"], 30):
-                        sm += f'<text x="{rx}" y="{ry}" fill="#334155" font-size="13" font-weight="600">{_xml_esc(sl)}</text>'
-                        ry += 18
-                by, b_svg = ty + th + 22, ""
-                for b in (it.get("bullets") or []):
-                    for li, ln in enumerate(_wrap_words(b, 54)):
-                        if li == 0:
-                            b_svg += f'<circle cx="{cx+19}" cy="{by-4.5}" r="2.6" fill="{primary}"/>'
-                        b_svg += f'<text x="{cx+29}" y="{by}" fill="#1e293b" font-size="13.5" font-weight="500">{_xml_esc(ln)}</text>'
-                        by += 18.5
-                    by += 4
-                blocks.append(f'<g><rect x="{cx}" y="{cy}" width="{card_w}" height="{row_h}" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><rect x="{cx}" y="{cy}" width="{card_w}" height="36" rx="10" fill="{badge_bg}"/><rect x="{cx}" y="{cy+24}" width="{card_w}" height="12" fill="{badge_bg}"/><text x="{cx+14}" y="{cy+24}" fill="{primary}" font-size="15.5" font-weight="800">{_xml_esc(str(it.get("name") or "")[:46])}</text>{p_svg}{sm}{b_svg}</g>')
-            cursor_y += row_h + gap
-    else:
-        img_col_w, meta_col_w = 216, 224
-        body_col_w = inner_w - img_col_w - meta_col_w
-        for idx, it in enumerate(items):
-            wb = [_wrap_words(b, 56) for b in (it.get("bullets") or [])]
-            b_cnt = sum(max(1, len(x)) for x in wb)
-            t_lines = _wrap_words(it.get("name") or f"Option {idx+1}", 42)
-            row_h = max(164, 24 + len(t_lines) * 22 + b_cnt * 20 + len(wb) * 5 + 16)
-            row_y = cursor_y
-            ix, iw = pad_x + 14, img_col_w - 28
-            ih = min(136, row_h - 28)
-            iy = row_y + (row_h - ih) // 2
-            cid = f"r2c_{idx}"
-            defs.append(f'<clipPath id="{cid}"><rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="8"/></clipPath>')
-            if it.get("photo_uri"):
-                p_svg = f'<rect x="{ix-1}" y="{iy-1}" width="{iw+2}" height="{ih+2}" rx="9" fill="#e2e8f0" stroke="#cbd5e1"/><image href="{it["photo_uri"]}" x="{ix}" y="{iy}" width="{iw}" height="{ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#{cid})"/>'
-            else:
-                p_svg = f'<rect x="{ix}" y="{iy}" width="{iw}" height="{ih}" rx="8" fill="{light_bg}" stroke="#cbd5e1"/>'
-            bx, ty, body_svg = pad_x + img_col_w + 14, row_y + 28, ""
-            for tl in t_lines:
-                body_svg += f'<text x="{bx}" y="{ty}" fill="{primary}" font-size="18" font-weight="800">{_xml_esc(tl)}</text>'
-                ty += 22
-            ty += 4
-            for bl in wb:
-                for li, ln in enumerate(bl):
-                    if li == 0:
-                        body_svg += f'<circle cx="{bx+5}" cy="{ty-4.5}" r="2.8" fill="{primary}"/>'
-                    body_svg += f'<text x="{bx+16}" y="{ty}" fill="#1e293b" font-size="14" font-weight="500">{_xml_esc(ln)}</text>'
-                    ty += 19.5
-                ty += 5
-            mx = pad_x + img_col_w + body_col_w
-            my = row_y + 32
-            meta_svg = f'<rect x="{mx}" y="{row_y+1}" width="{meta_col_w-1}" height="{row_h-2}" fill="{light_bg}"/><line x1="{mx}" y1="{row_y}" x2="{mx}" y2="{row_y+row_h}" stroke="#cbd5e1" stroke-width="1.2"/>'
-            if it.get("badge_or_price"):
-                for pl in _wrap_words(it["badge_or_price"], 22):
-                    meta_svg += f'<text x="{mx + meta_col_w/2}" y="{my}" fill="{badge_txt}" font-size="16" font-weight="800" text-anchor="middle">{_xml_esc(pl)}</text>'
-                    my += 21
-                my += 8
-            if it.get("secondary_meta"):
-                for sl in _wrap_words(it["secondary_meta"], 25):
-                    meta_svg += f'<text x="{mx + meta_col_w/2}" y="{my}" fill="#334155" font-size="13.5" font-weight="600" text-anchor="middle">{_xml_esc(sl)}</text>'
-                    my += 18.5
-            blocks.append(f'<g><rect x="{pad_x}" y="{row_y}" width="{inner_w}" height="{row_h}" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/><line x1="{pad_x+img_col_w}" y1="{row_y+10}" x2="{pad_x+img_col_w}" y2="{row_y+row_h-10}" stroke="#e2e8f0" stroke-width="1.2"/>{p_svg}{body_svg}{meta_svg}</g>')
-            cursor_y += row_h + 14
-
-    notes = [n for n in (spec.get("footer_notes") or []) if str(n).strip()]
-    if notes:
-        wn = [ln for n in notes[:5] for ln in _wrap_words(n, 112)]
-        fh = 34 + len(wn) * 19 + 10
-        ny = cursor_y + 24
-        nsvg = f'<rect x="{pad_x}" y="{cursor_y}" width="{inner_w}" height="{fh}" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/><text x="{pad_x+16}" y="{ny}" fill="{primary}" font-size="13.5" font-weight="800">IMPORTANT INFORMATION &amp; NOTES:</text>'
-        ny += 20
-        for nl in wn:
-            nsvg += f'<text x="{pad_x+16}" y="{ny}" fill="#1e293b" font-size="13" font-weight="500">• {_xml_esc(nl)}</text>'
-            ny += 19
-        blocks.append(nsvg)
-        cursor_y += fh + 14
-
-    total_h = cursor_y + 10
-    sub_svg = f'<text x="{W/2}" y="76" fill="{badge_bg}" font-size="14.5" font-weight="600" text-anchor="middle">{_xml_esc(subheader)}</text>' if subheader else ""
-    svg_out = f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {total_h}" width="{W}" height="{total_h}" font-family="Arial, Helvetica, sans-serif">
-  <defs>{"".join(defs)}</defs>
-  <rect width="{W}" height="{total_h}" fill="#f1f5f9"/>
-  <rect x="10" y="10" width="{W-20}" height="{total_h-20}" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="{pad_x}" y="20" width="{inner_w}" height="{header_h}" rx="10" fill="{primary}"/>
-  <text x="{W/2}" y="{52 if subheader else 61}" fill="#ffffff" font-size="24" font-weight="800" text-anchor="middle">{_xml_esc(header_title.upper())}</text>
-  {sub_svg}
-  {"".join(blocks)}
-</svg>'''
-    return svg_out.encode("utf-8")
+    if not svg_text:
+        raise RuntimeError(f"Gemini SVG generation failed: {last_err}")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n' + svg_text).encode("utf-8")
 
 def sync_pair_image(qid, new_url, new_prompt=None):
     row = SB.table("exam_questions").select("id, task_code, content").eq("id", qid).single().execute().data
@@ -831,8 +584,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._json({"ok": False, "error": str(e)}, code=500)
         self.send_response(404); self.end_headers()
 
-if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:
-        print(f"Media Studio running at http://localhost:{PORT}")
-        httpd.serve_forever()
+socketserver.TCPServer.allow_reuse_address = True
+with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:
+    print(f"Media Studio running at http://localhost:{PORT}")
+    httpd.serve_forever()

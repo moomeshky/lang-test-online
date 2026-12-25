@@ -752,12 +752,12 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "inline_cloze_text": "To: Jane Lynn <jlynn@mail.ca>\nFrom: Roger Lynn <rlynn@mail.ca>\nSubject: Questions about preparing coffee\n\nHey Mom,\n\nHow are you? I really miss you and dad. Life here is different and to keep up I have to be good at everything. Honestly, I really had no idea that [[BLANK:1]] would be such a hard task for me until I had to do it on my own.\n\nThank you for the amazing coffee making method that you sent me last weekend. It was really helpful and I did try making it yesterday. You would be surprised that I did manage to get [[BLANK:2]] perfect as you do despite using an electric grinder. I was following each of the instructions, but I only realized it later that I had skipped the part of [[BLANK:3]] as done in espresso. However, the rim was clean and I managed to make coffee [[BLANK:4]]. But mom, you forgot that I don’t have a stove here. I had to seek the help of the internet to know [[BLANK:5]] for an induction cooktop to brew my coffee. Nevertheless, I was successful in preparing a good coffee for myself, though it definitely was not the same as yours.\n\nI am learning to do things on my own and I know you would be happy to see your son learning new things. I would love if you and dad plan to visit me. We can definitely go places and I can make you some good coffee. Let me know if you make some plans.\n\nLove,\nRoger",
+      "inline_cloze_text": "To: slapshotyouthhockeycamp@jaw.ca\nFrom: David.Steeles@email.nw\n\nGood afternoon,\n\nMy twins are signed up for 3 weeks of hockey camp and just completed their first week. The new [[BLANK:1]] was a big incentive for us to choose your camp again. We were relieved that their age group is now [[BLANK:2]], as last year scheduling was difficult. The expense was difficult, however, the savings for registering [[BLANK:3]] more than made up for this. But, we do have a problem now. I wanted my girls to sign up for [[BLANK:4]], for the whole time, since it is run by a former professional. However, they?ve now decided they?d like to try a different skill. Also, your brochure had mentioned that all staff [[BLANK:5]]. Unfortunately, this was not the case with their coach. Given these two factors, I am hoping my daughters can switch their skill choice for the second and third weeks. Thanks in advance.\n\nSincerely,\n\nDavid Steeles",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/10/A/reading/images/diagram1.jpg",
       "items": [
         {
-          "id": "r2-q1",
-          "number": 1,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "living here",
@@ -768,7 +768,7 @@
           "correct_index": 1
         },
         {
-          "id": "r2-q2",
+          "id": "undefined_r2_q2",
           "number": 2,
           "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
@@ -780,8 +780,8 @@
           "correct_index": 2
         },
         {
-          "id": "r2-q3",
-          "number": 3,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "not packing the grounds",
@@ -792,44 +792,20 @@
           "correct_index": 0
         },
         {
-          "id": "r2-q4",
-          "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
-          "options": [
-            "on a right pressure",
-            "with the right grind size",
-            "with minimal efforts",
-            "on a stove"
-          ],
-          "correct_index": 0
-        },
-        {
-          "id": "r2-q5",
-          "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
-          "options": [
-            "the exact pressure",
-            "the exact timings and pressure",
-            "the exact timings",
-            "the exact timings and heat"
-          ],
-          "correct_index": 3
-        },
-        {
-          "id": "r2-q6",
-          "number": 6,
-          "prompt": "Jane seems",
+          "id": "undefined_r2_q2",
+          "number": 2,
+          "prompt": "the exact pressure the exact timings and pressure the exact timings the exact timings and heat",
           "options": [
             "helpful.",
             "irrational.",
             "irritated.",
             "confused."
           ],
-          "correct_index": 0
+          "correct_index": 3
         },
         {
-          "id": "r2-q7",
-          "number": 7,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "What should Jane write in her reply?",
           "options": [
             "Her disappointment in her son",
@@ -840,8 +816,8 @@
           "correct_index": 3
         },
         {
-          "id": "r2-q8",
-          "number": 8,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "The coffee raises in the",
           "options": [
             "funnel.",
@@ -850,10 +826,32 @@
             "top chamber."
           ],
           "correct_index": 2
+        },
+        {
+          "id": "r2-q7",
+          "prompt": "What is for sale at the camps?",
+          "options": [
+            "food and drinks",
+            "hockey equipment and jerseys",
+            "private locker rentals",
+            "advance first aid kits"
+          ],
+          "correct_index": 0
+        },
+        {
+          "id": "r2-q8",
+          "prompt": "What does David Steeles most likely believe?",
+          "options": [
+            "The camp fees are far too expensive even with a discount.",
+            "A coach's career background is a worthwhile consideration.",
+            "All coaches should focus on teaching the exact same skill.",
+            "The arena renovation made the camp harder to reach."
+          ],
+          "correct_index": 1
         }
       ],
       "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "To: Jane Lynn <jlynn@mail.ca>\nFrom: Roger Lynn <rlynn@mail.ca>\nSubject: Questions about preparing coffee\n\nHey Mom,\n\nHow are you? I really miss you and dad. Life here is different and to keep up I have to be good at everything. Honestly, I really had no idea that [1 _____] would be such a hard task for me until I had to do it on my own.\n\nThank you for the amazing coffee making method that you sent me last weekend. It was really helpful and I did try making it yesterday. You would be surprised that I did manage to get [2 _____] perfect as you do despite using an electric grinder. I was following each of the instructions, but I only realized it later that I had skipped the part of [3 _____] as done in espresso. However, the rim was clean and I managed to make coffee [4 _____]. But mom, you forgot that I don’t have a stove here. I had to seek the help of the internet to know [5 _____] for an induction cooktop to brew my coffee. Nevertheless, I was successful in preparing a good coffee for myself, though it definitely was not the same as yours.\n\nI am learning to do things on my own and I know you would be happy to see your son learning new things. I would love if you and dad plan to visit me. We can definitely go places and I can make you some good coffee. Let me know if you make some plans.\n\nLove,\nRoger"
+      "secondary_passage": "To: Jane Lynn From: Roger Lynn Subject: Questions about preparing coffee Hey Mom, How are you? I really miss you and dad. Life here is different and to keep up I have to be good at everything. Honestly, I really had no idea that [1 _____] would be such a hard task for me until I had to do it on my own. Thank you for the amazing coffee making method that you sent me last weekend. It was really helpful and I did try making it yesterday. You would be surprised that I did manage to get the [2 _____] perfect as you do despite using an electric grinder. I was following each of the instructions but I only realized it later that I had skipped the part of [3 _____] as done in espresso. However, the rim was clean and I managed to make coffee _____ . But mom, you forgot that I don’t have a stove here. I had to seek the help of the internet to know"
     },
     {
       "part_number": 3,

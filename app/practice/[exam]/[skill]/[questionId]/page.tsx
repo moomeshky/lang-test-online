@@ -17,8 +17,6 @@ import {
   deleteQuestion,
   engineForTask,
   examTypeFromKey,
-  findTask,
-  canonicalTaskCode,
   getQuestionById,
   loadQuestionsByTask,
   isExamKey,
@@ -156,16 +154,12 @@ function WorkspaceInner() {
 
   // 1. Catalog View (Default when navigating to a task from dashboard / cards)
   if (view === "catalog") {
-    const resolvedCanonical = canonicalTaskCode(id, normExam, skill);
-    const taskDef = findTask(resolvedCanonical) || findTask(q.task_code) || findTask(id);
     return (
       <TaskQuestionCatalog
         exam={exam}
         skill={skill}
         taskId={id}
-        taskTitle={taskDef?.title || q.task_title || q.title || `Task ${id}`}
-        taskTitleEn={taskDef?.title}
-        taskTitleFa={taskDef?.fa}
+        taskTitle={q.task_title || q.title || `Task ${id}`}
         questions={questions}
         isLoading={questions.length === 0}
         backHref={

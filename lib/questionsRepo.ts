@@ -1,4 +1,3 @@
-import swMockOrder from "@/data/celpip_sw_mock_order.json";
 import { getSupabaseClient } from "@/lib/supabase";
 import { catalogCache, DEFAULT_CATALOG_STALE_TIME } from "@/lib/catalogCache";
 import {
@@ -1519,17 +1518,6 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
     const aExtra = resolveSourceType(a) !== "official" ? 1 : 0;
     const bExtra = resolveSourceType(b) !== "official" ? 1 : 0;
     if (aExtra !== bExtra) return aExtra - bExtra;
-    if (aExtra === 0) {
-      const mOf = (id: unknown) => {
-        const m = String(id || "").match(/(?:set|s)_?(\d{2})_([ab])/i);
-        if (m) return (Number(m[1]) - 1) * 2 + (m[2].toLowerCase() === "b" ? 2 : 1);
-        const mapped = (swMockOrder as Record<string, number>)[String(id || "")];
-        return mapped ?? 999999;
-      };
-      const am = mOf(a.id);
-      const bm = mOf(b.id);
-      if (am !== bm) return am - bm;
-    }
     const an = parseOrderNum(a.question_number);
     const bn = parseOrderNum(b.question_number);
     if (an !== bn) return an - bn;

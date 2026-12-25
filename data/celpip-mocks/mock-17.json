@@ -752,12 +752,12 @@
       "section": "celpip_r_part2",
       "title": "Part 2: Reading to Apply a Diagram",
       "duration_seconds": 540,
-      "inline_cloze_text": "Subject: Adventure Sports\nTo: Jeffery Lawson\nFrom: Tim Dahmer\n\nHi Jeff, I’m quite excited about our forthcoming trip to Ontario. It’d be a great chance for us to get away from the hassles of office. You know that I’m an adrenaline junkie and I always want to get a little bit of adventure in my life every now and then. Ontario will just be the right spot for us! So, here they’re. Treetop Trekking is available [[BLANK:1]] among all. I must tell you in case we opt for it; we first have to get trained for four days straight - such a test of patience. A [[BLANK:2]] is whitewater rafting. I’m not sure if you like the idea of going near water, but [[BLANK:3]], so we’ve a lot to choose from. And there’s also ridge runner. It is something I call an adventure! Just three days of training and we’d be [[BLANK:4]] through the mountain. The price for sure is high, but the thrill makes up for it. Finally, [[BLANK:5]] among all is the microlight flight. There’s a three-day training for the same and even an optional introductory ride with the instructor. Anyway, let me know what you prefer and what suits your budget the best. Speak to you soon, Tim",
+      "inline_cloze_text": "Subject: Adventure Sports\nTo: Jeffery Lawson\nFrom: Tim Dahmer\nHi Jeff, I’m quite excited about our forthcoming trip to Ontario. It’d be a great chance for us to get away from the hassles of office. You know that I’m an adrenaline junkie and I always want to get a little bit of adventure in my life every now and then. Ontario will just be the right spot for us! So, here they’re. Treetop Trekking is available [[BLANK:1]] among all. I must tell you in case we opt for it; we first have to get trained for four days straight - such a test of patience. A [[BLANK:2]] is whitewater rafting. I’m not sure if you like the idea of going near water, but [[BLANK:3]] , so we’ve a lot to choose from. And there’s also ridge runner. It is something I call an adventure! Just three days of training and we’d be [[BLANK:4]] through the mountain. The price for sure is high, but the thrill makes up for it. Finally, [[BLANK:5]] among all is the microlight flight. There’s a three-day training for the same and even an optional introductory ride with the instructor. Anyway, let me know what you prefer and what suits your budget the best. Speak to you soon, Tim",
       "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/4/A/reading/images/diagram1.jpg",
       "items": [
         {
-          "id": "r2-q1",
-          "number": 1,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
           "options": [
             "at the most nominal entry price",
@@ -768,7 +768,7 @@
           "correct_index": 0
         },
         {
-          "id": "r2-q2",
+          "id": "undefined_r2_q2",
           "number": 2,
           "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
           "options": [
@@ -780,8 +780,8 @@
           "correct_index": 2
         },
         {
-          "id": "r2-q3",
-          "number": 3,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
           "options": [
             "it has varied levels of difficulty",
@@ -792,8 +792,8 @@
           "correct_index": 1
         },
         {
-          "id": "r2-q4",
-          "number": 4,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
           "options": [
             "propelled to travel at a high speed",
@@ -804,8 +804,8 @@
           "correct_index": 1
         },
         {
-          "id": "r2-q5",
-          "number": 5,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
           "options": [
             "the most expensive one",
@@ -816,8 +816,8 @@
           "correct_index": 0
         },
         {
-          "id": "r2-q6",
-          "number": 6,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Jeff and Tim are",
           "options": [
             "nature lovers.",
@@ -828,8 +828,8 @@
           "correct_index": 3
         },
         {
-          "id": "r2-q7",
-          "number": 7,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "The main purpose of the trip is to",
           "options": [
             "explore Ontario.",
@@ -840,8 +840,8 @@
           "correct_index": 1
         },
         {
-          "id": "r2-q8",
-          "number": 8,
+          "id": "undefined_r2_q2",
+          "number": 2,
           "prompt": "Tim appears to be",
           "options": [
             "jovial.",
@@ -853,7 +853,7 @@
         }
       ],
       "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Adventure Sports\nTo: Jeffery Lawson\nFrom: Tim Dahmer\n\nHi Jeff, I’m quite excited about our forthcoming trip to Ontario. It’d be a great chance for us to get away from the hassles of office. You know that I’m an adrenaline junkie and I always want to get a little bit of adventure in my life every now and then. Ontario will just be the right spot for us! So, here they’re. Treetop Trekking is available [1 _____] among all. I must tell you in case we opt for it; we first have to get trained for four days straight - such a test of patience. A [2 _____] is whitewater rafting. I’m not sure if you like the idea of going near water, but [3 _____], so we’ve a lot to choose from. And there’s also ridge runner. It is something I call an adventure! Just three days of training and we’d be [4 _____] through the mountain. The price for sure is high, but the thrill makes up for it. Finally, [5 _____] among all is the microlight flight. There’s a three-day training for the same and even an optional introductory ride with the instructor. Anyway, let me know what you prefer and what suits your budget the best. Speak to you soon, Tim"
+      "secondary_passage": "Subject: Adventure Sports To: Jeffery Lawson From: Tim Dahmer Hi Jeff, I’m quite excited about our forthcoming trip to Ontario. It’d be a great chance for us to get away from the hassles of office. You know that I’m an adrenaline junkie and I always want to get a little bit of adventure in my life every now and then. Ontario will just be the right spot for us! So, here they’re. Treetop Trekking is available [1 _____] among all. I must tell you in case we opt for it; we first have to get trained for four days straight - such a test of patience. A [2 _____] is whitewater rafting. I’m not sure if you like the idea of going near water, but [3 _____] , so we’ve a lot to choose from. And there’s also ridge runner. It is something I call an adventure! Just three days of training and we’d be [4 _____] through the mountain. The price for sure is high, but the thrill makes up for it. Finally, [5 _____] among all is the microlight flight. There’s a three-day training for the same and even an optional introductory ride with the instructor. Anyway, let me know what you prefer and what suits your budget the best. Speak to you soon, Tim"
     },
     {
       "part_number": 3,
