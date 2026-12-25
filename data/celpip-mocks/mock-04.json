@@ -145,12 +145,17 @@
           "id": "l1-q8",
           "prompt": "",
           "options": [
-            "{'label': 'Option 1', 'image_source_url': 'https://www.celpiphub.com/storage/pack/2/B/listening/images/CE_option_1.jpg', 'text': 'Option 1'}",
-            "{'label': 'Option 2', 'image_source_url': 'https://www.celpiphub.com/storage/pack/2/B/listening/images/CE_option_2.jpg', 'text': 'Option 2'}",
-            "{'label': 'Option 3', 'image_source_url': 'https://www.celpiphub.com/storage/pack/2/B/listening/images/CE_option_3.jpg', 'text': 'Option 3'}",
-            "{'label': 'Option 4', 'image_source_url': 'https://www.celpiphub.com/storage/pack/2/B/listening/images/CE_option_4.jpg', 'text': 'Option 4'}"
+            "Option 1",
+            "Option 2",
+            "Option 3",
+            "Option 4"
           ],
-          "option_images": [],
+          "option_images": [
+            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt1.jpg?v=1798216720",
+            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt2.jpg?v=1798216720",
+            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt3.jpg?v=1798216720",
+            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt4.jpg?v=1798216720"
+          ],
           "question_audio_url": "",
           "question_transcript": "",
           "segment_index": 0,
