@@ -145,20 +145,15 @@
           "id": "l1-q8",
           "prompt": "",
           "options": [
-            "Option 1",
-            "Option 2",
-            "Option 3",
-            "Option 4"
+            "She does not like shopping online.",
+            "She has just cancelled her store membership.",
+            "She does not like playing sports.",
+            "She has bought items from this store before."
           ],
-          "option_images": [
-            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt1.jpg?v=1798216720",
-            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt2.jpg?v=1798216720",
-            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt3.jpg?v=1798216720",
-            "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_m04_l1_q8_opt4.jpg?v=1798216720"
-          ],
-          "question_audio_url": "",
+          "option_images": [],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/listening/q_best/CE_best_q_8.mp3",
           "question_transcript": "",
-          "segment_index": 0,
+          "segment_index": 2,
           "correct_index": 3
         }
       ],
@@ -200,6 +195,20 @@
           "id": "l2-q2",
           "prompt": "",
           "options": [
+            "at the bus stop",
+            "in an ambulance",
+            "at the library",
+            "at the hospital"
+          ],
+          "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/B/listening/q_best/CE_best_q_10.mp3",
+          "question_transcript": "",
+          "segment_index": 0,
+          "correct_index": 0
+        },
+        {
+          "id": "l2-q3",
+          "prompt": "",
+          "options": [
             "at the library",
             "in a first aid class",
             "in bookkeeping",
@@ -211,7 +220,7 @@
           "correct_index": 0
         },
         {
-          "id": "l2-q3",
+          "id": "l2-q4",
           "prompt": "",
           "options": [
             "He has a special business skill.",
@@ -225,7 +234,7 @@
           "correct_index": 2
         },
         {
-          "id": "l2-q4",
+          "id": "l2-q5",
           "prompt": "",
           "options": [
             "She will recommend him as a volunteer.",
@@ -237,21 +246,6 @@
           "question_transcript": "Why might the man take the woman’s advice?",
           "segment_index": 0,
           "correct_index": 0
-        },
-        {
-          "id": "l2-q5",
-          "prompt": "",
-          "options": [
-            "1) neighbours",
-            "2) colleagues",
-            "3) volunteers",
-            "4) strangers"
-          ],
-          "option_images": [],
-          "question_audio_url": "",
-          "question_transcript": "",
-          "segment_index": 0,
-          "correct_index": 1
         }
       ],
       "context_intro": "You will hear a presentation between a man and a woman about volunteering."

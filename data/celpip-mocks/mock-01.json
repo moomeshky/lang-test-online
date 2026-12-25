@@ -327,12 +327,12 @@
           "id": "l3-q5",
           "prompt": "",
           "options": [
-            "make a realistic plan and work with others",
-            "spend more time on small details",
-            "avoid working in large groups",
-            "focus only on easy projects"
+            "Avoid working in groups.",
+            "Focus on details.",
+            "Prioritize tasks.",
+            "Take time off."
           ],
-          "correct_index": 0,
+          "correct_index": 2,
           "question_audio_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/1/A/listening/q_best/CE_best_q_18.mp3",
           "question_transcript": "What does the woman suggest perfectionists should do?"
         },

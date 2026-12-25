@@ -48,14 +48,92 @@ const stripTags = (s) =>
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ")
     .replace(/&amp;/gi, "&")
-    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#0*39;|&apos;|&#x27;/gi, "'")
     .replace(/&quot;/gi, '"')
+    .replace(/&rsquo;|&#8217;/gi, "'")
+    .replace(/&lsquo;|&#8216;/gi, "'")
+    .replace(/&rdquo;|&#8221;/gi, '"')
+    .replace(/&ldquo;|&#8220;/gi, '"')
     .replace(/\s+/g, " ")
     .trim();
+
+const normOpt = (s) =>
+  String(s || "")
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+function parseListeningHtml(html) {
+  const tabs = html.split(/(?=<div[^>]*class="[^"]*\btab\b[^"]*")/i).slice(1);
+  const parts = {
+    1: { mainAudios: [], videoUrls: [], questions: [] },
+    2: { mainAudios: [], videoUrls: [], questions: [] },
+    3: { mainAudios: [], videoUrls: [], questions: [] },
+    4: { mainAudios: [], videoUrls: [], questions: [] },
+    5: { mainAudios: [], videoUrls: [], questions: [] },
+    6: { mainAudios: [], videoUrls: [], questions: [] },
+  };
+  for (const tab of tabs) {
+    const plainHead = stripTags(tab.slice(0, 1200));
+    const pm = plainHead.match(/Listening\s+Part\s*([1-6])\b/i);
+    if (!pm) continue;
+    const pn = parseInt(pm[1], 10);
+    const mp3s = [
+      ...new Set(
+        [...tab.matchAll(/[^"'\s<>]+\.mp3/gi)]
+          .map((m) => bn(m[0]))
+          .filter((f) => !/^ce_l_ex_/i.test(f))
+      ),
+    ];
+    const mp4s = [...new Set([...tab.matchAll(/[^"'\s<>]+\.mp4/gi)].map((m) => bn(m[0])))];
+    for (const v of mp4s) {
+      if (!parts[pn].videoUrls.includes(v)) parts[pn].videoUrls.push(v);
+    }
+    if (pn <= 3) {
+      const labelMatches = [...tab.matchAll(/<label[^>]*>([\s\S]*?)<\/label>/gi)];
+      if (labelMatches.length >= 3) {
+        const opts = [];
+        const optImgs = [];
+        for (const lm of labelMatches) {
+          const inner = lm[1];
+          const imgM = inner.match(/<img[^>]+src=["']([^"']+)["']/i);
+          if (imgM) optImgs.push(bn(imgM[1]));
+          opts.push(stripTags(inner));
+        }
+        const qAudio = mp3s.find((f) => !/main/i.test(f)) || mp3s[0] || "";
+        parts[pn].questions.push({ audio: qAudio, options: opts, optionImages: optImgs });
+      } else {
+        for (const a of mp3s) {
+          if (!parts[pn].mainAudios.includes(a)) parts[pn].mainAudios.push(a);
+        }
+      }
+    } else {
+      const selects = [...tab.matchAll(/<select[^>]*>([\s\S]*?)<\/select>/gi)];
+      if (selects.length >= 3) {
+        for (const sm of selects) {
+          const optMatches = [...sm[1].matchAll(/<option[^>]*>([\s\S]*?)<\/option>/gi)]
+            .map((om) => stripTags(om[1]))
+            .filter((txt) => txt.length > 0 && !/^(?:--|\.\.\.|choose\s+one|select\s+one)/i.test(txt));
+          parts[pn].questions.push({ audio: "", options: optMatches, optionImages: [] });
+        }
+      } else {
+        for (const a of mp3s) {
+          if (!parts[pn].mainAudios.includes(a)) parts[pn].mainAudios.push(a);
+        }
+      }
+    }
+  }
+  return parts;
+}
 
 const errors = [];
 const warnings = [];
 const r2UrlsToCheck = new Set();
+const r2ListeningUrlsToCheck = new Set();
+const listeningHtmlCache = {};
 
 const EXPECTED_L = { 1: 8, 2: 5, 3: 6, 4: 5, 5: 8, 6: 6 };
 const EXPECTED_R = { 1: 11, 2: 8, 3: 9, 4: 10 };
@@ -74,27 +152,8 @@ for (let mnum = 1; mnum <= 28; mnum++) {
   const variant = d.variant || (mnum % 2 === 1 ? "A" : "B");
   const tag = `mock-${String(mnum).padStart(2, "0")} (${String(setNum).padStart(2, "0")}${variant})`;
 
-  // Listening invariants
-  const lParts = d.listening || [];
-  if (lParts.length !== 6) errors.push(`[L] ${tag}: expected 6 parts, got ${lParts.length}`);
-  for (const p of lParts) {
-    const pn = p.part_number;
-    const items = p.items || [];
-    if (EXPECTED_L[pn] && items.length !== EXPECTED_L[pn]) {
-      errors.push(`[L] ${tag} L${pn}: expected ${EXPECTED_L[pn]} items, got ${items.length}`);
-    }
-    for (const it of items) {
-      if (it.correct_index === null || it.correct_index === undefined) {
-        errors.push(`[L] ${tag} L${pn} Q${it.number}: correct_index is null`);
-      }
-      if ((it.options || []).length < 3) {
-        errors.push(`[L] ${tag} L${pn} Q${it.number}: options.length < 3`);
-      }
-      if ([4, 5, 6].includes(pn) && (!it.prompt || PLACEHOLDER_RE.test(String(it.prompt)))) {
-        errors.push(`[L] ${tag} L${pn} Q${it.number}: placeholder prompt ${JSON.stringify(it.prompt)}`);
-      }
-    }
-  }
+  // Listening invariants + DOM alignment (L1–L6)
+  verifyListeningInvariants(d, tag, setNum, variant);
 
   // Reading invariants
   const rParts = d.reading || [];
@@ -256,33 +315,150 @@ for (let mnum = 1; mnum <= 28; mnum++) {
   }
 }
 
-// 2. HTTP HEAD 200 verification on all 84 S5 R2 image URLs
+function verifyListeningInvariants(d, tag, setNum, variant) {
+  const lParts = d.listening || [];
+  if (lParts.length !== 6) errors.push(`[L] ${tag}: expected 6 parts, got ${lParts.length}`);
+
+  const lHtmlPath = path.join(HTML_DIR, `set_${String(setNum).padStart(2, "0")}_${variant}_listening.html`);
+  let htmlParts = null;
+  if (fs.existsSync(lHtmlPath)) {
+    htmlParts = parseListeningHtml(fs.readFileSync(lHtmlPath, "utf-8"));
+    listeningHtmlCache[`${String(setNum).padStart(2, "0")}_${String(variant).toLowerCase()}`] = htmlParts;
+  }
+
+  for (const p of lParts) {
+    const pn = p.part_number;
+    const items = p.items || [];
+    const hp = htmlParts ? htmlParts[pn] : null;
+    if (EXPECTED_L[pn] && items.length !== EXPECTED_L[pn]) {
+      errors.push(`[L] ${tag} L${pn}: expected ${EXPECTED_L[pn]} items, got ${items.length}`);
+    }
+
+    // Collect L4-L6 media URLs for HTTP HEAD 200 reachability
+    if (pn === 5 && p.video_url) r2ListeningUrlsToCheck.add(p.video_url);
+    if ((pn === 4 || pn === 6) && p.audio_url) r2ListeningUrlsToCheck.add(p.audio_url);
+
+    // Check L4-L6 main media alignment vs fresh_html
+    if (hp) {
+      if (pn === 5 && hp.videoUrls.length && (!p.video_url || !hp.videoUrls.includes(bn(p.video_url)))) {
+        errors.push(`[L-DOM] ${tag} L5: video_url=${bn(p.video_url) || "MISSING"} vs HTML=${JSON.stringify(hp.videoUrls)}`);
+      }
+      if ((pn === 4 || pn === 6) && hp.mainAudios.length && bn(p.audio_url) !== hp.mainAudios[0]) {
+        errors.push(`[L-DOM] ${tag} L${pn}: audio_url=${bn(p.audio_url) || "MISSING"} vs HTML=${hp.mainAudios[0]}`);
+      }
+    }
+
+    const seenQAudios = new Map();
+    let prevSegIdx = -1;
+    items.forEach((it, idx) => {
+      const qNum = it.number || idx + 1;
+      if (it.correct_index === null || it.correct_index === undefined) {
+        errors.push(`[L] ${tag} L${pn} Q${qNum}: correct_index is null`);
+      }
+      const opts = it.options || [];
+      if (opts.length < 3) {
+        errors.push(`[L] ${tag} L${pn} Q${qNum}: options.length < 3`);
+      }
+      if ([4, 5, 6].includes(pn) && (!it.prompt || PLACEHOLDER_RE.test(String(it.prompt)))) {
+        errors.push(`[L] ${tag} L${pn} Q${qNum}: placeholder prompt ${JSON.stringify(it.prompt)}`);
+      }
+
+      // Check for numbered backfill prefixes ("1) ...") and placeholder "Option N" on text-only items
+      const optImgs = (it.option_images || []).filter(Boolean);
+      if (opts.some((o) => /^\s*[1-4]\)\s+/.test(String(o)))) {
+        errors.push(`[L-OPT] ${tag} L${pn} Q${qNum}: numbered backfill prefix in options`);
+      }
+      if (optImgs.length < 3 && opts.some((o) => /^\s*Option\s+[1-4A-D]\s*$/i.test(String(o)))) {
+        errors.push(`[L-OPT] ${tag} L${pn} Q${qNum}: placeholder "Option N" without option_images`);
+      }
+
+      if (pn === 1 && typeof it.segment_index === "number") {
+        if (it.segment_index < prevSegIdx) {
+          errors.push(`[L-SEG] ${tag} L1 Q${qNum}: non-monotonic segment_index ${it.segment_index} after ${prevSegIdx}`);
+        }
+        prevSegIdx = it.segment_index;
+      }
+
+      if (pn <= 3) {
+        const qUrl = String(it.question_audio_url || it.audio_url || "").trim();
+        const qBase = bn(qUrl);
+        if (!qUrl) {
+          errors.push(`[L-AUDIO] ${tag} L${pn} Q${qNum}: missing question_audio_url${hp?.questions[idx]?.audio ? ` (HTML=${hp.questions[idx].audio})` : ""}`);
+        } else {
+          r2ListeningUrlsToCheck.add(qUrl);
+          if (seenQAudios.has(qBase)) {
+            errors.push(`[L-AUDIO-DUP] ${tag} L${pn} Q${qNum}: duplicate audio ${qBase} (same as Q${seenQAudios.get(qBase)})`);
+          } else {
+            seenQAudios.set(qBase, qNum);
+          }
+          if (hp?.questions[idx]?.audio && qBase !== hp.questions[idx].audio) {
+            errors.push(`[L-AUDIO-DOM] ${tag} L${pn} Q${qNum}: JSON=${qBase} vs HTML=${hp.questions[idx].audio}`);
+          }
+        }
+        if (hp?.questions[idx]) {
+          const hImgs = hp.questions[idx].optionImages || [];
+          const jImgs = optImgs.map(bn);
+          if (hImgs.length > 0 && (jImgs.length !== hImgs.length || jImgs.some((im, k) => im !== hImgs[k]))) {
+            errors.push(`[L-IMG-DOM] ${tag} L${pn} Q${qNum}: option_images mismatch vs HTML`);
+          }
+        }
+      }
+
+      if (hp?.questions[idx]) {
+        const hOpts = (hp.questions[idx].options || []).map(normOpt);
+        const jOpts = opts.map(normOpt);
+        const isImgOnly = (hp.questions[idx].optionImages || []).length >= 3 && hOpts.every((x) => !x);
+        if (!isImgOnly) {
+          if (jOpts.length !== hOpts.length) {
+            errors.push(`[L-OPT-DOM] ${tag} L${pn} Q${qNum}: option count JSON=${jOpts.length} vs HTML=${hOpts.length}`);
+          } else {
+            let diffs = 0;
+            for (let oi = 0; oi < hOpts.length; oi++) if (jOpts[oi] !== hOpts[oi]) diffs++;
+            if (diffs >= 2) {
+              errors.push(`[L-OPT-DOM] ${tag} L${pn} Q${qNum}: options mismatch vs HTML (${diffs}/${hOpts.length} differ)`);
+            }
+          }
+        }
+      }
+    });
+  }
+}
+
+// 2. HTTP HEAD 200 verification on S5 R2 images + L1–L6 R2 audio/video URLs
 async function checkR2Images() {
   if (SKIP_NETWORK) {
     console.log("ℹ️  Skipping R2 HTTP HEAD checks (--skip-network).");
     return;
   }
-  const urls = [...r2UrlsToCheck];
-  let okCount = 0;
-  const batchSize = 12;
-  for (let i = 0; i < urls.length; i += batchSize) {
-    const batch = urls.slice(i, i + batchSize);
-    await Promise.all(
-      batch.map(async (u) => {
-        try {
-          const res = await fetch(u, { method: "HEAD" });
-          if (res.status === 200) {
-            okCount++;
-          } else {
-            errors.push(`[R2-HTTP] ${res.status} for ${u}`);
+  async function verifyBatch(urlSet, label) {
+    const urls = [...urlSet];
+    let okCount = 0;
+    const batchSize = 16;
+    for (let i = 0; i < urls.length; i += batchSize) {
+      const batch = urls.slice(i, i + batchSize);
+      await Promise.all(
+        batch.map(async (u) => {
+          try {
+            let res = await fetch(u, { method: "HEAD" });
+            if (res.status >= 500) {
+              await new Promise((r) => setTimeout(r, 300));
+              res = await fetch(u, { method: "HEAD" });
+            }
+            if (res.status === 200) {
+              okCount++;
+            } else {
+              errors.push(`[R2-HTTP] ${res.status} for ${u}`);
+            }
+          } catch (err) {
+            errors.push(`[R2-HTTP] fetch failed for ${u}: ${err.message}`);
           }
-        } catch (err) {
-          errors.push(`[R2-HTTP] fetch failed for ${u}: ${err.message}`);
-        }
-      })
-    );
+        })
+      );
+    }
+    console.log(`✅ ${label} HTTP HEAD 200 verified: ${okCount}/${urls.length}`);
   }
-  console.log(`✅ R2 S5 image HTTP HEAD 200 verified: ${okCount}/${urls.length}`);
+  await verifyBatch(r2UrlsToCheck, "R2 S5 image");
+  await verifyBatch(r2ListeningUrlsToCheck, "R2 Listening L1–L6 media");
 }
 
 // 4. Read-only Supabase audit (never mutates DB!)
@@ -307,7 +483,13 @@ async function auditSupabaseReadOnly() {
   try {
     const headers = { apikey: key, Authorization: `Bearer ${key}` };
     const liveFilter = "or=(status.is.null,status.eq.published)";
-    const [r1Res, r2Res, r3Res, r4Res, s5Res, w2Res] = await Promise.all([
+    const [l1Res, l2Res, l3Res, l4Res, l5Res, l6Res, r1Res, r2Res, r3Res, r4Res, s5Res, w2Res] = await Promise.all([
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l1&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l3&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l4&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l5&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
+      fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_l6&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r1&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_r3&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
@@ -316,12 +498,72 @@ async function auditSupabaseReadOnly() {
       fetch(`${url}/rest/v1/exam_questions?exam_type=eq.celpip&task_code=eq.celpip_w2&${liveFilter}&select=id,title,status,content&limit=200`, { headers }),
     ]);
 
+    const lRowsByPart = [
+      [1, l1Res.ok ? await l1Res.json() : []],
+      [2, l2Res.ok ? await l2Res.json() : []],
+      [3, l3Res.ok ? await l3Res.json() : []],
+      [4, l4Res.ok ? await l4Res.json() : []],
+      [5, l5Res.ok ? await l5Res.json() : []],
+      [6, l6Res.ok ? await l6Res.json() : []],
+    ];
     const r1Rows = r1Res.ok ? await r1Res.json() : [];
     const r2Rows = r2Res.ok ? await r2Res.json() : [];
     const r3Rows = r3Res.ok ? await r3Res.json() : [];
     const r4Rows = r4Res.ok ? await r4Res.json() : [];
     const s5Rows = s5Res.ok ? await s5Res.json() : [];
     const w2Rows = w2Res.ok ? await w2Res.json() : [];
+
+    const sbListening = [];
+    let totalLRows = 0;
+    for (const [pn, rows] of lRowsByPart) {
+      totalLRows += rows.length;
+      for (const r of rows) {
+        const items = r.content?.mcq_items || r.content?.items || [];
+        const sm = String(r.id).match(/(?:set_|s)(\d{2})_([ab])\b/i);
+        const hp = sm ? listeningHtmlCache[`${sm[1]}_${sm[2].toLowerCase()}`]?.[pn] : null;
+        if (items.length !== EXPECTED_L[pn]) {
+          sbListening.push(`celpip_l${pn}/${r.id}: count=${items.length} (expected ${EXPECTED_L[pn]})`);
+        }
+        const seenA = new Map();
+        items.forEach((it, idx) => {
+          const opts = it.options || [];
+          const optImgs = (it.option_images || []).filter(Boolean);
+          if (opts.some((o) => /^\s*[1-4]\)\s+/.test(String(o)))) {
+            sbListening.push(`celpip_l${pn}/${r.id} Q${idx + 1}: numbered backfill prefix`);
+          }
+          if (optImgs.length < 3 && opts.some((o) => /^\s*Option\s+[1-4A-D]\s*$/i.test(String(o)))) {
+            sbListening.push(`celpip_l${pn}/${r.id} Q${idx + 1}: placeholder Option N`);
+          }
+          if (pn <= 3) {
+            const qBase = bn(it.question_audio_url || it.audio_url);
+            if (!qBase) {
+              sbListening.push(`celpip_l${pn}/${r.id} Q${idx + 1}: missing question_audio_url${hp?.questions[idx]?.audio ? ` (HTML=${hp.questions[idx].audio})` : ""}`);
+            } else {
+              if (seenA.has(qBase)) {
+                sbListening.push(`celpip_l${pn}/${r.id} Q${idx + 1}: dup audio ${qBase}`);
+              } else {
+                seenA.set(qBase, idx + 1);
+              }
+              if (hp?.questions[idx]?.audio && qBase !== hp.questions[idx].audio) {
+                sbListening.push(`celpip_l${pn}/${r.id} Q${idx + 1}: audio=${qBase} vs HTML=${hp.questions[idx].audio}`);
+              }
+            }
+          }
+          if (hp?.questions[idx]) {
+            const hOpts = (hp.questions[idx].options || []).map(normOpt);
+            const sOpts = opts.map(normOpt);
+            const isImgOnly = (hp.questions[idx].optionImages || []).length >= 3 && hOpts.every((x) => !x);
+            if (!isImgOnly && hOpts.length === sOpts.length) {
+              let diffs = 0;
+              for (let oi = 0; oi < hOpts.length; oi++) if (hOpts[oi] !== sOpts[oi]) diffs++;
+              if (diffs >= 2) {
+                sbListening.push(`celpip_l${pn}/${r.id} Q${idx + 1}: options mismatch vs HTML (${diffs}/${hOpts.length})`);
+              }
+            }
+          }
+        });
+      }
+    }
 
     const sbCloze = [];
     for (const [label, rows] of [
@@ -384,19 +626,21 @@ async function auditSupabaseReadOnly() {
     }
 
     console.log(`\n📊 Supabase Read-Only Audit Summary (DRY-RUN / NO WRITES):`);
+    console.log(`   - celpip_l1..l6 rows/items with audio/DOM issues:   ${sbListening.length} issue(s) across ${totalLRows} rows`);
     console.log(`   - celpip_r1/r2/r4 rows with duplicated cloze intro: ${sbCloze.length}/${r1Rows.length + r2Rows.length + r4Rows.length}`);
     console.log(`   - celpip_r3 rows with Statement placeholders:       ${sbR3.length}/${r3Rows.length}`);
     console.log(`   - celpip_s5 rows with leak/dup-bullet/dup-price:    ${sbS5.length}/${s5Rows.length}`);
     console.log(`   - celpip_w2 rows missing survey_options:            ${sbW2.length}/${w2Rows.length}`);
 
     if (STRICT_SUPABASE) {
+      sbListening.forEach((x) => errors.push(`[SUPABASE-L] ${x}`));
       sbCloze.forEach((x) => errors.push(`[SUPABASE-CLOZE-INTRO] ${x}`));
       sbR3.forEach((x) => errors.push(`[SUPABASE-R3] ${x}`));
       sbS5.forEach((x) => errors.push(`[SUPABASE-S5] ${x}`));
       sbW2.forEach((x) => errors.push(`[SUPABASE-W2] ${x}`));
-    } else if (sbCloze.length || sbR3.length || sbS5.length || sbW2.length) {
+    } else if (sbListening.length || sbCloze.length || sbR3.length || sbS5.length || sbW2.length) {
       warnings.push(
-        `Supabase pending sync (read-only): ClozeIntro=${sbCloze.length}, R3=${sbR3.length}, S5=${sbS5.length}, W2=${sbW2.length} (pass --strict-supabase to fail on DB drift)`
+        `Supabase pending sync (read-only): L=${sbListening.length}, ClozeIntro=${sbCloze.length}, R3=${sbR3.length}, S5=${sbS5.length}, W2=${sbW2.length} (pass --strict-supabase to fail on DB drift)`
       );
     }
   } catch (err) {
