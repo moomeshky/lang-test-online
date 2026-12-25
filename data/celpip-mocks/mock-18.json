@@ -750,110 +750,241 @@
     {
       "part_number": 2,
       "section": "celpip_r_part2",
-      "title": "Part 2: Reading to Apply a Diagram",
+      "title": "Bungee Jumping Booking Inquiry To: West Coast Bungee < booki",
       "duration_seconds": 540,
-      "inline_cloze_text": "Subject: Summer Camp Schedule\nTo: Stacy Miller\nFrom: Amelia Parker\n\nHello Stacy, How are you? I’m super excited because, finally, the best time of the year is here! It’s time for Summer Camp! I just got the schedule from the club and the activities are so interesting. I’m really looking forward to the [[BLANK:1]] that will be organized both on Tuesday and Thursday. It’ll be my chance to exhibit my hidden acting talent. Aren’t you excited about who the [[BLANK:2]] would be on Thursday? I hope it’s some famous actor, dancer or performer. You know about my love for acting and performing on stage. It would be amazing to hear about the experiences of showbiz from the horse’s mouth! I am also really interested in learning something new from the [[BLANK:3]]. I wonder why they have scheduled only one session of that. We could have benefited a lot by learning a few skills. And, the good news is that they have loads of activities centred on arts and crafts. We will either be doing Crafts or Paper Crafting on all the days, except [[BLANK:4]]. You’ll love it! What seems to be the cherry on the cake is the [[BLANK:5]] which would wrap the week long event full of fun, frolic, learning and adventure! I can’t wait for the Summer Camp to start. Love, Amelia",
-      "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/packTcy/5/A/reading/images/diagram1.jpg",
+      "inline_cloze_text": "Subject: Bungee Jumping Booking Inquiry To: West Coast Bungee < booking@westcoastbungee.com > From: John Anderson < Janderson@dundreph.com > To whom it may concern, I’m interested in making a reservation for a group of 10 as part of a surprise for my son’s 16th birthday. He and his friends read that you were chosen as the area’s most [[BLANK:1]] activity, and they have wanted to try it ever since. I’ve shopped around and am impressed by your company’s impeccable safety record. It would also be great to bungee jump in a location known worldwide for its [[BLANK:2]] . I’d like to book a weekend in late September. I don’t know if that would be considered off-season, so I am wondering about your [[BLANK:3]] . Also, I believe that because of our numbers, we qualify for [[BLANK:4]] . Finally, eight members of the group are minors, so I believe they require [[BLANK:5]] . Is that correct? I look forward to hearing from you, John Anderson",
+      "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_09_b.jpg?v=1798217199",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "Skit Class",
-            "Dance Class",
-            "Paper Crafting Class",
-            "Confidence Class"
+            "adventurous",
+            "cost-effective",
+            "memorable",
+            "amusing"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
+        },
+        {
+          "number": 2,
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
+          "options": [
+            "beautiful scenery",
+            "historic bridge",
+            "incredible jump height",
+            "icy winter jumps"
+          ],
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
+        },
+        {
+          "number": 3,
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
+          "options": [
+            "closure",
+            "discounts",
+            "hours",
+            "promotions"
+          ],
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
+        },
+        {
+          "number": 4,
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
+          "options": [
+            "free T-shirts",
+            "reduced jump fees",
+            "discounted second jumps",
+            "complimentary photos"
+          ],
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
+        },
+        {
+          "number": 5,
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
+          "options": [
+            "an extra deposit",
+            "a guardian present",
+            "parental consent",
+            "additional gear"
+          ],
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
+        },
+        {
+          "number": 6,
+          "id": "r2-q6",
+          "question_text": "The purpose of the email is to",
+          "prompt": "The purpose of the email is to",
+          "stem": "The purpose of the email is to",
+          "options": [
+            "confirm a party reservation.",
+            "clarify some questions.",
+            "get details on the location.",
+            "request some liability forms."
+          ],
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
+        },
+        {
+          "number": 7,
+          "id": "r2-q7",
+          "question_text": "John has",
+          "prompt": "John has",
+          "stem": "John has",
+          "options": [
+            "researched similar companies.",
+            "contacted the company before.",
+            "gotten the required forms signed.",
+            "previously tried the activity."
+          ],
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
+        },
+        {
+          "number": 8,
+          "id": "r2-q8",
+          "question_text": "John’s son is",
+          "prompt": "John’s son is",
+          "stem": "John’s son is",
+          "options": [
+            "scared of extreme sports.",
+            "graduating high school.",
+            "a fan of skydiving.",
+            "unaware of the plan."
+          ],
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
+        }
+      ],
+      "passage_text": "",
+      "secondary_passage": "Subject: Summer Camp Schedule\nTo: Stacy Miller\nFrom: Amelia Parker\n\nHello Stacy, How are you? I’m super excited because, finally, the best time of the year is here! It’s time for Summer Camp! I just got the schedule from the club and the activities are so interesting. I’m really looking forward to the [1 _____] that will be organized both on Tuesday and Thursday. It’ll be my chance to exhibit my hidden acting talent. Aren’t you excited about who the [2 _____] would be on Thursday? I hope it’s some famous actor, dancer or performer. You know about my love for acting and performing on stage. It would be amazing to hear about the experiences of showbiz from the horse’s mouth! I am also really interested in learning something new from the [3 _____]. I wonder why they have scheduled only one session of that. We could have benefited a lot by learning a few skills. And, the good news is that they have loads of activities centred on arts and crafts. We will either be doing Crafts or Paper Crafting on all the days, except [4 _____]. You’ll love it! What seems to be the cherry on the cake is the [5 _____] which would wrap the week long event full of fun, frolic, learning and adventure! I can’t wait for the Summer Camp to start. Love, Amelia",
+      "document_2": "Subject: Bungee Jumping Booking Inquiry To: West Coast Bungee < booking@westcoastbungee.com > From: John Anderson < Janderson@dundreph.com > To whom it may concern, I’m interested in making a reservation for a group of 10 as part of a surprise for my son’s 16th birthday. He and his friends read that you were chosen as the area’s most 1. _____ activity, and they have wanted to try it ever since. I’ve shopped around and am impressed by your company’s impeccable safety record. It would also be great to bungee jump in a location known worldwide for its 2. _____ . I’d like to book a weekend in late September. I don’t know if that would be considered off-season, so I am wondering about your 3. _____ . Also, I believe that because of our numbers, we qualify for 4. _____ . Finally, eight members of the group are minors, so I believe they require 5. _____ . Is that correct? I look forward to hearing from you, John Anderson",
+      "mcq_items": [
+        {
+          "id": "r2-q1",
+          "prompt": "Blank #1",
+          "options": [
+            "adventurous",
+            "cost-effective",
+            "memorable",
+            "amusing"
+          ],
+          "correct_answer": "1",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q2",
-          "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "prompt": "Blank #2",
           "options": [
-            "Sports Instructor",
-            "Special Guest",
-            "Activity Host",
-            "Party Planner"
+            "beautiful scenery",
+            "historic bridge",
+            "incredible jump height",
+            "icy winter jumps"
           ],
-          "correct_index": 1
+          "correct_answer": "1",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q3",
-          "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "prompt": "Blank #3",
           "options": [
-            "Leadership Activity",
-            "Team Activity",
-            "Scavenger Hunt",
-            "Crafts Class"
+            "closure",
+            "discounts",
+            "hours",
+            "promotions"
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q4",
-          "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "prompt": "Blank #4",
           "options": [
-            "Monday",
-            "Thursday",
-            "Friday",
-            "Tuesday"
+            "free T-shirts",
+            "reduced jump fees",
+            "discounted second jumps",
+            "complimentary photos"
           ],
-          "correct_index": 2
+          "correct_answer": "2",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q5",
-          "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "prompt": "Blank #5",
           "options": [
-            "party",
-            "camp show",
-            "free time",
-            "aerobics"
+            "an extra deposit",
+            "a guardian present",
+            "parental consent",
+            "additional gear"
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q6",
-          "number": 6,
-          "prompt": "Stacy and Amelia are",
+          "prompt": "The purpose of the email is to",
           "options": [
-            "friends.",
-            "business partners.",
-            "strangers.",
-            "parents."
+            "confirm a party reservation.",
+            "clarify some questions.",
+            "get details on the location.",
+            "request some liability forms."
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q7",
-          "number": 7,
-          "prompt": "Amelia seems to be",
+          "prompt": "John has",
           "options": [
-            "thrilled.",
-            "skeptical.",
-            "frantic.",
-            "restless."
+            "researched similar companies.",
+            "contacted the company before.",
+            "gotten the required forms signed.",
+            "previously tried the activity."
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "explanation_fa": ""
         },
         {
           "id": "r2-q8",
-          "number": 8,
-          "prompt": "Stacy seems to be",
+          "prompt": "John’s son is",
           "options": [
-            "most interested in dance.",
-            "keen to learn leadership skills.",
-            "interested in crafts.",
-            "excited to meet the special guest."
+            "scared of extreme sports.",
+            "graduating high school.",
+            "a fan of skydiving.",
+            "unaware of the plan."
           ],
-          "correct_index": 2
+          "correct_answer": "4",
+          "explanation_fa": ""
         }
-      ],
-      "passage_text": "Examine the informational diagram/schedule carefully and complete the email and comprehension questions.",
-      "secondary_passage": "Subject: Summer Camp Schedule\nTo: Stacy Miller\nFrom: Amelia Parker\n\nHello Stacy, How are you? I’m super excited because, finally, the best time of the year is here! It’s time for Summer Camp! I just got the schedule from the club and the activities are so interesting. I’m really looking forward to the [1 _____] that will be organized both on Tuesday and Thursday. It’ll be my chance to exhibit my hidden acting talent. Aren’t you excited about who the [2 _____] would be on Thursday? I hope it’s some famous actor, dancer or performer. You know about my love for acting and performing on stage. It would be amazing to hear about the experiences of showbiz from the horse’s mouth! I am also really interested in learning something new from the [3 _____]. I wonder why they have scheduled only one session of that. We could have benefited a lot by learning a few skills. And, the good news is that they have loads of activities centred on arts and crafts. We will either be doing Crafts or Paper Crafting on all the days, except [4 _____]. You’ll love it! What seems to be the cherry on the cake is the [5 _____] which would wrap the week long event full of fun, frolic, learning and adventure! I can’t wait for the Summer Camp to start. Love, Amelia"
+      ]
     },
     {
       "part_number": 3,
