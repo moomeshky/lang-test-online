@@ -1518,6 +1518,15 @@ function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
     const aExtra = resolveSourceType(a) !== "official" ? 1 : 0;
     const bExtra = resolveSourceType(b) !== "official" ? 1 : 0;
     if (aExtra !== bExtra) return aExtra - bExtra;
+    if (aExtra === 0) {
+      const mOf = (id: unknown) => {
+        const m = String(id || "").match(/set_(\d{2})_([ab])/i);
+        return m ? (Number(m[1]) - 1) * 2 + (m[2].toLowerCase() === "b" ? 2 : 1) : 999999;
+      };
+      const am = mOf(a.id);
+      const bm = mOf(b.id);
+      if (am !== bm) return am - bm;
+    }
     const an = parseOrderNum(a.question_number);
     const bn = parseOrderNum(b.question_number);
     if (an !== bn) return an - bn;
