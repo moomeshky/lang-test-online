@@ -1447,7 +1447,7 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Speed Train • round trip ticket: $70 •",
+          "name": "Speed Train",
           "badge": "Option A",
           "price": "$70",
           "specs": [
@@ -1460,7 +1460,7 @@
         },
         {
           "id": "opt-b",
-          "name": "Fast Bus • round trip ticket: $40 •",
+          "name": "Fast Bus",
           "badge": "Option B",
           "price": "$40",
           "specs": [
@@ -1474,7 +1474,7 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Retro Rental Car • $100 per day plus the cost of gas •",
+        "name": "Retro Rental Car",
         "badge": "Your Family’s Choice",
         "price": "$100 per day",
         "specs": [

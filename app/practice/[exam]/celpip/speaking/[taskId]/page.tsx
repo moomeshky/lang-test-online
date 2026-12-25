@@ -335,7 +335,7 @@ function CelpipSpeakingContent() {
     const [recordSeconds, setRecordSeconds] = useState(60);
     const [isTimerPaused, setIsTimerPaused] = useState(false);
     const [isImageReady, setIsImageReady] = useState(true);
-    const [selectedCompareIdx, setSelectedCompareIdx] = useState<number>(0);
+    const [selectedCompareIdx, setSelectedCompareIdx] = useState<number | null>(null);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
     const [recordedBlob, setRecordedBlob] = useState<Blob | null>(null);
@@ -362,7 +362,7 @@ function CelpipSpeakingContent() {
             setPrepSeconds(q?.prep_seconds ?? 60);
             setRecordSeconds(q?.duration_seconds ?? 60);
             setPhase("select");
-            setSelectedCompareIdx(0);
+            setSelectedCompareIdx(null);
         } else {
             setPrepSeconds(q?.prep_seconds ?? taskDef?.prep ?? 30);
             setRecordSeconds(q?.duration_seconds ?? taskDef?.duration ?? 60);
@@ -553,8 +553,9 @@ function CelpipSpeakingContent() {
             // Build contextual prompt for Task 5 comparison options if present
             let effectivePromptText = promptText;
             if (hasStructuredTask5) {
-                const chosenOpt = compareOptions[selectedCompareIdx] || compareOptions[0];
-                const altOpt = compareCounterOption || compareOptions[selectedCompareIdx === 0 ? 1 : 0] || compareOptions[1];
+                const effectiveCompareIdx = selectedCompareIdx ?? 0;
+                const chosenOpt = compareOptions[effectiveCompareIdx] || compareOptions[0];
+                const altOpt = compareCounterOption || compareOptions[effectiveCompareIdx === 0 ? 1 : 0] || compareOptions[1];
                 const step2Intro = compareStep2Prompt || promptText;
                 effectivePromptText = `${step2Intro}\n\nCandidate's Selected Option (${chosenOpt.name}${chosenOpt.price ? ` - ${chosenOpt.price}` : ""}): ${(chosenOpt.specs || []).join("; ")}\nThird Alternative Option (${altOpt.name}${altOpt.price ? ` - ${altOpt.price}` : ""}): ${(altOpt.specs || []).join("; ")}`;
             }
@@ -814,7 +815,7 @@ function CelpipSpeakingContent() {
                                         <div className="text-[11px] text-[#3a556a]" dir="rtl">
                                             {phase === "select"
                                                 ? "مرحله ۱: یکی از دو تصویر/گزینه زیر را انتخاب کنید (در این مرحله نیازی به صحبت کردن نیست)."
-                                                : `مرحله ۲: تصویر و مشخصات انتخاب شما (${compareOptions[selectedCompareIdx]?.name}) در کنار پیشنهاد سوم قرار گرفته است؛ با مقایسه این دو، طرف مقابل را متقاعد کنید.`}
+                                                : `مرحله ۲: تصویر و مشخصات انتخاب شما (${compareOptions[selectedCompareIdx ?? 0]?.name}) در کنار پیشنهاد سوم قرار گرفته است؛ با مقایسه این دو، طرف مقابل را متقاعد کنید.`}
                                         </div>
                                     </div>
                                     {phase !== "select" && !isSimulation && (
@@ -919,10 +920,11 @@ function CelpipSpeakingContent() {
                                 /* STAGE 2/3: Chosen Option Image vs. 3rd Counter-Option Image Side-by-Side */
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {(() => {
-                                        const chosenOpt = compareOptions[selectedCompareIdx] || compareOptions[0];
+                                        const effectiveIdx = selectedCompareIdx ?? 0;
+                                        const chosenOpt = compareOptions[effectiveIdx] || compareOptions[0];
                                         const altOpt =
                                             compareCounterOption ||
-                                            compareOptions[selectedCompareIdx === 0 ? 1 : 0] ||
+                                            compareOptions[effectiveIdx === 0 ? 1 : 0] ||
                                             compareOptions[1];
                                         const pair = [
                                             {

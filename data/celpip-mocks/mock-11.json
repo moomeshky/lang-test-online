@@ -1201,7 +1201,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Scientific studies are beginning to provide evidence for the efficacy of acupuncture.",
           "options": [
             "A",
             "B",
@@ -1214,7 +1214,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Scientific evidence shows that acupuncture cures damaged nerves and muscles.",
           "options": [
             "A",
             "B",

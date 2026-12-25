@@ -937,7 +937,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "Food production on North Sentinel Island has remained very basic.",
           "options": [
             "A",
             "B",
@@ -950,7 +950,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "The floors in Sentinelese huts may be elevated or covered with foliage.",
           "options": [
             "A",
             "B",
@@ -963,7 +963,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "The Sentinelese are the last remaining tribe on the Andaman Islands.",
           "options": [
             "A",
             "B",
@@ -1221,7 +1221,7 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Your Business Partners Choice Your Business Partner’s Choice Original Single Office",
+        "name": "Original Single Office",
         "badge": "Alternative Choice",
         "price": "$1400 per month",
         "specs": [

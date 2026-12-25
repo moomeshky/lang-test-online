@@ -930,7 +930,7 @@
         {
           "id": "r3-q6",
           "number": 6,
-          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "prompt": "The ROM uniquely brings together the cultural and scientific realms.",
           "options": [
             "A",
             "B",
@@ -943,7 +943,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "Nowadays, university scholars from Ontario, Alberta, and China collaborate on some ROM research projects.",
           "options": [
             "A",
             "B",
@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "A controversial architectural configuration was erected near the ROM’s front door.",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Before becoming a scientist, Currelly served the church",
           "options": [
             "A",
             "B",
@@ -1200,12 +1200,12 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Saxophone -play popular jazz songs -great instrument to play with a",
+          "name": "Saxophone",
           "badge": "Option A",
           "price": "",
           "specs": [
             "play popular jazz songs",
-            "great instrument to play with a band",
+            "great instrument to play with a",
             "portable and can be played almost anywhere"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/6/B/speaking/images/CE_S_compare_1.jpg"
@@ -1225,7 +1225,7 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Eddie’s Choice Eddie’s Choice Triangle",
+        "name": "Triangle",
         "badge": "Alternative Choice",
         "price": "",
         "specs": [

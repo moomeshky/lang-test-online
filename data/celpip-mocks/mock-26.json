@@ -1214,7 +1214,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Montgomery’s stories of Anne have cross-cultural appeal.",
           "options": [
             "A",
             "B",
@@ -1444,11 +1444,11 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Black BX-40 $79.99 easy to see large numbers easy to use vol",
+          "name": "Black BX-40",
           "badge": "Option A",
           "price": "$79.99",
           "specs": [
-            "costs $79.99",
+            "$79.99",
             "easy to see large numbers",
             "easy to use volume control"
           ],
@@ -1456,11 +1456,11 @@
         },
         {
           "id": "opt-b",
-          "name": "Classic DP-20 $99.99 display is easy to read five different",
+          "name": "Classic DP-20",
           "badge": "Option B",
           "price": "$99.99",
           "specs": [
-            "costs $99.99",
+            "$99.99",
             "display is easy to read",
             "five different features, including voice control"
           ],
@@ -1469,11 +1469,11 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Grey AT-100 $40.00 portable, heavy, and sturdy 30-minute bat",
+        "name": "Grey AT-100",
         "badge": "Your Friend’s Choice",
         "price": "$40.00",
         "specs": [
-          "costs $40.00",
+          "$40.00",
           "portable, heavy, and sturdy",
           "30-minute battery life"
         ],

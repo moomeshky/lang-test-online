@@ -304,7 +304,7 @@ export default function CelpipFullMockRunner({
   const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
 
   const [writingTexts, setWritingTexts] = useState<Record<string, string>>({});
-  const [writingSurveyChoice, setWritingSurveyChoice] = useState<"A" | "B">("A");
+  const [writingSurveyChoice, setWritingSurveyChoice] = useState<"A" | "B" | null>(null);
   const [aiWritingEval, setAiWritingEval] = useState<Record<string, { score: string; feedback: string; loading?: boolean }>>({});
 
   // Speaking state
@@ -312,7 +312,7 @@ export default function CelpipFullMockRunner({
   const [speakingSecondsLeft, setSpeakingSecondsLeft] = useState<number>(30);
   const [isStepImageReady, setIsStepImageReady] = useState<boolean>(true);
   const [speakingRecordings, setSpeakingRecordings] = useState<Record<string, { url: string; durationSec: number }>>({});
-  const [s5SelectedChoice, setS5SelectedChoice] = useState<number>(0);
+  const [s5SelectedChoice, setS5SelectedChoice] = useState<number | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
@@ -715,7 +715,7 @@ export default function CelpipFullMockRunner({
     setListeningAnswers(savedCheckpoint.listeningAnswers || {});
     setReadingAnswers(savedCheckpoint.readingAnswers || {});
     setWritingTexts(savedCheckpoint.writingTexts || {});
-    setWritingSurveyChoice(savedCheckpoint.writingSurveyChoice || "A");
+    setWritingSurveyChoice(savedCheckpoint.writingSurveyChoice ?? null);
     const safeIdx = Math.min(Math.max(1, savedCheckpoint.stepIdx), steps.length - 2);
     setStepIdx(safeIdx);
   };
@@ -763,7 +763,8 @@ export default function CelpipFullMockRunner({
     setListeningAnswers({});
     setReadingAnswers({});
     setWritingTexts({});
-    setWritingSurveyChoice("A");
+    setWritingSurveyChoice(null);
+    setS5SelectedChoice(null);
     setStepIdx(1);
   };
 
@@ -1896,21 +1897,23 @@ export default function CelpipFullMockRunner({
                         )
                       )
                     ) : (
-                      <span className="inline-flex flex-wrap items-center gap-1.5">
-                        <span>{item.prompt}</span>
-                        <CelpipInlineDropdown
-                          paragon
-                          value={selected}
-                          options={item.options}
-                          isRevealed={isPartChecked}
-                          correctIndex={item.correct_index}
-                          onChange={(optIdx) =>
-                            setListeningAnswers((prev) => ({
-                              ...prev,
-                              [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                            }))
-                          }
-                        />
+                      <span>
+                        {item.prompt}{" "}
+                        <span className="inline-block align-middle">
+                          <CelpipInlineDropdown
+                            paragon
+                            value={selected}
+                            options={item.options}
+                            isRevealed={isPartChecked}
+                            correctIndex={item.correct_index}
+                            onChange={(optIdx) =>
+                              setListeningAnswers((prev) => ({
+                                ...prev,
+                                [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                              }))
+                            }
+                          />
+                        </span>
                       </span>
                     )}
                   </div>
@@ -2004,25 +2007,29 @@ export default function CelpipFullMockRunner({
           return (
             <div
               key={item.id}
-              className="text-[14px] leading-7 text-[#222222] font-en flex flex-wrap items-center gap-1.5"
+              className="text-[14px] leading-7 text-[#222222] font-en grid grid-cols-[auto_1fr] items-baseline gap-x-1.5"
               dir="ltr"
             >
-              <span className="font-normal text-[#111111]">{item.number}.</span>
-              <span>{item.prompt}</span>
-              <CelpipInlineDropdown
-                paragon
-                value={selected}
-                options={item.options}
-                isRevealed={isPartChecked}
-                correctIndex={item.correct_index}
-                onChange={(optIdx) =>
-                  setReadingAnswers((prev) => ({
-                    ...prev,
-                    [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
-                  }))
-                }
-                placeholder=""
-              />
+              <span className="font-normal text-[#111111] whitespace-nowrap">{item.number}.</span>
+              <span>
+                {item.prompt}{" "}
+                <span className="inline-block align-middle">
+                  <CelpipInlineDropdown
+                    paragon
+                    value={selected}
+                    options={item.options}
+                    isRevealed={isPartChecked}
+                    correctIndex={item.correct_index}
+                    onChange={(optIdx) =>
+                      setReadingAnswers((prev) => ({
+                        ...prev,
+                        [part.section]: { ...(prev[part.section] || {}), [item.id]: optIdx },
+                      }))
+                    }
+                    placeholder=""
+                  />
+                </span>
+              </span>
             </div>
           );
         };
@@ -2384,7 +2391,9 @@ export default function CelpipFullMockRunner({
           task.task_number === 5 &&
           Array.isArray(task.compare_options) &&
           task.compare_options.length >= 2;
-        const chosenCard = isS5TwoStage ? task.compare_options![s5SelectedChoice] : null;
+        const chosenCard = isS5TwoStage
+          ? task.compare_options![s5SelectedChoice ?? 0]
+          : null;
         const savedRec = speakingRecordings[task.section];
 
         const renderBenchPrepSpeakingCard = (maxW = "max-w-[460px]") => (

@@ -930,7 +930,7 @@
         {
           "id": "r3-q6",
           "number": 6,
-          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "prompt": "A modern and up-to-date European match factory is highly productive.",
           "options": [
             "A",
             "B",
@@ -943,7 +943,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "One inventor developed a matchstick box whose friction-producing surface was on the inside.",
           "options": [
             "A",
             "B",
@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Samuel Jones was a friend of John Walker.",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "In France during the early 1800s, match tips were immersed in a chemical to produce combustion.",
           "options": [
             "A",
             "B",
@@ -1198,23 +1198,21 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Birthday Clowns costs $100 for",
+          "name": "Birthday Clowns",
           "badge": "Option A",
           "price": "$100",
           "specs": [
-            "costs $100",
-            "2 hours",
+            "costs $100 for 2 hours",
             "children can watch comedy shows",
-            "children can be involved in the show",
-            "each child receives a balloon shaped like an animal of their choice"
+            "children can be involved in the show and each child receives a balloon shaped like an animal of their choice"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_S_compare_1.jpg"
         },
         {
           "id": "opt-b",
-          "name": "Pottery Making costs $120 per eight children paint and decor",
+          "name": "Pottery Making",
           "badge": "Option B",
-          "price": "$120 per eight",
+          "price": "$120",
           "specs": [
             "costs $120 per eight children",
             "paint and decorate the pottery",
@@ -1225,13 +1223,13 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Comparing and Persuading Your Family Member’s Choice Eating",
+        "name": "Eating Competition",
         "badge": "Alternative Choice",
         "price": "$300",
         "specs": [
-          "Costs $300",
-          "Includes hamburgers, ice cream, onions, doughnuts, and spaghetti",
-          "Children can eat as much as they want and take leftovers home"
+          "costs $300 for a variety of food",
+          "children can take leftovers home",
+          "children can eat as much as they want which includes hamburgers, ice cream, onions, doughnuts, and spaghetti"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/13/A/speaking/images/CE_S_compare_3.jpg"
       },

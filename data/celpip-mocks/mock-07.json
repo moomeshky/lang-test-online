@@ -950,7 +950,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "The bulk of the work on the canal was carried out by hand",
           "options": [
             "A",
             "B",
@@ -963,7 +963,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Military goods were never actually transported along the canal.",
           "options": [
             "A",
             "B",

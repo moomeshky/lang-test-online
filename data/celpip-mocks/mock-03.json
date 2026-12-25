@@ -945,7 +945,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "Patients who chew gum regularly tend to be more neglectful of their oral hygiene",
           "options": [
             "A",
             "B",
@@ -958,7 +958,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Early chewing gum was entirely natural.",
           "options": [
             "A",
             "B",
@@ -971,7 +971,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "The benefits of sugar-free gum are recognized",
           "options": [
             "A",
             "B",
@@ -1204,26 +1204,23 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "is the better choice. Your boss's choice Your Sister’s Choice Reading and writing day camp",
-          "badge": "Option A",
-          "price": "$200",
-          "specs": [
-            "learn about creative writing techniques",
-            "read each other’s stories and share ideas",
-            "$200 for two weeks, 8 hours a day"
-          ],
-          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_S_compare_1.jpg"
-        },
-        {
-          "id": "opt-b",
           "name": "Music camp",
-          "badge": "Option B",
+          "badge": "Option A",
           "price": "$150",
           "specs": [
             "teaches children basic music symbols and rhythm",
             "offers basic lessons for guitar, flute, and piano based on their preferences",
             "practice simple songs together",
-            "$150 for 10 days Track and field camp",
+            "$150 for 10 days"
+          ],
+          "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_S_compare_1.jpg"
+        },
+        {
+          "id": "opt-b",
+          "name": "Track and field camp",
+          "badge": "Option B",
+          "price": "$20",
+          "specs": [
             "learn about healthy living and safe exercise techniques",
             "helps children stay in shape during the holiday",
             "$20 per three-hour day, for a maximum of 8 days",
@@ -1234,14 +1231,13 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Alternative Option",
+        "name": "Reading and writing day camp",
         "badge": "Alternative Choice",
-        "price": "",
+        "price": "$200",
         "specs": [
-          "learn about healthy living and safe exercise techniques",
-          "helps children stay in shape during the holiday",
-          "$20 per three-hour day, for a maximum of 8 days",
-          "choose which days you want to attend"
+          "learn about creative writing techniques",
+          "read each other’s stories and share ideas",
+          "$200 for two weeks, 8 hours a day"
         ],
         "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/2/A/speaking/images/CE_S_compare_3.jpg"
       },

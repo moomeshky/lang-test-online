@@ -958,7 +958,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Different voices are used by crows for different social connections.",
           "options": [
             "A",
             "B",
@@ -971,7 +971,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Crows work collaboratively to protect each other from threats.",
           "options": [
             "A",
             "B",

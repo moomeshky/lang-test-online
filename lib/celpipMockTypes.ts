@@ -135,7 +135,7 @@ export interface MockInProgressCheckpoint {
   listeningAnswers: Record<string, Record<string, number>>;
   readingAnswers: Record<string, Record<string, number>>;
   writingTexts: Record<string, string>;
-  writingSurveyChoice: "A" | "B";
+  writingSurveyChoice: "A" | "B" | null;
   savedAt: string;
 }
 

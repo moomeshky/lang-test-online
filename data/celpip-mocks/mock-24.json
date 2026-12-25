@@ -958,7 +958,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Older children are less likely to be interested in the scouting programs.",
           "options": [
             "A",
             "B",
@@ -971,7 +971,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Children used to enjoy the social aspect of the group activities.",
           "options": [
             "A",
             "B",
@@ -1202,7 +1202,7 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "The Elegant Look • $60 per plant • grows about 5 cm a year •",
+          "name": "The Elegant Look",
           "badge": "Option A",
           "price": "$60 per plant",
           "specs": [
@@ -1215,7 +1215,7 @@
         },
         {
           "id": "opt-b",
-          "name": "The Natural Look • $50 per plant • easy to move around • pla",
+          "name": "The Natural Look",
           "badge": "Option B",
           "price": "$50 per plant",
           "specs": [
@@ -1229,7 +1229,7 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "The Pot Look • $15 per plant • small plastic plant pot • nee",
+        "name": "The Pot Look",
         "badge": "Your Family’s Choice",
         "price": "$15 per plant",
         "specs": [

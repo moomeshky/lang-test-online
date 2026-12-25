@@ -1201,7 +1201,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Surveillance by individuals is also important to combat counterfeiting.",
           "options": [
             "A",
             "B",
@@ -1214,7 +1214,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Paper bills only have half of polymer bills’ security features.",
           "options": [
             "A",
             "B",

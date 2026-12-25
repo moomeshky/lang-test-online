@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Electronic instruments have a unique place in history.",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Some Caribana performances are spoken narratives.",
           "options": [
             "A",
             "B",
@@ -1200,7 +1200,7 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Venus Flytrap costs $35 No scent at all Can capture insects",
+          "name": "Venus Flytrap",
           "badge": "Option A",
           "price": "$35",
           "specs": [
@@ -1212,7 +1212,7 @@
         },
         {
           "id": "opt-b",
-          "name": "Mixed Bouquet costs $35 Strong scent Mix of colourful flower",
+          "name": "Mixed Bouquet",
           "badge": "Option B",
           "price": "$35",
           "specs": [
@@ -1225,7 +1225,7 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Iris Bouquet costs $15 Light, subtle scent Purple irises wit",
+        "name": "Iris Bouquet",
         "badge": "Your Friend’s Choice",
         "price": "$15",
         "specs": [

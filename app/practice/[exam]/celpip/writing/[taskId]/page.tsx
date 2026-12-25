@@ -95,7 +95,7 @@ function CelpipWritingContent() {
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
     const [text, setText] = useState("");
-    const [selectedOption, setSelectedOption] = useState<"A" | "B" | "">("");
+    const [selectedOption, setSelectedOption] = useState<"A" | "B" | null>(null);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
 
     const [isEvaluating, setIsEvaluating] = useState(false);
@@ -148,7 +148,7 @@ function CelpipWritingContent() {
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
-        setSelectedOption("");
+        setSelectedOption(null);
         setView("runner");
         try {
             window.history.pushState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
@@ -171,7 +171,7 @@ function CelpipWritingContent() {
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
-        setSelectedOption("");
+        setSelectedOption(null);
         try {
             window.history.replaceState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
         } catch {}
@@ -211,7 +211,7 @@ function CelpipWritingContent() {
         if (!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0])) {
             base += `\n\nIn your email, do the following:\n- ${emailBullets.join("\n- ")}`;
         }
-        if (isSurvey) {
+        if (isSurvey && selectedOption) {
             const chosenDesc = selectedOption === "A" ? optionAText : optionBText;
             base += `\n\n[Candidate Selected Survey Choice: Option ${selectedOption} — ${chosenDesc}]`;
         }
@@ -459,7 +459,7 @@ function CelpipWritingContent() {
                                         type="radio"
                                         name="survey_option"
                                         checked={selectedOption === "A"}
-                                        onChange={() => setSelectedOption("")}
+                                        onChange={() => setSelectedOption("A")}
                                         className="mr-2 accent-indigo-600"
                                     />
                                     <strong>Option A:</strong> {optionAText}

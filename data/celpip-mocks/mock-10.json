@@ -930,7 +930,7 @@
         {
           "id": "r3-q6",
           "number": 6,
-          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "prompt": "The British finally destroyed Louisbourg to remove the French from the area.",
           "options": [
             "A",
             "B",
@@ -943,7 +943,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "Visitors to the site can participate in the 250-year old activities.",
           "options": [
             "A",
             "B",
@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Louisbourg was the largest French settlement in North America in the 1700s.",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Less than half of the original Louisbourg fortress has been restored. .",
           "options": [
             "A",
             "B",

@@ -943,7 +943,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "The design competition for the Games was open to the public.",
           "options": [
             "A",
             "B",
@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Host countries select befitting symbols to publicize their culture throughout the Games.",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "The Pan Am Games provide a fiscal boost to the host region.",
           "options": [
             "A",
             "B",

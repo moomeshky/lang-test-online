@@ -1190,7 +1190,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "In the mid-twentieth century, theatre in Canada was virtually non-existent.",
           "options": [
             "A",
             "B",
@@ -1203,7 +1203,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Non-Canadian authors with books in Canadian libraries do not receive payment.",
           "options": [
             "A",
             "B",
@@ -1216,7 +1216,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Artists who receive Canada Council grants exhibit their work in council-supported shows.",
           "options": [
             "A",
             "B",
@@ -1460,14 +1460,14 @@
         },
         {
           "id": "opt-b",
-          "name": "Protein Bowl -price: $11.99 -made with quinoa, avocado, chicken, and tomatoes -very filling and delicious",
+          "name": "Protein Bowl",
           "badge": "Option B",
           "price": "$11.99",
           "specs": [
-            "Costs $11.99",
-            "Made with quinoa, avocado, chicken, and tomatoes",
-            "Very filling and delicious",
-            "Good balance of protein and healthy fats"
+            "price: $11.99",
+            "made with quinoa, avocado, chicken, and tomatoes",
+            "very filling and delicious",
+            "good balance of protein and healthy fats"
           ],
           "image_url": "https://pub-1a382c5ecd57435885110c40971d7d33.r2.dev/pack/11/A/speaking/images/CE_S_compare_2.jpg"
         }

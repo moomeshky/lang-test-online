@@ -1188,7 +1188,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "Pirate invaders built new settlements in Altagracia.",
           "options": [
             "A",
             "B",
@@ -1201,7 +1201,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Many inhabitants live on the north side of the island.",
           "options": [
             "A",
             "B",
@@ -1214,7 +1214,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Celebrations in Ometepe have diverse historical origins.",
           "options": [
             "A",
             "B",

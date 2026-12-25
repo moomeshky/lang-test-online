@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "qa:celpip": "node scripts/qa_celpip_gate.mjs"
   },
   "dependencies": {
     "@andresaya/edge-tts": "^1.9.1",

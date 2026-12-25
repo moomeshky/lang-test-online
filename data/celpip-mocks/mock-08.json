@@ -930,7 +930,7 @@
         {
           "id": "r3-q6",
           "number": 6,
-          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "prompt": "Metropolises tend to have the most efficient transit systems",
           "options": [
             "A",
             "B",
@@ -943,7 +943,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "Some cities have seen a boost in tourism due to their light railway systems.",
           "options": [
             "A",
             "B",
@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Public transit remains one of the most cost-effective forms of transportation",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "The level of government responsible for public transit systems varies.",
           "options": [
             "A",
             "B",

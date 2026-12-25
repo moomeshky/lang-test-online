@@ -930,7 +930,7 @@
         {
           "id": "r3-q6",
           "number": 6,
-          "prompt": "Statement 6 (Match to Paragraph A–E)",
+          "prompt": "A visitor to the islands would not be able to use a car there.",
           "options": [
             "A",
             "B",
@@ -943,7 +943,7 @@
         {
           "id": "r3-q7",
           "number": 7,
-          "prompt": "Statement 7 (Match to Paragraph A–E)",
+          "prompt": "The Toronto islands are located in the western part of Lake Ontario.",
           "options": [
             "A",
             "B",
@@ -956,7 +956,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "One of the area’s attractions carries a title that honours its past.",
           "options": [
             "A",
             "B",
@@ -969,7 +969,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "The contrast between the city’s skyline and the forested islands is striking.",
           "options": [
             "A",
             "B",
@@ -1225,7 +1225,7 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Your Family Member’s Choice Classic 1950s Tent",
+        "name": "Classic 1950s Tent",
         "badge": "Your Family’s Choice",
         "price": "$400",
         "specs": [

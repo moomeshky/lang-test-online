@@ -746,19 +746,23 @@ function CelpipReadingContent() {
                                                 </span>
                                             </div>
                                         ) : (
-                                            <div className="text-[13.5px] leading-7 text-[#3d4145] font-en flex flex-wrap items-center gap-1.5 flex-1">
-                                                <span className="font-semibold text-[#222222]">{item.number}.</span>
-                                                <span>{item.stem}</span>
-                                                <CelpipInlineDropdown
-                                                    paragon
-                                                    value={userChoiceIdx}
-                                                    options={item.options}
-                                                    disabled={isSubmitted}
-                                                    isRevealed={isItemRevealed}
-                                                    correctIndex={item.correctIndex}
-                                                    onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
-                                                    placeholder=""
-                                                />
+                                            <div className="text-[13.5px] leading-7 text-[#3d4145] font-en grid grid-cols-[auto_1fr] items-baseline gap-x-1.5 flex-1">
+                                                <span className="font-semibold text-[#222222] whitespace-nowrap">{item.number}.</span>
+                                                <span>
+                                                    {item.stem}{" "}
+                                                    <span className="inline-block align-middle">
+                                                        <CelpipInlineDropdown
+                                                            paragon
+                                                            value={userChoiceIdx}
+                                                            options={item.options}
+                                                            disabled={isSubmitted}
+                                                            isRevealed={isItemRevealed}
+                                                            correctIndex={item.correctIndex}
+                                                            onChange={(optIdx) => handleSelectOption(item.id, optIdx)}
+                                                            placeholder=""
+                                                        />
+                                                    </span>
+                                                </span>
                                             </div>
                                         )}
                                         {!isSimulation && !isSubmitted && (

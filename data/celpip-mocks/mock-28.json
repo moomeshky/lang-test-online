@@ -1203,7 +1203,7 @@
         {
           "id": "r3-q8",
           "number": 8,
-          "prompt": "Statement 8 (Match to Paragraph A–E)",
+          "prompt": "Clear Lake is a freshwater lake that affords fishing enthusiasts several fishing options.",
           "options": [
             "A",
             "B",
@@ -1216,7 +1216,7 @@
         {
           "id": "r3-q9",
           "number": 9,
-          "prompt": "Statement 9 (Match to Paragraph A–E)",
+          "prompt": "Riding Mountain is one of the world’s top tourist attractions.",
           "options": [
             "A",
             "B",
@@ -1447,9 +1447,9 @@
       "compare_options": [
         {
           "id": "opt-a",
-          "name": "Jim’s Guitar School $40 an hour New instructor each lesson Lessons available on Wednesdays only",
+          "name": "Jim’s Guitar School",
           "badge": "Option A",
-          "price": "$40",
+          "price": "$40 an hour",
           "specs": [
             "$40 an hour",
             "New instructor each lesson",
@@ -1460,11 +1460,11 @@
         },
         {
           "id": "opt-b",
-          "name": "Beautiful Music $25 an hour Lessons available every day of t",
+          "name": "Beautiful Music",
           "badge": "Option B",
-          "price": "$25",
+          "price": "$25 an hour",
           "specs": [
-            "costs $25",
+            "$25 an hour",
             "Lessons available every day of the week",
             "Walking distance from your workplace"
           ],
@@ -1473,11 +1473,11 @@
       ],
       "compare_counter_option": {
         "id": "opt-c",
-        "name": "Comparing and Persuading North End Guitar Workshop Grey AT-1",
+        "name": "North End Guitar Workshop",
         "badge": "Alternative Choice",
-        "price": "$20",
+        "price": "$20 an hour",
         "specs": [
-          "Costs $20 an hour",
+          "$20 an hour",
           "Instructors are self-taught",
           "Lessons available Monday – Friday",
           "10-minute drive from your workplace"
