@@ -2,6 +2,11 @@ import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
+import {
+  checkDuplicateContent,
+  stripLeadingClozeIntro,
+  validateCelpipRowForPublish,
+} from "@/lib/celpipPublishGate";
 
 const MODELS = [
   "gemini-3.5-flash-lite",
@@ -227,16 +232,20 @@ export async function POST(req: NextRequest) {
 
   const { data: existing } = await auth.sb
     .from("exam_questions")
-    .select("title")
-    .eq("task_code", taskCode);
-  const seen = new Set((existing || []).map((r) => norm(r.title)));
+    .select("id, title, content")
+    .eq("task_code", taskCode)
+    .in("status", ["published", "quarantined"]);
+  const existingPool: Array<{ id?: string; title?: string; content?: Record<string, any> }> = (existing || []).map(
+    (r: any) => ({ id: r.id, title: r.title, content: r.content })
+  );
+  const recentTitles = existingPool.map((r) => String(r.title || "").trim()).filter(Boolean);
 
   const clozeRange = getClozeRange(taskCode);
   const createdRows: any[] = [];
   const warnings: string[] = [];
 
   for (let i = 1; i <= count; i++) {
-    const prompt = buildPrompt(taskCode, [...seen].slice(-30).join("; "), topicHint, `${i}-${Date.now()}`);
+    const prompt = buildPrompt(taskCode, recentTitles.slice(-40).join("; "), topicHint, `${i}-${Date.now()}`);
     let parsed: any = null;
 
     for (const model of MODELS) {
@@ -269,15 +278,17 @@ export async function POST(req: NextRequest) {
         }
 
         if (clozeRange && typeof j.inline_cloze_text === "string") {
-          const fixedCloze = normalizeClozeText(j.inline_cloze_text, clozeRange[0], clozeRange[1]);
+          const strippedCloze = stripLeadingClozeIntro(j.inline_cloze_text);
+          const fixedCloze = normalizeClozeText(strippedCloze, clozeRange[0], clozeRange[1]);
           const missingBlank = Array.from({ length: clozeRange[1] - clozeRange[0] + 1 }, (_, k) => clozeRange[0] + k)
-            .some((n) => !new RegExp(`(^|\\s)${n}\\.(\\s|$)`).test(fixedCloze));
+            .some((n) => !fixedCloze.includes(`[[BLANK:${n}]]`));
           if (missingBlank) continue;
           j.inline_cloze_text = fixedCloze;
         }
 
-        if (seen.has(norm(j.title))) {
-          warnings.push(`Skipped duplicate title: ${j.title}`);
+        const dup = checkDuplicateContent({ title: j.title, content: j }, existingPool, 0.7);
+        if (dup.isDuplicate) {
+          warnings.push(`Skipped duplicate (${dup.reason}): "${j.title}" ≈ "${dup.matchedTitle}"`);
           continue;
         }
         parsed = j;
@@ -329,7 +340,7 @@ export async function POST(req: NextRequest) {
     if (parsed.inline_cloze_text && clozeRange) content.document_2 = normalizeClozeText(parsed.inline_cloze_text, clozeRange[0], clozeRange[1], "underscore");
     else if (parsed.inline_cloze_text) content.document_2 = parsed.inline_cloze_text;
 
-    const row = {
+    const candidateRow = {
       id,
       exam_type: tpl.exam_type,
       skill: tpl.skill,
@@ -337,19 +348,31 @@ export async function POST(req: NextRequest) {
       task_title: tpl.task_title,
       question_number: `#OR-${shortId.slice(0, 4).toUpperCase()}`,
       title: String(parsed.title).trim(),
-      status: publishNow ? "published" : "quarantined",
+      status: "quarantined",
       is_prediction: false,
       prep_seconds: tpl.prep_seconds,
       duration_seconds: tpl.duration_seconds,
       content,
     };
 
+    if (publishNow) {
+      const qa = validateCelpipRowForPublish(candidateRow);
+      if (qa.ok) {
+        candidateRow.status = "published";
+      } else {
+        warnings.push(`Kept "${candidateRow.title}" in quarantined (QA blocked auto-publish: ${qa.errors[0]})`);
+      }
+    }
+
+    const row = candidateRow;
+
     const { error: iErr } = await auth.sb.from("exam_questions").insert(row);
     if (iErr) {
       warnings.push(`DB insert failed for ${id}: ${iErr.message}`);
       continue;
     }
-    seen.add(norm(parsed.title));
+    existingPool.push({ id: row.id, title: row.title, content: row.content });
+    recentTitles.push(row.title);
     createdRows.push(row);
   }
 

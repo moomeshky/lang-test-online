@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 export async function GET(req: NextRequest) {
@@ -11,16 +11,30 @@ export async function GET(req: NextRequest) {
   const { data: userData } = await sb.auth.getUser(token);
   if (userData?.user?.app_metadata?.role !== "admin") return NextResponse.json({ rows: [] }, { status: 403 });
 
-  const { data, error } = await sb
-    .from("exam_questions")
-    .select("*")
-    .eq("status", "quarantined")
-    .order("created_at", { ascending: false })
-    .limit(50);
+  const [{ data, error }, { data: pubRows }] = await Promise.all([
+    sb
+      .from("exam_questions")
+      .select("*")
+      .eq("status", "quarantined")
+      .order("created_at", { ascending: false })
+      .limit(100),
+    sb
+      .from("exam_questions")
+      .select("task_code")
+      .eq("exam_type", "celpip")
+      .or("status.is.null,status.eq.published")
+      .limit(2000),
+  ]);
+
+  const publishedCounts: Record<string, number> = {};
+  for (const r of pubRows || []) {
+    const tc = String((r as any).task_code || "").toLowerCase();
+    if (tc) publishedCounts[tc] = (publishedCounts[tc] || 0) + 1;
+  }
 
   if (error) {
-    const fallback = await sb.from("exam_questions").select("*").eq("status", "quarantined").limit(50);
-    return NextResponse.json({ rows: fallback.data || [] });
+    const fallback = await sb.from("exam_questions").select("*").eq("status", "quarantined").limit(100);
+    return NextResponse.json({ rows: fallback.data || [], publishedCounts });
   }
-  return NextResponse.json({ rows: data || [] });
+  return NextResponse.json({ rows: data || [], publishedCounts });
 }

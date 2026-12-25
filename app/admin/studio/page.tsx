@@ -1,7 +1,8 @@
-﻿"use client";
-import React, { useState, useEffect } from "react";
+"use client";
+import React, { useState, useEffect, useMemo } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
 import AdminLayout from "@/components/admin/AdminLayout";
+import { CELPIP_20_TASKS, validateCelpipRowForPublish } from "@/lib/celpipPublishGate";
 
 
 function getMissingMedia(r: StudioRow): string[] {
@@ -53,6 +54,11 @@ export default function AdminStudioPage() {
   const [origPublish, setOrigPublish] = useState(false);
   const [origBusy, setOrigBusy] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [publishedCounts, setPublishedCounts] = useState<Record<string, number>>({});
+  const [queueTaskFilter, setQueueTaskFilter] = useState<string>("all");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editDraft, setEditDraft] = useState<{ title: string; content: Record<string, any> } | null>(null);
+  const [saveBusyId, setSaveBusyId] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -61,6 +67,9 @@ export default function AdminStudioPage() {
         const res = await fetch("/api/admin/studio-recent", { headers: await authHeaders() });
         if (!res.ok) return;
         const json = await res.json();
+        if (alive && json.publishedCounts && typeof json.publishedCounts === "object") {
+          setPublishedCounts(json.publishedCounts);
+        }
         if (alive && Array.isArray(json.rows)) {
           setRows((prev) => {
             const seen = new Set(prev.map((x) => x.id));
@@ -71,6 +80,19 @@ export default function AdminStudioPage() {
     })();
     return () => { alive = false; };
   }, []);
+
+  const queueCountsByTask = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const r of rows) {
+      map[r.task_code] = (map[r.task_code] || 0) + 1;
+    }
+    return map;
+  }, [rows]);
+
+  const filteredRows = useMemo(() => {
+    if (queueTaskFilter === "all") return rows;
+    return rows.filter((r) => r.task_code === queueTaskFilter);
+  }, [rows, queueTaskFilter]);
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
@@ -237,6 +259,14 @@ export default function AdminStudioPage() {
   };
 
   const handlePublish = async (id: string) => {
+    const targetRow = rows.find((x) => x.id === id);
+    if (targetRow) {
+      const qa = validateCelpipRowForPublish(targetRow);
+      if (!qa.ok) {
+        setError(`انتشار مسدود شد (${qa.errors.length} خطای QA): ${qa.errors[0]}`);
+        return;
+      }
+    }
     setError("");
     try {
       const res = await fetch("/api/admin/studio-row-action", {
@@ -247,8 +277,53 @@ export default function AdminStudioPage() {
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در انتشار سوال");
       setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "published" } : r)));
+      if (targetRow?.task_code) {
+        setPublishedCounts((prev) => ({
+          ...prev,
+          [targetRow.task_code]: (prev[targetRow.task_code] || 0) + 1,
+        }));
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "خطا در انتشار سوال");
+    }
+  };
+
+  const startQuickEdit = (r: StudioRow) => {
+    setExpandedId(r.id);
+    setEditingId(r.id);
+    setEditDraft({ title: r.title, content: structuredClone(r.content || {}) });
+  };
+
+  const handleSaveQuickEdit = async (id: string) => {
+    if (!editDraft) return;
+    setSaveBusyId(id);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({
+          id,
+          action: "update",
+          title: editDraft.title,
+          content: editDraft.content,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در ذخیره ویرایش");
+      setRows((prev) =>
+        prev.map((r) =>
+          r.id === id
+            ? { ...r, title: data.row?.title ?? editDraft.title, content: data.row?.content ?? editDraft.content }
+            : r
+        )
+      );
+      setEditingId(null);
+      setEditDraft(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در ذخیره ویرایش");
+    } finally {
+      setSaveBusyId(null);
     }
   };
 
@@ -300,6 +375,49 @@ export default function AdminStudioPage() {
     <div dir="rtl" className="max-w-5xl mx-auto space-y-6" onPaste={handlePaste}>
       <h1 className="text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
 
+      {/* آمار زنده سوالات منتشرشده ۲۰ تسک CELPIP (هایلایت تسک‌های زیر ۵۰) */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+            موجودی زنده سوالات منتشرشده CELPIP (هدف: ۵۰+ برای هر تسک)
+          </div>
+          <div className="flex items-center gap-3 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" /> زیر ۵۰ (اولویت تولید)
+            </span>
+            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" /> ۵۰ و بیشتر
+            </span>
+          </div>
+        </div>
+        <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-1.5">
+          {CELPIP_20_TASKS.map((t) => {
+            const cnt = publishedCounts[t.code] ?? 0;
+            const under50 = cnt < 50;
+            const isActive = origTask === t.code;
+            return (
+              <button
+                key={t.code}
+                type="button"
+                title={`${t.label}: ${cnt} published — click to select for batch generation`}
+                onClick={() => {
+                  setOrigTask(t.code);
+                  setQueueTaskFilter(t.code);
+                }}
+                className={`px-2 py-1.5 rounded-xl border text-center transition cursor-pointer ${
+                  under50
+                    ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200"
+                    : "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
+                } ${isActive ? "ring-2 ring-indigo-600 dark:ring-indigo-400" : ""}`}
+              >
+                <div className="text-[11px] font-extrabold">{t.short}</div>
+                <div className="text-xs font-mono font-bold">{cnt}</div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* کارخانه ساخت سوال تالیفی (Original) */}
       <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -344,15 +462,16 @@ export default function AdminStudioPage() {
             <option value="celpip_w2">CELPIP Writing — Task 2 (Survey)</option>
           </select>
 
-          <input
-            type="number"
-            min={1}
-            max={5}
+          <select
             value={origCount}
             onChange={(e) => setOrigCount(Math.max(1, Math.min(5, Number(e.target.value) || 1)))}
-            className="w-20 px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm text-center font-bold"
-            title="تعداد سوال (۱ تا ۵)"
-          />
+            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+            title="تعداد سوال در هر دسته (۱ تا ۵)"
+          >
+            {[1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>بچ {n} تایی</option>
+            ))}
+          </select>
 
           <input
             type="text"
@@ -473,11 +592,63 @@ export default function AdminStudioPage() {
 
 
       <div className="space-y-4">
-        {rows.map((r) => (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-3">
+          <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+            صف قرنطینه و بررسی ({filteredRows.length} از {rows.length})
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={queueTaskFilter}
+              onChange={(e) => setQueueTaskFilter(e.target.value)}
+              className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-bold"
+            >
+              <option value="all">همه تسک‌ها ({rows.length})</option>
+              {CELPIP_20_TASKS.map((t) => (
+                <option key={t.code} value={t.code}>
+                  {t.short} — {t.code} ({queueCountsByTask[t.code] || 0})
+                </option>
+              ))}
+              {Object.keys(queueCountsByTask)
+                .filter((tc) => !CELPIP_20_TASKS.some((t) => t.code === tc))
+                .map((tc) => (
+                  <option key={tc} value={tc}>
+                    {tc} ({queueCountsByTask[tc]})
+                  </option>
+                ))}
+            </select>
+            {queueTaskFilter !== "all" && (
+              <button
+                type="button"
+                onClick={() => setQueueTaskFilter("all")}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
+              >
+                نمایش همه
+              </button>
+            )}
+          </div>
+        </div>
+
+        {filteredRows.map((r) => {
+          const qa = validateCelpipRowForPublish(r);
+          const isEditing = editingId === r.id && editDraft !== null;
+          return (
           <div key={r.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-3">
             <div className="flex flex-wrap justify-between items-center gap-2">
-              <div>
-                <div className="font-bold text-base">{r.title}</div>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-base">{r.title}</span>
+                  {r.status !== "published" && (
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                        qa.ok
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700"
+                          : "bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-700"
+                      }`}
+                    >
+                      {qa.ok ? "QA Passed" : `QA Blocked (${qa.errors.length})`}
+                    </span>
+                  )}
+                </div>
                 <div dir="ltr" className="text-xs text-slate-500">{r.exam_type} | {r.task_code} | {r.id}{r.content?.shared_pair_id ? ` | pair:${r.content.shared_pair_id}` : ""}</div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -488,6 +659,15 @@ export default function AdminStudioPage() {
                   >
                     {expandedId === r.id ? "بستن محتوا" : "مشاهده محتوا"}
                   </button>
+                  {r.status !== "published" && (
+                    <button
+                      type="button"
+                      onClick={() => (isEditing ? (setEditingId(null), setEditDraft(null)) : startQuickEdit(r))}
+                      className="px-3 py-1.5 rounded-full border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 text-xs font-bold cursor-pointer"
+                    >
+                      {isEditing ? "انصراف از ویرایش" : "ویرایش سریع"}
+                    </button>
+                  )}
                   <button
                     type="button"
                     disabled={genBusyId === r.id}
@@ -510,14 +690,16 @@ export default function AdminStudioPage() {
                   </label>
                   {(() => {
                   const missing = r.status === "published" ? [] : getMissingMedia(r);
-                  if (missing.length > 0) {
+                  if (r.status !== "published" && !qa.ok) {
                     return (
-                      <span
-                        title="ابتدا فایل مدیا را در media_studio.py اضافه کنید (تگ تالیفی حفظ می‌شود)"
-                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-900/40 dark:text-amber-300 dark:border-amber-700"
+                      <button
+                        type="button"
+                        disabled
+                        title={qa.errors.join(" | ")}
+                        className="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-700 cursor-not-allowed"
                       >
-                        نیاز به {missing.join(" و ")} (استودیو)
-                      </span>
+                        {missing.length > 0 ? `مسدود: نیاز به ${missing.join(" و ")}` : `مسدود (${qa.errors.length} خطای QA)`}
+                      </button>
                     );
                   }
                   return (
@@ -525,7 +707,7 @@ export default function AdminStudioPage() {
                       type="button"
                       onClick={() => handlePublish(r.id)}
                       disabled={r.status === "published"}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold text-white ${r.status === "published" ? "bg-emerald-700" : "bg-emerald-600 hover:bg-emerald-500"}`}
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold text-white ${r.status === "published" ? "bg-emerald-700" : "bg-emerald-600 hover:bg-emerald-500 cursor-pointer"}`}
                     >
                       {r.status === "published" ? "منتشر شد" : "انتشار در سایت"}
                     </button>
@@ -540,6 +722,93 @@ export default function AdminStudioPage() {
                   </button>
                 </div>
             </div>
+            {r.status !== "published" && !qa.ok && (
+              <div dir="ltr" className="rounded-xl border border-rose-200 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30 px-3 py-2 text-left text-[11px] text-rose-800 dark:text-rose-200 space-y-0.5">
+                <div className="font-extrabold">Publish Gate Blocked ({qa.errors.length}):</div>
+                <ul className="list-disc pl-4 space-y-0.5">
+                  {qa.errors.slice(0, 6).map((errMsg, ei) => (
+                    <li key={ei}>{errMsg}</li>
+                  ))}
+                  {qa.errors.length > 6 && <li>... and {qa.errors.length - 6} more</li>}
+                </ul>
+              </div>
+            )}
+            {isEditing && editDraft && (
+              <div dir="ltr" className="rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 space-y-3 text-left text-xs">
+                <div className="font-extrabold text-indigo-900 dark:text-indigo-200">Quick Edit (Inline Save)</div>
+                <div className="space-y-1">
+                  <label className="font-bold text-slate-600 dark:text-slate-300 block">Title</label>
+                  <input
+                    value={editDraft.title}
+                    onChange={(e) => setEditDraft({ ...editDraft, title: e.target.value })}
+                    className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                  />
+                </div>
+                {typeof editDraft.content.prompt_text === "string" && (
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Prompt Text</label>
+                    <textarea
+                      rows={3}
+                      value={editDraft.content.prompt_text}
+                      onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, prompt_text: e.target.value } })}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                )}
+                {r.task_code === "celpip_w1" && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div className="space-y-1">
+                      <label className="font-bold text-slate-600 dark:text-slate-300 block">Email Recipient</label>
+                      <input
+                        value={String(editDraft.content.email_recipient || "")}
+                        onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, email_recipient: e.target.value } })}
+                        className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="font-bold text-slate-600 dark:text-slate-300 block">Email Tone</label>
+                      <select
+                        value={String(editDraft.content.email_tone || "formal")}
+                        onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, email_tone: e.target.value } })}
+                        className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                      >
+                        <option value="formal">formal</option>
+                        <option value="semi-formal">semi-formal</option>
+                        <option value="informal">informal</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
+                {typeof editDraft.content.inline_cloze_text === "string" && (
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Inline Cloze Text</label>
+                    <textarea
+                      rows={4}
+                      value={editDraft.content.inline_cloze_text}
+                      onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, inline_cloze_text: e.target.value } })}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                )}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={saveBusyId === r.id}
+                    onClick={() => handleSaveQuickEdit(r.id)}
+                    className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold cursor-pointer"
+                  >
+                    {saveBusyId === r.id ? "در حال ذخیره..." : "ذخیره تغییرات"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setEditingId(null); setEditDraft(null); }}
+                    className="px-3 py-1.5 rounded-lg border bg-white dark:bg-slate-800 font-bold cursor-pointer"
+                  >
+                    انصراف
+                  </button>
+                </div>
+              </div>
+            )}
             {r.task_code === "celpip_s5" && Array.isArray(r.content?.compare_options) ? (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {r.content.compare_options.map((o: any, i: number) => (
@@ -603,7 +872,8 @@ export default function AdminStudioPage() {
               </div>
             )}
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
     </AdminLayout>

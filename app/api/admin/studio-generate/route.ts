@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "@/lib/questionsRepo";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
+import { checkDuplicateContent, stripLeadingClozeIntro } from "@/lib/celpipPublishGate";
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
@@ -139,11 +140,34 @@ export async function POST(req: NextRequest) {
     const apiKey = process.env.GEMINI_API_KEY;
     if (!apiKey) return NextResponse.json({ success: false, error: "GEMINI_API_KEY missing" }, { status: 500 });
 
+    // Fetch existing titles/topics for taskOverride (when specified) to steer Gemini away from duplicates
+    const existingByTaskCache = new Map<string, Array<{ id?: string; title?: string; content?: Record<string, any> }>>();
+    const loadExistingForTask = async (tc: string) => {
+      if (existingByTaskCache.has(tc)) return existingByTaskCache.get(tc)!;
+      const { data: exRows } = await supabase
+        .from("exam_questions")
+        .select("id, title, content")
+        .eq("task_code", tc)
+        .in("status", ["published", "quarantined"])
+        .limit(300);
+      const list = (exRows || []).map((r: any) => ({ id: r.id, title: r.title, content: r.content }));
+      existingByTaskCache.set(tc, list);
+      return list;
+    };
+
+    let avoidLine = "";
+    if (taskOverride) {
+      const exList = await loadExistingForTask(taskOverride);
+      const recent = exList.map((r) => String(r.title || "").trim()).filter(Boolean).slice(-35);
+      if (recent.length > 0) avoidLine = `AVOID REPEATING these existing titles/topics: ${recent.join("; ")}`;
+    }
+
     const sys = [
       "You are an official CELPIP & PTE Core exam question studio engine.",
       "Input may be Persian or English student recall text (1-2 lines OR mentioning MULTIPLE tasks) and/or a screenshot.",
       examOverride !== "auto" ? `FORCE exam_type="${examOverride}".` : "Auto-detect exam_type (celpip or pte).",
       taskOverride ? `FORCE task_code="${taskOverride}".` : "Auto-detect ALL distinct exam tasks mentioned and return ONE draft object per task.",
+      ...(avoidLine ? [avoidLine] : []),
       "STRICT OFFICIAL RULES:",
       "- Ground image_prompt FIRST in every concrete detail the student described; fill gaps only if sparse.",
       "- ALL CELPIP Speaking images (S3, S4, S5, S8) MUST describe a simple, naive, slightly amateurish hand-drawn 2D colored illustration like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft watercolor/marker washes, simple cartoon people with dot eyes. Describe only the visual elements on paper with zero camera or negative words.",
@@ -181,6 +205,18 @@ export async function POST(req: NextRequest) {
       const skill = inferSkill(task_code, d.skill);
       const title = String(d.title || `${exam_type.toUpperCase()} ${task_code}`).trim().slice(0, 140);
       const c = d.content && typeof d.content === "object" ? { ...d.content } : {};
+      if (typeof c.inline_cloze_text === "string") {
+        c.inline_cloze_text = stripLeadingClozeIntro(c.inline_cloze_text);
+      }
+
+      // Duplicate prevention against published + quarantined rows for this task_code
+      const existingPool = await loadExistingForTask(task_code);
+      const dup = checkDuplicateContent({ title, content: c }, existingPool, 0.7);
+      if (dup.isDuplicate) {
+        warnings.push(`Skipped duplicate (${dup.reason}) for ${task_code}: "${title}" ≈ "${dup.matchedTitle}"`);
+        continue;
+      }
+
       const difficulty: Difficulty = d.difficulty === "Hard" ? "Hard" : d.difficulty === "Easy" ? "Easy" : "Medium";
       const isPair = task_code === "celpip_s3" || task_code === "celpip_s4";
       if (isPair && !sharedPairId) sharedPairId = makeId("pair", title).slice(5);
@@ -245,7 +281,7 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      rows.push({
+      const rowObj = {
         id,
         exam_type,
         skill,
@@ -259,7 +295,13 @@ export async function POST(req: NextRequest) {
         quality_score: 0,
         audit_notes: "Created via Admin Question Studio v2 (pending review).",
         content: { ...c, source_type: "recall" },
-      });
+      };
+      rows.push(rowObj);
+      existingPool.push({ id: rowObj.id, title: rowObj.title, content: rowObj.content });
+    }
+
+    if (rows.length === 0) {
+      return NextResponse.json({ success: true, rows: [], warnings });
     }
 
     const { error } = await supabase.from("exam_questions").upsert(rows, { onConflict: "id" });
