@@ -186,7 +186,7 @@ function CelpipWritingContent() {
     const topicText =
         currentQ?.content?.prompt_text ||
         "Your city is deciding how to use an empty plot of land in your downtown area.";
-    const emailBullets = (currentQ?.content?.email_bullets || []).map((b: string) => String(b || "").trim()).filter((b: string) => b.length > 0 && b !== "•");
+    const emailBullets = (currentQ?.content?.email_bullets || []).map((b: string) => String(b || "").replace(/^[-•*\s]+/, "").trim()).filter((b: string) => b.length > 0);
     const faTranslation = currentQ?.content?.fa_translation || "";
     const keyPoints = currentQ?.content?.key_points || [];
     const sampleAnswer = currentQ?.content?.sample_answer || "";
@@ -423,7 +423,7 @@ function CelpipWritingContent() {
                                 className="text-[14px] text-[#3d4145] leading-[1.65] font-en"
                                 dir="ltr"
                             >
-                                <p className="whitespace-pre-line leading-relaxed">{isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText}</p>
+                                <p className="whitespace-pre-line leading-relaxed">{(isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText).replace(/^\s*[•\-*]\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim()}</p>
 
                                 {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
                                 {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
