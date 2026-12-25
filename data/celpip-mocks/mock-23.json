@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_12_a.jpg?v=1798214982",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "it is light yet robust",
-            "it is efficient and cord-free",
-            "it is easy to maintain",
-            "it is specialized in car-cleaning"
+            "cook traditional food",
+            "use a traditional rifle",
+            "learn local history",
+            "wear historical clothing"
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "work as per the guidelines",
-            "remove dirt from all the floors",
-            "facilitate the user",
-            "can be purchased at nominal price"
+            "birthday event",
+            "cooking workshop",
+            "age restriction",
+            "site renovations"
           ],
-          "correct_index": 1
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "unique operational procedures",
-            "least amount of energy",
-            "special areas to be cleaned",
-            "patented cyclone technology"
+            "$6",
+            "$10",
+            "$20",
+            "$30"
           ],
-          "correct_index": 3
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "using cyclone technology",
-            "cleaning outdoor car interiors",
-            "removing tiny dust particles",
-            "reducing dirt uniformly"
+            "without supervision",
+            "on self-guided tours",
+            "following the Fort Escape! clues",
+            "eating cookies and picnic food"
           ],
-          "correct_index": 2
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "reach elevated areas",
-            "clean inaccessible areas",
-            "remove dirt from corners",
-            "carry while travelling to office"
+            "students can enter for free",
+            "the grounds have reopened",
+            "the Fort has bilingual guides",
+            "workshops occur every hour"
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Jeff and Tim are",
+          "id": "r2-q6",
+          "question_text": "What is the main purpose of this email?",
+          "prompt": "What is the main purpose of this email?",
+          "stem": "What is the main purpose of this email?",
           "options": [
-            "colleagues.",
-            "flatmates.",
-            "neighbours.",
-            "siblings."
+            "to complain about a guided tour",
+            "to suggest a program change",
+            "to make a group reservation",
+            "to request free entry to the Fort"
           ],
-          "correct_index": 1
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "The vacuum cleaner type that offers specialized utility is",
+          "id": "r2-q7",
+          "question_text": "What can visitors to the Fort do at no extra cost?",
+          "prompt": "What can visitors to the Fort do at no extra cost?",
+          "stem": "What can visitors to the Fort do at no extra cost?",
           "options": [
-            "Cord-free.",
-            "Robot.",
-            "Upright.",
-            "Cylinder."
+            "try on traditional clothing",
+            "prepare traditional bread",
+            "listen to a scary story",
+            "visit on their birthday"
           ],
-          "correct_index": 2
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "The type which can be conveniently used to clean room ceilings is",
+          "id": "r2-q8",
+          "question_text": "What does the Fort offer school teachers?",
+          "prompt": "What does the Fort offer school teachers?",
+          "stem": "What does the Fort offer school teachers?",
           "options": [
-            "Cord-free.",
-            "Upright.",
-            "Handheld.",
-            "Robot."
+            "study materials for their class level",
+            "free admission to Fort Robinson",
+            "a discount on instructor admission",
+            "worksheets in French and English"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

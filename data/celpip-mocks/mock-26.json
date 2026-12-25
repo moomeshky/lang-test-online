@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_13_b.jpg?v=1798214983",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "economical",
-            "comfortable",
-            "spacious",
-            "easy to book"
+            "lessons with professional teachers",
+            "daily lessons in various outdoor sports",
+            "cooking classes designed for children",
+            "an early childhood reading program"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "office conference room",
-            "5 star hotel conference room",
-            "school auditorium",
-            "community hall"
+            "daily swim time",
+            "water colours",
+            "teenage lifeguards",
+            "inexperienced staff"
           ],
-          "correct_index": 3
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "not sufficient at all",
-            "double the requirement",
-            "half the requirement",
-            "not much"
+            "for the children to play outdoors",
+            "to send Sara before 18 months",
+            "for the children to get exercise",
+            "to register Sara in advance"
           ],
-          "correct_index": 1
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "be a good choice",
-            "be far away",
-            "be a bad choice",
-            "be a noisy option"
+            "popular program",
+            "up-to-date play area",
+            "convenient location",
+            "flexible options"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "rather expensive",
-            "only 15 minutes away",
-            "a sophisticated choice",
-            "what we needed"
+            "discounted prices for multiple children",
+            "regular trips outside the daycare",
+            "an outdoor play area for the children",
+            "a program for babies and toddler"
           ],
-          "correct_index": 1
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Jack and Peter are",
+          "id": "r2-q6",
+          "question_text": "Jenn is emailing Anna",
+          "prompt": "Jenn is emailing Anna",
+          "stem": "Jenn is emailing Anna",
           "options": [
-            "colleagues.",
-            "vendors.",
-            "friends.",
-            "flatmates."
+            "to get help in selecting daycare.",
+            "to give Anna advice on daycares.",
+            "to tell Anna which daycare she chose.",
+            "to suggest daycares to volunteer at."
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "The most uneconomical option is",
+          "id": "r2-q7",
+          "question_text": "Jenn wonders about daycare prices because she",
+          "prompt": "Jenn wonders about daycare prices because she",
+          "stem": "Jenn wonders about daycare prices because she",
           "options": [
-            "Office conference room.",
-            "High-school auditorium.",
-            "5-star hotel conference room.",
-            "City Community hall."
+            "heard some daycares cost less than others.",
+            "is worried whether she can afford daycare.",
+            "was unable to find prices for the daycares.",
+            "would like to see day care price controls."
           ],
-          "correct_index": 2
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "Peter appears to be",
+          "id": "r2-q8",
+          "question_text": "Anna has children who are probably",
+          "prompt": "Anna has children who are probably",
+          "stem": "Anna has children who are probably",
           "options": [
-            "concerned.",
-            "thrifty.",
-            "shocked.",
-            "indifferent."
+            "older than Sara.",
+            "the same age as Sara.",
+            "in Sara’s daycare.",
+            "younger than Sara."
           ],
-          "correct_index": 1
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

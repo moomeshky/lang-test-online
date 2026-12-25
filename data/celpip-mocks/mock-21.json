@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_11_a.jpg?v=1798214982",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "more time for recharging",
-            "much less cost of maintenance",
-            "much less time to get charged again",
-            "hardly any time to get recharged"
+            "for your bike contest",
+            "in the lottery draw",
+            "in your bike race",
+            "beside the photograph"
           ],
-          "correct_index": 2
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "it has a higher maintenance cost",
-            "it has a relatively small-sized battery",
-            "it has more additional costs to meet",
-            "it is more difficult to control"
+            "my family at the Rockies",
+            "my daughter’s new bike",
+            "me climbing a mountain",
+            "me biking with a friend"
           ],
-          "correct_index": 1
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "it produces no emission",
-            "it is the most environment-friendly",
-            "it incurs no maintenance cost",
-            "it has the highest speed"
+            "new products",
+            "biking accessories",
+            "mountain bike",
+            "road bike"
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "smooth functioning of its system",
-            "that less maintenance cost is incurred",
-            "that the battery is used efficiently",
-            "the recharging and extending of the range"
+            "new product idea",
+            "written response",
+            "bicycle review",
+            "photograph title"
           ],
-          "correct_index": 3
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "charged from an electric grid",
-            "bought in monthly installments",
-            "learnt by the new drivers",
-            "used for longer journeys"
+            "print my name",
+            "publish my email",
+            "share my phone number",
+            "give out my address"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Jackson wants to buy electric cars because he supports",
+          "id": "r2-q6",
+          "question_text": "Why does Mark describe his biking experiences?",
+          "prompt": "Why does Mark describe his biking experiences?",
+          "stem": "Why does Mark describe his biking experiences?",
           "options": [
-            "pollution-free environment.",
-            "efficient use of fuel.",
-            "driving hybrid cars.",
-            "spending less on buying cars."
+            "to explain why he deserves a new bike",
+            "to enter for a discount on the bike",
+            "to fulfill the contest requirements",
+            "to describe the photo he sent in"
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "The option termed as unsuitable by Jackson is",
+          "id": "r2-q7",
+          "question_text": "Why does Mark want to win?",
+          "prompt": "Why does Mark want to win?",
+          "stem": "Why does Mark want to win?",
           "options": [
-            "2014 Tesla Model S.",
-            "2014 Chevrolet Volt.",
-            "2014 Nissan Leaf.",
-            "2014 Toyota plug-in Prius."
+            "to get a bike for his trip",
+            "to pay for his bike trip",
+            "to start biking to work",
+            "to get his wife a bike"
           ],
-          "correct_index": 2
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "Jackson appears to be",
+          "id": "r2-q8",
+          "question_text": "How would Mark’s wife likely feel about his application?",
+          "prompt": "How would Mark’s wife likely feel about his application?",
+          "stem": "How would Mark’s wife likely feel about his application?",
           "options": [
-            "helpful.",
-            "miser.",
-            "adventurous.",
-            "considerate."
+            "He will definitely win.",
+            "His picture is unsuitable.",
+            "He’s the best contestant.",
+            "He’s unlikely to win."
           ],
-          "correct_index": 3
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

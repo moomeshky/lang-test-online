@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_08_a.jpg?v=1798214980",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "The most economical option",
-            "The most convenient option",
-            "The most successful option",
-            "The most popular option"
+            "a complete list of our cars",
+            "a customized presentation",
+            "an up-to-date weekly flyer",
+            "an image from our web page"
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "bad for our apartment’s insurance",
-            "easily recognized by burglars",
-            "troublesome for installation",
-            "broken down easily"
+            "both all-season and winter tires",
+            "newly replaced brakes and mufflers",
+            "under a hundred thousand kilometres",
+            "upgraded stereo sound systems"
           ],
-          "correct_index": 1
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "extra material",
-            "a lot of patience",
-            "professional service",
-            "adequate space"
+            "have automatic transmissions",
+            "have air conditioning",
+            "are 21st century models",
+            "are going for under 15K"
           ],
-          "correct_index": 2
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "a defect in the alarm system",
-            "some in-house damage",
-            "an unauthorized intrusion",
-            "a trespasser trying to escape"
+            "a set of winter tires",
+            "fuel efficiency",
+            "space for your family",
+            "reclining front seats"
           ],
-          "correct_index": 2
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "is quite easy to execute",
-            "is an external company’s duty",
-            "is under the supervision of the police",
-            "is well systemized and coded"
+            "Otherwise",
+            "For this reason",
+            "I repeat",
+            "To sum up"
           ],
-          "correct_index": 1
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Joan is shocked by",
+          "id": "r2-q6",
+          "question_text": "Tommy sent this email to",
+          "prompt": "Tommy sent this email to",
+          "stem": "Tommy sent this email to",
           "options": [
-            "the theft cases in her neighbourhood.",
-            "her expensive belongings.",
-            "the installation of a burglar alarm.",
-            "the tight security in her locality."
+            "arrange a test drive.",
+            "introduce himself to a prospective buyer.",
+            "provide information.",
+            "sell Leslie Wintergreen a second vehicle."
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "Joan vouched for monitored alarm system due to",
+          "id": "r2-q7",
+          "question_text": "Tommy and Leslie have probably",
+          "prompt": "Tommy and Leslie have probably",
+          "stem": "Tommy and Leslie have probably",
           "options": [
-            "its high success rate.",
-            "the convenience it offers.",
-            "its guaranteed results.",
-            "its affordable price."
+            "never met.",
+            "met once.",
+            "chatted via the dealership’s website.",
+            "talked on the phone the previous day."
           ],
-          "correct_index": 1
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "Dorothy and Joan are",
+          "id": "r2-q8",
+          "question_text": "Tommy will most likely",
+          "prompt": "Tommy will most likely",
+          "stem": "Tommy will most likely",
           "options": [
-            "colleagues.",
-            "flat-mates.",
-            "parents.",
-            "employees."
+            "offer Leslie a special loyalty discount.",
+            "call Leslie with more options.",
+            "email Leslie again in a few days.",
+            "refer Leslie to his friend’s car lot."
           ],
-          "correct_index": 1
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

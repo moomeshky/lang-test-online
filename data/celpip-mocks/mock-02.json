@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_01_b.jpg?v=1798214978",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "economical",
-            "purposeful",
-            "compatible",
-            "easy to use"
+            "University Admissions < Admission@ubz.ca >",
+            "B & C Business Cards",
+            "Best Business Cards, Inc.",
+            "Mr. Andrews, Supervisor"
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "Wi-Fi usage",
-            "the feature of night vision",
-            "the price",
-            "the feature of 1-way talk"
+            "allow for substantial descriptive content",
+            "are available with raised print",
+            "are available in a matte card",
+            "feature several eye-catching colors"
           ],
-          "correct_index": 2
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "price",
-            "image sensor",
-            "two-way talk",
-            "Japanese technology"
+            "want a card that is partially black",
+            "want my name to be prominent",
+            "need to order only 100 cards",
+            "prefer a card with a glossy finish"
           ],
-          "correct_index": 2
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "messages on hand-held devices",
-            "motion alerts on mobile devices",
-            "updates on email address",
-            "signals on surveillance app"
+            "white",
+            "durable",
+            "one-sided",
+            "multi-coloured"
           ],
-          "correct_index": 1
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "purchase",
-            "store",
-            "install",
-            "monitor"
+            "you don’t offer custom design",
+            "you accept orders by email",
+            "you offer a discount on all orders",
+            "you will ship to Canada"
           ],
-          "correct_index": 2
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Jamy and Peter are",
+          "id": "r2-q6",
+          "question_text": "Moreau is most likely",
+          "prompt": "Moreau is most likely",
+          "stem": "Moreau is most likely",
           "options": [
-            "co-workers.",
-            "vendors.",
-            "friends.",
-            "flatmates."
+            "applying to post-secondary school.",
+            "seeking to improve her business presence.",
+            "retiring soon from her job.",
+            "working for a business card manufacturer."
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "The most expensive option is",
+          "id": "r2-q7",
+          "question_text": "What would best describe Moreau’s email?",
+          "prompt": "What would best describe Moreau’s email?",
+          "stem": "What would best describe Moreau’s email?",
           "options": [
-            "D-link PT indoor camera",
-            "eZVIZ mini cloud cam",
-            "Seq Cam indoor camera",
-            "Dahua IPC - HKB"
+            "confused and annoyed",
+            "interested and helpful",
+            "relieved and grateful",
+            "angry and critical"
           ],
-          "correct_index": 3
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "Peter appears to be",
+          "id": "r2-q8",
+          "question_text": "Moreau probably received the flyer as which of the following?",
+          "prompt": "Moreau probably received the flyer as which of the following?",
+          "stem": "Moreau probably received the flyer as which of the following?",
           "options": [
-            "tech-savvy.",
-            "thrifty.",
-            "sceptical.",
-            "perceptive."
+            "a mis-addressed email",
+            "a reply to a specific query",
+            "an email advertisement",
+            "an attachment to an electronic receipt"
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

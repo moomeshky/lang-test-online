@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_06_a.jpg?v=1798214979",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "full-service restaurants",
-            "drinking places",
-            "limited-service eating places",
-            "special food services"
+            "contact information for the teacher",
+            "details about the e-learning course",
+            "local school board website",
+            "brochure for my daughter’s school"
           ],
-          "correct_index": 0
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "the most popular in the country",
-            "not very prominent",
-            "making minimum sales",
-            "suffering major losses"
+            "Schools",
+            "E-learning Portal",
+            "Employment",
+            "News"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "New Brunswick",
-            "Quebec",
-            "Alberta",
-            "Ontario"
+            "kindergarten registration",
+            "spring break",
+            "volunteer information sessions",
+            "board-wide meetings"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "doesn’t have too many famous eateries",
-            "has many popular full-service restaurants",
-            "has a few drinking places",
-            "does not have any special food service"
+            "at the provincial government sites",
+            "paid for by the provincial government",
+            "throughout the province",
+            "for a limited time only"
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "twenty percent",
-            "forty percent",
-            "sixty percent",
-            "fifty percent"
+            "free daycare",
+            "volunteer training",
+            "online learning",
+            "employment opportunities"
           ],
-          "correct_index": 1
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Laurie and Charles are",
+          "id": "r2-q6",
+          "question_text": "Farrah and Marjan are likely",
+          "prompt": "Farrah and Marjan are likely",
+          "stem": "Farrah and Marjan are likely",
           "options": [
-            "friends.",
-            "business partners.",
-            "former flatmates.",
-            "siblings."
+            "old friends.",
+            "new classmates.",
+            "former colleagues.",
+            "school teachers."
           ],
-          "correct_index": 1
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "Laurie belongs to",
+          "id": "r2-q7",
+          "question_text": "Farrah probably has a",
+          "prompt": "Farrah probably has a",
+          "stem": "Farrah probably has a",
           "options": [
-            "Nova Scotia.",
-            "Prince Edward Island.",
-            "British Columbia.",
-            "Manitoba."
+            "young child living with her.",
+            "lot of experience with volunteering.",
+            "background in technology.",
+            "job in the evenings."
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "Charles is",
+          "id": "r2-q8",
+          "question_text": "The overall purpose of Marjan’s message is to",
+          "prompt": "The overall purpose of Marjan’s message is to",
+          "stem": "The overall purpose of Marjan’s message is to",
           "options": [
-            "a business analyst.",
-            "a researcher.",
-            "an entrepreneur.",
-            "a corporate professional."
+            "confirm an informal meeting.",
+            "give some requested advice.",
+            "provide helpful instructions.",
+            "share useful information."
           ],
-          "correct_index": 2
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

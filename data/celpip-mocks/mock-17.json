@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_09_a.jpg?v=1798214981",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "at the most nominal entry price",
-            "with the shortest training period",
-            "at the nearest location",
-            "with the longest timings per day"
+            "pick up until 2 a.m.",
+            "free delivery after 5",
+            "pizza by the slice",
+            "a great discount"
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "more economical option with a few days of training",
-            "safer but a more expensive option",
-            "more expensive option with fewer days of training",
-            "more risky option at a lower entry price"
+            "Greek",
+            "linguini",
+            "pepperoni",
+            "sausage"
           ],
-          "correct_index": 2
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "it has varied levels of difficulty",
-            "it is offered in a number of packages",
-            "it is available on the Ottawa river",
-            "it has two days of training"
+            "spaghetti",
+            "cheeseburgers",
+            "lasagna",
+            "ribs"
           ],
-          "correct_index": 1
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "propelled to travel at a high speed",
-            "gliding down a kilometre long roller coaster",
-            "enjoying the scenic view of the resort",
-            "able to get a few hours of travel"
+            "family combo",
+            "side order of salad",
+            "Four Corners Pizza",
+            "Meat Lovers Pizza"
           ],
-          "correct_index": 1
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "the most expensive one",
-            "the most convenient one",
-            "the riskiest one",
-            "the most popular one"
+            "a side of spaghetti",
+            "a bottle of pop",
+            "extra meat toppings",
+            "any side order"
           ],
-          "correct_index": 0
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Jeff and Tim are",
+          "id": "r2-q6",
+          "question_text": "Earth Crust Pizza",
+          "prompt": "Earth Crust Pizza",
+          "stem": "Earth Crust Pizza",
           "options": [
-            "nature lovers.",
-            "adrenaline junkies.",
-            "sports enthusiasts.",
-            "colleagues."
+            "offers free delivery to any location in the city.",
+            "does not deliver from the Woodland location.",
+            "offers free delivery after 10 a.m. on weekdays.",
+            "only offers free delivery to some locations."
           ],
-          "correct_index": 3
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "The main purpose of the trip is to",
+          "id": "r2-q7",
+          "question_text": "The advertised prices",
+          "prompt": "The advertised prices",
+          "stem": "The advertised prices",
           "options": [
-            "explore Ontario.",
-            "take a break.",
-            "enjoy nature.",
-            "seek thrill and excitement."
+            "might change next week.",
+            "do not include vegetarian items.",
+            "may be different at some locations.",
+            "are not applicable for pickup orders."
           ],
-          "correct_index": 1
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "Tim appears to be",
+          "id": "r2-q8",
+          "question_text": "Darrell wants the food for Mary’s party to be",
+          "prompt": "Darrell wants the food for Mary’s party to be",
+          "stem": "Darrell wants the food for Mary’s party to be",
           "options": [
-            "jovial.",
-            "miser.",
-            "adventurous.",
-            "courageous."
+            "top quality Italian food.",
+            "inexpensive and convenient.",
+            "special and memorable.",
+            "pizza and burgers."
           ],
-          "correct_index": 2
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",

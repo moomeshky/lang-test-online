@@ -756,100 +756,132 @@
       "image_url": "https://bswvtfsnczkmywsyxmjw.supabase.co/storage/v1/object/public/exam-media/images/commapack_r2_set_14_b.jpg?v=1798214983",
       "items": [
         {
-          "id": "r2-q1",
           "number": 1,
-          "prompt": "Blank #1 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q1",
+          "question_text": "Blank #1",
+          "prompt": "Blank #1",
+          "stem": "Blank #1",
           "options": [
-            "living here",
-            "making coffee",
-            "finding coffee",
-            "learning things"
+            "coach",
+            "focus",
+            "schedule",
+            "location"
           ],
-          "correct_index": 1
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q2",
           "number": 2,
-          "prompt": "Blank #2 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q2",
+          "question_text": "Blank #2",
+          "prompt": "Blank #2",
+          "stem": "Blank #2",
           "options": [
-            "the brew",
-            "the water measurement",
-            "the grind size",
-            "the chamber pressure"
+            "Novice",
+            "Tykes",
+            "Peewee",
+            "Bantam"
           ],
-          "correct_index": 2
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q3",
           "number": 3,
-          "prompt": "Blank #3 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q3",
+          "question_text": "Blank #3",
+          "prompt": "Blank #3",
+          "stem": "Blank #3",
           "options": [
-            "not packing the grounds",
-            "using ground coffee",
-            "not using a filter-funnel",
-            "brewing coffee at the right temperature"
+            "for more than one camp",
+            "for a camp in July",
+            "more than one child",
+            "a month in advance"
           ],
-          "correct_index": 0
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q4",
           "number": 4,
-          "prompt": "Blank #4 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q4",
+          "question_text": "Blank #4",
+          "prompt": "Blank #4",
+          "stem": "Blank #4",
           "options": [
-            "on a right pressure",
-            "with the right grind size",
-            "with minimal efforts",
-            "on a stove"
+            "Great Goalies",
+            "Speedy Skaters",
+            "Super Slappers",
+            "Bold Blueliners"
           ],
-          "correct_index": 0
+          "correct_answer": "4",
+          "correct_index": 3,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q5",
           "number": 5,
-          "prompt": "Blank #5 — Choose the best word or phrase to complete the text.",
+          "id": "r2-q5",
+          "question_text": "Blank #5",
+          "prompt": "Blank #5",
+          "stem": "Blank #5",
           "options": [
-            "the exact pressure",
-            "the exact timings and pressure",
-            "the exact timings",
-            "the exact timings and heat"
+            "have received emergency medical training",
+            "can sharpen the kids’ skates for them",
+            "are experienced teaching young children",
+            "have at least semi-professional experience"
           ],
-          "correct_index": 3
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q6",
           "number": 6,
-          "prompt": "Jane seems",
+          "id": "r2-q6",
+          "question_text": "What is true of all the camps?",
+          "prompt": "What is true of all the camps?",
+          "stem": "What is true of all the camps?",
           "options": [
-            "helpful.",
-            "irrational.",
-            "irritated.",
-            "confused."
+            "They offer practice in a variety of sports.",
+            "They address various elements of a sport.",
+            "They take place in different sports arenas.",
+            "They are taught by young sports coaches."
           ],
-          "correct_index": 0
+          "correct_answer": "2",
+          "correct_index": 1,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q7",
           "number": 7,
-          "prompt": "What should Jane write in her reply?",
+          "id": "r2-q7",
+          "question_text": "What is for sale at the camps?",
+          "prompt": "What is for sale at the camps?",
+          "stem": "What is for sale at the camps?",
           "options": [
-            "Her disappointment in her son",
-            "An appreciation note for her son",
-            "A new recipe to make coffee",
-            "Her plans to visit her son"
+            "hockey guides",
+            "sports equipment",
+            "food and drinks",
+            "first aid kits"
           ],
-          "correct_index": 3
+          "correct_answer": "3",
+          "correct_index": 2,
+          "explanation_fa": ""
         },
         {
-          "id": "r2-q8",
           "number": 8,
-          "prompt": "The coffee raises in the",
+          "id": "r2-q8",
+          "question_text": "What does David Steeles most likely believe?",
+          "prompt": "What does David Steeles most likely believe?",
+          "stem": "What does David Steeles most likely believe?",
           "options": [
-            "funnel.",
-            "boiler chamber.",
-            "collector chamber.",
-            "top chamber."
+            "A coach’s career background is a worthwhile consideration.",
+            "Price is an unimportant factor in kids’ sports participation.",
+            "It is important for children to finish the course they enroll in.",
+            "A coach’s positive attitude is more important than training."
           ],
-          "correct_index": 2
+          "correct_answer": "1",
+          "correct_index": 0,
+          "explanation_fa": ""
         }
       ],
       "passage_text": "",
