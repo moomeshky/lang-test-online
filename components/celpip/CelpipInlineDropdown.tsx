@@ -136,7 +136,7 @@ export function normalizeClozeBlankTokens(raw: string): string {
   return String(raw || "")
     .replace(/\{\{(\d+)\}\}/g, "[[BLANK:$1]]")
     .replace(/\[\s*(\d+)\s*_{2,}\s*\]/g, "[[BLANK:$1]]")
-    .replace(/\[BLANK[_\s:-]*(\d+)\]/gi, "[[BLANK:$1]]")
+    .replace(/(?<!\[)\[BLANK[_\s:-]*(\d+)\](?!\])/gi, "[[BLANK:$1]]")
     .replace(/(?:^|\s)(\d+)\.\s*\[\[BLANK:\1\]\]/g, " [[BLANK:$1]]");
 }
 
