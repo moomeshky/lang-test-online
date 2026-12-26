@@ -14,6 +14,7 @@ interface StrictExamAudioPlayerProps {
     autoPlay?: boolean;
     paragon?: boolean;
     onPlaybackComplete?: () => void;
+    onPlaybackError?: () => void;
     className?: string;
 }
 
@@ -26,6 +27,7 @@ export default function StrictExamAudioPlayer({
     autoPlay = false,
     paragon = false,
     onPlaybackComplete,
+    onPlaybackError,
     className = "",
 }: StrictExamAudioPlayerProps) {
     const { activeLanguage } = usePlatform();
@@ -62,17 +64,19 @@ export default function StrictExamAudioPlayer({
           };
 
     const resolvedLabel = label || copy.defaultLabel;
-    const [status, setStatus] = useState<"ready" | "loading" | "playing" | "finished">("ready");
+    const [status, setStatus] = useState<"ready" | "loading" | "playing" | "finished" | "error">("ready");
+    const [errorDetail, setErrorDetail] = useState<string>("");
     const [duration, setDuration] = useState<number>(0);
     const [currentTime, setCurrentTime] = useState<number>(0);
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const autoStartedRef = useRef<boolean>(false);
 
     const handleStartPlayback = async (isAutoTrigger = false) => {
-        if (status !== "ready") return; // Strictest rule: can only start once!
+        if (status !== "ready" && status !== "error") return; // Strictest rule: can only start once (or retry after load error)
 
         try {
             setStatus("loading");
+            setErrorDetail("");
 
             let url = audioSrc;
             if (!url && textPrompt) {
@@ -100,6 +104,11 @@ export default function StrictExamAudioPlayer({
                 setCurrentTime(audio.currentTime);
             };
 
+            audio.onerror = () => {
+                setStatus("error");
+                setErrorDetail(copy.error);
+            };
+
             audio.onended = () => {
                 setStatus("finished");
                 if (onPlaybackComplete) {
@@ -109,13 +118,15 @@ export default function StrictExamAudioPlayer({
 
             await audio.play();
             setStatus("playing");
-        } catch (err) {
+        } catch (err: any) {
             console.error(err);
-            // If browser autoplay policy blocked automatic start, silently fall back to the manual Play button
-            if (!isAutoTrigger) {
-                alert(copy.error);
+            // Only silently fall back to manual Play button on browser autoplay block (NotAllowedError)
+            if (isAutoTrigger && err?.name === "NotAllowedError") {
+                setStatus("ready");
+                return;
             }
-            setStatus("ready");
+            setStatus("error");
+            setErrorDetail(copy.error);
         }
     };
 
@@ -215,6 +226,36 @@ export default function StrictExamAudioPlayer({
                                 />
                             </div>
                         </>
+                    )}
+
+                    {status === "error" && (
+                        <div className="space-y-2 text-center">
+                            <div className="text-[12px] font-bold text-[#b91c1c]">
+                                {errorDetail || copy.error}
+                            </div>
+                            <div className="flex flex-wrap items-center justify-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => void handleStartPlayback(false)}
+                                    className="px-3 py-1 bg-[#337ab7] hover:bg-[#286090] text-white text-[11px] font-bold cursor-pointer"
+                                >
+                                    Retry Audio
+                                </button>
+                                {(onPlaybackError || onPlaybackComplete) && (
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setStatus("finished");
+                                            if (onPlaybackError) onPlaybackError();
+                                            else if (onPlaybackComplete) onPlaybackComplete();
+                                        }}
+                                        className="px-3 py-1 bg-white hover:bg-slate-100 text-[#333333] border border-[#b8bec6] text-[11px] font-bold cursor-pointer"
+                                    >
+                                        Continue to Questions
+                                    </button>
+                                )}
+                            </div>
+                        </div>
                     )}
 
                     {status === "finished" && (

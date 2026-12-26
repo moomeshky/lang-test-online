@@ -84,6 +84,18 @@ const CLOZE_RANGES: Record<string, [number, number]> = {
 
 const normBullet = (s: unknown) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const normDigits = (s: unknown) => String(s || "").replace(/[^0-9]/g, "");
+
+export function isValidHttpsMediaUrl(u: unknown): boolean {
+  const s = String(u || "").trim();
+  if (!s || /\s/.test(s) || !s.startsWith("https://")) return false;
+  if (/\/packTcy\//i.test(s)) return false; // Known dead legacy R2 path
+  try {
+    const parsed = new URL(s);
+    return parsed.protocol === "https:" && Boolean(parsed.hostname) && parsed.pathname.length > 1;
+  } catch {
+    return false;
+  }
+}
 const normPlain = (s: unknown) =>
   String(s || "")
     .toLowerCase()
@@ -141,6 +153,27 @@ export function validateCelpipRowForPublish(row: {
     errors.push("passage_text contains leaked UI text.");
   }
 
+  // Global media URL validity checks (reject non-https / malformed / dead legacy packTcy URLs)
+  if (c.image_url && !isValidHttpsMediaUrl(c.image_url)) {
+    errors.push(`Invalid or non-https image_url: "${String(c.image_url).slice(0, 60)}"`);
+  }
+  if (c.audio_url && !isValidHttpsMediaUrl(c.audio_url)) {
+    errors.push(`Invalid or non-https audio_url: "${String(c.audio_url).slice(0, 60)}"`);
+  }
+  if (c.video_url && !isValidHttpsMediaUrl(c.video_url)) {
+    errors.push(`Invalid or non-https video_url: "${String(c.video_url).slice(0, 60)}"`);
+  }
+  if (Array.isArray(c.audio_segments)) {
+    c.audio_segments.forEach((seg: any, sIdx: number) => {
+      if (seg?.audio_url && !isValidHttpsMediaUrl(seg.audio_url)) {
+        errors.push(`audio_segments[${sIdx}] has invalid/dead audio_url: "${String(seg.audio_url).slice(0, 60)}"`);
+      }
+      if (seg?.image_url && !isValidHttpsMediaUrl(seg.image_url)) {
+        errors.push(`audio_segments[${sIdx}] has invalid/dead image_url: "${String(seg.image_url).slice(0, 60)}"`);
+      }
+    });
+  }
+
   // --- READING (R1–R4) ---
   if (taskCode.startsWith("celpip_r")) {
     const expected = EXPECTED_MCQ_COUNT[taskCode];
@@ -149,8 +182,8 @@ export function validateCelpipRowForPublish(row: {
       errors.push(`${taskCode.toUpperCase()} requires exactly ${expected} mcq_items (found ${items.length}).`);
     }
 
-    if (taskCode === "celpip_r2" && !String(c.image_url || "").trim()) {
-      errors.push("R2 requires a diagram image_url.");
+    if (taskCode === "celpip_r2" && !isValidHttpsMediaUrl(c.image_url)) {
+      errors.push("R2 requires a valid https diagram image_url.");
     }
 
     const clozeRange = CLOZE_RANGES[taskCode];
@@ -193,6 +226,9 @@ export function validateCelpipRowForPublish(row: {
       if (ans === null || ans === undefined || String(ans).trim() === "") {
         errors.push(`Q${qNum} is missing correct_answer.`);
       }
+      if (it?.question_audio_url && !isValidHttpsMediaUrl(it.question_audio_url)) {
+        errors.push(`Q${qNum} has invalid/dead question_audio_url.`);
+      }
       const pr = String(it?.prompt || it?.stem || "").trim();
       if (!clozeNums.has(qNum) && (!pr || PLACEHOLDER_RE.test(pr))) {
         errors.push(`Q${qNum} has missing or placeholder prompt.`);
@@ -209,11 +245,11 @@ export function validateCelpipRowForPublish(row: {
     }
 
     if (taskCode === "celpip_l5") {
-      if (!String(c.video_url || "").trim()) {
-        errors.push("L5 requires video_url.");
+      if (!isValidHttpsMediaUrl(c.video_url)) {
+        errors.push("L5 requires a valid https video_url.");
       }
-    } else if (!String(c.audio_url || "").trim()) {
-      errors.push(`${taskCode.toUpperCase()} requires audio_url.`);
+    } else if (!isValidHttpsMediaUrl(c.audio_url)) {
+      errors.push(`${taskCode.toUpperCase()} requires a valid https audio_url.`);
     }
 
     items.forEach((it: any, idx: number) => {
@@ -232,6 +268,9 @@ export function validateCelpipRowForPublish(row: {
       const ans = it?.correct_answer ?? it?.correct_index;
       if (ans === null || ans === undefined || String(ans).trim() === "") {
         errors.push(`Q${qNum} is missing correct_answer.`);
+      }
+      if (it?.question_audio_url && !isValidHttpsMediaUrl(it.question_audio_url)) {
+        errors.push(`Q${qNum} has invalid/dead question_audio_url.`);
       }
       const pr = String(it?.prompt || it?.stem || "").trim();
       if (["celpip_l4", "celpip_l5", "celpip_l6"].includes(taskCode) && (!pr || PLACEHOLDER_RE.test(pr))) {
@@ -282,8 +321,8 @@ export function validateCelpipRowForPublish(row: {
   if (["celpip_s3", "celpip_s4", "celpip_s8"].includes(taskCode)) {
     const minLen = taskCode === "celpip_s4" ? 30 : 45;
     if (promptText.length < minLen) errors.push(`${taskCode.toUpperCase()} prompt_text too short (${promptText.length} chars, min ${minLen}).`);
-    if (!String(c.image_url || "").trim()) {
-      errors.push(`${taskCode.toUpperCase()} requires image_url.`);
+    if (!isValidHttpsMediaUrl(c.image_url)) {
+      errors.push(`${taskCode.toUpperCase()} requires a valid https image_url.`);
     }
   }
 
@@ -338,8 +377,8 @@ export function validateCelpipRowForPublish(row: {
           errors.push(`S5 ${label}: price "${pStr}" is repeated inside specs[].`);
         }
       }
-      if (!img) {
-        errors.push(`S5 ${label}: missing image_url.`);
+      if (!isValidHttpsMediaUrl(img)) {
+        errors.push(`S5 ${label}: missing or invalid https image_url.`);
       } else {
         imgs.push(img);
       }

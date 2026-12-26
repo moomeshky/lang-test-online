@@ -150,6 +150,7 @@ function CelpipListeningContent() {
     const [revealedQuestionText, setRevealedQuestionText] = useState<Record<string, boolean>>({});
     const [activeSegmentIdx, setActiveSegmentIdx] = useState<number>(0);
     const [simSegDone, setSimSegDone] = useState<Record<number, boolean>>({});
+    const [sceneImgErrorUrl, setSceneImgErrorUrl] = useState<string>("");
     const [simQPosInSeg, setSimQPosInSeg] = useState<number>(0);
     const [simQTimer, setSimQTimer] = useState<number>(30);
     const [showTranscriptInPractice, setShowTranscriptInPractice] = useState(false);
@@ -605,11 +606,12 @@ function CelpipListeningContent() {
                     </ParagonInstructionHeader>
 
                     <div className="flex-1 flex flex-col items-center justify-center gap-6 py-6">
-                        {!videoUrl && activeTrackImageUrl && (
+                        {!videoUrl && activeTrackImageUrl && sceneImgErrorUrl !== activeTrackImageUrl && (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
                                 src={activeTrackImageUrl}
                                 alt={`CELPIP Listening Part ${taskNum} Scene`}
+                                onError={() => setSceneImgErrorUrl(activeTrackImageUrl)}
                                 className="max-w-[420px] w-full max-h-[250px] object-contain border border-[#cccccc] bg-white"
                             />
                         )}
@@ -634,8 +636,11 @@ function CelpipListeningContent() {
                                     lang="en"
                                     autoPlay
                                     paragon
-                                    label="Playing..."
+                                    label="Play Official Recording"
                                     onPlaybackComplete={() =>
+                                        setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
+                                    }
+                                    onPlaybackError={() =>
                                         setSimSegDone((prev) => ({ ...prev, [activeSegmentIdx]: true }))
                                     }
                                 />
@@ -800,11 +805,12 @@ function CelpipListeningContent() {
                                 : "Listen to the recording."}
                         </ParagonInstructionHeader>
 
-                        {activeTrackImageUrl && (
+                        {activeTrackImageUrl && sceneImgErrorUrl !== activeTrackImageUrl && (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
                                 src={activeTrackImageUrl}
                                 alt={`CELPIP Listening Part ${taskNum} Scene`}
+                                onError={() => setSceneImgErrorUrl(activeTrackImageUrl)}
                                 className="w-full max-h-60 object-contain border border-[#cccccc] bg-white"
                             />
                         )}
