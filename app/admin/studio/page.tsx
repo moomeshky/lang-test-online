@@ -68,6 +68,8 @@ export default function AdminStudioPage() {
   const [syncLog, setSyncLog] = useState<string[]>([]);
   const [origTask, setOrigTask] = useState("celpip_r3");
   const [origCount, setOrigCount] = useState(2);
+  const [origDifficulty, setOrigDifficulty] = useState<"auto" | "easy" | "medium" | "hard">("auto");
+  const [origCategory, setOrigCategory] = useState("auto");
   const [origTopic, setOrigTopic] = useState("");
   const [origPublish, setOrigPublish] = useState(false);
   const [origBusy, setOrigBusy] = useState(false);
@@ -424,6 +426,8 @@ export default function AdminStudioPage() {
         body: JSON.stringify({
           taskCode: origTask,
           count: origCount,
+          difficulty: origDifficulty,
+          topicCategory: origCategory,
           topicHint: origTopic,
           publishNow: origPublish,
         }),
@@ -541,6 +545,37 @@ export default function AdminStudioPage() {
             {[1, 2, 3, 4, 5].map((n) => (
               <option key={n} value={n}>بچ {n} تایی</option>
             ))}
+          </select>
+
+          <select
+            value={origDifficulty}
+            onChange={(e) => setOrigDifficulty(e.target.value as "auto" | "easy" | "medium" | "hard")}
+            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+            title="سطح سختی سوال (Auto: چرخش متعادل بین Easy/Medium/Hard)"
+          >
+            <option value="auto">سختی: Auto (متعادل)</option>
+            <option value="easy">Easy (CLB 6–7)</option>
+            <option value="medium">Medium (CLB 8–9)</option>
+            <option value="hard">Hard (CLB 10–12)</option>
+          </select>
+
+          <select
+            value={origCategory}
+            onChange={(e) => setOrigCategory(e.target.value)}
+            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+            title="دسته‌بندی موضوعی (Auto: چرخش روی کم‌تکرارترین دسته)"
+          >
+            <option value="auto">موضوع: Auto (کم‌تکرارترین)</option>
+            <option value="Workplace">Workplace</option>
+            <option value="Housing/Landlord">Housing/Landlord</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Community/Events">Community/Events</option>
+            <option value="Travel/Transit">Travel/Transit</option>
+            <option value="Retail/Customer Service">Retail/Customer Service</option>
+            <option value="Education/Training">Education/Training</option>
+            <option value="Technology/Software">Technology/Software</option>
+            <option value="Environment/City Services">Environment/City Services</option>
+            <option value="Personal/Family">Personal/Family</option>
           </select>
 
           <input
@@ -719,7 +754,12 @@ export default function AdminStudioPage() {
                     </span>
                   )}
                 </div>
-                <div dir="ltr" className="text-xs text-slate-500">{r.exam_type} | {r.task_code} | {r.id}{r.content?.shared_pair_id ? ` | pair:${r.content.shared_pair_id}` : ""}</div>
+                <div dir="ltr" className="text-xs text-slate-500">
+                  {r.exam_type} | {r.task_code} | {r.id}
+                  {r.content?.difficulty_tier ? ` | ${String(r.content.difficulty_tier).toUpperCase()}` : ""}
+                  {r.content?.topic_category ? ` | ${r.content.topic_category}` : ""}
+                  {r.content?.shared_pair_id ? ` | pair:${r.content.shared_pair_id}` : ""}
+                </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                   <button

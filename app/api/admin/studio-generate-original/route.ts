@@ -20,6 +20,87 @@ const MODELS = [
 
 const SUPPORTED_TASKS = CELPIP_SUPPORTED_TASK_CODES;
 
+type DifficultyTier = "easy" | "medium" | "hard";
+
+const DIFFICULTY_TIERS: Record<
+  DifficultyTier,
+  { label: string; clb: string; guidance: string }
+> = {
+  easy: {
+    label: "Easy",
+    clb: "CLB 6-7",
+    guidance:
+      "Use clear, everyday Canadian English vocabulary, direct main ideas, straightforward sentence structure, and clear distractors.",
+  },
+  medium: {
+    label: "Medium",
+    clb: "CLB 8-9",
+    guidance:
+      "Use natural Canadian idioms and expressions, moderate paraphrasing, nuanced details, and realistic close distractors.",
+  },
+  hard: {
+    label: "Hard",
+    clb: "CLB 10-12",
+    guidance:
+      "Use sophisticated vocabulary, subtle inference, speaker attitude/tone shifts, indirect phrasing, and high-precision distractors.",
+  },
+};
+
+const TOPIC_CATEGORIES = [
+  "Workplace",
+  "Housing/Landlord",
+  "Healthcare",
+  "Community/Events",
+  "Travel/Transit",
+  "Retail/Customer Service",
+  "Education/Training",
+  "Technology/Software",
+  "Environment/City Services",
+  "Personal/Family",
+] as const;
+
+type TopicCategory = (typeof TOPIC_CATEGORIES)[number];
+
+const CATEGORY_KEYWORDS: Record<TopicCategory, RegExp> = {
+  Workplace: /\b(office|boss|manager|coworker|colleague|shift|salary|meeting|company|job|workplace|hr|employee|promotion)\b/i,
+  "Housing/Landlord": /\b(apartment|landlord|rent|lease|tenant|condo|building|neighbour|neighbor|plumbing|heating|balcony|roof)\b/i,
+  Healthcare: /\b(doctor|clinic|hospital|dentist|pharmacy|medicine|appointment|health|patient|nurse|prescription|medical)\b/i,
+  "Community/Events": /\b(community|volunteer|festival|charity|library|park|club|centre|center|concert|neighbourhood|event|museum)\b/i,
+  "Travel/Transit": /\b(bus|train|flight|airport|hotel|transit|subway|ticket|trip|vacation|commute|shuttle|ferry|travel|luggage)\b/i,
+  "Retail/Customer Service": /\b(store|shop|refund|warranty|order|delivery|receipt|restaurant|cafe|customer|purchase|product|return)\b/i,
+  "Education/Training": /\b(school|college|university|course|class|teacher|professor|student|workshop|training|tuition|exam|campus)\b/i,
+  "Technology/Software": /\b(software|app|computer|laptop|internet|wifi|phone|website|account|password|login|system|tech|printer)\b/i,
+  "Environment/City Services": /\b(recycling|garbage|waste|energy|solar|water|city|municipal|council|traffic|bike|green|climate|pollution)\b/i,
+  "Personal/Family": /\b(friend|family|wedding|birthday|parent|sister|brother|child|pet|dog|hobby|vacation|dinner|gift|gym)\b/i,
+};
+
+function inferCategoryFromRow(r: { title?: string; content?: Record<string, any> }): TopicCategory | null {
+  const explicit = String(r.content?.topic_category || "").trim();
+  if ((TOPIC_CATEGORIES as readonly string[]).includes(explicit)) return explicit as TopicCategory;
+  const blob = `${r.title || ""} ${String(r.content?.prompt_text || "").slice(0, 250)} ${String(r.content?.passage_text || "").slice(0, 250)}`;
+  for (const cat of TOPIC_CATEGORIES) {
+    if (CATEGORY_KEYWORDS[cat].test(blob)) return cat;
+  }
+  return null;
+}
+
+function pickLeastUsedDifficulty(counts: Record<DifficultyTier, number>): DifficultyTier {
+  const order: DifficultyTier[] = ["easy", "medium", "hard"];
+  let best: DifficultyTier = order[0];
+  for (const t of order) {
+    if (counts[t] < counts[best]) best = t;
+  }
+  return best;
+}
+
+function pickLeastUsedCategory(counts: Record<TopicCategory, number>): TopicCategory {
+  let best: TopicCategory = TOPIC_CATEGORIES[0];
+  for (const cat of TOPIC_CATEGORIES) {
+    if (counts[cat] < counts[best]) best = cat;
+  }
+  return best;
+}
+
 const norm = (s: unknown) =>
   String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
@@ -104,36 +185,47 @@ async function requireAdmin(req: NextRequest) {
   return { ok: true as const, sb };
 }
 
-function buildPrompt(taskCode: string, avoidList: string, topicHint: string, seed: string): string {
+function buildPrompt(
+  taskCode: string,
+  avoidList: string,
+  topicHint: string,
+  seed: string,
+  difficultyTier: DifficultyTier,
+  topicCategory: TopicCategory
+): string {
+  const diff = DIFFICULTY_TIERS[difficultyTier];
+  const diffBlock = `\nTarget difficulty: ${diff.label} (${diff.clb}). ${diff.guidance}`;
+  const catBlock = `\nTopic category: ${topicCategory} (ground the scenario naturally in this domain).`;
   const hint = topicHint ? `\nPreferred topic/theme: ${topicHint}` : "";
   const avoid = avoidList ? `\nAvoid repeating these existing titles: ${avoidList}` : "";
+  const meta = `${diffBlock}${catBlock}${hint}${avoid}`;
 
   if (taskCode === "celpip_r1") {
-    return `Create ONE brand-new CELPIP Reading Part 1 (Correspondence) exam set (CLB 8-12).
+    return `Create ONE brand-new CELPIP Reading Part 1 (Correspondence) exam set (${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","passage_text":"Realistic letter/email (~250-320 words)","inline_cloze_text":"Short reply email (~130-160 words) with exact inline blank markers 7. 8. 9. 10. 11. (NO brackets around numbers)","mcq_items":[{"id":"r1-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r2") {
-    return `Create ONE brand-new CELPIP Reading Part 2 (Apply a Diagram) exam set (CLB 8-12).
+    return `Create ONE brand-new CELPIP Reading Part 2 (Apply a Diagram) exam set (${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","passage_text":"Clean structured brochure/schedule text with 3-4 clear labeled sections (prices, times, locations, rules)","inline_cloze_text":"Subject: ...\\nTo: ...\\nFrom: ...\\nHi ..., 1. ... 2. ... 3. ... 4. ... 5. ... (email with exact markers 1. 2. 3. 4. 5., NO brackets)","mcq_items":[{"id":"r2-q1","prompt":"Blank 1","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}],"diagram_svg":"<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 1100 660\\" width=\\"1100\\" height=\\"660\\" font-family=\\"Arial, Helvetica, sans-serif\\">...</svg>"}
-Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks "Blank 1".."Blank 5", r2-q6..q8 full comprehension questions). Inside inline_cloze_text, blanks MUST be written EXACTLY as 1. , 2. , 3. , 4. , 5. (NO [1] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". diagram_svg MUST be clean readable light-background vector SVG matching passage_text verbatim with zero overlapping text.${hint}${avoid}\nSeed: ${seed}`;
+Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks "Blank 1".."Blank 5", r2-q6..q8 full comprehension questions). Inside inline_cloze_text, blanks MUST be written EXACTLY as 1. , 2. , 3. , 4. , 5. (NO [1] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". diagram_svg MUST be clean readable light-background vector SVG matching passage_text verbatim with zero overlapping text.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_l5") {
-    return `Create ONE brand-new CELPIP Listening Part 5 (Discussion / Video Scenario) exam set (CLB 9-12).
+    return `Create ONE brand-new CELPIP Listening Part 5 (Discussion / Video Scenario) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word workplace meeting title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","transcript":"Realistic 3-speaker workplace discussion (~450-550 words) labeled Speaker 1 (Woman): ..., Speaker 2 (Man): ..., Speaker 3 (Manager): ...","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word discussion title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","transcript":"Realistic 3-speaker discussion (~450-550 words) labeled Speaker 1 (Woman): ..., Speaker 2 (Man): ..., Speaker 3 (Coordinator/Manager): ...","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_l1") {
-    return `Create ONE brand-new CELPIP Listening Part 1 (Problem Solving) 3-section dialogue script (CLB 8-12).
+    return `Create ONE brand-new CELPIP Listening Part 1 (Problem Solving) 3-section dialogue script (${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words introducing the problem)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (~100-130 words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words reaching a resolution)"}]}
-Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B. Do NOT include mcq_items yet (they will be generated separately per segment).${hint}${avoid}\nSeed: ${seed}`;
+Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B. Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
   }
 
   if (["celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
@@ -143,58 +235,58 @@ Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian En
       taskCode === "celpip_l3" ? "expert interview or informative presentation" :
       taskCode === "celpip_l4" ? "Canadian radio news report monologue" :
       "nuanced analytical viewpoints monologue";
-    return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} Listening exam set (${style}, CLB 8-12).
+    return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} Listening exam set (${style}, ${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","transcript":"Complete natural Canadian English script (~300-450 words) with clear speaker labels if dialogue","mcq_items":[{"id":"${taskCode}-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r3") {
-    return `Create ONE brand-new CELPIP Reading Part 3 (Information) exam set (CLB 9-12).
+    return `Create ONE brand-new CELPIP Reading Part 3 (Information) exam set (${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","passage_text":"A. (~95 words)\\n\\nB. (~95 words)\\n\\nC. (~95 words)\\n\\nD. (~95 words)","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: 4 labeled paragraphs A..D. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${hint}${avoid}\nSeed: ${seed}`;
+Rules: 4 labeled paragraphs A..D. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r4") {
-    return `Create ONE brand-new CELPIP Reading Part 4 (Viewpoints) exam set (CLB 9-12).
+    return `Create ONE brand-new CELPIP Reading Part 4 (Viewpoints) exam set (${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","passage_text":"Editorial (~380-450 words, 4 paragraphs, two competing expert viewpoints)","inline_cloze_text":"Reader comment (~130 words) with exact inline blank markers 6. 7. 8. 9. 10. (NO brackets around numbers)","mcq_items":[{"id":"r4-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"3","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 10 mcq_items (r4-q1..q5 full comprehension questions, r4-q6..q10 "Blank 6".."Blank 10"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 6. , 7. , 8. , 9. , 10. (NO [6] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
+Rules: EXACTLY 10 mcq_items (r4-q1..q5 full comprehension questions, r4-q6..q10 "Blank 6".."Blank 10"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 6. , 7. , 8. , 9. , 10. (NO [6] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_s5") {
-    return `Create ONE brand-new CELPIP Speaking Task 5 (Comparing and Persuading) exam set.
+    return `Create ONE brand-new CELPIP Speaking Task 5 (Comparing and Persuading) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Scenario with Using the pictures and information below... If you do not choose an option...","compare_step1_prompt":"Same step 1 prompt","compare_step2_prompt":"Your friend/family/boss is suggesting another option. Persuade them that your choice is better.","compare_options":[{"id":"opt-a","name":"Short Option A Title","badge":"Option A","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},{"id":"opt-b","name":"Short Option B Title","badge":"Option B","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."}],"compare_counter_option":{"id":"opt-c","name":"Short Option C Title","badge":"Your Friend's Choice","price":"","specs":["spec 1","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},"sample_answer":"CLB 9+ persuasive 60s spoken response","explanation_fa":"نکته کوتاه فارسی"}
-Rules: Each of the 3 options MUST have a short clean name (no price in name) and at least 3 distinct concise specs. image_prompt MUST describe a REAL photograph.${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Scenario with Using the pictures and information below... If you do not choose an option...","compare_step1_prompt":"Same step 1 prompt","compare_step2_prompt":"Your friend/family/boss is suggesting another option. Persuade them that your choice is better.","compare_options":[{"id":"opt-a","name":"Short Option A Title","badge":"Option A","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},{"id":"opt-b","name":"Short Option B Title","badge":"Option B","price":"","specs":["spec 1 including cost if relevant","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."}],"compare_counter_option":{"id":"opt-c","name":"Short Option C Title","badge":"Your Friend's Choice","price":"","specs":["spec 1","spec 2","spec 3"],"image_prompt":"Realistic photograph of ..."},"sample_answer":"${diff.clb} persuasive 60s spoken response","explanation_fa":"نکته کوتاه فارسی"}
+Rules: Each of the 3 options MUST have a short clean name (no price in name) and at least 3 distinct concise specs. image_prompt MUST describe a REAL photograph.${meta}\nSeed: ${seed}`;
   }
 
   if (["celpip_s3", "celpip_s4", "celpip_s8"].includes(taskCode)) {
-    return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task.
+    return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word scene title","prompt_text":"Official CELPIP-style instruction prompt","image_prompt":"Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, clean uncluttered light background: (detailed lively scene with clear actions)","sample_answer":"CLB 9+ spoken response (~140 words)","explanation_fa":"نکته کوتاه فارسی"}
-Rules: Do NOT use photography words in image_prompt; keep it simple 2D cartoon.${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word scene title","prompt_text":"Official CELPIP-style instruction prompt","image_prompt":"Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, clean uncluttered light background: (detailed lively scene with clear actions)","sample_answer":"${diff.clb} spoken response (~140 words)","explanation_fa":"نکته کوتاه فارسی"}
+Rules: Do NOT use photography words in image_prompt; keep it simple 2D cartoon.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_w1") {
-    return `Create ONE brand-new CELPIP Writing Task 1 (Email) prompt.
+    return `Create ONE brand-new CELPIP Writing Task 1 (Email) prompt (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","email_recipient":"e.g. Store Manager","email_tone":"formal|semi-formal|informal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"],"sample_answer":"CLB 9+ email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
-${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","email_recipient":"e.g. Store Manager","email_tone":"formal|semi-formal|informal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"],"sample_answer":"${diff.clb} email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+Choose an appropriate natural email_tone (formal, semi-formal, or informal) that genuinely fits the recipient and category.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_w2") {
-    return `Create ONE brand-new CELPIP Writing Task 2 (Survey Response) prompt.
+    return `Create ONE brand-new CELPIP Writing Task 2 (Survey Response) prompt (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","survey_options":["Option A: ...","Option B: ..."],"sample_answer":"CLB 9+ survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
-${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","survey_options":["Option A: ...","Option B: ..."],"sample_answer":"${diff.clb} survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+${meta}\nSeed: ${seed}`;
   }
 
-  return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task (CLB 9+ quality).
+  return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} speaking task (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Realistic official-style CELPIP prompt","sample_answer":"CLB 9+ natural spoken response","explanation_fa":"نکته کوتاه فارسی"}
-${hint}${avoid}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Realistic official-style CELPIP prompt","sample_answer":"${diff.clb} natural spoken response","explanation_fa":"نکته کوتاه فارسی"}
+${meta}\nSeed: ${seed}`;
 }
 
 async function generateL1SegmentGroup(
@@ -202,11 +294,13 @@ async function generateL1SegmentGroup(
   segIdx: number,
   segScript: string,
   qStart: number,
-  qCount: number
+  qCount: number,
+  difficultyTier: DifficultyTier
 ): Promise<any[] | null> {
+  const diff = DIFFICULTY_TIERS[difficultyTier];
   const segPrompt = [
-    `Create EXACTLY ${qCount} CELPIP Listening Part 1 questions (Q${qStart}–Q${qStart + qCount - 1}) grounded STRICTLY and EXCLUSIVELY in Section ${segIdx + 1} below.`,
-    `Do NOT reference facts outside this section.`,
+    `Create EXACTLY ${qCount} CELPIP Listening Part 1 questions (Q${qStart}–Q${qStart + qCount - 1}) at ${diff.label} (${diff.clb}) level, grounded STRICTLY and EXCLUSIVELY in Section ${segIdx + 1} below.`,
+    `${diff.guidance} Do NOT reference facts outside this section.`,
     `\nSECTION ${segIdx + 1} SCRIPT ONLY:\n${segScript}`,
     `\nReturn ONLY valid JSON: {"mcq_items":[{"id":"l1-q${qStart}","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}`,
     `Rules: EXACTLY ${qCount} items, 4 distinct options each, correct_answer MUST be "1"|"2"|"3"|"4".`,
@@ -253,6 +347,15 @@ export async function POST(req: NextRequest) {
   const count = Math.max(1, Math.min(5, Number(body.count) || 1));
   const topicHint = String(body.topicHint || "").trim();
   const publishNow = Boolean(body.publishNow);
+  const rawDifficulty = String(body.difficulty || "auto").toLowerCase().trim();
+  const requestedDifficulty: DifficultyTier | "auto" =
+    rawDifficulty === "easy" || rawDifficulty === "medium" || rawDifficulty === "hard"
+      ? rawDifficulty
+      : "auto";
+  const rawCategory = String(body.topicCategory || "auto").trim();
+  const requestedCategory: TopicCategory | "auto" = (TOPIC_CATEGORIES as readonly string[]).includes(rawCategory)
+    ? (rawCategory as TopicCategory)
+    : "auto";
 
   if (!SUPPORTED_TASKS.has(taskCode)) {
     return NextResponse.json({ success: false, error: `Unsupported taskCode: ${taskCode}` }, { status: 400 });
@@ -281,12 +384,35 @@ export async function POST(req: NextRequest) {
   );
   const recentTitles = existingPool.map((r) => String(r.title || "").trim()).filter(Boolean);
 
+  // Track existing difficulty & topic category distributions for balanced auto-rotation
+  const diffCounts: Record<DifficultyTier, number> = { easy: 0, medium: 0, hard: 0 };
+  const catCounts: Record<TopicCategory, number> = Object.fromEntries(
+    TOPIC_CATEGORIES.map((c) => [c, 0])
+  ) as Record<TopicCategory, number>;
+  for (const r of existingPool) {
+    const dt = String(r.content?.difficulty_tier || "").toLowerCase().trim();
+    if (dt === "easy" || dt === "medium" || dt === "hard") diffCounts[dt]++;
+    const inferredCat = inferCategoryFromRow(r);
+    if (inferredCat) catCounts[inferredCat]++;
+  }
+
   const clozeRange = getClozeRange(taskCode);
   const createdRows: any[] = [];
   const warnings: string[] = [];
 
   for (let i = 1; i <= count; i++) {
-    const prompt = buildPrompt(taskCode, recentTitles.slice(-40).join("; "), topicHint, `${i}-${Date.now()}`);
+    const itemDifficulty: DifficultyTier =
+      requestedDifficulty === "auto" ? pickLeastUsedDifficulty(diffCounts) : requestedDifficulty;
+    const itemCategory: TopicCategory =
+      requestedCategory === "auto" ? pickLeastUsedCategory(catCounts) : requestedCategory;
+    const prompt = buildPrompt(
+      taskCode,
+      recentTitles.slice(-40).join("; "),
+      topicHint,
+      `${i}-${Date.now()}`,
+      itemDifficulty,
+      itemCategory
+    );
     let parsed: any = null;
 
     for (const model of MODELS) {
@@ -319,9 +445,9 @@ export async function POST(req: NextRequest) {
           if (segScripts.some((s: string) => s.length < 40)) continue;
           // Generate Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
           const [g0, g1, g2] = await Promise.all([
-            generateL1SegmentGroup(apiKey, 0, segScripts[0], 1, 2),
-            generateL1SegmentGroup(apiKey, 1, segScripts[1], 3, 3),
-            generateL1SegmentGroup(apiKey, 2, segScripts[2], 6, 3),
+            generateL1SegmentGroup(apiKey, 0, segScripts[0], 1, 2, itemDifficulty),
+            generateL1SegmentGroup(apiKey, 1, segScripts[1], 3, 3, itemDifficulty),
+            generateL1SegmentGroup(apiKey, 2, segScripts[2], 6, 3, itemDifficulty),
           ]);
           if (!g0 || !g1 || !g2) continue;
           const check = normalizeMcqItems("celpip_l1", [...g0, ...g1, ...g2]);
@@ -368,7 +494,12 @@ export async function POST(req: NextRequest) {
 
     const shortId = crypto.randomBytes(6).toString("hex");
     const id = `orig_${taskCode}_${shortId}`;
-    const content: Record<string, any> = { ...parsed, source_type: "original" };
+    const content: Record<string, any> = {
+      ...parsed,
+      source_type: "original",
+      difficulty_tier: itemDifficulty,
+      topic_category: itemCategory,
+    };
 
     if (taskCode === "celpip_r2") {
       try {
@@ -438,6 +569,8 @@ export async function POST(req: NextRequest) {
     }
     existingPool.push({ id: row.id, title: row.title, content: row.content });
     recentTitles.push(row.title);
+    diffCounts[itemDifficulty]++;
+    catCounts[itemCategory]++;
     createdRows.push(row);
   }
 
