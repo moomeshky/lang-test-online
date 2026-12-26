@@ -88,12 +88,37 @@ const SEMANTIC_STOP_WORDS = new Set([
   "until", "using", "wants", "where", "which", "while", "woman", "would", "wrong", "years",
 ]);
 
+const SHORT_STOP_WORDS = new Set([
+  "the", "and", "for", "are", "but", "not", "you", "all", "can", "had", "her", "was", "one", "our",
+  "out", "has", "his", "how", "its", "may", "new", "now", "old", "see", "two", "way", "who", "did",
+  "get", "let", "put", "say", "she", "too", "use", "him", "man", "day", "from", "that", "this",
+  "with", "have", "will", "your", "they", "been", "were", "what", "when", "make", "like", "time",
+  "just", "know", "take", "into", "year", "some", "them", "than", "then", "look", "only", "come",
+  "over", "also", "back", "work", "well", "even", "want", "give", "most", "very", "much", "more",
+  "here", "does", "done", "both", "each", "many", "such", "down", "good", "find", "next", "last",
+  "need", "feel", "seem", "tell", "call", "keep", "help", "talk", "turn", "move", "live", "went",
+  "made", "said", "told", "took", "gave", "came", "goes", "gets", "ask", "try", "own",
+]);
+
 function extractContentWords5(text: string): Set<string> {
   return new Set(
     normPlain(text)
       .split(" ")
       .filter((w) => w.length >= 5 && !SEMANTIC_STOP_WORDS.has(w) && !/^\d+$/.test(w))
   );
+}
+
+function extractAnswerTokens(text: string): Set<string> {
+  return new Set(
+    normPlain(text)
+      .split(" ")
+      .filter((w) => w.length >= 3 && !SHORT_STOP_WORDS.has(w) && !SEMANTIC_STOP_WORDS.has(w) && !/^\d+$/.test(w))
+  );
+}
+
+function hasTokenMatch(token: string, targetWordSet: Set<string>, targetAllWords: Set<string>): boolean {
+  if (token.length < 5) return targetAllWords.has(token);
+  return hasStemMatch(token, targetWordSet);
 }
 
 function hasStemMatch(word: string, targetWords: Set<string>): boolean {
@@ -183,6 +208,7 @@ function checkMcqSemanticOverlap(
   // Default canonical mapping: Q1–Q2 -> seg 0, Q3–Q5 -> seg 1, Q6–Q8 -> seg 2.
   if (segTexts.length === 3 && segTexts.every((t) => t.length >= 40)) {
     const segWordSets = segTexts.map((t) => extractContentWords5(t));
+    const segAllWordSets = segTexts.map((t) => new Set(normPlain(t).split(" ").filter(Boolean)));
     if (segWordSets.every((s) => s.size >= 5)) {
       const defaultSegMap = [0, 0, 1, 1, 1, 2, 2, 2];
       const groupMatched = [0, 0, 0];
@@ -205,14 +231,21 @@ function checkMcqSemanticOverlap(
             ? it.options.map((o: any) => String(o || "").trim()).filter(Boolean)
             : [];
 
+        const correctOptText = resolveCorrectOptionText(it, validOpts);
         const stemWords = extractContentWords5(stemText);
-        const ansWords = extractContentWords5(resolveCorrectOptionText(it, validOpts));
+        const ansWords = extractContentWords5(correctOptText);
+        const ansTokens = extractAnswerTokens(correctOptText);
         const allWords = extractContentWords5(`${stemText} ${validOpts.join(" ")}`);
 
         const assignedSet = segWordSets[assignedSeg];
+        const assignedAllSet = segAllWordSets[assignedSeg];
         const mAssignedAll = countWordOverlap(allWords, assignedSet);
         const mAssignedAns = countWordOverlap(ansWords, assignedSet);
         const mAssignedStem = countWordOverlap(stemWords, assignedSet);
+        let mAssignedAnsTok = 0;
+        for (const tok of ansTokens) {
+          if (hasTokenMatch(tok, assignedSet, assignedAllSet)) mAssignedAnsTok++;
+        }
 
         groupMatched[assignedSeg] += mAssignedAll;
         groupWords[assignedSeg] += allWords.size;
@@ -223,13 +256,27 @@ function checkMcqSemanticOverlap(
         let bestOtherAll = 0;
         let bestOtherUniqueAns = 0;
         let bestOtherUniqueStem = 0;
+        let bestOtherAnsTokSeg = -1;
+        let bestOtherUniqueAnsTok = 0;
 
         for (let otherSeg = 0; otherSeg < 3; otherSeg++) {
           if (otherSeg === assignedSeg) continue;
           const otherSet = segWordSets[otherSeg];
+          const otherAllSet = segAllWordSets[otherSeg];
           const oAll = countWordOverlap(allWords, otherSet);
           const oUniqueAns = countUniqueOverlap(ansWords, otherSet, assignedSet);
           const oUniqueStem = countUniqueOverlap(stemWords, otherSet, assignedSet);
+          let oUniqueAnsTok = 0;
+          for (const tok of ansTokens) {
+            if (hasTokenMatch(tok, otherSet, otherAllSet) && !hasTokenMatch(tok, assignedSet, assignedAllSet)) {
+              oUniqueAnsTok++;
+            }
+          }
+
+          if (oUniqueAnsTok > bestOtherUniqueAnsTok) {
+            bestOtherUniqueAnsTok = oUniqueAnsTok;
+            bestOtherAnsTokSeg = otherSeg;
+          }
 
           if (
             oAll > bestOtherAll ||
@@ -242,7 +289,34 @@ function checkMcqSemanticOverlap(
           }
         }
 
-        if (bestOtherSeg !== -1) {
+        const isProperEntityAnswer = /^[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})?$/.test(correctOptText.trim());
+        const stemTokens = extractAnswerTokens(stemText);
+        let bestOtherAnsTokHasStemSupport = false;
+        if (bestOtherAnsTokSeg !== -1) {
+          const oSet = segWordSets[bestOtherAnsTokSeg];
+          const oAllSet = segAllWordSets[bestOtherAnsTokSeg];
+          for (const st of stemTokens) {
+            if (hasTokenMatch(st, oSet, oAllSet) && !hasTokenMatch(st, assignedSet, assignedAllSet)) {
+              bestOtherAnsTokHasStemSupport = true;
+              break;
+            }
+          }
+        }
+
+        const isShortAnswer = correctOptText.trim().split(/\s+/).filter(Boolean).length <= 4;
+        if (
+          ansTokens.size >= 1 &&
+          mAssignedAnsTok === 0 &&
+          bestOtherAnsTokSeg !== -1 &&
+          (bestOtherUniqueAnsTok >= 2 ||
+            (bestOtherUniqueAnsTok === ansTokens.size &&
+              isShortAnswer &&
+              (isProperEntityAnswer || bestOtherAnsTokHasStemSupport)))
+        ) {
+          errs.push(
+            `Q${qNum} correct answer "${correctOptText}" (assigned to Section ${assignedSeg + 1}) appears in Section ${bestOtherAnsTokSeg + 1} instead of audio_segments[${assignedSeg}].`
+          );
+        } else if (bestOtherSeg !== -1) {
           if (mAssignedAll === 0 && bestOtherAll >= 2) {
             errs.push(
               `Q${qNum} (assigned to Section ${assignedSeg + 1}) has 0 overlap with audio_segments[${assignedSeg}] but matches Section ${bestOtherSeg + 1} (${bestOtherAll} content words — cross-segment leak).`

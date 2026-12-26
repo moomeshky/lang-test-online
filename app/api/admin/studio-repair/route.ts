@@ -215,6 +215,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const id = String(body?.id || "").trim();
+  const forceMcq = Boolean(body?.forceMcq);
   if (!id) return NextResponse.json({ success: false, error: "Missing id" }, { status: 400 });
 
   const { data: row, error: fetchErr } = await auth.sb
@@ -275,7 +276,8 @@ export async function POST(req: NextRequest) {
       !/requires (?:a diagram )?image_url|requires audio_url|requires video_url|missing image_url|3 distinct image_urls/i.test(e)
   );
 
-  if (needsTitle || nonMediaErrors.length > 0) {
+  const expectedMcq = taskSpec?.questionCount ?? 0;
+  if (needsTitle || nonMediaErrors.length > 0 || (forceMcq && expectedMcq > 0)) {
     const sourceText = [
       content.prompt_text ? `PROMPT:\n${content.prompt_text}` : "",
       content.passage_text ? `PASSAGE:\n${content.passage_text}` : "",
@@ -294,8 +296,9 @@ export async function POST(req: NextRequest) {
       schemaHints.push(`"title": "Clean concise title"`);
     }
 
-    const expectedMcq = taskSpec?.questionCount ?? 0;
-    const hasMcqErr = nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch/i.test(e));
+    const hasMcqErr =
+      (forceMcq && expectedMcq > 0) ||
+      nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch|cross-segment|audio_segments/i.test(e));
 
     // Segment-isolated L1 repair: Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
     let handledL1SegmentedMcqs = false;
@@ -312,14 +315,15 @@ export async function POST(req: NextRequest) {
           const combined = [...g0, ...g1, ...g2];
           content.mcq_items = combined.map((it, idx) => {
             const prev = oldItems[idx] || {};
+            const promptChanged = forceMcq || String(prev.prompt || prev.question_transcript || "").trim() !== String(it.prompt || "").trim();
             return {
               ...prev,
               ...it,
-              question_audio_url: prev.question_audio_url || undefined,
+              question_audio_url: promptChanged ? undefined : (prev.question_audio_url || undefined),
               option_images: prev.option_images || undefined,
             };
           });
-          repairedFields.push("mcq_items (8, segment-isolated 2+3+3)");
+          repairedFields.push(forceMcq ? "mcq_items (8, forced segment-isolated 2+3+3)" : "mcq_items (8, segment-isolated 2+3+3)");
           handledL1SegmentedMcqs = true;
         }
       }

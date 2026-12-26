@@ -336,14 +336,14 @@ export default function AdminStudioPage() {
     }
   };
 
-  const handleAutoRepair = async (id: string) => {
+  const handleAutoRepair = async (id: string, opts?: { forceMcq?: boolean }) => {
     setRepairBusyId(id);
     setError("");
     try {
       const res = await fetch("/api/admin/studio-repair", {
         method: "POST",
         headers: await authHeaders(),
-        body: JSON.stringify({ id }),
+        body: JSON.stringify({ id, forceMcq: Boolean(opts?.forceMcq) }),
       });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در تکمیل خودکار");
@@ -738,7 +738,7 @@ export default function AdminStudioPage() {
                       {isEditing ? "انصراف از ویرایش" : "ویرایش سریع"}
                     </button>
                   )}
-                  {r.status !== "published" && !qa.ok && (
+                  {r.status !== "published" && (
                     <button
                       type="button"
                       disabled={repairBusyId === r.id}
@@ -747,6 +747,17 @@ export default function AdminStudioPage() {
                       title="تکمیل و اصلاح خودکار عنوان، سوالات MCQ، جای‌خالی‌ها و فیلدهای متنی ناقص بر اساس QA Gate (بدون انتشار خودکار)"
                     >
                       {repairBusyId === r.id ? "در حال تکمیل..." : "تکمیل خودکار موارد ناقص"}
+                    </button>
+                  )}
+                  {r.status !== "published" && /^celpip_[lr]\d+$/i.test(r.task_code) && (
+                    <button
+                      type="button"
+                      disabled={repairBusyId === r.id}
+                      onClick={() => handleAutoRepair(r.id, { forceMcq: true })}
+                      className="px-3 py-1.5 rounded-full bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer shadow-xs"
+                      title="بازسازی اجباری سوالات MCQ (در L1 کاملاً تفکیک‌شده روی هر بخش صوتی ۲+۳+۳)"
+                    >
+                      {repairBusyId === r.id ? "در حال بازسازی..." : "بازسازی MCQ"}
                     </button>
                   )}
                   {["celpip_s5", "celpip_r2", "celpip_s3", "celpip_s4", "celpip_s8"].includes(r.task_code) && (
