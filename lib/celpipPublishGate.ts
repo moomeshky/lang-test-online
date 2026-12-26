@@ -34,6 +34,8 @@ export const CELPIP_20_TASKS: Array<{ code: string; short: string; label: string
 const PLACEHOLDER_RE =
   /(?:Statement\s+\d+\s*\(Match to Paragraph|^\s*Question\s+\d+\s*$|^\s*Blank\s*#?\d+|TBD|TODO|placeholder|crawler_|Practice prompt for|^\s*Option\s+[A-E]\s*$)/i;
 
+const SPEAKER_LABEL_RE = /\bSpeaker\s+[A-C1-3]\b/i;
+
 const UI_LEAK_RE =
   /(?:Show Answer|Saved Words|Click here to view|Start Recording|Stop Recording|Preparation Time\s*\d+|Recording \.\.\.|Reset Test|Answer key|Time remaining:|Word Count)/i;
 
@@ -556,6 +558,15 @@ export function validateCelpipRowForPublish(row: {
         errors.push(`Q${qNum} has invalid/dead question_audio_url.`);
       }
       const pr = String(it?.prompt || it?.stem || it?.question_transcript || "").trim();
+      const isOfficialListening = String(c.source_type || "").toLowerCase() === "official";
+      if (!isOfficialListening) {
+        if (pr && SPEAKER_LABEL_RE.test(pr)) {
+          errors.push(`Q${qNum} stem contains literal "Speaker A/B/C" label — refer to speakers naturally by gender, role, or name.`);
+        }
+        if (opts.some((o: string) => SPEAKER_LABEL_RE.test(o))) {
+          errors.push(`Q${qNum} options contain literal "Speaker A/B/C" label — refer to speakers naturally by gender, role, or name.`);
+        }
+      }
       if (spec.requiresQuestionAudioOrText) {
         const hasValidQAud = isValidHttpsMediaUrl(qAud);
         const hasValidQText = Boolean(pr) && !PLACEHOLDER_RE.test(pr);

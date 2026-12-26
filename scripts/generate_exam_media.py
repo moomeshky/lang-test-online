@@ -27,8 +27,19 @@ FALLBACK_VOICES = {
     "C": "en-US-GuyNeural",
 }
 
-def assign_speaker_voices(row_id: str) -> dict:
-    """Deterministically assign distinct North American voices + subtle rate/pitch per speaker for a row ID."""
+def _normalize_speaker_key(raw_label: str) -> str:
+    s = re.sub(r"\s*\([^)]*\)", "", str(raw_label or "")).strip().upper()
+    if s in ("A", "SPEAKER A", "SPEAKER 1", "1"):
+        return "A"
+    if s in ("B", "SPEAKER B", "SPEAKER 2", "2"):
+        return "B"
+    if s in ("C", "SPEAKER C", "SPEAKER 3", "3"):
+        return "C"
+    return ""
+
+def assign_speaker_voices(row_id: str, speaker_profiles=None) -> dict:
+    """Deterministically assign distinct North American voices + subtle rate/pitch per speaker.
+    Strictly honors content.speaker_profiles[*].gender ('male' | 'female') when provided."""
     seed = int.from_bytes(hashlib.sha256(str(row_id or "default").encode("utf-8")).digest()[:8], "big")
     rng = random.Random(seed)
     f_pool = list(FEMALE_VOICES)
@@ -36,11 +47,36 @@ def assign_speaker_voices(row_id: str) -> dict:
     rng.shuffle(f_pool)
     rng.shuffle(m_pool)
 
-    # Alternate genders across A, B, C while guaranteeing all 3 voices are strictly distinct
-    if rng.random() < 0.5:
-        chosen = {"A": m_pool[0], "B": f_pool[0], "C": m_pool[1]}
-    else:
-        chosen = {"A": f_pool[0], "B": m_pool[0], "C": f_pool[1]}
+    # Extract explicit gender constraints from content.speaker_profiles
+    gender_map = {}
+    if isinstance(speaker_profiles, list):
+        for p in speaker_profiles:
+            if not isinstance(p, dict):
+                continue
+            k = _normalize_speaker_key(p.get("label") or p.get("speaker") or "")
+            g = str(p.get("gender") or "").strip().lower()
+            if k in ("A", "B", "C") and g in ("male", "female"):
+                gender_map[k] = g
+
+    f_idx = 0
+    m_idx = 0
+    default_male_first = rng.random() < 0.5
+    chosen = {}
+    chosen_gender = {}
+    for pos, spk in enumerate(("A", "B", "C")):
+        g = gender_map.get(spk)
+        if not g:
+            if default_male_first:
+                g = "male" if pos % 2 == 0 else "female"
+            else:
+                g = "female" if pos % 2 == 0 else "male"
+        chosen_gender[spk] = g
+        if g == "female":
+            chosen[spk] = f_pool[f_idx % len(f_pool)]
+            f_idx += 1
+        else:
+            chosen[spk] = m_pool[m_idx % len(m_pool)]
+            m_idx += 1
 
     profiles = {}
     for spk in ("A", "B", "C"):
@@ -48,6 +84,7 @@ def assign_speaker_voices(row_id: str) -> dict:
         pitch_val = rng.randint(-2, 2)
         profiles[spk] = {
             "voice": chosen[spk],
+            "gender": chosen_gender[spk],
             "rate": f"{rate_val:+d}%",
             "pitch": f"{pitch_val:+d}Hz",
         }
@@ -57,7 +94,7 @@ def clean_tts_text(raw: str) -> str:
     """Strip speaker labels, stage directions, and markdown so nothing robotic is read aloud."""
     s = str(raw or "").strip()
     # Strip leading speaker/role tags (including nested "Speaker A: Customer Representative:")
-    for _ in range(2):
+    for _ in range(3):
         prev = s
         s = re.sub(
             r"^\s*(?:Speaker\s+[A-C1-3]|[A-C]|Man|Woman|Host|Guest|Manager|Interviewer|Reporter|Narrator|Customer(?:\s+Representative)?|Homeowner|Clerk|Doctor|Student|Teacher|Friend|Agent|Caller|Tenant|Landlord)\s*(?:\([^)]*\))?\s*:\s*",
@@ -68,6 +105,8 @@ def clean_tts_text(raw: str) -> str:
         s = re.sub(r"^\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s*(?:\([^)]*\))?\s*:\s*", "", s)
         if s == prev:
             break
+    # Strip any stray inline "Speaker A/B/C:" prefixes so they are never spoken aloud
+    s = re.sub(r"\bSpeaker\s+[A-C1-3]\s*(?:\([^)]*\))?\s*:\s*", "", s, flags=re.I)
     # Strip markdown bold (**text** -> text) BEFORE single-asterisk stage directions (*chuckles*)
     s = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", s)
     # Strip bracketed/parenthesized/asterisk stage directions e.g. [laughs], [pause], (sighs), *chuckles*
@@ -181,9 +220,9 @@ def imagen_generate(api_key, prompt):
     b64 = resp["predictions"][0]["bytesBase64Encoded"]
     return base64.b64decode(b64)
 
-async def synth_dialogue(turns, out_mp3, row_id="default"):
+async def synth_dialogue(turns, out_mp3, row_id="default", speaker_profiles=None):
     import edge_tts
-    profiles = assign_speaker_voices(row_id)
+    profiles = assign_speaker_voices(row_id, speaker_profiles=speaker_profiles)
     seed = int.from_bytes(hashlib.sha256(f"{row_id}:pause".encode("utf-8")).digest()[:8], "big")
     pause_rng = random.Random(seed)
     used_speakers = {}
@@ -220,8 +259,8 @@ async def synth_dialogue(turns, out_mp3, row_id="default"):
                 comm = edge_tts.Communicate(text, prof["voice"], rate=prof["rate"], pitch=prof["pitch"])
                 await comm.save(str(f))
             except Exception:
-                # Safe fallback voice if a specific multilingual voice fails transiently
-                fb = FALLBACK_VOICES.get(spk, "en-CA-LiamNeural")
+                # Safe gender-matched fallback voice if a specific multilingual voice fails transiently
+                fb = "en-CA-ClaraNeural" if prof.get("gender") == "female" else "en-CA-LiamNeural"
                 comm = edge_tts.Communicate(text, fb)
                 await comm.save(str(f))
             parts.append(f)
@@ -250,7 +289,12 @@ def detect_speaker_gender_cast(row_id: str, task_code: str, content: dict) -> st
     if tc not in ("celpip_l1", "celpip_l2", "celpip_l3", "celpip_l5"):
         return ""
     stored = content.get("speaker_voices") if isinstance(content, dict) else None
-    profiles = stored if isinstance(stored, dict) and "A" in stored and "B" in stored else assign_speaker_voices(row_id)
+    spk_profs = content.get("speaker_profiles") if isinstance(content, dict) else None
+    profiles = (
+        assign_speaker_voices(row_id, speaker_profiles=spk_profs)
+        if isinstance(spk_profs, list) and spk_profs
+        else (stored if isinstance(stored, dict) and "A" in stored and "B" in stored else assign_speaker_voices(row_id))
+    )
     female_set = set(FEMALE_VOICES)
     male_set = set(MALE_VOICES)
     keys = ("A", "B", "C") if tc == "celpip_l5" else ("A", "B")
@@ -486,8 +530,8 @@ def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
             with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
                 mp3_path = Path(tf.name)
             try:
-                # Same row_id guarantees identical Speaker A/B voice, rate, and pitch across all 3 segments
-                used_voices = asyncio.run(synth_dialogue(seg_turns, mp3_path, row_id=row["id"]))
+                # Same row_id + speaker_profiles guarantees identical gender-matched Speaker A/B voices across all 3 segments
+                used_voices = asyncio.run(synth_dialogue(seg_turns, mp3_path, row_id=row["id"], speaker_profiles=c.get("speaker_profiles")))
                 if s_idx == 0:
                     print(f"  L1 3-seg Voices for {row['id']}: {json.dumps(used_voices)}", flush=True)
                 seg_url = upload_public(sb, f"audio/{row['id']}_seg{s_idx + 1}.mp3", mp3_path.read_bytes(), "audio/mpeg")
@@ -515,7 +559,7 @@ def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
         c["audio_url"] = audio_segments[0]["audio_url"]
         c["transcript"] = "\n\n".join(full_transcript_parts)
         c["audio_script"] = c["transcript"]
-        c["speaker_voices"] = assign_speaker_voices(row["id"])
+        c["speaker_voices"] = assign_speaker_voices(row["id"], speaker_profiles=c.get("speaker_profiles"))
         # Ensure L1 default segment_index mapping (Q1-2 -> 0, Q3-5 -> 1, Q6-8 -> 2)
         default_map = [0, 0, 1, 1, 1, 2, 2, 2]
         if isinstance(c.get("mcq_items"), list):
@@ -551,7 +595,7 @@ def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
         mp3_path = Path(tf.name)
     try:
-        used_voices = asyncio.run(synth_dialogue(turns, mp3_path, row_id=row["id"]))
+        used_voices = asyncio.run(synth_dialogue(turns, mp3_path, row_id=row["id"], speaker_profiles=c.get("speaker_profiles")))
         print(f"  Voices for {row['id']}: {json.dumps(used_voices)}", flush=True)
         url = upload_public(sb, f"audio/{row['id']}.mp3", mp3_path.read_bytes(), "audio/mpeg")
     finally:

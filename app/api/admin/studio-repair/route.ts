@@ -206,12 +206,21 @@ async function generateL1SegmentMcqs(
   segIdx: number,
   segScript: string,
   qStart: number,
-  qCount: number
+  qCount: number,
+  speakerProfiles?: Array<{ label?: string; name?: string; role?: string; gender?: string }>
 ): Promise<any[] | null> {
+  const spkContext =
+    Array.isArray(speakerProfiles) && speakerProfiles.length > 0
+      ? `\nSPEAKER IDENTITIES:\n${speakerProfiles
+          .map((p) => `- ${p.label || "Speaker"}: ${p.name || ""} (${p.role || ""}, ${p.gender || ""})`)
+          .join("\n")}`
+      : "";
   const prompt = [
     `You are writing CELPIP Listening Part 1 Section ${segIdx + 1} questions.`,
     `Generate EXACTLY ${qCount} multiple-choice questions (Q${qStart}–Q${qStart + qCount - 1}) that are STRICTLY and EXCLUSIVELY answerable from the Section ${segIdx + 1} script below.`,
     `Do NOT reference anything outside this excerpt.`,
+    `STRICT SPEAKER NAMING RULE: NEVER write "Speaker A", "Speaker B", or "Speaker C" in any question stem or option! Always refer to speakers naturally by gender, role, or name (e.g., "the man", "the woman", "Mark", "the clerk").`,
+    spkContext,
     `\nSECTION ${segIdx + 1} SCRIPT ONLY:\n${segScript}`,
     `\nReturn ONLY valid JSON: {"mcq_items":[{"prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}`,
     `Rules: EXACTLY ${qCount} items, 4 distinct realistic options each (no "Option N" or "1) " prefixes), correct_answer MUST be "1"|"2"|"3"|"4".`,
@@ -356,15 +365,15 @@ export async function POST(req: NextRequest) {
     const hasMcqErr =
       segmentsRebuilt ||
       (forceMcq && expectedMcq > 0) ||
-      nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch|cross-segment|audio_segments/i.test(e));
+      nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch|cross-segment|audio_segments|Speaker A/i.test(e));
 
     // Segment-isolated L1 repair: Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
     let handledL1SegmentedMcqs = false;
     if (taskCode === "celpip_l1" && hasMcqErr && l1SegScripts) {
       const [g0, g1, g2] = await Promise.all([
-        generateL1SegmentMcqs(0, l1SegScripts[0], 1, 2),
-        generateL1SegmentMcqs(1, l1SegScripts[1], 3, 3),
-        generateL1SegmentMcqs(2, l1SegScripts[2], 6, 3),
+        generateL1SegmentMcqs(0, l1SegScripts[0], 1, 2, content.speaker_profiles),
+        generateL1SegmentMcqs(1, l1SegScripts[1], 3, 3, content.speaker_profiles),
+        generateL1SegmentMcqs(2, l1SegScripts[2], 6, 3, content.speaker_profiles),
       ]);
       if (g0 && g1 && g2) {
         const oldItems = Array.isArray(content.mcq_items) ? content.mcq_items : [];
@@ -401,12 +410,23 @@ export async function POST(req: NextRequest) {
       const clozeHint = clozeRange
         ? `For cloze questions ${clozeRange[0]}..${clozeRange[1]}, set prompt to "Blank N" and ground options in the inline_cloze_text blanks.`
         : "";
+      const listeningSpeakerRule = taskCode.startsWith("celpip_l")
+        ? ` NEVER write literal "Speaker A", "Speaker B", or "Speaker C" in any stem or option — refer to speakers naturally by gender, role, or name (e.g., "the man", "the woman", "Mark", "the clerk").`
+        : "";
       instructions.push(
-        `Generate EXACTLY ${expectedMcq} mcq_items strictly grounded in the provided transcript/passage. ${optSpec}. Include concise Persian explanation_fa for each item. ${clozeHint}`
+        `Generate EXACTLY ${expectedMcq} mcq_items strictly grounded in the provided transcript/passage. ${optSpec}. Include concise Persian explanation_fa for each item. ${clozeHint}${listeningSpeakerRule}`
       );
       schemaHints.push(
         `"mcq_items": [{"id":"${taskCode.replace("celpip_", "")}-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]`
       );
+      if (taskCode.startsWith("celpip_l") && (!Array.isArray(content.speaker_profiles) || content.speaker_profiles.length === 0)) {
+        instructions.push(
+          `Also extract content.speaker_profiles from the transcript as [{"label":"Speaker A","name":"...","role":"...","gender":"male"|"female"}, ...].`
+        );
+        schemaHints.push(
+          `"speaker_profiles": [{"label":"Speaker A","name":"...","role":"...","gender":"male"},{"label":"Speaker B","name":"...","role":"...","gender":"female"}]`
+        );
+      }
     }
 
     const hasClozeErr = clozeRange && nonMediaErrors.some((e) => /inline_cloze_text|\[\[BLANK:/i.test(e));
@@ -494,6 +514,11 @@ export async function POST(req: NextRequest) {
             };
           });
           repairedFields.push(`mcq_items (${expectedMcq})`);
+        }
+
+        if (Array.isArray(repaired.speaker_profiles) && repaired.speaker_profiles.length > 0) {
+          content.speaker_profiles = repaired.speaker_profiles;
+          repairedFields.push("speaker_profiles");
         }
 
         if (clozeRange && typeof repaired.inline_cloze_text === "string" && repaired.inline_cloze_text.trim()) {

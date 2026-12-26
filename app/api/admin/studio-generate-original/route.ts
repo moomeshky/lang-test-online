@@ -217,15 +217,15 @@ Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks "Blank 1".."Blank 5", r2-q6..q8 ful
   if (taskCode === "celpip_l5") {
     return `Create ONE brand-new CELPIP Listening Part 5 (Discussion / Video Scenario) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word discussion title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","transcript":"Realistic 3-speaker discussion (~450-550 words) labeled Speaker 1 (Woman): ..., Speaker 2 (Man): ..., Speaker 3 (Coordinator/Manager): ...","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word discussion title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","speaker_profiles":[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Project Lead","gender":"female"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Designer","gender":"male"},{"label":"Speaker C","name":"Realistic first name","role":"e.g. Manager","gender":"male"}],"transcript":"Realistic 3-speaker discussion (~450-550 words) where speakers introduce/use each other's names naturally, formatted with plain Speaker A: / Speaker B: / Speaker C: labels each on its own newline","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". NEVER write "Speaker A", "Speaker B", or "Speaker C" inside mcq_items prompts or options — always refer to speakers naturally by name, role, or gender (e.g., "Mark", "the manager", "the woman").${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_l1") {
     return `Create ONE brand-new CELPIP Listening Part 1 (Problem Solving) 3-section dialogue script (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words introducing the problem)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (~100-130 words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words reaching a resolution)"}]}
-Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B. Use ONLY plain "Speaker A:" and "Speaker B:" labels (NO custom role names like "Homeowner:" or "Representative:"), with EVERY turn on its own newline (\\n). Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","speaker_profiles":[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Customer / Tenant","gender":"male"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Store Clerk / Manager","gender":"female"}],"audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words introducing the problem and names/roles naturally)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (~100-130 words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words reaching a resolution)"}]}
+Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B (one male, one female) who introduce their names/roles naturally in Section 1. Use ONLY plain "Speaker A:" and "Speaker B:" labels (NO custom role names like "Homeowner:" or "Representative:"), with EVERY turn on its own newline (\\n). Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
   }
 
   if (["celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
@@ -235,10 +235,14 @@ Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian En
       taskCode === "celpip_l3" ? "expert interview or informative presentation" :
       taskCode === "celpip_l4" ? "Canadian radio news report monologue" :
       "nuanced analytical viewpoints monologue";
+    const spkSchema =
+      taskCode === "celpip_l4" || taskCode === "celpip_l6"
+        ? `[{"label":"Speaker A","name":"Realistic name","role":"e.g. Radio Reporter / Commentator","gender":"female"}]`
+        : `[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Coworker / Host","gender":"male"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Friend / Guest Expert","gender":"female"}]`;
     return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} Listening exam set (${style}, ${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","transcript":"Complete natural Canadian English script (~300-450 words) with clear speaker labels if dialogue","mcq_items":[{"id":"${taskCode}-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","speaker_profiles":${spkSchema},"transcript":"Complete natural Canadian English script (~300-450 words) introducing names/roles naturally, using plain Speaker A: / Speaker B: labels each on its own newline","mcq_items":[{"id":"${taskCode}-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". NEVER write "Speaker A", "Speaker B", or "Speaker C" inside mcq_items prompts or options — always refer to speakers naturally by name, role, or gender (e.g., "the man", "the woman", "Sarah", "the reporter").${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r3") {
@@ -295,12 +299,21 @@ async function generateL1SegmentGroup(
   segScript: string,
   qStart: number,
   qCount: number,
-  difficultyTier: DifficultyTier
+  difficultyTier: DifficultyTier,
+  speakerProfiles?: Array<{ label?: string; name?: string; role?: string; gender?: string }>
 ): Promise<any[] | null> {
   const diff = DIFFICULTY_TIERS[difficultyTier];
+  const spkContext =
+    Array.isArray(speakerProfiles) && speakerProfiles.length > 0
+      ? `\nSPEAKER IDENTITIES:\n${speakerProfiles
+          .map((p) => `- ${p.label || "Speaker"}: ${p.name || ""} (${p.role || ""}, ${p.gender || ""})`)
+          .join("\n")}`
+      : "";
   const segPrompt = [
     `Create EXACTLY ${qCount} CELPIP Listening Part 1 questions (Q${qStart}–Q${qStart + qCount - 1}) at ${diff.label} (${diff.clb}) level, grounded STRICTLY and EXCLUSIVELY in Section ${segIdx + 1} below.`,
     `${diff.guidance} Do NOT reference facts outside this section.`,
+    `STRICT SPEAKER NAMING RULE: NEVER write "Speaker A" or "Speaker B" in any question stem or option! Always refer to speakers naturally by gender, role, or name (e.g., "the man", "the woman", "Mark", "the clerk").`,
+    spkContext,
     `\nSECTION ${segIdx + 1} SCRIPT ONLY:\n${segScript}`,
     `\nReturn ONLY valid JSON: {"mcq_items":[{"id":"l1-q${qStart}","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}`,
     `Rules: EXACTLY ${qCount} items, 4 distinct options each, correct_answer MUST be "1"|"2"|"3"|"4".`,
@@ -451,9 +464,9 @@ export async function POST(req: NextRequest) {
           if (segScripts.some((s: string) => s.length < 40)) continue;
           // Generate Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
           const [g0, g1, g2] = await Promise.all([
-            generateL1SegmentGroup(apiKey, 0, segScripts[0], 1, 2, itemDifficulty),
-            generateL1SegmentGroup(apiKey, 1, segScripts[1], 3, 3, itemDifficulty),
-            generateL1SegmentGroup(apiKey, 2, segScripts[2], 6, 3, itemDifficulty),
+            generateL1SegmentGroup(apiKey, 0, segScripts[0], 1, 2, itemDifficulty, j.speaker_profiles),
+            generateL1SegmentGroup(apiKey, 1, segScripts[1], 3, 3, itemDifficulty, j.speaker_profiles),
+            generateL1SegmentGroup(apiKey, 2, segScripts[2], 6, 3, itemDifficulty, j.speaker_profiles),
           ]);
           if (!g0 || !g1 || !g2) continue;
           const check = normalizeMcqItems("celpip_l1", [...g0, ...g1, ...g2]);
