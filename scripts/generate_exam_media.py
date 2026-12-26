@@ -1,4 +1,4 @@
-import argparse, asyncio, base64, json, os, re, subprocess, tempfile, urllib.request
+import argparse, asyncio, base64, hashlib, json, os, random, re, subprocess, tempfile, urllib.request
 from pathlib import Path
 from supabase import create_client
 
@@ -6,11 +6,68 @@ BUCKET = "exam-media"
 IMAGE_TASKS = {"celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"}
 AUDIO_TASKS = {"celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6", "repeat_sentence", "rs", "retell_lecture"}
 VIDEO_TASKS = {"celpip_l5"}
-VOICES = {
+
+FEMALE_VOICES = [
+    "en-US-AvaMultilingualNeural",
+    "en-US-EmmaMultilingualNeural",
+    "en-US-AriaNeural",
+    "en-CA-ClaraNeural",
+    "en-US-JennyNeural",
+]
+MALE_VOICES = [
+    "en-US-AndrewMultilingualNeural",
+    "en-US-BrianMultilingualNeural",
+    "en-US-GuyNeural",
+    "en-CA-LiamNeural",
+    "en-US-ChristopherNeural",
+]
+FALLBACK_VOICES = {
     "A": "en-CA-LiamNeural",
     "B": "en-CA-ClaraNeural",
-    "C": "en-US-AndrewNeural",
+    "C": "en-US-GuyNeural",
 }
+
+def assign_speaker_voices(row_id: str) -> dict:
+    """Deterministically assign distinct North American voices + subtle rate/pitch per speaker for a row ID."""
+    seed = int.from_bytes(hashlib.sha256(str(row_id or "default").encode("utf-8")).digest()[:8], "big")
+    rng = random.Random(seed)
+    f_pool = list(FEMALE_VOICES)
+    m_pool = list(MALE_VOICES)
+    rng.shuffle(f_pool)
+    rng.shuffle(m_pool)
+
+    # Alternate genders across A, B, C while guaranteeing all 3 voices are strictly distinct
+    if rng.random() < 0.5:
+        chosen = {"A": m_pool[0], "B": f_pool[0], "C": m_pool[1]}
+    else:
+        chosen = {"A": f_pool[0], "B": m_pool[0], "C": f_pool[1]}
+
+    profiles = {}
+    for spk in ("A", "B", "C"):
+        rate_val = rng.randint(-4, 4)
+        pitch_val = rng.randint(-2, 2)
+        profiles[spk] = {
+            "voice": chosen[spk],
+            "rate": f"{rate_val:+d}%",
+            "pitch": f"{pitch_val:+d}Hz",
+        }
+    return profiles
+
+def clean_tts_text(raw: str) -> str:
+    """Strip speaker labels, stage directions, and markdown so nothing robotic is read aloud."""
+    s = str(raw or "").strip()
+    # Strip leading speaker tags like "Speaker A:", "Man:", "Woman:", "Manager:", "A:"
+    s = re.sub(r"^\s*(?:Speaker\s+[A-C]|[A-C]|Man|Woman|Host|Guest|Manager|Interviewer|Reporter|Narrator|Customer|Clerk|Doctor|Student|Teacher|Friend)\s*(?:\([^)]*\))?\s*:\s*", "", s, flags=re.I)
+    # Strip markdown bold (**text** -> text) BEFORE single-asterisk stage directions (*chuckles*)
+    s = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", s)
+    # Strip bracketed/parenthesized/asterisk stage directions e.g. [laughs], [pause], (sighs), *chuckles*
+    s = re.sub(r"\[[^\]]{1,60}\]", " ", s)
+    s = re.sub(r"\((?:laughs?|chuckles?|sighs?|pauses?|clears?\s+throat|smiling|whispering|excitedly|nervously|softly|loudly|beat|silence|music|sound\s+effect)[^)]*\)", " ", s, flags=re.I)
+    s = re.sub(r"(?<!\*)\*(?!\*)[^*\n]{1,40}(?<!\*)\*(?!\*)", " ", s)
+    # Strip remaining markdown characters
+    s = re.sub(r"[*_`~#]+", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
 
 def load_env():
     env = dict(os.environ)
@@ -50,28 +107,60 @@ def imagen_generate(api_key, prompt):
     b64 = resp["predictions"][0]["bytesBase64Encoded"]
     return base64.b64decode(b64)
 
-async def synth_dialogue(turns, out_mp3):
+async def synth_dialogue(turns, out_mp3, row_id="default"):
     import edge_tts
+    profiles = assign_speaker_voices(row_id)
+    seed = int.from_bytes(hashlib.sha256(f"{row_id}:pause".encode("utf-8")).digest()[:8], "big")
+    pause_rng = random.Random(seed)
+    used_speakers = {}
+
     with tempfile.TemporaryDirectory() as td:
         parts = []
         for idx, t in enumerate(turns):
             spk = str(t.get("speaker", "A")).upper()[:1]
-            voice = VOICES.get(spk, VOICES["A"])
-            text = str(t.get("text", "")).strip()
+            if spk not in profiles:
+                spk = "A"
+            prof = profiles[spk]
+            text = clean_tts_text(t.get("text", ""))
             if not text:
                 continue
+            used_speakers[spk] = prof
+
+            # Insert a natural 250-450ms pause between consecutive turns
+            if parts:
+                pause_ms = pause_rng.randint(250, 450)
+                pause_f = Path(td) / f"pause_{idx:03d}.mp3"
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                        "-t", f"{pause_ms / 1000.0:.3f}",
+                        "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-q:a", "6",
+                        str(pause_f),
+                    ],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                )
+                parts.append(pause_f)
+
             f = Path(td) / f"part_{idx:03d}.mp3"
-            comm = edge_tts.Communicate(text, voice)
-            await comm.save(str(f))
+            try:
+                comm = edge_tts.Communicate(text, prof["voice"], rate=prof["rate"], pitch=prof["pitch"])
+                await comm.save(str(f))
+            except Exception:
+                # Safe fallback voice if a specific multilingual voice fails transiently
+                fb = FALLBACK_VOICES.get(spk, "en-CA-LiamNeural")
+                comm = edge_tts.Communicate(text, fb)
+                await comm.save(str(f))
             parts.append(f)
+
         if not parts:
             raise RuntimeError("No audio segments generated")
         lst = Path(td) / "concat.txt"
         lst.write_text("\n".join(f"file '{p.as_posix()}'" for p in parts), encoding="utf-8")
         subprocess.run(
-            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "libmp3lame", "-q:a", "4", str(out_mp3)],
+            ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-q:a", "4", str(out_mp3)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
+    return used_speakers
 
 def upload_public(sb, storage_path, data_bytes, content_type):
     sb.storage.from_(BUCKET).upload(
@@ -115,12 +204,13 @@ def process_audio(sb, api_key, row, three_speakers=False):
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
         mp3_path = Path(tf.name)
     try:
-        asyncio.run(synth_dialogue(turns, mp3_path))
+        used_voices = asyncio.run(synth_dialogue(turns, mp3_path, row_id=row["id"]))
+        print(f"  Voices for {row['id']}: {json.dumps(used_voices)}", flush=True)
         url = upload_public(sb, f"audio/{row['id']}.mp3", mp3_path.read_bytes(), "audio/mpeg")
     finally:
         mp3_path.unlink(missing_ok=True)
     c["audio_url"] = url
-    c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {t.get('text','')}" for t in turns)
+    c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}" for t in turns if clean_tts_text(t.get("text", "")))
     return c, turns
 
 def build_flow_prompts(api_key, row, turns):
