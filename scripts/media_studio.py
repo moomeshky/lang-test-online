@@ -559,7 +559,8 @@ async function loadRows(preserveScroll){
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="sec" onclick="autoRepairRow('${r.id}', this)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>
+          <button type="button" class="sec" onclick="autoRepairRow('${r.id}', this, false)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>
+          <button type="button" class="sec" onclick="autoRepairRow('${r.id}', this, true)" style="background:#d97706;border-color:#d97706;">بازسازی MCQ</button>
           <button type="button" class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>
           <button type="button" class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
           <label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>
@@ -579,7 +580,7 @@ async function loadRows(preserveScroll){
       </div>
       ${r.audit_notes ? `<div class="note">${esc(r.audit_notes)}</div>` : ''}
       ${(function(){const tx=[c.transcript,c.audio_script,c.dialogue,c.script,c.passage_text].find(x=>typeof x==="string"&&x.trim())||(Array.isArray(c.segments)?c.segments.map(sg=>sg&&((sg.transcript||sg.text)||"")).filter(Boolean).join("\n\n"):"")||"";return tx?"<div style=\"margin-top:10px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;font-size:12px;line-height:1.6;max-height:180px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left;\"><div style=\"font-weight:700;color:#93c5fd;margin-bottom:4px;\">Transcript / Script:</div>"+esc(tx)+"</div>":"";})()}
-      ${c.audio_url ? `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><audio controls preload="none" src="${esc(c.audio_url)}" style="height:36px;max-width:100%;" onerror="this.nextElementSibling.style.display='inline'"></audio><span style="display:none;color:#fca5a5;font-size:12px;">لینک فعلی فایل صوتی خراب است (404)</span><a href="${esc(c.audio_url)}" target="_blank" style="font-size:11px;color:#60a5fa;">باز کردن فایل صوتی</a></div>` : ""}
+      ${(function(){const segs=Array.isArray(c.audio_segments)?c.audio_segments.filter(sg=>sg&&sg.audio_url):[]; if(segs.length){return '<div style="margin-top:8px;display:grid;gap:6px;">'+segs.map((sg,si)=>{const u=sg.audio_url+(sg.audio_url.includes('?')?'&':'?')+'v='+bust; return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span style="font-size:11px;font-weight:700;color:#93c5fd;min-width:68px;">بخش '+(si+1)+':</span><audio controls preload="none" src="'+esc(u)+'" style="height:34px;max-width:100%;" onerror="this.nextElementSibling.style.display=\'inline\'"></audio><span style="display:none;color:#fca5a5;font-size:12px;">لینک فایل صوتی خراب است (404)</span><a href="'+esc(u)+'" target="_blank" style="font-size:11px;color:#60a5fa;">باز کردن</a></div>';}).join('')+'</div>';} if(c.audio_url){const u=c.audio_url+(c.audio_url.includes('?')?'&':'?')+'v='+bust; return '<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><audio controls preload="none" src="'+esc(u)+'" style="height:36px;max-width:100%;" onerror="this.nextElementSibling.style.display=\'inline\'"></audio><span style="display:none;color:#fca5a5;font-size:12px;">لینک فعلی فایل صوتی خراب است (404)</span><a href="'+esc(u)+'" target="_blank" style="font-size:11px;color:#60a5fa;">باز کردن فایل صوتی</a></div>';} return '';})()}
       ${imgSrc ? `<div style="margin-top:8px;"><a href="${esc(imgSrc)}" target="_blank" rel="noopener" title="باز کردن عکس در اندازه اصلی" style="display:inline-block;"><img src="${esc(imgSrc)}" style="max-height:240px;max-width:100%;border-radius:8px;border:1px solid #334155;cursor:zoom-in;" onerror="this.parentElement.outerHTML='<span style=&quot;color:#fca5a5;font-size:12px;&quot;>لینک فعلی تصویر خراب است (404)</span>'"></a><div style="margin-top:4px;"><a href="${esc(imgSrc)}" target="_blank" rel="noopener" style="font-size:11px;color:#60a5fa;">باز کردن عکس با اندازه کامل ↗</a></div></div>` : ''}
       ${prompts.length ? `<div class="prompts"><b>Google Flow Prompts:</b>\n${prompts.map((p,i)=>`[${i+1}] ${esc(p)}`).join('\n\n')}</div><div style="margin-top:6px;"><button type="button" class="sec" onclick="copyText(${JSON.stringify(prompts.join('\n\n'))})">کپی پرامپت‌های Flow</button></div>` : ''}
     </div>`;
@@ -599,15 +600,16 @@ async function buildL5Video(id, btn){
     await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'ساخت ویدیوی L5'; }
 }
-async function autoRepairRow(id, btn){
-  btn.disabled = true; btn.textContent = 'در حال تکمیل...';
-  showLog('Auto-repairing missing fields / MCQs for ' + id + '...');
+async function autoRepairRow(id, btn, forceMcq){
+  const origLabel = btn.textContent;
+  btn.disabled = true; btn.textContent = forceMcq ? 'در حال بازسازی...' : 'در حال تکمیل...';
+  showLog((forceMcq ? 'Force-rebuilding MCQs for ' : 'Auto-repairing missing fields / MCQs for ') + id + '...');
   try {
-    const res = await fetch('/api/auto-repair', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const res = await fetch('/api/auto-repair', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id, forceMcq: !!forceMcq}) });
     const d = await res.json();
     showLog(d.ok ? ('Repaired ' + id + ': ' + (d.repaired||[]).join(', ') + (d.remaining && d.remaining.length ? '\\nRemaining: ' + d.remaining.join(' | ') : '\\nAll text/MCQ checks passed!')) : (d.error || 'Repair error'));
     await loadRows(true);
-  } finally { btn.disabled = false; btn.textContent = 'تکمیل خودکار (MCQ/متن)'; }
+  } finally { btn.disabled = false; btn.textContent = origLabel; }
 }
 async function autoGenImg(id, btn){
   btn.disabled = true; btn.textContent = 'در حال ساخت...';
@@ -737,7 +739,39 @@ def _call_repair_llm(prompt: str):
             pass
     return None
 
-def auto_repair_row(qid: str):
+def _gen_l1_segment_mcqs(seg_idx: int, seg_script: str, q_start: int, q_count: int):
+    prompt = (
+        f"You are writing CELPIP Listening Part 1 Section {seg_idx + 1} questions.\n"
+        f"Generate EXACTLY {q_count} multiple-choice questions (Q{q_start}-Q{q_start + q_count - 1}) grounded STRICTLY and EXCLUSIVELY in the Section {seg_idx + 1} script below.\n"
+        f"Do NOT reference anything outside this excerpt.\n\n"
+        f"SECTION {seg_idx + 1} SCRIPT ONLY:\n{seg_script}\n\n"
+        f'Return ONLY valid JSON: {{"mcq_items":[{{"prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}}]}} (correct_answer MUST be 1-based "1"|"2"|"3"|"4", NEVER "0").'
+    )
+    out = _call_repair_llm(prompt)
+    if not isinstance(out, dict) or not isinstance(out.get("mcq_items"), list) or len(out["mcq_items"]) != q_count:
+        return None
+    lmap = {"A": "1", "B": "2", "C": "3", "D": "4", "0": "1"}
+    res = []
+    for i, it in enumerate(out["mcq_items"]):
+        qnum = q_start + i
+        opts = [str(x).strip() for x in (it.get("options") or []) if str(x).strip()]
+        ans = str(it.get("correct_answer") or "1").strip()
+        ans = lmap.get(ans.upper(), ans)
+        if ans not in ("1", "2", "3", "4"):
+            ans = "1"
+        pr = str(it.get("prompt") or "").strip()
+        res.append({
+            "id": f"l1-q{qnum}",
+            "prompt": pr,
+            "question_transcript": pr,
+            "options": opts,
+            "segment_index": seg_idx,
+            "correct_answer": ans,
+            "explanation_fa": str(it.get("explanation_fa") or "").strip(),
+        })
+    return res
+
+def auto_repair_row(qid: str, force_mcq: bool = False):
     row = get_row(qid)
     tc = str(row.get("task_code") or "").lower().strip()
     title = str(row.get("title") or "").strip()
@@ -761,7 +795,8 @@ def auto_repair_row(qid: str):
     needs_title = (not title) or len(title) < 6 or bool(re.search(r"\(Section\)|:\s*\(|crawler_|TBD|TODO|placeholder|:\s*$", title, re.I))
     items = c.get("mcq_items") if isinstance(c.get("mcq_items"), list) else []
     needs_mcq = expected_mcq > 0 and (
-        len(items) != expected_mcq
+        force_mcq
+        or len(items) != expected_mcq
         or any(
             (not isinstance(it, dict))
             or len(it.get("options") or []) < (5 if tc == "celpip_r3" else 4)
@@ -779,7 +814,20 @@ def auto_repair_row(qid: str):
     if needs_title:
         instructions.append("Generate a clean concise 3-6 word CELPIP title grounded in the source text.")
         schema_hints.append('"title": "Clean concise title"')
-    if needs_mcq:
+    handled_l1_seg = False
+    if tc == "celpip_l1" and needs_mcq:
+        segs = c.get("audio_segments") if isinstance(c.get("audio_segments"), list) else []
+        seg_scripts = [str(s.get("script") or s.get("transcript") or "").strip() for s in segs if isinstance(s, dict)]
+        if len(seg_scripts) == 3 and all(len(x) >= 40 for x in seg_scripts):
+            g0 = _gen_l1_segment_mcqs(0, seg_scripts[0], 1, 2)
+            g1 = _gen_l1_segment_mcqs(1, seg_scripts[1], 3, 3)
+            g2 = _gen_l1_segment_mcqs(2, seg_scripts[2], 6, 3)
+            if g0 and g1 and g2:
+                c["mcq_items"] = g0 + g1 + g2
+                repaired.append("mcq_items (8, segment-isolated 2+3+3)")
+                handled_l1_seg = True
+
+    if needs_mcq and not handled_l1_seg:
         opt_rule = 'options=["A","B","C","D","E"], correct_answer="1".."5"' if tc == "celpip_r3" else 'options=[4 distinct strings], correct_answer="1"|"2"|"3"|"4"'
         instructions.append(f"Generate EXACTLY {expected_mcq} mcq_items strictly grounded in the transcript/passage ({opt_rule}, plus concise Persian explanation_fa, zero placeholders).")
         schema_hints.append(f'"mcq_items": [{{"id":"{tc.replace("celpip_", "")}-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"..."}}]')
@@ -905,8 +953,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         qs = urllib.parse.parse_qs(u.query)
         try:
             if u.path == "/api/auto-repair":
-                qid = json.loads(body.decode("utf-8"))["id"]
-                return self._json(auto_repair_row(qid))
+                d = json.loads(body.decode("utf-8"))
+                return self._json(auto_repair_row(d["id"], force_mcq=bool(d.get("forceMcq"))))
             if u.path == "/api/build-l5-video":
                 qid = json.loads(body.decode("utf-8"))["id"]
                 proc = subprocess.run([sys.executable, "scripts/build_l5_video.py", qid, "--new-bg"], capture_output=True, text=True, timeout=300)
@@ -982,7 +1030,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 img_bytes, ct, ext = generate_free_image_bytes(prompt)
                 path = f"images/{qid}.{ext}"
                 SB.storage.from_(BUCKET).upload(path, img_bytes, {"content-type": ct, "upsert": "true"})
-                url = SB.storage.from_(BUCKET).get_public_url(path)
+                raw_url = SB.storage.from_(BUCKET).get_public_url(path)
+                url = f"{raw_url}{'&' if '?' in raw_url else '?'}v={int(time.time())}"
                 c["image_prompt"] = prompt; c["image_url"] = url
                 SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
                 synced = sync_pair_image(qid, url, prompt)

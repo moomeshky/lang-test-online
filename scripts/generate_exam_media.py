@@ -1,4 +1,4 @@
-import argparse, asyncio, base64, hashlib, json, os, random, re, subprocess, tempfile, urllib.request
+import argparse, asyncio, base64, hashlib, json, os, random, re, subprocess, tempfile, time, urllib.request
 from pathlib import Path
 from supabase import create_client
 
@@ -56,8 +56,18 @@ def assign_speaker_voices(row_id: str) -> dict:
 def clean_tts_text(raw: str) -> str:
     """Strip speaker labels, stage directions, and markdown so nothing robotic is read aloud."""
     s = str(raw or "").strip()
-    # Strip leading speaker tags like "Speaker A:", "Man:", "Woman:", "Manager:", "A:"
-    s = re.sub(r"^\s*(?:Speaker\s+[A-C]|[A-C]|Man|Woman|Host|Guest|Manager|Interviewer|Reporter|Narrator|Customer|Clerk|Doctor|Student|Teacher|Friend)\s*(?:\([^)]*\))?\s*:\s*", "", s, flags=re.I)
+    # Strip leading speaker/role tags (including nested "Speaker A: Customer Representative:")
+    for _ in range(2):
+        prev = s
+        s = re.sub(
+            r"^\s*(?:Speaker\s+[A-C1-3]|[A-C]|Man|Woman|Host|Guest|Manager|Interviewer|Reporter|Narrator|Customer(?:\s+Representative)?|Homeowner|Clerk|Doctor|Student|Teacher|Friend|Agent|Caller|Tenant|Landlord)\s*(?:\([^)]*\))?\s*:\s*",
+            "",
+            s,
+            flags=re.I,
+        )
+        s = re.sub(r"^\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s*(?:\([^)]*\))?\s*:\s*", "", s)
+        if s == prev:
+            break
     # Strip markdown bold (**text** -> text) BEFORE single-asterisk stage directions (*chuckles*)
     s = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", s)
     # Strip bracketed/parenthesized/asterisk stage directions e.g. [laughs], [pause], (sighs), *chuckles*
@@ -166,7 +176,9 @@ def upload_public(sb, storage_path, data_bytes, content_type):
     sb.storage.from_(BUCKET).upload(
         storage_path, data_bytes, {"content-type": content_type, "upsert": "true"}
     )
-    return sb.storage.from_(BUCKET).get_public_url(storage_path)
+    url = sb.storage.from_(BUCKET).get_public_url(storage_path)
+    sep = "&" if "?" in url else "?"
+    return f"{url}{sep}v={int(time.time())}"
 
 def detect_speaker_gender_cast(row_id: str, task_code: str, content: dict) -> str:
     """Detect exact speaker gender cast from stored speaker_voices or deterministic assign_speaker_voices(row_id)."""
@@ -259,7 +271,7 @@ def _is_valid_https_audio_url(u) -> bool:
     s = str(u or "").strip()
     return s.startswith("https://") and "/packTcy/" not in s and " " not in s
 
-def populate_l123_question_audios(sb, row_id: str, tc: str, c: dict) -> int:
+def populate_l123_question_audios(sb, row_id: str, tc: str, c: dict, force_own: bool = False) -> int:
     """Synthesize & upload per-question narrator MP3s for celpip_l1/l2/l3 mcq_items."""
     if tc not in ("celpip_l1", "celpip_l2", "celpip_l3"):
         return 0
@@ -272,8 +284,9 @@ def populate_l123_question_audios(sb, row_id: str, tc: str, c: dict) -> int:
     for idx, item in enumerate(items):
         if not isinstance(item, dict):
             continue
-        existing_url = item.get("question_audio_url")
-        if _is_valid_https_audio_url(existing_url):
+        existing_url = str(item.get("question_audio_url") or "").strip()
+        is_official_r2 = ".r2.dev/" in existing_url
+        if _is_valid_https_audio_url(existing_url) and (is_official_r2 or not force_own):
             has_any_valid = True
             continue
         q_text = clean_tts_text(item.get("question_transcript") or item.get("prompt") or "")
@@ -304,16 +317,56 @@ def _split_turns_into_3(turns):
     c2 = max(c1 + 1, (2 * n) // 3)
     return [turns[:c1], turns[c1:c2], turns[c2:]]
 
-def _parse_transcript_to_turns(text: str):
+_INLINE_ROLE_RE = re.compile(
+    r"(?:^|(?<=\n)|(?<=[.?!\"'”’]\s))"
+    r"(?:Speaker\s+[A-C1-3]\s*:\s*)?"
+    r"((?:Speaker\s+[A-C1-3](?:\s*\([^)]*\))?|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}(?:\s*\([^)]*\))?))\s*:\s*"
+)
+
+def _map_role_to_speaker(raw_label: str, role_map: dict) -> str:
+    norm = re.sub(r"\s*\([^)]*\)", "", str(raw_label or "")).strip().lower()
+    if norm in ("speaker a", "a", "speaker 1", "man"):
+        return "A"
+    if norm in ("speaker b", "b", "speaker 2", "woman"):
+        return "B"
+    if norm in ("speaker c", "c", "speaker 3"):
+        return "C"
+    if norm not in role_map:
+        slots = ("A", "B", "C")
+        role_map[norm] = slots[len(role_map) % len(slots)]
+    return role_map[norm]
+
+def _parse_transcript_to_turns(text: str, role_map: dict | None = None):
+    if role_map is None:
+        role_map = {}
+    raw = str(text or "").strip()
+    if not raw:
+        return []
+    # Strip [Section N] headers before splitting turns
+    raw = re.sub(r"\[Section\s*\d+\]\s*", "\n", raw, flags=re.I)
+    # Normalize inline role labels onto their own lines so single-line scripts split cleanly
+    matches = list(_INLINE_ROLE_RE.finditer(raw))
+    if len(matches) >= 2:
+        turns = []
+        for idx, m in enumerate(matches):
+            start = m.end()
+            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(raw)
+            utterance = raw[start:end].strip()
+            if not utterance:
+                continue
+            spk = _map_role_to_speaker(m.group(1), role_map)
+            turns.append({"speaker": spk, "text": utterance})
+        if turns:
+            return turns
+
     turns = []
-    for line in str(text or "").splitlines():
+    for line in raw.splitlines():
         line = line.strip()
         if not line:
             continue
-        m = re.match(r"^(?:Speaker\s+)?([A-C]|Man|Woman)\s*:\s*(.+)$", line, flags=re.I)
+        m = re.match(r"^(?:Speaker\s+[A-C1-3]\s*:\s*)?((?:Speaker\s+)?(?:[A-C1-3]|Man|Woman)|[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*(?:\([^)]*\))?\s*:\s*(.+)$", line)
         if m:
-            raw_s = m.group(1).upper()
-            spk = "A" if raw_s in ("A", "MAN") else "B" if raw_s in ("B", "WOMAN") else "C"
+            spk = _map_role_to_speaker(m.group(1), role_map)
             turns.append({"speaker": spk, "text": m.group(2).strip()})
         elif turns:
             turns[-1]["text"] += " " + line
@@ -321,7 +374,7 @@ def _parse_transcript_to_turns(text: str):
             turns.append({"speaker": "A", "text": line})
     return turns
 
-def process_audio(sb, api_key, row, three_speakers=False):
+def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
     c = dict(row.get("content") or {})
     tc = str(row.get("task_code") or "").lower()
     spk_rule, length_rule = AUDIO_SPECS.get(tc, ("3 speakers (A, B, C)" if three_speakers else "2 speakers (A, B)", "150-220 words"))
@@ -330,15 +383,19 @@ def process_audio(sb, api_key, row, three_speakers=False):
     if tc == "celpip_l1":
         seg_turns_list = None
         existing_segs = c.get("audio_segments")
+        shared_role_map = {}
         if isinstance(existing_segs, list) and len(existing_segs) == 3:
-            parsed_segs = [_parse_transcript_to_turns(s.get("transcript", "")) for s in existing_segs if isinstance(s, dict)]
+            parsed_segs = [
+                _parse_transcript_to_turns(s.get("script") or s.get("transcript") or "", shared_role_map)
+                for s in existing_segs if isinstance(s, dict)
+            ]
             if len(parsed_segs) == 3 and all(len(p) >= 1 for p in parsed_segs):
                 seg_turns_list = parsed_segs
 
         if seg_turns_list is None:
             existing_tr = str(c.get("transcript") or c.get("audio_script") or "").strip()
             if len(existing_tr) >= 180:
-                parsed_all = _parse_transcript_to_turns(existing_tr)
+                parsed_all = _parse_transcript_to_turns(existing_tr, shared_role_map)
                 if len(parsed_all) >= 6:
                     seg_turns_list = _split_turns_into_3(parsed_all)
 
@@ -376,12 +433,17 @@ def process_audio(sb, api_key, row, three_speakers=False):
                 f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}"
                 for t in seg_turns if clean_tts_text(t.get("text", ""))
             )
-            audio_segments.append({
+            prev_seg = existing_segs[s_idx] if isinstance(existing_segs, list) and s_idx < len(existing_segs) and isinstance(existing_segs[s_idx], dict) else {}
+            seg_obj = {
                 "index": s_idx,
                 "label": f"Conversation Section {s_idx + 1}",
                 "audio_url": seg_url,
+                "script": seg_tr,
                 "transcript": seg_tr,
-            })
+            }
+            if prev_seg.get("image_url"):
+                seg_obj["image_url"] = prev_seg["image_url"]
+            audio_segments.append(seg_obj)
             all_turns.extend(seg_turns)
             full_transcript_parts.append(f"[Section {s_idx + 1}]\n{seg_tr}")
 
@@ -396,7 +458,7 @@ def process_audio(sb, api_key, row, three_speakers=False):
             for idx, item in enumerate(c["mcq_items"]):
                 if isinstance(item, dict) and item.get("segment_index") is None:
                     item["segment_index"] = default_map[idx] if idx < len(default_map) else 2
-        populate_l123_question_audios(sb, row["id"], tc, c)
+        populate_l123_question_audios(sb, row["id"], tc, c, force_own=force_q_audio)
         return c, all_turns
 
     turns = gemini_text(
@@ -417,7 +479,7 @@ def process_audio(sb, api_key, row, three_speakers=False):
     c["audio_url"] = url
     c["speaker_voices"] = used_voices
     c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}" for t in turns if clean_tts_text(t.get("text", "")))
-    populate_l123_question_audios(sb, row["id"], tc, c)
+    populate_l123_question_audios(sb, row["id"], tc, c, force_own=force_q_audio)
     return c, turns
 
 def build_flow_prompts(api_key, row, turns):
@@ -478,7 +540,7 @@ def main():
         if tc in IMAGE_TASKS:
             new_c = process_image(sb, api_key, row)
         elif tc in AUDIO_TASKS:
-            new_c, _ = process_audio(sb, api_key, row, three_speakers=False)
+            new_c, _ = process_audio(sb, api_key, row, three_speakers=False, force_q_audio=bool(args.id))
         elif tc in VIDEO_TASKS:
             new_c = process_image(sb, api_key, row)
             audio_c, turns = process_audio(sb, api_key, row, three_speakers=True)
