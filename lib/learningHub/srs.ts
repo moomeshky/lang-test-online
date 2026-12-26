@@ -38,6 +38,7 @@ export interface LearningCard {
   naturalEn: string; // ✅ Natural high-scoring English
   practiceFixEn: string; // Full corrected/upgraded sentence for reinforcement
   practiceFixFa?: string; // Optional pre-written Persian translation of practiceFixEn
+  optionFeedbackFa?: Record<string, string>; // Optional per-option Persian feedback keyed by option text
   clbCompare?: {
     clb7: string;
     clb10: string;

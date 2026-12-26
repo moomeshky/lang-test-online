@@ -52,8 +52,19 @@ function deterministicShuffleOptions(card: LearningCard): ShuffledOption[] {
   return out;
 }
 
-const TR_CACHE_KEY = "lang_learning_hub_tr_cache_v1";
+const TR_CACHE_KEY = "lang_learning_hub_tr_cache_v2";
+const OPT_FB_CACHE_KEY = "lang_learning_hub_opt_fb_cache_v1";
 const trMemoryCache = new Map<string, string>();
+const optFbMemoryCache = new Map<string, string>();
+
+function isBogusStubTranslation(fa: string): boolean {
+  return (
+    !fa ||
+    fa.includes("عبارت متنی در بافت جمله آزمون") ||
+    fa.includes("اتصال کلید OpenRouter") ||
+    fa.includes("خطا در دریافت ترجمه")
+  );
+}
 
 function readCachedTranslation(cardId: string): string | null {
   if (trMemoryCache.has(cardId)) return trMemoryCache.get(cardId)!;
@@ -62,9 +73,13 @@ function readCachedTranslation(cardId: string): string | null {
     const raw = window.localStorage.getItem(TR_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Record<string, string>;
-    if (parsed && typeof parsed[cardId] === "string" && parsed[cardId].trim()) {
-      trMemoryCache.set(cardId, parsed[cardId]);
-      return parsed[cardId];
+    if (
+      parsed &&
+      typeof parsed[cardId] === "string" &&
+      !isBogusStubTranslation(parsed[cardId].trim())
+    ) {
+      trMemoryCache.set(cardId, parsed[cardId].trim());
+      return parsed[cardId].trim();
     }
   } catch {}
   return null;
@@ -72,7 +87,7 @@ function readCachedTranslation(cardId: string): string | null {
 
 function writeCachedTranslation(cardId: string, fa: string): void {
   const clean = fa.trim();
-  if (!clean) return;
+  if (isBogusStubTranslation(clean)) return;
   trMemoryCache.set(cardId, clean);
   if (typeof window === "undefined") return;
   try {
@@ -80,6 +95,34 @@ function writeCachedTranslation(cardId: string, fa: string): void {
     const parsed = raw ? (JSON.parse(raw) as Record<string, string>) : {};
     parsed[cardId] = clean;
     window.localStorage.setItem(TR_CACHE_KEY, JSON.stringify(parsed));
+  } catch {}
+}
+
+function readCachedOptionFeedback(cacheKey: string): string | null {
+  if (optFbMemoryCache.has(cacheKey)) return optFbMemoryCache.get(cacheKey)!;
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(OPT_FB_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    if (parsed && typeof parsed[cacheKey] === "string" && parsed[cacheKey].trim()) {
+      optFbMemoryCache.set(cacheKey, parsed[cacheKey].trim());
+      return parsed[cacheKey].trim();
+    }
+  } catch {}
+  return null;
+}
+
+function writeCachedOptionFeedback(cacheKey: string, fa: string): void {
+  const clean = fa.trim();
+  if (!clean) return;
+  optFbMemoryCache.set(cacheKey, clean);
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(OPT_FB_CACHE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    parsed[cacheKey] = clean;
+    window.localStorage.setItem(OPT_FB_CACHE_KEY, JSON.stringify(parsed));
   } catch {}
 }
 
@@ -104,6 +147,8 @@ export default function ActiveCardRunner({
   const [srsTick, setSrsTick] = useState(0);
   const [practiceTrFa, setPracticeTrFa] = useState<string>("");
   const [practiceTrLoading, setPracticeTrLoading] = useState(false);
+  const [wrongOptionFa, setWrongOptionFa] = useState<string>("");
+  const [wrongOptionLoading, setWrongOptionLoading] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -177,6 +222,14 @@ export default function ActiveCardRunner({
   const hasAnswered = pickedIndex !== null;
   const isCorrectPick =
     hasAnswered && shuffledOptions[pickedIndex]?.isCorrect === true;
+  const selectedOptionText =
+    hasAnswered && pickedIndex !== null
+      ? shuffledOptions[pickedIndex]?.text || ""
+      : "";
+  const correctOptionText =
+    shuffledOptions.find((o) => o.isCorrect)?.text ||
+    (currentCard ? currentCard.options[currentCard.correctIndex] : "") ||
+    "";
 
   // Load or fetch cached Persian translation for practiceFixEn when feedback opens
   useEffect(() => {
@@ -214,7 +267,7 @@ export default function ActiveCardRunner({
       .then((data) => {
         if (cancelled) return;
         const fa = String(data?.translation_fa || "").trim();
-        if (fa) {
+        if (fa && !isBogusStubTranslation(fa)) {
           writeCachedTranslation(currentCard.id, fa);
           setPracticeTrFa(fa);
         }
@@ -228,6 +281,64 @@ export default function ActiveCardRunner({
       cancelled = true;
     };
   }, [hasAnswered, currentCard, exam]);
+
+  // Load or fetch option-specific Persian feedback when the user picks a wrong distractor
+  useEffect(() => {
+    if (!hasAnswered || isCorrectPick || !currentCard || !selectedOptionText) {
+      setWrongOptionFa("");
+      setWrongOptionLoading(false);
+      return;
+    }
+
+    const preAuthored = currentCard.optionFeedbackFa?.[selectedOptionText]?.trim();
+    if (preAuthored) {
+      setWrongOptionFa(preAuthored);
+      setWrongOptionLoading(false);
+      return;
+    }
+
+    const cacheKey = `${currentCard.id}::${selectedOptionText}`;
+    const cached = readCachedOptionFeedback(cacheKey);
+    if (cached) {
+      setWrongOptionFa(cached);
+      setWrongOptionLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setWrongOptionFa("");
+    setWrongOptionLoading(true);
+    fetch("/api/ai/study-lookup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "distractor_explain",
+        challengeEn: currentCard.challengeEn,
+        selectedOption: selectedOptionText,
+        correctOption: correctOptionText,
+        whyFa: currentCard.whyFa,
+        category: currentCard.category,
+        exam: exam === "pte_core" ? "PTE Core" : "CELPIP",
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        const fa = String(data?.explanation_fa || "").trim();
+        if (fa) {
+          writeCachedOptionFeedback(cacheKey, fa);
+          setWrongOptionFa(fa);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setWrongOptionLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hasAnswered, isCorrectPick, currentCard, selectedOptionText, correctOptionText, exam]);
 
   const handlePick = (idx: number) => {
     if (hasAnswered) return;
@@ -544,9 +655,9 @@ export default function ActiveCardRunner({
           {/* Step 2 & 3: Instant Feedback + Persian Trap + Practice/Fix + 3 SRS Buttons */}
           {hasAnswered && (
             <div className="space-y-4 pt-2 border-t border-card-border animate-in fade-in duration-200">
-              {/* Verdict + 2-line Persian "چرا؟" */}
+              {/* Verdict + Option-Specific Feedback */}
               <div
-                className={`rounded-xl p-3.5 border space-y-1.5 ${
+                className={`rounded-xl p-3.5 border space-y-2.5 ${
                   isCorrectPick
                     ? "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800"
                     : "bg-rose-50/70 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800"
@@ -559,10 +670,40 @@ export default function ActiveCardRunner({
                       : "text-rose-700 dark:text-rose-300"
                   }`}
                 >
-                  {isCorrectPick ? "✅ عالی! دقیقاً درست انتخاب کردی" : "❌ نزدیک بود — نکته کلیدی رو ببین:"}
+                  {isCorrectPick
+                    ? "✅ عالی! دقیقاً درست انتخاب کردی"
+                    : "❌ انتخاب شما نادرست بود — دلیل هر دو گزینه را ببین:"}
                 </div>
+
+                {!isCorrectPick && selectedOptionText && (wrongOptionLoading || wrongOptionFa) && (
+                  <div className="rounded-lg bg-card/80 border border-rose-200 dark:border-rose-900/70 p-2.5 space-y-1">
+                    <p className="text-xs sm:text-sm text-text-main leading-relaxed">
+                      <span className="font-extrabold text-rose-700 dark:text-rose-300">
+                        چرا «
+                        <bdi dir="ltr" className="font-en font-bold">
+                          {selectedOptionText}
+                        </bdi>
+                        » اشتباه است؟{" "}
+                      </span>
+                      {wrongOptionLoading ? (
+                        <span className="text-text-muted italic">
+                          در حال تحلیل دقیق گزینه انتخابی شما...
+                        </span>
+                      ) : (
+                        <span>{wrongOptionFa}</span>
+                      )}
+                    </p>
+                  </div>
+                )}
+
                 <p className="text-xs sm:text-sm text-text-main leading-relaxed">
-                  <span className="font-extrabold">چرا؟ </span>
+                  <span className="font-extrabold text-emerald-700 dark:text-emerald-300">
+                    چرا «
+                    <bdi dir="ltr" className="font-en font-bold">
+                      {isCorrectPick ? selectedOptionText : correctOptionText}
+                    </bdi>
+                    » درست است؟{" "}
+                  </span>
                   {currentCard.whyFa}
                 </p>
               </div>
@@ -598,8 +739,15 @@ export default function ActiveCardRunner({
                   data-study-unlocked="true"
                   className="rounded-xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-3.5 space-y-2.5"
                 >
-                  <div className="text-xs font-extrabold text-indigo-800 dark:text-indigo-200 select-none">
-                    📈 مقایسه نمره: CLB 7 در برابر CLB 10
+                  <div dir="rtl" className="text-xs font-extrabold text-indigo-800 dark:text-indigo-200 select-none">
+                    📈 مقایسه نمره:{" "}
+                    <bdi dir="ltr" className="font-en inline-block">
+                      CLB 7
+                    </bdi>{" "}
+                    در برابر{" "}
+                    <bdi dir="ltr" className="font-en inline-block">
+                      CLB 10
+                    </bdi>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div className="rounded-lg bg-card border border-card-border p-2.5 space-y-1">
@@ -624,11 +772,11 @@ export default function ActiveCardRunner({
 
               {/* Practice / Fix Reinforcement + RTL Persian Translation Box */}
               <div className="rounded-xl border border-card-border bg-surface p-3.5 space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div
                     data-selectable-study-text="true"
                     data-study-unlocked="true"
-                    className="space-y-0.5 min-w-0 flex-1"
+                    className="space-y-1.5 min-w-0 flex-1"
                   >
                     <div className="text-[11px] font-extrabold text-text-muted select-none">
                       🗣️ جمله کامل برای تکرار با صدای بلند:
@@ -640,7 +788,7 @@ export default function ActiveCardRunner({
                   <button
                     type="button"
                     onClick={() => speakEnglish(currentCard.practiceFixEn)}
-                    className="px-3 py-1.5 rounded-lg border border-card-border bg-card hover:bg-primary/10 text-xs font-bold text-text-main transition cursor-pointer shrink-0"
+                    className="mt-2 sm:mt-0 px-3 py-1.5 rounded-lg border border-card-border bg-card hover:bg-primary/10 text-xs font-bold text-text-main transition cursor-pointer shrink-0"
                     title="پخش تلفظ انگلیسی"
                   >
                     🔊 تلفظ
@@ -650,7 +798,7 @@ export default function ActiveCardRunner({
                 {/* Clean RTL Persian Translation Box */}
                 <div
                   dir="rtl"
-                  className="pt-2 border-t border-card-border/70 text-xs sm:text-sm text-text-main leading-relaxed"
+                  className="pt-2.5 border-t border-card-border/70 text-xs sm:text-sm text-text-main leading-relaxed"
                 >
                   <span className="font-extrabold text-primary ml-1.5">ترجمه فارسی:</span>
                   {practiceTrLoading ? (
@@ -659,7 +807,7 @@ export default function ActiveCardRunner({
                     <span>{practiceTrFa}</span>
                   ) : (
                     <span className="text-text-muted">
-                      {currentCard.whyFa}
+                      ترجمه در دسترس نبود — دوباره تلاش کنید.
                     </span>
                   )}
                 </div>
