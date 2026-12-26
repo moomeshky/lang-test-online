@@ -519,7 +519,7 @@ HTML = r"""<!DOCTYPE html>
 </div>
 <script>
 const logEl = document.getElementById('log');
-function showLog(txt){ logEl.style.display='block'; logEl.textContent=txt; }
+function showLog(txt){ logEl.style.display='block'; logEl.textContent=txt; try { logEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {} }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 async function loadRows(){
   const task = document.getElementById('task').value;
@@ -634,13 +634,16 @@ async function uploadImg(id, inp){
   await loadRows();
 }
 async function genAudio(id, btn){
-  btn.disabled = true; showLog(`Generating audio/prompts for ${id}...`);
+  btn.disabled = true; btn.textContent = 'در حال تولید صدا...';
+  showLog(`Generating audio/prompts for ${id}...`);
   try {
     const res = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
-    showLog(d.output || d.error || 'Done');
+    showLog(d.ok ? (d.output || 'Audio generated!') : (d.error || d.output || 'Audio generation error'));
     await loadRows();
-  } finally { btn.disabled = false; }
+  } catch (e) {
+    showLog('Audio generation request failed: ' + (e?.message || e));
+  } finally { btn.disabled = false; btn.textContent = 'تولید صدا'; }
 }
 async function uploadMp4(id, inp){
   const f = inp.files[0]; if(!f) return;
@@ -676,7 +679,7 @@ loadRows();
 def _call_repair_llm(prompt: str):
     gkey = ENV.get("GEMINI_API_KEY")
     if gkey:
-        for model in ("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"):
+        for model in ("gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash"):
             try:
                 u = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(gkey)}"
                 payload = json.dumps({
@@ -867,6 +870,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             b = HTML.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(b)))
             self.end_headers()
             self.wfile.write(b)
@@ -889,7 +893,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 qid = json.loads(body.decode("utf-8"))["id"]
                 return self._json(auto_repair_row(qid))
             if u.path == "/api/build-l5-video":
-                import subprocess, sys
                 qid = json.loads(body.decode("utf-8"))["id"]
                 proc = subprocess.run([sys.executable, "scripts/build_l5_video.py", qid, "--new-bg"], capture_output=True, text=True, timeout=300)
                 if proc.returncode != 0:
@@ -1024,8 +1027,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return self._json({"ok": False, "error": str(e)}, code=500)
         self.send_response(404); self.end_headers()
 
+class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
+    allow_reuse_address = True
+
 if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", PORT), Handler) as httpd:
-        print(f"Media Studio running at http://localhost:{PORT}")
+    with ReusableThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
+        print(f"Media Studio running at http://localhost:{PORT}", flush=True)
         httpd.serve_forever()
