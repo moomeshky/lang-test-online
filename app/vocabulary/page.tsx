@@ -11,6 +11,8 @@ import {
   type SavedStudyVocabItem,
 } from "@/lib/studyVocabStore";
 import { getVisibleExamConfigs, isExamTypeVisible } from "@/lib/examConfig";
+import { examKeyFromType } from "@/lib/questionsRepo";
+import { EXAM_ROOT_HUBS } from "@/components/TopNav";
 
 interface UnifiedVocabEntry {
   id: string;
@@ -158,12 +160,14 @@ export default function VocabularyFlashcardsPage() {
     setStudyItems(loadSavedStudyVocab());
   };
 
+  const examHubHref = EXAM_ROOT_HUBS[examKeyFromType(activeExam)] ?? "/practice/celpip";
+
   return (
     <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8" dir="rtl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs sm:text-sm text-text-muted">
           <Link
-            href="/dashboard"
+            href={examHubHref}
             className="font-bold hover:text-primary transition"
           >
             → بازگشت به داشبورد

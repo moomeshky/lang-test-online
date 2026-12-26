@@ -14,6 +14,7 @@ import {
   type ExamKey,
 } from "@/lib/questionsRepo";
 import { isExamKeyVisible } from "@/lib/examConfig";
+import { EXAM_ROOT_HUBS } from "@/components/TopNav";
 import { FlagIcon } from "@/components/FlagIcon";
 import MentorDailyPlan from "@/components/dashboard/MentorDailyPlan";
 import AnalyticsOverview from "@/components/dashboard/AnalyticsOverview";
@@ -40,7 +41,7 @@ function DashboardContent() {
   };
 
   return (
-    <div className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* 1. Header & Quick Exam Switcher */}
       <header className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -143,6 +144,15 @@ function DashboardContent() {
             {SKILL_KEYS.map((skill) => {
               const tasks = getTasks(examKey, skill);
               const meta = getSkillMeta(skill, examKey);
+              const examHubBase = EXAM_ROOT_HUBS[examKey] ?? `/practice/${examKey}`;
+              const modernSkillHref = `${examHubBase}?skill=${skill}&mode=${practiceMode}`;
+              const resolveModernTaskHref = (taskCode: string) => {
+                if (examKey === "celpip") {
+                  const m = taskCode.toLowerCase().match(/^celpip_[swrl](\d+)$/);
+                  if (m) return `/practice/celpip/${skill}/${m[1]}?mode=${practiceMode}`;
+                }
+                return `${examHubBase}?skill=${skill}&task=${taskCode}&mode=${practiceMode}`;
+              };
 
               return (
                 <section
@@ -171,7 +181,7 @@ function DashboardContent() {
                       </div>
 
                       <Link
-                        href={`/practice/${examKey}/${skill}?mode=${practiceMode}`}
+                        href={modernSkillHref}
                         className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 shrink-0 inline-flex items-center gap-1 transition"
                       >
                         <span>ورود به بخش</span>
@@ -184,7 +194,7 @@ function DashboardContent() {
                       {tasks.map((t) => (
                         <Link
                           key={t.code}
-                          href={`/practice/${examKey}/${skill}?task=${t.code}&mode=${practiceMode}`}
+                          href={resolveModernTaskHref(t.code)}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition text-start max-w-full"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
@@ -200,7 +210,7 @@ function DashboardContent() {
                   <div className="pt-4 mt-2 border-t border-slate-100 dark:border-slate-800/50 flex items-center justify-between text-xs text-slate-400">
                     <span>{tasks.length} نوع تسک استاندارد</span>
                     <Link
-                      href={`/practice/${examKey}/${skill}?mode=${practiceMode}`}
+                      href={modernSkillHref}
                       className="font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
                     >
                       مشاهده همه سوالات →

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -65,7 +65,7 @@ export default function LanguagePortalPage() {
   return (
     <main
       dir="rtl"
-      className="relative w-full overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 sm:px-6 py-12 bg-background text-foreground"
+      className="relative w-full overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center py-12 bg-background text-foreground"
     >
       {/* Subtle Ambient Gradient Backdrop */}
       <div
@@ -84,7 +84,7 @@ export default function LanguagePortalPage() {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-4xl mx-auto space-y-9">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
         {/* 1. Focused International Hero Header */}
         <header className="text-center space-y-3.5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/90 backdrop-blur-xs border border-card-border shadow-2xs text-xs font-bold text-text-muted">

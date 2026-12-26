@@ -72,7 +72,7 @@ export default function LearningHubPage() {
   }
 
   return (
-    <div dir="rtl" className="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-6 min-w-0">
+    <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 min-w-0">
       {/* Hero Banner */}
       <div className="rounded-2xl border border-card-border bg-card p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1.5 min-w-0">

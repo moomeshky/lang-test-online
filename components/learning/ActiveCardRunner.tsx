@@ -175,7 +175,7 @@ export default function ActiveCardRunner({
 
   if (exam === "pte_core" && examCards.length === 0) {
     return (
-      <div dir="rtl" className="max-w-3xl mx-auto px-3 sm:px-6 py-8 space-y-5">
+      <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-5">
         <div className="rounded-2xl border border-card-border bg-card p-6 text-center space-y-3">
           <div className="text-3xl">✨</div>
           <h1 className="text-lg font-extrabold text-text-main">
@@ -208,7 +208,7 @@ export default function ActiveCardRunner({
   const progressPct = queue.length > 0 ? Math.min(100, Math.round((cursor / queue.length) * 100)) : 100;
 
   return (
-    <div dir="rtl" className="max-w-3xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 min-w-0">
+    <div dir="rtl" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 min-w-0">
       {/* Header & Back link */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="space-y-1 min-w-0">

@@ -292,6 +292,11 @@ export default function TopNav() {
   }
 ​
   const isRoot = pathname === "/";
+  const hideTopModePill =
+    isRoot ||
+    pathname.startsWith("/vocabulary") ||
+    pathname.startsWith("/learn") ||
+    pathname.startsWith("/dashboard");
   const hasUniversalModeBar =
     (pathname.startsWith("/practice") || pathname.startsWith("/pte")) &&
     !pathname.includes("/mode-select");
@@ -353,9 +358,9 @@ export default function TopNav() {
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
       className={`sticky top-0 z-[60] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200 ${topHeaderBorderClass}`}
     >
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-[60px] flex items-center justify-between gap-1.5 sm:gap-3 min-w-0">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 min-h-[60px] flex items-center justify-between gap-2 lg:gap-3 min-w-0">
         {/* ۱. راست: لوگو + منوی کشویی آزمون */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
           <Link
             href="/"
             className="flex items-center gap-2 shrink-0 group focus:outline-none h-9 sm:h-10 whitespace-nowrap"
@@ -505,7 +510,7 @@ export default function TopNav() {
               data-testid="top-nav-skill-tabs"
               aria-label="Exam Skills"
               dir="ltr"
-              className="hidden md:flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface border border-card-border shadow-inner shrink-0"
+              className="hidden md:flex items-center gap-1 lg:gap-1.5 p-1 lg:p-1.5 rounded-2xl bg-surface border border-card-border shadow-inner shrink-0"
             >
               {SKILL_KEYS.map((sKey) => {
                 const meta = getSkillMeta(sKey, examKey);
@@ -525,7 +530,7 @@ export default function TopNav() {
                       setQuerySkill(sKey);
                       router.push(href);
                     }}
-                    className={`px-3.5 py-1.5 rounded-lg text-[13px] font-en font-black tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-2.5 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-[13px] font-en font-black tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
                         ? isPteTheme
                           ? "bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_3px_0_rgba(49,46,129,0.7),0_6px_12px_rgba(67,56,202,0.24)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
@@ -541,7 +546,7 @@ export default function TopNav() {
           )}
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {!isRoot && !hasUniversalModeBar && (
+          {!hideTopModePill && !hasUniversalModeBar && (
             <div
               className="hidden xl:inline-flex items-center h-10 bg-surface p-1 rounded-xl border border-card-border text-xs shrink-0 gap-1"
               role="radiogroup"
