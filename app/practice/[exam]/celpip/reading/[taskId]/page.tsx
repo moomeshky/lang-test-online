@@ -658,7 +658,11 @@ function CelpipReadingContent() {
                                     clozeItemsList.length > 0 &&
                                     clozeItemsList.every((it) => Boolean(revealedItems[it.id])));
                             return (
-                                <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white space-y-3">
+                                <div
+                                    data-selectable-study-text="true"
+                                    data-study-unlocked={isSubmitted ? "true" : undefined}
+                                    className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white space-y-3"
+                                >
                                     {!isSimulation && !isSubmitted && clozeItemsList.length > 0 && (
                                         <div className="flex items-center justify-end border-b border-[#e5ecf0] pb-2" dir="rtl">
                                             <button
@@ -718,7 +722,11 @@ function CelpipReadingContent() {
                         )}
 
                         {standaloneItems.length > 0 && (
-                        <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-3.5">
+                        <div
+                            data-selectable-study-text="true"
+                            data-study-unlocked={isSubmitted ? "true" : undefined}
+                            className="border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-3.5"
+                        >
                         {standaloneItems.map((item) => {
                             const userChoiceIdx = selectedAnswers[item.id];
                             const isItemRevealed = isSubmitted || (!isSimulation && Boolean(revealedItems[item.id]));
@@ -820,7 +828,11 @@ function CelpipReadingContent() {
                                             ? "The following is a comment by a visitor to the website page. Complete the comment by choosing the best option to fill in each blank."
                                             : "Here is a response to the message. Complete the response by filling in the blanks. Select the best choice for each blank from the drop-down menu."}
                                     </ParagonInstructionHeader>
-                                    <div className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white space-y-3">
+                                    <div
+                                    data-selectable-study-text="true"
+                                    data-study-unlocked={isSubmitted ? "true" : undefined}
+                                    className="border border-[#8f9ea8] rounded-[2px] p-4 bg-white space-y-3"
+                                >
                                         {!isSimulation && !isSubmitted && clozeItemsList.length > 0 && (
                                             <div className="flex items-center justify-end border-b border-[#e5ecf0] pb-2" dir="rtl">
                                                 <button

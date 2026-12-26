@@ -988,7 +988,11 @@ function CelpipListeningContent() {
                             </div>
                         )}
 
-                        <div className={isPart456 ? "border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-4" : "space-y-4"}>
+                        <div
+                            data-selectable-study-text="true"
+                            data-study-unlocked={isSubmitted ? "true" : undefined}
+                            className={isPart456 ? "border border-[#8f9ea8] rounded-[2px] p-4 bg-[#eef5f8] space-y-4" : "space-y-4"}
+                        >
                             {visibleMcqEntries.map(({ item, globalIdx }) => {
                                 const userChoiceIdx = selectedAnswers[item.id];
                                 const isItemRevealed = isSubmitted || Boolean(revealedItems[item.id]);

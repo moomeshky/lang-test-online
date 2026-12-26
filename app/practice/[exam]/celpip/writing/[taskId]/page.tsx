@@ -444,7 +444,12 @@ function CelpipWritingContent() {
 
                         {/* گزینه‌های نظرسنجی تسک ۲ (پویا بر اساس متن هر سوال) */}
                         {isSurvey && (
-                            <div className="space-y-2.5 pt-1" dir="ltr">
+                            <div
+                                data-selectable-study-text="true"
+                                data-study-unlocked={evaluationResult ? "true" : undefined}
+                                className="space-y-2.5 pt-1"
+                                dir="ltr"
+                            >
                                 <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
                                     Choose ONE option below to support in your survey response:
                                 </div>
