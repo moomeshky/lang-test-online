@@ -60,6 +60,8 @@ export default function AdminStudioPage() {
   const [editDraft, setEditDraft] = useState<{ title: string; content: Record<string, any> } | null>(null);
   const [saveBusyId, setSaveBusyId] = useState<string | null>(null);
   const [repairBusyId, setRepairBusyId] = useState<string | null>(null);
+  const [visionBusyId, setVisionBusyId] = useState<string | null>(null);
+  const [visionResults, setVisionResults] = useState<Record<string, { ok: boolean; skipped?: boolean; items: Array<{ label: string; matched: boolean; reason: string; skipped?: boolean }> }>>({});
 
   useEffect(() => {
     let alive = true;
@@ -293,6 +295,27 @@ export default function AdminStudioPage() {
     setExpandedId(r.id);
     setEditingId(r.id);
     setEditDraft({ title: r.title, content: structuredClone(r.content || {}) });
+  };
+
+  const handleVisionCheck = async (id: string) => {
+    setVisionBusyId(id);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-vision-check", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در بررسی Vision");
+      if (data.vision) {
+        setVisionResults((prev) => ({ ...prev, [id]: data.vision }));
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در بررسی Vision");
+    } finally {
+      setVisionBusyId(null);
+    }
   };
 
   const handleAutoRepair = async (id: string) => {
@@ -708,6 +731,17 @@ export default function AdminStudioPage() {
                       {repairBusyId === r.id ? "در حال تکمیل..." : "تکمیل خودکار موارد ناقص"}
                     </button>
                   )}
+                  {["celpip_s5", "celpip_r2", "celpip_s3", "celpip_s4", "celpip_s8"].includes(r.task_code) && (
+                    <button
+                      type="button"
+                      disabled={visionBusyId === r.id}
+                      onClick={() => handleVisionCheck(r.id)}
+                      className="px-2.5 py-1.5 rounded-full bg-violet-600 hover:bg-violet-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                      title="بررسی تطابق تصویر با تیتر و مشخصات توسط Gemini Vision"
+                    >
+                      {visionBusyId === r.id ? "در حال بررسی..." : "بررسی تصویر (Vision)"}
+                    </button>
+                  )}
                   <button
                     type="button"
                     disabled={genBusyId === r.id}
@@ -762,6 +796,25 @@ export default function AdminStudioPage() {
                   </button>
                 </div>
             </div>
+            {visionResults[r.id] && (
+              <div
+                dir="ltr"
+                className={`rounded-xl border px-3 py-2 text-left text-[11px] space-y-0.5 ${
+                  visionResults[r.id].ok
+                    ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200"
+                    : "border-rose-200 bg-rose-50/70 text-rose-900 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200"
+                }`}
+              >
+                <div className="font-extrabold">
+                  Gemini Vision Check: {visionResults[r.id].skipped ? "Skipped" : visionResults[r.id].ok ? "Matched ✓" : "Mismatch Detected ✗"}
+                </div>
+                {visionResults[r.id].items.map((vi, idx) => (
+                  <div key={idx}>
+                    • <b>{vi.label}:</b> {vi.matched ? "✓" : "✗"} {vi.reason}
+                  </div>
+                ))}
+              </div>
+            )}
             {r.status !== "published" && !qa.ok && (
               <div dir="ltr" className="rounded-xl border border-rose-200 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30 px-3 py-2 text-left text-[11px] text-rose-800 dark:text-rose-200 space-y-0.5">
                 <div className="font-extrabold">Publish Gate Blocked ({qa.errors.length}):</div>

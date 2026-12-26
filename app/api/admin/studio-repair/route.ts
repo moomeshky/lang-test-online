@@ -4,32 +4,14 @@ import {
   stripLeadingClozeIntro,
   validateCelpipRowForPublish,
 } from "@/lib/celpipPublishGate";
+import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
 
 const GEMINI_MODELS = [
-  "gemini-2.5-flash",
   "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
-  "gemini-2.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-2.5-flash",
 ];
-
-const EXPECTED_MCQ_COUNT: Record<string, number> = {
-  celpip_l1: 8,
-  celpip_l2: 5,
-  celpip_l3: 6,
-  celpip_l4: 5,
-  celpip_l5: 8,
-  celpip_l6: 6,
-  celpip_r1: 11,
-  celpip_r2: 8,
-  celpip_r3: 9,
-  celpip_r4: 10,
-};
-
-const CLOZE_RANGES: Record<string, [number, number]> = {
-  celpip_r1: [7, 11],
-  celpip_r2: [1, 5],
-  celpip_r4: [6, 10],
-};
 
 const BROKEN_TITLE_RE =
   /(?:\(Section\)|:\s*\(|crawler_|TBD|TODO|placeholder|^\s*$|:\s*$)/i;
@@ -191,6 +173,7 @@ export async function POST(req: NextRequest) {
   }
 
   const taskCode = String(row.task_code || "").toLowerCase().trim();
+  const taskSpec = getCelpipTaskSpec(taskCode);
   const content: Record<string, any> = structuredClone(row.content || {});
   let title = String(row.title || "").trim();
   const repairedFields: string[] = [];
@@ -204,7 +187,7 @@ export async function POST(req: NextRequest) {
   });
 
   // 2) Deterministic lossless fixes first
-  const clozeRange = CLOZE_RANGES[taskCode];
+  const clozeRange = taskSpec?.clozeRange;
   if (clozeRange && typeof content.inline_cloze_text === "string" && content.inline_cloze_text.trim()) {
     const fixed = normalizeClozeMarkers(content.inline_cloze_text, clozeRange[0], clozeRange[1]);
     if (fixed !== content.inline_cloze_text) {
@@ -256,8 +239,8 @@ export async function POST(req: NextRequest) {
       schemaHints.push(`"title": "Clean concise title"`);
     }
 
-    const expectedMcq = EXPECTED_MCQ_COUNT[taskCode];
-    const hasMcqErr = nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt/i.test(e));
+    const expectedMcq = taskSpec?.questionCount ?? 0;
+    const hasMcqErr = nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch/i.test(e));
     if (expectedMcq && hasMcqErr) {
       const optSpec =
         taskCode === "celpip_r3"

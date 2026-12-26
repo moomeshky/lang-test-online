@@ -190,10 +190,107 @@ AUDIO_SPECS = {
     "celpip_l6": ("2-3 speakers (A, B, C) discussing differing viewpoints (~3 minutes)", "380-450 words"),
 }
 
+def _split_turns_into_3(turns):
+    n = len(turns)
+    if n < 3:
+        return [turns, turns, turns]
+    c1 = max(1, n // 3)
+    c2 = max(c1 + 1, (2 * n) // 3)
+    return [turns[:c1], turns[c1:c2], turns[c2:]]
+
+def _parse_transcript_to_turns(text: str):
+    turns = []
+    for line in str(text or "").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        m = re.match(r"^(?:Speaker\s+)?([A-C]|Man|Woman)\s*:\s*(.+)$", line, flags=re.I)
+        if m:
+            raw_s = m.group(1).upper()
+            spk = "A" if raw_s in ("A", "MAN") else "B" if raw_s in ("B", "WOMAN") else "C"
+            turns.append({"speaker": spk, "text": m.group(2).strip()})
+        elif turns:
+            turns[-1]["text"] += " " + line
+        else:
+            turns.append({"speaker": "A", "text": line})
+    return turns
+
 def process_audio(sb, api_key, row, three_speakers=False):
     c = dict(row.get("content") or {})
     tc = str(row.get("task_code") or "").lower()
     spk_rule, length_rule = AUDIO_SPECS.get(tc, ("3 speakers (A, B, C)" if three_speakers else "2 speakers (A, B)", "150-220 words"))
+
+    # Official CELPIP L1: generate & upload 3 separate sequential MP3s with consistent Speaker A/B voices
+    if tc == "celpip_l1":
+        seg_turns_list = None
+        existing_segs = c.get("audio_segments")
+        if isinstance(existing_segs, list) and len(existing_segs) == 3:
+            parsed_segs = [_parse_transcript_to_turns(s.get("transcript", "")) for s in existing_segs if isinstance(s, dict)]
+            if len(parsed_segs) == 3 and all(len(p) >= 1 for p in parsed_segs):
+                seg_turns_list = parsed_segs
+
+        if seg_turns_list is None:
+            existing_tr = str(c.get("transcript") or c.get("audio_script") or "").strip()
+            if len(existing_tr) >= 180:
+                parsed_all = _parse_transcript_to_turns(existing_tr)
+                if len(parsed_all) >= 6:
+                    seg_turns_list = _split_turns_into_3(parsed_all)
+
+        if seg_turns_list is None:
+            gen_obj = gemini_text(
+                api_key,
+                f"Write a natural Canadian-English official CELPIP Listening Part 1 dialogue ({spk_rule}, total length {length_rule}) "
+                f"divided into EXACTLY 3 sequential conversation parts (Part 1: introducing the problem, Part 2: discussing options, Part 3: reaching a solution).\n"
+                f"Title: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}\n"
+                'Return ONLY JSON object: {"segments": [[{"speaker":"A","text":"..."}], [{"speaker":"A","text":"..."}], [{"speaker":"A","text":"..."}]]}',
+                expect_json=True,
+            )
+            raw_segs = gen_obj.get("segments") if isinstance(gen_obj, dict) else None
+            if isinstance(raw_segs, list) and len(raw_segs) == 3 and all(isinstance(s, list) and s for s in raw_segs):
+                seg_turns_list = raw_segs
+            else:
+                flat = raw_segs if isinstance(raw_segs, list) else []
+                seg_turns_list = _split_turns_into_3(flat)
+
+        audio_segments = []
+        all_turns = []
+        full_transcript_parts = []
+        for s_idx, seg_turns in enumerate(seg_turns_list):
+            with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+                mp3_path = Path(tf.name)
+            try:
+                # Same row_id guarantees identical Speaker A/B voice, rate, and pitch across all 3 segments
+                used_voices = asyncio.run(synth_dialogue(seg_turns, mp3_path, row_id=row["id"]))
+                if s_idx == 0:
+                    print(f"  L1 3-seg Voices for {row['id']}: {json.dumps(used_voices)}", flush=True)
+                seg_url = upload_public(sb, f"audio/{row['id']}_seg{s_idx + 1}.mp3", mp3_path.read_bytes(), "audio/mpeg")
+            finally:
+                mp3_path.unlink(missing_ok=True)
+            seg_tr = "\n".join(
+                f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}"
+                for t in seg_turns if clean_tts_text(t.get("text", ""))
+            )
+            audio_segments.append({
+                "index": s_idx,
+                "label": f"Conversation Section {s_idx + 1}",
+                "audio_url": seg_url,
+                "transcript": seg_tr,
+            })
+            all_turns.extend(seg_turns)
+            full_transcript_parts.append(f"[Section {s_idx + 1}]\n{seg_tr}")
+
+        c["audio_segments"] = audio_segments
+        c["audio_url"] = audio_segments[0]["audio_url"]
+        c["transcript"] = "\n\n".join(full_transcript_parts)
+        c["audio_script"] = c["transcript"]
+        # Ensure L1 default segment_index mapping (Q1-2 -> 0, Q3-5 -> 1, Q6-8 -> 2)
+        default_map = [0, 0, 1, 1, 1, 2, 2, 2]
+        if isinstance(c.get("mcq_items"), list):
+            for idx, item in enumerate(c["mcq_items"]):
+                if isinstance(item, dict) and item.get("segment_index") is None:
+                    item["segment_index"] = default_map[idx] if idx < len(default_map) else 2
+        return c, all_turns
+
     turns = gemini_text(
         api_key,
         f"Write a natural Canadian-English official CELPIP listening script ({spk_rule}, total length {length_rule}).\n"

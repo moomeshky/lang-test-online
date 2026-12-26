@@ -5,6 +5,11 @@
  * Safe to import in both client components and Next.js API routes.
  */
 
+import {
+  CELPIP_CANONICAL_TASK_LIST,
+  getCelpipTaskSpec,
+} from "@/lib/celpipCanonicalSpec";
+
 export interface CelpipPublishCheckResult {
   ok: boolean;
   errors: string[];
@@ -18,28 +23,13 @@ export interface DuplicateCheckResult {
   score?: number;
 }
 
-export const CELPIP_20_TASKS: Array<{ code: string; short: string; label: string; skill: string }> = [
-  { code: "celpip_l1", short: "L1", label: "Listening Part 1 (Problem Solving)", skill: "listening" },
-  { code: "celpip_l2", short: "L2", label: "Listening Part 2 (Daily Life)", skill: "listening" },
-  { code: "celpip_l3", short: "L3", label: "Listening Part 3 (Information)", skill: "listening" },
-  { code: "celpip_l4", short: "L4", label: "Listening Part 4 (News Item)", skill: "listening" },
-  { code: "celpip_l5", short: "L5", label: "Listening Part 5 (Discussion Video)", skill: "listening" },
-  { code: "celpip_l6", short: "L6", label: "Listening Part 6 (Viewpoints)", skill: "listening" },
-  { code: "celpip_r1", short: "R1", label: "Reading Part 1 (Correspondence)", skill: "reading" },
-  { code: "celpip_r2", short: "R2", label: "Reading Part 2 (Apply a Diagram)", skill: "reading" },
-  { code: "celpip_r3", short: "R3", label: "Reading Part 3 (Information)", skill: "reading" },
-  { code: "celpip_r4", short: "R4", label: "Reading Part 4 (Viewpoints)", skill: "reading" },
-  { code: "celpip_w1", short: "W1", label: "Writing Task 1 (Email)", skill: "writing" },
-  { code: "celpip_w2", short: "W2", label: "Writing Task 2 (Survey)", skill: "writing" },
-  { code: "celpip_s1", short: "S1", label: "Speaking Task 1 (Advice)", skill: "speaking" },
-  { code: "celpip_s2", short: "S2", label: "Speaking Task 2 (Experience)", skill: "speaking" },
-  { code: "celpip_s3", short: "S3", label: "Speaking Task 3 (Scene)", skill: "speaking" },
-  { code: "celpip_s4", short: "S4", label: "Speaking Task 4 (Predictions)", skill: "speaking" },
-  { code: "celpip_s5", short: "S5", label: "Speaking Task 5 (Comparing)", skill: "speaking" },
-  { code: "celpip_s6", short: "S6", label: "Speaking Task 6 (Difficult)", skill: "speaking" },
-  { code: "celpip_s7", short: "S7", label: "Speaking Task 7 (Opinions)", skill: "speaking" },
-  { code: "celpip_s8", short: "S8", label: "Speaking Task 8 (Unusual)", skill: "speaking" },
-];
+export const CELPIP_20_TASKS: Array<{ code: string; short: string; label: string; skill: string }> =
+  CELPIP_CANONICAL_TASK_LIST.map((s) => ({
+    code: s.code,
+    short: s.short,
+    label: s.label,
+    skill: s.skill,
+  }));
 
 const PLACEHOLDER_RE =
   /(?:Statement\s+\d+\s*\(Match to Paragraph|^\s*Question\s+\d+\s*$|^\s*Blank\s*#?\d+|TBD|TODO|placeholder|crawler_|Practice prompt for|^\s*Option\s+[A-E]\s*$)/i;
@@ -197,7 +187,8 @@ export function validateCelpipRowForPublish(row: {
   }
 
   // Non-CELPIP tasks only enforce basic title + prompt presence
-  if (exam !== "celpip" || !taskCode.startsWith("celpip_")) {
+  const spec = getCelpipTaskSpec(taskCode);
+  if (exam !== "celpip" || !spec) {
     return { ok: errors.length === 0, errors };
   }
 
@@ -300,27 +291,35 @@ export function validateCelpipRowForPublish(row: {
   }
 
   // --- LISTENING (L1–L6) ---
-  if (taskCode.startsWith("celpip_l")) {
-    const expected = EXPECTED_MCQ_COUNT[taskCode];
+  if (spec.skill === "listening") {
+    const expected = spec.questionCount;
     const items = Array.isArray(c.mcq_items) ? c.mcq_items : Array.isArray(c.items) ? c.items : [];
     if (items.length !== expected) {
       errors.push(`${taskCode.toUpperCase()} requires exactly ${expected} mcq_items (found ${items.length}).`);
     }
 
-    if (taskCode === "celpip_l5") {
+    if (spec.media === "video") {
       if (!isValidHttpsMediaUrl(c.video_url)) {
         errors.push("L5 requires a valid https video_url.");
       }
-    } else if (!isValidHttpsMediaUrl(c.audio_url)) {
-      errors.push(`${taskCode.toUpperCase()} requires a valid https audio_url.`);
+    } else {
+      const segs = Array.isArray(c.audio_segments) ? c.audio_segments : [];
+      const hasValidSegs =
+        segs.length > 0 && segs.every((seg: any) => isValidHttpsMediaUrl(seg?.audio_url));
+      if (!isValidHttpsMediaUrl(c.audio_url) && !hasValidSegs) {
+        errors.push(`${taskCode.toUpperCase()} requires a valid https audio_url (or valid audio_segments).`);
+      }
+      if (spec.media === "audio_3seg" && segs.length > 0 && segs.length !== 3) {
+        errors.push(`L1 audio_segments must have exactly 3 segments when present (found ${segs.length}).`);
+      }
     }
 
     items.forEach((it: any, idx: number) => {
       const qNum = idx + 1;
       const opts = Array.isArray(it?.options) ? it.options.map((x: any) => String(x || "").trim()).filter(Boolean) : [];
       const optImgs = Array.isArray(it?.option_images) ? it.option_images.filter(Boolean) : [];
-      if (opts.length < 4 && optImgs.length < 4) {
-        errors.push(`Q${qNum} requires 4 options.`);
+      if (opts.length < spec.optionCount && optImgs.length < spec.optionCount) {
+        errors.push(`Q${qNum} requires ${spec.optionCount} options.`);
       }
       if (opts.some((o: string) => /^\s*[1-4]\)\s+/.test(o))) {
         errors.push(`Q${qNum} options contain numbered backfill prefix ("1) ").`);
@@ -332,11 +331,18 @@ export function validateCelpipRowForPublish(row: {
       if (ans === null || ans === undefined || String(ans).trim() === "") {
         errors.push(`Q${qNum} is missing correct_answer.`);
       }
-      if (it?.question_audio_url && !isValidHttpsMediaUrl(it.question_audio_url)) {
+      const qAud = String(it?.question_audio_url || "").trim();
+      if (qAud && !isValidHttpsMediaUrl(qAud)) {
         errors.push(`Q${qNum} has invalid/dead question_audio_url.`);
       }
-      const pr = String(it?.prompt || it?.stem || "").trim();
-      if (["celpip_l4", "celpip_l5", "celpip_l6"].includes(taskCode) && (!pr || PLACEHOLDER_RE.test(pr))) {
+      const pr = String(it?.prompt || it?.stem || it?.question_transcript || "").trim();
+      if (spec.requiresQuestionAudioOrText) {
+        const hasValidQAud = isValidHttpsMediaUrl(qAud);
+        const hasValidQText = Boolean(pr) && !PLACEHOLDER_RE.test(pr);
+        if (!hasValidQAud && !hasValidQText) {
+          errors.push(`Q${qNum} requires either a valid question_audio_url or visible prompt/question_transcript text.`);
+        }
+      } else if (!pr || PLACEHOLDER_RE.test(pr)) {
         errors.push(`Q${qNum} has missing or placeholder prompt.`);
       }
     });

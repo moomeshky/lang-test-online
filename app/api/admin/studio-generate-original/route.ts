@@ -7,6 +7,10 @@ import {
   stripLeadingClozeIntro,
   validateCelpipRowForPublish,
 } from "@/lib/celpipPublishGate";
+import {
+  CELPIP_SUPPORTED_TASK_CODES,
+  getCelpipTaskSpec,
+} from "@/lib/celpipCanonicalSpec";
 
 const MODELS = [
   "gemini-3.5-flash-lite",
@@ -15,13 +19,7 @@ const MODELS = [
   "gemini-2.5-flash-lite",
 ];
 
-const SUPPORTED_TASKS = new Set([
-  "celpip_r1", "celpip_r2", "celpip_r3", "celpip_r4",
-  "celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l5", "celpip_l6",
-  "celpip_s1", "celpip_s2", "celpip_s3", "celpip_s4",
-  "celpip_s5", "celpip_s6", "celpip_s7", "celpip_s8",
-  "celpip_w1", "celpip_w2",
-]);
+const SUPPORTED_TASKS = CELPIP_SUPPORTED_TASK_CODES;
 
 const norm = (s: unknown) =>
   String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -42,25 +40,18 @@ function normalizeClozeText(text: string, minNum: number, maxNum: number, mode: 
 }
 
 function getClozeRange(taskCode: string): [number, number] | null {
-  if (taskCode === "celpip_r1") return [7, 11];
-  if (taskCode === "celpip_r2") return [1, 5];
-  if (taskCode === "celpip_r4") return [6, 10];
-  return null;
+  return getCelpipTaskSpec(taskCode)?.clozeRange ?? null;
 }
 
 function normalizeMcqItems(taskCode: string, items: any[]): { ok: boolean; items: any[] } {
-  const expected =
-    taskCode === "celpip_r1" ? 11 :
-    taskCode === "celpip_r4" ? 10 :
-    taskCode === "celpip_r3" ? 9 :
-    taskCode === "celpip_r2" || taskCode === "celpip_l1" || taskCode === "celpip_l5" ? 8 :
-    taskCode === "celpip_l3" || taskCode === "celpip_l6" ? 6 :
-    taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 0;
+  const spec = getCelpipTaskSpec(taskCode);
+  const expected = spec?.questionCount ?? 0;
 
   if (expected === 0) return { ok: true, items: [] };
   if (!Array.isArray(items) || items.length !== expected) return { ok: false, items: [] };
 
-  const optCount = taskCode === "celpip_r3" ? 5 : 4;
+  const optCount = spec?.optionCount ?? 4;
+  const segMap = spec?.defaultSegmentMap;
   const letterMap: Record<string, string> = { A: "1", B: "2", C: "3", D: "4", E: "5" };
   const cleaned: any[] = [];
 
@@ -93,6 +84,7 @@ function normalizeMcqItems(taskCode: string, items: any[]): { ok: boolean; items
       id: `${taskCode.replace("celpip_", "")}-q${qNum}`,
       prompt,
       options: taskCode === "celpip_r3" ? ["A", "B", "C", "D", "E"] : opts,
+      ...(segMap ? { segment_index: segMap[idx] ?? 0 } : {}),
       correct_answer: String(ansNum),
       explanation_fa: String(q.explanation_fa || "").trim(),
     });
