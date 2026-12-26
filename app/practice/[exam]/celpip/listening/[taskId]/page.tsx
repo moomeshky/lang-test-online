@@ -17,6 +17,18 @@ import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 import { CelpipInlineDropdown } from "@/components/celpip/CelpipInlineDropdown";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 
+function stripListeningTitlePrefix(title?: string): string {
+    const raw = String(title || "").trim();
+    if (!raw) return raw;
+    const cleaned = raw
+        .replace(
+            /^(?:Listening\s+to\s+)?(?:Problem\s+Solving|Daily\s+(?:Life\s+)?Conversation|Listening\s+for\s+Information|Information|News\s+Item|Listening\s+to\s+a\s+Discussion|Discussion|Listening\s+for\s+Viewpoints|Viewpoints)\s*:\s*/i,
+            ""
+        )
+        .trim();
+    return cleaned || raw;
+}
+
 const CELPIP_LISTENING_METAS: Record<
     string,
     { title: string; faTitle: string; duration: string; defaultSeconds: number; desc: string }
@@ -458,6 +470,15 @@ function CelpipListeningContent() {
         0
     );
 
+    const displayQuestions = useMemo(
+        () =>
+            questions.map((q) => ({
+                ...q,
+                title: stripListeningTitlePrefix(q.title),
+            })),
+        [questions]
+    );
+
     if (view === "catalog") {
         return (
             <TaskQuestionCatalog
@@ -470,7 +491,7 @@ function CelpipListeningContent() {
                 taskBadgeFa={`مهارت شنیداری • بخش ${taskNum} از ۶`}
                 taskDuration={taskMeta.duration}
                 taskDescription={taskMeta.desc}
-                questions={questions}
+                questions={displayQuestions}
                 isLoading={isLoading}
                 backHref={`/practice/celpip?skill=listening&mode=${modeParamValue}`}
                 onStartPractice={handleStartPractice}
@@ -492,7 +513,7 @@ function CelpipListeningContent() {
                     exam="celpip"
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
-                    title={currentQ?.title}
+                    title={stripListeningTitlePrefix(currentQ?.title)}
                 />
             )}
 
@@ -684,7 +705,7 @@ function CelpipListeningContent() {
                                         </div>
                                     ) : (
                                         <p className="text-[14px] font-semibold text-[#333333] font-en max-w-[380px] text-center">
-                                            {item.stem}
+                                            {item.questionTranscript || item.stem}
                                         </p>
                                     )}
                                 </div>
@@ -699,6 +720,12 @@ function CelpipListeningContent() {
                                 <ParagonInstructionHeader>
                                     Choose the best answer to each question.
                                 </ParagonInstructionHeader>
+
+                                {!item.questionAudioUrl && (item.questionTranscript || item.stem) && (
+                                    <p className="text-[14px] font-semibold text-[#222222] font-en leading-snug">
+                                        {item.questionTranscript || item.stem}
+                                    </p>
+                                )}
 
                                 {item.optionImages && item.optionImages.length > 0 ? (
                                     <div className="divide-y divide-[#d8e4ec]">
@@ -965,7 +992,7 @@ function CelpipListeningContent() {
                                 const isItemRevealed = isSubmitted || Boolean(revealedItems[item.id]);
                                 const optionLetters = ["A", "B", "C", "D", "E"];
                                 const hasQuestionAudio = Boolean(item.questionAudioUrl);
-                                const showAudioOnlyHeader = isAudioOnlyQuestions || hasQuestionAudio;
+                                const showAudioOnlyHeader = hasQuestionAudio;
                                 const isQTextShown = isItemRevealed || Boolean(revealedQuestionText[item.id]);
                                 const hasInlineBlank = isPart456 && item.stem.includes("_____");
 

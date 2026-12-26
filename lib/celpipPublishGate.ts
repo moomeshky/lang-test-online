@@ -85,6 +85,65 @@ const CLOZE_RANGES: Record<string, [number, number]> = {
 const normBullet = (s: unknown) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const normDigits = (s: unknown) => String(s || "").replace(/[^0-9]/g, "");
 
+const SEMANTIC_STOP_WORDS = new Set([
+  "about", "after", "again", "against", "almost", "along", "already", "always", "among", "another",
+  "answer", "around", "because", "before", "being", "below", "between", "blank", "cannot", "choose",
+  "could", "during", "either", "every", "first", "following", "found", "given", "going", "great",
+  "having", "however", "important", "include", "information", "instead", "later", "least", "likely",
+  "little", "listen", "making", "maybe", "might", "never", "nothing", "often", "option", "other",
+  "others", "people", "person", "place", "please", "point", "possible", "probably", "question",
+  "really", "reason", "reasons", "right", "second", "section", "seems", "should", "since", "small",
+  "something", "sometimes", "speaker", "statement", "still", "suggest", "their", "there", "these",
+  "thing", "things", "think", "those", "though", "three", "through", "today", "together", "under",
+  "until", "using", "wants", "where", "which", "while", "woman", "would", "wrong", "years",
+]);
+
+function extractContentWords5(text: string): Set<string> {
+  return new Set(
+    normPlain(text)
+      .split(" ")
+      .filter((w) => w.length >= 5 && !SEMANTIC_STOP_WORDS.has(w) && !/^\d+$/.test(w))
+  );
+}
+
+function checkMcqSemanticOverlap(sourceText: string, items: any[], label: string): string | null {
+  const cleanSource = String(sourceText || "").trim();
+  if (cleanSource.length < 150 || !Array.isArray(items) || items.length < 3) return null;
+  const srcWords = extractContentWords5(cleanSource);
+  if (srcWords.size < 10) return null;
+
+  const mcqText = items
+    .map((it: any) => {
+      const pr = String(it?.prompt || it?.stem || "");
+      const opts = Array.isArray(it?.options) ? it.options.join(" ") : "";
+      return `${pr} ${opts}`;
+    })
+    .join(" ");
+  const mcqWords = extractContentWords5(mcqText);
+  if (mcqWords.size < 8) return null;
+
+  let matched = 0;
+  for (const w of mcqWords) {
+    if (srcWords.has(w)) {
+      matched++;
+    } else {
+      // Allow simple stem match (first 5 chars, e.g. volunteer/volunteers/volunteering)
+      const prefix = w.slice(0, 5);
+      for (const sw of srcWords) {
+        if (sw.startsWith(prefix)) {
+          matched++;
+          break;
+        }
+      }
+    }
+  }
+  const ratio = matched / mcqWords.size;
+  if (matched < 2 || ratio < 0.08) {
+    return `${label} vs. mcq_items semantic mismatch (${matched}/${mcqWords.size} content words matched, ${Math.round(ratio * 100)}% — MCQs appear unrelated to the ${label.toLowerCase()}).`;
+  }
+  return null;
+}
+
 export function isValidHttpsMediaUrl(u: unknown): boolean {
   const s = String(u || "").trim();
   if (!s || /\s/.test(s) || !s.startsWith("https://")) return false;
@@ -234,6 +293,10 @@ export function validateCelpipRowForPublish(row: {
         errors.push(`Q${qNum} has missing or placeholder prompt.`);
       }
     });
+
+    const readingSource = [passageText, String(c.inline_cloze_text || "")].filter(Boolean).join("\n");
+    const rSemErr = checkMcqSemanticOverlap(readingSource, items, "Passage");
+    if (rSemErr) errors.push(rSemErr);
   }
 
   // --- LISTENING (L1–L6) ---
@@ -277,6 +340,10 @@ export function validateCelpipRowForPublish(row: {
         errors.push(`Q${qNum} has missing or placeholder prompt.`);
       }
     });
+
+    const listeningSource = String(c.transcript || c.audio_script || "").trim();
+    const lSemErr = checkMcqSemanticOverlap(listeningSource, items, "Transcript");
+    if (lSemErr) errors.push(lSemErr);
   }
 
   // --- WRITING (W1–W2) ---
