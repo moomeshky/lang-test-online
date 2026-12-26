@@ -94,6 +94,7 @@ export default function TopNav() {
   const [guestPendingCount, setGuestPendingCount] = useState(0);
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
   const [skillDropdownOpen, setSkillDropdownOpen] = useState(false);
+  const [learningDropdownOpen, setLearningDropdownOpen] = useState(false);
   const [querySkill, setQuerySkill] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdminUser, setIsAdminUser] = useState(false);
@@ -109,6 +110,7 @@ export default function TopNav() {
 ​
   const dropdownRef = useRef<HTMLDivElement>(null);
   const skillDropdownRef = useRef<HTMLDivElement>(null);
+  const learningDropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
 ​
   const handleModeSwitch = (nextMode: "simulator" | "practice") => {
@@ -206,11 +208,18 @@ export default function TopNav() {
       ) {
         setSkillDropdownOpen(false);
       }
+      if (
+        learningDropdownRef.current &&
+        !learningDropdownRef.current.contains(event.target as Node)
+      ) {
+        setLearningDropdownOpen(false);
+      }
     }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setExamDropdownOpen(false);
         setSkillDropdownOpen(false);
+        setLearningDropdownOpen(false);
         setUserDropdownOpen(false);
         setMobileMenuOpen(false);
       }
@@ -270,6 +279,7 @@ export default function TopNav() {
     setMobileMenuOpen(false);
     setExamDropdownOpen(false);
     setSkillDropdownOpen(false);
+    setLearningDropdownOpen(false);
     setUserDropdownOpen(false);
     if (typeof window !== "undefined") {
       const sp = new URLSearchParams(window.location.search);
@@ -566,19 +576,148 @@ export default function TopNav() {
             </div>
           )}
 ​
-          {/* دکمه سریع بانک لغات (روی موبایل داخل منوی همبرگری است تا هدر سرریز نکند) */}
-          <Link
-            href="/vocabulary"
-            className={`hidden sm:inline-flex items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border whitespace-nowrap ${
-              pathname === "/vocabulary"
-                ? "bg-amber-500 text-slate-950 border-amber-500 shadow-2xs"
-                : "bg-surface hover:bg-surface/80 text-text-main border-card-border"
-            }`}
-            title="بانک لغات و فلش‌کارت"
-          >
-            <span className="shrink-0">📚</span>
-            <span>بانک لغات</span>
-          </Link>
+          {/* منوی کشویی کمک آموزشی (مبتنی بر آزمون فعال؛ روی موبایل داخل منوی همبرگری نیز هست) */}
+          <div className="relative hidden sm:block" ref={learningDropdownRef}>
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={learningDropdownOpen}
+              onClick={() => setLearningDropdownOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border whitespace-nowrap cursor-pointer ${
+                pathname === "/vocabulary" || pathname.startsWith("/learn")
+                  ? "bg-amber-500 text-slate-950 border-amber-500 shadow-2xs"
+                  : "bg-surface hover:bg-surface/80 text-text-main border-card-border"
+              }`}
+              title="منوی کمک آموزشی و مرور فاصله‌دار"
+            >
+              <span className="shrink-0">🎓</span>
+              <span>کمک آموزشی</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                  learningDropdownOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {learningDropdownOpen && (
+              <div
+                role="menu"
+                className="absolute end-0 mt-2 w-64 rounded-2xl bg-card border border-card-border shadow-xl p-2 z-50 text-start space-y-1"
+              >
+                <div className="px-3 py-1.5 border-b border-card-border flex items-center justify-between">
+                  <span className="text-[11px] font-extrabold text-text-muted">
+                    کمک آموزشی
+                  </span>
+                  <span dir="ltr" className="text-[10px] font-en font-black px-2 py-0.5 rounded-md bg-surface text-primary border border-card-border">
+                    {activeBrand.shortName}
+                  </span>
+                </div>
+
+                {/* ۱. بانک لغات همیشه اولین گزینه */}
+                <Link
+                  href="/vocabulary"
+                  role="menuitem"
+                  onClick={() => setLearningDropdownOpen(false)}
+                  className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${
+                    pathname === "/vocabulary"
+                      ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30"
+                      : "text-text-main hover:bg-surface"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span>📚</span>
+                    <span>بانک لغات</span>
+                  </span>
+                </Link>
+
+                {examKey === "celpip" ? (
+                  <>
+                    <Link
+                      href="/learn"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${
+                        pathname === "/learn"
+                          ? "bg-primary/10 text-primary border border-primary/30"
+                          : "text-text-main hover:bg-surface"
+                      }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <span>⚡</span>
+                        <span>مرکز یادگیری (مرور امروز)</span>
+                      </span>
+                    </Link>
+
+                    <div className="my-1 border-t border-card-border" />
+
+                    <Link
+                      href="/learn/templates"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                        pathname === "/learn/templates"
+                          ? "bg-primary/10 text-primary font-bold"
+                          : "text-text-main hover:bg-surface"
+                      }`}
+                    >
+                      <span>🧩</span>
+                      <span>قالب‌های پاسخ (CLB 7 vs 10)</span>
+                    </Link>
+
+                    <Link
+                      href="/learn/connectors"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                        pathname === "/learn/connectors"
+                          ? "bg-primary/10 text-primary font-bold"
+                          : "text-text-main hover:bg-surface"
+                      }`}
+                    >
+                      <span>🔗</span>
+                      <span>اتصال جملات بدون ارور</span>
+                    </Link>
+
+                    <Link
+                      href="/learn/collocations"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                        pathname === "/learn/collocations"
+                          ? "bg-primary/10 text-primary font-bold"
+                          : "text-text-main hover:bg-surface"
+                      }`}
+                    >
+                      <span>💎</span>
+                      <span>کالوکیشن‌های نمره‌ساز</span>
+                    </Link>
+
+                    <Link
+                      href="/learn/prepositions"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                        pathname === "/learn/prepositions"
+                          ? "bg-primary/10 text-primary font-bold"
+                          : "text-text-main hover:bg-surface"
+                      }`}
+                    >
+                      <span>🎯</span>
+                      <span>حروف اضافه کاربردی</span>
+                    </Link>
+                  </>
+                ) : (
+                  <div className="px-3 py-2 rounded-xl bg-surface/70 text-[11px] text-text-muted leading-relaxed">
+                    ماژول‌های گرامر و کالوکیشن اختصاصی{" "}
+                    <span dir="ltr" className="font-en font-bold">
+                      {activeBrand.shortName}
+                    </span>{" "}
+                    به زودی اضافه می‌شوند.
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
 ​
           {/* منوی پروفایل کاربر (پلنر، پنل مدیریت و سهمیه AI داخل منو برای خلوتی هدر) */}
           {currentUser ? (
@@ -850,21 +989,86 @@ export default function TopNav() {
                 <span className="text-[11px] font-bold">آزمون ماک</span>
               </Link>
             )}
-            <Link
-              href="/vocabulary"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`col-span-2 p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
-                pathname === "/vocabulary"
-                  ? "bg-amber-500 text-slate-950 border-amber-500"
-                  : "bg-surface text-text-main border-card-border"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-sm">📚</span>
-                <span className="font-bold text-xs">بانک لغات و فلش‌کارت</span>
+            <div className="col-span-2 pt-2 mt-1 border-t border-card-border space-y-1.5">
+              <div className="text-[11px] font-extrabold text-text-muted px-1">
+                🎓 کمک آموزشی ({activeBrand.shortName})
               </div>
-              <span className="text-[11px] font-bold">←</span>
-            </Link>
+              <Link
+                href="/vocabulary"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`w-full p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
+                  pathname === "/vocabulary"
+                    ? "bg-amber-500 text-slate-950 border-amber-500"
+                    : "bg-surface text-text-main border-card-border"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">📚</span>
+                  <span className="font-bold text-xs">بانک لغات</span>
+                </div>
+                <span className="text-[11px] font-bold">←</span>
+              </Link>
+              {examKey === "celpip" && (
+                <div className="grid grid-cols-2 gap-1.5">
+                  <Link
+                    href="/learn"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`col-span-2 p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
+                      pathname === "/learn"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface text-text-main border-card-border"
+                    }`}
+                  >
+                    <span className="text-xs font-bold">⚡ مرکز یادگیری (مرور امروز)</span>
+                    <span className="text-[11px] font-bold">←</span>
+                  </Link>
+                  <Link
+                    href="/learn/templates"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`p-2 rounded-xl text-[11px] font-bold border transition ${
+                      pathname === "/learn/templates"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface text-text-main border-card-border"
+                    }`}
+                  >
+                    🧩 قالب‌های پاسخ
+                  </Link>
+                  <Link
+                    href="/learn/connectors"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`p-2 rounded-xl text-[11px] font-bold border transition ${
+                      pathname === "/learn/connectors"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface text-text-main border-card-border"
+                    }`}
+                  >
+                    🔗 اتصال جملات
+                  </Link>
+                  <Link
+                    href="/learn/collocations"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`p-2 rounded-xl text-[11px] font-bold border transition ${
+                      pathname === "/learn/collocations"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface text-text-main border-card-border"
+                    }`}
+                  >
+                    💎 کالوکیشن‌ها
+                  </Link>
+                  <Link
+                    href="/learn/prepositions"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`p-2 rounded-xl text-[11px] font-bold border transition ${
+                      pathname === "/learn/prepositions"
+                        ? "bg-primary text-white border-primary"
+                        : "bg-surface text-text-main border-card-border"
+                    }`}
+                  >
+                    🎯 حروف اضافه
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
