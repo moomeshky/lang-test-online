@@ -257,6 +257,8 @@ export default function TaskQuestionCatalog({
           attempts_count: attemptsCount,
           latest_score: latestScore,
           best_score: bestScore,
+          correct_count: loc?.correct_count ?? rem?.correct_count ?? null,
+          total_count: loc?.total_count ?? rem?.total_count ?? null,
           benchmark_level: loc?.benchmark_level ?? rem?.benchmark_level ?? null,
           status: attemptsCount > 0 ? "completed" : "new",
           needs_improvement: Boolean(
@@ -444,6 +446,13 @@ export default function TaskQuestionCatalog({
     selectedTopicId,
     questionTopicMap,
   ]);
+
+  const filteredSolvedCount = useMemo(() => {
+    return filteredQuestions.filter((item) => {
+      const stats = mergedStatsMap[item.id];
+      return stats && stats.attempts_count > 0 ? true : solvedSet.has(item.id);
+    }).length;
+  }, [filteredQuestions, mergedStatsMap, solvedSet]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
   const paginatedQuestions = useMemo(() => {
@@ -848,7 +857,7 @@ export default function TaskQuestionCatalog({
             className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-surface/60 border-b border-card-border text-xs font-en"
           >
             <div className="text-text-muted font-semibold">
-              Done <strong className="text-primary">{solvedCount}</strong> , Found{" "}
+              Done <strong className="text-primary">{filteredSolvedCount}</strong> , Found{" "}
               <strong className="text-text-main">
                 {filteredQuestions.length}
               </strong>{" "}

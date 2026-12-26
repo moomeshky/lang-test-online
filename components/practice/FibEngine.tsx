@@ -21,6 +21,8 @@ function recordFibCompletion(q: ExamQuestion, right: number, total: number) {
   recordLocalQuestionAttempt({
     questionId: q.id,
     score: scaled90,
+    correctCount: right,
+    totalCount: total,
     benchmarkLevel: clb,
     exam: q.exam_type,
   });

@@ -82,9 +82,10 @@ export default function TaskQuestionCard({
   })();
   const isCelpipObjectiveLR = isCelpip && (inferredSkill === "listening" || inferredSkill === "reading");
   const maxScore = isPte ? 90 : isCelpip ? 12 : 90;
-  const statsRec = stats as unknown as Record<string, unknown> | undefined;
-  const rawCorrect = typeof statsRec?.correct_count === "number" ? statsRec.correct_count : null;
-  const rawTotal = typeof statsRec?.total_count === "number" ? statsRec.total_count : null;
+  const rawCorrect =
+    typeof stats?.correct_count === "number" ? stats.correct_count : null;
+  const rawTotal =
+    typeof stats?.total_count === "number" ? stats.total_count : null;
   const celpipDisplayScore = isCelpip
     ? formatCelpipPracticeScore({
         skill: inferredSkill,
@@ -93,13 +94,16 @@ export default function TaskQuestionCard({
         total: rawTotal,
       })
     : null;
+  const hasDisplayScore =
+    (rawCorrect !== null && rawTotal !== null && rawTotal > 0) ||
+    (rawScore !== null && rawScore > 0);
   const scoreRatio =
-    rawScore === null
+    isCelpipObjectiveLR && rawCorrect !== null && rawTotal && rawTotal > 0
+      ? rawCorrect / rawTotal
+      : rawScore === null
       ? 0
       : isCelpipObjectiveLR
-      ? rawCorrect !== null && rawTotal && rawTotal > 0
-        ? rawCorrect / rawTotal
-        : rawScore / 100
+      ? rawScore / 100
       : isCelpip && rawScore > 12
       ? rawScore / 100
       : rawScore / maxScore;
@@ -232,7 +236,7 @@ export default function TaskQuestionCard({
       <div className="flex items-center gap-4 sm:gap-6 shrink-0 font-en">
         {/* ستون نمره (My Score) */}
         <div className="min-w-[68px] text-right whitespace-nowrap">
-          {rawScore !== null && rawScore > 0 ? (
+          {hasDisplayScore ? (
             isCelpip && celpipDisplayScore ? (
               <span
                 className={`text-xs sm:text-sm font-bold ${

@@ -348,6 +348,8 @@ function CelpipReadingContent() {
             recordLocalQuestionAttempt({
                 questionId: currentQ.id,
                 score: pct,
+                correctCount,
+                totalCount: mcqItems.length,
                 benchmarkLevel: clbEst,
                 exam: "celpip",
             });

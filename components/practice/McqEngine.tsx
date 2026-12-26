@@ -94,6 +94,8 @@ export default function McqEngine({
     recordLocalQuestionAttempt({
       questionId: q.id,
       score: scaled90,
+      correctCount: totalEarned,
+      totalCount: totalMax,
       benchmarkLevel: clb,
       exam: q.exam_type,
     });

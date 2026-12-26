@@ -28,6 +28,8 @@ export interface QuestionAttemptStats {
   attempts_count: number;
   best_score: number | null;
   latest_score: number | null;
+  correct_count?: number | null;
+  total_count?: number | null;
   benchmark_level: string | null;
   status: "completed" | "new";
   needs_improvement: boolean;
@@ -91,6 +93,8 @@ export function getLocalQuestionStatsMap(): Record<
 export function recordLocalQuestionAttempt(params: {
   questionId: string;
   score?: number | null;
+  correctCount?: number | null;
+  totalCount?: number | null;
   benchmarkLevel?: string | null;
   exam?: string;
 }): QuestionAttemptStats | null {
@@ -103,8 +107,25 @@ export function recordLocalQuestionAttempt(params: {
     const prevCount = prev && prev.attempts_count > 0 ? prev.attempts_count : 0;
     const nextCount = prevCount + 1;
 
+    const validTotal =
+      typeof params.totalCount === "number" &&
+      !isNaN(params.totalCount) &&
+      params.totalCount > 0
+        ? Math.round(params.totalCount)
+        : null;
+
+    const validCorrect =
+      validTotal !== null &&
+      typeof params.correctCount === "number" &&
+      !isNaN(params.correctCount) &&
+      params.correctCount >= 0
+        ? Math.min(Math.round(params.correctCount), validTotal)
+        : null;
+
     const numericScore =
-      typeof params.score === "number" && !isNaN(params.score) && params.score > 0
+      typeof params.score === "number" &&
+      !isNaN(params.score) &&
+      (params.score > 0 || (validTotal !== null && params.score >= 0))
         ? Math.round(params.score)
         : null;
 
@@ -136,6 +157,8 @@ export function recordLocalQuestionAttempt(params: {
       attempts_count: nextCount,
       best_score: bestScore,
       latest_score: latestScore,
+      correct_count: validCorrect !== null ? validCorrect : prev?.correct_count ?? null,
+      total_count: validTotal !== null ? validTotal : prev?.total_count ?? null,
       benchmark_level: benchmark,
       status: "completed",
       needs_improvement: isScoreNeedsImprovement(
@@ -232,6 +255,14 @@ export async function savePracticeSubmission(
       recordLocalQuestionAttempt({
         questionId: resolvedQuestionId,
         score: submission.overall_score,
+        correctCount:
+          typeof submission.feedback_data?.correct_count === "number"
+            ? submission.feedback_data.correct_count
+            : null,
+        totalCount:
+          typeof submission.feedback_data?.total_count === "number"
+            ? submission.feedback_data.total_count
+            : null,
         benchmarkLevel: submission.benchmark_level,
         exam: submission.exam,
       });
@@ -631,10 +662,21 @@ export async function getTaskQuestionsAttemptStats(params: {
           exam
         );
 
+        const dbCorrect =
+          typeof bestSub?.feedback_data?.correct_count === "number"
+            ? bestSub.feedback_data.correct_count
+            : null;
+        const dbTotal =
+          typeof bestSub?.feedback_data?.total_count === "number"
+            ? bestSub.feedback_data.total_count
+            : null;
+
         result[exactKey] = {
           attempts_count,
           best_score,
           latest_score,
+          correct_count: localStat?.correct_count ?? dbCorrect ?? null,
+          total_count: localStat?.total_count ?? dbTotal ?? null,
           benchmark_level,
           status: "completed",
           needs_improvement,
