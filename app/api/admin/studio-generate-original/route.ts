@@ -193,6 +193,7 @@ function buildPrompt(
   difficultyTier: DifficultyTier,
   topicCategory: TopicCategory
 ): string {
+  const spec = getCelpipTaskSpec(taskCode);
   const diff = DIFFICULTY_TIERS[difficultyTier];
   const diffBlock = `\nTarget difficulty: ${diff.label} (${diff.clb}). ${diff.guidance}`;
   const catBlock = `\nTopic category: ${topicCategory} (ground the scenario naturally in this domain).`;
@@ -201,35 +202,44 @@ function buildPrompt(
   const meta = `${diffBlock}${catBlock}${hint}${avoid}`;
 
   if (taskCode === "celpip_r1") {
+    const pRange = `${spec?.minWords ?? 330}-${spec?.maxWords ?? 395}`;
+    const cRange = `${spec?.clozeMinWords ?? 90}-${spec?.clozeMaxWords ?? 135}`;
     return `Create ONE brand-new CELPIP Reading Part 1 (Correspondence) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (~250-320 words)","inline_cloze_text":"Short reply email (~130-160 words) with exact inline blank markers 7. 8. 9. 10. 11. (NO brackets around numbers)","mcq_items":[{"id":"r1-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (${pRange} words)","inline_cloze_text":"Short reply email (${cRange} words) with exact inline blank markers 7. 8. 9. 10. 11. (NO brackets around numbers)","mcq_items":[{"id":"r1-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". Match the official ${pRange}-word passage length strictly.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r2") {
+    const cRange = `${spec?.clozeMinWords ?? 115}-${spec?.clozeMaxWords ?? 175}`;
     return `Create ONE brand-new CELPIP Reading Part 2 (Apply a Diagram) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Clean structured brochure/schedule text with 3-4 clear labeled sections (prices, times, locations, rules)","inline_cloze_text":"Subject: ...\\nTo: ...\\nFrom: ...\\nHi ..., 1. ... 2. ... 3. ... 4. ... 5. ... (email with exact markers 1. 2. 3. 4. 5., NO brackets)","mcq_items":[{"id":"r2-q1","prompt":"Blank 1","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}],"diagram_svg":"<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 1100 660\\" width=\\"1100\\" height=\\"660\\" font-family=\\"Arial, Helvetica, sans-serif\\">...</svg>"}
+{"title":"Short 3-5 word title","passage_text":"Clean structured brochure/schedule text with 3-4 clear labeled sections (prices, times, locations, rules)","inline_cloze_text":"Subject: ...\\nTo: ...\\nFrom: ...\\nHi ..., 1. ... 2. ... 3. ... 4. ... 5. ... (${cRange} words email with exact markers 1. 2. 3. 4. 5., NO brackets)","mcq_items":[{"id":"r2-q1","prompt":"Blank 1","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}],"diagram_svg":"<svg xmlns=\\"http://www.w3.org/2000/svg\\" viewBox=\\"0 0 1100 660\\" width=\\"1100\\" height=\\"660\\" font-family=\\"Arial, Helvetica, sans-serif\\">...</svg>"}
 Rules: EXACTLY 8 mcq_items (r2-q1..q5 blanks "Blank 1".."Blank 5", r2-q6..q8 full comprehension questions). Inside inline_cloze_text, blanks MUST be written EXACTLY as 1. , 2. , 3. , 4. , 5. (NO [1] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". diagram_svg MUST be clean readable light-background vector SVG matching passage_text verbatim with zero overlapping text.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_l5") {
+    const wRange = `${spec?.minWords ?? 375}-${spec?.maxWords ?? 515}`;
+    const secTarget = spec?.targetAudioSeconds ?? 186;
     return `Create ONE brand-new CELPIP Listening Part 5 (Discussion / Video Scenario) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word discussion title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","speaker_profiles":[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Project Lead","gender":"female"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Designer","gender":"male"},{"label":"Speaker C","name":"Realistic first name","role":"e.g. Manager","gender":"male"}],"transcript":"Realistic 3-speaker discussion (~450-550 words) where speakers introduce/use each other's names naturally, formatted with plain Speaker A: / Speaker B: / Speaker C: labels each on its own newline","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". NEVER write "Speaker A", "Speaker B", or "Speaker C" inside mcq_items prompts or options — always refer to speakers naturally by name, role, or gender (e.g., "Mark", "the manager", "the woman").${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word discussion title","prompt_text":"Listen to/watch the discussion carefully and answer the 8 questions.","speaker_profiles":[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Project Lead","gender":"female"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Designer","gender":"male"},{"label":"Speaker C","name":"Realistic first name","role":"e.g. Manager","gender":"male"}],"transcript":"Realistic 3-speaker discussion (${wRange} words, ~${Math.round(secTarget / 60 * 10) / 10} min at 145 wpm) where speakers introduce/use each other's names naturally, formatted with plain Speaker A: / Speaker B: / Speaker C: labels each on its own newline","mcq_items":[{"id":"l5-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". STRICT LENGTH: transcript MUST be ${wRange} words. NEVER write "Speaker A", "Speaker B", or "Speaker C" inside mcq_items prompts or options — always refer to speakers naturally by name, role, or gender (e.g., "Mark", "the manager", "the woman").${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_l1") {
+    const segRange = `${spec?.segmentMinWords ?? 115}-${spec?.segmentMaxWords ?? 165}`;
+    const totRange = `${spec?.minWords ?? 370}-${spec?.maxWords ?? 470}`;
     return `Create ONE brand-new CELPIP Listening Part 1 (Problem Solving) 3-section dialogue script (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","speaker_profiles":[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Customer / Tenant","gender":"male"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Store Clerk / Manager","gender":"female"}],"audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words introducing the problem and names/roles naturally)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (~100-130 words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words reaching a resolution)"}]}
-Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B (one male, one female) who introduce their names/roles naturally in Section 1. Use ONLY plain "Speaker A:" and "Speaker B:" labels (NO custom role names like "Homeowner:" or "Representative:"), with EVERY turn on its own newline (\\n). Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","speaker_profiles":[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Customer / Tenant","gender":"male"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Store Clerk / Manager","gender":"female"}],"audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (${segRange} words introducing the problem and names/roles naturally)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (${segRange} words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (${segRange} words reaching a resolution)"}]}
+Rules: EXACTLY 3 audio_segments (index 0, 1, 2) totaling ${totRange} words (${segRange} words per section, ~3 min total at 145 wpm) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B (one male, one female) who introduce their names/roles naturally in Section 1. Use ONLY plain "Speaker A:" and "Speaker B:" labels (NO custom role names like "Homeowner:" or "Representative:"), with EVERY turn on its own newline (\\n). Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
   }
 
   if (["celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
-    const qCount = taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 6;
+    const qCount = spec?.questionCount ?? (taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 6);
+    const wRange = `${spec?.minWords ?? 325}-${spec?.maxWords ?? 440}`;
+    const secTarget = spec?.targetAudioSeconds ?? 150;
     const style =
       taskCode === "celpip_l2" ? "casual daily life conversation between two friends/colleagues" :
       taskCode === "celpip_l3" ? "expert interview or informative presentation" :
@@ -241,21 +251,24 @@ Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian En
         : `[{"label":"Speaker A","name":"Realistic first name","role":"e.g. Coworker / Host","gender":"male"},{"label":"Speaker B","name":"Realistic first name","role":"e.g. Friend / Guest Expert","gender":"female"}]`;
     return `Create ONE brand-new CELPIP ${taskCode.toUpperCase()} Listening exam set (${style}, ${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","speaker_profiles":${spkSchema},"transcript":"Complete natural Canadian English script (~300-450 words) introducing names/roles naturally, using plain Speaker A: / Speaker B: labels each on its own newline","mcq_items":[{"id":"${taskCode}-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". NEVER write "Speaker A", "Speaker B", or "Speaker C" inside mcq_items prompts or options — always refer to speakers naturally by name, role, or gender (e.g., "the man", "the woman", "Sarah", "the reporter").${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","prompt_text":"Listen to the recording carefully and answer the ${qCount} questions.","speaker_profiles":${spkSchema},"transcript":"Complete natural Canadian English script (${wRange} words, ~${secTarget}s at 145 wpm) introducing names/roles naturally, using plain Speaker A: / Speaker B: labels each on its own newline","mcq_items":[{"id":"${taskCode}-q1","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". STRICT LENGTH: transcript MUST be ${wRange} words (do NOT write a short summary!). NEVER write "Speaker A", "Speaker B", or "Speaker C" inside mcq_items prompts or options — always refer to speakers naturally by name, role, or gender (e.g., "the man", "the woman", "Sarah", "the reporter").${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r3") {
+    const pRange = `${spec?.minWords ?? 390}-${spec?.maxWords ?? 460}`;
     return `Create ONE brand-new CELPIP Reading Part 3 (Information) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"A. (~95 words)\\n\\nB. (~95 words)\\n\\nC. (~95 words)\\n\\nD. (~95 words)","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: 4 labeled paragraphs A..D. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"A. (~105 words)\\n\\nB. (~105 words)\\n\\nC. (~105 words)\\n\\nD. (~105 words)","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: 4 labeled paragraphs A..D totaling ${pRange} words. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r4") {
+    const pRange = `${spec?.minWords ?? 330}-${spec?.maxWords ?? 370}`;
+    const cRange = `${spec?.clozeMinWords ?? 90}-${spec?.clozeMaxWords ?? 130}`;
     return `Create ONE brand-new CELPIP Reading Part 4 (Viewpoints) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Editorial (~380-450 words, 4 paragraphs, two competing expert viewpoints)","inline_cloze_text":"Reader comment (~130 words) with exact inline blank markers 6. 7. 8. 9. 10. (NO brackets around numbers)","mcq_items":[{"id":"r4-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"3","explanation_fa":"توضیح کوتاه فارسی"}]}
+{"title":"Short 3-5 word title","passage_text":"Editorial (${pRange} words, 4 paragraphs, two competing expert viewpoints)","inline_cloze_text":"Reader comment (${cRange} words) with exact inline blank markers 6. 7. 8. 9. 10. (NO brackets around numbers)","mcq_items":[{"id":"r4-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"3","explanation_fa":"توضیح کوتاه فارسی"}]}
 Rules: EXACTLY 10 mcq_items (r4-q1..q5 full comprehension questions, r4-q6..q10 "Blank 6".."Blank 10"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 6. , 7. , 8. , 9. , 10. (NO [6] brackets!). 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${meta}\nSeed: ${seed}`;
   }
 

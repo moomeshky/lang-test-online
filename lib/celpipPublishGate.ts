@@ -76,6 +76,15 @@ const CLOZE_RANGES: Record<string, [number, number]> = {
 
 const normBullet = (s: unknown) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const normDigits = (s: unknown) => String(s || "").replace(/[^0-9]/g, "");
+const countCleanWords = (s: unknown): number => {
+  const clean = String(s || "")
+    .replace(/\[Section\s*\d+\]/gi, " ")
+    .replace(/\b(?:Speaker\s+[A-C1-3]|MAN|WOMAN|REPORTER|HOST|GUEST|INTERVIEWER|NARRATOR)\s*:/gi, " ")
+    .replace(/\[\[BLANK:\d+\]\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return clean ? clean.split(" ").length : 0;
+};
 
 const SEMANTIC_STOP_WORDS = new Set([
   "about", "after", "again", "against", "almost", "along", "already", "always", "among", "another",
@@ -510,6 +519,19 @@ export function validateCelpipRowForPublish(row: {
 
     const readingSource = [passageText, String(c.inline_cloze_text || "")].filter(Boolean).join("\n");
     errors.push(...checkMcqSemanticOverlap(readingSource, items, "Passage"));
+
+    // Official length floor check for non-official Reading items (< 65% of 28-mock minWords)
+    const isOfficialReading = String(c.source_type || "").toLowerCase() === "official";
+    if (!isOfficialReading && spec.minWords) {
+      const targetText = taskCode === "celpip_r2" ? String(c.inline_cloze_text || "") : passageText;
+      const wc = countCleanWords(targetText);
+      const minFloor = Math.round(spec.minWords * 0.65);
+      if (wc > 0 && wc < minFloor) {
+        errors.push(
+          `${taskCode.toUpperCase()} passage/cloze too short (${wc} words; minimum ${minFloor} words, target ${spec.minWords}–${spec.maxWords} words).`
+        );
+      }
+    }
   }
 
   // --- LISTENING (L1–L6) ---
@@ -581,6 +603,21 @@ export function validateCelpipRowForPublish(row: {
     const listeningSource = String(c.transcript || c.audio_script || "").trim();
     const l1Segs = taskCode === "celpip_l1" && Array.isArray(c.audio_segments) ? c.audio_segments : undefined;
     errors.push(...checkMcqSemanticOverlap(listeningSource, items, "Transcript", l1Segs));
+
+    // Official length floor check for non-official Listening items (< 65% of 28-mock minWords)
+    const isOfficialListeningRow = String(c.source_type || "").toLowerCase() === "official";
+    if (!isOfficialListeningRow && spec.minWords) {
+      const segsText = Array.isArray(l1Segs)
+        ? l1Segs.map((s: any) => String(s?.script || s?.transcript || "")).join(" ")
+        : "";
+      const wc = countCleanWords(listeningSource || segsText);
+      const minFloor = Math.round(spec.minWords * 0.65);
+      if (wc > 0 && wc < minFloor) {
+        errors.push(
+          `${taskCode.toUpperCase()} script too short (${wc} words; minimum ${minFloor} words, target ${spec.minWords}–${spec.maxWords} words / ~${spec.targetAudioSeconds || 120}s).`
+        );
+      }
+    }
   }
 
   // --- WRITING (W1–W2) ---

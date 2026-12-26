@@ -39,8 +39,20 @@ export interface CelpipTaskSpec {
   media: CelpipMediaRequirement;
   format: CelpipQuestionFormat;
   minPromptChars?: number;
+  /** Content word-count targets calibrated from the 28 official CELPIP mocks (for W1/W2, candidate response target) */
   minWords?: number;
   maxWords?: number;
+  /** Per-segment word-count target for 3-segment L1 */
+  segmentMinWords?: number;
+  segmentMaxWords?: number;
+  /** Derived target audio duration in seconds at ~145 wpm (L1–L6) */
+  targetAudioSeconds?: number;
+  /** Cloze reply/email word-count target for R1, R2, R4 */
+  clozeMinWords?: number;
+  clozeMaxWords?: number;
+  /** Prompt word-count range calibrated from the 28 official mocks (W1, W2) */
+  promptMinWords?: number;
+  promptMaxWords?: number;
   emailBulletsRange?: [number, number];
   surveyOptionsCount?: number;
   s5SpecsRange?: [number, number];
@@ -66,6 +78,11 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     requiresQuestionAudioOrText: true,
     media: "audio_3seg",
     format: "audio_or_text_mcq",
+    minWords: 370,
+    maxWords: 470,
+    segmentMinWords: 115,
+    segmentMaxWords: 165,
+    targetAudioSeconds: 175,
   },
   celpip_l2: {
     code: "celpip_l2",
@@ -81,6 +98,9 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     requiresQuestionAudioOrText: true,
     media: "audio",
     format: "audio_or_text_mcq",
+    minWords: 280,
+    maxWords: 375,
+    targetAudioSeconds: 138,
   },
   celpip_l3: {
     code: "celpip_l3",
@@ -96,6 +116,9 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     requiresQuestionAudioOrText: true,
     media: "audio",
     format: "audio_or_text_mcq",
+    minWords: 325,
+    maxWords: 440,
+    targetAudioSeconds: 153,
   },
   celpip_l4: {
     code: "celpip_l4",
@@ -109,6 +132,9 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     optionCount: 4,
     media: "audio",
     format: "inline_dropdown",
+    minWords: 175,
+    maxWords: 225,
+    targetAudioSeconds: 80,
   },
   celpip_l5: {
     code: "celpip_l5",
@@ -122,6 +148,9 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     optionCount: 4,
     media: "video",
     format: "inline_dropdown",
+    minWords: 375,
+    maxWords: 515,
+    targetAudioSeconds: 186,
   },
   celpip_l6: {
     code: "celpip_l6",
@@ -135,6 +164,9 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     optionCount: 4,
     media: "audio",
     format: "inline_dropdown",
+    minWords: 380,
+    maxWords: 460,
+    targetAudioSeconds: 177,
   },
 
   // === READING (R1–R4) ===
@@ -151,6 +183,10 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     clozeRange: [7, 11],
     media: "none",
     format: "correspondence_mcq_cloze",
+    minWords: 330,
+    maxWords: 395,
+    clozeMinWords: 90,
+    clozeMaxWords: 135,
   },
   celpip_r2: {
     code: "celpip_r2",
@@ -166,6 +202,10 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     media: "image",
     format: "diagram_cloze_mcq",
     supportsVisionCheck: true,
+    minWords: 115,
+    maxWords: 175,
+    clozeMinWords: 115,
+    clozeMaxWords: 175,
   },
   celpip_r3: {
     code: "celpip_r3",
@@ -179,6 +219,8 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     optionCount: 5,
     media: "none",
     format: "paragraph_match",
+    minWords: 390,
+    maxWords: 460,
   },
   celpip_r4: {
     code: "celpip_r4",
@@ -193,6 +235,10 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     clozeRange: [6, 10],
     media: "none",
     format: "viewpoints_mcq_cloze",
+    minWords: 330,
+    maxWords: 370,
+    clozeMinWords: 90,
+    clozeMaxWords: 130,
   },
 
   // === WRITING (W1–W2) ===
@@ -211,6 +257,8 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     minPromptChars: 80,
     minWords: 150,
     maxWords: 200,
+    promptMinWords: 35,
+    promptMaxWords: 75,
     emailBulletsRange: [3, 4],
   },
   celpip_w2: {
@@ -228,6 +276,8 @@ export const CELPIP_CANONICAL_SPECS: Record<string, CelpipTaskSpec> = {
     minPromptChars: 80,
     minWords: 150,
     maxWords: 200,
+    promptMinWords: 70,
+    promptMaxWords: 125,
     surveyOptionsCount: 2,
   },
 
