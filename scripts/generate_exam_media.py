@@ -1,4 +1,4 @@
-import argparse, asyncio, base64, hashlib, json, os, random, re, subprocess, tempfile, time, urllib.request
+import argparse, asyncio, base64, hashlib, json, os, random, re, subprocess, tempfile, time, urllib.error, urllib.request
 from pathlib import Path
 from supabase import create_client
 
@@ -89,6 +89,19 @@ def load_env():
                 env[m.group(1).strip()] = m.group(2).strip().strip("\"'")
     return env
 
+GEMINI_TEXT_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.1-flash-lite",
+]
+
+def _parse_llm_output(txt: str, expect_json: bool):
+    s = str(txt or "").strip()
+    if expect_json:
+        s = re.sub(r"^```json\s*|\s*```$", "", s, flags=re.I).strip()
+        return json.loads(s)
+    return s
+
 def gemini_text(api_key, prompt, expect_json=False):
     cfg = {"temperature": 0.3}
     if expect_json:
@@ -97,14 +110,65 @@ def gemini_text(api_key, prompt, expect_json=False):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": cfg,
     }).encode("utf-8")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
-    req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-    resp = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
-    txt = resp["candidates"][0]["content"]["parts"][0]["text"].strip()
-    if expect_json:
-        txt = re.sub(r"^```json\s*|\s*```$", "", txt, flags=re.I).strip()
-        return json.loads(txt)
-    return txt
+
+    last_err = None
+    retry_codes = {429, 500, 502, 503, 504}
+    for model in GEMINI_TEXT_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+                resp = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+                txt = resp["candidates"][0]["content"]["parts"][0]["text"]
+                return _parse_llm_output(txt, expect_json)
+            except urllib.error.HTTPError as e:
+                last_err = e
+                if e.code in retry_codes and attempt < 2:
+                    delay = 1.5 * (2 ** attempt)
+                    print(f"  Gemini {model} HTTP {e.code}, retrying in {delay:.1f}s (attempt {attempt + 1}/3)...", flush=True)
+                    time.sleep(delay)
+                    continue
+                if e.code in retry_codes or e.code == 404:
+                    break  # move to next fallback model
+                raise
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+                last_err = e
+                if attempt < 2:
+                    delay = 1.5 * (2 ** attempt)
+                    time.sleep(delay)
+                    continue
+                break
+
+    # Fallback to OpenRouter if Gemini stays unavailable
+    or_key = load_env().get("OPENROUTER_API_KEY", "").strip()
+    if or_key:
+        try:
+            print("  Gemini unavailable; falling back to OpenRouter...", flush=True)
+            or_payload = {
+                "model": "google/gemini-2.5-flash",
+                "temperature": 0.3,
+                "messages": [
+                    {"role": "system", "content": "Return ONLY valid JSON." if expect_json else "You are a helpful CELPIP exam assistant."},
+                    {"role": "user", "content": prompt},
+                ],
+            }
+            if expect_json:
+                or_payload["response_format"] = {"type": "json_object"}
+            req = urllib.request.Request(
+                "https://openrouter.ai/api/v1/chat/completions",
+                data=json.dumps(or_payload).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {or_key}",
+                    "Content-Type": "application/json",
+                },
+            )
+            resp = json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
+            txt = resp["choices"][0]["message"]["content"]
+            return _parse_llm_output(txt, expect_json)
+        except Exception as or_err:
+            last_err = or_err
+
+    raise RuntimeError(f"gemini_text failed after retries and fallback: {last_err}")
 
 def imagen_generate(api_key, prompt):
     body = json.dumps({
@@ -461,13 +525,29 @@ def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
         populate_l123_question_audios(sb, row["id"], tc, c, force_own=force_q_audio)
         return c, all_turns
 
-    turns = gemini_text(
-        api_key,
-        f"Write a natural Canadian-English official CELPIP listening script ({spk_rule}, total length {length_rule}).\n"
-        f"Task: {tc}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}\n"
-        'Return ONLY JSON array: [{"speaker":"A","text":"..."}]',
-        expect_json=True,
-    )
+    # Parse clean existing Speaker A/B/C transcript locally FIRST (faster + zero 503 risk)
+    turns = None
+    existing_tr = str(c.get("transcript") or c.get("audio_script") or "").strip()
+    if len(existing_tr) >= 120:
+        parsed_local = _parse_transcript_to_turns(existing_tr)
+        min_turns = 1 if tc in ("celpip_l4", "celpip_l6", "repeat_sentence", "rs", "retell_lecture") else 2
+        if len(parsed_local) >= min_turns:
+            turns = parsed_local
+            print(f"  Parsed {len(turns)} existing speaker turn(s) locally for {row['id']} (skipped Gemini)", flush=True)
+
+    if not turns:
+        turns = gemini_text(
+            api_key,
+            f"Write a natural Canadian-English official CELPIP listening script ({spk_rule}, total length {length_rule}).\n"
+            f"Task: {tc}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}\n"
+            'Return ONLY JSON array: [{"speaker":"A","text":"..."}]',
+            expect_json=True,
+        )
+        if isinstance(turns, dict):
+            for v in turns.values():
+                if isinstance(v, list):
+                    turns = v
+                    break
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
         mp3_path = Path(tf.name)
     try:
@@ -479,6 +559,7 @@ def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
     c["audio_url"] = url
     c["speaker_voices"] = used_voices
     c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}" for t in turns if clean_tts_text(t.get("text", "")))
+    c["audio_script"] = c["transcript"]
     populate_l123_question_audios(sb, row["id"], tc, c, force_own=force_q_audio)
     return c, turns
 
