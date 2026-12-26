@@ -105,9 +105,9 @@ export async function POST(req: NextRequest) {
     const exam = String(body?.exam || "CELPIP").trim();
     const language: "en" | "fr" = body?.language === "fr" ? "fr" : "en";
 
-    if (text.length < 2 || text.length > 140) {
+    if (text.length < 2 || text.length > 320) {
       return NextResponse.json(
-        { error: "Selected text must be between 2 and 140 characters." },
+        { error: "Selected text must be between 2 and 320 characters." },
         { status: 400 }
       );
     }

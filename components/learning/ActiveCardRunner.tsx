@@ -52,6 +52,37 @@ function deterministicShuffleOptions(card: LearningCard): ShuffledOption[] {
   return out;
 }
 
+const TR_CACHE_KEY = "lang_learning_hub_tr_cache_v1";
+const trMemoryCache = new Map<string, string>();
+
+function readCachedTranslation(cardId: string): string | null {
+  if (trMemoryCache.has(cardId)) return trMemoryCache.get(cardId)!;
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(TR_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    if (parsed && typeof parsed[cardId] === "string" && parsed[cardId].trim()) {
+      trMemoryCache.set(cardId, parsed[cardId]);
+      return parsed[cardId];
+    }
+  } catch {}
+  return null;
+}
+
+function writeCachedTranslation(cardId: string, fa: string): void {
+  const clean = fa.trim();
+  if (!clean) return;
+  trMemoryCache.set(cardId, clean);
+  if (typeof window === "undefined") return;
+  try {
+    const raw = window.localStorage.getItem(TR_CACHE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+    parsed[cardId] = clean;
+    window.localStorage.setItem(TR_CACHE_KEY, JSON.stringify(parsed));
+  } catch {}
+}
+
 export default function ActiveCardRunner({
   titleFa,
   subtitleFa,
@@ -71,6 +102,8 @@ export default function ActiveCardRunner({
   const [sessionReviewed, setSessionReviewed] = useState(0);
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [srsTick, setSrsTick] = useState(0);
+  const [practiceTrFa, setPracticeTrFa] = useState<string>("");
+  const [practiceTrLoading, setPracticeTrLoading] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -144,6 +177,57 @@ export default function ActiveCardRunner({
   const hasAnswered = pickedIndex !== null;
   const isCorrectPick =
     hasAnswered && shuffledOptions[pickedIndex]?.isCorrect === true;
+
+  // Load or fetch cached Persian translation for practiceFixEn when feedback opens
+  useEffect(() => {
+    if (!hasAnswered || !currentCard) {
+      setPracticeTrFa("");
+      setPracticeTrLoading(false);
+      return;
+    }
+    if (currentCard.practiceFixFa && currentCard.practiceFixFa.trim()) {
+      setPracticeTrFa(currentCard.practiceFixFa.trim());
+      setPracticeTrLoading(false);
+      return;
+    }
+    const cached = readCachedTranslation(currentCard.id);
+    if (cached) {
+      setPracticeTrFa(cached);
+      setPracticeTrLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setPracticeTrFa("");
+    setPracticeTrLoading(true);
+    fetch("/api/ai/study-lookup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: currentCard.practiceFixEn.slice(0, 320),
+        contextSentence: currentCard.practiceFixEn.slice(0, 450),
+        exam: exam === "pte_core" ? "PTE Core" : "CELPIP",
+        language: "en",
+      }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        const fa = String(data?.translation_fa || "").trim();
+        if (fa) {
+          writeCachedTranslation(currentCard.id, fa);
+          setPracticeTrFa(fa);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setPracticeTrLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [hasAnswered, currentCard, exam]);
 
   const handlePick = (idx: number) => {
     if (hasAnswered) return;
@@ -393,14 +477,21 @@ export default function ActiveCardRunner({
             </p>
             <div
               dir="ltr"
-              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 p-4 text-left font-en text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed"
+              data-selectable-study-text="true"
+              data-study-unlocked="true"
+              className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/70 p-4 text-left font-en text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-relaxed select-text"
             >
               {currentCard.challengeEn}
             </div>
           </div>
 
-          {/* 4 Interactive Choice Buttons */}
-          <div dir="ltr" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {/* 4 Interactive Choice Cards (div[role=button] so users can select English words for smart toolbar) */}
+          <div
+            dir="ltr"
+            data-selectable-study-text="true"
+            data-study-unlocked="true"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+          >
             {shuffledOptions.map((opt, idx) => {
               const letter = ["A", "B", "C", "D"][idx];
               const isPicked = pickedIndex === idx;
@@ -420,20 +511,32 @@ export default function ActiveCardRunner({
               }
 
               return (
-                <button
+                <div
                   key={idx}
-                  type="button"
-                  disabled={hasAnswered}
-                  onClick={() => handlePick(idx)}
-                  className={`w-full text-left px-3.5 py-3 rounded-xl border text-sm font-en font-semibold transition flex items-start gap-2.5 ${btnStyle} ${
-                    hasAnswered ? "cursor-default" : "cursor-pointer"
+                  role="button"
+                  tabIndex={hasAnswered ? -1 : 0}
+                  aria-disabled={hasAnswered}
+                  onClick={() => {
+                    const sel = typeof window !== "undefined" ? window.getSelection()?.toString().trim() : "";
+                    if (sel && sel.length >= 2) return;
+                    handlePick(idx);
+                  }}
+                  onKeyDown={(e) => {
+                    if (hasAnswered) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handlePick(idx);
+                    }
+                  }}
+                  className={`w-full text-left px-3.5 py-3 rounded-xl border text-sm font-en font-semibold transition flex items-start gap-2.5 select-text ${btnStyle} ${
+                    hasAnswered ? "cursor-text" : "cursor-pointer"
                   }`}
                 >
-                  <span className="w-6 h-6 rounded-lg bg-card border border-card-border flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-lg bg-card border border-card-border flex items-center justify-center text-xs font-black shrink-0 mt-0.5 select-none">
                     {letter}
                   </span>
                   <span className="leading-snug break-words min-w-0">{opt.text}</span>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -465,20 +568,24 @@ export default function ActiveCardRunner({
               </div>
 
               {/* ❌ Persian-Speaker Common Mistake vs ✅ Natural English */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div
+                data-selectable-study-text="true"
+                data-study-unlocked="true"
+                className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+              >
                 <div className="rounded-xl border border-rose-200 dark:border-rose-900/70 bg-rose-50/50 dark:bg-rose-950/20 p-3 space-y-1">
-                  <div className="text-[11px] font-extrabold text-rose-700 dark:text-rose-300">
+                  <div className="text-[11px] font-extrabold text-rose-700 dark:text-rose-300 select-none">
                     ❌ غلط رایج فارسی‌زبان
                   </div>
-                  <p dir="ltr" className="text-xs sm:text-sm font-en text-slate-800 dark:text-slate-200 line-through decoration-rose-400/70">
+                  <p dir="ltr" className="text-xs sm:text-sm font-en text-slate-800 dark:text-slate-200 line-through decoration-rose-400/70 select-text">
                     {currentCard.wrongTrapEn}
                   </p>
                 </div>
                 <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/50 dark:bg-emerald-950/20 p-3 space-y-1">
-                  <div className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
+                  <div className="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 select-none">
                     ✅ شکل طبیعی انگلیسی
                   </div>
-                  <p dir="ltr" className="text-xs sm:text-sm font-en font-semibold text-slate-900 dark:text-slate-100">
+                  <p dir="ltr" className="text-xs sm:text-sm font-en font-semibold text-slate-900 dark:text-slate-100 select-text">
                     {currentCard.naturalEn}
                   </p>
                 </div>
@@ -486,24 +593,28 @@ export default function ActiveCardRunner({
 
               {/* Optional CLB 7 vs CLB 10 Upgrade (for Templates) */}
               {currentCard.clbCompare && (
-                <div className="rounded-xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-3.5 space-y-2.5">
-                  <div className="text-xs font-extrabold text-indigo-800 dark:text-indigo-200">
+                <div
+                  data-selectable-study-text="true"
+                  data-study-unlocked="true"
+                  className="rounded-xl border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-3.5 space-y-2.5"
+                >
+                  <div className="text-xs font-extrabold text-indigo-800 dark:text-indigo-200 select-none">
                     📈 مقایسه نمره: CLB 7 در برابر CLB 10
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div className="rounded-lg bg-card border border-card-border p-2.5 space-y-1">
-                      <span dir="ltr" className="inline-block text-[10px] font-en font-black px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span dir="ltr" className="inline-block text-[10px] font-en font-black px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 select-none">
                         CLB 7
                       </span>
-                      <p dir="ltr" className="text-xs font-en text-text-muted leading-relaxed">
+                      <p dir="ltr" className="text-xs font-en text-text-muted leading-relaxed select-text">
                         {currentCard.clbCompare.clb7}
                       </p>
                     </div>
                     <div className="rounded-lg bg-card border border-indigo-300 dark:border-indigo-700 p-2.5 space-y-1">
-                      <span dir="ltr" className="inline-block text-[10px] font-en font-black px-2 py-0.5 rounded bg-indigo-600 text-white">
+                      <span dir="ltr" className="inline-block text-[10px] font-en font-black px-2 py-0.5 rounded bg-indigo-600 text-white select-none">
                         CLB 10+
                       </span>
-                      <p dir="ltr" className="text-xs font-en font-semibold text-text-main leading-relaxed">
+                      <p dir="ltr" className="text-xs font-en font-semibold text-text-main leading-relaxed select-text">
                         {currentCard.clbCompare.clb10}
                       </p>
                     </div>
@@ -511,24 +622,47 @@ export default function ActiveCardRunner({
                 </div>
               )}
 
-              {/* Practice / Fix Reinforcement */}
-              <div className="rounded-xl border border-card-border bg-surface p-3 flex flex-wrap items-center justify-between gap-2">
-                <div className="space-y-0.5 min-w-0 flex-1">
-                  <div className="text-[11px] font-extrabold text-text-muted">
-                    🗣️ جمله کامل برای تکرار با صدای بلند:
+              {/* Practice / Fix Reinforcement + RTL Persian Translation Box */}
+              <div className="rounded-xl border border-card-border bg-surface p-3.5 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    data-selectable-study-text="true"
+                    data-study-unlocked="true"
+                    className="space-y-0.5 min-w-0 flex-1"
+                  >
+                    <div className="text-[11px] font-extrabold text-text-muted select-none">
+                      🗣️ جمله کامل برای تکرار با صدای بلند:
+                    </div>
+                    <p dir="ltr" className="text-xs sm:text-sm font-en font-semibold text-text-main leading-relaxed select-text">
+                      {currentCard.practiceFixEn}
+                    </p>
                   </div>
-                  <p dir="ltr" className="text-xs sm:text-sm font-en font-semibold text-text-main leading-relaxed">
-                    {currentCard.practiceFixEn}
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => speakEnglish(currentCard.practiceFixEn)}
+                    className="px-3 py-1.5 rounded-lg border border-card-border bg-card hover:bg-primary/10 text-xs font-bold text-text-main transition cursor-pointer shrink-0"
+                    title="پخش تلفظ انگلیسی"
+                  >
+                    🔊 تلفظ
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => speakEnglish(currentCard.practiceFixEn)}
-                  className="px-3 py-1.5 rounded-lg border border-card-border bg-card hover:bg-primary/10 text-xs font-bold text-text-main transition cursor-pointer shrink-0"
-                  title="پخش تلفظ انگلیسی"
+
+                {/* Clean RTL Persian Translation Box */}
+                <div
+                  dir="rtl"
+                  className="pt-2 border-t border-card-border/70 text-xs sm:text-sm text-text-main leading-relaxed"
                 >
-                  🔊 تلفظ
-                </button>
+                  <span className="font-extrabold text-primary ml-1.5">ترجمه فارسی:</span>
+                  {practiceTrLoading ? (
+                    <span className="text-text-muted italic">در حال ترجمه...</span>
+                  ) : practiceTrFa ? (
+                    <span>{practiceTrFa}</span>
+                  ) : (
+                    <span className="text-text-muted">
+                      {currentCard.whyFa}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {/* 3 SRS Rating Buttons */}

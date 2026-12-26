@@ -37,6 +37,7 @@ export interface LearningCard {
   wrongTrapEn: string; // ❌ Persian-speaker literal/common mistake
   naturalEn: string; // ✅ Natural high-scoring English
   practiceFixEn: string; // Full corrected/upgraded sentence for reinforcement
+  practiceFixFa?: string; // Optional pre-written Persian translation of practiceFixEn
   clbCompare?: {
     clb7: string;
     clb10: string;

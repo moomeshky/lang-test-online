@@ -4,6 +4,7 @@ import React from "react";
 import { Flame, Bookmark } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import type { QuestionAttemptStats } from "@/lib/submissionsRepo";
+import { formatCelpipPracticeScore } from "@/lib/celpipScoring";
 
 export interface TaskQuestionCardProps {
   question: ExamQuestion;
@@ -68,7 +69,40 @@ export default function TaskQuestionCard({
       ? Number((stats as unknown as Record<string, unknown>).last_score)
       : null;
 
-  const maxScore = isPte ? 90 : question.exam_type === "celpip" ? 12 : 90;
+  const isCelpip = String(question.exam_type || "").toLowerCase().includes("celpip");
+  const inferredSkill = (() => {
+    const sk = String(question.skill || "").toLowerCase();
+    if (sk === "listening" || sk === "reading" || sk === "writing" || sk === "speaking") return sk;
+    const tc = String(question.task_code || "").toLowerCase();
+    if (tc.startsWith("celpip_l")) return "listening";
+    if (tc.startsWith("celpip_r")) return "reading";
+    if (tc.startsWith("celpip_w")) return "writing";
+    if (tc.startsWith("celpip_s")) return "speaking";
+    return sk;
+  })();
+  const isCelpipObjectiveLR = isCelpip && (inferredSkill === "listening" || inferredSkill === "reading");
+  const maxScore = isPte ? 90 : isCelpip ? 12 : 90;
+  const statsRec = stats as unknown as Record<string, unknown> | undefined;
+  const rawCorrect = typeof statsRec?.correct_count === "number" ? statsRec.correct_count : null;
+  const rawTotal = typeof statsRec?.total_count === "number" ? statsRec.total_count : null;
+  const celpipDisplayScore = isCelpip
+    ? formatCelpipPracticeScore({
+        skill: inferredSkill,
+        score: rawScore,
+        correct: rawCorrect,
+        total: rawTotal,
+      })
+    : null;
+  const scoreRatio =
+    rawScore === null
+      ? 0
+      : isCelpipObjectiveLR
+      ? rawCorrect !== null && rawTotal && rawTotal > 0
+        ? rawCorrect / rawTotal
+        : rawScore / 100
+      : isCelpip && rawScore > 12
+      ? rawScore / 100
+      : rawScore / maxScore;
 
   // شماره سوال (مثلاً #4 یا #147) — جلوگیری از نمایش شناسه‌های طولانی مثل #pte-core-read-aloud-7e10...
   const resolveCleanQuestionNumber = (): string => {
@@ -197,22 +231,36 @@ export default function TaskQuestionCard({
       {/* سمت راست (LTR): آخرین نمره (My Score) + دکمه Practice * N + نشانک */}
       <div className="flex items-center gap-4 sm:gap-6 shrink-0 font-en">
         {/* ستون نمره (My Score) */}
-        <div className="w-16 text-right">
+        <div className="min-w-[68px] text-right whitespace-nowrap">
           {rawScore !== null && rawScore > 0 ? (
-            <span className="text-xs sm:text-sm font-bold text-text-muted">
-              <strong
-                className={
-                  rawScore >= maxScore * 0.85
+            isCelpip && celpipDisplayScore ? (
+              <span
+                className={`text-xs sm:text-sm font-bold ${
+                  scoreRatio >= 0.85
                     ? "text-emerald-600 dark:text-emerald-400"
-                    : rawScore >= maxScore * 0.65
+                    : scoreRatio >= 0.65
                     ? "text-amber-600 dark:text-amber-400"
                     : "text-rose-600 dark:text-rose-400"
-                }
+                }`}
               >
-                {rawScore}
-              </strong>{" "}
-              / {maxScore}
-            </span>
+                {celpipDisplayScore}
+              </span>
+            ) : (
+              <span className="text-xs sm:text-sm font-bold text-text-muted">
+                <strong
+                  className={
+                    scoreRatio >= 0.85
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : scoreRatio >= 0.65
+                      ? "text-amber-600 dark:text-amber-400"
+                      : "text-rose-600 dark:text-rose-400"
+                  }
+                >
+                  {rawScore}
+                </strong>{" "}
+                / {maxScore}
+              </span>
+            )
           ) : (
             <span className="text-xs text-text-muted/40 font-mono">—</span>
           )}

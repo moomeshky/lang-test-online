@@ -36,8 +36,11 @@ import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
 import { formatReadingPassage } from "@/lib/formatReadingPassage";
 import {
+  celpipListeningRawToClb,
+  celpipReadingRawToClb,
+} from "@/lib/celpipScoring";
+import {
   clearCelpipMockCheckpoint,
-  estimateCelpipClb,
   getCelpipMockCheckpoint,
   saveCelpipMockAttempt,
   saveCelpipMockCheckpoint,
@@ -598,8 +601,10 @@ export default function CelpipFullMockRunner({
       }
     }
 
-    const lClb = estimateCelpipClb(lCorrect, lTotal);
-    const rClb = estimateCelpipClb(rCorrect, rTotal);
+    const lEst = celpipListeningRawToClb(lCorrect, lTotal || 38);
+    const rEst = celpipReadingRawToClb(rCorrect, rTotal || 38);
+    const lClb = lEst.numericBand;
+    const rClb = rEst.numericBand;
     const avgClb = Math.round(((lClb + rClb) / 2) * 10) / 10;
 
     const w1Words = (writingTexts["celpip_w_task1"] || "").trim().split(/\s+/).filter(Boolean).length;
@@ -610,9 +615,11 @@ export default function CelpipFullMockRunner({
       lCorrect,
       lTotal,
       lClb,
+      lEst,
       rCorrect,
       rTotal,
       rClb,
+      rEst,
       avgClb,
       w1Words,
       w2Words,
@@ -798,7 +805,7 @@ export default function CelpipFullMockRunner({
       setAiWritingEval((prev) => ({
         ...prev,
         [task.section]: {
-          score: `${data.overall_score ?? "-"}/12 (${data.estimated_clb_or_nclb || ""})`,
+          score: `CLB ${data.overall_score ?? "-"} / 12${data.estimated_clb_or_nclb ? ` (${data.estimated_clb_or_nclb})` : ""}`,
           feedback:
             (Array.isArray(data.strengths) ? data.strengths[0] : "") ||
             "ارزیابی کامل ثبت شد.",
@@ -2740,21 +2747,23 @@ export default function CelpipFullMockRunner({
               <div className="p-4 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 space-y-1">
                 <div className="text-xs font-bold text-violet-700 dark:text-violet-300">Listening</div>
                 <div className="text-2xl font-black text-text-main font-en" dir="ltr">
-                  CLB {scoreSummary.lClb}
+                  {scoreSummary.lEst.label}
                 </div>
-                <div className="text-xs text-text-muted">
-                  {scoreSummary.lCorrect} صحیح از {scoreSummary.lTotal} سوال
+                <div className="text-xs text-text-muted" dir="ltr">
+                  {scoreSummary.lCorrect} / {scoreSummary.lTotal}
                 </div>
+                <div className="text-[10px] text-text-muted/80">برآورد تقریبی جدول Paragon</div>
               </div>
 
               <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-1">
                 <div className="text-xs font-bold text-amber-700 dark:text-amber-300">Reading</div>
                 <div className="text-2xl font-black text-text-main font-en" dir="ltr">
-                  CLB {scoreSummary.rClb}
+                  {scoreSummary.rEst.label}
                 </div>
-                <div className="text-xs text-text-muted">
-                  {scoreSummary.rCorrect} صحیح از {scoreSummary.rTotal} سوال
+                <div className="text-xs text-text-muted" dir="ltr">
+                  {scoreSummary.rCorrect} / {scoreSummary.rTotal}
                 </div>
+                <div className="text-[10px] text-text-muted/80">برآورد تقریبی جدول Paragon</div>
               </div>
 
               <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1">
