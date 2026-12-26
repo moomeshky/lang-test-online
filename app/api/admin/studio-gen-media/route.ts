@@ -6,6 +6,46 @@ const MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1
 const CARTOON_RE = /cartoon|illustrat|watercolor|hand-drawn|ink line|sketch|drawing/i;
 const CARTOON_PREFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, clean uncluttered light background: ";
 
+const FEMALE_VOICES_SET = new Set([
+  "en-US-AvaMultilingualNeural",
+  "en-US-EmmaMultilingualNeural",
+  "en-US-AriaNeural",
+  "en-CA-ClaraNeural",
+  "en-US-JennyNeural",
+]);
+const MALE_VOICES_SET = new Set([
+  "en-US-AndrewMultilingualNeural",
+  "en-US-BrianMultilingualNeural",
+  "en-US-GuyNeural",
+  "en-CA-LiamNeural",
+  "en-US-ChristopherNeural",
+]);
+
+function getListeningSpeakerCastPhrase(taskCode: string, content: Record<string, any>): string {
+  const tc = String(taskCode || "").toLowerCase();
+  if (!["celpip_l1", "celpip_l2", "celpip_l3", "celpip_l5"].includes(tc)) return "";
+  const sv = content?.speaker_voices;
+  if (sv && typeof sv === "object") {
+    const keys = tc === "celpip_l5" ? ["A", "B", "C"] : ["A", "B"];
+    let f = 0;
+    let m = 0;
+    for (const k of keys) {
+      const v = String(sv[k]?.voice || "");
+      if (FEMALE_VOICES_SET.has(v)) f++;
+      else if (MALE_VOICES_SET.has(v)) m++;
+    }
+    if (tc === "celpip_l5") {
+      if (m === 2 && f === 1) return "two men and one woman";
+      if (f === 2 && m === 1) return "two women and one man";
+    } else {
+      if (m === 1 && f === 1) return "one man and one woman";
+      if (f === 2) return "two women";
+      if (m === 2) return "two men";
+    }
+  }
+  return tc === "celpip_l5" ? "three colleagues (two men and one woman)" : "one man and one woman";
+}
+
 async function genImageBytes(prompt: string): Promise<{ buf: Buffer; ct: string; ext: string }> {
   const cfAcc = process.env.CLOUDFLARE_ACCOUNT_ID;
   const cfTok = process.env.CLOUDFLARE_API_TOKEN;
@@ -114,11 +154,16 @@ export async function POST(req: NextRequest) {
       }
     } else {
       const base = String(c.image_prompt || c.prompt_text || row.title || "");
-      const pr = ["celpip_s3", "celpip_s4", "celpip_s8"].includes(t) && !CARTOON_RE.test(base) ? CARTOON_PREFIX + base : base;
+      const castPhrase = getListeningSpeakerCastPhrase(t, c);
+      const withCast = castPhrase
+        ? `Realistic Canadian everyday daylight photograph depicting strictly ${castPhrase} having a natural conversation (never the wrong gender mix), no text overlays: ${row.title || ""} — ${base}`
+        : base;
+      const pr = ["celpip_s3", "celpip_s4", "celpip_s8"].includes(t) && !CARTOON_RE.test(withCast) ? CARTOON_PREFIX + withCast : withCast;
       const img = await genImageBytes(pr);
       const sp = `images/${id}_${Date.now()}.${img.ext}`;
       await sb.storage.from("exam-media").upload(sp, img.buf, { contentType: img.ct, upsert: true });
       c.image_url = `${sb.storage.from("exam-media").getPublicUrl(sp).data.publicUrl}?v=${Date.now()}`;
+      if (castPhrase) c.image_prompt = pr;
     }
     await sb.from("exam_questions").update({ content: c }).eq("id", id);
     return NextResponse.json({ ok: true, content: c });

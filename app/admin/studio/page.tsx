@@ -30,6 +30,24 @@ interface StudioRow {
   content: Record<string, any>;
 }
 
+function getStudioDisplayTitle(r: StudioRow): string {
+  const raw = String(r.title || "").trim();
+  const isGeneric =
+    !raw ||
+    /^(?:listening\s+to\s+)?(?:problem\s+solving|daily\s+(?:life\s+)?conversation|listening\s+for\s+information|news\s+item|discussion|viewpoints)(?:\s*:\s*(?:\(section\)|$))?$/i.test(
+      raw
+    );
+  if (!isGeneric) return raw;
+  const c = r.content || {};
+  const src = String(c.transcript || c.audio_script || c.prompt_text || "")
+    .replace(/\[Section\s*\d+\]/gi, "")
+    .replace(/(?:Speaker\s+[A-C]|Man|Woman)\s*:/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!src) return raw || r.id;
+  return `${raw || r.task_code} — ${src.slice(0, 72)}${src.length > 72 ? "…" : ""}`;
+}
+
 export default function AdminStudioPage() {
   const [text, setText] = useState("");
   const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte">("auto");
@@ -688,7 +706,7 @@ export default function AdminStudioPage() {
             <div className="flex flex-wrap justify-between items-center gap-2">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-base">{r.title}</span>
+                  <span className="font-bold text-base">{getStudioDisplayTitle(r)}</span>
                   {r.status !== "published" && (
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${

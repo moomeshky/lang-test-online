@@ -168,13 +168,49 @@ def upload_public(sb, storage_path, data_bytes, content_type):
     )
     return sb.storage.from_(BUCKET).get_public_url(storage_path)
 
+def detect_speaker_gender_cast(row_id: str, task_code: str, content: dict) -> str:
+    """Detect exact speaker gender cast from stored speaker_voices or deterministic assign_speaker_voices(row_id)."""
+    tc = str(task_code or "").lower()
+    if tc not in ("celpip_l1", "celpip_l2", "celpip_l3", "celpip_l5"):
+        return ""
+    stored = content.get("speaker_voices") if isinstance(content, dict) else None
+    profiles = stored if isinstance(stored, dict) and "A" in stored and "B" in stored else assign_speaker_voices(row_id)
+    female_set = set(FEMALE_VOICES)
+    male_set = set(MALE_VOICES)
+    keys = ("A", "B", "C") if tc == "celpip_l5" else ("A", "B")
+    f_cnt, m_cnt = 0, 0
+    for k in keys:
+        v = str((profiles.get(k) or {}).get("voice") or "")
+        if v in female_set:
+            f_cnt += 1
+        elif v in male_set:
+            m_cnt += 1
+    if tc == "celpip_l5":
+        if m_cnt == 2 and f_cnt == 1:
+            return "two men and one woman"
+        if f_cnt == 2 and m_cnt == 1:
+            return "two women and one man"
+        return "three colleagues"
+    if m_cnt == 1 and f_cnt == 1:
+        return "one man and one woman"
+    if f_cnt == 2:
+        return "two women"
+    if m_cnt == 2:
+        return "two men"
+    return "one man and one woman"
+
 def process_image(sb, api_key, row):
     c = dict(row.get("content") or {})
+    tc = str(row.get("task_code") or "").lower()
+    cast = detect_speaker_gender_cast(str(row.get("id") or ""), tc, c)
+    cast_rule = f"\nSTRICT SPEAKER CAST: The scene MUST depict exactly {cast} having a natural conversation (never the wrong gender mix)." if cast else ""
     prompt = gemini_text(
         api_key,
         f"Write ONE concise, realistic, clean photographic image prompt (no text overlays, no watermarks) "
-        f"for an official CELPIP/PTE exam task.\nTask: {row['task_code']}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}"
+        f"for an official CELPIP/PTE exam task.{cast_rule}\nTask: {row['task_code']}\nTitle: {row['title']}\nContext: {c.get('prompt_text') or c.get('prompt') or ''}"
     )
+    if cast and cast not in prompt.lower():
+        prompt = f"Realistic daylight photograph depicting {cast}: {prompt}"
     img_bytes = imagen_generate(api_key, prompt)
     url = upload_public(sb, f"images/{row['id']}.png", img_bytes, "image/png")
     c["image_url"] = url
@@ -353,6 +389,7 @@ def process_audio(sb, api_key, row, three_speakers=False):
         c["audio_url"] = audio_segments[0]["audio_url"]
         c["transcript"] = "\n\n".join(full_transcript_parts)
         c["audio_script"] = c["transcript"]
+        c["speaker_voices"] = assign_speaker_voices(row["id"])
         # Ensure L1 default segment_index mapping (Q1-2 -> 0, Q3-5 -> 1, Q6-8 -> 2)
         default_map = [0, 0, 1, 1, 1, 2, 2, 2]
         if isinstance(c.get("mcq_items"), list):
@@ -378,6 +415,7 @@ def process_audio(sb, api_key, row, three_speakers=False):
     finally:
         mp3_path.unlink(missing_ok=True)
     c["audio_url"] = url
+    c["speaker_voices"] = used_voices
     c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}" for t in turns if clean_tts_text(t.get("text", "")))
     populate_l123_question_audios(sb, row["id"], tc, c)
     return c, turns

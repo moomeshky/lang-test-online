@@ -490,7 +490,9 @@ HTML = r"""<!DOCTYPE html>
   .b.y{background:#065f46;color:#6ee7b7;}
   .prompts{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;margin-top:10px;direction:ltr;text-align:left;font-size:12px;white-space:pre-wrap;color:#cbd5e1;}
   .note{margin-top:6px;font-size:11px;color:#fbbf24;}
-  #log{background:#020617;border:1px solid #334155;border-radius:10px;padding:10px;font-size:12px;color:#94a3b8;direction:ltr;white-space:pre-wrap;margin-bottom:14px;display:none;}
+  #log{position:fixed;bottom:14px;left:16px;right:16px;max-width:1050px;margin:0 auto;z-index:999;background:#020617;border:1px solid #475569;border-radius:10px;padding:10px 36px 10px 12px;font-size:12px;color:#e2e8f0;direction:ltr;white-space:pre-wrap;max-height:140px;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;}
+  #logClose{position:absolute;top:6px;right:8px;background:transparent;border:0;color:#94a3b8;font-size:16px;padding:2px 6px;cursor:pointer;}
+  body{padding-bottom:110px;}
 </style>
 </head>
 <body>
@@ -512,16 +514,27 @@ HTML = r"""<!DOCTYPE html>
       <option value="describe_image">PTE Describe Image (تصویر)</option>
     </select>
     <input id="limit" type="number" min="1" max="100" value="50" style="width:70px;" />
-    <button onclick="loadRows()">نمایش سوالات قرنطینه</button>
+    <button type="button" onclick="loadRows()">نمایش سوالات قرنطینه</button>
   </div>
-  <div id="log"></div>
+  <div id="log"><button id="logClose" type="button" onclick="document.getElementById('log').style.display='none'">×</button><span id="logTxt"></span></div>
   <div id="list"></div>
 </div>
 <script>
 const logEl = document.getElementById('log');
-function showLog(txt){ logEl.style.display='block'; logEl.textContent=txt; try { logEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {} }
+const logTxt = document.getElementById('logTxt');
+function showLog(txt){ logEl.style.display='block'; logTxt.textContent=txt; }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-async function loadRows(){
+function displayTitle(r){
+  const raw = String(r.title || '').trim();
+  const isGeneric = !raw || /^(?:listening\s+to\s+)?(?:problem\s+solving|daily\s+(?:life\s+)?conversation|listening\s+for\s+information|news\s+item|discussion|viewpoints)(?:\s*:\s*(?:\(section\)|$))?$/i.test(raw);
+  if (!isGeneric) return raw;
+  const c = r.content || {};
+  const src = String(c.transcript || c.audio_script || c.prompt_text || '').replace(/\[Section\s*\d+\]/gi,'').replace(/(?:Speaker\s+[A-C]|Man|Woman)\s*:/gi,'').replace(/\s+/g,' ').trim();
+  if (!src) return raw || r.id;
+  return (raw || r.task_code) + ' — ' + src.slice(0, 72) + (src.length > 72 ? '…' : '');
+}
+async function loadRows(preserveScroll){
+  const prevY = preserveScroll ? window.scrollY : null;
   const task = document.getElementById('task').value;
   const limit = document.getElementById('limit').value;
   const res = await fetch(`/api/rows?task=${encodeURIComponent(task)}&limit=${limit}`);
@@ -538,7 +551,7 @@ async function loadRows(){
     return `<div class="card">
       <div class="row">
         <div style="flex:1;min-width:260px;">
-          <div class="title">${esc(r.title || r.id)}</div>
+          <div class="title">${esc(displayTitle(r))}</div>
           <div class="meta">${esc(r.id)} | ${esc(r.task_code)}${c.shared_pair_id ? ` | pair:${esc(c.shared_pair_id)}` : ''}</div>
           <div class="badges">
             <span class="b ${(r.task_code==='celpip_s5'?([c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length===3):!!c.image_url)?'y':''}">${r.task_code==='celpip_s5'?(`${[c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length}/3 عکس`):(c.image_url?'عکس دارد':'بدون عکس')}</span>
@@ -547,15 +560,15 @@ async function loadRows(){
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="sec" onclick="autoRepairRow('${r.id}', this)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>
-          <button class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>
-          <button class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
+          <button type="button" class="sec" onclick="autoRepairRow('${r.id}', this)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>
+          <button type="button" class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>
+          <button type="button" class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
           <label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>
-          <button onclick="genAudio('${r.id}', this)">تولید صدا</button>
+          <button type="button" onclick="genAudio('${r.id}', this)">تولید صدا</button>
           <button type="button" style="background:#0284c7;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="buildL5Video('${r.id}', this)">ساخت ویدیوی L5</button>
           <label class="btn vidbtn">آپلود MP4<input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)"></label>
-          <button class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>
-          <button style="background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="deleteRow('${r.id}', this)">حذف</button>
+          <button type="button" class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>
+          <button type="button" style="background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="deleteRow('${r.id}', this)">حذف</button>
         </div>
       </div>
       ${s5Grid}
@@ -563,15 +576,18 @@ async function loadRows(){
         <input id="t_${r.id}" value="${esc(r.title||'')}" placeholder="عنوان سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;" />
         <textarea id="p_${r.id}" rows="2" placeholder="متن سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;">${esc(c.prompt_text||c.prompt||'')}</textarea>
         <textarea id="ip_${r.id}" rows="2" placeholder="پرامپت عکس" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;color:#cbd5e1;">${esc(c.image_prompt||'')}</textarea>
-        <div><button class="sec" onclick="saveEdit('${r.id}', this)">ذخیره ویرایش</button></div>
+        <div><button type="button" class="sec" onclick="saveEdit('${r.id}', this)">ذخیره ویرایش</button></div>
       </div>
       ${r.audit_notes ? `<div class="note">${esc(r.audit_notes)}</div>` : ''}
       ${(function(){const tx=[c.transcript,c.audio_script,c.dialogue,c.script,c.passage_text].find(x=>typeof x==="string"&&x.trim())||(Array.isArray(c.segments)?c.segments.map(sg=>sg&&((sg.transcript||sg.text)||"")).filter(Boolean).join("\n\n"):"")||"";return tx?"<div style=\"margin-top:10px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:10px;font-size:12px;line-height:1.6;max-height:180px;overflow-y:auto;white-space:pre-wrap;direction:ltr;text-align:left;\"><div style=\"font-weight:700;color:#93c5fd;margin-bottom:4px;\">Transcript / Script:</div>"+esc(tx)+"</div>":"";})()}
       ${c.audio_url ? `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><audio controls preload="none" src="${esc(c.audio_url)}" style="height:36px;max-width:100%;" onerror="this.nextElementSibling.style.display='inline'"></audio><span style="display:none;color:#fca5a5;font-size:12px;">لینک فعلی فایل صوتی خراب است (404)</span><a href="${esc(c.audio_url)}" target="_blank" style="font-size:11px;color:#60a5fa;">باز کردن فایل صوتی</a></div>` : ""}
       ${imgSrc ? `<div style="margin-top:8px;"><a href="${esc(imgSrc)}" target="_blank" rel="noopener" title="باز کردن عکس در اندازه اصلی" style="display:inline-block;"><img src="${esc(imgSrc)}" style="max-height:240px;max-width:100%;border-radius:8px;border:1px solid #334155;cursor:zoom-in;" onerror="this.parentElement.outerHTML='<span style=&quot;color:#fca5a5;font-size:12px;&quot;>لینک فعلی تصویر خراب است (404)</span>'"></a><div style="margin-top:4px;"><a href="${esc(imgSrc)}" target="_blank" rel="noopener" style="font-size:11px;color:#60a5fa;">باز کردن عکس با اندازه کامل ↗</a></div></div>` : ''}
-      ${prompts.length ? `<div class="prompts"><b>Google Flow Prompts:</b>\n${prompts.map((p,i)=>`[${i+1}] ${esc(p)}`).join('\n\n')}</div><div style="margin-top:6px;"><button class="sec" onclick="copyText(${JSON.stringify(prompts.join('\n\n'))})">کپی پرامپت‌های Flow</button></div>` : ''}
+      ${prompts.length ? `<div class="prompts"><b>Google Flow Prompts:</b>\n${prompts.map((p,i)=>`[${i+1}] ${esc(p)}`).join('\n\n')}</div><div style="margin-top:6px;"><button type="button" class="sec" onclick="copyText(${JSON.stringify(prompts.join('\n\n'))})">کپی پرامپت‌های Flow</button></div>` : ''}
     </div>`;
   }).join('');
+  if (prevY !== null) {
+    requestAnimationFrame(() => window.scrollTo(0, prevY));
+  }
 }
 function copyText(t){ navigator.clipboard.writeText(t); showLog('کپی شد.'); }
 async function buildL5Video(id, btn){
@@ -581,7 +597,7 @@ async function buildL5Video(id, btn){
     const res = await fetch('/api/build-l5-video', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.ok ? 'L5 Video ready! ' + (d.url||'') : (d.error || 'Error'));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'ساخت ویدیوی L5'; }
 }
 async function autoRepairRow(id, btn){
@@ -591,7 +607,7 @@ async function autoRepairRow(id, btn){
     const res = await fetch('/api/auto-repair', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.ok ? ('Repaired ' + id + ': ' + (d.repaired||[]).join(', ') + (d.remaining && d.remaining.length ? '\\nRemaining: ' + d.remaining.join(' | ') : '\\nAll text/MCQ checks passed!')) : (d.error || 'Repair error'));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'تکمیل خودکار (MCQ/متن)'; }
 }
 async function autoGenImg(id, btn){
@@ -601,7 +617,7 @@ async function autoGenImg(id, btn){
     const res = await fetch('/api/generate-image', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.s5 ? `S5: ${d.generated||0}/3 photos generated` + ((d.errors&&d.errors.length)?'\n'+d.errors.join('\n'):'') : (d.ok ? `Generated & synced (${d.synced||0} pair)!\n${d.url}` : (d.error || 'Error')));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'تولید خودکار عکس'; }
 }
 async function makePrompt(id, btn){
@@ -610,7 +626,7 @@ async function makePrompt(id, btn){
     const res = await fetch('/api/image-prompt', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.ok ? `Image prompt saved!\n${d.prompt}` : (d.error || 'Error'));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; }
 }
 async function saveEdit(id, btn){
@@ -622,7 +638,7 @@ async function saveEdit(id, btn){
     const res = await fetch('/api/save-edit', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id, title, prompt_text, image_prompt}) });
     const d = await res.json();
     showLog(d.ok ? `Saved edits for ${id}.` : (d.error || 'Error'));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'ذخیره ویرایش'; }
 }
 async function uploadImg(id, inp){
@@ -640,7 +656,7 @@ async function genAudio(id, btn){
     const res = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.ok ? (d.output || 'Audio generated!') : (d.error || d.output || 'Audio generation error'));
-    await loadRows();
+    await loadRows(true);
   } catch (e) {
     showLog('Audio generation request failed: ' + (e?.message || e));
   } finally { btn.disabled = false; btn.textContent = 'تولید صدا'; }
@@ -659,7 +675,7 @@ async function publishRow(id, btn){
     const res = await fetch('/api/publish', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.ok ? `Published ${id}!` : (d.error || 'Error'));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'انتشار در سایت'; }
 }
 async function deleteRow(id, btn) {
@@ -669,7 +685,7 @@ async function deleteRow(id, btn) {
     const res = await fetch('/api/delete', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
     showLog(d.ok ? 'Deleted ' + id + '!' : (d.error || 'Error'));
-    await loadRows();
+    await loadRows(true);
   } finally { btn.disabled = false; btn.textContent = 'حذف'; }
 }
 loadRows();
@@ -943,6 +959,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 row = SB.table("exam_questions").select("id, task_code, title, content").eq("id", qid).single().execute().data
                 c = dict(row.get("content") or {})
                 prompt = apply_celpip_2d_style(c.get("image_prompt") or make_free_image_prompt(row), str(row.get("task_type") or row.get("task") or row.get("question_type") or row.get("part") or row.get("section") or row.get("id") or ""))
+                tc_low = str(row.get("task_code") or "").lower()
+                if tc_low in ("celpip_l1", "celpip_l2", "celpip_l3"):
+                    prompt = f"Realistic everyday Canadian daylight photo showing exactly one man and one woman having a natural conversation (strictly one man and one woman, never two men or two women), no text overlays: {prompt}"
                 print("FINAL IMG PROMPT:", prompt, flush=True)
                 if any(k in str(row.get("task_code") or row.get("task_type") or row.get("id") or "").lower() for k in ("celpip_s3", "celpip_s4", "celpip_s8", "pair_s3", "pair_s4")) and "simple naive hand-drawn 2d colored cartoon" not in prompt.lower():
                     for _pat in (
