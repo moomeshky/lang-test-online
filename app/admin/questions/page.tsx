@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import QuestionFormModal from "@/components/admin/QuestionFormModal";
+import { getSupabaseClient } from "@/lib/supabase";
 import {
   loadAllQuestions,
   saveQuestion,
@@ -82,6 +83,7 @@ export default function AdminQuestionsPage() {
   const [isAIGeneratorOpen, setIsAIGeneratorOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<ExamQuestion | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [unpublishingId, setUnpublishingId] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   // Pagination
@@ -116,6 +118,29 @@ export default function AdminQuestionsPage() {
       text: next.has(id) ? "وضعیت سوال به غیرفعال تغییر یافت." : "سوال فعال شد.",
     });
     setTimeout(() => setActionMessage(null), 3000);
+  };
+
+  const handleUnpublish = async (id: string) => {
+    setUnpublishingId(id);
+    try {
+      const sb = getSupabaseClient();
+      const token = (await sb?.auth.getSession())?.data.session?.access_token;
+      if (!token) throw new Error("نشست ادمین یافت نشد.");
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ id, action: "unpublish" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در بازگشت به استودیو");
+      setQuestions((prev) => prev.map((q) => (q.id === id ? { ...q, status: "quarantined" } : q)));
+      setActionMessage({ type: "success", text: "سوال به صف قرنطینه /admin/studio منتقل شد (بدون حذف محتوا یا مدیا)." });
+    } catch (err) {
+      setActionMessage({ type: "error", text: err instanceof Error ? err.message : "خطا در بازگشت به استودیو." });
+    } finally {
+      setUnpublishingId(null);
+      setTimeout(() => setActionMessage(null), 3500);
+    }
   };
 
   const handleDelete = async (id: string) => {
@@ -620,7 +645,18 @@ export default function AdminQuestionsPage() {
 
                         {/* Actions */}
                         <td className="py-3.5 px-4 text-center whitespace-nowrap">
-                          <div className="inline-flex items-center gap-1">
+                          <div className="inline-flex items-center gap-1.5">
+                            {(q.status || "published") === "published" && (
+                              <button
+                                type="button"
+                                onClick={() => handleUnpublish(q.id)}
+                                disabled={unpublishingId === q.id}
+                                className="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700 text-[11px] font-bold transition cursor-pointer disabled:opacity-40"
+                                title="خروج از انتشار و انتقال به صف قرنطینه استودیو برای ویرایش یا ترمیم"
+                              >
+                                {unpublishingId === q.id ? "..." : "برگشت به استودیو"}
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => setEditingQuestion(q)}
@@ -634,7 +670,7 @@ export default function AdminQuestionsPage() {
                               onClick={() => handleDelete(q.id)}
                               disabled={deletingId === q.id}
                               className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition cursor-pointer disabled:opacity-40"
-                              title="حذف سوال"
+                              title="حذف دائمی سوال"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
