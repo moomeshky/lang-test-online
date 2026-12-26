@@ -154,6 +154,62 @@ async function callRepairLLM(prompt: string): Promise<Record<string, any> | null
   return null;
 }
 
+function extractL1ThreeSegmentScripts(content: Record<string, any>): [string, string, string] | null {
+  const segs = content.audio_segments;
+  if (Array.isArray(segs) && segs.length === 3) {
+    const texts = segs.map((s: any) => String(s?.script || s?.transcript || "").trim());
+    if (texts.every((t) => t.length >= 40)) {
+      return [texts[0], texts[1], texts[2]];
+    }
+  }
+  const full = String(content.transcript || content.audio_script || "").trim();
+  const m = full.match(/\[Section\s*1\]([\s\S]*?)\[Section\s*2\]([\s\S]*?)\[Section\s*3\]([\s\S]*)/i);
+  if (m) {
+    const t1 = m[1].trim();
+    const t2 = m[2].trim();
+    const t3 = m[3].trim();
+    if (t1.length >= 40 && t2.length >= 40 && t3.length >= 40) {
+      return [t1, t2, t3];
+    }
+  }
+  return null;
+}
+
+async function generateL1SegmentMcqs(
+  segIdx: number,
+  segScript: string,
+  qStart: number,
+  qCount: number
+): Promise<any[] | null> {
+  const prompt = [
+    `You are writing CELPIP Listening Part 1 Section ${segIdx + 1} questions.`,
+    `Generate EXACTLY ${qCount} multiple-choice questions (Q${qStart}–Q${qStart + qCount - 1}) that are STRICTLY and EXCLUSIVELY answerable from the Section ${segIdx + 1} script below.`,
+    `Do NOT reference anything outside this excerpt.`,
+    `\nSECTION ${segIdx + 1} SCRIPT ONLY:\n${segScript}`,
+    `\nReturn ONLY valid JSON: {"mcq_items":[{"prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}`,
+    `Rules: EXACTLY ${qCount} items, 4 distinct realistic options each (no "Option N" or "1) " prefixes), correct_answer MUST be "1"|"2"|"3"|"4".`,
+  ].join("\n");
+
+  const res = await callRepairLLM(prompt);
+  if (!res || !Array.isArray(res.mcq_items) || res.mcq_items.length !== qCount) return null;
+  const letterMap: Record<string, string> = { A: "1", B: "2", C: "3", D: "4" };
+  return res.mcq_items.map((it: any, i: number) => {
+    const qNum = qStart + i;
+    const opts = Array.isArray(it?.options) ? it.options.map((x: any) => String(x || "").trim()).filter(Boolean) : [];
+    let ans = String(it?.correct_answer ?? "1").trim();
+    if (letterMap[ans.toUpperCase()]) ans = letterMap[ans.toUpperCase()];
+    return {
+      id: `l1-q${qNum}`,
+      prompt: String(it?.prompt || "").trim(),
+      question_transcript: String(it?.prompt || "").trim(),
+      options: opts,
+      segment_index: segIdx,
+      correct_answer: ans,
+      explanation_fa: String(it?.explanation_fa || "").trim(),
+    };
+  });
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return NextResponse.json({ success: false, error: auth.error }, { status: auth.status });
@@ -241,7 +297,36 @@ export async function POST(req: NextRequest) {
 
     const expectedMcq = taskSpec?.questionCount ?? 0;
     const hasMcqErr = nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch/i.test(e));
-    if (expectedMcq && hasMcqErr) {
+
+    // Segment-isolated L1 repair: Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
+    let handledL1SegmentedMcqs = false;
+    if (taskCode === "celpip_l1" && hasMcqErr) {
+      const l1SegScripts = extractL1ThreeSegmentScripts(content);
+      if (l1SegScripts) {
+        const [g0, g1, g2] = await Promise.all([
+          generateL1SegmentMcqs(0, l1SegScripts[0], 1, 2),
+          generateL1SegmentMcqs(1, l1SegScripts[1], 3, 3),
+          generateL1SegmentMcqs(2, l1SegScripts[2], 6, 3),
+        ]);
+        if (g0 && g1 && g2) {
+          const oldItems = Array.isArray(content.mcq_items) ? content.mcq_items : [];
+          const combined = [...g0, ...g1, ...g2];
+          content.mcq_items = combined.map((it, idx) => {
+            const prev = oldItems[idx] || {};
+            return {
+              ...prev,
+              ...it,
+              question_audio_url: prev.question_audio_url || undefined,
+              option_images: prev.option_images || undefined,
+            };
+          });
+          repairedFields.push("mcq_items (8, segment-isolated 2+3+3)");
+          handledL1SegmentedMcqs = true;
+        }
+      }
+    }
+
+    if (expectedMcq && hasMcqErr && !handledL1SegmentedMcqs) {
       const optSpec =
         taskCode === "celpip_r3"
           ? `options MUST be ["A","B","C","D","E"] and correct_answer MUST be "1".."5"`

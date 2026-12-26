@@ -130,10 +130,16 @@ Return ONLY valid JSON:
 Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_answer MUST be "1"|"2"|"3"|"4".${hint}${avoid}\nSeed: ${seed}`;
   }
 
-  if (["celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
-    const qCount = taskCode === "celpip_l1" ? 8 : taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 6;
+  if (taskCode === "celpip_l1") {
+    return `Create ONE brand-new CELPIP Listening Part 1 (Problem Solving) 3-section dialogue script (CLB 8-12).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words introducing the problem)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (~100-130 words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words reaching a resolution)"}]}
+Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B. Do NOT include mcq_items yet (they will be generated separately per segment).${hint}${avoid}\nSeed: ${seed}`;
+  }
+
+  if (["celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
+    const qCount = taskCode === "celpip_l2" || taskCode === "celpip_l4" ? 5 : 6;
     const style =
-      taskCode === "celpip_l1" ? "3-segment everyday problem-solving dialogue between Man and Woman" :
       taskCode === "celpip_l2" ? "casual daily life conversation between two friends/colleagues" :
       taskCode === "celpip_l3" ? "expert interview or informative presentation" :
       taskCode === "celpip_l4" ? "Canadian radio news report monologue" :
@@ -190,6 +196,50 @@ ${hint}${avoid}\nSeed: ${seed}`;
 Return ONLY valid JSON:
 {"title":"Short 3-5 word title","prompt_text":"Realistic official-style CELPIP prompt","sample_answer":"CLB 9+ natural spoken response","explanation_fa":"نکته کوتاه فارسی"}
 ${hint}${avoid}\nSeed: ${seed}`;
+}
+
+async function generateL1SegmentGroup(
+  apiKey: string,
+  segIdx: number,
+  segScript: string,
+  qStart: number,
+  qCount: number
+): Promise<any[] | null> {
+  const segPrompt = [
+    `Create EXACTLY ${qCount} CELPIP Listening Part 1 questions (Q${qStart}–Q${qStart + qCount - 1}) grounded STRICTLY and EXCLUSIVELY in Section ${segIdx + 1} below.`,
+    `Do NOT reference facts outside this section.`,
+    `\nSECTION ${segIdx + 1} SCRIPT ONLY:\n${segScript}`,
+    `\nReturn ONLY valid JSON: {"mcq_items":[{"id":"l1-q${qStart}","prompt":"Full question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}`,
+    `Rules: EXACTLY ${qCount} items, 4 distinct options each, correct_answer MUST be "1"|"2"|"3"|"4".`,
+  ].join("\n");
+
+  for (const model of MODELS) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(35000),
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: segPrompt }] }],
+            generationConfig: { responseMimeType: "application/json", temperature: 0.4, maxOutputTokens: 2048 },
+          }),
+        }
+      );
+      if (!res.ok) continue;
+      const txt = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const parsed = JSON.parse(txt.replace(/```json|```/g, "").trim());
+      if (Array.isArray(parsed?.mcq_items) && parsed.mcq_items.length === qCount) {
+        return parsed.mcq_items.map((q: any, idx: number) => ({
+          ...q,
+          id: `l1-q${qStart + idx}`,
+          segment_index: segIdx,
+        }));
+      }
+    } catch {}
+  }
+  return null;
 }
 
 export async function POST(req: NextRequest) {
@@ -263,6 +313,30 @@ export async function POST(req: NextRequest) {
           if (!Array.isArray(j.compare_options) || j.compare_options.length < 2 || !j.compare_counter_option) continue;
           const allOpts = [...j.compare_options, j.compare_counter_option];
           if (allOpts.some((o: any) => !o?.name || !Array.isArray(o?.specs) || o.specs.length < 3)) continue;
+        } else if (taskCode === "celpip_l1") {
+          const segs = Array.isArray(j.audio_segments) ? j.audio_segments : [];
+          if (segs.length !== 3) continue;
+          const segScripts = segs.map((s: any) => String(s?.script || s?.transcript || "").trim());
+          if (segScripts.some((s: string) => s.length < 40)) continue;
+          // Generate Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
+          const [g0, g1, g2] = await Promise.all([
+            generateL1SegmentGroup(apiKey, 0, segScripts[0], 1, 2),
+            generateL1SegmentGroup(apiKey, 1, segScripts[1], 3, 3),
+            generateL1SegmentGroup(apiKey, 2, segScripts[2], 6, 3),
+          ]);
+          if (!g0 || !g1 || !g2) continue;
+          const check = normalizeMcqItems("celpip_l1", [...g0, ...g1, ...g2]);
+          if (!check.ok) continue;
+          j.mcq_items = check.items;
+          j.audio_segments = segScripts.map((sc: string, idx: number) => ({
+            index: idx,
+            label: `Conversation Section ${idx + 1}`,
+            audio_url: "",
+            script: sc,
+            transcript: sc,
+          }));
+          j.transcript = segScripts.map((sc: string, idx: number) => `[Section ${idx + 1}]\n${sc}`).join("\n\n");
+          j.audio_script = j.transcript;
         } else {
           const check = normalizeMcqItems(taskCode, j.mcq_items);
           if (!check.ok) continue;
