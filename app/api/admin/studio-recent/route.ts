@@ -16,8 +16,9 @@ export async function GET(req: NextRequest) {
       .from("exam_questions")
       .select("*")
       .eq("status", "quarantined")
+      .order("updated_at", { ascending: false, nullsFirst: false })
       .order("created_at", { ascending: false })
-      .limit(100),
+      .limit(500),
     sb
       .from("exam_questions")
       .select("task_code")
@@ -33,8 +34,17 @@ export async function GET(req: NextRequest) {
   }
 
   if (error) {
-    const fallback = await sb.from("exam_questions").select("*").eq("status", "quarantined").limit(100);
-    return NextResponse.json({ rows: fallback.data || [], publishedCounts });
+    const fallback = await sb
+      .from("exam_questions")
+      .select("*")
+      .eq("status", "quarantined")
+      .order("created_at", { ascending: false })
+      .limit(500);
+    if (!fallback.error) {
+      return NextResponse.json({ rows: fallback.data || [], publishedCounts });
+    }
+    const bareFallback = await sb.from("exam_questions").select("*").eq("status", "quarantined").limit(500);
+    return NextResponse.json({ rows: bareFallback.data || [], publishedCounts });
   }
   return NextResponse.json({ rows: data || [], publishedCounts });
 }
