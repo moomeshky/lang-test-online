@@ -96,48 +96,195 @@ function extractContentWords5(text: string): Set<string> {
   );
 }
 
-function checkMcqSemanticOverlap(sourceText: string, items: any[], label: string): string | null {
-  const cleanSource = String(sourceText || "").trim();
-  if (cleanSource.length < 150 || !Array.isArray(items) || items.length < 3) return null;
-  const srcWords = extractContentWords5(cleanSource);
-  if (srcWords.size < 10) return null;
+function hasStemMatch(word: string, targetWords: Set<string>): boolean {
+  if (targetWords.has(word)) return true;
+  const prefix = word.slice(0, 5);
+  for (const sw of targetWords) {
+    if (sw.startsWith(prefix)) return true;
+  }
+  return false;
+}
 
-  const mcqText = items
-    .map((it: any) => {
-      const pr = String(it?.prompt || it?.stem || "");
-      const opts = Array.isArray(it?.options) ? it.options.join(" ") : "";
-      return `${pr} ${opts}`;
-    })
-    .join(" ");
-  const mcqWords = extractContentWords5(mcqText);
-  if (mcqWords.size < 8) return null;
-
+function countWordOverlap(words: Set<string>, targetWords: Set<string>): number {
   let matched = 0;
-  for (const w of mcqWords) {
-    if (srcWords.has(w)) {
-      matched++;
-    } else {
-      // Allow simple stem match (first 5 chars, e.g. volunteer/volunteers/volunteering)
-      const prefix = w.slice(0, 5);
-      for (const sw of srcWords) {
-        if (sw.startsWith(prefix)) {
-          matched++;
-          break;
+  for (const w of words) {
+    if (hasStemMatch(w, targetWords)) matched++;
+  }
+  return matched;
+}
+
+function countUniqueOverlap(words: Set<string>, otherWords: Set<string>, assignedWords: Set<string>): number {
+  let matched = 0;
+  for (const w of words) {
+    if (hasStemMatch(w, otherWords) && !hasStemMatch(w, assignedWords)) matched++;
+  }
+  return matched;
+}
+
+function resolveCorrectOptionText(it: any, opts: string[]): string {
+  if (opts.length === 0) return "";
+  if (typeof it?.correct_index === "number" && it.correct_index >= 0 && it.correct_index < opts.length) {
+    return opts[it.correct_index] || "";
+  }
+  const raw = String(it?.correct_answer ?? "").trim();
+  if (!raw) return "";
+  if (/^[1-9]$/.test(raw)) {
+    const idx = Number(raw) - 1;
+    return idx >= 0 && idx < opts.length ? opts[idx] : "";
+  }
+  if (/^[A-E]$/i.test(raw)) {
+    const idx = raw.toUpperCase().charCodeAt(0) - 65;
+    return idx >= 0 && idx < opts.length ? opts[idx] : "";
+  }
+  return "";
+}
+
+function checkMcqSemanticOverlap(
+  sourceText: string,
+  items: any[],
+  label: string,
+  audioSegments?: Array<{ script?: string; transcript?: string }>
+): string[] {
+  const errs: string[] = [];
+  if (!Array.isArray(items) || items.length < 3) return errs;
+
+  const cleanSource = String(sourceText || "").trim();
+  const segTexts = Array.isArray(audioSegments)
+    ? audioSegments.map((s) => String(s?.script || s?.transcript || "").trim())
+    : [];
+  const effectiveSource = cleanSource || segTexts.filter(Boolean).join("\n");
+
+  if (effectiveSource.length >= 150) {
+    const srcWords = extractContentWords5(effectiveSource);
+    if (srcWords.size >= 10) {
+      const mcqText = items
+        .map((it: any) => {
+          const pr = String(it?.prompt || it?.stem || it?.question_transcript || "");
+          const hasImgOpts = Array.isArray(it?.option_images) && it.option_images.filter(Boolean).length >= 3;
+          const opts = hasImgOpts ? "" : Array.isArray(it?.options) ? it.options.join(" ") : "";
+          return `${pr} ${opts}`;
+        })
+        .join(" ");
+      const mcqWords = extractContentWords5(mcqText);
+      if (mcqWords.size >= 8) {
+        const matched = countWordOverlap(mcqWords, srcWords);
+        const ratio = matched / mcqWords.size;
+        if (matched < 2 || ratio < 0.08) {
+          errs.push(
+            `${label} vs. mcq_items semantic mismatch (${matched}/${mcqWords.size} content words matched, ${Math.round(ratio * 100)}% — MCQs appear unrelated to the ${label.toLowerCase()}).`
+          );
+          return errs;
         }
       }
     }
   }
-  const ratio = matched / mcqWords.size;
-  if (matched < 2 || ratio < 0.08) {
-    return `${label} vs. mcq_items semantic mismatch (${matched}/${mcqWords.size} content words matched, ${Math.round(ratio * 100)}% — MCQs appear unrelated to the ${label.toLowerCase()}).`;
+
+  // Per-segment grounding & cross-segment leak check for CELPIP L1 (3 audio_segments)
+  // Default canonical mapping: Q1–Q2 -> seg 0, Q3–Q5 -> seg 1, Q6–Q8 -> seg 2.
+  if (segTexts.length === 3 && segTexts.every((t) => t.length >= 40)) {
+    const segWordSets = segTexts.map((t) => extractContentWords5(t));
+    if (segWordSets.every((s) => s.size >= 5)) {
+      const defaultSegMap = [0, 0, 1, 1, 1, 2, 2, 2];
+      const groupMatched = [0, 0, 0];
+      const groupWords = [0, 0, 0];
+      const groupHasImg = [false, false, false];
+      const groupQNums: number[][] = [[], [], []];
+
+      items.forEach((it: any, idx: number) => {
+        const qNum = idx + 1;
+        const assignedSeg =
+          it?.segment_index === 0 || it?.segment_index === 1 || it?.segment_index === 2
+            ? it.segment_index
+            : defaultSegMap[idx] ?? Math.min(2, Math.floor(idx / 3));
+
+        const stemText = String(it?.prompt || it?.stem || it?.question_transcript || "").trim();
+        const hasImgOpts = Array.isArray(it?.option_images) && it.option_images.filter(Boolean).length >= 3;
+        const validOpts = hasImgOpts
+          ? []
+          : Array.isArray(it?.options)
+            ? it.options.map((o: any) => String(o || "").trim()).filter(Boolean)
+            : [];
+
+        const stemWords = extractContentWords5(stemText);
+        const ansWords = extractContentWords5(resolveCorrectOptionText(it, validOpts));
+        const allWords = extractContentWords5(`${stemText} ${validOpts.join(" ")}`);
+
+        const assignedSet = segWordSets[assignedSeg];
+        const mAssignedAll = countWordOverlap(allWords, assignedSet);
+        const mAssignedAns = countWordOverlap(ansWords, assignedSet);
+        const mAssignedStem = countWordOverlap(stemWords, assignedSet);
+
+        groupMatched[assignedSeg] += mAssignedAll;
+        groupWords[assignedSeg] += allWords.size;
+        if (hasImgOpts) groupHasImg[assignedSeg] = true;
+        groupQNums[assignedSeg].push(qNum);
+
+        let bestOtherSeg = -1;
+        let bestOtherAll = 0;
+        let bestOtherUniqueAns = 0;
+        let bestOtherUniqueStem = 0;
+
+        for (let otherSeg = 0; otherSeg < 3; otherSeg++) {
+          if (otherSeg === assignedSeg) continue;
+          const otherSet = segWordSets[otherSeg];
+          const oAll = countWordOverlap(allWords, otherSet);
+          const oUniqueAns = countUniqueOverlap(ansWords, otherSet, assignedSet);
+          const oUniqueStem = countUniqueOverlap(stemWords, otherSet, assignedSet);
+
+          if (
+            oAll > bestOtherAll ||
+            (oAll === bestOtherAll && oUniqueAns + oUniqueStem > bestOtherUniqueAns + bestOtherUniqueStem)
+          ) {
+            bestOtherSeg = otherSeg;
+            bestOtherAll = oAll;
+            bestOtherUniqueAns = oUniqueAns;
+            bestOtherUniqueStem = oUniqueStem;
+          }
+        }
+
+        if (bestOtherSeg !== -1) {
+          if (mAssignedAll === 0 && bestOtherAll >= 2) {
+            errs.push(
+              `Q${qNum} (assigned to Section ${assignedSeg + 1}) has 0 overlap with audio_segments[${assignedSeg}] but matches Section ${bestOtherSeg + 1} (${bestOtherAll} content words — cross-segment leak).`
+            );
+          } else if (ansWords.size >= 2 && mAssignedAns === 0 && bestOtherUniqueAns >= 2) {
+            errs.push(
+              `Q${qNum} correct answer (assigned to Section ${assignedSeg + 1}) matches Section ${bestOtherSeg + 1} (${bestOtherUniqueAns} unique content words) instead of audio_segments[${assignedSeg}].`
+            );
+          } else if (
+            stemWords.size >= 2 &&
+            mAssignedStem === 0 &&
+            mAssignedAns === 0 &&
+            mAssignedAll <= 1 &&
+            bestOtherUniqueStem >= 2 &&
+            bestOtherAll > mAssignedAll
+          ) {
+            errs.push(
+              `Q${qNum} stem (assigned to Section ${assignedSeg + 1}) matches Section ${bestOtherSeg + 1} (${bestOtherUniqueStem} unique content words) instead of audio_segments[${assignedSeg}].`
+            );
+          }
+        }
+      });
+
+      for (let s = 0; s < 3; s++) {
+        const minWordsForMiss = groupHasImg[s] ? 8 : 5;
+        if (groupQNums[s].length > 0 && groupWords[s] >= minWordsForMiss && groupMatched[s] === 0) {
+          const qLabel = groupQNums[s].map((n) => `Q${n}`).join(", ");
+          errs.push(
+            `L1 Section ${s + 1} questions (${qLabel}) have 0 content-word overlap with audio_segments[${s}] script.`
+          );
+        }
+      }
+    }
   }
-  return null;
+
+  return errs;
 }
 
 export function isValidHttpsMediaUrl(u: unknown): boolean {
   const s = String(u || "").trim();
   if (!s || /\s/.test(s) || !s.startsWith("https://")) return false;
-  if (/\/packTcy\//i.test(s)) return false; // Known dead legacy R2 path
+  if (/\/packTcy\/.*listening\//i.test(s)) return false; // Known dead legacy R2 listening path
   try {
     const parsed = new URL(s);
     return parsed.protocol === "https:" && Boolean(parsed.hostname) && parsed.pathname.length > 1;
@@ -286,8 +433,7 @@ export function validateCelpipRowForPublish(row: {
     });
 
     const readingSource = [passageText, String(c.inline_cloze_text || "")].filter(Boolean).join("\n");
-    const rSemErr = checkMcqSemanticOverlap(readingSource, items, "Passage");
-    if (rSemErr) errors.push(rSemErr);
+    errors.push(...checkMcqSemanticOverlap(readingSource, items, "Passage"));
   }
 
   // --- LISTENING (L1–L6) ---
@@ -348,8 +494,8 @@ export function validateCelpipRowForPublish(row: {
     });
 
     const listeningSource = String(c.transcript || c.audio_script || "").trim();
-    const lSemErr = checkMcqSemanticOverlap(listeningSource, items, "Transcript");
-    if (lSemErr) errors.push(lSemErr);
+    const l1Segs = taskCode === "celpip_l1" && Array.isArray(c.audio_segments) ? c.audio_segments : undefined;
+    errors.push(...checkMcqSemanticOverlap(listeningSource, items, "Transcript", l1Segs));
   }
 
   // --- WRITING (W1–W2) ---

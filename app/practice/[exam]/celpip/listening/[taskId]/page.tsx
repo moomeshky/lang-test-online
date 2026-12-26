@@ -745,6 +745,7 @@ function CelpipListeningContent() {
                                                 <img
                                                     src={imgUrl}
                                                     alt={`Choice ${optIdx + 1}`}
+                                                    onError={(e) => { e.currentTarget.style.display = "none"; }}
                                                     className="w-[175px] h-[112px] object-cover border border-[#cccccc] bg-white"
                                                 />
                                             </label>
@@ -900,6 +901,7 @@ function CelpipListeningContent() {
                                     controls
                                     preload="metadata"
                                     src={activeTrackAudioUrl}
+                                    onError={(e) => { e.currentTarget.title = "Audio failed to load"; }}
                                     className="w-full"
                                 />
                             </div>
@@ -1103,6 +1105,10 @@ function CelpipListeningContent() {
                                                 controls
                                                 preload="none"
                                                 src={item.questionAudioUrl}
+                                                onError={(e) => {
+                                                    e.currentTarget.style.display = "none";
+                                                    setRevealedQuestionText((prev) => ({ ...prev, [item.id]: true }));
+                                                }}
                                                 className="w-full h-9"
                                             />
                                         )}
@@ -1141,6 +1147,7 @@ function CelpipListeningContent() {
                                                             <img
                                                                 src={imgUrl}
                                                                 alt={`Choice ${optIdx + 1}`}
+                                                                onError={(e) => { e.currentTarget.style.display = "none"; }}
                                                                 className="w-[165px] h-[108px] object-cover border border-[#cccccc] bg-white"
                                                             />
                                                             {isItemRevealed && isCorrect && <Check className="w-4 h-4 text-emerald-600 mt-1" />}

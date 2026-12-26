@@ -1,4 +1,4 @@
-﻿import asyncio, os, re, subprocess, sys, tempfile, time
+import asyncio, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import edge_tts

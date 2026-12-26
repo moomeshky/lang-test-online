@@ -1443,6 +1443,7 @@ export default function CelpipFullMockRunner({
                 <img
                   src={part.image_url}
                   alt={`Listening Part ${part.part_number} scene`}
+                  onError={(e) => { e.currentTarget.style.display = "none"; }}
                   className="max-w-[520px] w-full max-h-[300px] object-contain"
                 />
               </div>
@@ -1813,6 +1814,7 @@ export default function CelpipFullMockRunner({
                           <img
                             src={imgUrl}
                             alt={`Choice ${optIdx + 1}`}
+                            onError={(e) => { e.currentTarget.style.display = "none"; }}
                             className="w-[125px] h-[125px] object-cover border border-[#cccccc] bg-white"
                           />
                         </label>
@@ -2093,6 +2095,7 @@ export default function CelpipFullMockRunner({
                     src={part.image_url}
                     alt={`Reading Part ${part.part_number} diagram`}
                     onClick={() => setZoomImageUrl(part.image_url || null)}
+                    onError={(e) => { e.currentTarget.style.display = "none"; }}
                     className="w-full h-auto object-contain cursor-zoom-in transition hover:opacity-95"
                   />
                   <span className="mt-1.5 text-[11px] text-[#53565a] font-medium">
@@ -2349,7 +2352,7 @@ export default function CelpipFullMockRunner({
             </button>
 
             {micCheckUrl && (
-              <audio controls src={micCheckUrl} className="h-10 max-w-xs" />
+              <audio controls src={micCheckUrl} onError={(e) => { e.currentTarget.title = "Audio playback failed"; }} className="h-10 max-w-xs" />
             )}
           </div>
 
@@ -2549,6 +2552,7 @@ export default function CelpipFullMockRunner({
                           <img
                             src={task.compare_counter_option.image_url}
                             alt={task.compare_counter_option.name}
+                            onError={(e) => { e.currentTarget.style.display = "none"; }}
                             className="w-full h-[260px] sm:h-[340px] lg:h-[380px] object-contain"
                           />
                         </div>
@@ -2600,6 +2604,7 @@ export default function CelpipFullMockRunner({
                           <img
                             src={chosenCard.image_url}
                             alt={chosenCard.name}
+                            onError={(e) => { e.currentTarget.style.display = "none"; }}
                             className="w-full h-[260px] sm:h-[340px] lg:h-[380px] object-contain"
                           />
                         </div>
@@ -2685,7 +2690,7 @@ export default function CelpipFullMockRunner({
                 <div className="text-xs font-semibold text-[#222222] font-en">
                   Recorded Response ({savedRec.durationSec}s):
                 </div>
-                <audio controls src={savedRec.url} className="w-full h-9" />
+                <audio controls src={savedRec.url} onError={(e) => { e.currentTarget.title = "Audio playback failed"; }} className="w-full h-9" />
               </div>
             )}
           </div>
@@ -2825,7 +2830,7 @@ export default function CelpipFullMockRunner({
                         {rec ? `ضبط شده (${rec.durationSec}s)` : "ضبط نشده"}
                       </span>
                     </div>
-                    {rec && <audio controls src={rec.url} className="w-full h-9" />}
+                    {rec && <audio controls src={rec.url} onError={(e) => { e.currentTarget.title = "Audio playback failed"; }} className="w-full h-9" />}
                   </div>
                 );
               })}
@@ -3008,6 +3013,7 @@ export default function CelpipFullMockRunner({
           <img
             src={zoomImageUrl}
             alt="Enlarged reading diagram"
+            onError={(e) => { e.currentTarget.style.display = "none"; }}
             className="max-h-[92vh] max-w-[94vw] object-contain rounded-xl shadow-2xl border border-white/15 bg-white"
           />
         </div>

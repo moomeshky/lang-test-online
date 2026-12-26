@@ -529,6 +529,7 @@ function CelpipReadingContent() {
                                     src={currentQ?.content?.image_url || currentQ?.metadata?.image_url}
                                     alt={currentQ?.title || "Reading Diagram"}
                                     onClick={() => setZoomImageUrl(currentQ?.content?.image_url || currentQ?.metadata?.image_url || null)}
+                                    onError={(e) => { e.currentTarget.style.display = "none"; }}
                                     className="w-full h-auto object-contain rounded-lg cursor-zoom-in transition hover:opacity-95"
                                 />
                                 <span className="mt-2 text-[11px] text-slate-400 font-medium">
@@ -874,6 +875,7 @@ function CelpipReadingContent() {
                     <img
                         src={zoomImageUrl}
                         alt="Full size reading diagram"
+                        onError={(e) => { e.currentTarget.style.display = "none"; }}
                         className="max-h-[90vh] max-w-[92vw] object-contain rounded-xl shadow-2xl border border-white/15"
                     />
                 </div>

@@ -16,7 +16,6 @@ const MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
   "gemini-3.1-flash-lite",
-  "gemini-2.5-flash-lite",
 ];
 
 const SUPPORTED_TASKS = CELPIP_SUPPORTED_TASK_CODES;

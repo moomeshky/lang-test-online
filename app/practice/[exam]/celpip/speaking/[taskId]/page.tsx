@@ -979,6 +979,7 @@ function CelpipSpeakingContent() {
                                                         <img
                                                             src={slot.opt.image_url}
                                                             alt={slot.opt.name || "Comparison Option"}
+                                                            onError={(e) => { e.currentTarget.style.display = "none"; }}
                                                             className="w-full h-full object-contain select-none"
                                                             loading="eager"
                                                         />
@@ -1361,6 +1362,7 @@ function CelpipSpeakingContent() {
                         <img
                             src={zoomImageUrl}
                             alt="Zoomed Visual Prompt"
+                            onError={(e) => { e.currentTarget.style.display = "none"; }}
                             className="max-h-[84vh] w-auto object-contain rounded-xl"
                         />
                     </div>

@@ -35,7 +35,7 @@ def apply_celpip_2d_style(prompt: str, task_type: str) -> str:
         s = f"{s}, {CELPIP_S8_EXTRA}"
     return s
 
-import base64, http.server, json, os, re, socketserver, subprocess, sys, urllib.parse, urllib.request
+import base64, http.server, json, os, re, socketserver, subprocess, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from supabase import create_client
 
@@ -431,7 +431,6 @@ def update_row_content(qid, c):
     SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
 
 def generate_free_image_bytes(prompt):
-    import urllib.error
     try:
         return _generate_free_image_bytes_once(prompt)
     except urllib.error.HTTPError as e:
@@ -695,7 +694,7 @@ loadRows();
 def _call_repair_llm(prompt: str):
     gkey = ENV.get("GEMINI_API_KEY")
     if gkey:
-        for model in ("gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-2.5-flash"):
+        for model in ("gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"):
             try:
                 u = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(gkey)}"
                 payload = json.dumps({
@@ -1047,7 +1046,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send_response(404); self.end_headers()
 
 class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
-    allow_reuse_address = True
+    allow_reuse_address = False
 
 if __name__ == "__main__":
     with ReusableThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
