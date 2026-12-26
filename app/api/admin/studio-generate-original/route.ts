@@ -225,7 +225,7 @@ Rules: EXACTLY 8 mcq_items with real question stems. 4 options each. correct_ans
     return `Create ONE brand-new CELPIP Listening Part 1 (Problem Solving) 3-section dialogue script (${diff.clb}).
 Return ONLY valid JSON:
 {"title":"Short 3-5 word everyday scenario title","prompt_text":"Listen to the conversation in 3 sections and answer the 8 questions.","audio_segments":[{"index":0,"label":"Conversation Section 1","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words introducing the problem)"},{"index":1,"label":"Conversation Section 2","script":"Speaker A: ...\\nSpeaker B: ... (~100-130 words exploring options/details)"},{"index":2,"label":"Conversation Section 3","script":"Speaker A: ...\\nSpeaker B: ... (~90-120 words reaching a resolution)"}]}
-Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B. Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
+Rules: EXACTLY 3 audio_segments (index 0, 1, 2) forming one coherent Canadian English problem-solving dialogue between Speaker A and Speaker B. Use ONLY plain "Speaker A:" and "Speaker B:" labels (NO custom role names like "Homeowner:" or "Representative:"), with EVERY turn on its own newline (\\n). Do NOT include mcq_items yet (they will be generated separately per segment).${meta}\nSeed: ${seed}`;
   }
 
   if (["celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6"].includes(taskCode)) {
@@ -441,7 +441,13 @@ export async function POST(req: NextRequest) {
         } else if (taskCode === "celpip_l1") {
           const segs = Array.isArray(j.audio_segments) ? j.audio_segments : [];
           if (segs.length !== 3) continue;
-          const segScripts = segs.map((s: any) => String(s?.script || s?.transcript || "").trim());
+          const segScripts = segs.map((s: any) =>
+            String(s?.script || s?.transcript || "")
+              .replace(/\r\n/g, "\n")
+              .replace(/(?:^|\n|\s+)(Speaker\s+[A-C])\s*:\s*(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s*:\s*)?/g, "\n$1: ")
+              .replace(/\n{2,}/g, "\n")
+              .trim()
+          );
           if (segScripts.some((s: string) => s.length < 40)) continue;
           // Generate Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
           const [g0, g1, g2] = await Promise.all([

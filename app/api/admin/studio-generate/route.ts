@@ -4,6 +4,51 @@ import { createClient } from "@supabase/supabase-js";
 import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "@/lib/questionsRepo";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 import { checkDuplicateContent, stripLeadingClozeIntro } from "@/lib/celpipPublishGate";
+import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
+
+const TOPIC_CATEGORIES = [
+  "Workplace",
+  "Housing/Landlord",
+  "Healthcare",
+  "Community/Events",
+  "Travel/Transit",
+  "Retail/Customer Service",
+  "Education/Training",
+  "Technology/Software",
+  "Environment/City Services",
+  "Personal/Family",
+] as const;
+
+const CATEGORY_KEYWORDS: Record<(typeof TOPIC_CATEGORIES)[number], RegExp> = {
+  Workplace: /\b(office|boss|manager|coworker|colleague|shift|salary|meeting|company|job|workplace|hr|employee|promotion)\b/i,
+  "Housing/Landlord": /\b(apartment|landlord|rent|lease|tenant|condo|building|neighbour|neighbor|plumbing|heating|balcony|roof)\b/i,
+  Healthcare: /\b(doctor|clinic|hospital|dentist|pharmacy|medicine|appointment|health|patient|nurse|prescription|medical)\b/i,
+  "Community/Events": /\b(community|volunteer|festival|charity|library|park|club|centre|center|concert|neighbourhood|event|museum)\b/i,
+  "Travel/Transit": /\b(bus|train|flight|airport|hotel|transit|subway|ticket|trip|vacation|commute|shuttle|ferry|travel|luggage)\b/i,
+  "Retail/Customer Service": /\b(store|shop|refund|warranty|order|delivery|receipt|restaurant|cafe|customer|purchase|product|return)\b/i,
+  "Education/Training": /\b(school|college|university|course|class|teacher|professor|student|workshop|training|tuition|exam|campus)\b/i,
+  "Technology/Software": /\b(software|app|computer|laptop|internet|wifi|phone|website|account|password|login|system|tech|printer)\b/i,
+  "Environment/City Services": /\b(recycling|garbage|waste|energy|solar|water|city|municipal|council|traffic|bike|green|climate|pollution)\b/i,
+  "Personal/Family": /\b(friend|family|wedding|birthday|parent|sister|brother|child|pet|dog|hobby|dinner|gift|gym)\b/i,
+};
+
+function resolveTopicCategory(raw: unknown, title: string, content: Record<string, any>): string {
+  const s = String(raw || "").trim();
+  if ((TOPIC_CATEGORIES as readonly string[]).includes(s)) return s;
+  const blob = `${title} ${String(content.prompt_text || "").slice(0, 250)} ${String(content.passage_text || "").slice(0, 250)} ${String(content.transcript || content.audio_script || "").slice(0, 250)}`;
+  for (const cat of TOPIC_CATEGORIES) {
+    if (CATEGORY_KEYWORDS[cat].test(blob)) return cat;
+  }
+  return "Community/Events";
+}
+
+function normalizeDialogueNewlines(script: string): string {
+  return String(script || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/(?:^|\n|\s+)(Speaker\s+[A-C])\s*:\s*(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s*:\s*)?/g, "\n$1: ")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+}
 
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
@@ -174,9 +219,11 @@ export async function POST(req: NextRequest) {
       "- celpip_s5: MUST include content.compare_options (array of 2 objects: { label: 'Option A'|'Option B', title, bullets: string[], price?, image_prompt }) AND content.compare_counter_option ({ label: 'Option C', title, bullets: string[], price?, image_prompt }). Every option MUST have its own clear visual image_prompt!",
       "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky in simple 2D CELPIP cartoon style drawn as a simple naive hand-drawn 2D ink-and-watercolor sketch on a plain uncluttered white background.",
       "- celpip_r2: image_prompt MUST specify a clean flat brochure/schedule diagram WITH readable English headings/labels. MUST ALSO include content.inline_cloze_text (an email with headers Subject:/To:/From: and EXACTLY 5 inline blanks written as [[BLANK:1]], [[BLANK:2]], [[BLANK:3]], [[BLANK:4]], [[BLANK:5]]) AND content.mcq_items (array of EXACTLY 8 objects with id 'r2-q1'..'r2-q8', options: 4 distinct strings, correct_answer: '1'|'2'|'3'|'4' (1-based), prompt: 'Blank #1'..'Blank #5' for Q1-Q5 and full comprehension question stems for Q6-Q8, plus explanation_fa).",
+      "- celpip_l1: MUST output content.audio_segments as an array of EXACTLY 3 sequential conversation parts ([{ index: 0, label: 'Conversation Section 1', script: 'Speaker A: ...\\nSpeaker B: ...' }, { index: 1, ... }, { index: 2, ... }]). Use ONLY plain 'Speaker A:' and 'Speaker B:' labels (NO custom role names like 'Homeowner:' or 'Agent:'), with EVERY turn on its own newline (\\n). Also output content.mcq_items with EXACTLY 8 items (Q1-Q2 segment_index: 0, Q3-Q5 segment_index: 1, Q6-Q8 segment_index: 2), each strictly grounded in its assigned section, with 4 options and 1-based correct_answer '1'|'2'|'3'|'4'.",
       "- celpip_l4 (~220 words), celpip_l5 (~310 words, 3 speakers A/B/C + 6 sequential 8s-10s Google Flow prompts in content.video_prompts), celpip_l6 (~400 words).",
-      "- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.",
-      'Return ONLY valid JSON array: [{ "exam_type": "celpip"|"pte", "skill": string, "task_code": string, "task_title": string, "title": string, "difficulty": "Easy"|"Medium"|"Hard", "content": { "prompt_text": string, "passage_text"?: string, "audio_script"?: string, "image_prompt"?: string, "video_prompts"?: string[], "compare_options"?: any[], "compare_counter_option"?: any, "sample_answer"?: string, "explanation_fa"?: string } }]',
+      `- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.`,
+      `- Tag every draft with difficulty_tier ("easy"|"medium"|"hard") and topic_category (strictly one of: ${TOPIC_CATEGORIES.join(", ")}).`,
+      'Return ONLY valid JSON array: [{ "exam_type": "celpip"|"pte", "skill": string, "task_code": string, "task_title": string, "title": string, "difficulty": "Easy"|"Medium"|"Hard", "difficulty_tier": "easy"|"medium"|"hard", "topic_category": string, "content": { "prompt_text": string, "passage_text"?: string, "audio_script"?: string, "audio_segments"?: any[], "mcq_items"?: any[], "image_prompt"?: string, "video_prompts"?: string[], "compare_options"?: any[], "compare_counter_option"?: any, "sample_answer"?: string, "explanation_fa"?: string } }]',
     ].join("\n");
 
     const parts: Array<Record<string, unknown>> = [{ text: `${sys}\n\nUSER INPUT:\n${text || "(see attached screenshot)"}` }];
@@ -201,11 +248,40 @@ export async function POST(req: NextRequest) {
       const examRaw = String(d.exam_type || "celpip").toLowerCase();
       const exam_type: ExamKey = examRaw === "celpip" ? "celpip" : examRaw === "pte" || examRaw === "pte_core" ? "pte" : (canonicalExamKey(examRaw) as ExamKey) || "celpip";
       const task_code = String(d.task_code || "celpip_w1").toLowerCase().trim();
-      const skill = inferSkill(task_code, d.skill);
+      const canonicalSpec = getCelpipTaskSpec(task_code);
+      const skill = (canonicalSpec?.skill as SkillKey) || inferSkill(task_code, d.skill);
       const title = String(d.title || `${exam_type.toUpperCase()} ${task_code}`).trim().slice(0, 140);
       const c = d.content && typeof d.content === "object" ? { ...d.content } : {};
       if (typeof c.inline_cloze_text === "string") {
         c.inline_cloze_text = stripLeadingClozeIntro(c.inline_cloze_text);
+      }
+
+      // Normalize celpip_l1 3-segment structure & speaker turn newlines from canonical spec
+      if (task_code === "celpip_l1" && Array.isArray(c.audio_segments) && c.audio_segments.length === 3) {
+        const cleanSegs = c.audio_segments.map((seg: any, idx: number) => {
+          const sc = normalizeDialogueNewlines(String(seg?.script || seg?.transcript || ""));
+          return {
+            index: idx,
+            label: `Conversation Section ${idx + 1}`,
+            audio_url: String(seg?.audio_url || ""),
+            script: sc,
+            transcript: sc,
+          };
+        });
+        c.audio_segments = cleanSegs;
+        c.transcript = cleanSegs.map((s: any, idx: number) => `[Section ${idx + 1}]\n${s.script}`).join("\n\n");
+        c.audio_script = c.transcript;
+        c.audio_only_questions = true;
+      }
+      if (canonicalSpec?.defaultSegmentMap && Array.isArray(c.mcq_items)) {
+        c.mcq_items = c.mcq_items.map((it: any, idx: number) => ({
+          ...it,
+          id: it?.id || `${task_code.replace("celpip_", "")}-q${idx + 1}`,
+          segment_index:
+            it?.segment_index === 0 || it?.segment_index === 1 || it?.segment_index === 2
+              ? it.segment_index
+              : canonicalSpec.defaultSegmentMap![idx] ?? 2,
+        }));
       }
 
       // Duplicate prevention against published + quarantined rows for this task_code
@@ -216,7 +292,14 @@ export async function POST(req: NextRequest) {
         continue;
       }
 
-      const difficulty: Difficulty = d.difficulty === "Hard" ? "Hard" : d.difficulty === "Easy" ? "Easy" : "Medium";
+      const rawTier = String(d.difficulty_tier || d.difficulty || "medium").toLowerCase().trim();
+      const difficultyTier: "easy" | "medium" | "hard" =
+        rawTier === "hard" ? "hard" : rawTier === "easy" ? "easy" : "medium";
+      const difficulty: Difficulty =
+        difficultyTier === "hard" ? "Hard" : difficultyTier === "easy" ? "Easy" : "Medium";
+      const topicCategory = resolveTopicCategory(d.topic_category ?? c.topic_category, title, c);
+      c.difficulty_tier = difficultyTier;
+      c.topic_category = topicCategory;
       const isPair = task_code === "celpip_s3" || task_code === "celpip_s4";
       if (isPair && !sharedPairId) sharedPairId = makeId("pair", title).slice(5);
       if (isPair) c.shared_pair_id = sharedPairId;
@@ -285,9 +368,10 @@ export async function POST(req: NextRequest) {
         exam_type,
         skill,
         task_code,
-        task_title: String(d.task_title || title).trim().slice(0, 140),
+        task_title: String(d.task_title || canonicalSpec?.label || title).trim().slice(0, 140),
         title,
         difficulty,
+        ...(canonicalSpec ? { prep_seconds: canonicalSpec.prepSeconds, duration_seconds: canonicalSpec.durationSeconds } : {}),
         is_prediction: true,
         status: "quarantined" as const,
         curation_tier: "Needs Review" as const,

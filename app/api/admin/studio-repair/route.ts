@@ -153,6 +153,14 @@ async function callRepairLLM(prompt: string): Promise<Record<string, any> | null
   return null;
 }
 
+function normalizeDialogueNewlines(script: string): string {
+  return String(script || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/(?:^|\n|\s+)(Speaker\s+[A-C])\s*:\s*(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2}\s*:\s*)?/g, "\n$1: ")
+    .replace(/\n{2,}/g, "\n")
+    .trim();
+}
+
 function extractL1ThreeSegmentScripts(content: Record<string, any>): [string, string, string] | null {
   const segs = content.audio_segments;
   if (Array.isArray(segs) && segs.length === 3) {
@@ -172,6 +180,26 @@ function extractL1ThreeSegmentScripts(content: Record<string, any>): [string, st
     }
   }
   return null;
+}
+
+async function splitLegacyL1IntoThreeSegments(
+  title: string,
+  flatTranscript: string
+): Promise<[string, string, string] | null> {
+  const prompt = [
+    `Convert this CELPIP Listening Part 1 dialogue ("${title}") into EXACTLY 3 clean chronological sections (Section 1: introducing the problem, Section 2: exploring options/details, Section 3: reaching a resolution).`,
+    `STRICT FORMATTING RULES:`,
+    `- Use ONLY plain "Speaker A:" and "Speaker B:" labels (NO custom role names like "Homeowner:" or "Representative:").`,
+    `- Put EVERY speaker turn on its own newline (\\n).`,
+    `- Keep Speaker A and Speaker B consistent across all 3 sections and preserve the original scenario.`,
+    `\nORIGINAL TRANSCRIPT:\n${flatTranscript.slice(0, 4500)}`,
+    `\nReturn ONLY valid JSON: {"segments":["Speaker A: ...\\nSpeaker B: ...","Speaker A: ...\\nSpeaker B: ...","Speaker A: ...\\nSpeaker B: ..."]}`,
+  ].join("\n");
+  const res = await callRepairLLM(prompt);
+  if (!res || !Array.isArray(res.segments) || res.segments.length !== 3) return null;
+  const cleaned = res.segments.map((s: any) => normalizeDialogueNewlines(String(s || "")));
+  if (cleaned.some((s: string) => s.length < 40)) return null;
+  return [cleaned[0], cleaned[1], cleaned[2]];
 }
 
 async function generateL1SegmentMcqs(
@@ -277,7 +305,13 @@ export async function POST(req: NextRequest) {
   );
 
   const expectedMcq = taskSpec?.questionCount ?? 0;
-  if (needsTitle || nonMediaErrors.length > 0 || (forceMcq && expectedMcq > 0)) {
+  const existingL1SegScripts = taskCode === "celpip_l1" ? extractL1ThreeSegmentScripts(content) : null;
+  const needsL1SegSplit =
+    taskCode === "celpip_l1" &&
+    !existingL1SegScripts &&
+    String(content.transcript || content.audio_script || content.prompt_text || "").trim().length >= 80;
+
+  if (needsTitle || nonMediaErrors.length > 0 || (forceMcq && expectedMcq > 0) || needsL1SegSplit) {
     const sourceText = [
       content.prompt_text ? `PROMPT:\n${content.prompt_text}` : "",
       content.passage_text ? `PASSAGE:\n${content.passage_text}` : "",
@@ -296,36 +330,66 @@ export async function POST(req: NextRequest) {
       schemaHints.push(`"title": "Clean concise title"`);
     }
 
+    let l1SegScripts = existingL1SegScripts;
+    let segmentsRebuilt = false;
+    if (needsL1SegSplit) {
+      const flatSrc = String(content.transcript || content.audio_script || content.prompt_text || "").trim();
+      const splitSegs = await splitLegacyL1IntoThreeSegments(title, flatSrc);
+      if (splitSegs) {
+        l1SegScripts = splitSegs;
+        segmentsRebuilt = true;
+        content.audio_segments = splitSegs.map((sc, idx) => ({
+          index: idx,
+          label: `Conversation Section ${idx + 1}`,
+          audio_url: "",
+          script: sc,
+          transcript: sc,
+        }));
+        content.transcript = splitSegs.map((sc, idx) => `[Section ${idx + 1}]\n${sc}`).join("\n\n");
+        content.audio_script = content.transcript;
+        content.audio_url = "";
+        content.audio_only_questions = true;
+        repairedFields.push("audio_segments (split legacy flat transcript into 3 sections)");
+      }
+    }
+
     const hasMcqErr =
+      segmentsRebuilt ||
       (forceMcq && expectedMcq > 0) ||
       nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch|cross-segment|audio_segments/i.test(e));
 
     // Segment-isolated L1 repair: Q1-Q2 from seg 0 ONLY, Q3-Q5 from seg 1 ONLY, Q6-Q8 from seg 2 ONLY
     let handledL1SegmentedMcqs = false;
-    if (taskCode === "celpip_l1" && hasMcqErr) {
-      const l1SegScripts = extractL1ThreeSegmentScripts(content);
-      if (l1SegScripts) {
-        const [g0, g1, g2] = await Promise.all([
-          generateL1SegmentMcqs(0, l1SegScripts[0], 1, 2),
-          generateL1SegmentMcqs(1, l1SegScripts[1], 3, 3),
-          generateL1SegmentMcqs(2, l1SegScripts[2], 6, 3),
-        ]);
-        if (g0 && g1 && g2) {
-          const oldItems = Array.isArray(content.mcq_items) ? content.mcq_items : [];
-          const combined = [...g0, ...g1, ...g2];
-          content.mcq_items = combined.map((it, idx) => {
-            const prev = oldItems[idx] || {};
-            const promptChanged = forceMcq || String(prev.prompt || prev.question_transcript || "").trim() !== String(it.prompt || "").trim();
-            return {
-              ...prev,
-              ...it,
-              question_audio_url: promptChanged ? undefined : (prev.question_audio_url || undefined),
-              option_images: prev.option_images || undefined,
-            };
-          });
-          repairedFields.push(forceMcq ? "mcq_items (8, forced segment-isolated 2+3+3)" : "mcq_items (8, segment-isolated 2+3+3)");
-          handledL1SegmentedMcqs = true;
-        }
+    if (taskCode === "celpip_l1" && hasMcqErr && l1SegScripts) {
+      const [g0, g1, g2] = await Promise.all([
+        generateL1SegmentMcqs(0, l1SegScripts[0], 1, 2),
+        generateL1SegmentMcqs(1, l1SegScripts[1], 3, 3),
+        generateL1SegmentMcqs(2, l1SegScripts[2], 6, 3),
+      ]);
+      if (g0 && g1 && g2) {
+        const oldItems = Array.isArray(content.mcq_items) ? content.mcq_items : [];
+        const combined = [...g0, ...g1, ...g2];
+        content.mcq_items = combined.map((it, idx) => {
+          const prev = oldItems[idx] || {};
+          const promptChanged =
+            segmentsRebuilt ||
+            forceMcq ||
+            String(prev.prompt || prev.question_transcript || "").trim() !== String(it.prompt || "").trim();
+          return {
+            ...prev,
+            ...it,
+            question_audio_url: promptChanged ? undefined : (prev.question_audio_url || undefined),
+            option_images: prev.option_images || undefined,
+          };
+        });
+        repairedFields.push(
+          segmentsRebuilt
+            ? "mcq_items (8, rebuilt segment-isolated 2+3+3)"
+            : forceMcq
+            ? "mcq_items (8, forced segment-isolated 2+3+3)"
+            : "mcq_items (8, segment-isolated 2+3+3)"
+        );
+        handledL1SegmentedMcqs = true;
       }
     }
 
