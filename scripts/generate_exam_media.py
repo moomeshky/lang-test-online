@@ -190,6 +190,76 @@ AUDIO_SPECS = {
     "celpip_l6": ("2-3 speakers (A, B, C) discussing differing viewpoints (~3 minutes)", "380-450 words"),
 }
 
+NARRATOR_VOICES = [
+    "en-US-JennyNeural",
+    "en-CA-ClaraNeural",
+    "en-US-AvaMultilingualNeural",
+    "en-US-AriaNeural",
+]
+
+def pick_narrator_voice(row_id: str) -> str:
+    """Pick a neutral narrator voice strictly distinct from Speaker A/B dialogue voices."""
+    profiles = assign_speaker_voices(row_id)
+    used = {profiles["A"]["voice"], profiles["B"]["voice"]}
+    for v in NARRATOR_VOICES:
+        if v not in used:
+            return v
+    return "en-US-JennyNeural"
+
+async def synth_single_question_mp3(text: str, out_mp3: Path, voice: str):
+    import edge_tts
+    clean = clean_tts_text(text)
+    if not clean:
+        raise RuntimeError("Empty question text for TTS")
+    try:
+        comm = edge_tts.Communicate(clean, voice)
+        await comm.save(str(out_mp3))
+    except Exception:
+        fb = "en-CA-ClaraNeural" if voice != "en-CA-ClaraNeural" else "en-US-JennyNeural"
+        comm = edge_tts.Communicate(clean, fb)
+        await comm.save(str(out_mp3))
+
+def _is_valid_https_audio_url(u) -> bool:
+    s = str(u or "").strip()
+    return s.startswith("https://") and "/packTcy/" not in s and " " not in s
+
+def populate_l123_question_audios(sb, row_id: str, tc: str, c: dict) -> int:
+    """Synthesize & upload per-question narrator MP3s for celpip_l1/l2/l3 mcq_items."""
+    if tc not in ("celpip_l1", "celpip_l2", "celpip_l3"):
+        return 0
+    items = c.get("mcq_items")
+    if not isinstance(items, list) or not items:
+        return 0
+    narrator_voice = pick_narrator_voice(row_id)
+    generated = 0
+    has_any_valid = False
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            continue
+        existing_url = item.get("question_audio_url")
+        if _is_valid_https_audio_url(existing_url):
+            has_any_valid = True
+            continue
+        q_text = clean_tts_text(item.get("question_transcript") or item.get("prompt") or "")
+        if not q_text:
+            continue
+        item["question_transcript"] = q_text
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+            q_mp3 = Path(tf.name)
+        try:
+            asyncio.run(synth_single_question_mp3(q_text, q_mp3, narrator_voice))
+            q_url = upload_public(sb, f"audio/{row_id}_q{idx + 1}.mp3", q_mp3.read_bytes(), "audio/mpeg")
+            item["question_audio_url"] = q_url
+            generated += 1
+            has_any_valid = True
+        finally:
+            q_mp3.unlink(missing_ok=True)
+    if has_any_valid:
+        c["audio_only_questions"] = True
+    if generated > 0:
+        print(f"  Per-question narrator ({narrator_voice}): generated {generated} MP3(s) for {row_id}", flush=True)
+    return generated
+
 def _split_turns_into_3(turns):
     n = len(turns)
     if n < 3:
@@ -289,6 +359,7 @@ def process_audio(sb, api_key, row, three_speakers=False):
             for idx, item in enumerate(c["mcq_items"]):
                 if isinstance(item, dict) and item.get("segment_index") is None:
                     item["segment_index"] = default_map[idx] if idx < len(default_map) else 2
+        populate_l123_question_audios(sb, row["id"], tc, c)
         return c, all_turns
 
     turns = gemini_text(
@@ -308,6 +379,7 @@ def process_audio(sb, api_key, row, three_speakers=False):
         mp3_path.unlink(missing_ok=True)
     c["audio_url"] = url
     c["transcript"] = "\n".join(f"Speaker {t.get('speaker','A')}: {clean_tts_text(t.get('text',''))}" for t in turns if clean_tts_text(t.get("text", "")))
+    populate_l123_question_audios(sb, row["id"], tc, c)
     return c, turns
 
 def build_flow_prompts(api_key, row, turns):
