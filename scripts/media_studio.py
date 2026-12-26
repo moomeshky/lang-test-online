@@ -547,6 +547,7 @@ async function loadRows(){
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="sec" onclick="autoRepairRow('${r.id}', this)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>
           <button class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>
           <button class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
           <label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>
@@ -582,6 +583,16 @@ async function buildL5Video(id, btn){
     showLog(d.ok ? 'L5 Video ready! ' + (d.url||'') : (d.error || 'Error'));
     await loadRows();
   } finally { btn.disabled = false; btn.textContent = 'ساخت ویدیوی L5'; }
+}
+async function autoRepairRow(id, btn){
+  btn.disabled = true; btn.textContent = 'در حال تکمیل...';
+  showLog('Auto-repairing missing fields / MCQs for ' + id + '...');
+  try {
+    const res = await fetch('/api/auto-repair', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
+    const d = await res.json();
+    showLog(d.ok ? ('Repaired ' + id + ': ' + (d.repaired||[]).join(', ') + (d.remaining && d.remaining.length ? '\nRemaining: ' + d.remaining.join(' | ') : '\nAll text/MCQ checks passed!')) : (d.error || 'Repair error'));
+    await loadRows();
+  } finally { btn.disabled = false; btn.textContent = 'تکمیل خودکار (MCQ/متن)'; }
 }
 async function autoGenImg(id, btn){
   btn.disabled = true; btn.textContent = 'در حال ساخت...';
@@ -662,6 +673,185 @@ loadRows();
 </script>
 </body></html>"""
 
+def _call_repair_llm(prompt: str):
+    gkey = ENV.get("GEMINI_API_KEY")
+    if gkey:
+        for model in ("gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"):
+            try:
+                u = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(gkey)}"
+                payload = json.dumps({
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.25, "maxOutputTokens": 4096},
+                }).encode("utf-8")
+                req = urllib.request.Request(u, data=payload, headers={"Content-Type": "application/json"})
+                resp = json.loads(urllib.request.urlopen(req, timeout=45).read().decode("utf-8"))
+                txt = (((resp.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text") or ""
+                txt = re.sub(r"^```json\s*|\s*```$", "", txt.strip(), flags=re.I)
+                obj = json.loads(txt)
+                if isinstance(obj, dict):
+                    return obj
+            except Exception:
+                continue
+    orkey = ENV.get("OPENROUTER_API_KEY")
+    if orkey:
+        try:
+            payload = json.dumps({
+                "model": "google/gemini-2.5-flash",
+                "response_format": {"type": "json_object"},
+                "temperature": 0.25,
+                "messages": [
+                    {"role": "system", "content": "You are a strict CELPIP exam QA repair assistant. Return ONLY valid JSON."},
+                    {"role": "user", "content": prompt},
+                ],
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                "https://openrouter.ai/api/v1/chat/completions",
+                data=payload,
+                headers={"Authorization": f"Bearer {orkey}", "Content-Type": "application/json"},
+            )
+            resp = json.loads(urllib.request.urlopen(req, timeout=45).read().decode("utf-8"))
+            txt = (((resp.get("choices") or [{}])[0].get("message") or {}).get("content")) or ""
+            txt = re.sub(r"^```json\s*|\s*```$", "", txt.strip(), flags=re.I)
+            obj = json.loads(txt)
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            pass
+    return None
+
+def auto_repair_row(qid: str):
+    row = get_row(qid)
+    tc = str(row.get("task_code") or "").lower().strip()
+    title = str(row.get("title") or "").strip()
+    c = json.loads(json.dumps(row.get("content") or {}))
+    repaired = []
+
+    expected_mcq = {
+        "celpip_l1": 8, "celpip_l2": 5, "celpip_l3": 6, "celpip_l4": 5, "celpip_l5": 8, "celpip_l6": 6,
+        "celpip_r1": 11, "celpip_r2": 8, "celpip_r3": 9, "celpip_r4": 10,
+    }.get(tc, 0)
+    cloze_range = {"celpip_r1": (7, 11), "celpip_r2": (1, 5), "celpip_r4": (6, 10)}.get(tc)
+
+    # Deterministic cloze intro strip
+    if cloze_range and isinstance(c.get("inline_cloze_text"), str) and c["inline_cloze_text"].strip():
+        orig_cl = c["inline_cloze_text"]
+        cl = re.sub(r"^\s*(?:Here is a response to the message\.?|Complete the response by filling in the blanks\.?|Here is a comment from a visitor to the website\.?|Complete the comment by choosing the best option for each blank\.?|Read the following email message about the diagram on the left\.?|Complete the email by filling in the blanks\.?|Select the best choice for each blank[^.\n]*\.?)\s*", "", orig_cl, flags=re.I).lstrip()
+        if cl != orig_cl:
+            c["inline_cloze_text"] = cl
+            repaired.append("inline_cloze_text (stripped intro)")
+
+    needs_title = (not title) or len(title) < 6 or bool(re.search(r"\(Section\)|:\s*\(|crawler_|TBD|TODO|placeholder|:\s*$", title, re.I))
+    items = c.get("mcq_items") if isinstance(c.get("mcq_items"), list) else []
+    needs_mcq = expected_mcq > 0 and (
+        len(items) != expected_mcq
+        or any(
+            (not isinstance(it, dict))
+            or len(it.get("options") or []) < (5 if tc == "celpip_r3" else 4)
+            or (it.get("correct_answer") is None and it.get("correct_index") is None)
+            for it in items
+        )
+    )
+    needs_cloze = bool(cloze_range) and any(f"[[BLANK:{n}]]" not in str(c.get("inline_cloze_text") or "") for n in range(cloze_range[0], cloze_range[1] + 1))
+    needs_w1 = tc == "celpip_w1" and (not str(c.get("email_recipient") or "").strip() or str(c.get("email_tone") or "").lower() not in ("formal", "semi-formal", "informal") or not (3 <= len(c.get("email_bullets") or []) <= 4))
+    needs_w2 = tc == "celpip_w2" and len(c.get("survey_options") or []) != 2
+    needs_s6 = tc == "celpip_s6" and not (re.search(r"choose\s+one", str(c.get("prompt_text") or ""), re.I) and re.search(r"\beither\b", str(c.get("prompt_text") or ""), re.I) and re.search(r"\bor\b", str(c.get("prompt_text") or ""), re.I))
+    needs_s5 = tc == "celpip_s5" and (len(c.get("compare_options") or []) != 2 or not isinstance(c.get("compare_counter_option"), dict))
+
+    instructions, schema_hints = [], []
+    if needs_title:
+        instructions.append("Generate a clean concise 3-6 word CELPIP title grounded in the source text.")
+        schema_hints.append('"title": "Clean concise title"')
+    if needs_mcq:
+        opt_rule = 'options=["A","B","C","D","E"], correct_answer="1".."5"' if tc == "celpip_r3" else 'options=[4 distinct strings], correct_answer="1"|"2"|"3"|"4"'
+        instructions.append(f"Generate EXACTLY {expected_mcq} mcq_items strictly grounded in the transcript/passage ({opt_rule}, plus concise Persian explanation_fa, zero placeholders).")
+        schema_hints.append(f'"mcq_items": [{{"id":"{tc.replace("celpip_", "")}-q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"..."}}]')
+    if needs_cloze and cloze_range:
+        toks = ", ".join(f"[[BLANK:{n}]]" for n in range(cloze_range[0], cloze_range[1] + 1))
+        instructions.append(f"Repair inline_cloze_text containing all 5 exact tokens {toks} with zero leading instruction lines.")
+        schema_hints.append(f'"inline_cloze_text": "... {toks} ..."')
+    if needs_w1:
+        instructions.append("Extract email_recipient, email_tone (formal|semi-formal|informal), and 3-4 email_bullets strictly from the prompt.")
+        schema_hints.append('"email_recipient":"...","email_tone":"formal","email_bullets":["...","...","..."]')
+    if needs_w2:
+        instructions.append("Extract exactly 2 distinct survey_options strings strictly from the prompt.")
+        schema_hints.append('"survey_options":["Option A: ...","Option B: ..."]')
+    if needs_s6:
+        instructions.append("Reformat prompt_text into official CELPIP S6 structure ending with Choose ONE:\\nEITHER\\n...\\nOR\\n...")
+        schema_hints.append('"prompt_text":"...\\n\\nChoose ONE:\\nEITHER\\n...\\nOR\\n..."')
+    if needs_s5:
+        instructions.append("Repair compare_options (2 items) and compare_counter_option (1 item) with clean names (<=50 chars, no price/leaks) and 3 distinct specs each, price=\"\".")
+        schema_hints.append('"compare_options":[{"name":"...","price":"","specs":["...","...","..."]},{"name":"...","price":"","specs":["...","...","..."]}],"compare_counter_option":{"name":"...","price":"","specs":["...","...","..."]}')
+
+    if instructions:
+        src = "\n\n".join(x for x in [
+            f"PROMPT:\n{c.get('prompt_text')}" if c.get("prompt_text") else "",
+            f"PASSAGE:\n{c.get('passage_text')}" if c.get("passage_text") else "",
+            f"INLINE_CLOZE:\n{c.get('inline_cloze_text')}" if c.get("inline_cloze_text") else "",
+            f"TRANSCRIPT:\n{c.get('audio_script') or c.get('transcript')}" if (c.get("audio_script") or c.get("transcript")) else "",
+        ] if x)[:6000]
+        llm_prompt = (
+            f"Repair quarantined CELPIP {tc.upper()} item. Current title: {json.dumps(title)}\n\n"
+            f"SOURCE CONTENT:\n{src}\n\n"
+            f"REQUIRED REPAIRS:\n" + "\n".join(f"{i+1}. {x}" for i, x in enumerate(instructions)) +
+            f"\n\nReturn ONLY valid JSON: {{ {', '.join(schema_hints)} }}"
+        )
+        out = _call_repair_llm(llm_prompt)
+        if isinstance(out, dict):
+            if needs_title and isinstance(out.get("title"), str) and len(out["title"].strip()) >= 4:
+                title = out["title"].strip()[:120]
+                repaired.append("title")
+            if needs_mcq and isinstance(out.get("mcq_items"), list) and len(out["mcq_items"]) == expected_mcq:
+                old_items = items
+                new_items = []
+                for idx, it in enumerate(out["mcq_items"]):
+                    prev = old_items[idx] if idx < len(old_items) and isinstance(old_items[idx], dict) else {}
+                    opts = ["A", "B", "C", "D", "E"] if tc == "celpip_r3" else [str(x).strip() for x in (it.get("options") or []) if str(x).strip()]
+                    new_items.append({
+                        **prev,
+                        "id": f"{tc.replace('celpip_', '')}-q{idx+1}",
+                        "prompt": str(it.get("prompt") or prev.get("prompt") or "").strip(),
+                        "options": opts,
+                        "correct_answer": str(it.get("correct_answer") or "1").strip(),
+                        "explanation_fa": str(it.get("explanation_fa") or prev.get("explanation_fa") or "").strip(),
+                    })
+                c["mcq_items"] = new_items
+                repaired.append(f"mcq_items ({expected_mcq})")
+            if needs_cloze and isinstance(out.get("inline_cloze_text"), str) and out["inline_cloze_text"].strip():
+                c["inline_cloze_text"] = out["inline_cloze_text"].strip()
+                repaired.append("inline_cloze_text")
+            if needs_w1:
+                if out.get("email_recipient"):
+                    c["email_recipient"] = str(out["email_recipient"]).strip(); repaired.append("email_recipient")
+                if str(out.get("email_tone") or "").lower() in ("formal", "semi-formal", "informal"):
+                    c["email_tone"] = str(out["email_tone"]).lower(); repaired.append("email_tone")
+                if isinstance(out.get("email_bullets"), list) and 3 <= len(out["email_bullets"]) <= 4:
+                    c["email_bullets"] = [str(b).strip() for b in out["email_bullets"] if str(b).strip()]; repaired.append("email_bullets")
+            if needs_w2 and isinstance(out.get("survey_options"), list) and len(out["survey_options"]) == 2:
+                c["survey_options"] = [str(o).strip() for o in out["survey_options"]]; repaired.append("survey_options")
+            if needs_s6 and isinstance(out.get("prompt_text"), str) and len(out["prompt_text"].strip()) >= 45:
+                c["prompt_text"] = out["prompt_text"].strip(); repaired.append("prompt_text (S6)")
+            if needs_s5:
+                if isinstance(out.get("compare_options"), list) and len(out["compare_options"]) == 2:
+                    old_o = c.get("compare_options") or []
+                    c["compare_options"] = [{**(old_o[i] if i < len(old_o) and isinstance(old_o[i], dict) else {}), "name": o.get("name"), "price": "", "specs": o.get("specs") or [], "image_url": (old_o[i].get("image_url") if i < len(old_o) and isinstance(old_o[i], dict) else "")} for i, o in enumerate(out["compare_options"])]
+                    repaired.append("compare_options")
+                if isinstance(out.get("compare_counter_option"), dict):
+                    old_c = c.get("compare_counter_option") if isinstance(c.get("compare_counter_option"), dict) else {}
+                    co = out["compare_counter_option"]
+                    c["compare_counter_option"] = {**old_c, "name": co.get("name"), "price": "", "specs": co.get("specs") or [], "image_url": old_c.get("image_url") or ""}
+                    repaired.append("compare_counter_option")
+
+    remaining = []
+    if tc in ("celpip_r2", "celpip_s3", "celpip_s4", "celpip_s8") and not c.get("image_url"):
+        remaining.append("missing image_url")
+    if tc in ("celpip_l1", "celpip_l2", "celpip_l3", "celpip_l4", "celpip_l6") and not c.get("audio_url"):
+        remaining.append("missing audio_url")
+    if tc == "celpip_l5" and not c.get("video_url"):
+        remaining.append("missing video_url")
+    audit_note = "" if not remaining else f"Auto-repaired ({', '.join(repaired) or 'checked'}); remaining: {', '.join(remaining)}"
+    SB.table("exam_questions").update({"title": title, "content": c, "audit_notes": audit_note, "status": "quarantined"}).eq("id", qid).execute()
+    return {"ok": True, "repaired": repaired, "remaining": remaining}
+
 class Handler(http.server.BaseHTTPRequestHandler):
     def _json(self, obj, code=200):
         b = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -695,6 +885,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(ln)
         qs = urllib.parse.parse_qs(u.query)
         try:
+            if u.path == "/api/auto-repair":
+                qid = json.loads(body.decode("utf-8"))["id"]
+                return self._json(auto_repair_row(qid))
             if u.path == "/api/build-l5-video":
                 import subprocess, sys
                 qid = json.loads(body.decode("utf-8"))["id"]

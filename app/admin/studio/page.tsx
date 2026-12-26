@@ -59,6 +59,7 @@ export default function AdminStudioPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<{ title: string; content: Record<string, any> } | null>(null);
   const [saveBusyId, setSaveBusyId] = useState<string | null>(null);
+  const [repairBusyId, setRepairBusyId] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -292,6 +293,34 @@ export default function AdminStudioPage() {
     setExpandedId(r.id);
     setEditingId(r.id);
     setEditDraft({ title: r.title, content: structuredClone(r.content || {}) });
+  };
+
+  const handleAutoRepair = async (id: string) => {
+    setRepairBusyId(id);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-repair", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در تکمیل خودکار");
+      if (data.row) {
+        setRows((prev) => prev.map((r) => (r.id === id ? data.row : r)));
+      }
+      const repaired = Array.isArray(data.repairedFields) && data.repairedFields.length
+        ? `تکمیل شد: ${data.repairedFields.join("، ")}`
+        : "مورد متنی ناقصی برای تکمیل خودکار نبود.";
+      const rem = data.qa?.ok
+        ? "✅ همه قوانین QA پاس شد — آماده انتشار است."
+        : `موارد باقی‌مانده (${data.qa?.errors?.length || 0}): ${(data.qa?.errors || []).slice(0, 2).join(" | ")}`;
+      setWarnings([`${repaired} — ${rem}`]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "خطا در تکمیل خودکار");
+    } finally {
+      setRepairBusyId(null);
+    }
   };
 
   const handleSaveQuickEdit = async (id: string) => {
@@ -666,6 +695,17 @@ export default function AdminStudioPage() {
                       className="px-3 py-1.5 rounded-full border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 text-xs font-bold cursor-pointer"
                     >
                       {isEditing ? "انصراف از ویرایش" : "ویرایش سریع"}
+                    </button>
+                  )}
+                  {r.status !== "published" && !qa.ok && (
+                    <button
+                      type="button"
+                      disabled={repairBusyId === r.id}
+                      onClick={() => handleAutoRepair(r.id)}
+                      className="px-3 py-1.5 rounded-full bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer shadow-xs"
+                      title="تکمیل و اصلاح خودکار عنوان، سوالات MCQ، جای‌خالی‌ها و فیلدهای متنی ناقص بر اساس QA Gate (بدون انتشار خودکار)"
+                    >
+                      {repairBusyId === r.id ? "در حال تکمیل..." : "تکمیل خودکار موارد ناقص"}
                     </button>
                   )}
                   <button
