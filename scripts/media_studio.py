@@ -590,7 +590,7 @@ async function autoRepairRow(id, btn){
   try {
     const res = await fetch('/api/auto-repair', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
     const d = await res.json();
-    showLog(d.ok ? ('Repaired ' + id + ': ' + (d.repaired||[]).join(', ') + (d.remaining && d.remaining.length ? '\nRemaining: ' + d.remaining.join(' | ') : '\nAll text/MCQ checks passed!')) : (d.error || 'Repair error'));
+    showLog(d.ok ? ('Repaired ' + id + ': ' + (d.repaired||[]).join(', ') + (d.remaining && d.remaining.length ? '\\nRemaining: ' + d.remaining.join(' | ') : '\\nAll text/MCQ checks passed!')) : (d.error || 'Repair error'));
     await loadRows();
   } finally { btn.disabled = false; btn.textContent = 'تکمیل خودکار (MCQ/متن)'; }
 }
