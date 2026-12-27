@@ -1509,35 +1509,31 @@ function deriveCleanShortTitle(
 
 
 function sortQuestionsCanonical(arr: ExamQuestion[]): ExamQuestion[] {
-  const parseOrderNum = (v: unknown): number => {
+  const parseOrderNum = (v: unknown): number | null => {
     const s = String(v ?? "").replace(/^#+/, "").trim();
-    if (!/^\d{1,6}$/.test(s)) return 999999;
+    if (!/^\d{1,6}$/.test(s)) return null;
     const n = Number(s);
-    return Number.isFinite(n) && n > 0 ? n : 999999;
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  const mOf = (id: unknown): number | null => {
+    const m = String(id || "").match(/(?:set|s)_?(\d{2})_([ab])/i);
+    if (m) return (Number(m[1]) - 1) * 2 + (m[2].toLowerCase() === "b" ? 2 : 1);
+    const mapped = (swMockOrder as Record<string, number>)[String(id || "")];
+    return typeof mapped === "number" ? mapped : null;
+  };
+  const effectiveNum = (q: ExamQuestion): number => {
+    const explicit = parseOrderNum(q.question_number);
+    if (explicit !== null) return explicit;
+    if (resolveSourceType(q) === "official") {
+      const slot = mOf(q.id);
+      if (slot !== null) return slot;
+    }
+    return 999999;
   };
   return arr.sort((a, b) => {
-    const aExtra = resolveSourceType(a) !== "official" ? 1 : 0;
-    const bExtra = resolveSourceType(b) !== "official" ? 1 : 0;
-    if (aExtra !== bExtra) return aExtra - bExtra;
-    if (aExtra === 0) {
-      const mOf = (id: unknown) => {
-        const m = String(id || "").match(/(?:set|s)_?(\d{2})_([ab])/i);
-        if (m) return (Number(m[1]) - 1) * 2 + (m[2].toLowerCase() === "b" ? 2 : 1);
-        const mapped = (swMockOrder as Record<string, number>)[String(id || "")];
-        return mapped ?? 999999;
-      };
-      const am = mOf(a.id);
-      const bm = mOf(b.id);
-      if (am !== bm) return am - bm;
-    }
-    const an = parseOrderNum(a.question_number);
-    const bn = parseOrderNum(b.question_number);
+    const an = effectiveNum(a);
+    const bn = effectiveNum(b);
     if (an !== bn) return an - bn;
-    if (aExtra === 1) {
-      const at = Date.parse(String((a as { created_at?: string }).created_at || "")) || 0;
-      const bt = Date.parse(String((b as { created_at?: string }).created_at || "")) || 0;
-      if (at !== bt) return at - bt;
-    }
     return String(a.id || "").localeCompare(String(b.id || ""));
   });
 }

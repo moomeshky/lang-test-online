@@ -1,5 +1,6 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { syncCelpipS3ToS4 } from "@/lib/celpipQuestionOrdering";
 
 export async function POST(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -35,7 +36,7 @@ export async function POST(req: NextRequest) {
   if (upErr) return NextResponse.json({ ok: false, error: upErr.message }, { status: 500 });
 
   const publicUrl = `${sb.storage.from("exam-media").getPublicUrl(storagePath).data.publicUrl}?v=${Date.now()}`;
-  const { data: row, error: rErr } = await sb.from("exam_questions").select("content").eq("id", id).single();
+  const { data: row, error: rErr } = await sb.from("exam_questions").select("task_code, content").eq("id", id).single();
   if (rErr) return NextResponse.json({ ok: false, error: rErr.message }, { status: 404 });
 
   const c: Record<string, any> = { ...(row.content || {}) };
@@ -53,6 +54,10 @@ export async function POST(req: NextRequest) {
 
   const { error: uErr } = await sb.from("exam_questions").update({ content: c }).eq("id", id);
   if (uErr) return NextResponse.json({ ok: false, error: uErr.message }, { status: 500 });
+
+  if (String(row.task_code || "").toLowerCase() === "celpip_s3" && field === "image_url") {
+    await syncCelpipS3ToS4(sb, id);
+  }
 
   return NextResponse.json({ ok: true, url: publicUrl, field, content: c });
 }

@@ -10,6 +10,13 @@ import {
   type ExamQuestion,
 } from "@/lib/questionsRepo";
 import { auditExamQuestion } from "@/lib/qaCurationEngine";
+import {
+  getNextQuestionNumber,
+  isOfficialRow,
+  parseNumericQuestionNumber,
+  shiftAndSetQuestionNumber,
+  syncCelpipS3ToS4,
+} from "@/lib/celpipQuestionOrdering";
 
 interface RawQuestionPayload {
   id?: string;
@@ -270,6 +277,43 @@ export async function POST(req: NextRequest) {
     const examQuestionsRecords = normalized.map((n) => n.examQuestionsPayload);
     const flatQuestionsRecords = normalized.map((n) => n.flatQuestionsPayload);
 
+    // Rule 2: auto-append max+1 for unnumbered non-official rows, and shift >= N by +1 on manual renumbering
+    for (const rec of examQuestionsRecords) {
+      if (isOfficialRow(rec)) continue;
+      const taskCode = String(rec.task_code || "").trim();
+      if (!taskCode) continue;
+
+      const { data: existing } = await supabase
+        .from("exam_questions")
+        .select("id, question_number, content")
+        .eq("id", rec.id)
+        .maybeSingle();
+
+      const explicitNum = parseNumericQuestionNumber((rec as any).question_number);
+      const existingNum = parseNumericQuestionNumber(existing?.question_number);
+
+      if (explicitNum !== null) {
+        if (existingNum !== explicitNum) {
+          const shiftRes = await shiftAndSetQuestionNumber(supabase, {
+            id: rec.id,
+            taskCode,
+            targetNum: explicitNum,
+            syncPair: true,
+          });
+          if (!shiftRes.ok) {
+            return NextResponse.json(
+              { success: false, error: shiftRes.error || "Invalid question_number" },
+              { status: 400 }
+            );
+          }
+        }
+        (rec as any).question_number = String(explicitNum);
+      } else if (!existing || existingNum === null) {
+        const nextNum = await getNextQuestionNumber(supabase, taskCode);
+        (rec as any).question_number = String(nextNum);
+      }
+    }
+
     let savedToAny = false;
     let lastError: string | null = null;
     const savedIds: string[] = [];
@@ -319,10 +363,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Auto-sync shared image_url between paired S3 <-> S4 rows
+    // 3. Rule 3: Auto-sync paired celpip_s3 -> celpip_s4 (create or update) and shared image_url
     for (const savedRow of examQuestionsRecords) {
+      if (
+        String(savedRow.task_code || "").toLowerCase() === "celpip_s3" &&
+        !isOfficialRow(savedRow)
+      ) {
+        await syncCelpipS3ToS4(supabase, savedRow.id);
+        continue;
+      }
       const contentObj = savedRow.content as Record<string, unknown> | undefined;
-      const pairId = contentObj?.shared_pair_id;
+      const pairId = contentObj?.pair_id || contentObj?.shared_pair_id;
       if (!pairId) continue;
       const newImg = contentObj?.image_url ?? null;
       const { data: siblings } = await supabase

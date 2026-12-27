@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { validateCelpipRowForPublish } from "@/lib/celpipPublishGate";
+import {
+  getNextQuestionNumber,
+  isOfficialRow,
+  parseNumericQuestionNumber,
+  shiftAndSetQuestionNumber,
+  syncCelpipS3ToS4,
+} from "@/lib/celpipQuestionOrdering";
 
 async function requireAdmin(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -27,7 +34,7 @@ export async function POST(req: NextRequest) {
   if (action === "publish") {
     const { data: existingRow, error: fetchErr } = await auth.sb
       .from("exam_questions")
-      .select("id, exam_type, task_code, title, content")
+      .select("id, exam_type, task_code, title, question_number, content")
       .eq("id", id)
       .single();
     if (fetchErr || !existingRow) {
@@ -44,12 +51,40 @@ export async function POST(req: NextRequest) {
         { status: 422 }
       );
     }
+
+    const updatePatch: Record<string, any> = {
+      status: "published",
+      curation_tier: "Standard",
+    };
+
+    // Auto-append question_number = max + 1 for non-official rows without a numeric question_number
+    if (
+      !isOfficialRow(existingRow) &&
+      parseNumericQuestionNumber(existingRow.question_number) === null &&
+      existingRow.task_code
+    ) {
+      const nextNum = await getNextQuestionNumber(auth.sb, String(existingRow.task_code));
+      updatePatch.question_number = String(nextNum);
+    }
+
     const { error } = await auth.sb
       .from("exam_questions")
-      .update({ status: "published", curation_tier: "Standard" })
+      .update(updatePatch)
       .eq("id", id);
     if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
-    return NextResponse.json({ success: true, id, status: "published" });
+
+    let s4Sync = null;
+    if (String(existingRow.task_code || "").toLowerCase() === "celpip_s3" && !isOfficialRow(existingRow)) {
+      s4Sync = await syncCelpipS3ToS4(auth.sb, id);
+    }
+
+    return NextResponse.json({
+      success: true,
+      id,
+      status: "published",
+      question_number: updatePatch.question_number ?? existingRow.question_number,
+      s4Sync,
+    });
   }
 
   if (action === "unpublish" || action === "quarantine") {
@@ -62,6 +97,12 @@ export async function POST(req: NextRequest) {
   }
 
   if (action === "update") {
+    const { data: existingRow } = await auth.sb
+      .from("exam_questions")
+      .select("id, task_code, question_number, content")
+      .eq("id", id)
+      .single();
+
     const patch: Record<string, any> = {};
     if (typeof body.title === "string" && body.title.trim()) {
       patch.title = body.title.trim();
@@ -69,17 +110,56 @@ export async function POST(req: NextRequest) {
     if (body.content && typeof body.content === "object") {
       patch.content = body.content;
     }
-    if (Object.keys(patch).length === 0) {
+
+    const requestedNum =
+      body.question_number !== undefined && String(body.question_number).trim() !== ""
+        ? parseNumericQuestionNumber(body.question_number)
+        : null;
+
+    if (body.question_number !== undefined && String(body.question_number).trim() !== "" && requestedNum === null) {
+      return NextResponse.json({ success: false, error: "question_number must be a positive integer." }, { status: 400 });
+    }
+
+    if (Object.keys(patch).length === 0 && requestedNum === null) {
       return NextResponse.json({ success: false, error: "Nothing to update" }, { status: 400 });
     }
-    const { data: updated, error } = await auth.sb
-      .from("exam_questions")
-      .update(patch)
-      .eq("id", id)
-      .select("*")
-      .single();
-    if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
-    return NextResponse.json({ success: true, row: updated });
+
+    if (requestedNum !== null && existingRow?.task_code) {
+      const currentNum = parseNumericQuestionNumber(existingRow.question_number);
+      if (currentNum !== requestedNum) {
+        const shiftRes = await shiftAndSetQuestionNumber(auth.sb, {
+          id,
+          taskCode: String(existingRow.task_code),
+          targetNum: requestedNum,
+          syncPair: true,
+        });
+        if (!shiftRes.ok) {
+          return NextResponse.json({ success: false, error: shiftRes.error || "Renumbering failed" }, { status: 400 });
+        }
+      }
+    }
+
+    let updated = existingRow;
+    if (Object.keys(patch).length > 0) {
+      const { data: uRow, error } = await auth.sb
+        .from("exam_questions")
+        .update(patch)
+        .eq("id", id)
+        .select("*")
+        .single();
+      if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      updated = uRow;
+    } else {
+      const { data: freshRow } = await auth.sb.from("exam_questions").select("*").eq("id", id).single();
+      updated = freshRow || updated;
+    }
+
+    let s4Sync = null;
+    if (String(updated?.task_code || "").toLowerCase() === "celpip_s3" && !isOfficialRow(updated || { id })) {
+      s4Sync = await syncCelpipS3ToS4(auth.sb, id);
+    }
+
+    return NextResponse.json({ success: true, row: updated, s4Sync });
   }
 
   if (action === "delete") {

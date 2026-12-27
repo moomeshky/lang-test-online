@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
+import { syncCelpipS3ToS4 } from "@/lib/celpipQuestionOrdering";
 
 const MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"];
 const CARTOON_RE = /cartoon|illustrat|watercolor|hand-drawn|ink line|sketch|drawing/i;
@@ -119,6 +120,9 @@ export async function POST(req: NextRequest) {
     if (body.script !== undefined) { c.audio_script = String(body.script); c.transcript = String(body.script); }
     const { error: uErr } = await sb.from("exam_questions").update({ title: newTitle, content: c }).eq("id", id);
     if (uErr) return NextResponse.json({ ok: false, error: uErr.message }, { status: 500 });
+    if (String(row.task_code || "").toLowerCase() === "celpip_s3") {
+      await syncCelpipS3ToS4(sb, id);
+    }
     return NextResponse.json({ ok: true, title: newTitle, content: c });
   }
 
@@ -166,6 +170,9 @@ export async function POST(req: NextRequest) {
       if (castPhrase) c.image_prompt = pr;
     }
     await sb.from("exam_questions").update({ content: c }).eq("id", id);
+    if (t === "celpip_s3") {
+      await syncCelpipS3ToS4(sb, id);
+    }
     return NextResponse.json({ ok: true, content: c });
   } catch (e) {
     return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : "Failed" }, { status: 500 });

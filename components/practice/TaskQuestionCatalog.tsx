@@ -248,7 +248,25 @@ export default function TaskQuestionCatalog({
   const [sourceFilter, setSourceFilter] = useState<"all" | "official" | "recall" | "original">("all");
 
   const publishedQuestions = useMemo(() => {
-    return questions.filter((q) => (!q.status ? true : q.status === "published"));
+    const parseNum = (v: unknown): number | null => {
+      const s = String(v ?? "").replace(/^#+/, "").trim();
+      if (!/^\d{1,6}$/.test(s)) return null;
+      const n = Number(s);
+      return Number.isFinite(n) && n > 0 ? n : null;
+    };
+    const filtered = questions.filter((q) => (!q.status ? true : q.status === "published"));
+    // Strict numeric question_number ASC (deterministic id ASC tie-break, never created_at)
+    return [...filtered].sort((a, b) => {
+      const an = parseNum(a.question_number);
+      const bn = parseNum(b.question_number);
+      if (an !== null && bn !== null) {
+        if (an !== bn) return an - bn;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      }
+      if (an !== null && bn === null) return an <= 28 ? -1 : 1;
+      if (an === null && bn !== null) return bn <= 28 ? 1 : -1;
+      return 0; // preserve canonical 1-28 mock slot order from sortQuestionsCanonical
+    });
   }, [questions]);
 
   const resolveCatalogSource = (

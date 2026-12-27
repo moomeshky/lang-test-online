@@ -161,7 +161,7 @@ export async function GET(req: NextRequest) {
       query = query.in("task_code", [task, alt, task.toLowerCase()]);
     }
 
-    query = query.order("created_at", { ascending: false }).range(offset, offset + limit - 1);
+    query = query.order("id", { ascending: true }).range(offset, offset + limit - 1);
 
     const { data, error, count } = await query;
 
@@ -186,12 +186,25 @@ export async function GET(req: NextRequest) {
       );
     }
 
+    const parseNum = (v: unknown): number => {
+      const s = String(v ?? "").replace(/^#+/, "").trim();
+      if (!/^\d{1,6}$/.test(s)) return 999999;
+      const n = Number(s);
+      return Number.isFinite(n) && n > 0 ? n : 999999;
+    };
+    const sortedQuestions = [...(data || [])].sort((a: any, b: any) => {
+      const an = parseNum(a?.question_number);
+      const bn = parseNum(b?.question_number);
+      if (an !== bn) return an - bn;
+      return String(a?.id || "").localeCompare(String(b?.id || ""));
+    });
+
     return NextResponse.json(
       {
         success: true,
-        count: data?.length || 0,
-        total: count ?? data?.length ?? 0,
-        questions: data || [],
+        count: sortedQuestions.length,
+        total: count ?? sortedQuestions.length,
+        questions: sortedQuestions,
         error: null,
       },
       { headers: { "Cache-Control": "no-store" } }
