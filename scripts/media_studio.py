@@ -35,13 +35,19 @@ def apply_celpip_2d_style(prompt: str, task_type: str) -> str:
         s = f"{s}, {CELPIP_S8_EXTRA}"
     return s
 
-import base64, http.server, json, os, re, socketserver, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import base64, hashlib, http.server, io, json, mimetypes, os, queue, re, socketserver, subprocess, sys, threading, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 from supabase import create_client
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rebuild_chart
 
 PORT = 8777
 ROOT = Path(__file__).resolve().parent.parent
 GEN_SCRIPT = ROOT / "scripts" / "generate_exam_media.py"
+CHART_IN_DIR = ROOT / "scripts" / "input_charts"
+CHART_OUT_DIR = ROOT / "scripts" / "output_charts"
 BUCKET = "exam-media"
 
 def load_env():
@@ -491,12 +497,32 @@ HTML = r"""<!DOCTYPE html>
   .note{margin-top:6px;font-size:11px;color:#fbbf24;}
   #log{position:fixed;bottom:14px;left:16px;right:16px;max-width:1050px;margin:0 auto;z-index:999;background:#020617;border:1px solid #475569;border-radius:10px;padding:10px 36px 10px 12px;font-size:12px;color:#e2e8f0;direction:ltr;white-space:pre-wrap;max-height:140px;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none;}
   #logClose{position:absolute;top:6px;right:8px;background:transparent;border:0;color:#94a3b8;font-size:16px;padding:2px 6px;cursor:pointer;}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+  .tabbtn{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;}
+  .tabbtn.active{background:#0284c7;color:#fff;border-color:#0284c7;}
+  .paste-zone{border:2px dashed #475569;border-radius:12px;padding:16px;text-align:center;background:#0f172a;color:#cbd5e1;font-size:13px;cursor:pointer;transition:.15s;}
+  .paste-zone:hover,.paste-zone.focus{border-color:#38bdf8;background:#0c192c;}
+  .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;}
+  @media (max-width:760px){.chart-grid{grid-template-columns:1fr;}}
+  .chart-box{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;text-align:center;}
+  .chart-box img{width:100%;max-height:280px;object-fit:contain;border-radius:6px;background:#fff;}
+  .st-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;}
+  .st-queued{background:#334155;color:#e2e8f0;}
+  .st-processing{background:#b45309;color:#fef3c7;}
+  .st-ready{background:#047857;color:#d1fae5;}
+  .st-other{background:#1d4ed8;color:#dbeafe;}
+  .st-error{background:#b91c1c;color:#fee2e2;}
   body{padding-bottom:110px;}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>استودیوی گرافیکی تولید عکس، صدا و ویدیو (نسخه رایگان)</h1>
+  <div class="tabs">
+    <button type="button" id="btnTabMedia" class="tabbtn active" onclick="switchStudioTab('media')">استودیوی CELPIP / مدیا</button>
+    <button type="button" id="btnTabCharts" class="tabbtn" onclick="switchStudioTab('charts')">بازسازی نمودار (PTE Core)</button>
+  </div>
+  <div id="tabMedia">
   <div class="bar">
     <select id="task">
       <option value="celpip_s3">CELPIP S3 (تصویر مشترک S3+S4)</option>
@@ -515,8 +541,29 @@ HTML = r"""<!DOCTYPE html>
     <input id="limit" type="number" min="1" max="100" value="50" style="width:70px;" />
     <button type="button" onclick="loadRows()">نمایش سوالات قرنطینه</button>
   </div>
-  <div id="log"><button id="logClose" type="button" onclick="document.getElementById('log').style.display='none'">×</button><span id="logTxt"></span></div>
   <div id="list"></div>
+  </div>
+  <div id="tabCharts" style="display:none;">
+    <div class="card">
+      <div class="row" style="align-items:center;gap:10px;">
+        <button type="button" id="btnWatcher" onclick="toggleChartWatcher()" style="background:#334155;border:1px solid #475569;padding:10px 16px;font-size:13px;">پایش خودکار کلیپ‌بورد: خاموش (OFF)</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <label for="chartBrand" style="font-size:12px;color:#cbd5e1;font-weight:700;">فوتر برند:</label>
+          <input id="chartBrand" type="text" value="LinguaPrep" style="width:150px;direction:ltr;" />
+        </div>
+        <label style="background:#1e293b;border:1px solid #475569;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;color:#e2e8f0;font-weight:700;">
+          انتخاب چند فایل تصویری
+          <input id="chartFiles" type="file" multiple accept="image/*" style="display:none;" onchange="handleChartFiles(this.files)" />
+        </label>
+        <button type="button" class="sec" onclick="pollChartJobs()">به‌روزرسانی لیست</button>
+      </div>
+      <div id="chartPasteZone" class="paste-zone" tabindex="0" style="margin-top:10px;">
+        <strong>Ctrl+V</strong> را همین‌جا بزنید (یا وقتی پایش خودکار روشن است، در هر جای ویندوز <strong>Win+Shift+S</strong> بگیرید تا خودکار به صف اضافه و تبدیل شود)
+      </div>
+    </div>
+    <div id="chartJobsList"></div>
+  </div>
+  <div id="log"><button id="logClose" type="button" onclick="document.getElementById('log').style.display='none'">×</button><span id="logTxt"></span></div>
 </div>
 <script>
 const logEl = document.getElementById('log');
@@ -690,8 +737,375 @@ async function deleteRow(id, btn) {
   } finally { btn.disabled = false; btn.textContent = 'حذف'; }
 }
 loadRows();
+
+let activeStudioTab = 'media';
+let chartWatcherOn = false;
+let chartPollTimer = null;
+
+function switchStudioTab(tab){
+  activeStudioTab = tab;
+  document.getElementById('tabMedia').style.display = tab === 'media' ? 'block' : 'none';
+  document.getElementById('tabCharts').style.display = tab === 'charts' ? 'block' : 'none';
+  document.getElementById('btnTabMedia').className = 'tabbtn' + (tab === 'media' ? ' active' : '');
+  document.getElementById('btnTabCharts').className = 'tabbtn' + (tab === 'charts' ? ' active' : '');
+  if (tab === 'charts') {
+    pollChartJobs();
+    if (!chartPollTimer) chartPollTimer = setInterval(pollChartJobs, 1500);
+  } else if (chartPollTimer) {
+    clearInterval(chartPollTimer);
+    chartPollTimer = null;
+  }
+}
+
+function updateWatcherBtn(){
+  const btn = document.getElementById('btnWatcher');
+  if (!btn) return;
+  if (chartWatcherOn) {
+    btn.textContent = '🟢 پایش خودکار کلیپ‌بورد: روشن (ON)';
+    btn.style.background = '#059669';
+    btn.style.borderColor = '#10b981';
+  } else {
+    btn.textContent = 'پایش خودکار کلیپ‌بورد: خاموش (OFF)';
+    btn.style.background = '#334155';
+    btn.style.borderColor = '#475569';
+  }
+}
+
+async function toggleChartWatcher(){
+  const brand = (document.getElementById('chartBrand')?.value || 'LinguaPrep').trim();
+  const next = !chartWatcherOn;
+  try {
+    const res = await fetch('/api/chart-watcher', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ enabled: next, brand })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      chartWatcherOn = !!d.watcher_enabled;
+      updateWatcherBtn();
+      showLog(chartWatcherOn ? 'پایش خودکار کلیپ‌بورد فعال شد — در هر جای ویندوز Win+Shift+S بگیرید.' : 'پایش خودکار کلیپ‌بورد متوقف شد.');
+      pollChartJobs();
+    } else {
+      showLog('Watcher error: ' + (d.error || 'unknown'));
+    }
+  } catch (e) {
+    showLog('Watcher error: ' + e);
+  }
+}
+
+function fileToBase64(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result || ''));
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function submitChartFile(file){
+  const brand = (document.getElementById('chartBrand')?.value || 'LinguaPrep').trim();
+  const b64 = await fileToBase64(file);
+  showLog('ارسال تصویر برای بازسازی نمودار: ' + (file.name || 'clipboard.png'));
+  const res = await fetch('/api/chart-rebuild', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ image_base64: b64, filename: file.name || 'paste.png', brand })
+  });
+  const d = await res.json();
+  if (!d.ok) showLog('خطا در بازسازی: ' + (d.error || 'unknown'));
+  else showLog('نمودار آماده شد (' + (d.chart_type || 'chart') + ')');
+  pollChartJobs();
+}
+
+async function handleChartFiles(fileList){
+  if (!fileList || !fileList.length) return;
+  for (const f of Array.from(fileList)) {
+    await submitChartFile(f);
+  }
+  const inp = document.getElementById('chartFiles');
+  if (inp) inp.value = '';
+}
+
+document.addEventListener('paste', async (ev) => {
+  if (activeStudioTab !== 'charts') return;
+  const items = ev.clipboardData?.items || [];
+  for (const it of items) {
+    if (it.type && it.type.startsWith('image/')) {
+      const f = it.getAsFile();
+      if (f) {
+        ev.preventDefault();
+        await submitChartFile(f);
+      }
+    }
+  }
+});
+
+async function rerenderChartJob(id, jsonPath, btn){
+  const brand = (document.getElementById('chartBrand')?.value || 'LinguaPrep').trim();
+  if (btn) { btn.disabled = true; btn.textContent = 'در حال بازرندر...'; }
+  try {
+    const res = await fetch('/api/chart-rerender', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ id, json_path: jsonPath, brand })
+    });
+    const d = await res.json();
+    showLog(d.ok ? 'بازرندر آفلاین با برند «' + brand + '» انجام شد (بدون مصرف API).' : ('خطا: ' + (d.error || 'unknown')));
+    pollChartJobs();
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'بازرندر با برند'; }
+  }
+}
+
+async function deleteChartJob(id){
+  await fetch('/api/chart-delete', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ id })
+  });
+  pollChartJobs();
+}
+
+function statusBadgeHtml(st){
+  if (st === 'queued') return '<span class="st-badge st-queued">در صف</span>';
+  if (st === 'processing') return '<span class="st-badge st-processing">در حال تبدیل...</span>';
+  if (st === 'ready') return '<span class="st-badge st-ready">آماده</span>';
+  if (st === 'other') return '<span class="st-badge st-other">فقط JSON (other)</span>';
+  return '<span class="st-badge st-error">خطا</span>';
+}
+
+async function pollChartJobs(){
+  try {
+    const res = await fetch('/api/chart-jobs');
+    const d = await res.json();
+    chartWatcherOn = !!d.watcher_enabled;
+    updateWatcherBtn();
+    const jobs = Array.isArray(d.jobs) ? d.jobs : [];
+    const el = document.getElementById('chartJobsList');
+    if (!el) return;
+    if (!jobs.length) {
+      el.innerHTML = '<div class="card" style="text-align:center;color:#94a3b8;font-size:13px;">هنوز اسکرین‌شاتی در صف نیست. کلید پایش خودکار را روشن کنید یا با Ctrl+V تصویر را بچسبانید.</div>';
+      return;
+    }
+    el.innerHTML = jobs.map(j => {
+      const cleanBox = j.clean_url
+        ? '<a href="' + esc(j.clean_url) + '" target="_blank"><img src="' + esc(j.clean_url) + '" /></a>'
+        : '<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">' + (j.status === 'error' ? esc(j.error || 'خطا') : (j.status === 'other' ? 'نوع other — فقط JSON ذخیره شد' : 'در حال پردازش...')) + '</div>';
+      const origBox = j.original_url
+        ? '<a href="' + esc(j.original_url) + '" target="_blank"><img src="' + esc(j.original_url) + '" /></a>'
+        : '<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">—</div>';
+      return '<div class="card">'
+        + '<div class="row" style="align-items:center;justify-content:space-between;gap:8px;">'
+        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
+        + statusBadgeHtml(j.status)
+        + '<strong style="font-size:13px;direction:ltr;">' + esc(j.stem || j.id) + '</strong>'
+        + (j.chart_type ? '<span class="b y">' + esc(j.chart_type) + '</span>' : '')
+        + '</div>'
+        + '<div style="display:flex;gap:6px;flex-wrap:wrap;">'
+        + (j.json_path ? '<button type="button" class="sec" onclick="rerenderChartJob(\'' + esc(j.id) + '\', \'' + esc(j.json_path).replace(/\\/g, '\\\\') + '\', this)">بازرندر با برند</button>' : '')
+        + (j.clean_url ? '<a href="' + esc(j.clean_url) + '" download="' + esc((j.stem || j.id) + '_clean.png') + '" style="background:#059669;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">دانلود PNG</a>' : '')
+        + '<button type="button" class="sec" style="background:#7f1d1d;border-color:#991b1b;" onclick="deleteChartJob(\'' + esc(j.id) + '\')">حذف</button>'
+        + '</div></div>'
+        + '<div class="chart-grid">'
+        + '<div class="chart-box"><div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">اسکرین‌شات اصلی</div>' + origBox + '</div>'
+        + '<div class="chart-box"><div style="font-size:11px;color:#94a3b8;margin-bottom:6px;">نمودار بازسازی‌شده (200 DPI)</div>' + cleanBox + '</div>'
+        + '</div>'
+        + (j.error && j.status === 'error' ? '<div class="note">' + esc(j.error) + '</div>' : '')
+        + '</div>';
+    }).join('');
+  } catch {}
+}
 </script>
 </body></html>"""
+
+# --- Thread-safe PTE Core Chart Rebuild Queue & Clipboard Watcher ---
+CHART_LOCK = threading.Lock()
+CHART_JOBS: list[dict] = []
+CHART_SEEN_HASHES: set[str] = set()
+CHART_QUEUE: "queue.Queue[str]" = queue.Queue()
+CHART_WORKER_STARTED = False
+WATCHER_STOP_EVENT = threading.Event()
+WATCHER_ENABLED = False
+WATCHER_BRAND = "LinguaPrep"
+WATCHER_THREAD = None
+
+def _find_chart_job(job_id: str):
+    for j in CHART_JOBS:
+        if j["id"] == job_id:
+            return j
+    return None
+
+def _process_chart_job(job_id: str) -> dict:
+    with CHART_LOCK:
+        job = _find_chart_job(job_id)
+        if not job:
+            return {"ok": False, "error": "Job not found"}
+        job["status"] = "processing"
+        in_path = Path(job["_in_path"])
+        brand = job.get("brand") or "LinguaPrep"
+        stem = job["stem"]
+
+    CHART_OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_json = CHART_OUT_DIR / f"{stem}.json"
+    out_png = CHART_OUT_DIR / f"{stem}_clean.png"
+    api_key = ENV.get("GEMINI_API_KEY") or ENV.get("GOOGLE_API_KEY") or ""
+    if not api_key:
+        with CHART_LOCK:
+            job["status"] = "error"
+            job["error"] = "GEMINI_API_KEY missing in .env.local"
+        return {"ok": False, "id": job_id, "error": "GEMINI_API_KEY missing in .env.local"}
+
+    try:
+        data, _model = rebuild_chart.extract_chart_json(in_path, api_key)
+        out_json.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        chart_type = str(data.get("chart_type") or "other").strip().lower()
+        clean_url = ""
+        if chart_type in rebuild_chart.RENDERABLE_TYPES:
+            rebuild_chart.render_clean_chart(data, out_png, brand_name=brand)
+            clean_url = f"/chart-files/output/{urllib.parse.quote(out_png.name)}?v={int(time.time())}"
+            status = "ready"
+        else:
+            status = "other"
+        with CHART_LOCK:
+            job["status"] = status
+            job["chart_type"] = chart_type
+            job["json_path"] = str(out_json)
+            job["clean_url"] = clean_url
+            job["error"] = ""
+        return {
+            "ok": True,
+            "id": job_id,
+            "chart_type": chart_type,
+            "original_url": job["original_url"],
+            "clean_url": clean_url,
+            "json_path": str(out_json),
+            "error": "",
+        }
+    except Exception as exc:
+        with CHART_LOCK:
+            job["status"] = "error"
+            job["error"] = str(exc)
+        return {"ok": False, "id": job_id, "error": str(exc)}
+
+def _chart_worker_loop():
+    while True:
+        job_id = CHART_QUEUE.get()
+        try:
+            _process_chart_job(job_id)
+        except Exception:
+            pass
+        finally:
+            CHART_QUEUE.task_done()
+
+def _ensure_chart_worker():
+    global CHART_WORKER_STARTED
+    with CHART_LOCK:
+        if CHART_WORKER_STARTED:
+            return
+        t = threading.Thread(target=_chart_worker_loop, daemon=True)
+        t.start()
+        CHART_WORKER_STARTED = True
+
+def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = ".png", sync: bool = False) -> dict:
+    CHART_IN_DIR.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(raw_bytes).hexdigest()
+    short_h = digest[:8]
+    ts = int(time.time())
+    safe_prefix = re.sub(r"[^A-Za-z0-9_-]+", "_", Path(prefix).stem)[:28] or "chart"
+    stem = f"{safe_prefix}_{ts}_{short_h}"
+    in_path = CHART_IN_DIR / f"{stem}{ext}"
+    in_path.write_bytes(raw_bytes)
+    job_id = f"cj_{ts}_{short_h}"
+    job = {
+        "id": job_id,
+        "stem": stem,
+        "status": "queued",
+        "chart_type": "",
+        "brand": brand or "LinguaPrep",
+        "original_url": f"/chart-files/input/{urllib.parse.quote(in_path.name)}?v={ts}",
+        "clean_url": "",
+        "json_path": "",
+        "error": "",
+        "created_at": ts,
+        "_in_path": str(in_path),
+    }
+    with CHART_LOCK:
+        CHART_SEEN_HASHES.add(digest)
+        CHART_JOBS.insert(0, job)
+        if len(CHART_JOBS) > 60:
+            CHART_JOBS[:] = CHART_JOBS[:60]
+    if sync:
+        return _process_chart_job(job_id)
+    _ensure_chart_worker()
+    CHART_QUEUE.put(job_id)
+    return {"ok": True, "id": job_id, "status": "queued"}
+
+def _grab_clipboard_png_bytes():
+    try:
+        from PIL import ImageGrab, Image
+        obj = ImageGrab.grabclipboard()
+        if isinstance(obj, Image.Image):
+            buf = io.BytesIO()
+            obj.save(buf, format="PNG")
+            return buf.getvalue()
+    except Exception:
+        pass
+    try:
+        ps_cmd = (
+            "Add-Type -AssemblyName System.Windows.Forms; "
+            "$img=[System.Windows.Forms.Clipboard]::GetImage(); "
+            "if($img){$ms=New-Object System.IO.MemoryStream; "
+            "$img.Save($ms,[System.Drawing.Imaging.ImageFormat]::Png); "
+            "[Convert]::ToBase64String($ms.ToArray())}"
+        )
+        p = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps_cmd],
+            capture_output=True, text=True, timeout=4,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        b64 = (p.stdout or "").strip()
+        if b64 and len(b64) > 64:
+            return base64.b64decode(b64)
+    except Exception:
+        pass
+    return None
+
+def _chart_watcher_loop():
+    # Seed current clipboard hash on start so existing old clipboard image isn't re-processed immediately
+    initial = _grab_clipboard_png_bytes()
+    if initial:
+        with CHART_LOCK:
+            CHART_SEEN_HASHES.add(hashlib.sha256(initial).hexdigest())
+    while not WATCHER_STOP_EVENT.is_set():
+        try:
+            raw = _grab_clipboard_png_bytes()
+            if raw and len(raw) > 200:
+                h = hashlib.sha256(raw).hexdigest()
+                with CHART_LOCK:
+                    already = h in CHART_SEEN_HASHES
+                    brand = WATCHER_BRAND
+                if not already:
+                    _enqueue_chart_bytes(raw, "clip", brand, ext=".png", sync=False)
+        except Exception:
+            pass
+        WATCHER_STOP_EVENT.wait(0.8)
+
+def _set_chart_watcher(enabled: bool, brand: str | None = None):
+    global WATCHER_ENABLED, WATCHER_BRAND, WATCHER_THREAD
+    with CHART_LOCK:
+        if brand is not None and brand.strip():
+            WATCHER_BRAND = brand.strip()
+        if enabled:
+            if not WATCHER_ENABLED or not (WATCHER_THREAD and WATCHER_THREAD.is_alive()):
+                WATCHER_STOP_EVENT.clear()
+                WATCHER_ENABLED = True
+                WATCHER_THREAD = threading.Thread(target=_chart_watcher_loop, daemon=True)
+                WATCHER_THREAD.start()
+        else:
+            WATCHER_ENABLED = False
+            WATCHER_STOP_EVENT.set()
+        return {"ok": True, "watcher_enabled": WATCHER_ENABLED, "brand": WATCHER_BRAND}
 
 def _call_repair_llm(prompt: str):
     gkey = ENV.get("GEMINI_API_KEY")
@@ -938,6 +1352,30 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(b)
             return
+        if u.path == "/api/chart-jobs":
+            with CHART_LOCK:
+                public_jobs = [
+                    {k: v for k, v in j.items() if not k.startswith("_")}
+                    for j in CHART_JOBS
+                ]
+                return self._json({"watcher_enabled": WATCHER_ENABLED, "brand": WATCHER_BRAND, "jobs": public_jobs})
+        if u.path.startswith("/chart-files/input/") or u.path.startswith("/chart-files/output/"):
+            is_in = u.path.startswith("/chart-files/input/")
+            base_dir = CHART_IN_DIR if is_in else CHART_OUT_DIR
+            raw_name = urllib.parse.unquote(u.path.split("/", 3)[3])
+            safe_name = Path(raw_name).name
+            fp = (base_dir / safe_name).resolve()
+            if not str(fp).startswith(str(base_dir.resolve())) or not fp.exists() or not fp.is_file():
+                self.send_response(404); self.end_headers(); return
+            ct = mimetypes.guess_type(str(fp))[0] or "application/octet-stream"
+            data = fp.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", ct)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if u.path == "/api/rows":
             qs = urllib.parse.parse_qs(u.query)
             task = qs.get("task", ["celpip_s3"])[0]
@@ -952,6 +1390,52 @@ class Handler(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(ln)
         qs = urllib.parse.parse_qs(u.query)
         try:
+            if u.path == "/api/chart-watcher":
+                d = json.loads(body.decode("utf-8"))
+                return self._json(_set_chart_watcher(bool(d.get("enabled")), d.get("brand")))
+            if u.path == "/api/chart-rebuild":
+                d = json.loads(body.decode("utf-8"))
+                raw_b64 = str(d.get("image_base64") or "").strip()
+                if not raw_b64:
+                    return self._json({"ok": False, "error": "Missing image_base64"}, code=400)
+                ext = ".png"
+                if raw_b64.startswith("data:"):
+                    hdr, raw_b64 = raw_b64.split(",", 1)
+                    if "jpeg" in hdr or "jpg" in hdr:
+                        ext = ".jpg"
+                    elif "webp" in hdr:
+                        ext = ".webp"
+                img_bytes = base64.b64decode(raw_b64)
+                brand = str(d.get("brand") or WATCHER_BRAND or "LinguaPrep").strip()
+                fname = str(d.get("filename") or "paste.png")
+                res = _enqueue_chart_bytes(img_bytes, fname, brand, ext=ext, sync=True)
+                return self._json(res)
+            if u.path == "/api/chart-rerender":
+                d = json.loads(body.decode("utf-8"))
+                jp_str = str(d.get("json_path") or "").strip()
+                brand = str(d.get("brand") or "LinguaPrep").strip()
+                jp = Path(jp_str).resolve()
+                if not str(jp).startswith(str(CHART_OUT_DIR.resolve())) or not jp.exists():
+                    return self._json({"ok": False, "error": "Invalid json_path"}, code=400)
+                data = json.loads(jp.read_text(encoding="utf-8"))
+                out_png = CHART_OUT_DIR / f"{jp.stem}_clean.png"
+                rebuild_chart.render_clean_chart(data, out_png, brand_name=brand)
+                clean_url = f"/chart-files/output/{urllib.parse.quote(out_png.name)}?v={int(time.time())}"
+                jid = str(d.get("id") or "").strip()
+                if jid:
+                    with CHART_LOCK:
+                        j = _find_chart_job(jid)
+                        if j:
+                            j["clean_url"] = clean_url
+                            j["brand"] = brand
+                            j["status"] = "ready"
+                return self._json({"ok": True, "clean_url": clean_url, "error": ""})
+            if u.path == "/api/chart-delete":
+                d = json.loads(body.decode("utf-8"))
+                jid = str(d.get("id") or "").strip()
+                with CHART_LOCK:
+                    CHART_JOBS[:] = [j for j in CHART_JOBS if j["id"] != jid]
+                return self._json({"ok": True})
             if u.path == "/api/auto-repair":
                 d = json.loads(body.decode("utf-8"))
                 return self._json(auto_repair_row(d["id"], force_mcq=bool(d.get("forceMcq"))))
