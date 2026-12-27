@@ -4,6 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { canonicalExamKey, type Difficulty, type ExamKey, type SkillKey } from "@/lib/questionsRepo";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 import { checkDuplicateContent, stripLeadingClozeIntro } from "@/lib/celpipPublishGate";
+import { ensureR3NotGivenLine, R3_NOT_GIVEN_LINE } from "@/lib/celpipPublishGate";
 import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
 
 const TOPIC_CATEGORIES = [
@@ -222,7 +223,7 @@ export async function POST(req: NextRequest) {
       "- ALL CELPIP Listening tasks (celpip_l1..celpip_l6): MUST include content.speaker_profiles as an array of { label: 'Speaker A'|'Speaker B'|'Speaker C', name: string, role: string, gender: 'male'|'female' }, introduce names/roles naturally in the dialogue, and NEVER write literal 'Speaker A', 'Speaker B', or 'Speaker C' inside mcq_items prompts or options (always refer to speakers naturally by gender, role, or name such as 'the man', 'the woman', 'Mark', or 'the clerk').",
       "- celpip_l1: MUST output content.audio_segments as an array of EXACTLY 3 sequential conversation parts (115-165 words per section, 370-470 words total, ~3 min at 145 wpm: [{ index: 0, label: 'Conversation Section 1', script: 'Speaker A: ...\\nSpeaker B: ...' }, { index: 1, ... }, { index: 2, ... }]). Use ONLY plain 'Speaker A:' and 'Speaker B:' labels (NO custom role names like 'Homeowner:' or 'Agent:'), with EVERY turn on its own newline (\\n). Also output content.mcq_items with EXACTLY 8 items (Q1-Q2 segment_index: 0, Q3-Q5 segment_index: 1, Q6-Q8 segment_index: 2), each strictly grounded in its assigned section, with 4 options and 1-based correct_answer '1'|'2'|'3'|'4'.",
       "- Official Listening script lengths (calibrated from 28 mocks at ~145 wpm — NEVER write short summaries!): celpip_l2 (280-375 words, ~2.3 min), celpip_l3 (325-440 words, ~2.5 min), celpip_l4 (175-225 words, ~1.3 min), celpip_l5 (375-515 words, ~3.1 min, 3 speakers A/B/C + 6 sequential 8s-10s Google Flow prompts in content.video_prompts), celpip_l6 (380-460 words, ~3.0 min).",
-      "- Official Reading passage lengths: celpip_r1 (330-395 words + 90-135 word reply cloze), celpip_r2 (115-175 word email cloze), celpip_r3 (390-460 words across A-D), celpip_r4 (330-370 words + 90-130 word comment cloze).",
+      `- Official Reading passage lengths: celpip_r1 (330-395 words + 90-135 word reply cloze), celpip_r2 (115-175 word email cloze), celpip_r3 (390-460 words across 4 paragraphs A-D, NEVER a 5th content paragraph E, ending with exact line "${R3_NOT_GIVEN_LINE}", plus 9 mcq_items with options ["A","B","C","D","E"] including 1-2 "5"=E answers), celpip_r4 (330-370 words + 90-130 word comment cloze).`,
       `- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.`,
       `- Tag every draft with difficulty_tier ("easy"|"medium"|"hard") and topic_category (strictly one of: ${TOPIC_CATEGORIES.join(", ")}).`,
       'Return ONLY valid JSON array: [{ "exam_type": "celpip"|"pte", "skill": string, "task_code": string, "task_title": string, "title": string, "difficulty": "Easy"|"Medium"|"Hard", "difficulty_tier": "easy"|"medium"|"hard", "topic_category": string, "content": { "prompt_text": string, "passage_text"?: string, "audio_script"?: string, "speaker_profiles"?: any[], "audio_segments"?: any[], "mcq_items"?: any[], "image_prompt"?: string, "video_prompts"?: string[], "compare_options"?: any[], "compare_counter_option"?: any, "sample_answer"?: string, "explanation_fa"?: string } }]',
@@ -362,6 +363,18 @@ export async function POST(req: NextRequest) {
               if (isPair) sharedImageUrl = up.url;
             }
           }
+        }
+      }
+
+      if (task_code === "celpip_r3") {
+        if (typeof c.passage_text === "string") {
+          c.passage_text = ensureR3NotGivenLine(c.passage_text);
+        }
+        if (Array.isArray(c.mcq_items)) {
+          c.mcq_items = c.mcq_items.map((it: any) => ({
+            ...it,
+            options: ["A", "B", "C", "D", "E"],
+          }));
         }
       }
 

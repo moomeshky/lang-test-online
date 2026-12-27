@@ -386,6 +386,18 @@ const normPlain = (s: unknown) =>
     .replace(/\s+/g, " ")
     .trim();
 
+export const R3_NOT_GIVEN_LINE = "E. Not given in any of the above paragraphs.";
+
+export function ensureR3NotGivenLine(text: string): string {
+  const s = String(text || "").trim();
+  if (!s) return s;
+  const hasAD = /(?:^|\n)\s*A\.\s+/m.test(s) && /(?:^|\n)\s*D\.\s+/m.test(s);
+  if (!hasAD) return s;
+  if (s.includes(R3_NOT_GIVEN_LINE)) return s;
+  const stripped = s.replace(/\n+\s*E\.\s*Not\s+given[^\n]*$/i, "").trim();
+  return `${stripped}\n\n${R3_NOT_GIVEN_LINE}`;
+}
+
 export function stripLeadingClozeIntro(text: string): string {
   let out = String(text || "");
   let changed = true;
@@ -433,6 +445,14 @@ export function validateCelpipRowForPublish(row: {
   }
   if (passageText && UI_LEAK_RE.test(passageText)) {
     errors.push("passage_text contains leaked UI text.");
+  }
+
+  // Non-official CELPIP R3 must include the fixed bottom E line
+  const isOfficialR3 =
+    String(c.source_type || "").toLowerCase() === "official" ||
+    /^(?:mock_|crawler_|celpip_)/i.test(String((row as any)?.id || ""));
+  if (taskCode === "celpip_r3" && !isOfficialR3 && passageText && !passageText.includes(R3_NOT_GIVEN_LINE)) {
+    errors.push(`celpip_r3 passage_text missing fixed bottom line "${R3_NOT_GIVEN_LINE}".`);
   }
 
   // Global media URL validity checks (reject non-https / malformed / dead legacy packTcy URLs)

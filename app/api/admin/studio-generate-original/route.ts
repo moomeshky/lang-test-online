@@ -4,6 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 import {
   checkDuplicateContent,
+  ensureR3NotGivenLine,
+  R3_NOT_GIVEN_LINE,
   stripLeadingClozeIntro,
   validateCelpipRowForPublish,
 } from "@/lib/celpipPublishGate";
@@ -259,8 +261,8 @@ Rules: EXACTLY ${qCount} mcq_items with real question stems. 4 options each. cor
     const pRange = `${spec?.minWords ?? 390}-${spec?.maxWords ?? 460}`;
     return `Create ONE brand-new CELPIP Reading Part 3 (Information) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"A. (~105 words)\\n\\nB. (~105 words)\\n\\nC. (~105 words)\\n\\nD. (~105 words)","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: 4 labeled paragraphs A..D totaling ${pRange} words. EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"A. (~105 words)\\n\\nB. (~105 words)\\n\\nC. (~105 words)\\n\\nD. (~105 words)\\n\\n${R3_NOT_GIVEN_LINE}","mcq_items":[{"id":"r3-q1","prompt":"Factual statement...","options":["A","B","C","D","E"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: 4 labeled content paragraphs A..D totaling ${pRange} words, NEVER a 5th content paragraph labeled E, ending with the exact line "${R3_NOT_GIVEN_LINE}". EXACTLY 9 mcq_items (r3-q1..q9). Include 1-2 Not Given ("5" = E). options MUST be ["A","B","C","D","E"]. correct_answer MUST be "1".."5".${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r4") {
@@ -507,6 +509,10 @@ export async function POST(req: NextRequest) {
             .some((n) => !fixedCloze.includes(`[[BLANK:${n}]]`));
           if (missingBlank) continue;
           j.inline_cloze_text = fixedCloze;
+        }
+
+        if (taskCode === "celpip_r3" && typeof j.passage_text === "string") {
+          j.passage_text = ensureR3NotGivenLine(j.passage_text);
         }
 
         const dup = checkDuplicateContent({ title: j.title, content: j }, existingPool, 0.7);

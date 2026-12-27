@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import {
+  ensureR3NotGivenLine,
+  R3_NOT_GIVEN_LINE,
   stripLeadingClozeIntro,
   validateCelpipRowForPublish,
 } from "@/lib/celpipPublishGate";
@@ -287,7 +289,7 @@ async function expandShortListeningOrReading(
     if (existing.length < 40) return { expanded: false };
     const r3Rule =
       taskCode === "celpip_r3"
-        ? `- Preserve the 4 labelled paragraphs (A., B., C., D.) with balanced detail in each paragraph.`
+        ? `- Preserve the 4 labelled content paragraphs (A., B., C., D.) with balanced detail in each paragraph, NEVER write a 5th content paragraph E, and end with exact line "${R3_NOT_GIVEN_LINE}".`
         : `- Preserve the original genre/format (email, diagram/info sheet, or article with viewpoints) and enrich with natural Canadian English details.`;
 
     const prompt = [
@@ -304,7 +306,8 @@ async function expandShortListeningOrReading(
     const expandedText = String(res?.passage_text || "").trim();
     const newWords = countWords(expandedText);
     if (newWords < Math.round(minW * 0.75)) return { expanded: false };
-    content.passage_text = expandedText;
+    content.passage_text =
+      taskCode === "celpip_r3" ? ensureR3NotGivenLine(expandedText) : expandedText;
     return { expanded: true, note: `expanded ${taskCode} passage to ${newWords} words` };
   }
 
@@ -415,6 +418,14 @@ export async function POST(req: NextRequest) {
     if (fixed !== content.inline_cloze_text) {
       content.inline_cloze_text = fixed;
       repairedFields.push("inline_cloze_text (normalized)");
+    }
+  }
+
+  if (taskCode === "celpip_r3" && typeof content.passage_text === "string" && content.passage_text.trim()) {
+    const fixedR3 = ensureR3NotGivenLine(content.passage_text);
+    if (fixedR3 !== content.passage_text) {
+      content.passage_text = fixedR3;
+      repairedFields.push("passage_text (appended R3 line E)");
     }
   }
 
@@ -719,7 +730,15 @@ export async function POST(req: NextRequest) {
           repairedFields.push("prompt_text (S6 format)");
         }
 
-        if (taskCode === "celpip_s5") {
+        if (taskCode === "celpip_r3" && typeof content.passage_text === "string" && content.passage_text.trim()) {
+    const fixedR3 = ensureR3NotGivenLine(content.passage_text);
+    if (fixedR3 !== content.passage_text) {
+      content.passage_text = fixedR3;
+      repairedFields.push("passage_text (appended R3 line E)");
+    }
+  }
+
+  if (taskCode === "celpip_s5") {
           if (Array.isArray(repaired.compare_options) && repaired.compare_options.length === 2) {
             const oldOpts = Array.isArray(content.compare_options) ? content.compare_options : [];
             content.compare_options = repaired.compare_options.map((o: any, i: number) =>
