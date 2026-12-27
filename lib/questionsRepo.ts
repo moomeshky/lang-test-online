@@ -1830,7 +1830,10 @@ export async function fetchSingleRemoteQuestion(id: string): Promise<ExamQuestio
 
   if (typeof window !== "undefined") {
     try {
-      const res = await fetch(`/api/exam-questions?id=${encodeURIComponent(id)}&view=full`);
+      const res = await fetch(
+        `/api/exam-questions?id=${encodeURIComponent(id)}&view=full`,
+        { cache: "no-store" }
+      );
       if (res.ok) {
         const json = await res.json();
         if (json.question) return normalizeExamQuestion(json.question);
@@ -1905,9 +1908,9 @@ export async function loadAllQuestions(
         }
       }
 
-      // 3. Add local questions (user created in browser)
+      // 3. Add local questions (user created in browser) without overwriting live Supabase rows
       for (const q of getLocalQuestions()) {
-        if (!deleted.has(q.id)) {
+        if (!deleted.has(q.id) && !map.has(q.id)) {
           map.set(q.id, normalizeExamQuestion(q));
         }
       }
@@ -2068,11 +2071,16 @@ export function createMockQuestionForTask(
 export async function loadQuestionsByTask(
   exam: string,
   skill: string,
-  taskCode: string
+  taskCode: string,
+  options?: { force?: boolean }
 ): Promise<ExamQuestion[]> {
   const normExam = canonicalExamKey(exam) || exam;
   const canonicalCode = canonicalTaskCode(taskCode, normExam, skill);
-  const all = await loadAllQuestions(canonicalCode, { exam: normExam, skill });
+  const all = await loadAllQuestions(canonicalCode, {
+    exam: normExam,
+    skill,
+    force: options?.force,
+  });
   const filtered = all.filter(
     (q) =>
       normTaskCode(q.exam_type) === normTaskCode(normExam) &&

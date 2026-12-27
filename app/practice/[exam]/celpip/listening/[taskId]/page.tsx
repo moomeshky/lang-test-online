@@ -210,7 +210,7 @@ function CelpipListeningContent() {
     useEffect(() => {
         let alive = true;
         setIsLoading(true);
-        loadQuestionsByTask("celpip", "listening", resolvedRoute.canonicalTaskCode).then((items) => {
+        loadQuestionsByTask("celpip", "listening", resolvedRoute.canonicalTaskCode, { force: true }).then((items) => {
             if (alive) {
                 setQuestions(items);
                 setIsLoading(false);
@@ -642,7 +642,7 @@ function CelpipListeningContent() {
                         {videoUrl ? (
                             <div className="w-full max-w-[680px]">
                                 <StrictExamVideoPlayer
-                                    key={`${currentQ?.id || currentIndex}-vid-sim`}
+                                    key={`${currentQ?.id || currentIndex}-${videoUrl}-vid-sim`}
                                     videoSrc={videoUrl}
                                     isSimulation
                                     autoPlay
@@ -889,7 +889,7 @@ function CelpipListeningContent() {
 
                         {videoUrl ? (
                             <StrictExamVideoPlayer
-                                key={`${currentQ?.id || currentIndex}-vid`}
+                                key={`${currentQ?.id || currentIndex}-${videoUrl}-vid`}
                                 videoSrc={videoUrl}
                                 isSimulation={false}
                                 onDurationKnown={(durSec) => {
