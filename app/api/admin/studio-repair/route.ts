@@ -182,6 +182,135 @@ function extractL1ThreeSegmentScripts(content: Record<string, any>): [string, st
   return null;
 }
 
+function countWords(text: string): number {
+  return String(text || "")
+    .replace(/\[Section\s+\d+\]/gi, " ")
+    .replace(/\bSpeaker\s+[A-Z0-9]\s*:/gi, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+async function expandShortListeningOrReading(
+  taskCode: string,
+  taskSpec: ReturnType<typeof getCelpipTaskSpec>,
+  title: string,
+  content: Record<string, any>
+): Promise<{ expanded: boolean; l1Segments?: [string, string, string]; note?: string }> {
+  if (!taskSpec?.minWords || !taskSpec?.maxWords) return { expanded: false };
+  const minW = taskSpec.minWords;
+  const maxW = taskSpec.maxWords;
+  const targetMid = Math.round((minW + maxW) / 2);
+
+  const spkProfiles = Array.isArray(content.speaker_profiles) ? content.speaker_profiles : [];
+  const spkBlock =
+    spkProfiles.length > 0
+      ? `\nPRESERVE THESE EXACT SPEAKER PROFILES:\n${JSON.stringify(spkProfiles)}`
+      : "";
+
+  if (taskCode === "celpip_l1") {
+    const segMin = taskSpec.segmentMinWords ?? 100;
+    const segMax = taskSpec.segmentMaxWords ?? 160;
+    const existingSegs = extractL1ThreeSegmentScripts(content);
+    const baseText = existingSegs
+      ? existingSegs.map((s, i) => `[Section ${i + 1}]\n${s}`).join("\n\n")
+      : String(content.transcript || content.audio_script || "").trim();
+    if (baseText.length < 40) return { expanded: false };
+
+    const prompt = [
+      `Expand this CELPIP Listening Part 1 dialogue ("${title}") on the EXACT SAME topic and scenario so it meets official CELPIP length.`,
+      `TARGET LENGTH: EACH of the 3 sections must be ${segMin}–${segMax} words (total ${minW}–${maxW} words, aim for ~${targetMid} total words).`,
+      `RULES:`,
+      `- Natural Canadian English (subtle realistic details, follow-up questions, practical options, natural back-and-forth).`,
+      `- Use ONLY plain "Speaker A:" and "Speaker B:" labels, each turn on its own newline (\\n).`,
+      `- Preserve existing character names, roles, and genders.`,
+      spkBlock,
+      `\nCURRENT SHORT TRANSCRIPT:\n${baseText.slice(0, 4500)}`,
+      `\nReturn ONLY valid JSON: {"segments":["Speaker A: ...\\nSpeaker B: ...","Speaker A: ...\\nSpeaker B: ...","Speaker A: ...\\nSpeaker B: ..."]}`,
+    ].join("\n");
+
+    const res = await callRepairLLM(prompt);
+    if (!res || !Array.isArray(res.segments) || res.segments.length !== 3) return { expanded: false };
+    const cleaned = res.segments.map((s: any) => normalizeDialogueNewlines(String(s || "")));
+    const totalW = cleaned.reduce((acc: number, s: string) => acc + countWords(s), 0);
+    if (totalW < Math.round(minW * 0.75)) return { expanded: false };
+    return {
+      expanded: true,
+      l1Segments: [cleaned[0], cleaned[1], cleaned[2]],
+      note: `expanded L1 3-segment script to ${totalW} words`,
+    };
+  }
+
+  if (taskCode.startsWith("celpip_l")) {
+    const existing = String(content.transcript || content.audio_script || "").trim();
+    if (existing.length < 40) return { expanded: false };
+    const isMonologue = taskCode === "celpip_l4" || taskCode === "celpip_l6";
+    const formatRule = isMonologue
+      ? `- Keep it as a realistic Canadian radio news item / viewpoint report (clear paragraphs, natural transitions, concrete examples, multiple perspectives for L6).`
+      : `- Keep it as a natural Canadian English conversation with each speaker turn on its own newline (\\n), preserving existing speaker names/roles/genders.`;
+
+    const prompt = [
+      `Expand this CELPIP ${taskCode.toUpperCase()} listening script ("${title}") on the EXACT SAME topic so it meets official CELPIP length.`,
+      `TARGET LENGTH: Strictly ${minW}–${maxW} words (aim for ~${targetMid} words). Do NOT stop early.`,
+      `RULES:`,
+      formatRule,
+      `- Add concrete Canadian details, supporting arguments, realistic examples, and nuanced viewpoints without changing the core topic.`,
+      spkBlock,
+      `\nCURRENT SHORT SCRIPT (${countWords(existing)} words):\n${existing.slice(0, 4500)}`,
+      `\nReturn ONLY valid JSON: {"transcript":"...expanded script..."${
+        spkProfiles.length === 0
+          ? `, "speaker_profiles":[{"label":"Speaker A","name":"...","role":"...","gender":"male"|"female"}]`
+          : ""
+      }}`,
+    ].join("\n");
+
+    const res = await callRepairLLM(prompt);
+    const expandedText = String(res?.transcript || "").trim();
+    const newWords = countWords(expandedText);
+    if (newWords < Math.round(minW * 0.75)) return { expanded: false };
+
+    const formatted = isMonologue ? expandedText : normalizeDialogueNewlines(expandedText);
+    content.transcript = formatted;
+    content.audio_script = formatted;
+    content.audio_url = "";
+    if (taskCode === "celpip_l5") {
+      content.video_url = "";
+    }
+    if (spkProfiles.length === 0 && Array.isArray(res?.speaker_profiles) && res.speaker_profiles.length > 0) {
+      content.speaker_profiles = res.speaker_profiles;
+    }
+    return { expanded: true, note: `expanded ${taskCode} script to ${newWords} words (cleared stale audio_url)` };
+  }
+
+  if (taskCode.startsWith("celpip_r")) {
+    const existing = String(content.passage_text || "").trim();
+    if (existing.length < 40) return { expanded: false };
+    const r3Rule =
+      taskCode === "celpip_r3"
+        ? `- Preserve the 4 labelled paragraphs (A., B., C., D.) with balanced detail in each paragraph.`
+        : `- Preserve the original genre/format (email, diagram/info sheet, or article with viewpoints) and enrich with natural Canadian English details.`;
+
+    const prompt = [
+      `Expand this CELPIP ${taskCode.toUpperCase()} reading passage ("${title}") on the EXACT SAME topic so it meets official CELPIP length.`,
+      `TARGET LENGTH: Strictly ${minW}–${maxW} words (aim for ~${targetMid} words).`,
+      `RULES:`,
+      r3Rule,
+      `- Natural Canadian English; keep all facts consistent with the original passage.`,
+      `\nCURRENT SHORT PASSAGE (${countWords(existing)} words):\n${existing.slice(0, 4500)}`,
+      `\nReturn ONLY valid JSON: {"passage_text":"...expanded passage..."}`,
+    ].join("\n");
+
+    const res = await callRepairLLM(prompt);
+    const expandedText = String(res?.passage_text || "").trim();
+    const newWords = countWords(expandedText);
+    if (newWords < Math.round(minW * 0.75)) return { expanded: false };
+    content.passage_text = expandedText;
+    return { expanded: true, note: `expanded ${taskCode} passage to ${newWords} words` };
+  }
+
+  return { expanded: false };
+}
+
 async function splitLegacyL1IntoThreeSegments(
   title: string,
   flatTranscript: string
@@ -319,18 +448,13 @@ export async function POST(req: NextRequest) {
     taskCode === "celpip_l1" &&
     !existingL1SegScripts &&
     String(content.transcript || content.audio_script || content.prompt_text || "").trim().length >= 80;
+  const isOfficialRow = content.source_type === "official";
+  const needsWordExpansion =
+    !isOfficialRow &&
+    (taskCode.startsWith("celpip_l") || taskCode.startsWith("celpip_r")) &&
+    nonMediaErrors.some((e) => /too short/i.test(e));
 
-  if (needsTitle || nonMediaErrors.length > 0 || (forceMcq && expectedMcq > 0) || needsL1SegSplit) {
-    const sourceText = [
-      content.prompt_text ? `PROMPT:\n${content.prompt_text}` : "",
-      content.passage_text ? `PASSAGE:\n${content.passage_text}` : "",
-      content.inline_cloze_text ? `INLINE_CLOZE:\n${content.inline_cloze_text}` : "",
-      content.audio_script || content.transcript ? `TRANSCRIPT:\n${content.audio_script || content.transcript}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n\n")
-      .slice(0, 6000);
-
+  if (needsTitle || nonMediaErrors.length > 0 || (forceMcq && expectedMcq > 0) || needsL1SegSplit || needsWordExpansion) {
     const instructions: string[] = [];
     const schemaHints: string[] = [];
 
@@ -341,7 +465,32 @@ export async function POST(req: NextRequest) {
 
     let l1SegScripts = existingL1SegScripts;
     let segmentsRebuilt = false;
-    if (needsL1SegSplit) {
+    let textExpanded = false;
+
+    if (needsWordExpansion) {
+      const exp = await expandShortListeningOrReading(taskCode, taskSpec, title, content);
+      if (exp.expanded) {
+        textExpanded = true;
+        if (exp.l1Segments) {
+          l1SegScripts = exp.l1Segments;
+          segmentsRebuilt = true;
+          content.audio_segments = exp.l1Segments.map((sc, idx) => ({
+            index: idx,
+            label: `Conversation Section ${idx + 1}`,
+            audio_url: "",
+            script: sc,
+            transcript: sc,
+          }));
+          content.transcript = exp.l1Segments.map((sc, idx) => `[Section ${idx + 1}]\n${sc}`).join("\n\n");
+          content.audio_script = content.transcript;
+          content.audio_url = "";
+          content.audio_only_questions = true;
+        }
+        repairedFields.push(exp.note || "expanded short text");
+      }
+    }
+
+    if (needsL1SegSplit && !segmentsRebuilt) {
       const flatSrc = String(content.transcript || content.audio_script || content.prompt_text || "").trim();
       const splitSegs = await splitLegacyL1IntoThreeSegments(title, flatSrc);
       if (splitSegs) {
@@ -362,7 +511,18 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    const sourceText = [
+      content.prompt_text ? `PROMPT:\n${content.prompt_text}` : "",
+      content.passage_text ? `PASSAGE:\n${content.passage_text}` : "",
+      content.inline_cloze_text ? `INLINE_CLOZE:\n${content.inline_cloze_text}` : "",
+      content.audio_script || content.transcript ? `TRANSCRIPT:\n${content.audio_script || content.transcript}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n")
+      .slice(0, 8000);
+
     const hasMcqErr =
+      textExpanded ||
       segmentsRebuilt ||
       (forceMcq && expectedMcq > 0) ||
       nonMediaErrors.some((e) => /mcq_items|Q\d+|options|correct_answer|placeholder prompt|semantic mismatch|cross-segment|audio_segments|Speaker A/i.test(e));
@@ -504,10 +664,17 @@ export async function POST(req: NextRequest) {
             const letterMap: Record<string, string> = { A: "1", B: "2", C: "3", D: "4", E: "5" };
             let ans = String(it.correct_answer ?? "1").trim();
             if (letterMap[ans.toUpperCase()]) ans = letterMap[ans.toUpperCase()];
+            const nextPrompt = String(it.prompt || prev.prompt || "").trim();
+            const promptChanged =
+              textExpanded ||
+              forceMcq ||
+              String(prev.prompt || prev.question_transcript || "").trim() !== nextPrompt;
             return {
               ...prev,
               id: `${taskCode.replace("celpip_", "")}-q${qNum}`,
-              prompt: String(it.prompt || prev.prompt || "").trim(),
+              prompt: nextPrompt,
+              question_transcript: taskCode.startsWith("celpip_l") ? nextPrompt : prev.question_transcript,
+              question_audio_url: promptChanged ? undefined : (prev.question_audio_url || undefined),
               options: opts,
               correct_answer: ans,
               explanation_fa: String(it.explanation_fa || prev.explanation_fa || "").trim(),
