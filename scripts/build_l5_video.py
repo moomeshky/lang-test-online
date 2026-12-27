@@ -120,6 +120,112 @@ def resolve_speakers_and_voices(speakers, content=None, voices_override=None):
 
     return voices, genders
 
+def _is_generic_speaker_label(sp):
+    low = re.sub(r"\([^)]*\)", "", str(sp or "")).strip().lower()
+    if not low:
+        return True
+    if re.match(r"^speaker\s*[a-z0-9]+$", low):
+        return True
+    return low in ("woman", "man", "manager", "host", "interviewer", "employee", "colleague", "person", "speaker")
+
+def _clean_fallback_label(sp):
+    m = re.search(r"\(([^)]+)\)", str(sp or ""))
+    if m and m.group(1).strip():
+        return m.group(1).strip()[:20]
+    return str(sp or "Speaker").strip()[:20]
+
+def resolve_speaker_display_names(speakers, turns, content=None, env=None):
+    """Map raw transcript speaker keys to real names (e.g. 'Brenda', 'Mark', 'Arthur') for video pills."""
+    profiles = []
+    if isinstance(content, dict) and isinstance(content.get("speaker_profiles"), list):
+        profiles = [p for p in content["speaker_profiles"] if isinstance(p, dict)]
+
+    names = {}
+    for idx, sp in enumerate(speakers):
+        # 1. speaker_profiles match
+        if profiles:
+            sp_low = sp.strip().lower()
+            for p in profiles:
+                p_label = str(p.get("label") or "").strip().lower()
+                p_name = str(p.get("name") or "").strip()
+                p_role = str(p.get("role") or "").strip().lower()
+                if p_name and (sp_low in (p_label, p_name.lower(), p_role) or (p_name.lower() in sp_low)):
+                    names[sp] = p_name
+                    break
+            if sp not in names and idx < len(profiles):
+                p_name = str(profiles[idx].get("name") or "").strip()
+                if p_name:
+                    names[sp] = p_name
+        # 2. Already a real name
+        if sp not in names and not _is_generic_speaker_label(sp):
+            names[sp] = re.sub(r"\s*\([^)]*\)\s*", "", sp).strip()[:20]
+
+    # 3. If any speaker still has a generic label, ask Gemini to extract names from the transcript
+    missing = [sp for sp in speakers if sp not in names]
+    if missing and turns and env:
+        api_key = env.get("GEMINI_API_KEY") or env.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY") or ""
+        if api_key:
+            transcript_excerpt = "\n".join(f"{sp}: {txt}" for sp, txt in turns)[:3500]
+            prompt = (
+                "Extract the real first name of each speaker in this dialogue if mentioned in the conversation "
+                "(e.g., when another speaker addresses them by name). "
+                f"Speakers to identify: {json.dumps(speakers)}.\n"
+                "Return ONLY valid JSON: {\"names\": [{\"label\": \"...\", \"name\": \"FirstName or empty string\"}]}.\n"
+                "Never invent names that do not appear in the dialogue.\n\n"
+                f"Dialogue:\n{transcript_excerpt}"
+            )
+            for model in GEMINI_VISION_MODELS:
+                try:
+                    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
+                    body = {
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {
+                            "temperature": 0.0,
+                            "maxOutputTokens": 256,
+                            "responseMimeType": "application/json",
+                            "responseSchema": {
+                                "type": "OBJECT",
+                                "properties": {
+                                    "names": {
+                                        "type": "ARRAY",
+                                        "items": {
+                                            "type": "OBJECT",
+                                            "properties": {
+                                                "label": {"type": "STRING"},
+                                                "name": {"type": "STRING"},
+                                            },
+                                            "required": ["label", "name"],
+                                        },
+                                    }
+                                },
+                                "required": ["names"],
+                            },
+                        },
+                    }
+                    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
+                    with urllib.request.urlopen(req, timeout=20) as resp:
+                        data = json.loads(resp.read().decode("utf-8"))
+                    raw_text = "".join(
+                        part.get("text", "")
+                        for part in (data.get("candidates", [{}])[0].get("content", {}).get("parts", []))
+                    )
+                    parsed = json.loads(_strip_json_fences(raw_text))
+                    for item in parsed.get("names", []):
+                        lbl = str(item.get("label") or "").strip()
+                        nm = str(item.get("name") or "").strip()
+                        if lbl in speakers and nm and lbl not in names:
+                            names[lbl] = nm[:20]
+                    break
+                except Exception:
+                    continue
+
+    # 4. Clean fallback for any remaining unnamed speaker
+    for sp in speakers:
+        if sp not in names:
+            names[sp] = _clean_fallback_label(sp)
+
+    return names
+
 def build_l5_image_prompt(title, genders_list, attempt=0):
     padded = list(genders_list[:3])
     while len(padded) < 3:
@@ -128,14 +234,14 @@ def build_l5_image_prompt(title, genders_list, attempt=0):
     retry_emphasis = (
         ""
         if attempt == 0
-        else " CRITICAL: Strictly 3 people ONLY in the entire frame — zero 4th person, zero background people, wide clear spacing between the 3 chairs."
+        else " CRITICAL: Zoom out wider so ALL 3 people sit fully inside the frame with generous empty margin on both left and right edges — zero cropped shoulders, zero 4th person, zero background people."
     )
     return (
         f"Realistic candid wide-angle 16:9 photograph of EXACTLY 3 people seated side by side across a modern office table facing the camera, "
-        f"clearly separated with no extra background people, left to right: "
+        f"clearly separated with generous margin on the left and right edges and no extra background people, left to right: "
         f"LEFT is a {g0}, CENTER is a {g1}, RIGHT is a {g2}. "
         f"Diverse Canadian office colleagues discussing {title} in bright natural daylight through office windows, "
-        f"balanced symmetrical 3-person composition with clear space along the bottom edge, no text, no logos, no watermarks.{retry_emphasis}"
+        f"wide balanced symmetrical 3-person composition with all 3 people completely inside the frame and clear space along the bottom edge, no text, no logos, no watermarks.{retry_emphasis}"
     )
 
 def _generate_l5_bg_once(prompt, env, out_path, seed=None):
@@ -144,8 +250,6 @@ def _generate_l5_bg_once(prompt, env, out_path, seed=None):
         try:
             url = f"https://api.cloudflare.com/client/v4/accounts/{cf_acc}/ai/run/@cf/black-forest-labs/flux-1-schnell"
             payload = {"prompt": prompt, "steps": 4}
-            if seed is not None:
-                payload["seed"] = int(seed)
             req = urllib.request.Request(
                 url,
                 data=json.dumps(payload).encode(),
@@ -288,14 +392,19 @@ def verify_l5_cast(people, expected_genders):
     target = list(expected_genders[:3])
     if len(people) != 3:
         return False, f"expected 3 people, detected {len(people)}"
+    for idx, p in enumerate(people):
+        ymin, xmin, ymax, xmax = p["box_2d"]
+        width = xmax - xmin
+        if width < 140:
+            return False, f"person #{idx+1} box too narrow/cropped (width={width} < 140, box={p['box_2d']})"
+        if xmin <= 10 or xmax >= 990:
+            return False, f"person #{idx+1} cropped at frame edge (xmin={xmin}, xmax={xmax}, box={p['box_2d']})"
     got = [p["gender"] for p in people]
     if sorted(got) != sorted(target):
         return False, f"gender mix mismatch: detected {got}, expected {target}"
-    return True, f"matched 3 people ({got})"
+    return True, f"matched 3 full-frame people ({got})"
 
 def generate_l5_bg(title, expected_genders, env, out_path, max_retries=2):
-    best_path = None
-    best_people = None
     for attempt in range(max_retries + 1):
         cand_path = f"{out_path}.try{attempt}.jpg"
         prompt = build_l5_image_prompt(title, expected_genders, attempt=attempt)
@@ -303,14 +412,12 @@ def generate_l5_bg(title, expected_genders, env, out_path, max_retries=2):
         gen = _generate_l5_bg_once(prompt, env, cand_path, seed=seed)
         if not gen:
             break
-        best_path = gen
         vis = detect_l5_speakers_vision(gen, env)
         if not vis["ok"]:
             print(f"[Vision] Skipped/fallback on attempt {attempt+1}: {vis['error']}")
             Path(out_path).write_bytes(Path(gen).read_bytes())
             return out_path, None
         people = vis["people"]
-        best_people = people
         ok, msg = verify_l5_cast(people, expected_genders)
         print(f"[Vision] Attempt {attempt+1} ({vis['model']}): {msg}")
         if ok:
@@ -319,9 +426,7 @@ def generate_l5_bg(title, expected_genders, env, out_path, max_retries=2):
         if attempt < max_retries:
             print(f"[Vision] Retrying L5 background generation ({attempt+2}/{max_retries+1})...")
 
-    if best_path and Path(best_path).exists():
-        Path(out_path).write_bytes(Path(best_path).read_bytes())
-        return out_path, best_people
+    print("[Vision] No generated image passed strict 3-person full-frame check; falling back to verified default background.")
     return None, None
 
 def map_speakers_to_boxes(speakers, genders_dict, detected_people, W=1280, H=720):
@@ -363,7 +468,7 @@ def map_speakers_to_boxes(speakers, genders_dict, detected_people, W=1280, H=720
             assigned[sp] = fallback_zones[i]
     return assigned
 
-def render_frame(title, speakers, active_idx, out_path, bg_override=None, speaker_boxes=None):
+def render_frame(title, speakers, active_idx, out_path, bg_override=None, speaker_boxes=None, display_names=None):
     W, H = 1280, 720
     bg_path = Path(bg_override) if (bg_override and Path(bg_override).exists()) else Path("scripts/l5_meeting_bg.jpg")
     if not bg_path.exists():
@@ -385,7 +490,8 @@ def render_frame(title, speakers, active_idx, out_path, bg_override=None, speake
             accent = COLORS[i % len(COLORS)]
             if active:
                 od.rounded_rectangle([x1, y1, x2, y2], radius=22, outline=accent, width=6)
-            label = f"● {sp[:20]}" if active else sp[:20]
+            disp = (display_names.get(sp) if display_names else None) or sp
+            label = f"● {disp[:20]}" if active else disp[:20]
             pw = max(170, len(label) * 12 + 34)
             cx = max(pw // 2 + 12, min(W - pw // 2 - 12, (x1 + x2) // 2))
             od.rounded_rectangle([cx - pw // 2, 560, cx + pw // 2, 602], radius=21, fill=accent if active else (30, 41, 59, 210))
@@ -439,6 +545,7 @@ def main():
             voices_arg = sys.argv[vi + 1]
 
     voices, genders = resolve_speakers_and_voices(speakers, content=c, voices_override=voices_arg)
+    display_names = resolve_speaker_display_names(speakers, turns, content=c, env=env)
     expected_genders = [genders[sp] for sp in speakers[:3]]
 
     if "--prompt" in sys.argv:
@@ -449,12 +556,13 @@ def main():
     if not turns:
         print("No dialogue turns found in audio_script/transcript!"); sys.exit(1)
 
-    print(f"Found {len(turns)} lines, speakers: {voices}, genders: {genders}")
+    print(f"Found {len(turns)} lines, speakers: {voices}, genders: {genders}, display_names: {display_names}")
 
+    force_new_bg = "--new-bg" in sys.argv
     with tempfile.TemporaryDirectory() as tmp:
         bg_file = None
         detected_people = None
-        if c.get("image_url"):
+        if c.get("image_url") and not force_new_bg:
             try:
                 bp = os.path.join(tmp, "uploaded_bg.jpg")
                 urllib.request.urlretrieve(c["image_url"], bp)
@@ -470,7 +578,7 @@ def main():
             except Exception as e:
                 print(f"Could not download image_url ({e}), falling back...")
 
-        if not bg_file and "--new-bg" in sys.argv:
+        if not bg_file and force_new_bg:
             bg_file, detected_people = generate_l5_bg(
                 row.get("title") or "workplace meeting",
                 expected_genders,
@@ -500,6 +608,7 @@ def main():
                 fp,
                 bg_override=bg_file,
                 speaker_boxes=speaker_boxes,
+                display_names=display_names,
             )
             frames[sp] = fp
 
