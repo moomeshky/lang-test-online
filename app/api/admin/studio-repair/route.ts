@@ -247,8 +247,13 @@ async function expandShortListeningOrReading(
     const existing = String(content.transcript || content.audio_script || "").trim();
     if (existing.length < 40) return { expanded: false };
     const isMonologue = taskCode === "celpip_l4" || taskCode === "celpip_l6";
+    const monoProfiles = isMonologue ? spkProfiles.slice(0, 1) : spkProfiles;
+    const monoSpkBlock =
+      monoProfiles.length > 0
+        ? `\nPRESERVE THIS EXACT SPEAKER PROFILE:\n${JSON.stringify(monoProfiles)}`
+        : "";
     const formatRule = isMonologue
-      ? `- Keep it as a realistic Canadian radio news item / viewpoint report (clear paragraphs, natural transitions, concrete examples, multiple perspectives for L6).`
+      ? `- STRICT SINGLE-SPEAKER MONOLOGUE ONLY: Rewrite/expand as ONE narrator/radio journalist using ONLY plain "Speaker A:" (NO Speaker B, NO Speaker C, NO roundtable or back-and-forth dialogue). Report multiple viewpoints naturally in one continuous Canadian radio/news monologue with clear paragraphs.`
       : `- Keep it as a natural Canadian English conversation with each speaker turn on its own newline (\\n), preserving existing speaker names/roles/genders.`;
 
     const prompt = [
@@ -257,10 +262,10 @@ async function expandShortListeningOrReading(
       `RULES:`,
       formatRule,
       `- Add concrete Canadian details, supporting arguments, realistic examples, and nuanced viewpoints without changing the core topic.`,
-      spkBlock,
+      monoSpkBlock,
       `\nCURRENT SHORT SCRIPT (${countWords(existing)} words):\n${existing.slice(0, 4500)}`,
-      `\nReturn ONLY valid JSON: {"transcript":"...expanded script..."${
-        spkProfiles.length === 0
+      `\nReturn ONLY valid JSON: {"transcript":"${isMonologue ? "Speaker A: ...expanded single-speaker monologue..." : "...expanded script..."}"${
+        monoProfiles.length === 0
           ? `, "speaker_profiles":[{"label":"Speaker A","name":"...","role":"...","gender":"male"|"female"}]`
           : ""
       }}`,
@@ -271,14 +276,27 @@ async function expandShortListeningOrReading(
     const newWords = countWords(expandedText);
     if (newWords < Math.round(minW * 0.75)) return { expanded: false };
 
-    const formatted = isMonologue ? expandedText : normalizeDialogueNewlines(expandedText);
+    let formatted = isMonologue ? expandedText : normalizeDialogueNewlines(expandedText);
+    if (isMonologue) {
+      // Deterministically enforce single-speaker Speaker A monologue (strip any stray Speaker B/C labels)
+      const stripped = formatted
+        .replace(/(?:^|\n)\s*Speaker\s+[A-C1-3]\s*(?:\([^)]*\))?\s*:\s*/gi, "\n")
+        .trim();
+      formatted = `Speaker A: ${stripped}`;
+    }
     content.transcript = formatted;
     content.audio_script = formatted;
     content.audio_url = "";
     if (taskCode === "celpip_l5") {
       content.video_url = "";
     }
-    if (spkProfiles.length === 0 && Array.isArray(res?.speaker_profiles) && res.speaker_profiles.length > 0) {
+    if (isMonologue) {
+      if (monoProfiles.length > 0) {
+        content.speaker_profiles = [{ ...monoProfiles[0], label: "Speaker A" }];
+      } else if (Array.isArray(res?.speaker_profiles) && res.speaker_profiles.length > 0) {
+        content.speaker_profiles = [{ ...res.speaker_profiles[0], label: "Speaker A" }];
+      }
+    } else if (spkProfiles.length === 0 && Array.isArray(res?.speaker_profiles) && res.speaker_profiles.length > 0) {
       content.speaker_profiles = res.speaker_profiles;
     }
     return { expanded: true, note: `expanded ${taskCode} script to ${newWords} words (cleared stale audio_url)` };
