@@ -20,12 +20,14 @@ import {
 import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import {
+  fetchCelpipMockHistoryFromSupabase,
   getCelpipMockProgressMap,
   getCelpipMockCheckpointMap,
   type CelpipMockSummary,
   type MockAttemptRecord,
   type MockInProgressCheckpoint,
 } from "@/lib/celpipMockTypes";
+import { computeCelpipOverallClb } from "@/lib/celpipScoring";
 
 function CelpipMocksHubContent() {
   const searchParams = useSearchParams();
@@ -38,6 +40,9 @@ function CelpipMocksHubContent() {
   const [mocks, setMocks] = useState<CelpipMockSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [progressMap, setProgressMap] = useState<Record<string, MockAttemptRecord>>({});
+  const [remoteHistory, setRemoteHistory] = useState<
+    Array<MockAttemptRecord & { mock_title?: string; source: "supabase" }>
+  >([]);
   const [checkpointMap, setCheckpointMap] = useState<Record<string, MockInProgressCheckpoint>>({});
   const [filterTab, setFilterTab] = useState<"all" | "todo" | "completed">("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -76,8 +81,19 @@ function CelpipMocksHubContent() {
 
     setProgressMap(getCelpipMockProgressMap());
     setCheckpointMap(getCelpipMockCheckpointMap());
+    fetchCelpipMockHistoryFromSupabase().then((rows) => {
+      if (!alive || rows.length === 0) return;
+      setRemoteHistory(rows);
+      setProgressMap((prev) => {
+        const merged = { ...prev };
+        for (const r of rows) {
+          if (!merged[r.slug]) merged[r.slug] = r;
+        }
+        return merged;
+      });
+    });
     const syncProgress = () => {
-      setProgressMap(getCelpipMockProgressMap());
+      setProgressMap((prev) => ({ ...prev, ...getCelpipMockProgressMap() }));
       setCheckpointMap(getCelpipMockCheckpointMap());
     };
     window.addEventListener("celpip_mock_updated", syncProgress);
@@ -131,9 +147,32 @@ function CelpipMocksHubContent() {
   const averageClb = useMemo(() => {
     const records = mocks.map((m) => progressMap[m.slug]).filter(Boolean);
     if (records.length === 0) return null;
-    const sum = records.reduce((acc, r) => acc + (r.average_objective_clb || 0), 0);
+    const sum = records.reduce(
+      (acc, r) => acc + (r.overall_clb ?? r.average_objective_clb ?? 0),
+      0
+    );
     return (sum / records.length).toFixed(1);
   }, [mocks, progressMap]);
+
+  const mockHistoryList = useMemo(() => {
+    const byKey = new Map<string, MockAttemptRecord & { mock_title?: string }>();
+    // Prefer Supabase attempts for authenticated users
+    for (const r of remoteHistory) {
+      const k = r.supabase_submission_id || `${r.slug}::${r.completed_at}`;
+      byKey.set(k, r);
+    }
+    const remoteSlugs = new Set(remoteHistory.map((r) => r.slug));
+    // Merge/fallback to localStorage for guests or unsynced local attempts
+    for (const loc of Object.values(progressMap)) {
+      if (!loc?.slug) continue;
+      if (loc.supabase_submission_id && byKey.has(loc.supabase_submission_id)) continue;
+      if (remoteSlugs.has(loc.slug)) continue;
+      byKey.set(`${loc.slug}::${loc.completed_at || "local"}`, loc);
+    }
+    return Array.from(byKey.values()).sort(
+      (a, b) => Date.parse(b.completed_at || "") - Date.parse(a.completed_at || "")
+    );
+  }, [remoteHistory, progressMap]);
 
   const renderMockTestCard = (mock: CelpipMockSummary & { displayNumber: number }) => {
     const attempt = progressMap[mock.slug];
@@ -164,7 +203,7 @@ function CelpipMocksHubContent() {
             {attempt ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold">
                 <CheckCircle2 className="w-3 h-3" />
-                <span>CLB {attempt.average_objective_clb}</span>
+                <span>CLB {attempt.overall_clb ?? attempt.average_objective_clb}</span>
               </span>
             ) : checkpoint ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-[11px] font-bold">
@@ -269,6 +308,101 @@ function CelpipMocksHubContent() {
           )}
         </div>
       </div>
+
+      {/* Compact "تاریخچه ماک‌های من" (My Mock History) */}
+      {mockHistoryList.length > 0 && (
+        <section className="p-4 rounded-2xl ui-card border border-card-border shadow-2xs space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold text-text-main flex items-center gap-2">
+              <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span>تاریخچه ماک‌های من</span>
+              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-surface border border-card-border text-text-muted">
+                {mockHistoryList.length} آزمون
+              </span>
+            </h2>
+            <span className="text-[11px] text-text-muted">
+              بر اساس آخرین نمرات ثبت‌شده (L / R / W / S)
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {mockHistoryList.slice(0, 6).map((item, idx) => {
+              const ov = computeCelpipOverallClb({
+                listening: item.listening_clb,
+                reading: item.reading_clb,
+                writing: item.writing_clb ?? null,
+                speaking: item.speaking_clb ?? null,
+              });
+              const overallScore = item.overall_clb ?? ov.overallClb ?? item.average_objective_clb;
+              const lowestScore = item.lowest_clb ?? ov.lowestClb;
+              const lowestSkill = item.lowest_skill ?? ov.lowestSkill;
+              const mockNum = Number(String(item.slug).replace(/^mock-0?/, "")) || null;
+              const label = mockNum ? `آزمون ماک شماره ${mockNum}` : item.mock_title || item.slug;
+              const dateStr = item.completed_at
+                ? new Date(item.completed_at).toLocaleDateString("fa-IR", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })
+                : "—";
+
+              return (
+                <div
+                  key={`${item.slug}-${item.completed_at}-${idx}`}
+                  className="p-3 rounded-xl bg-surface/70 border border-card-border flex flex-col lg:flex-row lg:items-center justify-between gap-2.5"
+                >
+                  <div className="flex flex-wrap items-center gap-2 min-w-0">
+                    <Link
+                      href={`/practice/celpip/mocks/${item.slug}`}
+                      className="text-xs sm:text-sm font-extrabold text-text-main hover:text-primary transition"
+                    >
+                      {label}
+                    </Link>
+                    <span dir="ltr" className="text-[10px] font-mono text-text-muted px-1.5 py-0.5 rounded bg-card border border-card-border">
+                      {item.slug}
+                    </span>
+                    <span className="text-[11px] text-text-muted">{dateStr}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span dir="ltr" className="px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 font-en font-bold">
+                      L: CLB {item.listening_clb}
+                    </span>
+                    <span dir="ltr" className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 font-en font-bold">
+                      R: CLB {item.reading_clb}
+                    </span>
+                    <span dir="ltr" className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 font-en font-bold">
+                      W: {typeof item.writing_clb === "number" ? `CLB ${item.writing_clb}` : "—"}
+                    </span>
+                    <span dir="ltr" className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 font-en font-bold">
+                      S: {typeof item.speaking_clb === "number" ? `CLB ${item.speaking_clb}` : "—"}
+                    </span>
+
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold inline-flex items-center gap-1">
+                      <bdi dir="ltr" className="font-en">Overall: CLB {overallScore}</bdi>
+                      {ov.isPartial && (
+                        <span className="text-[10px] opacity-90">(موقتی {ov.scoredCount}/۴)</span>
+                      )}
+                    </span>
+
+                    {lowestScore !== null && lowestSkill && (
+                      <span
+                        className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-bold"
+                        title="کمترین مهارت (معیار Express Entry)"
+                      >
+                        کمترین:{" "}
+                        <bdi dir="ltr" className="font-en">
+                          {lowestSkill.toUpperCase()} CLB {lowestScore}
+                        </bdi>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Compact Filters & Search Row */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">

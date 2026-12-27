@@ -925,6 +925,22 @@ export default function CelpipFullMockRunner({
     setStepIdx(1);
   };
 
+  const getAuthContextForAi = async (): Promise<{ headers: Record<string, string>; userId?: string }> => {
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    try {
+      const { getSupabaseClient } = await import("@/lib/supabase");
+      const sb = getSupabaseClient();
+      if (sb) {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session?.access_token) {
+          headers.Authorization = `Bearer ${session.access_token}`;
+        }
+        return { headers, userId: session?.user?.id };
+      }
+    } catch {}
+    return { headers };
+  };
+
   const handleEvaluateWritingInReport = async (task: MockWritingTask) => {
     const text = (writingTexts[task.section] || "").trim();
     if (text.split(/\s+/).filter(Boolean).length < 10) {
@@ -939,9 +955,10 @@ export default function CelpipFullMockRunner({
       [task.section]: { score: "...", feedback: "", loading: true },
     }));
     try {
+      const { headers, userId } = await getAuthContextForAi();
       const res = await fetch("/api/ai/evaluate-writing", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           exam: "celpip",
           question_id: `${mock.slug}_${task.section}`,
@@ -950,6 +967,7 @@ export default function CelpipFullMockRunner({
           prompt_text: task.prompt_text,
           user_response: text,
           sample_answer: task.sample_answer,
+          user_id: userId,
         }),
       });
       const data = await res.json();
@@ -1057,9 +1075,10 @@ export default function CelpipFullMockRunner({
         },
       }));
 
+      const { headers, userId } = await getAuthContextForAi();
       const evalRes = await fetch("/api/ai/evaluate-speaking", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           exam: "celpip",
           question_id: `${mock.slug}_${task.section}`,
@@ -1072,6 +1091,7 @@ export default function CelpipFullMockRunner({
           recorded_seconds: rec.durationSec || Number(trData?.duration || 30),
           target_duration_seconds: task.duration_seconds || 60,
           is_visual_task: [3, 4, 5, 8].includes(task.task_number),
+          user_id: userId,
         }),
       });
       const evalData = await evalRes.json();

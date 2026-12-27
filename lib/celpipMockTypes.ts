@@ -341,27 +341,96 @@ export async function persistCelpipMockAttemptToSupabase(
       if (!error) return existingSubmissionId;
     }
 
-    const { data, error } = await supabase
+    const insertPayload: Record<string, any> = {
+      user_id: userId,
+      exam: "celpip",
+      skill: "listening",
+      task_id: "celpip_full_mock",
+      question_id: record.slug,
+      prompt_text: mockTitle || record.slug,
+      user_response_text: summaryText,
+      overall_score: overallVal,
+      benchmark_level: benchmarkLabel,
+      sub_scores: subScores,
+      feedback_data: feedbackPayload,
+    };
+
+    let { data, error } = await supabase
       .from("practice_submissions")
-      .insert({
-        user_id: userId,
-        exam: "celpip",
-        skill: "listening",
-        task_id: "celpip_full_mock",
-        question_id: record.slug,
-        prompt_text: mockTitle || record.slug,
-        user_response_text: summaryText,
-        overall_score: overallVal,
-        benchmark_level: benchmarkLabel,
-        sub_scores: subScores,
-        feedback_data: feedbackPayload,
-      })
+      .insert(insertPayload)
       .select("id")
       .single();
+
+    if (
+      error &&
+      error.message &&
+      (error.message.toLowerCase().includes("question_id") ||
+        error.message.toLowerCase().includes("uuid") ||
+        error.code === "22P02" ||
+        error.code === "42703")
+    ) {
+      const fallbackPayload = { ...insertPayload };
+      delete fallbackPayload.question_id;
+      const retry = await supabase
+        .from("practice_submissions")
+        .insert(fallbackPayload)
+        .select("id")
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error || !data?.id) return existingSubmissionId ?? null;
     return String(data.id);
   } catch {
     return existingSubmissionId ?? null;
+  }
+}
+
+/**
+ * Fetches completed CELPIP full-mock attempts from Supabase `practice_submissions`
+ * for the currently authenticated user (newest first). Returns [] for guests or on error.
+ */
+export async function fetchCelpipMockHistoryFromSupabase(): Promise<
+  Array<MockAttemptRecord & { mock_title?: string; source: "supabase" }>
+> {
+  if (typeof window === "undefined") return [];
+  try {
+    const { getSupabaseClient } = await import("@/lib/supabase");
+    const supabase = getSupabaseClient();
+    if (!supabase) return [];
+
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    const userId = session?.user?.id;
+    if (!userId) return [];
+
+    const { data, error } = await supabase
+      .from("practice_submissions")
+      .select("id, question_id, prompt_text, overall_score, feedback_data, created_at")
+      .eq("user_id", userId)
+      .eq("task_id", "celpip_full_mock")
+      .order("created_at", { ascending: false })
+      .limit(30);
+
+    if (error || !Array.isArray(data)) return [];
+
+    const out: Array<MockAttemptRecord & { mock_title?: string; source: "supabase" }> = [];
+    for (const row of data) {
+      const fb = (row.feedback_data || {}) as Record<string, any>;
+      const attempt = fb.mock_attempt as MockAttemptRecord | undefined;
+      if (!attempt || !attempt.slug) continue;
+      out.push({
+        ...attempt,
+        completed_at: attempt.completed_at || row.created_at || new Date().toISOString(),
+        supabase_submission_id: String(row.id),
+        mock_title: String(row.prompt_text || "").trim() || undefined,
+        source: "supabase",
+      });
+    }
+    return out;
+  } catch {
+    return [];
   }
 }
