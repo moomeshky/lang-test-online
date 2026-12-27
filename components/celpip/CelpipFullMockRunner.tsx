@@ -303,6 +303,7 @@ export default function CelpipFullMockRunner({
   const [listeningSimSegDone, setListeningSimSegDone] = useState<Record<string, Record<number, boolean>>>({});
   const [listeningSimQPos, setListeningSimQPos] = useState<Record<string, number>>({});
   const [listeningSimQTimer, setListeningSimQTimer] = useState<number>(30);
+  const [listeningQAudioDone, setListeningQAudioDone] = useState<Record<string, boolean>>({});
   const [listeningChecked, setListeningChecked] = useState<Record<string, boolean>>({});
   const [showListeningTranscript, setShowListeningTranscript] = useState(false);
   const [revealedQText, setRevealedQText] = useState<Record<string, boolean>>({});
@@ -518,21 +519,32 @@ export default function CelpipFullMockRunner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx]);
 
-  // Countdown effect for Listening / Reading / Writing (guarded by timerSyncedStepIdx so entering a new step NEVER auto-skips!)
+  // Countdown effect for Listening (L4-L6 after media finishes) / Reading (R1-R4) / Writing (W1-W2)
+  // Guarded by timerSyncedStepIdx so entering a new step NEVER auto-skips, and NEVER ticks while media plays!
   useEffect(() => {
-    const isPracticeTimed =
-      currentStep.kind === "practice_task" &&
-      (currentStep.skill === "reading" || currentStep.skill === "listening");
     if (
       currentStep.kind !== "listening" &&
       currentStep.kind !== "reading" &&
-      currentStep.kind !== "writing" &&
-      !isPracticeTimed
+      currentStep.kind !== "writing"
     ) {
       return;
     }
     if (timerSyncedStepIdx !== stepIdx) return;
     if (!isSimulation && isTimerPaused) return;
+
+    if (currentStep.kind === "listening") {
+      const part = currentStep.part;
+      // L1-L3 use per-question listeningSimQTimer, never section stepTimerLeft
+      if (part.part_number <= 3) return;
+      const segments = part.audio_segments || [];
+      const activeSegIdx = listeningSegByPart[part.section] ?? 0;
+      const currentSeg = segments.length > 1 ? segments[activeSegIdx] || segments[0] : segments[0];
+      const activeAudioUrl = (segments.length > 1 ? currentSeg?.audio_url : part.audio_url) || part.audio_url || "";
+      const hasMedia = Boolean(part.video_url || activeAudioUrl);
+      const segDone = !hasMedia || Boolean(listeningSimSegDone[part.section]?.[activeSegIdx]);
+      if (!segDone) return;
+    }
+
     if (stepTimerLeft <= 0) {
       if (isSimulation && stepIdx < steps.length - 1) {
         setStepIdx((i) => Math.min(steps.length - 1, i + 1));
@@ -543,7 +555,17 @@ export default function CelpipFullMockRunner({
       setStepTimerLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(id);
-  }, [currentStep, isSimulation, isTimerPaused, stepTimerLeft, stepIdx, timerSyncedStepIdx, steps.length]);
+  }, [
+    currentStep,
+    isSimulation,
+    isTimerPaused,
+    stepTimerLeft,
+    stepIdx,
+    timerSyncedStepIdx,
+    steps.length,
+    listeningSegByPart,
+    listeningSimSegDone,
+  ]);
 
   // Speaking prep / select / recording countdown
   
@@ -1343,6 +1365,11 @@ export default function CelpipFullMockRunner({
       segments.length > 1 ? (it.segment_index ?? 0) === segIdx : true
     );
     const qPos = listeningSimQPos[part.section] ?? 0;
+    const activeItem = segItems[qPos];
+    // Never decrement per-question 30s timer while the question narrator audio is still playing
+    if (activeItem?.question_audio_url && !listeningQAudioDone[`${part.section}:${activeItem.id}`]) {
+      return;
+    }
 
     if (listeningSimQTimer <= 0) {
       if (qPos < segItems.length - 1) {
@@ -1363,7 +1390,7 @@ export default function CelpipFullMockRunner({
     }, 1000);
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStep, isSimulation, listeningSegByPart, listeningSimSegDone, listeningSimQPos, listeningSimQTimer]);
+  }, [currentStep, isSimulation, listeningSegByPart, listeningSimSegDone, listeningSimQPos, listeningSimQTimer, listeningQAudioDone]);
 
   // Auto-narrate official Listening Part Instructions aloud (matching real CELPIP exam)
   useEffect(() => {
@@ -1520,7 +1547,7 @@ export default function CelpipFullMockRunner({
               );
             })()}
 
-            {(currentStep.kind === "reading" || currentStep.kind === "writing" || (currentStep.kind === "practice_task" && (currentStep.skill === "reading" || currentStep.skill === "listening"))) && (
+            {(currentStep.kind === "reading" || currentStep.kind === "writing") && (
               <div className="text-[13px] font-en text-[#222222]">
                 <span>Time Remaining: </span>
                 <span
@@ -2019,6 +2046,11 @@ export default function CelpipFullMockRunner({
           }));
           setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
           setListeningSimQTimer(30);
+          if (part.part_number >= 4) {
+            const fullAnswerDur =
+              part.part_number === 4 ? 180 : part.part_number === 5 ? 300 : 240;
+            setStepTimerLeft(fullAnswerDur);
+          }
         };
 
         // ── PHASE A: FULL-WIDTH MEDIA SCREEN (Exact Official BenchPrep Images 2 & 3 — NO Scene Photo) ──
@@ -2118,6 +2150,18 @@ export default function CelpipFullMockRunner({
                         paragon
                         autoPlay
                         label={`Question ${idx + 1}`}
+                        onPlaybackComplete={() =>
+                          setListeningQAudioDone((prev) => ({
+                            ...prev,
+                            [`${part.section}:${item.id}`]: true,
+                          }))
+                        }
+                        onPlaybackError={() =>
+                          setListeningQAudioDone((prev) => ({
+                            ...prev,
+                            [`${part.section}:${item.id}`]: true,
+                          }))
+                        }
                       />
                       <div className="border border-[#000000] bg-white px-4 py-3 text-center text-[13px] text-[#222222] font-en">
                         You will not be able to replay the media in the official test.

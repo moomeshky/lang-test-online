@@ -165,6 +165,7 @@ function CelpipListeningContent() {
     const [sceneImgErrorUrl, setSceneImgErrorUrl] = useState<string>("");
     const [simQPosInSeg, setSimQPosInSeg] = useState<number>(0);
     const [simQTimer, setSimQTimer] = useState<number>(30);
+    const [simQAudioDone, setSimQAudioDone] = useState<Record<string, boolean>>({});
     const [showTranscriptInPractice, setShowTranscriptInPractice] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [timeLeft, setTimeLeft] = useState<number>(taskMeta.defaultSeconds);
@@ -198,6 +199,7 @@ function CelpipListeningContent() {
         setSimSegDone({});
         setSimQPosInSeg(0);
         setSimQTimer(30);
+        setSimQAudioDone({});
         setShowTranscriptInPractice(false);
         setIsSubmitted(false);
         setUserToggledTimerManually(false);
@@ -323,7 +325,13 @@ function CelpipListeningContent() {
     // Countdown timer
     useEffect(() => {
         if (view !== "runner" || isLoading || !currentQ || isSubmitted) return;
-        if (isSimulation && Boolean(videoUrl || audioUrl || audioSegments[0]?.audio_url) && !simSegDone[activeSegmentIdx]) return;
+        // L1-L3 simulator uses per-question simQTimer, never the section timeLeft
+        if (isSimulation && isPart123) return;
+        const activeSegAudio =
+            audioSegments.length > 1
+                ? audioSegments[activeSegmentIdx]?.audio_url || audioUrl
+                : audioSegments[0]?.audio_url || audioUrl;
+        if (isSimulation && Boolean(videoUrl || activeSegAudio) && !simSegDone[activeSegmentIdx]) return;
         if (!isSimulation && isTimerPaused) return;
         if (timeLeft <= 0) {
             handleSubmitPart();
@@ -340,8 +348,10 @@ function CelpipListeningContent() {
         currentQ,
         isSubmitted,
         isSimulation,
+        isPart123,
         videoUrl,
         audioUrl,
+        audioSegments,
         activeSegmentIdx,
         simSegDone,
         isTimerPaused,
@@ -453,6 +463,8 @@ function CelpipListeningContent() {
     useEffect(() => {
         if (view !== "runner" || isSubmitted) return;
         if (!isSimulation || !isPart123 || !isSimMediaFinished) return;
+        const activeEntry = segMcqEntries[simQPosInSeg];
+        if (activeEntry?.item?.questionAudioUrl && !simQAudioDone[activeEntry.item.id]) return;
         if (simQTimer <= 0) {
             advanceSimQuestion();
             return;
@@ -462,7 +474,7 @@ function CelpipListeningContent() {
         }, 1000);
         return () => clearInterval(t);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [view, isSubmitted, isSimulation, isPart123, isSimMediaFinished, simQTimer, simQPosInSeg, activeSegmentIdx]);
+    }, [view, isSubmitted, isSimulation, isPart123, isSimMediaFinished, simQTimer, simQPosInSeg, activeSegmentIdx, simQAudioDone]);
 
     const answeredCount = Object.keys(selectedAnswers).length;
     const correctCount = mcqItems.reduce(
@@ -701,6 +713,12 @@ function CelpipListeningContent() {
                                                 autoPlay
                                                 paragon
                                                 label={`Question ${globalIdx + 1}`}
+                                                onPlaybackComplete={() =>
+                                                    setSimQAudioDone((prev) => ({ ...prev, [item.id]: true }))
+                                                }
+                                                onPlaybackError={() =>
+                                                    setSimQAudioDone((prev) => ({ ...prev, [item.id]: true }))
+                                                }
                                             />
                                         </div>
                                     ) : (
