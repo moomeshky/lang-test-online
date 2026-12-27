@@ -2049,7 +2049,7 @@ export default function CelpipFullMockRunner({
           setListeningSimQTimer(30);
           if (part.part_number >= 4) {
             const fullAnswerDur =
-              part.part_number === 4 ? 180 : part.part_number === 5 ? 300 : 240;
+              part.part_number === 4 ? 180 : 240;
             setStepTimerLeft(fullAnswerDur);
           }
         };
