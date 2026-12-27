@@ -23,6 +23,8 @@ import {
   fetchCelpipMockHistoryFromSupabase,
   getCelpipMockProgressMap,
   getCelpipMockCheckpointMap,
+  normalizeCelpipMockSlug,
+  resolveCelpipMockNumberFromSlug,
   type CelpipMockSummary,
   type MockAttemptRecord,
   type MockInProgressCheckpoint,
@@ -158,16 +160,21 @@ function CelpipMocksHubContent() {
     const byKey = new Map<string, MockAttemptRecord & { mock_title?: string }>();
     // Prefer Supabase attempts for authenticated users
     for (const r of remoteHistory) {
-      const k = r.supabase_submission_id || `${r.slug}::${r.completed_at}`;
-      byKey.set(k, r);
+      const canonicalSlug = normalizeCelpipMockSlug(r.slug);
+      const k = r.supabase_submission_id || `${canonicalSlug}::${r.completed_at}`;
+      byKey.set(k, { ...r, slug: canonicalSlug });
     }
-    const remoteSlugs = new Set(remoteHistory.map((r) => r.slug));
+    const remoteSlugs = new Set(remoteHistory.map((r) => normalizeCelpipMockSlug(r.slug)));
     // Merge/fallback to localStorage for guests or unsynced local attempts
     for (const loc of Object.values(progressMap)) {
       if (!loc?.slug) continue;
+      const canonicalSlug = normalizeCelpipMockSlug(loc.slug);
       if (loc.supabase_submission_id && byKey.has(loc.supabase_submission_id)) continue;
-      if (remoteSlugs.has(loc.slug)) continue;
-      byKey.set(`${loc.slug}::${loc.completed_at || "local"}`, loc);
+      if (remoteSlugs.has(canonicalSlug)) continue;
+      byKey.set(`${canonicalSlug}::${loc.completed_at || "local"}`, {
+        ...loc,
+        slug: canonicalSlug,
+      });
     }
     return Array.from(byKey.values()).sort(
       (a, b) => Date.parse(b.completed_at || "") - Date.parse(a.completed_at || "")
@@ -336,8 +343,9 @@ function CelpipMocksHubContent() {
               const overallScore = item.overall_clb ?? ov.overallClb ?? item.average_objective_clb;
               const lowestScore = item.lowest_clb ?? ov.lowestClb;
               const lowestSkill = item.lowest_skill ?? ov.lowestSkill;
-              const mockNum = Number(String(item.slug).replace(/^mock-0?/, "")) || null;
-              const label = mockNum ? `آزمون ماک شماره ${mockNum}` : item.mock_title || item.slug;
+              const mockNum = resolveCelpipMockNumberFromSlug(item.slug);
+              const canonicalSlug = normalizeCelpipMockSlug(item.slug);
+              const label = mockNum ? `آزمون ماک شماره ${mockNum}` : "آزمون ماک CELPIP";
               const dateStr = item.completed_at
                 ? new Date(item.completed_at).toLocaleDateString("fa-IR", {
                     year: "numeric",
@@ -348,19 +356,16 @@ function CelpipMocksHubContent() {
 
               return (
                 <div
-                  key={`${item.slug}-${item.completed_at}-${idx}`}
+                  key={`${canonicalSlug}-${item.completed_at}-${idx}`}
                   className="p-3 rounded-xl bg-surface/70 border border-card-border flex flex-col lg:flex-row lg:items-center justify-between gap-2.5"
                 >
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
                     <Link
-                      href={`/practice/celpip/mocks/${item.slug}`}
+                      href={`/practice/celpip/mocks/${canonicalSlug}`}
                       className="text-xs sm:text-sm font-extrabold text-text-main hover:text-primary transition"
                     >
                       {label}
                     </Link>
-                    <span dir="ltr" className="text-[10px] font-mono text-text-muted px-1.5 py-0.5 rounded bg-card border border-card-border">
-                      {item.slug}
-                    </span>
                     <span className="text-[11px] text-text-muted">{dateStr}</span>
                   </div>
 

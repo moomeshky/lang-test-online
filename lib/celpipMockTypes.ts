@@ -166,6 +166,33 @@ export interface MockAttemptRecord {
 const STORAGE_KEY = "celpip_mock_progress_v1";
 const CHECKPOINT_STORAGE_KEY = "celpip_mock_in_progress_v1";
 
+/**
+ * Resolves a canonical 1-based mock number from either `mock-XX` or legacy `set-XX-a`/`set-XX-b` slugs.
+ * Examples: set-01-a -> 1, set-01-b -> 2, set-02-a -> 3, set-07-b -> 14, mock-28 -> 28.
+ */
+export function resolveCelpipMockNumberFromSlug(slug?: string | null): number | null {
+  const s = String(slug || "").trim();
+  if (!s) return null;
+  const mockMatch = s.match(/^mock[-_]?0*(\d+)$/i);
+  if (mockMatch) {
+    const n = Number(mockMatch[1]);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+  const setMatch = s.match(/^set[-_]?0*(\d+)[-_]?([ab])$/i);
+  if (setMatch) {
+    const setNum = Number(setMatch[1]);
+    if (!Number.isFinite(setNum) || setNum <= 0) return null;
+    return setNum * 2 - (setMatch[2].toLowerCase() === "a" ? 1 : 0);
+  }
+  return null;
+}
+
+export function normalizeCelpipMockSlug(slug?: string | null): string {
+  const n = resolveCelpipMockNumberFromSlug(slug);
+  if (n !== null) return `mock-${String(n).padStart(2, "0")}`;
+  return String(slug || "").trim();
+}
+
 export interface MockInProgressCheckpoint {
   slug: string;
   stepIdx: number;
