@@ -38,18 +38,26 @@ import { formatReadingPassage } from "@/lib/formatReadingPassage";
 import {
   celpipListeningRawToClb,
   celpipReadingRawToClb,
+  computeCelpipOverallClb,
+  computeCelpipSpeakingAverage,
+  computeCelpipWritingAverage,
 } from "@/lib/celpipScoring";
 import {
   clearCelpipMockCheckpoint,
   getCelpipMockCheckpoint,
+  persistCelpipMockAttemptToSupabase,
   saveCelpipMockAttempt,
   saveCelpipMockCheckpoint,
   type CelpipMockTest,
+  type MockAttemptRecord,
   type MockInProgressCheckpoint,
   type MockListeningPart,
   type MockReadingPart,
+  type MockSkillRubricItem,
   type MockSpeakingTask,
+  type MockSpeakingTaskScore,
   type MockWritingTask,
+  type MockWritingTaskScore,
 } from "@/lib/celpipMockTypes";
 import {
   CELPIP_LISTENING_PART_INSTRUCTIONS,
@@ -308,13 +316,53 @@ export default function CelpipFullMockRunner({
 
   const [writingTexts, setWritingTexts] = useState<Record<string, string>>({});
   const [writingSurveyChoice, setWritingSurveyChoice] = useState<"A" | "B" | null>(null);
-  const [aiWritingEval, setAiWritingEval] = useState<Record<string, { score: string; feedback: string; loading?: boolean }>>({});
+  const [aiWritingEval, setAiWritingEval] = useState<
+    Record<
+      string,
+      {
+        score: string;
+        numericScore?: number | null;
+        estimatedClb?: string;
+        subScores?: MockSkillRubricItem[];
+        feedback: string;
+        strengths?: string[];
+        improvements?: string[];
+        loading?: boolean;
+        error?: string;
+      }
+    >
+  >({});
+  const [isBatchEvalWriting, setIsBatchEvalWriting] = useState(false);
 
   // Speaking state
   const [speakingPhase, setSpeakingPhase] = useState<"select" | "prep" | "recording" | "done">("prep");
   const [speakingSecondsLeft, setSpeakingSecondsLeft] = useState<number>(30);
   const [isStepImageReady, setIsStepImageReady] = useState<boolean>(true);
-  const [speakingRecordings, setSpeakingRecordings] = useState<Record<string, { url: string; durationSec: number }>>({});
+  const [speakingRecordings, setSpeakingRecordings] = useState<
+    Record<string, { url: string; blob?: Blob; durationSec: number }>
+  >({});
+  const [aiSpeakingEval, setAiSpeakingEval] = useState<
+    Record<
+      string,
+      {
+        score: string;
+        numericScore?: number | null;
+        estimatedClb?: string;
+        transcript?: string;
+        wpm?: number;
+        pauseCount?: number;
+        subScores?: MockSkillRubricItem[];
+        feedback?: string;
+        strengths?: string[];
+        improvements?: string[];
+        loading?: boolean;
+        stage?: "transcribing" | "evaluating";
+        error?: string;
+      }
+    >
+  >({});
+  const [isBatchEvalSpeaking, setIsBatchEvalSpeaking] = useState(false);
+  const supabaseSubmissionIdRef = useRef<string | null>(null);
   const [s5SelectedChoice, setS5SelectedChoice] = useState<number | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -544,7 +592,7 @@ export default function CelpipFullMockRunner({
         const dur = Math.max(1, Math.round((Date.now() - recordStartTsRef.current) / 1000));
         setSpeakingRecordings((prev) => ({
           ...prev,
-          [task.section]: { url, durationSec: dur },
+          [task.section]: { url, blob, durationSec: dur },
         }));
       };
       recorder.start();
@@ -611,6 +659,21 @@ export default function CelpipFullMockRunner({
     const w2Words = (writingTexts["celpip_w_task2"] || "").trim().split(/\s+/).filter(Boolean).length;
     const sRecorded = mock.speaking.filter((t) => Boolean(speakingRecordings[t.section])).length;
 
+    const writingAvg = computeCelpipWritingAverage({
+      w1: aiWritingEval["celpip_w_task1"]?.numericScore ?? null,
+      w2: aiWritingEval["celpip_w_task2"]?.numericScore ?? null,
+    });
+    const speakingAvg = computeCelpipSpeakingAverage(
+      mock.speaking.map((t) => aiSpeakingEval[t.section]?.numericScore ?? null),
+      mock.speaking.length
+    );
+    const overallSummary = computeCelpipOverallClb({
+      listening: lClb,
+      reading: rClb,
+      writing: writingAvg.clb,
+      speaking: speakingAvg.clb,
+    });
+
     return {
       lCorrect,
       lTotal,
@@ -623,33 +686,120 @@ export default function CelpipFullMockRunner({
       avgClb,
       w1Words,
       w2Words,
+      writingAvg,
       sRecorded,
       sTotal: mock.speaking.length,
+      speakingAvg,
+      overallSummary,
     };
-  }, [mock, listeningAnswers, readingAnswers, writingTexts, speakingRecordings]);
+  }, [mock, listeningAnswers, readingAnswers, writingTexts, speakingRecordings, aiWritingEval, aiSpeakingEval]);
+
+  const buildMockAttemptPayload = (
+    wEvalOverride?: typeof aiWritingEval,
+    sEvalOverride?: typeof aiSpeakingEval
+  ): MockAttemptRecord => {
+    const wMap = wEvalOverride || aiWritingEval;
+    const sMap = sEvalOverride || aiSpeakingEval;
+
+    const toWritingScore = (key: string): MockWritingTaskScore | null => {
+      const e = wMap[key];
+      if (!e || typeof e.numericScore !== "number") return null;
+      return {
+        overall_score: e.numericScore,
+        estimated_clb: e.estimatedClb,
+        sub_scores: e.subScores,
+        feedback: e.feedback,
+        strengths: e.strengths,
+        improvements: e.improvements,
+      };
+    };
+
+    const speakingScores: Record<string, MockSpeakingTaskScore> = {};
+    const speakingNums: Array<number | null> = [];
+    for (const st of mock.speaking) {
+      const e = sMap[st.section];
+      if (e && typeof e.numericScore === "number") {
+        speakingNums.push(e.numericScore);
+        speakingScores[st.section] = {
+          overall_score: e.numericScore,
+          estimated_clb: e.estimatedClb,
+          transcript: e.transcript,
+          wpm: e.wpm,
+          pause_count: e.pauseCount,
+          sub_scores: e.subScores,
+          feedback: e.feedback,
+          strengths: e.strengths,
+          improvements: e.improvements,
+        };
+      } else {
+        speakingNums.push(null);
+      }
+    }
+
+    const w1Score = toWritingScore("celpip_w_task1");
+    const w2Score = toWritingScore("celpip_w_task2");
+    const wAvg = computeCelpipWritingAverage({
+      w1: w1Score?.overall_score ?? null,
+      w2: w2Score?.overall_score ?? null,
+    });
+    const sAvg = computeCelpipSpeakingAverage(speakingNums, mock.speaking.length);
+    const overall = computeCelpipOverallClb({
+      listening: scoreSummary.lClb,
+      reading: scoreSummary.rClb,
+      writing: wAvg.clb,
+      speaking: sAvg.clb,
+    });
+
+    return {
+      slug: mock.slug,
+      completed_at: new Date().toISOString(),
+      mode: "simulator",
+      listening_correct: scoreSummary.lCorrect,
+      listening_total: scoreSummary.lTotal,
+      listening_clb: scoreSummary.lClb,
+      reading_correct: scoreSummary.rCorrect,
+      reading_total: scoreSummary.rTotal,
+      reading_clb: scoreSummary.rClb,
+      writing_words: [scoreSummary.w1Words, scoreSummary.w2Words],
+      writing_clb: wAvg.clb,
+      writing_scores: w1Score || w2Score ? { w1: w1Score, w2: w2Score } : undefined,
+      speaking_recorded: scoreSummary.sRecorded,
+      speaking_total: scoreSummary.sTotal,
+      speaking_clb: sAvg.clb,
+      speaking_scores: Object.keys(speakingScores).length > 0 ? speakingScores : undefined,
+      average_objective_clb: scoreSummary.avgClb,
+      overall_clb: overall.overallClb,
+      lowest_clb: overall.lowestClb,
+      lowest_skill: overall.lowestSkill,
+      supabase_submission_id: supabaseSubmissionIdRef.current,
+    };
+  };
+
+  const persistMockProgress = (
+    wEvalOverride?: typeof aiWritingEval,
+    sEvalOverride?: typeof aiSpeakingEval
+  ) => {
+    const payload = buildMockAttemptPayload(wEvalOverride, sEvalOverride);
+    saveCelpipMockAttempt(mock.slug, payload);
+    persistCelpipMockAttemptToSupabase(payload, mock.title, supabaseSubmissionIdRef.current)
+      .then((subId) => {
+        if (subId && subId !== supabaseSubmissionIdRef.current) {
+          supabaseSubmissionIdRef.current = subId;
+          saveCelpipMockAttempt(mock.slug, { ...payload, supabase_submission_id: subId });
+        }
+      })
+      .catch(() => {});
+  };
 
   useEffect(() => {
     if (currentStep.kind === "report" && savedReportSlug !== mock.slug) {
       setSavedReportSlug(mock.slug);
       clearCelpipMockCheckpoint(mock.slug);
       setSavedCheckpoint(null);
-      saveCelpipMockAttempt(mock.slug, {
-        slug: mock.slug,
-        completed_at: new Date().toISOString(),
-        mode: "simulator",
-        listening_correct: scoreSummary.lCorrect,
-        listening_total: scoreSummary.lTotal,
-        listening_clb: scoreSummary.lClb,
-        reading_correct: scoreSummary.rCorrect,
-        reading_total: scoreSummary.rTotal,
-        reading_clb: scoreSummary.rClb,
-        writing_words: [scoreSummary.w1Words, scoreSummary.w2Words],
-        speaking_recorded: scoreSummary.sRecorded,
-        speaking_total: scoreSummary.sTotal,
-        average_objective_clb: scoreSummary.avgClb,
-      });
+      persistMockProgress();
     }
-  }, [currentStep.kind, savedReportSlug, mock.slug, scoreSummary]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentStep.kind, savedReportSlug, mock.slug]);
 
   // Auto-save in-progress checkpoint (NEVER scores incomplete mocks!)
   useEffect(() => {
@@ -794,28 +944,206 @@ export default function CelpipFullMockRunner({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           exam: "celpip",
+          question_id: `${mock.slug}_${task.section}`,
           task_id: String(task.task_number),
           task_type: `CELPIP Writing ${task.title}`,
           prompt_text: task.prompt_text,
           user_response: text,
+          sample_answer: task.sample_answer,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.message || data?.error || "خطا در ارزیابی");
-      setAiWritingEval((prev) => ({
-        ...prev,
-        [task.section]: {
-          score: `CLB ${data.overall_score ?? "-"} / 12${data.estimated_clb_or_nclb ? ` (${data.estimated_clb_or_nclb})` : ""}`,
-          feedback:
-            (Array.isArray(data.strengths) ? data.strengths[0] : "") ||
-            "ارزیابی کامل ثبت شد.",
-        },
-      }));
+      const rawNum = Number(data.overall_score);
+      const numericScore = Number.isFinite(rawNum) && rawNum > 0 ? Math.max(1, Math.min(12, Math.round(rawNum))) : null;
+      const subScores: MockSkillRubricItem[] = Array.isArray(data.sub_scores)
+        ? data.sub_scores.map((s: any) => ({
+            criterion: String(s?.criterion || ""),
+            score: Number(s?.score || 0),
+            max_score: Number(s?.max_score || 12),
+            feedback: String(s?.feedback || ""),
+          }))
+        : [];
+      const strengths = Array.isArray(data.strengths) ? data.strengths.map(String).filter(Boolean) : [];
+      const improvements = Array.isArray(data.weaknesses) ? data.weaknesses.map(String).filter(Boolean) : [];
+      const nextEntry = {
+        score: numericScore ? `CLB ${numericScore} / 12` : `CLB ${data.overall_score ?? "-"} / 12`,
+        numericScore,
+        estimatedClb: typeof data.estimated_clb_or_nclb === "string" ? data.estimated_clb_or_nclb : undefined,
+        subScores,
+        feedback: strengths[0] || "ارزیابی کامل ثبت شد.",
+        strengths,
+        improvements,
+        loading: false,
+      };
+      setAiWritingEval((prev) => {
+        const next = { ...prev, [task.section]: nextEntry };
+        persistMockProgress(next, undefined);
+        return next;
+      });
     } catch (err: any) {
       setAiWritingEval((prev) => ({
         ...prev,
-        [task.section]: { score: "خطا", feedback: err?.message || "خطا در ارتباط با سرور AI" },
+        [task.section]: {
+          score: "خطا",
+          feedback: err?.message || "خطا در ارتباط با سرور AI",
+          error: err?.message || "خطا در ارتباط با سرور AI",
+          loading: false,
+        },
       }));
+    }
+  };
+
+  const handleEvaluateAllWritingInReport = async () => {
+    if (isBatchEvalWriting) return;
+    setIsBatchEvalWriting(true);
+    try {
+      for (const wt of mock.writing) {
+        await handleEvaluateWritingInReport(wt);
+      }
+    } finally {
+      setIsBatchEvalWriting(false);
+    }
+  };
+
+  const handleEvaluateSpeakingTaskInReport = async (task: MockSpeakingTask) => {
+    const rec = speakingRecordings[task.section];
+    if (!rec) {
+      setAiSpeakingEval((prev) => ({
+        ...prev,
+        [task.section]: {
+          score: "—",
+          error: "فایل صوتی برای این تسک ضبط نشده است.",
+          loading: false,
+        },
+      }));
+      return;
+    }
+
+    setAiSpeakingEval((prev) => ({
+      ...prev,
+      [task.section]: { score: "...", loading: true, stage: "transcribing" },
+    }));
+
+    try {
+      const audioBlob: Blob = rec.blob ?? (await fetch(rec.url).then((r) => r.blob()));
+      const formData = new FormData();
+      formData.append("file", audioBlob, `${task.section}.webm`);
+      formData.append("duration", String(rec.durationSec || 1));
+      formData.append("language", "en");
+
+      const trRes = await fetch("/api/ai/transcribe-audio", {
+        method: "POST",
+        body: formData,
+      });
+      const trData = await trRes.json();
+      if (!trRes.ok) {
+        throw new Error(trData?.error || "خطا در پیاده‌سازی متن صوتی");
+      }
+      const transcript = String(trData?.transcript || "").trim();
+      if (transcript.split(/\s+/).filter(Boolean).length < 5) {
+        throw new Error("متن قابل تشخیص کافی در فایل صوتی یافت نشد (حداقل ۵ کلمه صحبت کنید).");
+      }
+
+      setAiSpeakingEval((prev) => ({
+        ...prev,
+        [task.section]: {
+          ...(prev[task.section] || { score: "..." }),
+          transcript,
+          wpm: Number(trData?.wpm || 0),
+          pauseCount: Number(trData?.pause_count || 0),
+          loading: true,
+          stage: "evaluating",
+        },
+      }));
+
+      const evalRes = await fetch("/api/ai/evaluate-speaking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          exam: "celpip",
+          question_id: `${mock.slug}_${task.section}`,
+          task_id: String(task.task_number),
+          task_type: `CELPIP Speaking ${task.title}`,
+          prompt_text: task.prompt_text,
+          transcript,
+          wpm: Number(trData?.wpm || 0),
+          pause_count: Number(trData?.pause_count || 0),
+          recorded_seconds: rec.durationSec || Number(trData?.duration || 30),
+          target_duration_seconds: task.duration_seconds || 60,
+          is_visual_task: [3, 4, 5, 8].includes(task.task_number),
+        }),
+      });
+      const evalData = await evalRes.json();
+      if (!evalRes.ok) {
+        throw new Error(evalData?.message || evalData?.error || "خطا در ارزیابی اسپیکینگ");
+      }
+
+      const rawNum = Number(evalData.overall_score);
+      const numericScore =
+        Number.isFinite(rawNum) && rawNum > 0
+          ? Math.max(1, Math.min(12, Math.round(rawNum)))
+          : null;
+      const subScores: MockSkillRubricItem[] = Array.isArray(evalData.sub_scores)
+        ? evalData.sub_scores.map((s: any) => ({
+            criterion: String(s?.criterion || ""),
+            score: Number(s?.score || 0),
+            max_score: Number(s?.max_score || 12),
+            feedback: String(s?.feedback || ""),
+          }))
+        : [];
+      const strengths = Array.isArray(evalData.strengths)
+        ? evalData.strengths.map(String).filter(Boolean)
+        : [];
+      const improvements = Array.isArray(evalData.areas_for_improvement)
+        ? evalData.areas_for_improvement.map(String).filter(Boolean)
+        : [];
+
+      const nextEntry = {
+        score: numericScore ? `CLB ${numericScore} / 12` : `CLB ${evalData.overall_score ?? "-"} / 12`,
+        numericScore,
+        estimatedClb:
+          typeof evalData.estimated_benchmark === "string"
+            ? evalData.estimated_benchmark
+            : undefined,
+        transcript,
+        wpm: Number(trData?.wpm || 0),
+        pauseCount: Number(trData?.pause_count || 0),
+        subScores,
+        feedback: strengths[0] || "ارزیابی اسپیکینگ ثبت شد.",
+        strengths,
+        improvements,
+        loading: false,
+      };
+      setAiSpeakingEval((prev) => {
+        const next = { ...prev, [task.section]: nextEntry };
+        persistMockProgress(undefined, next);
+        return next;
+      });
+    } catch (err: any) {
+      setAiSpeakingEval((prev) => ({
+        ...prev,
+        [task.section]: {
+          ...(prev[task.section] || {}),
+          score: "خطا",
+          error: err?.message || "خطا در ارزیابی اسپیکینگ",
+          loading: false,
+        },
+      }));
+    }
+  };
+
+  const handleEvaluateAllSpeakingInReport = async () => {
+    if (isBatchEvalSpeaking) return;
+    setIsBatchEvalSpeaking(true);
+    try {
+      for (const st of mock.speaking) {
+        if (!speakingRecordings[st.section]) continue;
+        if (typeof aiSpeakingEval[st.section]?.numericScore === "number") continue;
+        await handleEvaluateSpeakingTaskInReport(st);
+      }
+    } finally {
+      setIsBatchEvalSpeaking(false);
     }
   };
 
@@ -2705,21 +3033,54 @@ export default function CelpipFullMockRunner({
       })()}
 
       {/* ================= STEP: FINAL 4-SKILL REPORT ================= */}
-      {currentStep.kind === "report" && (
+      {currentStep.kind === "report" && (() => {
+        const SKILL_FA_MAP: Record<string, string> = {
+          listening: "Listening",
+          reading: "Reading",
+          writing: "Writing",
+          speaking: "Speaking",
+        };
+        const ov = scoreSummary.overallSummary;
+        const wAvg = scoreSummary.writingAvg;
+        const sAvg = scoreSummary.speakingAvg;
+
+        return (
         <div className="space-y-5" dir="rtl">
           <div className="p-6 rounded-2xl ui-card border border-card-border shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-card-border pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shrink-0">
                   <Award className="w-6 h-6" />
                 </div>
-                <div>
+                <div className="space-y-1">
                   <h2 className="text-lg sm:text-xl font-black text-text-main">
                     کارنامه کامل آزمون ماک CELPIP
                   </h2>
-                  <p className="text-xs text-text-muted font-en" dir="ltr">
-                    {mock.title} • Average Objective Score: CLB {scoreSummary.avgClb}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="text-text-muted font-en" dir="ltr">{mock.title}</span>
+                    {ov.overallClb !== null && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold">
+                        <span>نمره کل:</span>
+                        <bdi dir="ltr" className="font-en">CLB {ov.overallClb}</bdi>
+                        {ov.isPartial && (
+                          <span className="text-[10px] opacity-90">
+                            (موقتی • {ov.scoredCount} از ۴ مهارت)
+                          </span>
+                        )}
+                      </span>
+                    )}
+                    {ov.lowestClb !== null && ov.lowestSkill && (
+                      <span
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-bold"
+                        title="کمترین نمره در میان ۴ مهارت معیار اصلی امتیازدهی Express Entry است"
+                      >
+                        <span>کمترین مهارت (Express Entry):</span>
+                        <bdi dir="ltr" className="font-en">
+                          {SKILL_FA_MAP[ov.lowestSkill]} CLB {ov.lowestClb}
+                        </bdi>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -2760,26 +3121,61 @@ export default function CelpipFullMockRunner({
                 <div className="text-2xl font-black text-text-main font-en" dir="ltr">
                   {scoreSummary.rEst.label}
                 </div>
-                <div className="text-xs text-text-muted" dir="ltr">
-                  {scoreSummary.rCorrect} / {scoreSummary.rTotal}
+                <div className="text-xs text-text-muted">
+                  <bdi dir="ltr" className="font-en">
+                    {scoreSummary.rCorrect} / {scoreSummary.rTotal}
+                  </bdi>
+                  {scoreSummary.rTotal < 38 && (
+                    <span className="mr-1 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                      (معادل‌سازی به ۳۸)
+                    </span>
+                  )}
                 </div>
                 <div className="text-[10px] text-text-muted/80">برآورد تقریبی جدول Paragon</div>
               </div>
 
               <div className="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1">
-                <div className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Writing</div>
-                <div className="text-lg font-black text-text-main font-en" dir="ltr">
-                  {scoreSummary.w1Words}w / {scoreSummary.w2Words}w
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Writing</span>
+                  {wAvg.clb !== null && (
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                      تخمین AI
+                    </span>
+                  )}
                 </div>
-                <div className="text-xs text-text-muted">تکمیل شده با امکان ارزیابی هوشمند زیر</div>
+                <div className="text-2xl font-black text-text-main font-en" dir="ltr">
+                  {wAvg.clb !== null ? `CLB ${wAvg.clb} / 12` : "—"}
+                </div>
+                <div className="text-xs text-text-muted font-en" dir="ltr">
+                  W1: {scoreSummary.w1Words}w • W2: {scoreSummary.w2Words}w
+                </div>
+                <div className="text-[10px] text-text-muted/80">
+                  {wAvg.clb !== null
+                    ? `${wAvg.gradedCount} از ۲ تسک ارزیابی‌شده`
+                    : "در انتظار ارزیابی AI در بخش زیر"}
+                </div>
               </div>
 
               <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 space-y-1">
-                <div className="text-xs font-bold text-blue-700 dark:text-blue-300">Speaking</div>
-                <div className="text-2xl font-black text-text-main font-en" dir="ltr">
-                  {scoreSummary.sRecorded}/{scoreSummary.sTotal}
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-xs font-bold text-blue-700 dark:text-blue-300">Speaking</span>
+                  {sAvg.clb !== null && (
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold">
+                      تخمین AI
+                    </span>
+                  )}
                 </div>
-                <div className="text-xs text-text-muted">تسک‌های ضبط‌شده قابل پخش در زیر</div>
+                <div className="text-2xl font-black text-text-main font-en" dir="ltr">
+                  {sAvg.clb !== null ? `CLB ${sAvg.clb} / 12` : `${scoreSummary.sRecorded}/${scoreSummary.sTotal}`}
+                </div>
+                <div className="text-xs text-text-muted">
+                  {sAvg.clb !== null
+                    ? `${sAvg.gradedCount} ارزیابی‌شده از ${scoreSummary.sRecorded} ضبط‌شده`
+                    : `${scoreSummary.sRecorded} از ${scoreSummary.sTotal} تسک ضبط‌شده`}
+                </div>
+                <div className="text-[10px] text-text-muted/80">
+                  {sAvg.clb !== null ? "میانگین تسک‌های ارزیابی‌شده" : "قابل ارزیابی با AI در بخش زیر"}
+                </div>
               </div>
             </div>
           </div>
@@ -2787,26 +3183,90 @@ export default function CelpipFullMockRunner({
           {/* Writing & Speaking Review + AI Evaluation */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl ui-card border border-card-border space-y-4">
-              <h3 className="text-sm font-black text-text-main">📝 مرور پاسخ‌های Writing و نمونه پاسخ‌ها</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-black text-text-main">📝 مرور پاسخ‌های Writing و ارزیابی AI</h3>
+                <button
+                  type="button"
+                  disabled={isBatchEvalWriting}
+                  onClick={handleEvaluateAllWritingInReport}
+                  className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-[11px] font-bold cursor-pointer transition"
+                >
+                  {isBatchEvalWriting ? "در حال ارزیابی هر دو..." : "✨ ارزیابی هر دو رایتینگ با AI"}
+                </button>
+              </div>
               {mock.writing.map((wt) => {
                 const ansText = writingTexts[wt.section] || "";
                 const evalInfo = aiWritingEval[wt.section];
                 return (
-                  <div key={wt.section} className="p-3.5 rounded-xl bg-surface border border-card-border space-y-2">
-                    <div className="flex items-center justify-between">
+                  <div key={wt.section} className="p-3.5 rounded-xl bg-surface border border-card-border space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-text-main font-en" dir="ltr">{wt.title}</span>
                       <button
                         type="button"
-                        disabled={Boolean(evalInfo?.loading)}
+                        disabled={Boolean(evalInfo?.loading) || isBatchEvalWriting}
                         onClick={() => handleEvaluateWritingInReport(wt)}
-                        className="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-[11px] font-bold cursor-pointer shrink-0"
                       >
-                        {evalInfo?.loading ? "در حال ارزیابی..." : "✨ تصحیح با AI"}
+                        {evalInfo?.loading ? "در حال ارزیابی..." : "✨ ارزیابی با AI"}
                       </button>
                     </div>
                     {evalInfo && !evalInfo.loading && (
-                      <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-xs text-emerald-900 dark:text-emerald-200">
-                        <strong>نمره AI:</strong> {evalInfo.score} — {evalInfo.feedback}
+                      <div
+                        className={`p-3 rounded-lg border space-y-2 text-xs ${
+                          evalInfo.error
+                            ? "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200"
+                            : "bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-text-main"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-extrabold text-emerald-700 dark:text-emerald-300">
+                            نمره (تخمین AI):{" "}
+                            <bdi dir="ltr" className="font-en">{evalInfo.score}</bdi>
+                          </span>
+                          {evalInfo.estimatedClb && (
+                            <span dir="ltr" className="text-[11px] font-en font-bold text-text-muted">
+                              {evalInfo.estimatedClb}
+                            </span>
+                          )}
+                        </div>
+                        {evalInfo.error ? (
+                          <p>{evalInfo.error}</p>
+                        ) : (
+                          <>
+                            {evalInfo.subScores && evalInfo.subScores.length > 0 && (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                                {evalInfo.subScores.slice(0, 4).map((sub, si) => (
+                                  <div
+                                    key={si}
+                                    className="p-2 rounded bg-card border border-card-border/80 space-y-0.5"
+                                  >
+                                    <div className="flex items-center justify-between gap-1 text-[11px] font-bold">
+                                      <span className="font-en truncate" dir="ltr">{sub.criterion}</span>
+                                      <span className="font-en text-emerald-600 dark:text-emerald-400 shrink-0" dir="ltr">
+                                        {sub.score}/{sub.max_score}
+                                      </span>
+                                    </div>
+                                    {sub.feedback && (
+                                      <p className="text-[11px] text-text-muted leading-snug">{sub.feedback}</p>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                            {evalInfo.strengths && evalInfo.strengths.length > 0 && (
+                              <div className="text-[11px] leading-relaxed">
+                                <strong className="text-emerald-700 dark:text-emerald-300">نقاط قوت: </strong>
+                                {evalInfo.strengths.slice(0, 2).join(" • ")}
+                              </div>
+                            )}
+                            {evalInfo.improvements && evalInfo.improvements.length > 0 && (
+                              <div className="text-[11px] leading-relaxed">
+                                <strong className="text-amber-700 dark:text-amber-300">پیشنهاد بهبود: </strong>
+                                {evalInfo.improvements.slice(0, 2).join(" • ")}
+                              </div>
+                            )}
+                          </>
+                        )}
                       </div>
                     )}
                     <p className="text-xs text-text-muted whitespace-pre-line" dir="ltr">
@@ -2828,18 +3288,126 @@ export default function CelpipFullMockRunner({
             </div>
 
             <div className="p-5 rounded-2xl ui-card border border-card-border space-y-4">
-              <h3 className="text-sm font-black text-text-main">🎙️ مرور فایل‌های ضبط‌شده Speaking</h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-black text-text-main">🎙️ مرور و ارزیابی AI فایل‌های Speaking</h3>
+                <button
+                  type="button"
+                  disabled={isBatchEvalSpeaking || scoreSummary.sRecorded === 0}
+                  onClick={handleEvaluateAllSpeakingInReport}
+                  className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-[11px] font-bold cursor-pointer transition"
+                >
+                  {isBatchEvalSpeaking ? "در حال ارزیابی..." : "✨ ارزیابی همه اسپیکینگ‌ها با AI"}
+                </button>
+              </div>
               {mock.speaking.map((st) => {
                 const rec = speakingRecordings[st.section];
+                const spEval = aiSpeakingEval[st.section];
                 return (
-                  <div key={st.section} className="p-3 rounded-xl bg-surface border border-card-border space-y-1.5">
-                    <div className="flex items-center justify-between text-xs font-bold">
+                  <div key={st.section} className="p-3 rounded-xl bg-surface border border-card-border space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                       <span className="font-en" dir="ltr">{st.title}</span>
-                      <span className={rec ? "text-emerald-600" : "text-text-muted"}>
-                        {rec ? `ضبط شده (${rec.durationSec}s)` : "ضبط نشده"}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className={rec ? "text-emerald-600 dark:text-emerald-400" : "text-text-muted"}>
+                          {rec ? `ضبط شده (${rec.durationSec}s)` : "ضبط نشده"}
+                        </span>
+                        {rec && (
+                          <button
+                            type="button"
+                            disabled={Boolean(spEval?.loading) || isBatchEvalSpeaking}
+                            onClick={() => handleEvaluateSpeakingTaskInReport(st)}
+                            className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-[11px] font-bold cursor-pointer"
+                          >
+                            {spEval?.loading
+                              ? spEval.stage === "transcribing"
+                                ? "پیاده‌سازی متن..."
+                                : "ارزیابی AI..."
+                              : "✨ ارزیابی با AI"}
+                          </button>
+                        )}
+                      </div>
                     </div>
-                    {rec && <audio controls src={rec.url} onError={(e) => { e.currentTarget.title = "Audio playback failed"; }} className="w-full h-9" />}
+                    {rec && (
+                      <audio
+                        controls
+                        src={rec.url}
+                        onError={(e) => {
+                          e.currentTarget.title = "Audio playback failed";
+                        }}
+                        className="w-full h-9"
+                      />
+                    )}
+                    {spEval && !spEval.loading && (
+                      <div
+                        className={`p-3 rounded-lg border space-y-2 text-xs ${
+                          spEval.error
+                            ? "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200"
+                            : "bg-blue-50/70 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800 text-text-main"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-extrabold text-blue-700 dark:text-blue-300">
+                            نمره (تخمین AI):{" "}
+                            <bdi dir="ltr" className="font-en">{spEval.score}</bdi>
+                          </span>
+                          {typeof spEval.wpm === "number" && spEval.wpm > 0 && (
+                            <span dir="ltr" className="text-[11px] font-en text-text-muted">
+                              {spEval.wpm} WPM
+                            </span>
+                          )}
+                        </div>
+                        {spEval.error ? (
+                          <p>{spEval.error}</p>
+                        ) : (
+                          <>
+                            {spEval.subScores && spEval.subScores.length > 0 && (
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                {spEval.subScores.slice(0, 4).map((sub, si) => (
+                                  <div
+                                    key={si}
+                                    className="p-2 rounded bg-card border border-card-border/80 space-y-0.5"
+                                  >
+                                    <div className="flex items-center justify-between gap-1 text-[11px] font-bold">
+                                      <span className="font-en truncate" dir="ltr">{sub.criterion}</span>
+                                      <span className="font-en text-blue-600 dark:text-blue-400 shrink-0" dir="ltr">
+                                        {sub.score}/{sub.max_score}
+                                      </span>
+                                    </div>
+                                    {sub.feedback && (
+                                      <p className="text-[11px] text-text-muted leading-snug">{sub.feedback}</p>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                            {spEval.strengths && spEval.strengths.length > 0 && (
+                              <div className="text-[11px] leading-relaxed">
+                                <strong className="text-emerald-700 dark:text-emerald-300">نقاط قوت: </strong>
+                                {spEval.strengths.slice(0, 2).join(" • ")}
+                              </div>
+                            )}
+                            {spEval.improvements && spEval.improvements.length > 0 && (
+                              <div className="text-[11px] leading-relaxed">
+                                <strong className="text-amber-700 dark:text-amber-300">پیشنهاد بهبود: </strong>
+                                {spEval.improvements.slice(0, 2).join(" • ")}
+                              </div>
+                            )}
+                            {spEval.transcript && (
+                              <details className="text-[11px]">
+                                <summary className="cursor-pointer font-bold text-blue-700 dark:text-blue-300">
+                                  نمایش متن پیاده‌شده (Transcript)
+                                </summary>
+                                <p
+                                  dir="ltr"
+                                  className="mt-1.5 p-2 rounded bg-card border border-card-border text-text-muted whitespace-pre-line"
+                                >
+                                  {spEval.transcript}
+                                </p>
+                              </details>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -2919,7 +3487,8 @@ export default function CelpipFullMockRunner({
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
 
         </div>
 

@@ -15,6 +15,132 @@
 
 export type CelpipScoredSkill = "listening" | "reading" | "writing" | "speaking";
 
+export interface CelpipRubricSubScore {
+  criterion: string;
+  score: number;
+  max_score: number;
+  feedback: string;
+}
+
+export interface CelpipOverallSummary {
+  overallClb: number | null;
+  lowestClb: number | null;
+  lowestSkill: CelpipScoredSkill | null;
+  scoredCount: number;
+  isPartial: boolean;
+  skillScores: Record<CelpipScoredSkill, number | null>;
+}
+
+export interface CelpipSkillAverageResult {
+  clb: number | null;
+  gradedCount: number;
+  totalCount: number;
+}
+
+function normalizeClbNumber(v: unknown): number | null {
+  if (typeof v !== "number" || !Number.isFinite(v) || v <= 0) return null;
+  return Math.max(1, Math.min(12, Math.round(v * 10) / 10));
+}
+
+/**
+ * Compute official-style 4-skill CELPIP Overall CLB summary:
+ * - overallClb: 1-decimal average across all scored skills
+ * - lowestClb & lowestSkill: minimum scored skill (key Express Entry / PR benchmark)
+ * - isPartial: true when fewer than 4 skills have been scored
+ */
+export function computeCelpipOverallClb(input: {
+  listening?: number | null;
+  reading?: number | null;
+  writing?: number | null;
+  speaking?: number | null;
+}): CelpipOverallSummary {
+  const skillScores: Record<CelpipScoredSkill, number | null> = {
+    listening: normalizeClbNumber(input.listening),
+    reading: normalizeClbNumber(input.reading),
+    writing: normalizeClbNumber(input.writing),
+    speaking: normalizeClbNumber(input.speaking),
+  };
+
+  const order: CelpipScoredSkill[] = ["listening", "reading", "writing", "speaking"];
+  const scored: Array<{ skill: CelpipScoredSkill; score: number }> = [];
+  for (const sk of order) {
+    const val = skillScores[sk];
+    if (val !== null) scored.push({ skill: sk, score: val });
+  }
+
+  const scoredCount = scored.length;
+  if (scoredCount === 0) {
+    return {
+      overallClb: null,
+      lowestClb: null,
+      lowestSkill: null,
+      scoredCount: 0,
+      isPartial: true,
+      skillScores,
+    };
+  }
+
+  const sum = scored.reduce((acc, item) => acc + item.score, 0);
+  const overallClb = Math.round((sum / scoredCount) * 10) / 10;
+
+  let lowest = scored[0];
+  for (const item of scored) {
+    if (item.score < lowest.score) lowest = item;
+  }
+
+  return {
+    overallClb,
+    lowestClb: lowest.score,
+    lowestSkill: lowest.skill,
+    scoredCount,
+    isPartial: scoredCount < 4,
+    skillScores,
+  };
+}
+
+/**
+ * Average CELPIP Writing Task 1 + Task 2 AI CLB scores (1-12).
+ */
+export function computeCelpipWritingAverage(scores: {
+  w1?: number | null;
+  w2?: number | null;
+}): CelpipSkillAverageResult {
+  const vals = [normalizeClbNumber(scores.w1), normalizeClbNumber(scores.w2)].filter(
+    (v): v is number => v !== null
+  );
+  if (vals.length === 0) {
+    return { clb: null, gradedCount: 0, totalCount: 2 };
+  }
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return {
+    clb: Math.round(avg * 10) / 10,
+    gradedCount: vals.length,
+    totalCount: 2,
+  };
+}
+
+/**
+ * Average CELPIP Speaking Tasks S1-S8 AI CLB scores (1-12), ignoring unrecorded/ungraded tasks.
+ */
+export function computeCelpipSpeakingAverage(
+  scores: Array<number | null | undefined>,
+  totalCount = 8
+): CelpipSkillAverageResult {
+  const vals = scores
+    .map((s) => normalizeClbNumber(s))
+    .filter((v): v is number => v !== null);
+  const safeTotal = totalCount > 0 ? totalCount : 8;
+  if (vals.length === 0) {
+    return { clb: null, gradedCount: 0, totalCount: safeTotal };
+  }
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return {
+    clb: Math.round(avg * 10) / 10,
+    gradedCount: vals.length,
+    totalCount: safeTotal,
+  };
+}
+
 export interface CelpipClbEstimate {
   raw: number;
   maxRaw: number;

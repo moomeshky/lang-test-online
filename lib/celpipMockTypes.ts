@@ -108,6 +108,34 @@ export interface CelpipMockSummary {
   };
 }
 
+export interface MockSkillRubricItem {
+  criterion: string;
+  score: number;
+  max_score: number;
+  feedback: string;
+}
+
+export interface MockWritingTaskScore {
+  overall_score: number; // 1..12
+  estimated_clb?: string;
+  sub_scores?: MockSkillRubricItem[];
+  feedback?: string;
+  strengths?: string[];
+  improvements?: string[];
+}
+
+export interface MockSpeakingTaskScore {
+  overall_score: number; // 1..12
+  estimated_clb?: string;
+  transcript?: string;
+  wpm?: number;
+  pause_count?: number;
+  sub_scores?: MockSkillRubricItem[];
+  feedback?: string;
+  strengths?: string[];
+  improvements?: string[];
+}
+
 export interface MockAttemptRecord {
   slug: string;
   completed_at: string;
@@ -119,9 +147,20 @@ export interface MockAttemptRecord {
   reading_total: number;
   reading_clb: number;
   writing_words: [number, number];
+  writing_clb?: number | null;
+  writing_scores?: {
+    w1?: MockWritingTaskScore | null;
+    w2?: MockWritingTaskScore | null;
+  };
   speaking_recorded: number;
   speaking_total: number;
+  speaking_clb?: number | null;
+  speaking_scores?: Record<string, MockSpeakingTaskScore>;
   average_objective_clb: number;
+  overall_clb?: number | null;
+  lowest_clb?: number | null;
+  lowest_skill?: "listening" | "reading" | "writing" | "speaking" | null;
+  supabase_submission_id?: string | null;
 }
 
 const STORAGE_KEY = "celpip_mock_progress_v1";
@@ -216,15 +255,113 @@ export function saveCelpipMockAttempt(slug: string, record: MockAttemptRecord): 
   try {
     const map = getCelpipMockProgressMap();
     const prev = map[slug];
-    // Keep latest or best average objective CLB
-    if (!prev || record.average_objective_clb >= prev.average_objective_clb) {
-      map[slug] = record;
-    } else {
-      map[slug] = { ...record, average_objective_clb: prev.average_objective_clb };
-    }
+    const bestObj = prev
+      ? Math.max(record.average_objective_clb, prev.average_objective_clb)
+      : record.average_objective_clb;
+    map[slug] = {
+      ...(prev || {}),
+      ...record,
+      average_objective_clb: bestObj,
+      writing_scores: record.writing_scores ?? prev?.writing_scores,
+      speaking_scores: record.speaking_scores ?? prev?.speaking_scores,
+      supabase_submission_id:
+        record.supabase_submission_id ?? prev?.supabase_submission_id ?? null,
+    };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
     window.dispatchEvent(new CustomEvent("celpip_mock_updated", { detail: { slug } }));
   } catch {
     // ignore storage quota errors
+  }
+}
+
+/**
+ * Persists a completed CELPIP full-mock attempt (and subsequent W/S AI grade updates)
+ * into Supabase `practice_submissions` for authenticated users without requiring schema changes.
+ */
+export async function persistCelpipMockAttemptToSupabase(
+  record: MockAttemptRecord,
+  mockTitle: string,
+  existingSubmissionId?: string | null
+): Promise<string | null> {
+  if (typeof window === "undefined") return existingSubmissionId ?? null;
+  try {
+    const { getSupabaseClient } = await import("@/lib/supabase");
+    const supabase = getSupabaseClient();
+    if (!supabase) return existingSubmissionId ?? null;
+
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    const userId = session?.user?.id;
+    if (!userId) return existingSubmissionId ?? null;
+
+    const overallVal = record.overall_clb ?? record.average_objective_clb;
+    const benchmarkLabel = `CLB ${overallVal}${record.lowest_clb ? ` (Min: CLB ${record.lowest_clb})` : ""}`;
+    const subScores = [
+      {
+        criterion: "Listening",
+        score: record.listening_clb,
+        max_score: 12,
+        feedback: `${record.listening_correct}/${record.listening_total}`,
+      },
+      {
+        criterion: "Reading",
+        score: record.reading_clb,
+        max_score: 12,
+        feedback: `${record.reading_correct}/${record.reading_total}`,
+      },
+      ...(typeof record.writing_clb === "number"
+        ? [{ criterion: "Writing", score: record.writing_clb, max_score: 12, feedback: "AI Estimate" }]
+        : []),
+      ...(typeof record.speaking_clb === "number"
+        ? [{ criterion: "Speaking", score: record.speaking_clb, max_score: 12, feedback: "AI Estimate" }]
+        : []),
+    ];
+
+    const summaryText = `L: ${record.listening_correct}/${record.listening_total} (CLB ${record.listening_clb}) | R: ${record.reading_correct}/${record.reading_total} (CLB ${record.reading_clb}) | W: ${record.writing_clb ?? "pending"} | S: ${record.speaking_clb ?? "pending"}`;
+
+    const feedbackPayload = {
+      kind: "celpip_full_mock",
+      question_id: record.slug,
+      mock_attempt: record,
+    };
+
+    if (existingSubmissionId) {
+      const { error } = await supabase
+        .from("practice_submissions")
+        .update({
+          user_response_text: summaryText,
+          overall_score: overallVal,
+          benchmark_level: benchmarkLabel,
+          sub_scores: subScores,
+          feedback_data: feedbackPayload,
+        })
+        .eq("id", existingSubmissionId)
+        .eq("user_id", userId);
+      if (!error) return existingSubmissionId;
+    }
+
+    const { data, error } = await supabase
+      .from("practice_submissions")
+      .insert({
+        user_id: userId,
+        exam: "celpip",
+        skill: "listening",
+        task_id: "celpip_full_mock",
+        question_id: record.slug,
+        prompt_text: mockTitle || record.slug,
+        user_response_text: summaryText,
+        overall_score: overallVal,
+        benchmark_level: benchmarkLabel,
+        sub_scores: subScores,
+        feedback_data: feedbackPayload,
+      })
+      .select("id")
+      .single();
+
+    if (error || !data?.id) return existingSubmissionId ?? null;
+    return String(data.id);
+  } catch {
+    return existingSubmissionId ?? null;
   }
 }

@@ -342,15 +342,13 @@ function CelpipReadingContent() {
                 return acc + (selectedAnswers[item.id] === item.correctIndex ? 1 : 0);
             }, 0);
             const pct = Math.round((correctCount / mcqItems.length) * 100);
-            const clbEst =
-                pct >= 90 ? "CLB 10–12" : pct >= 75 ? "CLB 9" : pct >= 60 ? "CLB 7–8" : pct >= 45 ? "CLB 5–6" : "CLB 4";
             markQuestionAsSolved(currentQ.id);
             recordLocalQuestionAttempt({
                 questionId: currentQ.id,
                 score: pct,
                 correctCount,
                 totalCount: mcqItems.length,
-                benchmarkLevel: clbEst,
+                benchmarkLevel: `${correctCount}/${mcqItems.length} (${pct}%)`,
                 exam: "celpip",
             });
             if (typeof window !== "undefined") {
