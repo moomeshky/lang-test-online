@@ -33,6 +33,7 @@ import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import { checkIsAdmin } from "@/lib/adminAuth";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
+import FormattedListeningTranscript from "@/components/common/FormattedListeningTranscript";
 import { CelpipInlineDropdown, CelpipClozeText, type CelpipClozeItemRef } from "@/components/celpip/CelpipInlineDropdown";
 import { formatReadingPassage } from "@/lib/formatReadingPassage";
 import {
@@ -2065,7 +2066,7 @@ export default function CelpipFullMockRunner({
           const cleanPartTitle = part.title.replace(/^Part\s+\d+:\s*/i, "");
 
           return (
-            <div dir="ltr" className="bg-white min-h-[580px] lg:h-[620px] p-8 sm:p-10 flex flex-col space-y-6 font-en">
+            <div dir="ltr" className="bg-white min-h-[580px] p-6 sm:p-10 flex flex-col space-y-6 font-en">
               <div className="space-y-3">
                 <h2 className="text-[24px] sm:text-[26px] font-normal text-[#004f4d]">
                   {formatSectionHeading("Listening Part", part.part_number, part.title)}
@@ -2080,7 +2081,7 @@ export default function CelpipFullMockRunner({
 
               <div className="pt-4">
                 {part.video_url ? (
-                  <div className="w-full max-w-[680px]">
+                  <div className="w-full max-w-4xl mx-auto">
                     <StrictExamVideoPlayer
                       key={`${mock.slug}-${part.section}-vid`}
                       videoSrc={part.video_url}
@@ -3055,7 +3056,7 @@ export default function CelpipFullMockRunner({
 
                 {task.image_url ? (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-6 bg-white border border-[#cccccc] p-2">
+                    <div className="lg:col-span-7 bg-white border border-[#cccccc] p-2.5 flex items-center justify-center">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={task.image_url}
@@ -3063,10 +3064,10 @@ export default function CelpipFullMockRunner({
                         onLoad={() => setIsStepImageReady(true)}
                         onError={() => setIsStepImageReady(true)}
                         onClick={() => setZoomImageUrl(task.image_url || null)}
-                        className="w-full h-auto object-contain cursor-zoom-in"
+                        className="w-full h-auto max-h-[540px] object-contain cursor-zoom-in"
                       />
                     </div>
-                    <div className="lg:col-span-6 flex flex-col items-center justify-start pt-4">
+                    <div className="lg:col-span-5 flex flex-col items-center justify-start pt-4">
                       {renderBenchPrepSpeakingCard("max-w-[400px]")}
                     </div>
                   </div>
@@ -3509,9 +3510,9 @@ export default function CelpipFullMockRunner({
                         );
                       })}
                       {lp.transcript && (
-                        <div className="p-3 rounded bg-card border border-card-border whitespace-pre-line text-text-muted">
-                          <strong className="text-text-main block mb-1">Transcript:</strong>
-                          {lp.transcript}
+                        <div className="p-3.5 rounded bg-card border border-card-border text-text-muted space-y-2">
+                          <strong className="text-text-main block">Audio Transcript:</strong>
+                          <FormattedListeningTranscript text={lp.transcript} />
                         </div>
                       )}
                     </div>

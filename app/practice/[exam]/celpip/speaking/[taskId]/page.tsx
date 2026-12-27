@@ -1080,9 +1080,9 @@ function CelpipSpeakingContent() {
                         }
                     >
                         {hasSceneVisual && (
-                            <div className="lg:col-span-7 bg-[#f7f7f7] border border-[#cccccc] p-3 space-y-2">
+                            <div className="lg:col-span-8 bg-[#f7f7f7] border border-[#cccccc] p-3 space-y-2">
                                 {imageUrl ? (
-                                    <div className="relative w-full max-h-[420px] overflow-hidden bg-white flex items-center justify-center border border-[#d6dce2] p-2">
+                                    <div className="relative w-full max-h-[560px] overflow-hidden bg-white flex items-center justify-center border border-[#d6dce2] p-2">
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
                                         <img
                                             src={imageUrl}
@@ -1090,7 +1090,7 @@ function CelpipSpeakingContent() {
                                             onLoad={() => setIsImageReady(true)}
                                             onError={() => setIsImageReady(true)}
                                             onClick={() => setZoomImageUrl(imageUrl)}
-                                            className="max-h-[400px] w-auto max-w-full object-contain mx-auto cursor-zoom-in"
+                                            className="max-h-[540px] w-full h-auto object-contain mx-auto cursor-zoom-in"
                                             loading="eager"
                                         />
                                     </div>
@@ -1117,7 +1117,7 @@ function CelpipSpeakingContent() {
                                 در مرحله انتخاب گزینه، نیازی به ضبط صدا نیست. پس از کلیک روی گزینه مورد نظر و زدن دکمه «تأیید انتخاب»، وارد مرحله آماده‌سازی و مقایسه با گزینه سوم خواهید شد.
                             </div>
                         ) : (
-                            <div className={hasSceneVisual ? "lg:col-span-5 flex flex-col items-center space-y-4" : "w-full max-w-[440px] flex flex-col items-center space-y-4"}>
+                            <div className={hasSceneVisual ? "lg:col-span-4 flex flex-col items-center space-y-4" : "w-full max-w-[440px] flex flex-col items-center space-y-4"}>
                                 {/* Official Paragon #dcdfe5 Status Card */}
                                 <div className="w-full bg-[#dcdfe5] border border-[#c6cbd1] rounded-md p-4 flex items-center gap-3.5 shadow-2xs" dir="ltr">
                                     <div className="w-14 h-14 rounded bg-[#f2f3f5] border border-[#c6cbd1] flex items-center justify-center shrink-0">

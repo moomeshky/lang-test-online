@@ -14,6 +14,7 @@ import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { TtsButton } from "@/components/practice/shared";
 import StrictExamAudioPlayer from "@/components/common/StrictExamAudioPlayer";
 import StrictExamVideoPlayer from "@/components/common/StrictExamVideoPlayer";
+import FormattedListeningTranscript from "@/components/common/FormattedListeningTranscript";
 import { CelpipInlineDropdown } from "@/components/celpip/CelpipInlineDropdown";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 
@@ -650,7 +651,7 @@ function CelpipListeningContent() {
                         )}
 
                         {videoUrl ? (
-                            <div className="w-full max-w-[680px]">
+                            <div className="w-full max-w-4xl mx-auto">
                                 <StrictExamVideoPlayer
                                     key={`${currentQ?.id || currentIndex}-${videoUrl}-vid-sim`}
                                     videoSrc={videoUrl}
@@ -958,13 +959,13 @@ function CelpipListeningContent() {
                                     <div
                                         data-selectable-study-text="true"
                                         data-study-unlocked={isSubmitted ? "true" : undefined}
-                                        className="text-[13px] text-[#333333] leading-relaxed font-en bg-white p-4 border border-[#d0d6dc] whitespace-pre-line"
+                                        className="text-[13px] text-[#333333] leading-relaxed font-en bg-white p-4 border border-[#d0d6dc]"
                                         dir="ltr"
                                     >
-                                        <p className="text-[11px] font-bold text-[#1d557e] uppercase mb-1.5">
+                                        <p className="text-[11px] font-bold text-[#1d557e] uppercase mb-2">
                                             Audio Transcript:
                                         </p>
-                                        {activeTranscript}
+                                        <FormattedListeningTranscript text={activeTranscript} />
                                     </div>
                                 )}
                             </div>
