@@ -305,28 +305,49 @@ async function expandShortListeningOrReading(
   if (taskCode.startsWith("celpip_r")) {
     const existing = String(content.passage_text || "").trim();
     if (existing.length < 40) return { expanded: false };
-    const r3Rule =
+    const minFloor = Math.round(minW * 0.65);
+    const rRule =
       taskCode === "celpip_r3"
-        ? `- Preserve the 4 labelled content paragraphs (A., B., C., D.) with balanced detail in each paragraph, NEVER write a 5th content paragraph E, and end with exact line "${R3_NOT_GIVEN_LINE}".`
-        : `- Preserve the original genre/format (email, diagram/info sheet, or article with viewpoints) and enrich with natural Canadian English details.`;
+        ? `- Preserve the 4 labelled content paragraphs (A., B., C., D.) with ~100–115 words per paragraph, NEVER write a 5th content paragraph E, and end with exact line "${R3_NOT_GIVEN_LINE}".`
+        : taskCode === "celpip_r4"
+        ? `- Write a full 4-paragraph Canadian editorial/viewpoints article (~85–95 words per paragraph, totaling ${minW}–${maxW} words): Paragraph 1 introduces the issue; Paragraph 2 presents Expert/Viewpoint 1 with concrete reasons; Paragraph 3 presents Expert/Viewpoint 2 with contrasting arguments; Paragraph 4 outlines broader community/policy implications.`
+        : `- Preserve the original genre/format (email, diagram/info sheet, or article) and enrich with natural Canadian English details across 3–4 full paragraphs totaling ${minW}–${maxW} words.`;
 
-    const prompt = [
-      `Expand this CELPIP ${taskCode.toUpperCase()} reading passage ("${title}") on the EXACT SAME topic so it meets official CELPIP length.`,
-      `TARGET LENGTH: Strictly ${minW}–${maxW} words (aim for ~${targetMid} words).`,
-      `RULES:`,
-      r3Rule,
-      `- Natural Canadian English; keep all facts consistent with the original passage.`,
-      `\nCURRENT SHORT PASSAGE (${countWords(existing)} words):\n${existing.slice(0, 4500)}`,
-      `\nReturn ONLY valid JSON: {"passage_text":"...expanded passage..."}`,
-    ].join("\n");
+    let currentDraft = existing;
+    let bestText = "";
+    let bestWords = countWords(existing);
 
-    const res = await callRepairLLM(prompt);
-    const expandedText = String(res?.passage_text || "").trim();
-    const newWords = countWords(expandedText);
-    if (newWords < Math.round(minW * 0.75)) return { expanded: false };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const retryNote =
+        attempt === 0
+          ? ""
+          : `\nPREVIOUS DRAFT WAS STILL TOO SHORT (${bestWords} words < ${minW} target). You MUST add at least ${Math.max(100, targetMid - bestWords)} more words of concrete Canadian examples, expert quotes, and supporting details so the total is ${minW}–${maxW} words.`;
+      const prompt = [
+        `Expand this CELPIP ${taskCode.toUpperCase()} reading passage ("${title}") on the EXACT SAME topic so it meets official CELPIP length.`,
+        `TARGET LENGTH: Strictly ${minW}–${maxW} words (aim for ~${targetMid} words; MUST be at least ${minW} words). Do NOT summarize or stop early.`,
+        `RULES:`,
+        rRule,
+        `- Natural Canadian English; keep all facts consistent with the original passage.`,
+        retryNote,
+        `\nCURRENT PASSAGE (${countWords(currentDraft)} words):\n${currentDraft.slice(0, 4500)}`,
+        `\nReturn ONLY valid JSON: {"passage_text":"...full expanded passage..."}`,
+      ].join("\n");
+
+      const res = await callRepairLLM(prompt);
+      const expandedText = String(res?.passage_text || "").trim();
+      const newWords = countWords(expandedText);
+      if (newWords > bestWords) {
+        bestText = expandedText;
+        bestWords = newWords;
+        currentDraft = expandedText;
+      }
+      if (bestWords >= minW) break;
+    }
+
+    if (bestWords < minFloor || !bestText) return { expanded: false };
     content.passage_text =
-      taskCode === "celpip_r3" ? ensureR3NotGivenLine(expandedText) : expandedText;
-    return { expanded: true, note: `expanded ${taskCode} passage to ${newWords} words` };
+      taskCode === "celpip_r3" ? ensureR3NotGivenLine(bestText) : bestText;
+    return { expanded: true, note: `expanded ${taskCode} passage to ${bestWords} words` };
   }
 
   return { expanded: false };
