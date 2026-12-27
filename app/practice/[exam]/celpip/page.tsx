@@ -231,7 +231,7 @@ function CelpipDashboardContent() {
                                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50/60 dark:bg-rose-950/35 text-text-muted font-bold text-[11px] border border-rose-200/70 dark:border-rose-900/50"
                                         dir="rtl"
                                     >
-                                        <span className="font-mono text-rose-800 dark:text-rose-200">{questionCount}</span> تمرین
+                                        <span className="font-mono text-rose-800 dark:text-rose-200" suppressHydrationWarning>{questionCount}</span> تمرین
                                     </span>
                                 </div>
 

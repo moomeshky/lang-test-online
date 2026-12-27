@@ -55,6 +55,65 @@ export interface TaskQuestionCatalogProps {
   onStartPractice: (index: number, question: ExamQuestion) => void;
 }
 
+const CELPIP_SKILL_TASKS: Record<
+  string,
+  {
+    prefix: string;
+    activeClass: string;
+    badgeClass: string;
+    tasks: Array<{ num: string; label: string; name: string }>;
+  }
+> = {
+  speaking: {
+    prefix: "S",
+    activeClass: "bg-rose-600 text-white shadow-2xs",
+    badgeClass: "bg-rose-600 text-white",
+    tasks: [
+      { num: "1", label: "S1", name: "Giving Advice (ارائه مشاوره)" },
+      { num: "2", label: "S2", name: "Personal Experience (تجربه شخصی)" },
+      { num: "3", label: "S3", name: "Describing a Scene (توصیف صحنه)" },
+      { num: "4", label: "S4", name: "Making Predictions (پیش‌بینی آینده)" },
+      { num: "5", label: "S5", name: "Comparing & Persuading (مقایسه و متقاعدسازی)" },
+      { num: "6", label: "S6", name: "Difficult Situation (موقعیت دشوار)" },
+      { num: "7", label: "S7", name: "Expressing Opinions (بیان نظر)" },
+      { num: "8", label: "S8", name: "Unusual Situation (موقعیت غیرعادی)" },
+    ],
+  },
+  listening: {
+    prefix: "L",
+    activeClass: "bg-sky-600 text-white shadow-2xs",
+    badgeClass: "bg-sky-600 text-white",
+    tasks: [
+      { num: "1", label: "L1", name: "Problem Solving (حل مسئله)" },
+      { num: "2", label: "L2", name: "Daily Life Conversation (مکالمه روزمره)" },
+      { num: "3", label: "L3", name: "Listening for Information (شنیدن برای اطلاعات)" },
+      { num: "4", label: "L4", name: "News Item (گزارش خبری)" },
+      { num: "5", label: "L5", name: "Discussion (بحث گروهی)" },
+      { num: "6", label: "L6", name: "Viewpoints (دیدگاه‌ها)" },
+    ],
+  },
+  reading: {
+    prefix: "R",
+    activeClass: "bg-emerald-600 text-white shadow-2xs",
+    badgeClass: "bg-emerald-600 text-white",
+    tasks: [
+      { num: "1", label: "R1", name: "Correspondence (مکاتبات)" },
+      { num: "2", label: "R2", name: "Apply a Diagram (کاربرد نمودار)" },
+      { num: "3", label: "R3", name: "Information (درک اطلاعات)" },
+      { num: "4", label: "R4", name: "Viewpoints (دیدگاه‌ها)" },
+    ],
+  },
+  writing: {
+    prefix: "W",
+    activeClass: "bg-indigo-600 text-white shadow-2xs",
+    badgeClass: "bg-indigo-600 text-white",
+    tasks: [
+      { num: "1", label: "W1", name: "Writing an Email (نوشتن ایمیل)" },
+      { num: "2", label: "W2", name: "Survey Response (پاسخ به نظرسنجی)" },
+    ],
+  },
+};
+
 export type QuickFilterTab =
   | "all"
   | "high_frequency"
@@ -124,10 +183,27 @@ export default function TaskQuestionCatalog({
     wfd: "WFD",
   };
 
+  const normalizedSkillKey = (skill || "").toLowerCase().trim();
+  const celpipSkillMeta = isCelpip ? CELPIP_SKILL_TASKS[normalizedSkillKey] : undefined;
+  const activeCelpipTaskNum = useMemo(() => {
+    if (!isCelpip) return "";
+    const m = String(taskId || "").match(/(\d+)/);
+    return m ? m[1] : "";
+  }, [isCelpip, taskId]);
+
+  const preservedModeQuery = useMemo(() => {
+    if (!backHref) return "";
+    const m = backHref.match(/[?&]mode=([^&]+)/i);
+    return m ? `?mode=${m[1]}` : "";
+  }, [backHref]);
+
   const acronymTag = useMemo(() => {
     const key = (taskId ? taskId : "").toLowerCase().trim();
     if (isPte && PTE_ACRONYMS[key]) {
       return PTE_ACRONYMS[key];
+    }
+    if (isCelpip && celpipSkillMeta && activeCelpipTaskNum) {
+      return `${celpipSkillMeta.prefix}${activeCelpipTaskNum}`;
     }
     if (taskBadge && taskBadge.length <= 10 && !taskBadge.includes("•")) {
       return taskBadge;
@@ -136,7 +212,7 @@ export default function TaskQuestionCatalog({
       return taskTitleEn;
     }
     return "";
-  }, [isPte, taskId, taskBadge, taskTitleEn]);
+  }, [isPte, isCelpip, celpipSkillMeta, activeCelpipTaskNum, taskId, taskBadge, taskTitleEn]);
 
   const handleLaunch = (index: number, question?: ExamQuestion) => {
     const targetQ = question
@@ -519,24 +595,23 @@ export default function TaskQuestionCatalog({
       dir="rtl"
     >
       {/* ۱. هدر بالای تسک */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 p-4 rounded-xl border border-card-border bg-card shadow-2xs">
-        <div className="flex items-center gap-3 min-w-0 flex-1">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 lg:gap-6 p-3.5 sm:p-4 rounded-xl border border-card-border bg-card shadow-2xs">
+        {/* سمت راست (RTL): دکمه بازگشت فشرده + عنوان + زمان */}
+        <div className="flex items-center gap-2.5 min-w-0 lg:shrink-0">
           <Link
             href={backHref ? backHref : defaultBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-card-border bg-surface hover:bg-surface/80 text-text-main font-bold text-xs transition shrink-0"
-            title="انتخاب تسک دیگر در این مهارت"
+            aria-label="انتخاب تسک"
+            title="انتخاب تسک"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-card-border bg-surface hover:bg-surface/80 text-text-main transition shrink-0"
           >
-            <ArrowRight className="w-3.5 h-3.5" />
-            <span>انتخاب تسک</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
 
-          <div className="h-4 w-px bg-card-border shrink-0 hidden sm:block" />
-
-          <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
-            {acronymTag && (
+          <div className="flex items-center gap-2 min-w-0 flex-wrap sm:flex-nowrap">
+            {acronymTag && !celpipSkillMeta && (
               <span
                 dir="ltr"
-                className="px-2.5 py-1 rounded-lg bg-primary text-white font-en font-extrabold text-xs shadow-2xs shrink-0"
+                className="px-2 py-0.5 rounded-md bg-primary text-white font-en font-extrabold text-xs shadow-2xs shrink-0"
               >
                 {acronymTag}
               </span>
@@ -548,7 +623,7 @@ export default function TaskQuestionCatalog({
             {resolvedDuration && (
               <span
                 dir="ltr"
-                className="inline-flex items-center gap-1 text-[11px] font-mono text-text-muted shrink-0 hidden lg:inline-flex font-en"
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface border border-card-border text-[11px] font-mono text-text-muted shrink-0 font-en whitespace-nowrap"
               >
                 <Clock className="w-3 h-3 text-text-muted" />
                 <span>{resolvedDuration}</span>
@@ -557,6 +632,44 @@ export default function TaskQuestionCatalog({
           </div>
         </div>
 
+        {/* مرکز: نوار جابه‌جایی سریع بین تسک‌های همین مهارت (CELPIP) */}
+        {celpipSkillMeta && (
+          <nav
+            dir="rtl"
+            aria-label="تغییر تسک"
+            className="flex items-center justify-start lg:justify-center lg:flex-1 gap-2 overflow-x-auto whitespace-nowrap max-w-full py-0.5 lg:py-0"
+          >
+            <span className="text-[11px] font-bold text-text-muted whitespace-nowrap shrink-0">
+              تغییر تسک:
+            </span>
+            <div
+              dir="ltr"
+              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-surface border border-card-border shrink-0"
+            >
+              {celpipSkillMeta.tasks.map((t) => {
+                const isActive = activeCelpipTaskNum === t.num;
+                const href = `/practice/celpip/${normalizedSkillKey}/${t.num}${preservedModeQuery}`;
+                return (
+                  <Link
+                    key={t.label}
+                    href={href}
+                    title={`${t.label} — ${t.name}`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-en font-extrabold transition whitespace-nowrap shrink-0 ${
+                      isActive
+                        ? celpipSkillMeta.activeClass
+                        : "text-text-muted hover:text-text-main hover:bg-card"
+                    }`}
+                  >
+                    {t.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        )}
+
+        {/* سمت چپ (RTL): دکمه اصلی شروع تمرین */}
         {questions.length > 0 && (
           <button
             type="button"
