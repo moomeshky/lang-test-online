@@ -21,6 +21,18 @@ MALE_VOICES = [
     "en-CA-LiamNeural",
     "en-US-ChristopherNeural",
 ]
+ALL_MONOLOGUE_VOICES = [
+    ("en-US-AvaMultilingualNeural", "female"),
+    ("en-US-AndrewMultilingualNeural", "male"),
+    ("en-US-EmmaMultilingualNeural", "female"),
+    ("en-US-BrianMultilingualNeural", "male"),
+    ("en-US-AriaNeural", "female"),
+    ("en-US-GuyNeural", "male"),
+    ("en-CA-ClaraNeural", "female"),
+    ("en-CA-LiamNeural", "male"),
+    ("en-US-JennyNeural", "female"),
+    ("en-US-ChristopherNeural", "male"),
+]
 FALLBACK_VOICES = {
     "A": "en-CA-LiamNeural",
     "B": "en-CA-ClaraNeural",
@@ -29,13 +41,45 @@ FALLBACK_VOICES = {
 
 def _normalize_speaker_key(raw_label: str) -> str:
     s = re.sub(r"\s*\([^)]*\)", "", str(raw_label or "")).strip().upper()
-    if s in ("A", "SPEAKER A", "SPEAKER 1", "1"):
+    if s in ("A", "SPEAKER A", "SPEAKER 1", "1", "NARRATOR", "NEWSREADER", "HOST", "REPORTER"):
         return "A"
     if s in ("B", "SPEAKER B", "SPEAKER 2", "2"):
         return "B"
     if s in ("C", "SPEAKER C", "SPEAKER 3", "3"):
         return "C"
     return ""
+
+def assign_monologue_voice(row_id: str, speaker_profiles=None) -> dict:
+    """Deterministically rotate monologue narrator voices across all 10 North American neural voices.
+    Honors speaker_profiles[0].gender when set; otherwise alternates male/female by row hash.
+    Keeps variation natural and human (rate -5%..+4%, pitch -2Hz..+2Hz)."""
+    digest = hashlib.sha256(f"mono:{row_id or 'default'}".encode("utf-8")).digest()
+    h0 = int.from_bytes(digest[:8], "big")
+    h1 = int.from_bytes(digest[8:16], "big")
+
+    explicit_gender = ""
+    if isinstance(speaker_profiles, list) and len(speaker_profiles) > 0 and isinstance(speaker_profiles[0], dict):
+        g = str(speaker_profiles[0].get("gender") or "").strip().lower()
+        if g in ("male", "female"):
+            explicit_gender = g
+
+    if explicit_gender == "female":
+        voice = FEMALE_VOICES[h0 % len(FEMALE_VOICES)]
+        gender = "female"
+    elif explicit_gender == "male":
+        voice = MALE_VOICES[h0 % len(MALE_VOICES)]
+        gender = "male"
+    else:
+        voice, gender = ALL_MONOLOGUE_VOICES[h0 % len(ALL_MONOLOGUE_VOICES)]
+
+    rate_val = -5 + (h1 % 10)          # -5% .. +4%
+    pitch_val = -2 + ((h1 >> 8) % 5)   # -2Hz .. +2Hz
+    return {
+        "voice": voice,
+        "gender": gender,
+        "rate": f"{rate_val:+d}%",
+        "pitch": f"{pitch_val:+d}Hz",
+    }
 
 def assign_speaker_voices(row_id: str, speaker_profiles=None) -> dict:
     """Deterministically assign distinct North American voices + subtle rate/pitch per speaker.
@@ -50,10 +94,12 @@ def assign_speaker_voices(row_id: str, speaker_profiles=None) -> dict:
     # Extract explicit gender constraints from content.speaker_profiles
     gender_map = {}
     if isinstance(speaker_profiles, list):
-        for p in speaker_profiles:
+        for idx, p in enumerate(speaker_profiles):
             if not isinstance(p, dict):
                 continue
             k = _normalize_speaker_key(p.get("label") or p.get("speaker") or "")
+            if not k and idx < 3:
+                k = ("A", "B", "C")[idx]
             g = str(p.get("gender") or "").strip().lower()
             if k in ("A", "B", "C") and g in ("male", "female"):
                 gender_map[k] = g
@@ -80,7 +126,7 @@ def assign_speaker_voices(row_id: str, speaker_profiles=None) -> dict:
 
     profiles = {}
     for spk in ("A", "B", "C"):
-        rate_val = rng.randint(-4, 4)
+        rate_val = rng.randint(-5, 4)
         pitch_val = rng.randint(-2, 2)
         profiles[spk] = {
             "voice": chosen[spk],
@@ -220,9 +266,13 @@ def imagen_generate(api_key, prompt):
     b64 = resp["predictions"][0]["bytesBase64Encoded"]
     return base64.b64decode(b64)
 
-async def synth_dialogue(turns, out_mp3, row_id="default", speaker_profiles=None):
+async def synth_dialogue(turns, out_mp3, row_id="default", speaker_profiles=None, task_code=""):
     import edge_tts
     profiles = assign_speaker_voices(row_id, speaker_profiles=speaker_profiles)
+    unique_spks = {str(t.get("speaker", "A")).upper()[:1] for t in turns if clean_tts_text(t.get("text", ""))}
+    if (task_code in ("celpip_l4", "celpip_l6") or len(unique_spks) <= 1) and len(unique_spks) <= 1:
+        mono_prof = assign_monologue_voice(row_id, speaker_profiles=speaker_profiles)
+        profiles["A"] = mono_prof
     seed = int.from_bytes(hashlib.sha256(f"{row_id}:pause".encode("utf-8")).digest()[:8], "big")
     pause_rng = random.Random(seed)
     used_speakers = {}
@@ -259,10 +309,14 @@ async def synth_dialogue(turns, out_mp3, row_id="default", speaker_profiles=None
                 comm = edge_tts.Communicate(text, prof["voice"], rate=prof["rate"], pitch=prof["pitch"])
                 await comm.save(str(f))
             except Exception:
-                # Safe gender-matched fallback voice if a specific multilingual voice fails transiently
-                fb = "en-CA-ClaraNeural" if prof.get("gender") == "female" else "en-CA-LiamNeural"
-                comm = edge_tts.Communicate(text, fb)
-                await comm.save(str(f))
+                try:
+                    comm = edge_tts.Communicate(text, prof["voice"], rate=prof["rate"])
+                    await comm.save(str(f))
+                except Exception:
+                    pool = FEMALE_VOICES if prof.get("gender") == "female" else MALE_VOICES
+                    alt_idx = (pool.index(prof["voice"]) + 1) % len(pool) if prof["voice"] in pool else 0
+                    comm = edge_tts.Communicate(text, pool[alt_idx], rate=prof["rate"])
+                    await comm.save(str(f))
             parts.append(f)
 
         if not parts:
@@ -595,7 +649,15 @@ def process_audio(sb, api_key, row, three_speakers=False, force_q_audio=False):
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
         mp3_path = Path(tf.name)
     try:
-        used_voices = asyncio.run(synth_dialogue(turns, mp3_path, row_id=row["id"], speaker_profiles=c.get("speaker_profiles")))
+        used_voices = asyncio.run(
+            synth_dialogue(
+                turns,
+                mp3_path,
+                row_id=row["id"],
+                speaker_profiles=c.get("speaker_profiles"),
+                task_code=tc,
+            )
+        )
         print(f"  Voices for {row['id']}: {json.dumps(used_voices)}", flush=True)
         url = upload_public(sb, f"audio/{row['id']}.mp3", mp3_path.read_bytes(), "audio/mpeg")
     finally:
