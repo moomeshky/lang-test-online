@@ -11,14 +11,100 @@ export interface WritingHistoryEntry {
   goldenRewrite?: string;
 }
 
+const PARAGRAPH_TRANSITION_RE =
+  /^(?:To begin with,|First,|Firstly,|First of all,|First and foremost,|To start with,|Second,|Secondly,|Thirdly,|Furthermore,|Moreover,|In addition,|Additionally,|Another\s+(?:major|key|important|significant|reason|issue|concern|benefit|advantage)\b|On the other hand,|Admittedly,|To address\b|To resolve\b|To fix\b|To remedy\b|In conclusion,|All things considered,|Overall,|To sum up,|In summary,|Finally,|Thank you for your\b|Thanks for your\b|I appreciate your\b)/i;
+
+function splitIntoSentences(body: string): string[] {
+  // Protect common abbreviations before splitting on sentence-ending punctuation
+  const protectedText = body.replace(
+    /\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|etc|e\.g|i\.e)\./gi,
+    "$1\u0000"
+  );
+  const raw = protectedText.match(/[^.!?]+(?:[.!?]+["”’)]*)?/g) || [protectedText];
+  return raw.map((s) => s.replace(/\u0000/g, ".").trim()).filter(Boolean);
+}
+
+/**
+ * Adds clean `\n\n` paragraph breaks to flat single-line essay/email strings
+ * (such as crawled CELPIP `sample_answer` entries that contain zero `\n` characters).
+ * Texts that ALREADY contain `\n` (e.g. custom user templates or built-in templates)
+ * are returned untouched.
+ */
+function formatFlatEssayIntoParagraphs(text: string): string {
+  if (!text || text.includes("\n")) return text;
+  if (text.split(/\s+/).filter(Boolean).length < 45) return text;
+
+  let remaining = text;
+  let salutation = "";
+  let signOff = "";
+
+  // 1. Extract leading email salutation (e.g. "Dear Restaurant Manager,")
+  const salMatch = remaining.match(
+    /^((?:Dear|Hi|Hello|Hey|Good\s+(?:morning|afternoon|evening)|To\s+Whom\s+It\s+May\s+Concern)[^.!?\n]{0,60},)\s+/
+  );
+  if (salMatch) {
+    salutation = salMatch[1].trim();
+    remaining = remaining.slice(salMatch[0].length).trim();
+  }
+
+  // 2. Extract trailing email sign-off (e.g. "Sincerely, Sarah Anderson" / "Yours faithfully, [Your Name]")
+  const signMatch = remaining.match(
+    /\s+((?:Yours\s+(?:sincerely|faithfully|truly)|Sincerely|Best\s+regards|Warm\s+regards|Kind\s+regards|Regards|Best\s+wishes|Warmly|Take\s+care|Respectfully|Cordially|Best|Cheers),)\s+([A-Z\[][^.\n]{1,50})$/
+  );
+  if (signMatch) {
+    signOff = `${signMatch[1].trim()}\n${signMatch[2].trim()}`;
+    remaining = remaining.slice(0, signMatch.index).trim();
+  }
+
+  // 3. Break flat body into logical paragraphs at discourse transition cues
+  const sentences = splitIntoSentences(remaining);
+  const paragraphs: string[] = [];
+  let current: string[] = [];
+  let currentWords = 0;
+
+  for (let i = 0; i < sentences.length; i++) {
+    const sent = sentences[i];
+    const sentWords = sent.split(/\s+/).filter(Boolean).length;
+    const isTransition = i > 0 && PARAGRAPH_TRANSITION_RE.test(sent);
+
+    if (isTransition && (current.length >= 2 || currentWords >= 22)) {
+      paragraphs.push(current.join(" "));
+      current = [sent];
+      currentWords = sentWords;
+    } else {
+      current.push(sent);
+      currentWords += sentWords;
+    }
+  }
+  if (current.length > 0) {
+    paragraphs.push(current.join(" "));
+  }
+
+  // Fallback: if still a single wall of >= 6 sentences, split into balanced 3-sentence paragraphs
+  const finalBodyParagraphs =
+    paragraphs.length === 1 && sentences.length >= 6
+      ? Array.from({ length: Math.ceil(sentences.length / 3) }, (_, idx) =>
+          sentences.slice(idx * 3, idx * 3 + 3).join(" ")
+        )
+      : paragraphs;
+
+  const blocks: string[] = [];
+  if (salutation) blocks.push(salutation);
+  blocks.push(...finalBodyParagraphs);
+  if (signOff) blocks.push(signOff);
+
+  return blocks.join("\n\n");
+}
+
 /**
  * Shared newline-preserving normalization pipeline used by ALL سایه‌نویسی sources
  * (built-in suggested templates, question sample answers, golden rewrites, previous drafts,
- * and custom templates). Preserves `\n` and `\n\n` paragraph breaks cleanly.
+ * and custom templates). Preserves `\n` and `\n\n` paragraph breaks cleanly and restores
+ * paragraph breaks on flat single-line sample answers that lack `\n`.
  */
 export function normalizeTemplateFormatting(raw: unknown): string {
   if (typeof raw !== "string") return "";
-  return raw
+  const cleaned = raw
     .replace(/\r\n/g, "\n")
     .replace(/\r/g, "\n")
     .replace(/\\n/g, "\n")
@@ -27,6 +113,7 @@ export function normalizeTemplateFormatting(raw: unknown): string {
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
+  return formatFlatEssayIntoParagraphs(cleaned);
 }
 
 export interface GhostBlueprint {
