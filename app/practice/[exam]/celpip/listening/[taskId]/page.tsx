@@ -723,7 +723,7 @@ function CelpipListeningContent() {
                                             />
                                         </div>
                                     ) : (
-                                        <p className="text-[14px] font-semibold text-[#333333] font-en max-w-[380px] text-center">
+                                        <p className="text-[15px] sm:text-[15.5px] leading-[1.85] font-semibold text-[#333333] font-en max-w-[380px] text-center">
                                             {item.questionTranscript || item.stem}
                                         </p>
                                     )}
@@ -741,7 +741,7 @@ function CelpipListeningContent() {
                                 </ParagonInstructionHeader>
 
                                 {!item.questionAudioUrl && (item.questionTranscript || item.stem) && (
-                                    <p className="text-[14px] font-semibold text-[#222222] font-en leading-snug">
+                                    <p className="text-[15px] sm:text-[15.5px] font-semibold text-[#222222] font-en leading-[1.85]">
                                         {item.questionTranscript || item.stem}
                                     </p>
                                 )}
@@ -959,10 +959,10 @@ function CelpipListeningContent() {
                                     <div
                                         data-selectable-study-text="true"
                                         data-study-unlocked={isSubmitted ? "true" : undefined}
-                                        className="text-[13px] text-[#333333] leading-relaxed font-en bg-white p-4 border border-[#d0d6dc]"
+                                        className="text-[15px] sm:text-[15.5px] text-[#333333] leading-[1.85] font-en bg-white p-4 border border-[#d0d6dc] space-y-3.5"
                                         dir="ltr"
                                     >
-                                        <p className="text-[11px] font-bold text-[#1d557e] uppercase mb-2">
+                                        <p className="text-[11px] font-bold text-[#1d557e] uppercase">
                                             Audio Transcript:
                                         </p>
                                         <FormattedListeningTranscript text={activeTranscript} />
@@ -1137,7 +1137,7 @@ function CelpipListeningContent() {
                                         )}
 
                                         {(!showAudioOnlyHeader || isQTextShown) && (
-                                            <p className="text-[13.5px] font-semibold text-[#222222] font-en" dir="ltr">
+                                            <p className="text-[15px] sm:text-[15.5px] leading-[1.85] font-semibold text-[#222222] font-en" dir="ltr">
                                                 {item.questionTranscript || item.stem}
                                             </p>
                                         )}

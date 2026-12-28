@@ -88,9 +88,9 @@ export default function FormattedListeningTranscript({
   if (!intro && items.length === 0) return null;
 
   return (
-    <div dir="ltr" className={`space-y-2.5 text-left font-en leading-relaxed ${className}`}>
+    <div dir="ltr" className={`space-y-3.5 text-left font-en text-[15px] sm:text-[15.5px] leading-[1.85] ${className}`}>
       {intro && (
-        <div className="px-3 py-2 rounded-md bg-slate-100/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[12px] italic text-slate-600 dark:text-slate-300">
+        <div className="px-3 py-2 rounded-md bg-slate-100/90 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-[13px] italic text-slate-600 dark:text-slate-300 leading-relaxed">
           <span className="not-italic font-bold text-slate-700 dark:text-slate-200 mr-1.5">
             Intro:
           </span>
@@ -98,7 +98,7 @@ export default function FormattedListeningTranscript({
         </div>
       )}
 
-      <div className="space-y-2">
+      <div className="space-y-3.5">
         {items.map((item, idx) => {
           if (item.kind === "section") {
             return (

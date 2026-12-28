@@ -420,10 +420,22 @@ function CelpipWritingContent() {
                             <div
                                 data-selectable-study-text="true"
                                 data-study-unlocked={evaluationResult ? "true" : undefined}
-                                className="text-[14px] text-[#3d4145] leading-[1.65] font-en"
+                                className="text-[15px] sm:text-[15.5px] text-[#3d4145] leading-[1.85] font-en space-y-3.5"
                                 dir="ltr"
                             >
-                                <p className="whitespace-pre-line leading-relaxed">{(isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText).replace(/^\s*[•\-*]\s*$/gm, "").replace(/\n{3,}/g, "\n\n").trim()}</p>
+                                {(isSurvey ? formatWritingTask2LeftPrompt(topicText) : topicText)
+                                    .replace(/\r\n/g, "\n")
+                                    .replace(/^\s*[•\-*]\s*$/gm, "")
+                                    .replace(/\n{3,}/g, "\n\n")
+                                    .trim()
+                                    .split(/\n{2,}/)
+                                    .map((para) => para.trim())
+                                    .filter(Boolean)
+                                    .map((para, pIdx) => (
+                                        <p key={pIdx} className="whitespace-pre-line">
+                                            {para}
+                                        </p>
+                                    ))}
 
                                 {/* نمایش بولت‌پوینت‌های ایمیل تسک ۱ اگر جدا از متن ذخیره شده باشند */}
                                 {!isSurvey && emailBullets.length > 0 && !topicText.includes(emailBullets[0]) && (
@@ -433,7 +445,7 @@ function CelpipWritingContent() {
                                                 In about 150–200 words, write an email. Your email should do the following things:
                                             </p>
                                         )}
-                                        <ul className="list-disc pl-5 space-y-1.5 text-[15px] leading-relaxed text-[#333333]">
+                                        <ul className="list-disc pl-5 space-y-2 text-[15px] sm:text-[15.5px] leading-[1.85] text-[#333333]">
                                             {emailBullets.map((b: string, idx: number) => (
                                                 <li key={idx}>{b}</li>
                                             ))}

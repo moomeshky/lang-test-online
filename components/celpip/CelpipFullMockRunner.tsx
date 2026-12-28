@@ -166,17 +166,37 @@ function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
     if (qMatch) {
       const headerLine = qMatch[1].trim() || "Answer the following question.";
       const questionBody = qMatch[2].trim();
+      const bodyParas = questionBody
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean);
       return (
-        <span className="block space-y-2.5">
-          <span className="block font-bold text-[#0d5692]">{headerLine}</span>
-          <span className="block font-semibold text-[#111827]">
-            <strong className="font-extrabold text-[#000000]">Question: </strong>
-            {questionBody}
-          </span>
-        </span>
+        <div className="space-y-3.5">
+          <p className="font-bold text-[#0d5692]">{headerLine}</p>
+          <div className="space-y-3.5 font-semibold text-[#111827]">
+            {bodyParas.map((para, pIdx) => (
+              <p key={pIdx} className="whitespace-pre-line">
+                {pIdx === 0 && <strong className="font-extrabold text-[#000000]">Question: </strong>}
+                {para}
+              </p>
+            ))}
+          </div>
+        </div>
       );
     }
-    return <span className="whitespace-pre-line">{s}</span>;
+    return (
+      <div className="space-y-3.5">
+        {s
+          .split(/\n{2,}/)
+          .map((p) => p.trim())
+          .filter(Boolean)
+          .map((para, pIdx) => (
+            <p key={pIdx} className="whitespace-pre-line">
+              {para}
+            </p>
+          ))}
+      </div>
+    );
   }
   if (taskNumber === 6) {
     // Split Choose ONE:, EITHER, Option 1, OR, Option 2 onto their exact official lines
@@ -186,26 +206,38 @@ function renderFormattedSpeakingPrompt(taskNumber: number, raw: string) {
     s = s.replace(/\n{2,}/g, "\n").trim();
     const lines = s.split("\n").map((l) => l.trim()).filter(Boolean);
     return (
-      <span className="block space-y-1 text-[#111827]">
+      <div className="space-y-2 text-[#111827]">
         {lines.map((line, idx) => {
           const isLabel = /^(Choose\s+ONE\s*:?|EITHER|OR)$/i.test(line);
           return (
-            <span
+            <p
               key={idx}
               className={
                 isLabel
-                  ? "block font-normal text-[#1f2937]"
-                  : "block font-bold text-[#111827]"
+                  ? "font-normal text-[#1f2937]"
+                  : "font-bold text-[#111827]"
               }
             >
               {line}
-            </span>
+            </p>
           );
         })}
-      </span>
+      </div>
     );
   }
-  return <span className="whitespace-pre-line">{s}</span>;
+  return (
+    <div className="space-y-3.5">
+      {s
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean)
+        .map((para, pIdx) => (
+          <p key={pIdx} className="whitespace-pre-line">
+            {para}
+          </p>
+        ))}
+    </div>
+  );
 }
 
 
@@ -1999,9 +2031,18 @@ export default function CelpipFullMockRunner({
             </div>
 
             {part.context_intro && (
-              <p className="text-[14.5px] sm:text-[15px] text-[#111111] leading-relaxed max-w-none">
-                {part.context_intro}
-              </p>
+              <div className="text-[15px] sm:text-[15.5px] text-[#111111] leading-[1.85] space-y-3.5 max-w-none">
+                {part.context_intro
+                  .replace(/\r\n/g, "\n")
+                  .split(/\n{2,}/)
+                  .map((p) => p.trim())
+                  .filter(Boolean)
+                  .map((para, pIdx) => (
+                    <p key={pIdx} className="whitespace-pre-line">
+                      {para}
+                    </p>
+                  ))}
+              </div>
             )}
 
             {part.image_url && (
@@ -2102,9 +2143,18 @@ export default function CelpipFullMockRunner({
               </span>
               <span>Read the following message.</span>
             </div>
-            <p className="text-[14px] text-[#3d4145] leading-[1.7] whitespace-pre-line font-en">
-              {CELPIP_READING_PRACTICE_TASK.passage}
-            </p>
+            <div className="text-[15px] sm:text-[15.5px] text-[#3d4145] leading-[1.85] font-en space-y-3.5">
+              {CELPIP_READING_PRACTICE_TASK.passage
+                .replace(/\r\n/g, "\n")
+                .split(/\n{2,}/)
+                .map((p) => p.trim())
+                .filter(Boolean)
+                .map((para, pIdx) => (
+                  <p key={pIdx} className="whitespace-pre-line">
+                    {para}
+                  </p>
+                ))}
+            </div>
           </div>
 
           {/* Right Pane (50%, Official #eef5f8) */}
@@ -2353,7 +2403,7 @@ export default function CelpipFullMockRunner({
                       </div>
                     </div>
                   ) : (
-                    <p className="text-[14px] font-semibold text-[#333333] font-en max-w-[380px] text-center">
+                    <p className="text-[15px] sm:text-[15.5px] leading-[1.85] font-semibold text-[#333333] font-en max-w-[380px] text-center">
                       {item.prompt}
                     </p>
                   )}
@@ -2691,7 +2741,7 @@ export default function CelpipFullMockRunner({
               {formattedPassage && !(part.part_number === 2 && part.image_url && formattedPassage.startsWith("Examine the informational diagram")) && (
                 <div
                   data-selectable-study-text="true"
-                  className="text-[14px] text-[#222222] leading-[1.6] font-en space-y-2.5"
+                  className="text-[15px] sm:text-[15.5px] text-[#222222] leading-[1.85] font-en space-y-3.5"
                   dir="ltr"
                 >
                   {formattedPassage
@@ -2699,7 +2749,7 @@ export default function CelpipFullMockRunner({
                     .map((para) => para.trim())
                     .filter(Boolean)
                     .map((para, pIdx) => (
-                      <p key={pIdx} className="mb-3 last:mb-0 leading-relaxed whitespace-pre-line">
+                      <p key={pIdx} className="whitespace-pre-line">
                         {para}
                       </p>
                     ))}
@@ -2709,10 +2759,18 @@ export default function CelpipFullMockRunner({
               {!inlineCloze && part.secondary_passage && (
                 <div
                   data-selectable-study-text="true"
-                  className="text-[13.5px] text-[#222222] leading-[1.65] bg-white p-4 border border-[#c6cbd1] whitespace-pre-line font-en"
+                  className="text-[15px] sm:text-[15.5px] text-[#222222] leading-[1.85] bg-white p-4 border border-[#c6cbd1] font-en space-y-3.5"
                   dir="ltr"
                 >
-                  {formatReadingPassage(part.secondary_passage, part.part_number)}
+                  {formatReadingPassage(part.secondary_passage, part.part_number)
+                    .split(/\n{2,}/)
+                    .map((para) => para.trim())
+                    .filter(Boolean)
+                    .map((para, pIdx) => (
+                      <p key={pIdx} className="whitespace-pre-line">
+                        {para}
+                      </p>
+                    ))}
                 </div>
               )}
             </div>
@@ -2824,10 +2882,19 @@ export default function CelpipFullMockRunner({
 
               <div
                 data-selectable-study-text="true"
-                className="text-[14px] text-[#222222] leading-[1.65] whitespace-pre-line font-en"
+                className="text-[15px] sm:text-[15.5px] text-[#222222] leading-[1.85] font-en space-y-3.5"
                 dir="ltr"
               >
-                <span className="whitespace-pre-line">{task.task_number === 2 ? formatWritingTask2LeftPrompt(task.prompt_text) : task.prompt_text}</span>
+                {(task.task_number === 2 ? formatWritingTask2LeftPrompt(task.prompt_text) : task.prompt_text)
+                  .replace(/\r\n/g, "\n")
+                  .split(/\n{2,}/)
+                  .map((p) => p.trim())
+                  .filter(Boolean)
+                  .map((para, pIdx) => (
+                    <p key={pIdx} className="whitespace-pre-line">
+                      {para}
+                    </p>
+                  ))}
               </div>
             </div>
 
@@ -2845,7 +2912,7 @@ export default function CelpipFullMockRunner({
               </div>
 
               {task.task_number === 1 && task.email_bullets && task.email_bullets.length > 0 && (
-                <ul className="list-disc pl-6 space-y-1.5 text-[14px] text-[#222222] font-en">
+                <ul className="list-disc pl-6 space-y-2 text-[15px] sm:text-[15.5px] leading-[1.85] text-[#222222] font-en">
                   {task.email_bullets.map((b, bi) => (
                     <li key={bi}>{b}</li>
                   ))}
@@ -3066,11 +3133,18 @@ export default function CelpipFullMockRunner({
             {isS5TwoStage ? (
               speakingPhase === "select" ? (
                 <div className="space-y-4">
-                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
-                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                  <div
+                    data-selectable-study-text="true"
+                    className="flex items-start gap-2 text-[15px] sm:text-[15.5px] font-bold text-[#0d5692] font-en leading-[1.85]"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-1 font-serif">
                       i
                     </span>
-                    <span className="space-y-2.5 block">{splitS5PromptParagraphs(task.compare_step1_prompt || task.prompt_text).map((para, pi) => (<span key={pi} className="block">{para}</span>))}</span>
+                    <div className="space-y-3.5">
+                      {splitS5PromptParagraphs(task.compare_step1_prompt || task.prompt_text).map((para, pi) => (
+                        <p key={pi} className="whitespace-pre-line">{para}</p>
+                      ))}
+                    </div>
                   </div>
                   <p className="text-[13px] font-bold text-[#222222] font-en">
                     If you do not choose, the computer will choose one for you. You do not need to speak for this part.
@@ -3136,11 +3210,18 @@ export default function CelpipFullMockRunner({
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en leading-snug">
-                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                  <div
+                    data-selectable-study-text="true"
+                    className="flex items-start gap-2 text-[15px] sm:text-[15.5px] font-bold text-[#0d5692] font-en leading-[1.85]"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-1 font-serif">
                       i
                     </span>
-                    <span className="space-y-2.5 block">{splitS5PromptParagraphs(task.compare_step2_prompt || task.prompt_text).map((para, pi) => (<span key={pi} className="block">{para}</span>))}</span>
+                    <div className="space-y-3.5">
+                      {splitS5PromptParagraphs(task.compare_step2_prompt || task.prompt_text).map((para, pi) => (
+                        <p key={pi} className="whitespace-pre-line">{para}</p>
+                      ))}
+                    </div>
                   </div>
                   {/* Exact BenchPrep Order: LEFT = Counter/Family's Choice, RIGHT = Your Choice */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#cccccc] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#cccccc]">
@@ -3254,11 +3335,14 @@ export default function CelpipFullMockRunner({
               )
             ) : (
               <div className="space-y-5">
-                <div className="flex items-start gap-2 text-[14px] sm:text-[15px] font-bold text-[#0d5692] font-en pb-3 border-b border-[#e5e9ee] leading-snug">
-                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-0.5 font-serif">
+                <div
+                  data-selectable-study-text="true"
+                  className="flex items-start gap-2 text-[15px] sm:text-[15.5px] font-bold text-[#0d5692] font-en pb-3 border-b border-[#e5e9ee] leading-[1.85]"
+                >
+                  <span className="w-5 h-5 rounded-full bg-[#0d5692] text-white text-[11px] font-black inline-flex items-center justify-center shrink-0 mt-1 font-serif">
                     i
                   </span>
-                  <span className="whitespace-pre-line">{renderFormattedSpeakingPrompt(task.task_number, task.prompt_text)}</span>
+                  <div className="flex-1">{renderFormattedSpeakingPrompt(task.task_number, task.prompt_text)}</div>
                 </div>
 
                 {task.image_url ? (
@@ -3810,8 +3894,8 @@ export default function CelpipFullMockRunner({
                         );
                       })}
                       {lp.transcript && (
-                        <div className="p-3.5 rounded bg-card border border-card-border text-text-muted space-y-2">
-                          <strong className="text-text-main block">Audio Transcript:</strong>
+                        <div className="p-4 rounded bg-card border border-card-border text-text-muted text-[15px] sm:text-[15.5px] leading-[1.85] space-y-3.5">
+                          <strong className="text-text-main text-xs uppercase block">Audio Transcript:</strong>
                           <FormattedListeningTranscript text={lp.transcript} />
                         </div>
                       )}

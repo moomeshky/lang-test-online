@@ -834,15 +834,19 @@ function CelpipSpeakingContent() {
                                 </div>
 
                                 {/* Active Stage Prompt Instruction */}
-                                <div className="text-[#222222] bg-[#f7f7f7] p-4 border border-[#d6dce2] text-[14px] leading-relaxed font-en">
-                                    <p
+                                <div className="text-[#222222] bg-[#f7f7f7] p-4 border border-[#d6dce2] text-[15px] sm:text-[15.5px] leading-[1.85] font-en">
+                                    <div
                                         data-selectable-study-text="true"
                                         data-study-unlocked={evaluationResult ? "true" : undefined}
                                         dir="ltr"
-                                        className="whitespace-pre-line leading-relaxed"
+                                        className="space-y-3.5"
                                     >
-                                        {splitS5PromptParagraphs(phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)).map((para, pi) => (<p key={pi} className={pi > 0 ? "mt-2.5" : ""}>{para}</p>))}
-                                    </p>
+                                        {splitS5PromptParagraphs(phase === "select" ? (compareStep1Prompt || promptText) : (compareStep2Prompt || promptText)).map((para, pi) => (
+                                            <p key={pi} className="whitespace-pre-line">
+                                                {para}
+                                            </p>
+                                        ))}
+                                    </div>
                                     {!isSimulation && (
                                         <div className="mt-3 flex justify-start">
                                             <NaturalAudioPlayer
@@ -1029,14 +1033,22 @@ function CelpipSpeakingContent() {
                             const headerLine = (qMatch?.[1] || "").trim() || "Answer the following question.";
                             const questionBody = (qMatch?.[2] || normalizedPrompt).trim();
                             return (
-                                <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-3" dir="ltr">
+                                <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-3.5" dir="ltr">
                                     <ParagonInstructionHeader>
-                                        <span className="font-bold">{headerLine}</span>
+                                        <span className="text-[15px] sm:text-[15.5px] leading-[1.85] font-bold">{headerLine}</span>
                                     </ParagonInstructionHeader>
-                                    <p className="pl-7 text-[14.5px] sm:text-[15px] text-[#111827] leading-relaxed font-en font-semibold">
-                                        <strong className="font-extrabold text-[#000000]">Question: </strong>
-                                        {questionBody}
-                                    </p>
+                                    <div className="pl-7 text-[15px] sm:text-[15.5px] text-[#111827] leading-[1.85] font-en font-semibold space-y-3.5">
+                                        {questionBody
+                                            .split(/\n{2,}/)
+                                            .map((p) => p.trim())
+                                            .filter(Boolean)
+                                            .map((para, pIdx) => (
+                                                <p key={pIdx} className="whitespace-pre-line">
+                                                    {pIdx === 0 && <strong className="font-extrabold text-[#000000]">Question: </strong>}
+                                                    {para}
+                                                </p>
+                                            ))}
+                                    </div>
                                     {!isSimulation && (
                                         <div className="pl-7 flex justify-start">
                                             <NaturalAudioPlayer
@@ -1051,9 +1063,19 @@ function CelpipSpeakingContent() {
                             );
                         }
                         return (
-                            <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-2.5" dir="ltr">
+                            <div data-selectable-study-text="true" className="border-b border-[#d9dee3] pb-4 space-y-3.5" dir="ltr">
                                 <ParagonInstructionHeader>
-                                    <span className="whitespace-pre-line font-bold">{normalizedPrompt}</span>
+                                    <div className="space-y-3.5 text-[15px] sm:text-[15.5px] leading-[1.85] font-bold">
+                                        {normalizedPrompt
+                                            .split(/\n{2,}/)
+                                            .map((p) => p.trim())
+                                            .filter(Boolean)
+                                            .map((para, pIdx) => (
+                                                <p key={pIdx} className="whitespace-pre-line">
+                                                    {para}
+                                                </p>
+                                            ))}
+                                    </div>
                                 </ParagonInstructionHeader>
                                 {/* در آزمون رسمی سلپیپ، صورت سوال گفتاری فقط روی صفحه خوانده می‌شود و پخش صوتی ندارد؛ در حالت تمرین آزاد فعال است */}
                                 {!isSimulation && (

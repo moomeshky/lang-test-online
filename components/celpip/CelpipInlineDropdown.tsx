@@ -151,50 +151,60 @@ export function CelpipClozeText({
   onSelect,
   className = "",
 }: CelpipClozeTextProps) {
-  const normalizedText = normalizeClozeBlankTokens(text);
-  const tokens = normalizedText.split(/(\[\[BLANK:\d+\]\])/g);
+  const normalizedText = normalizeClozeBlankTokens(text).replace(/\r\n/g, "\n").trim();
+  const paragraphs = normalizedText
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
   return (
     <div
       dir="ltr"
-      className={`text-[13.5px] sm:text-[14px] leading-[2.15] font-en whitespace-pre-line ${
+      className={`text-[15px] sm:text-[15.5px] leading-[2.15] font-en space-y-3.5 ${
         paragon ? "text-[#222222]" : "text-slate-800 dark:text-slate-100"
       } ${className}`}
     >
-      {tokens.map((tok, idx) => {
-        const m = tok.match(/^\[\[BLANK:(\d+)\]\]$/);
-        if (!m) {
-          return <React.Fragment key={idx}>{tok}</React.Fragment>;
-        }
-        const blankNum = parseInt(m[1], 10);
-        const item = itemsByNumber[blankNum];
-        if (!item) {
-          return (
-            <span
-              key={idx}
-              className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"
-            >
-              [{blankNum}]
-            </span>
-          );
-        }
-        const itemRevealed = isRevealed || Boolean(revealedItemsMap?.[item.id]);
+      {paragraphs.map((para, pIdx) => {
+        const tokens = para.split(/(\[\[BLANK:\d+\]\])/g);
         return (
-          <span key={idx} className="inline-flex items-center gap-1 mx-1 align-middle">
-            <span className="font-semibold text-[#1d557e] text-[13px]">
-              {blankNum}.
-            </span>
-            <CelpipInlineDropdown
-              paragon={paragon}
-              value={selectedAnswers[item.id]}
-              options={item.options}
-              disabled={disabled}
-              isRevealed={itemRevealed}
-              correctIndex={item.correctIndex}
-              onChange={(optIdx) => onSelect(item.id, optIdx)}
-              placeholder=""
-            />
-          </span>
+          <p key={pIdx} className="whitespace-pre-line">
+            {tokens.map((tok, idx) => {
+              const m = tok.match(/^\[\[BLANK:(\d+)\]\]$/);
+              if (!m) {
+                return <React.Fragment key={idx}>{tok}</React.Fragment>;
+              }
+              const blankNum = parseInt(m[1], 10);
+              const item = itemsByNumber[blankNum];
+              if (!item) {
+                return (
+                  <span
+                    key={idx}
+                    className="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-200 text-slate-700"
+                  >
+                    [{blankNum}]
+                  </span>
+                );
+              }
+              const itemRevealed = isRevealed || Boolean(revealedItemsMap?.[item.id]);
+              return (
+                <span key={idx} className="inline-flex items-center gap-1 mx-1 align-middle">
+                  <span className="font-semibold text-[#1d557e] text-[13px]">
+                    {blankNum}.
+                  </span>
+                  <CelpipInlineDropdown
+                    paragon={paragon}
+                    value={selectedAnswers[item.id]}
+                    options={item.options}
+                    disabled={disabled}
+                    isRevealed={itemRevealed}
+                    correctIndex={item.correctIndex}
+                    onChange={(optIdx) => onSelect(item.id, optIdx)}
+                    placeholder=""
+                  />
+                </span>
+              );
+            })}
+          </p>
         );
       })}
     </div>

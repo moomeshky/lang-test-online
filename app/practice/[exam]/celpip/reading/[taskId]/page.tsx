@@ -584,7 +584,7 @@ function CelpipReadingContent() {
                             <div
                                 data-selectable-study-text="true"
                                 data-study-unlocked={isSubmitted ? "true" : undefined}
-                                className="text-[14px] text-[#3d4145] leading-[1.6] font-en space-y-2.5"
+                                className="text-[15px] sm:text-[15.5px] text-[#3d4145] leading-[1.85] font-en space-y-3.5"
                                 dir="ltr"
                             >
                                 {formatReadingPassage(currentQ.content.passage_text, parseInt(taskNum, 10) || 1)
@@ -603,10 +603,18 @@ function CelpipReadingContent() {
                             <div
                                 data-selectable-study-text="true"
                                 data-study-unlocked={isSubmitted ? "true" : undefined}
-                                className="text-xs font-mono text-slate-800 dark:text-slate-100 leading-relaxed bg-amber-50/40 dark:bg-slate-800/60 p-4 rounded-xl border border-amber-200 dark:border-slate-700 whitespace-pre-line"
+                                className="text-[15px] sm:text-[15.5px] text-slate-800 dark:text-slate-100 leading-[1.85] font-en bg-amber-50/40 dark:bg-slate-800/60 p-4 rounded-xl border border-amber-200 dark:border-slate-700 space-y-3.5"
                                 dir="ltr"
                             >
-                                {currentQ.content.document_2}
+                                {formatReadingPassage(currentQ.content.document_2, parseInt(taskNum, 10) || 1)
+                                    .split(/\n{2,}/)
+                                    .map((para) => para.trim())
+                                    .filter(Boolean)
+                                    .map((para, pIdx) => (
+                                        <p key={pIdx} className="whitespace-pre-line">
+                                            {para}
+                                        </p>
+                                    ))}
                             </div>
                         )}
                     </div>

@@ -208,8 +208,8 @@ function buildPrompt(
     const cRange = `${spec?.clozeMinWords ?? 90}-${spec?.clozeMaxWords ?? 135}`;
     return `Create ONE brand-new CELPIP Reading Part 1 (Correspondence) exam set (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (${pRange} words)","inline_cloze_text":"Short reply email (${cRange} words) with exact inline blank markers 7. 8. 9. 10. 11. (NO brackets around numbers)","mcq_items":[{"id":"r1-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
-Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". Match the official ${pRange}-word passage length strictly.${meta}\nSeed: ${seed}`;
+{"title":"Short 3-5 word title","passage_text":"Realistic letter/email (${pRange} words) formatted cleanly as: greeting line + 3-4 short body paragraphs + sign-off/name, separated by \\n\\n","inline_cloze_text":"Short reply email (${cRange} words) formatted cleanly with greeting, 1-2 short paragraphs, and sign-off separated by \\n\\n, with exact inline blank markers 7. 8. 9. 10. 11. (NO brackets around numbers)","mcq_items":[{"id":"r1-q1","prompt":"Full comprehension question stem","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 11 mcq_items (r1-q1..q6 MUST have full real question stems, never 'Question N'; r1-q7..q11 have prompt "Blank 7".."Blank 11"). Inside inline_cloze_text, blanks MUST be written EXACTLY as 7. , 8. , 9. , 10. , 11. (NO [7] brackets!). Exactly 4 options each. correct_answer MUST be "1"|"2"|"3"|"4". passage_text MUST format cleanly as greeting + 3-4 short paragraphs + sign-off separated by \\n\\n (NEVER a single solid wall of text). Match the official ${pRange}-word passage length strictly.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_r2") {
