@@ -12,6 +12,7 @@
  * Flags:
  *   --skip-network      Skip HTTP HEAD checks on R2 image URLs
  *   --strict-supabase   Fail exit code if Supabase read-only audit reports issues (default: warn/report)
+ *   --json <path>       Write structured JSON report to <path> (alias: --json-out <path>)
  */
 
 import fs from "node:fs";
@@ -25,6 +26,27 @@ const HTML_DIR =
 
 const SKIP_NETWORK = process.argv.includes("--skip-network");
 const STRICT_SUPABASE = process.argv.includes("--strict-supabase");
+
+function resolveJsonOutArg(argv) {
+  for (let i = 2; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--json" || arg === "--json-out") {
+      const next = argv[i + 1];
+      if (!next || next.startsWith("--")) {
+        throw new Error(`Missing output path after ${arg}`);
+      }
+      return path.isAbsolute(next) ? next : path.resolve(APP_ROOT, next);
+    }
+    if (arg.startsWith("--json=") || arg.startsWith("--json-out=")) {
+      const val = arg.slice(arg.indexOf("=") + 1).trim();
+      if (!val) throw new Error(`Missing output path for ${arg}`);
+      return path.isAbsolute(val) ? val : path.resolve(APP_ROOT, val);
+    }
+  }
+  return null;
+}
+
+const JSON_OUT_PATH = resolveJsonOutArg(process.argv);
 
 const PLACEHOLDER_RE =
   /(?:Statement\s+\d+\s*\(Match to Paragraph|^\s*Question\s+\d+\s*$|^\s*Blank\s*#?\d+|TBD|TODO|placeholder|crawler_|Practice prompt for|^\s*Option\s+[A-E]\s*$)/i;
@@ -131,6 +153,7 @@ function parseListeningHtml(html) {
 
 const errors = [];
 const warnings = [];
+const checks = [];
 const r2UrlsToCheck = new Set();
 const r2SpeakingSceneUrlsToCheck = new Set();
 const r2ListeningUrlsToCheck = new Set();
@@ -566,8 +589,21 @@ function verifyWritingSpeakingInvariants(d, tag, setNum, variant) {
 async function checkR2Images() {
   if (SKIP_NETWORK) {
     console.log("ℹ️  Skipping R2 HTTP HEAD checks (--skip-network).");
+    checks.push({
+      name: "r2_media_http",
+      status: "skipped",
+      details: {
+        reason: "--skip-network",
+        queued_urls: {
+          s5_images: r2UrlsToCheck.size,
+          speaking_scene_images: r2SpeakingSceneUrlsToCheck.size,
+          listening_media: r2ListeningUrlsToCheck.size,
+        },
+      },
+    });
     return;
   }
+  const errBefore = errors.length;
   async function verifyBatch(urlSet, label) {
     const urls = [...urlSet];
     let okCount = 0;
@@ -597,10 +633,22 @@ async function checkR2Images() {
       }
     }
     console.log(`✅ ${label} HTTP HEAD 200 verified: ${okCount}/${urls.length}`);
+    return { ok: okCount, total: urls.length };
   }
-  await verifyBatch(r2UrlsToCheck, "R2 S5 image");
-  await verifyBatch(r2SpeakingSceneUrlsToCheck, "R2 Speaking S3/S4/S8 image");
-  await verifyBatch(r2ListeningUrlsToCheck, "R2 Listening L1–L6 media");
+  const s5Res = await verifyBatch(r2UrlsToCheck, "R2 S5 image");
+  const spRes = await verifyBatch(r2SpeakingSceneUrlsToCheck, "R2 Speaking S3/S4/S8 image");
+  const liRes = await verifyBatch(r2ListeningUrlsToCheck, "R2 Listening L1–L6 media");
+  const newErrors = errors.length - errBefore;
+  checks.push({
+    name: "r2_media_http",
+    status: newErrors === 0 ? "passed" : "failed",
+    error_count: newErrors,
+    details: {
+      s5_images: s5Res,
+      speaking_scene_images: spRes,
+      listening_media: liRes,
+    },
+  });
 }
 
 // 4. Read-only Supabase audit (never mutates DB!)
@@ -608,6 +656,11 @@ async function auditSupabaseReadOnly() {
   const envPath = path.join(APP_ROOT, ".env.local");
   if (!fs.existsSync(envPath)) {
     warnings.push("Supabase read-only audit skipped (.env.local not found).");
+    checks.push({
+      name: "supabase_readonly_audit",
+      status: "skipped",
+      details: { reason: ".env.local not found" },
+    });
     return;
   }
   const envTxt = fs.readFileSync(envPath, "utf-8");
@@ -619,6 +672,11 @@ async function auditSupabaseReadOnly() {
   const key = getEnv("SUPABASE_SERVICE_ROLE_KEY") || getEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY");
   if (!url || !key) {
     warnings.push("Supabase read-only audit skipped (credentials missing).");
+    checks.push({
+      name: "supabase_readonly_audit",
+      status: "skipped",
+      details: { reason: "credentials missing" },
+    });
     return;
   }
 
@@ -872,6 +930,32 @@ async function auditSupabaseReadOnly() {
     console.log(`   - celpip_s1..s4,s6..s8 official mocks with issues:  ${sbSpeakingOther.length}/196 (${totalSOtherRows} live rows)`);
     console.log(`   - celpip_s5 rows with leak/dup-bullet/dup-price:    ${sbS5.length}/${s5Rows.length}`);
 
+    const sbDriftTotal =
+      sbListening.length +
+      sbCloze.length +
+      sbR3.length +
+      sbW1.length +
+      sbW2.length +
+      sbSpeakingOther.length +
+      sbS5.length;
+
+    checks.push({
+      name: "supabase_readonly_audit",
+      status: sbDriftTotal === 0 ? "passed" : STRICT_SUPABASE ? "failed" : "warning",
+      strict: STRICT_SUPABASE,
+      issue_count: sbDriftTotal,
+      details: {
+        listening_issues: sbListening.length,
+        listening_rows: totalLRows,
+        cloze_intro_issues: sbCloze.length,
+        r3_placeholder_issues: sbR3.length,
+        w1_drift_issues: sbW1.length,
+        w2_missing_options: sbW2.length,
+        speaking_other_issues: sbSpeakingOther.length,
+        s5_issues: sbS5.length,
+      },
+    });
+
     if (STRICT_SUPABASE) {
       sbListening.forEach((x) => errors.push(`[SUPABASE-L] ${x}`));
       sbCloze.forEach((x) => errors.push(`[SUPABASE-CLOZE-INTRO] ${x}`));
@@ -880,19 +964,51 @@ async function auditSupabaseReadOnly() {
       sbW2.forEach((x) => errors.push(`[SUPABASE-W2] ${x}`));
       sbSpeakingOther.forEach((x) => errors.push(`[SUPABASE-S] ${x}`));
       sbS5.forEach((x) => errors.push(`[SUPABASE-S5] ${x}`));
-    } else if (sbListening.length || sbCloze.length || sbR3.length || sbW1.length || sbW2.length || sbSpeakingOther.length || sbS5.length) {
+    } else if (sbDriftTotal > 0) {
       warnings.push(
         `Supabase pending sync (read-only): L=${sbListening.length}, ClozeIntro=${sbCloze.length}, R3=${sbR3.length}, W1=${sbW1.length}, W2=${sbW2.length}, S=${sbSpeakingOther.length}, S5=${sbS5.length} (pass --strict-supabase to fail on DB drift)`
       );
     }
   } catch (err) {
     warnings.push(`Supabase read-only audit error: ${err.message}`);
+    checks.push({
+      name: "supabase_readonly_audit",
+      status: "warning",
+      details: { error: err.message },
+    });
   }
 }
 
 (async () => {
+  const localMockErrorCount = errors.length;
+  checks.push({
+    name: "local_mocks_structural_and_dom",
+    status: localMockErrorCount === 0 ? "passed" : "failed",
+    error_count: localMockErrorCount,
+    details: {
+      mocks_checked: loadedMocks.length,
+      expected_mocks: 28,
+    },
+  });
+
   await checkR2Images();
   await auditSupabaseReadOnly();
+
+  if (JSON_OUT_PATH) {
+    const report = {
+      exam_type: "celpip",
+      generated_at: new Date().toISOString(),
+      ok: errors.length === 0,
+      error_count: errors.length,
+      warning_count: warnings.length,
+      checks,
+      warnings,
+      errors,
+    };
+    fs.mkdirSync(path.dirname(JSON_OUT_PATH), { recursive: true });
+    fs.writeFileSync(JSON_OUT_PATH, JSON.stringify(report, null, 2) + "\n", "utf-8");
+    console.log(`\n📝 Structured JSON report written to: ${JSON_OUT_PATH}`);
+  }
 
   if (warnings.length) {
     console.log(`\n⚠️  Warnings (${warnings.length}):`);
