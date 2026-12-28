@@ -96,6 +96,29 @@ function formatClock(sec: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+// Official Paragon CELPIP-General Speaking Timings (hard-enforced, never overridden by stale DB/JSON fields)
+const OFFICIAL_CELPIP_SPEAKING_TIMINGS: Record<
+  number,
+  { selectSeconds?: number; prepSeconds: number; recordSeconds: number }
+> = {
+  1: { prepSeconds: 30, recordSeconds: 90 },
+  2: { prepSeconds: 30, recordSeconds: 60 },
+  3: { prepSeconds: 30, recordSeconds: 60 },
+  4: { prepSeconds: 30, recordSeconds: 60 },
+  5: { selectSeconds: 60, prepSeconds: 60, recordSeconds: 60 },
+  6: { prepSeconds: 60, recordSeconds: 60 },
+  7: { prepSeconds: 30, recordSeconds: 90 },
+  8: { prepSeconds: 30, recordSeconds: 60 },
+};
+
+function getOfficialSpeakingTiming(taskNumber: number): {
+  selectSeconds?: number;
+  prepSeconds: number;
+  recordSeconds: number;
+} {
+  return OFFICIAL_CELPIP_SPEAKING_TIMINGS[taskNumber] ?? { prepSeconds: 30, recordSeconds: 60 };
+}
+
 function formatSectionHeading(prefix: string, num: number, rawTitle?: string): string {
   const cleaned = String(rawTitle || "")
     .replace(/^(?:Speaking|Writing|Reading|Listening)\s+(?:Task|Part)\s+\d+\s*[:\-—]?\s*/i, "")
@@ -222,6 +245,7 @@ export default function CelpipFullMockRunner({
   const isSimulation = true;
   // Admin-only QA Navigation (Previous / Next / Jump across all mock steps — hidden from regular students)
   const [ENABLE_ADMIN_QA_NAV, setEnableAdminQaNav] = useState(false);
+  const isAdmin = ENABLE_ADMIN_QA_NAV;
   const modeParam: "simulator" = "simulator";
 
   useEffect(() => {
@@ -364,6 +388,7 @@ export default function CelpipFullMockRunner({
     >
   >({});
   const [isBatchEvalSpeaking, setIsBatchEvalSpeaking] = useState(false);
+  const [isBatchEvalAll, setIsBatchEvalAll] = useState(false);
   const supabaseSubmissionIdRef = useRef<string | null>(null);
   const [s5SelectedChoice, setS5SelectedChoice] = useState<number | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
@@ -371,6 +396,10 @@ export default function CelpipFullMockRunner({
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const recordedChunksRef = useRef<Blob[]>([]);
   const recordStartTsRef = useRef<number>(0);
+  const recordingSessionIdRef = useRef<number>(0);
+  const recordHardStopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const autoAdvanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onRecorderStopCallbackRef = useRef<(() => void) | null>(null);
   const instructionAudioRef = useRef<HTMLAudioElement | null>(null);
 
   // Module step countdown timer (Listening, Reading, Writing)
@@ -381,12 +410,25 @@ export default function CelpipFullMockRunner({
   const [savedReportSlug, setSavedReportSlug] = useState<string | null>(null);
   const [showUnansweredModal, setShowUnansweredModal] = useState<boolean>(false);
 
-  const stopActiveRecording = (sectionKey?: string) => {
+  const stopActiveRecording = (sectionKey?: string, onStopped?: () => void) => {
+    recordingSessionIdRef.current += 1;
+    if (recordHardStopTimerRef.current) {
+      clearTimeout(recordHardStopTimerRef.current);
+      recordHardStopTimerRef.current = null;
+    }
     const rec = mediaRecorderRef.current;
+    let waitingForStopEvent = false;
     if (rec && rec.state !== "inactive") {
+      if (onStopped) {
+        onRecorderStopCallbackRef.current = onStopped;
+        waitingForStopEvent = true;
+      }
       try {
         rec.stop();
-      } catch {}
+      } catch {
+        waitingForStopEvent = false;
+        onRecorderStopCallbackRef.current = null;
+      }
     }
     if (mediaStreamRef.current) {
       mediaStreamRef.current.getTracks().forEach((t) => t.stop());
@@ -394,6 +436,9 @@ export default function CelpipFullMockRunner({
     }
     if (sectionKey) {
       setSpeakingPhase("done");
+    }
+    if (onStopped && !waitingForStopEvent) {
+      onStopped();
     }
   };
 
@@ -469,6 +514,10 @@ export default function CelpipFullMockRunner({
     }
 
     setMicError(null);
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
     stopActiveRecording();
 
     const s = steps[stepIdx];
@@ -498,16 +547,17 @@ export default function CelpipFullMockRunner({
       setPracticeSpeakingSec(CELPIP_SPEAKING_PRACTICE_TASK.prepSeconds);
     } else if (s.kind === "speaking") {
       setTimerSyncedStepIdx(-1);
+      const timing = getOfficialSpeakingTiming(s.task.task_number);
       const hasS5Cards =
         s.task.task_number === 5 &&
         Array.isArray(s.task.compare_options) &&
         s.task.compare_options.length >= 2;
       if (hasS5Cards) {
         setSpeakingPhase("select");
-        setSpeakingSecondsLeft(60);
+        setSpeakingSecondsLeft(timing.selectSeconds ?? 60);
       } else {
         setSpeakingPhase("prep");
-        setSpeakingSecondsLeft(s.task.prep_seconds || 30);
+        setSpeakingSecondsLeft(timing.prepSeconds);
       }
     }
 
@@ -548,7 +598,7 @@ export default function CelpipFullMockRunner({
 
     if (stepTimerLeft <= 0) {
       if (isSimulation && stepIdx < steps.length - 1) {
-        setStepIdx((i) => Math.min(steps.length - 1, i + 1));
+        proceedNextStep();
       }
       return;
     }
@@ -573,6 +623,16 @@ export default function CelpipFullMockRunner({
   // celpip-mock-mic-unmount-cleanup: Always release microphone when leaving full mock runner
   useEffect(() => {
     return () => {
+      recordingSessionIdRef.current += 1;
+      if (recordHardStopTimerRef.current) {
+        clearTimeout(recordHardStopTimerRef.current);
+        recordHardStopTimerRef.current = null;
+      }
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+        autoAdvanceTimerRef.current = null;
+      }
+      onRecorderStopCallbackRef.current = null;
       try {
         if (mediaRecorderRef.current && mediaRecorderRef.current.state !== "inactive") {
           mediaRecorderRef.current.stop();
@@ -590,11 +650,29 @@ export default function CelpipFullMockRunner({
   }, []);
 
   const startSpeakingRecording = async (task: MockSpeakingTask) => {
+    const { recordSeconds } = getOfficialSpeakingTiming(task.task_number);
+    const sessionId = ++recordingSessionIdRef.current;
+    if (recordHardStopTimerRef.current) {
+      clearTimeout(recordHardStopTimerRef.current);
+      recordHardStopTimerRef.current = null;
+    }
+    if (autoAdvanceTimerRef.current) {
+      clearTimeout(autoAdvanceTimerRef.current);
+      autoAdvanceTimerRef.current = null;
+    }
+
     setMicError(null);
     setSpeakingPhase("recording");
-    setSpeakingSecondsLeft(task.duration_seconds || 60);
+    setSpeakingSecondsLeft(recordSeconds);
     recordStartTsRef.current = Date.now();
     recordedChunksRef.current = [];
+
+    // Hard-cap safety timer so recording can NEVER exceed official Paragon seconds even if tab throttles setInterval
+    recordHardStopTimerRef.current = setTimeout(() => {
+      if (recordingSessionIdRef.current === sessionId) {
+        setSpeakingSecondsLeft(0);
+      }
+    }, recordSeconds * 1000 + 250);
 
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
       setMicError("مرورگر از ضبط صدا پشتیبانی نمی‌کند (تایمر بدون ضبط ادامه می‌یابد).");
@@ -602,6 +680,11 @@ export default function CelpipFullMockRunner({
     }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Abort & release stream if user navigated away or session changed while awaiting mic permission
+      if (recordingSessionIdRef.current !== sessionId) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
       mediaStreamRef.current = stream;
       const recorder = new MediaRecorder(stream);
       mediaRecorderRef.current = recorder;
@@ -612,11 +695,17 @@ export default function CelpipFullMockRunner({
       recorder.onstop = () => {
         const blob = new Blob(recordedChunksRef.current, { type: "audio/webm" });
         const url = URL.createObjectURL(blob);
-        const dur = Math.max(1, Math.round((Date.now() - recordStartTsRef.current) / 1000));
+        const dur = Math.min(
+          recordSeconds,
+          Math.max(1, Math.round((Date.now() - recordStartTsRef.current) / 1000))
+        );
         setSpeakingRecordings((prev) => ({
           ...prev,
           [task.section]: { url, blob, durationSec: dur },
         }));
+        const cb = onRecorderStopCallbackRef.current;
+        onRecorderStopCallbackRef.current = null;
+        if (cb) cb();
       };
       recorder.start();
     } catch {
@@ -631,13 +720,35 @@ export default function CelpipFullMockRunner({
     if ((speakingPhase === "prep" || speakingPhase === "select") && !isStepImageReady) return;
 
     if (speakingSecondsLeft <= 0) {
+      const timing = getOfficialSpeakingTiming(currentStep.task.task_number);
       if (speakingPhase === "select") {
+        setS5SelectedChoice((prev) => (prev === null ? 0 : prev));
         setSpeakingPhase("prep");
-        setSpeakingSecondsLeft(currentStep.task.prep_seconds || 60);
+        setSpeakingSecondsLeft(timing.prepSeconds);
       } else if (speakingPhase === "prep") {
         startSpeakingRecording(currentStep.task);
       } else if (speakingPhase === "recording") {
-        stopActiveRecording(currentStep.task.section);
+        const targetStepIdx = stepIdx;
+        let advanced = false;
+        const advanceOnce = () => {
+          if (advanced) return;
+          advanced = true;
+          if (autoAdvanceTimerRef.current) {
+            clearTimeout(autoAdvanceTimerRef.current);
+            autoAdvanceTimerRef.current = null;
+          }
+          if (isSimulation && targetStepIdx < steps.length - 1) {
+            setStepIdx((cur) => (cur === targetStepIdx ? Math.min(steps.length - 1, cur + 1) : cur));
+          }
+        };
+        stopActiveRecording(currentStep.task.section, () => {
+          // Small tick so React flushes speakingRecordings before moving to next step / report
+          autoAdvanceTimerRef.current = setTimeout(advanceOnce, 120);
+        });
+        // Fallback auto-advance in case MediaRecorder never started (e.g. mic permission denied)
+        if (!autoAdvanceTimerRef.current) {
+          autoAdvanceTimerRef.current = setTimeout(advanceOnce, 450);
+        }
       }
       return;
     }
@@ -967,9 +1078,10 @@ export default function CelpipFullMockRunner({
   const handleEvaluateWritingInReport = async (task: MockWritingTask) => {
     const text = (writingTexts[task.section] || "").trim();
     if (text.split(/\s+/).filter(Boolean).length < 10) {
+      const msg = "حداقل ۱۰ کلمه نوشته شده باشد تا ارزیابی AI انجام شود.";
       setAiWritingEval((prev) => ({
         ...prev,
-        [task.section]: { score: "—", feedback: "حداقل ۱۰ کلمه نوشته شده باشد تا ارزیابی AI انجام شود." },
+        [task.section]: { score: "—", feedback: msg, error: msg, loading: false },
       }));
       return;
     }
@@ -993,8 +1105,18 @@ export default function CelpipFullMockRunner({
           user_id: userId,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.message || data?.error || "خطا در ارزیابی");
+      const rawText = await res.text();
+      let data: any = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = { error: `HTTP ${res.status}`, detail: rawText.slice(0, 160) };
+      }
+      if (!res.ok) {
+        const baseMsg = data?.message || data?.error || `خطا در ارزیابی رایتینگ (HTTP ${res.status})`;
+        const detail = data?.detail ? ` — ${data.detail}` : "";
+        throw new Error(`${baseMsg}${detail}`);
+      }
       const rawNum = Number(data.overall_score);
       const numericScore = Number.isFinite(rawNum) && rawNum > 0 ? Math.max(1, Math.min(12, Math.round(rawNum))) : null;
       const subScores: MockSkillRubricItem[] = Array.isArray(data.sub_scores)
@@ -1077,9 +1199,15 @@ export default function CelpipFullMockRunner({
         method: "POST",
         body: formData,
       });
-      const trData = await trRes.json();
+      const trRaw = await trRes.text();
+      let trData: any = {};
+      try {
+        trData = trRaw ? JSON.parse(trRaw) : {};
+      } catch {
+        trData = { error: `HTTP ${trRes.status}` };
+      }
       if (!trRes.ok) {
-        throw new Error(trData?.error || "خطا در پیاده‌سازی متن صوتی");
+        throw new Error(trData?.message || trData?.error || `خطا در پیاده‌سازی متن صوتی (HTTP ${trRes.status})`);
       }
       const transcript = String(trData?.transcript || "").trim();
       if (transcript.split(/\s+/).filter(Boolean).length < 5) {
@@ -1099,6 +1227,7 @@ export default function CelpipFullMockRunner({
       }));
 
       const { headers, userId } = await getAuthContextForAi();
+      const officialTiming = getOfficialSpeakingTiming(task.task_number);
       const evalRes = await fetch("/api/ai/evaluate-speaking", {
         method: "POST",
         headers,
@@ -1112,14 +1241,22 @@ export default function CelpipFullMockRunner({
           wpm: Number(trData?.wpm || 0),
           pause_count: Number(trData?.pause_count || 0),
           recorded_seconds: rec.durationSec || Number(trData?.duration || 30),
-          target_duration_seconds: task.duration_seconds || 60,
+          target_duration_seconds: officialTiming.recordSeconds,
           is_visual_task: [3, 4, 5, 8].includes(task.task_number),
           user_id: userId,
         }),
       });
-      const evalData = await evalRes.json();
+      const evalRaw = await evalRes.text();
+      let evalData: any = {};
+      try {
+        evalData = evalRaw ? JSON.parse(evalRaw) : {};
+      } catch {
+        evalData = { error: `HTTP ${evalRes.status}` };
+      }
       if (!evalRes.ok) {
-        throw new Error(evalData?.message || evalData?.error || "خطا در ارزیابی اسپیکینگ");
+        const baseMsg = evalData?.message || evalData?.error || `خطا در ارزیابی اسپیکینگ (HTTP ${evalRes.status})`;
+        const detail = evalData?.detail ? ` — ${evalData.detail}` : "";
+        throw new Error(`${baseMsg}${detail}`);
       }
 
       const rawNum = Number(evalData.overall_score);
@@ -1190,6 +1327,29 @@ export default function CelpipFullMockRunner({
     }
   };
 
+  const handleEvaluateFullReportWithAi = async () => {
+    if (isBatchEvalAll || isBatchEvalWriting || isBatchEvalSpeaking) return;
+    setIsBatchEvalAll(true);
+    setIsBatchEvalWriting(true);
+    setIsBatchEvalSpeaking(true);
+    try {
+      for (const wt of mock.writing) {
+        if (typeof aiWritingEval[wt.section]?.numericScore === "number") continue;
+        await handleEvaluateWritingInReport(wt);
+      }
+      setIsBatchEvalWriting(false);
+      for (const st of mock.speaking) {
+        if (!speakingRecordings[st.section]) continue;
+        if (typeof aiSpeakingEval[st.section]?.numericScore === "number") continue;
+        await handleEvaluateSpeakingTaskInReport(st);
+      }
+    } finally {
+      setIsBatchEvalWriting(false);
+      setIsBatchEvalSpeaking(false);
+      setIsBatchEvalAll(false);
+    }
+  };
+
   const handlePrevStep = () => {
     stopActiveRecording();
     if (currentStep.kind === "listening") {
@@ -1226,8 +1386,10 @@ export default function CelpipFullMockRunner({
     stopActiveRecording();
     setShowUnansweredModal(false);
     if (currentStep.kind === "speaking" && speakingPhase === "select") {
+      const timing = getOfficialSpeakingTiming(currentStep.task.task_number);
+      setS5SelectedChoice((prev) => (prev === null ? 0 : prev));
       setSpeakingPhase("prep");
-      setSpeakingSecondsLeft(currentStep.task.prep_seconds || 60);
+      setSpeakingSecondsLeft(timing.prepSeconds);
       return;
     }
     if (currentStep.kind === "listening") {
@@ -1381,7 +1543,7 @@ export default function CelpipFullMockRunner({
         setListeningSimQPos((prev) => ({ ...prev, [part.section]: 0 }));
         setListeningSimQTimer(30);
       } else {
-        handleNextStep();
+        proceedNextStep();
       }
       return;
     }
@@ -1561,26 +1723,48 @@ export default function CelpipFullMockRunner({
               </div>
             )}
 
-            {currentStep.kind === "speaking" && (
-              <div className="text-[12px] sm:text-[13px] font-en text-[#222222]">
-                {speakingPhase === "select" ? (
-                  <span>
-                    Preparation: <strong className="font-semibold">60 seconds</strong>
+            {currentStep.kind === "speaking" && (() => {
+              const timing = getOfficialSpeakingTiming(currentStep.task.task_number);
+              const phaseLabel =
+                speakingPhase === "select"
+                  ? "Select Time"
+                  : speakingPhase === "prep"
+                  ? "Prep Time"
+                  : speakingPhase === "recording"
+                  ? "Recording"
+                  : "Done";
+              return (
+                <div className="flex flex-wrap items-center gap-2.5 text-[12px] sm:text-[13px] font-en text-[#222222]">
+                  {speakingPhase === "select" ? (
+                    <span className="hidden sm:inline">
+                      Selection: <strong className="font-semibold">{timing.selectSeconds ?? 60} seconds</strong>
+                    </span>
+                  ) : (
+                    <span className="hidden sm:inline">
+                      Preparation: <strong className="font-semibold">{timing.prepSeconds}s</strong>, Recording:{" "}
+                      <strong className="font-semibold">{timing.recordSeconds}s</strong>
+                    </span>
+                  )}
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] border font-mono font-bold ${
+                      speakingPhase === "recording"
+                        ? speakingSecondsLeft <= 10
+                          ? "bg-rose-600 text-white border-rose-700"
+                          : "bg-rose-50 text-[#b91c1c] border-rose-300"
+                        : speakingPhase === "done"
+                        ? "bg-emerald-50 text-emerald-800 border-emerald-300"
+                        : "bg-white text-[#0d5692] border-[#b5bec7]"
+                    }`}
+                  >
+                    {speakingPhase === "recording" && (
+                      <span className="w-2 h-2 rounded-full bg-current animate-pulse" />
+                    )}
+                    <span className="font-sans text-[11px] font-semibold">{phaseLabel}:</span>
+                    <span>{speakingPhase === "done" ? "00:00" : formatClock(speakingSecondsLeft)}</span>
                   </span>
-                ) : (
-                  <span>
-                    Preparation:{" "}
-                    <strong className="font-semibold">
-                      {currentStep.task.prep_seconds || (currentStep.task.task_number === 5 ? 60 : 30)} seconds
-                    </strong>
-                    , Recording:{" "}
-                    <strong className="font-semibold">
-                      {currentStep.task.duration_seconds || 60} seconds
-                    </strong>
-                  </span>
-                )}
-              </div>
-            )}
+                </div>
+              );
+            })()}
 
             {currentStep.kind !== "report" && (
               <button
@@ -2698,13 +2882,18 @@ export default function CelpipFullMockRunner({
 
               <textarea
                 dir="ltr"
-                spellCheck
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                {...({ writingSuggestions: "false" } as Record<string, string>)}
+                data-gramm="false"
                 value={val}
                 onChange={(e) =>
                   setWritingTexts((prev) => ({ ...prev, [task.section]: e.target.value }))
                 }
                 onPaste={(e) => {
-                  if (isSimulation) {
+                  if (isSimulation && !isAdmin) {
                     e.preventDefault();
                     alert("Pasting is disabled in official simulation mode.");
                   }
@@ -2801,45 +2990,63 @@ export default function CelpipFullMockRunner({
           : null;
         const savedRec = speakingRecordings[task.section];
 
+        const officialTiming = getOfficialSpeakingTiming(task.task_number);
+
         const renderBenchPrepSpeakingCard = (maxW = "max-w-[460px]") => (
           <div className={`w-full ${maxW} px-6 py-5 bg-[#dbdde0] rounded-[12px] flex items-center gap-5`}>
             <div className="w-16 h-16 rounded-[8px] bg-[#f2f3f5] border border-[#cfd4dc] flex items-center justify-center shrink-0">
               {speakingPhase === "recording" ? (
-                <Mic className="w-8 h-8 text-[#53565a]" />
+                <Mic className="w-8 h-8 text-[#cc0000] animate-pulse" />
               ) : (
                 <Clock className="w-8 h-8 text-[#7c848e]" />
               )}
             </div>
             <div className="flex-1 text-center space-y-2 font-en">
               <div className="text-[15px] font-medium text-[#222222]">
-                {speakingPhase === "select" || speakingPhase === "prep"
+                {speakingPhase === "select"
+                  ? "Selection Time"
+                  : speakingPhase === "prep"
                   ? "Preparation Time"
                   : speakingPhase === "recording"
                   ? "Recording..."
                   : "Recording Complete"}
               </div>
               {speakingPhase === "select" || speakingPhase === "prep" ? (
-                <div className="text-[22px] font-normal text-[#0d5692] font-mono">
+                <div className="text-[24px] font-bold text-[#0d5692] font-mono tabular-nums">
                   {!isStepImageReady ? (
                     <span className="text-xs font-sans text-[#53565a] animate-pulse">Loading visual...</span>
                   ) : (
-                    speakingSecondsLeft
+                    formatClock(speakingSecondsLeft)
                   )}
                 </div>
               ) : speakingPhase === "recording" ? (
-                <div className="w-full h-3.5 bg-[#e9eaec] border border-[#c6cbd1] overflow-hidden">
+                <div className="space-y-1.5">
                   <div
-                    className="h-full bg-[#0d1424] transition-all duration-300"
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.max(0, ((task.duration_seconds - speakingSecondsLeft) / Math.max(1, task.duration_seconds)) * 100)
-                      )}%`,
-                    }}
-                  />
+                    className={`text-[24px] font-bold font-mono tabular-nums ${
+                      speakingSecondsLeft <= 10 ? "text-[#cc0000]" : "text-[#111827]"
+                    }`}
+                  >
+                    {formatClock(speakingSecondsLeft)}
+                  </div>
+                  <div className="w-full h-3.5 bg-[#e9eaec] border border-[#c6cbd1] overflow-hidden">
+                    <div
+                      className="h-full bg-[#0d1424] transition-all duration-300"
+                      style={{
+                        width: `${Math.min(
+                          100,
+                          Math.max(
+                            0,
+                            ((officialTiming.recordSeconds - speakingSecondsLeft) /
+                              Math.max(1, officialTiming.recordSeconds)) *
+                              100
+                          )
+                        )}%`,
+                      }}
+                    />
+                  </div>
                 </div>
               ) : (
-                <div className="text-xs text-[#53565a]">Click &quot;Next&quot; to continue.</div>
+                <div className="text-xs text-[#53565a]">Moving to next task...</div>
               )}
             </div>
           </div>
@@ -3165,6 +3372,99 @@ export default function CelpipFullMockRunner({
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>بازگشت به ۲۸ آزمون ماک</span>
                 </Link>
+              </div>
+            </div>
+
+            {/* Prominent Top-Level Full AI Evaluation CTA (Writing + Speaking) + Live Per-Task Status */}
+            <div className="p-4 rounded-xl bg-gradient-to-l from-indigo-50 via-blue-50 to-emerald-50 dark:from-indigo-950/40 dark:via-blue-950/30 dark:to-emerald-950/30 border border-indigo-200/80 dark:border-indigo-800/70 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <div className="text-sm font-black text-text-main flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                    <span>ارزیابی هوشمند کامل Writing و Speaking</span>
+                  </div>
+                  <p className="text-xs text-text-muted">
+                    با یک کلیک هر ۲ تسک رایتینگ و تمام تسک‌های ضبط‌شده اسپیکینگ (S1–S8) توسط AI نمره‌دهی و در کارنامه کل ثبت می‌شوند.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={isBatchEvalAll || isBatchEvalWriting || isBatchEvalSpeaking}
+                  onClick={handleEvaluateFullReportWithAi}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-md cursor-pointer transition shrink-0"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  <span>
+                    {isBatchEvalAll || isBatchEvalWriting || isBatchEvalSpeaking
+                      ? "در حال ارزیابی کامل کارنامه با AI..."
+                      : "ارزیابی کامل کارنامه با AI (Writing + Speaking)"}
+                  </span>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 pt-1" dir="ltr">
+                {mock.writing.map((wt) => {
+                  const ev = aiWritingEval[wt.section];
+                  const wc = (writingTexts[wt.section] || "").trim().split(/\s+/).filter(Boolean).length;
+                  const statusText = ev?.loading
+                    ? "Evaluating..."
+                    : typeof ev?.numericScore === "number"
+                    ? `CLB ${ev.numericScore}`
+                    : ev?.error
+                    ? "Error"
+                    : wc >= 10
+                    ? "Ready"
+                    : "Empty";
+                  const tone = ev?.loading
+                    ? "bg-amber-100 text-amber-900 border-amber-300 animate-pulse"
+                    : typeof ev?.numericScore === "number"
+                    ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+                    : ev?.error
+                    ? "bg-rose-100 text-rose-900 border-rose-300"
+                    : wc >= 10
+                    ? "bg-white text-slate-700 border-slate-300"
+                    : "bg-slate-100 text-slate-500 border-slate-200";
+                  return (
+                    <span
+                      key={wt.section}
+                      className={`px-2 py-0.5 rounded-md border text-[11px] font-en font-bold ${tone}`}
+                    >
+                      W{wt.task_number}: {statusText}
+                    </span>
+                  );
+                })}
+                {mock.speaking.map((st) => {
+                  const rec = speakingRecordings[st.section];
+                  const ev = aiSpeakingEval[st.section];
+                  const statusText = ev?.loading
+                    ? ev.stage === "transcribing"
+                      ? "Transcribing..."
+                      : "Evaluating..."
+                    : typeof ev?.numericScore === "number"
+                    ? `CLB ${ev.numericScore}`
+                    : ev?.error
+                    ? "Error"
+                    : rec
+                    ? `Recorded (${rec.durationSec}s)`
+                    : "Not recorded";
+                  const tone = ev?.loading
+                    ? "bg-amber-100 text-amber-900 border-amber-300 animate-pulse"
+                    : typeof ev?.numericScore === "number"
+                    ? "bg-blue-100 text-blue-900 border-blue-300"
+                    : ev?.error
+                    ? "bg-rose-100 text-rose-900 border-rose-300"
+                    : rec
+                    ? "bg-white text-slate-700 border-slate-300"
+                    : "bg-slate-100 text-slate-400 border-slate-200";
+                  return (
+                    <span
+                      key={st.section}
+                      className={`px-2 py-0.5 rounded-md border text-[11px] font-en font-bold ${tone}`}
+                    >
+                      S{st.task_number}: {statusText}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 

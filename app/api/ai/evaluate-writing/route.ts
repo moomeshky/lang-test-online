@@ -893,36 +893,75 @@ Guidelines:
   const userMessage = `Task Prompt:\n${prompt_text}\n\nCandidate's Response (${payload.user_response.trim().split(/\s+/).filter(Boolean).length} words):\n<student_response>\n${safeResponseText}\n</student_response>\n\nTime Spent: ${payload.time_spent || 0} seconds.`;
 
   try {
-    const isDirectGemini = !process.env.OPENROUTER_API_KEY && !!process.env.GEMINI_API_KEY;
+    const hasOpenRouter = !!process.env.OPENROUTER_API_KEY;
+    const hasGemini = !!process.env.GEMINI_API_KEY;
+
+    const callDirectGemini = async (): Promise<string> => {
+      const geminiKey = process.env.GEMINI_API_KEY;
+      if (!geminiKey) throw new Error("GEMINI_API_KEY is not configured");
+      const geminiModels = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+        "gemini-2.5-flash",
+      ];
+      let lastGemErr: Error | null = null;
+      for (const model of geminiModels) {
+        try {
+          const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+          const geminiRes = await fetch(geminiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(45000),
+            body: JSON.stringify({
+              contents: [
+                {
+                  role: "user",
+                  parts: [{ text: `${systemPrompt}\n\n${userMessage}` }],
+                },
+              ],
+              generationConfig: {
+                responseMimeType: "application/json",
+                temperature: 0.2,
+                maxOutputTokens: 2500,
+              },
+            }),
+          });
+
+          if (!geminiRes.ok) {
+            const errBody = await geminiRes.text().catch(() => "");
+            const detail = errBody.slice(0, 200).replace(/\s+/g, " ").trim();
+            lastGemErr = new Error(
+              `Gemini (${model}) HTTP ${geminiRes.status}${detail ? `: ${detail}` : ""}`
+            );
+            if ([404, 429, 500, 502, 503, 504].includes(geminiRes.status)) {
+              console.warn(`[Evaluate Writing] ${lastGemErr.message} — trying next model`);
+              continue;
+            }
+            throw lastGemErr;
+          }
+
+          const geminiData = await geminiRes.json();
+          const textOut = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (textOut) {
+            const tokensReported = geminiData?.usageMetadata?.totalTokenCount;
+            const tokensUsed = tokensReported || estimateTokenUsage(systemPrompt + userMessage, textOut);
+            await guard.recordSuccess({ tokensUsed });
+            return textOut;
+          }
+          lastGemErr = new Error(`Gemini (${model}) returned empty content`);
+        } catch (gemErr: any) {
+          lastGemErr = gemErr instanceof Error ? gemErr : new Error(String(gemErr));
+          console.warn(`[Evaluate Writing] Gemini attempt (${model}) failed:`, lastGemErr.message);
+        }
+      }
+      throw lastGemErr || new Error("All Gemini models failed to respond.");
+    };
 
     let rawJsonText = "";
 
-    if (isDirectGemini) {
-      // Direct Gemini API endpoint
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
-      const geminiRes = await fetch(geminiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [{ text: `${systemPrompt}\n\n${userMessage}` }],
-            },
-          ],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.2,
-          },
-        }),
-      });
-
-      if (!geminiRes.ok) {
-        throw new Error(`Gemini API error: ${geminiRes.statusText}`);
-      }
-
-      const geminiData = await geminiRes.json();
-      rawJsonText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    if (!hasOpenRouter && hasGemini) {
+      rawJsonText = await callDirectGemini();
     } else {
       // OpenRouter API endpoint with Smart Model Routing and multi-model fallback
       const modelConfig = getModelRoutingConfig("comprehensive");
@@ -946,6 +985,7 @@ Guidelines:
               "HTTP-Referer": "https://linguaprep.ai",
               "X-Title": "LinguaPrep AI Writing Evaluator",
             },
+            signal: AbortSignal.timeout(45000),
             body: JSON.stringify({
               model: currentModel,
               max_tokens: 2500, // Generous token ceiling to prevent mid-JSON cutoffs
@@ -972,6 +1012,7 @@ Guidelines:
                   "HTTP-Referer": "https://linguaprep.ai",
                   "X-Title": "LinguaPrep AI Writing Evaluator",
                 },
+                signal: AbortSignal.timeout(45000),
                 body: JSON.stringify({
                   model: currentModel,
                   max_tokens: 2500,
@@ -1007,6 +1048,11 @@ Guidelines:
         }
       }
 
+      if (!rawJsonText && hasGemini) {
+        console.warn("[Evaluate Writing] OpenRouter failed, falling back to direct Gemini.");
+        rawJsonText = await callDirectGemini();
+      }
+
       if (!rawJsonText) {
         throw (lastError || new Error("Failed to receive valid response from LLM models."));
       }
@@ -1016,9 +1062,19 @@ Guidelines:
     let parsed: any;
     try {
       const cleaned = rawJsonText.trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
-      parsed = JSON.parse(cleaned);
-    } catch {
-      throw new Error("Failed to parse LLM structured output as valid JSON.");
+      try {
+        parsed = JSON.parse(cleaned);
+      } catch {
+        const firstBrace = cleaned.indexOf("{");
+        const lastBrace = cleaned.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          parsed = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        } else {
+          throw new Error("No JSON object found in model output.");
+        }
+      }
+    } catch (parseErr: any) {
+      throw new Error(`Failed to parse LLM structured output as valid JSON (${parseErr?.message || "syntax error"}).`);
     }
 
     // Validate and normalize fields
@@ -1406,6 +1462,7 @@ Guidelines:
         message: isRateLimit
           ? "ظرفیت سرویس ارزیابی هوشمند موقتاً تکمیل شده است. لطفاً چند دقیقه دیگر دوباره تلاش کنید."
           : "ارزیابی هوشمند در حال حاضر با خطا مواجه شد و هیچ نمره‌ای ثبت نشد. لطفاً دوباره تلاش کنید.",
+        detail: errMsg ? errMsg.slice(0, 240) : undefined,
       },
       { status: isRateLimit ? 429 : 503 }
     );

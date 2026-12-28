@@ -54,6 +54,7 @@ function normalizeDialogueNewlines(script: string): string {
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
 const CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, simple everyday cartoon people and objects, clean uncluttered light background:";
+const CELPIP_S5_PHOTO_PREFIX = "Clean realistic daylight product photography, natural lighting, sharp focus, real-world photograph, no text overlays:";
 const BUCKET = "exam-media";
 
 async function requireAdmin(req: NextRequest) {
@@ -209,15 +210,17 @@ export async function POST(req: NextRequest) {
 
     const sys = [
       "You are an official CELPIP & PTE Core exam question studio engine.",
-      "Input may be Persian or English student recall text (1-2 lines OR mentioning MULTIPLE tasks) and/or a screenshot.",
+      "Input may be Persian or English student recall text (1-2 lines OR a list/paste containing MULTIPLE distinct task ideas/prompts) and/or a screenshot.",
       examOverride !== "auto" ? `FORCE exam_type="${examOverride}".` : "Auto-detect exam_type (celpip or pte).",
-      taskOverride ? `FORCE task_code="${taskOverride}".` : "Auto-detect ALL distinct exam tasks mentioned and return ONE draft object per task.",
+      taskOverride
+        ? `FORCE task_code="${taskOverride}" for EVERY draft object. CRITICAL: If the pasted input contains MULTIPLE distinct task ideas, prompts, bullet points, numbered items, or separate scenarios, SPLIT them and return ONE separate JSON draft object in the array for EACH distinct idea (up to 10 items) — NEVER merge multiple ideas into one question and NEVER stop after the first idea.`
+        : "CRITICAL MULTI-TASK SPLITTING: Detect ALL distinct exam task ideas, prompts, bullet points, numbered items, or separate recall entries in the input (whether different task_codes OR multiple ideas for the same task_code) and return ONE separate JSON draft object in the array for EACH distinct idea (up to 10 items). NEVER merge multiple ideas into one question and NEVER drop ideas after the first one.",
       ...(avoidLine ? [avoidLine] : []),
       "STRICT OFFICIAL RULES:",
       "- Ground image_prompt FIRST in every concrete detail the student described; fill gaps only if sparse.",
-      "- ALL CELPIP Speaking images (S3, S4, S5, S8) MUST describe a simple, naive, slightly amateurish hand-drawn 2D colored illustration like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft watercolor/marker washes, simple cartoon people with dot eyes. Describe only the visual elements on paper with zero camera or negative words.",
+      "- CELPIP Speaking S3, S4, and S8 images ONLY (NEVER S5) MUST describe a simple, naive, slightly amateurish hand-drawn 2D colored illustration like an old ESL textbook or children's storybook page, thin slightly uneven black ink outlines, flat soft watercolor/marker washes, simple cartoon people with dot eyes. Describe only the visual elements on paper with zero camera or negative words.",
       "- celpip_s3 or celpip_s4: ALWAYS output BOTH celpip_s3 (Describing a Scene) AND celpip_s4 (Making Predictions) as two items sharing the exact same title stem and identical image_prompt (busy 5-8 person 2D scene with 1-2 mid-action prediction clues).",
-      "- celpip_s5: MUST include content.compare_options (array of 2 objects: { label: 'Option A'|'Option B', title, bullets: string[], price?, image_prompt }) AND content.compare_counter_option ({ label: 'Option C', title, bullets: string[], price?, image_prompt }). Every option MUST have its own clear visual image_prompt!",
+      "- celpip_s5: MUST include content.compare_options (array of 2 objects: { label: 'Option A'|'Option B', title, bullets: string[], price?, image_prompt }) AND content.compare_counter_option ({ label: 'Option C', title, bullets: string[], price?, image_prompt }). Every S5 option's image_prompt MUST describe a clean, realistic product or real-world daylight photograph (NEVER cartoon, hand-drawn, watercolor, or sketch illustration).",
       "- celpip_s8: image_prompt MUST be unmistakably bizarre/unusual/quirky in simple 2D CELPIP cartoon style drawn as a simple naive hand-drawn 2D ink-and-watercolor sketch on a plain uncluttered white background.",
       "- celpip_r2: image_prompt MUST specify a clean flat brochure/schedule diagram WITH readable English headings/labels. MUST ALSO include content.inline_cloze_text (an email with headers Subject:/To:/From: and EXACTLY 5 inline blanks written as [[BLANK:1]], [[BLANK:2]], [[BLANK:3]], [[BLANK:4]], [[BLANK:5]]) AND content.mcq_items (array of EXACTLY 8 objects with id 'r2-q1'..'r2-q8', options: 4 distinct strings, correct_answer: '1'|'2'|'3'|'4' (1-based), prompt: 'Blank #1'..'Blank #5' for Q1-Q5 and full comprehension question stems for Q6-Q8, plus explanation_fa).",
       "- ALL CELPIP Listening tasks (celpip_l1..celpip_l6): MUST include content.speaker_profiles as an array of { label: 'Speaker A'|'Speaker B'|'Speaker C', name: string, role: string, gender: 'male'|'female' }, introduce names/roles naturally in the dialogue, and NEVER write literal 'Speaker A', 'Speaker B', or 'Speaker C' inside mcq_items prompts or options (always refer to speakers naturally by gender, role, or name such as 'the man', 'the woman', 'Mark', or 'the clerk').",
@@ -232,19 +235,19 @@ export async function POST(req: NextRequest) {
     const parts: Array<Record<string, unknown>> = [{ text: `${sys}\n\nUSER INPUT:\n${text || "(see attached screenshot)"}` }];
     if (imageBase64) parts.push({ inline_data: { mime_type: imageMime, data: imageBase64.replace(/^data:[^;]+;base64,/, "") } });
 
-    const gRes = await fetchGeminiWithFallback(encodeURIComponent(apiKey), { contents: [{ role: "user", parts }], generationConfig: { temperature: 0.4, responseMimeType: "application/json" } });
+    const gRes = await fetchGeminiWithFallback(encodeURIComponent(apiKey), { contents: [{ role: "user", parts }], generationConfig: { temperature: 0.4, responseMimeType: "application/json", maxOutputTokens: 8192 } });
     if (!gRes.ok) throw new Error(`Gemini error ${gRes.status}`);
     const gJson = await gRes.json();
     const rawStr = String(gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "[]").replace(/^```json\s*/i, "").replace(/\s*```$/, "").trim();
-    const drafts = JSON.parse(rawStr);
-    if (!Array.isArray(drafts) || !drafts.length) return NextResponse.json({ success: true, rows: [], warnings: ["No exam task detected."] });
+    const parsedDrafts = JSON.parse(rawStr);
+    const drafts = Array.isArray(parsedDrafts) ? parsedDrafts : parsedDrafts && typeof parsedDrafts === "object" ? [parsedDrafts] : [];
+    if (!drafts.length) return NextResponse.json({ success: true, rows: [], warnings: ["No exam task detected."] });
 
     const warnings: string[] = [];
     const hasCf = !!(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
     if (!hasCf) warnings.push("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN روی Vercel/سرور تنظیم نشده؛ فقط پرامپت عکس ذخیره شد.");
 
-    let sharedPairId: string | null = null;
-    let sharedImageUrl: string | null = null;
+    const pairByStem = new Map<string, { pairId: string; imageUrl?: string }>();
     const rows = [];
 
     for (const d of drafts) {
@@ -304,14 +307,30 @@ export async function POST(req: NextRequest) {
       c.difficulty_tier = difficultyTier;
       c.topic_category = topicCategory;
       const isPair = task_code === "celpip_s3" || task_code === "celpip_s4";
-      if (isPair && !sharedPairId) sharedPairId = makeId("pair", title).slice(5);
-      if (isPair) c.shared_pair_id = sharedPairId;
+      const pairStemKey = isPair
+        ? title.toLowerCase().replace(/\b(describing a scene|making predictions|speaking task [34]|s[34])\b/gi, "").replace(/[^a-z0-9]+/g, " ").trim() || "default"
+        : "";
+      let pairEntry = isPair ? pairByStem.get(pairStemKey) : undefined;
+      if (isPair && !pairEntry) {
+        pairEntry = { pairId: makeId("pair", `${pairStemKey}|${title}`).slice(5) };
+        pairByStem.set(pairStemKey, pairEntry);
+      }
+      const sharedPairId = pairEntry?.pairId ?? null;
+      if (isPair && sharedPairId) c.shared_pair_id = sharedPairId;
 
       const id = isPair ? `${task_code === "celpip_s3" ? "pair_s3" : "pair_s4"}_${sharedPairId}` : makeId("studio", `${exam_type}|${task_code}|${title}|${String(c.prompt_text || "").slice(0, 120)}`);
       const applyStyle = (p: string) => {
+        if (task_code === "celpip_s5") {
+          const cleanPhoto = p
+            .replace(/\b(simple|naive|amateurish|hand-drawn|2d|colored|cartoon|illustration|watercolor|marker|sketch|ink\s+outlines?|storybook|esl\s+textbook|dot\s+eyes)\b[^,.;]*/gi, "")
+            .replace(/\s{2,}/g, " ")
+            .replace(/^[,.;:\-\s]+/, "")
+            .trim();
+          return `${CELPIP_S5_PHOTO_PREFIX} ${cleanPhoto || title}`;
+        }
         const clean = p
           .replace(/\b(no|never)\s+(3d|pixar|cgi|anime|photorealism|photorealistic|photo|digital airbrush|glossy|cinematic)[^,.;]*/gi, "")
-          .replace(/,?s*(shot in|shallow depth of field|depth of field|dslr|bokeh|photorealistic|photo-realistic|3d render|pixar|cgi|cinematic lighting)[^,.;]*/gi, "")
+          .replace(/,?\s*(shot in|shallow depth of field|depth of field|dslr|bokeh|photorealistic|photo-realistic|3d render|pixar|cgi|cinematic lighting)[^,.;]*/gi, "")
           .replace(/\s{2,}/g, " ")
           .trim();
         return CELPIP_2D_TASKS.has(task_code) ? `${CELPIP_2D_SUFFIX} ${clean}` : clean;
@@ -350,8 +369,8 @@ export async function POST(req: NextRequest) {
           }
         }
       } else if (IMAGE_TASKS.has(task_code) && c.image_prompt && hasCf) {
-        if (isPair && sharedImageUrl) {
-          c.image_url = sharedImageUrl;
+        if (isPair && pairEntry?.imageUrl) {
+          c.image_url = pairEntry.imageUrl;
         } else {
           const gen = await generateCloudflareImage(applyStyle(String(c.image_prompt)));
           if (!gen.buf) warnings.push(`${task_code}: ${gen.error}`);
@@ -360,7 +379,7 @@ export async function POST(req: NextRequest) {
             if (!up.url) warnings.push(`${task_code}: ${up.error}`);
             else {
               c.image_url = up.url;
-              if (isPair) sharedImageUrl = up.url;
+              if (isPair && pairEntry) pairEntry.imageUrl = up.url;
             }
           }
         }
