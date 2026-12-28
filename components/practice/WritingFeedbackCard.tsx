@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import type { WritingEvaluationResponse, InLineCorrection } from "@/app/api/ai/evaluate-writing/route";
 import { recordGuestSubmission } from "@/lib/guestStore";
+import { getSupabaseClient } from "@/lib/supabase";
 import { usePlatform } from "@/components/PlatformContext";
 
 interface WritingFeedbackCardProps {
@@ -31,6 +32,9 @@ interface WritingFeedbackCardProps {
   className?: string;
   taskId?: string;
   promptText?: string;
+  /** Optional explicit auth/persistence overrides from parent */
+  isAuthenticated?: boolean;
+  savedToHistory?: boolean;
   /** Footer actions: clear/redo the current question and jump to the next one */
   onRedo?: () => void;
   onNext?: () => void;
@@ -44,6 +48,8 @@ export default function WritingFeedbackCard({
   className = "",
   taskId,
   promptText,
+  isAuthenticated: isAuthenticatedProp,
+  savedToHistory = false,
   onRedo,
   onNext,
 }: WritingFeedbackCardProps) {
@@ -52,13 +58,54 @@ export default function WritingFeedbackCard({
   const [copied, setCopied] = useState(false);
   const { openAuthModal, activeExam } = usePlatform();
   const isCleanBenchmarkExam = /pte|celpip/i.test(String(activeExam || ""));
-  const [isPersistedToCloud, setIsPersistedToCloud] = useState(Boolean(evaluation?.submission_id));
+  const [isPersistedToCloud, setIsPersistedToCloud] = useState(
+    Boolean(evaluation?.submission_id) || savedToHistory
+  );
+  const [authChecked, setAuthChecked] = useState(Boolean(isAuthenticatedProp));
+  const [hasAuthSession, setHasAuthSession] = useState(Boolean(isAuthenticatedProp));
 
   useEffect(() => {
-    if (evaluation?.submission_id) {
+    if (isAuthenticatedProp) {
+      setHasAuthSession(true);
+      setAuthChecked(true);
+      return;
+    }
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setAuthChecked(true);
+      return;
+    }
+    let alive = true;
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!alive) return;
+        setHasAuthSession(Boolean(data.session?.user));
+        setAuthChecked(true);
+      })
+      .catch(() => {
+        if (alive) setAuthChecked(true);
+      });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!alive) return;
+      setHasAuthSession(Boolean(session?.user));
+      setAuthChecked(true);
+    });
+
+    return () => {
+      alive = false;
+      listener?.subscription?.unsubscribe();
+    };
+  }, [isAuthenticatedProp]);
+
+  const isAuthenticated = Boolean(isAuthenticatedProp) || hasAuthSession;
+
+  useEffect(() => {
+    if (evaluation?.submission_id || savedToHistory) {
       setIsPersistedToCloud(true);
     }
-  }, [evaluation?.submission_id]);
+  }, [evaluation?.submission_id, savedToHistory]);
 
   useEffect(() => {
     const handleSynced = () => {
@@ -70,9 +117,9 @@ export default function WritingFeedbackCard({
     }
   }, []);
 
-  // Save guest submission locally if not already stored on the server
+  // Save guest submission locally only for confirmed unauthenticated guests
   useEffect(() => {
-    if (evaluation && !evaluation.submission_id) {
+    if (authChecked && !isAuthenticated && evaluation && !evaluation.submission_id && !savedToHistory) {
       recordGuestSubmission({
         exam: activeExam,
         skill: "writing",
@@ -93,7 +140,7 @@ export default function WritingFeedbackCard({
         },
       });
     }
-  }, [evaluation, activeExam, userText, taskId, promptText]);
+  }, [authChecked, isAuthenticated, evaluation, savedToHistory, activeExam, userText, taskId, promptText]);
 
   const handleCopyModel = () => {
     if (!evaluation?.model_rewrite_clb9) return;
@@ -504,23 +551,23 @@ export default function WritingFeedbackCard({
         </div>
       )}
 
-      {/* Lazy Registration & Cloud Sync Banner */}
-      {!isPersistedToCloud && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-sky-950/30 to-indigo-950/40 border border-indigo-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-right">
+      {/* Lazy Registration & Cloud Sync Banner (confirmed guests only) */}
+      {authChecked && !isAuthenticated && !isPersistedToCloud && !savedToHistory && (
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/40 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-right">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
-              <Cloud className="w-5 h-5 text-indigo-400" />
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/25 border border-indigo-400/40 flex items-center justify-center shrink-0">
+              <Cloud className="w-5 h-5 text-indigo-300" />
             </div>
             <div className="space-y-0.5">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <p className="text-xs font-bold text-white">
                   این کارنامه در حافظه موقت مرورگر نگهداری می‌شود
                 </p>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 font-semibold">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 font-semibold">
                   موقت (مهمان)
                 </span>
               </div>
-              <p className="text-[11px] text-indigo-200/80 leading-relaxed">
+              <p className="text-[11px] text-slate-200 leading-relaxed">
                 برای ثبت دائمی در پرونده تحلیلی، حفظ بازنویسی طلایی و دسترسی در تمام دستگاه‌ها، با ۱ کلیک وارد شوید.
               </p>
             </div>
@@ -529,7 +576,7 @@ export default function WritingFeedbackCard({
           <button
             type="button"
             onClick={() => openAuthModal("save_report")}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-600/30 flex items-center justify-center gap-1.5 shrink-0 transition cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white text-xs font-bold shadow-md shadow-indigo-950/40 flex items-center justify-center gap-1.5 shrink-0 transition cursor-pointer"
           >
             <span>ذخیره دائمی در کارنامه ابری</span>
             <ArrowRight className="w-3.5 h-3.5" />

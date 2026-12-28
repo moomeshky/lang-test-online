@@ -336,13 +336,14 @@ export default function WritingEngine({
               taskTitle={q.title || `${EXAM_LABEL[q.exam_type]} Writing`}
               question={q}
               sampleAnswer={c.sample_answer}
+              goldenRewrite={evaluation?.model_rewrite_clb9}
               minWords={min ?? 150}
               maxWords={max ?? 250}
               isSimulation={isSimulator}
               placeholder={
                 isSimulator
                   ? "Type your response here..."
-                  : "پاسخ خود را در این بخش تایپ نمایید یا با فعال‌سازی شادوینگ، ساختار استاندارد را تمرین کنید..."
+                  : "پاسخ خود را در این بخش تایپ نمایید یا با فعال‌سازی سایه‌نویسی، ساختار استاندارد را تمرین کنید..."
               }
             />
 

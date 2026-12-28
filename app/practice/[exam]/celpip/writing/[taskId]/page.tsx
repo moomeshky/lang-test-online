@@ -610,6 +610,7 @@ function CelpipWritingContent() {
                                 taskTitle={currentQ?.task_title || taskMeta.title}
                                 question={currentQ}
                                 sampleAnswer={currentQ?.content?.sample_answer}
+                                goldenRewrite={evaluationResult?.model_rewrite_clb9}
                                 minWords={minWords}
                                 maxWords={maxWords}
                                 isSimulation={isSimulation}

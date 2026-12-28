@@ -2,6 +2,33 @@ import { getSupabaseClient } from "@/lib/supabase";
 
 export type GhostLevel = "standard" | "advanced" | "custom";
 
+export interface WritingHistoryEntry {
+  id: string;
+  text: string;
+  createdAt: string;
+  source: "cloud" | "local";
+  scoreLabel?: string;
+  goldenRewrite?: string;
+}
+
+/**
+ * Shared newline-preserving normalization pipeline used by ALL سایه‌نویسی sources
+ * (built-in suggested templates, question sample answers, golden rewrites, previous drafts,
+ * and custom templates). Preserves `\n` and `\n\n` paragraph breaks cleanly.
+ */
+export function normalizeTemplateFormatting(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  return raw
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/\\n/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+$/g, ""))
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 export interface GhostBlueprint {
   id: string;
   exam: string;
@@ -612,7 +639,7 @@ export function getAvailableBlueprints(
   sampleAnswerFallback?: string,
   passageFallback?: string
 ): GhostBlueprint[] {
-  const cleanSample = (sampleAnswerFallback || "").trim();
+  const cleanSample = normalizeTemplateFormatting(sampleAnswerFallback || "");
 
   // Summarize Written Text: always question-specific variations (never built-in other-topic text)
   const lowerTaskId = (taskId || "").toLowerCase();
@@ -681,7 +708,10 @@ export function getAvailableBlueprints(
   const found = hasQuestionContext ? [] : BUILTIN_GHOST_TEMPLATES[key]?.[level] || [];
 
   if (found.length > 0) {
-    return found;
+    return found.map((bp) => ({
+      ...bp,
+      templateText: normalizeTemplateFormatting(bp.templateText),
+    }));
   }
 
   const isFrenchExam = /tcf|tef/i.test(exam);
@@ -955,5 +985,85 @@ export async function removeCustomTemplate(id: string): Promise<void> {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
   } catch {}
+}
+
+/* ============================================================================
+   Per-Question Local Writing Draft History (Fallback for Guests / Drafts)
+   ============================================================================ */
+
+const WRITING_HISTORY_STORAGE_KEY = "lang_writing_draft_history_v1";
+const MAX_LOCAL_HISTORY_PER_QUESTION = 8;
+
+function buildWritingHistoryKey(exam: string, taskId: string, questionId?: string | null): string {
+  const e = String(exam || "celpip").toLowerCase().trim();
+  const t = String(taskId || "default").toLowerCase().trim();
+  const q = String(questionId || "default").trim();
+  return `${e}::${t}::${q}`;
+}
+
+export function getLocalWritingHistory(
+  exam: string,
+  taskId: string,
+  questionId?: string | null
+): WritingHistoryEntry[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = localStorage.getItem(WRITING_HISTORY_STORAGE_KEY);
+    if (!raw) return [];
+    const map = JSON.parse(raw) as Record<string, WritingHistoryEntry[]>;
+    const key = buildWritingHistoryKey(exam, taskId, questionId);
+    const list = Array.isArray(map?.[key]) ? map[key] : [];
+    return list
+      .filter((item) => item && typeof item.text === "string" && item.text.trim().length > 0)
+      .map((item) => ({
+        ...item,
+        text: normalizeTemplateFormatting(item.text),
+      }));
+  } catch {
+    return [];
+  }
+}
+
+export function saveLocalWritingDraftHistory(
+  exam: string,
+  taskId: string,
+  questionId: string | null | undefined,
+  text: string,
+  options?: { scoreLabel?: string; goldenRewrite?: string }
+): WritingHistoryEntry[] {
+  const normalized = normalizeTemplateFormatting(text);
+  const wordCount = normalized ? normalized.split(/\s+/).filter(Boolean).length : 0;
+  if (typeof window === "undefined" || wordCount < 10) {
+    return getLocalWritingHistory(exam, taskId, questionId);
+  }
+  try {
+    const raw = localStorage.getItem(WRITING_HISTORY_STORAGE_KEY);
+    const map: Record<string, WritingHistoryEntry[]> = raw ? JSON.parse(raw) : {};
+    const key = buildWritingHistoryKey(exam, taskId, questionId);
+    const existing = Array.isArray(map[key]) ? map[key] : [];
+
+    // Deduplicate exact normalized text
+    const filtered = existing.filter(
+      (item) => normalizeTemplateFormatting(item.text) !== normalized
+    );
+
+    const nextEntry: WritingHistoryEntry = {
+      id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      text: normalized,
+      createdAt: new Date().toISOString(),
+      source: "local",
+      scoreLabel: options?.scoreLabel,
+      goldenRewrite: options?.goldenRewrite
+        ? normalizeTemplateFormatting(options.goldenRewrite)
+        : undefined,
+    };
+
+    const updated = [nextEntry, ...filtered].slice(0, MAX_LOCAL_HISTORY_PER_QUESTION);
+    map[key] = updated;
+    localStorage.setItem(WRITING_HISTORY_STORAGE_KEY, JSON.stringify(map));
+    return updated;
+  } catch {
+    return getLocalWritingHistory(exam, taskId, questionId);
+  }
 }
 
