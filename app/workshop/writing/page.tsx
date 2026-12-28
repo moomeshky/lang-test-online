@@ -37,7 +37,7 @@ interface DictationTopic {
   title: string;
   faSubtitle: string;
   focusNote: string;
-  levelTag: "CLB 5-6 / A2" | "CLB 7 / B1" | "CLB 8 / B2" | "CLB 9+ / C1";
+  levelTag: "CLB 5–6 / B1" | "CLB 7 / B2" | "CLB 8–9 / B2" | "CLB 10+ / C1";
   lang: "EN" | "FR";
   text: string;
 }
@@ -146,7 +146,7 @@ const DICTATION_TOPICS: DictationTopic[] = [
     title: "Formal Complaint to Property Manager",
     faSubtitle: "شکایت رسمی به مدیر ساختمان (تسک ۱ سلپیپ)",
     focusNote: "تمرکز: حروف اضافه رسمی، ساختار Despite + Gerund و واژگان تعمیرات",
-    levelTag: "CLB 9+ / C1",
+    levelTag: "CLB 10+ / C1",
     lang: "EN",
     text: "I am writing to formally bring to your urgent attention an ongoing issue with the heating system in my apartment. Despite having contacted the front desk three times last week, no technician has visited my unit yet. I kindly request that you resolve this matter by Friday.",
   },
@@ -155,7 +155,7 @@ const DICTATION_TOPICS: DictationTopic[] = [
     title: "Community Park Renovation Survey",
     faSubtitle: "نظرسنجی بازسازی پارک محله (تسک ۲ سلپیپ)",
     focusNote: "تمرکز: جملات شرطی، First and foremost و واژگان شهری",
-    levelTag: "CLB 8 / B2",
+    levelTag: "CLB 8–9 / B2",
     lang: "EN",
     text: "In my opinion, expanding the green space in our neighborhood park will benefit residents far more than building a new parking lot. Not only does a park encourage physical activity, but it also provides a safe environment for children and seniors.",
   },
@@ -164,7 +164,7 @@ const DICTATION_TOPICS: DictationTopic[] = [
     title: "Requesting Leave from Supervisor",
     faSubtitle: "درخواست مرخصی از مدیر مستقیم",
     focusNote: "تمرکز: افعال وجهی مودبانه (Would appreciate, Could you)",
-    levelTag: "CLB 7 / B1",
+    levelTag: "CLB 7 / B2",
     lang: "EN",
     text: "Dear Mr. Anderson, I am writing to request three days of personal leave next month to attend my sister's wedding in Vancouver. I have already asked Sarah to cover my urgent client meetings during my absence.",
   },
@@ -173,7 +173,7 @@ const DICTATION_TOPICS: DictationTopic[] = [
     title: "TCF Tâche 1: Message à un ami",
     faSubtitle: "دعوت از دوست برای سفر آخر هفته (فرانسوی)",
     focusNote: "تمرکز: زمان آینده نزدیک و ساده، حروف صدادار فرانسوی (é, è, ê)",
-    levelTag: "CLB 7 / B1",
+    levelTag: "CLB 7 / B2",
     lang: "FR",
     text: "Bonjour Julie, je t'écris pour te proposer une excursion à la montagne ce week-end avec quelques collègues. Nous partirons samedi matin en train et nous logerons dans un petit chalet chaleureux.",
   },
@@ -182,7 +182,7 @@ const DICTATION_TOPICS: DictationTopic[] = [
     title: "TEF Section B: Télétravail et Productivité",
     faSubtitle: "استدلال درباره دورکاری و بهره‌وری (فرانسوی پیشرفته)",
     focusNote: "تمرکز: حروف ربط استدلالی (Certes, Néanmoins, En outre)",
-    levelTag: "CLB 9+ / C1",
+    levelTag: "CLB 10+ / C1",
     lang: "FR",
     text: "Certes, le télétravail permet de réduire considérablement le stress lié aux transports quotidiens. Néanmoins, il est indispensable de préserver des rencontres régulières au bureau afin de renforcer la cohésion d'équipe.",
   },
@@ -191,7 +191,7 @@ const DICTATION_TOPICS: DictationTopic[] = [
     title: "Informal Invitation to Neighbor",
     faSubtitle: "دعوت صمیمانه از همسایه جدید",
     focusNote: "تمرکز: لحن غیررسمی، املای لغات روزمره",
-    levelTag: "CLB 5-6 / A2",
+    levelTag: "CLB 5–6 / B1",
     lang: "EN",
     text: "Hi Mark, welcome to our apartment building! My wife and I are hosting a small barbecue in the backyard this Sunday afternoon, and we would love for you to join us.",
   },
@@ -581,7 +581,7 @@ export default function WritingWorkshopPage() {
         correct: "Nevertheless, / Consequently,",
         category: "Vocabulary",
         explanation_fa:
-          "برای دریافت نمره CLB 9+ / C1 از حروف ربط پیشرفته در ابتدای جملات استفاده کنید.",
+          "برای دریافت نمره CLB 10+ / C1 از حروف ربط پیشرفته در ابتدای جملات استفاده کنید.",
       });
     }
 
@@ -2047,10 +2047,10 @@ export default function WritingWorkshopPage() {
               {(
                 [
                   "All",
-                  "CLB 5-6 / A2",
-                  "CLB 7 / B1",
-                  "CLB 8 / B2",
-                  "CLB 9+ / C1",
+                  "CLB 5–6 / B1",
+                  "CLB 7 / B2",
+                  "CLB 8–9 / B2",
+                  "CLB 10+ / C1",
                 ] as const
               ).map((lvl) => (
                 <button

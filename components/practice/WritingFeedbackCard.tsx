@@ -455,7 +455,7 @@ export default function WritingFeedbackCard({
               <span className="text-xs font-bold text-slate-900 dark:text-white">
                 {isCleanBenchmarkExam
                   ? "پاسخ نمونه طلایی سطح CLB 9–10 (PTE 84+)"
-                  : "پاسخ نمونه طلایی سطح ۹ (AI Model Rewrite - CLB 9+ / C1)"}
+                  : "پاسخ نمونه طلایی سطح ۹+ (AI Model Rewrite - CLB 9–10 / B2–C1)"}
               </span>
               {isCleanBenchmarkExam && (
                 <span className="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-black" dir="ltr">

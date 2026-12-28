@@ -20,8 +20,8 @@ export const CELPIP_OFFICIAL_SKILL_INSTRUCTIONS: Record<
     skill: "listening",
     titleEn: "Listening Test Instructions",
     titleFa: "دستورالعمل رسمی بخش شنیداری (Listening)",
-    approxTimeEn: "47–55 minutes • 6 Parts + 1 Practice Task",
-    approxTimeFa: "حدود ۴۷ تا ۵۵ دقیقه • ۶ بخش رسمی + ۱ سوال دستگرمی",
+    approxTimeEn: "46–55 min • 6 Parts + 1 Practice Task",
+    approxTimeFa: "۴۶–۵۵ دقیقه • ۶ بخش رسمی + ۱ سوال دستگرمی",
     partsSummaryEn:
       "You will hear each recording ONLY ONCE. After each passage, answer the questions before time runs out.",
     bulletsEn: [
@@ -43,8 +43,8 @@ export const CELPIP_OFFICIAL_SKILL_INSTRUCTIONS: Record<
     skill: "reading",
     titleEn: "Reading Test Instructions",
     titleFa: "دستورالعمل رسمی بخش درک مطلب (Reading)",
-    approxTimeEn: "55 minutes • 4 Parts + 1 Practice Task",
-    approxTimeFa: "حدود ۵۵ دقیقه • ۴ بخش رسمی + ۱ سوال دستگرمی",
+    approxTimeEn: "43–56 min • 4 Parts + 1 Practice Task",
+    approxTimeFa: "۴۳–۵۶ دقیقه • ۴ بخش رسمی + ۱ سوال دستگرمی",
     partsSummaryEn:
       "Read the passage or diagram on the LEFT and select the best answer from the drop-down menus on the RIGHT.",
     bulletsEn: [
@@ -66,7 +66,7 @@ export const CELPIP_OFFICIAL_SKILL_INSTRUCTIONS: Record<
     skill: "writing",
     titleEn: "Writing Test Instructions",
     titleFa: "دستورالعمل رسمی بخش نگارش (Writing)",
-    approxTimeEn: "53 minutes • 2 Tasks",
+    approxTimeEn: "53 min • 2 Tasks",
     approxTimeFa: "۵۳ دقیقه • ۲ تسک رسمی",
     partsSummaryEn:
       "Complete Task 1 (Writing an Email — 27 minutes) and Task 2 (Responding to Survey Questions — 26 minutes).",
@@ -87,8 +87,8 @@ export const CELPIP_OFFICIAL_SKILL_INSTRUCTIONS: Record<
     skill: "speaking",
     titleEn: "Speaking Test Instructions",
     titleFa: "دستورالعمل رسمی بخش مکالمه (Speaking)",
-    approxTimeEn: "15–20 minutes • Mic Check + 1 Practice Task + 8 Scored Tasks",
-    approxTimeFa: "۱۵ تا ۲۰ دقیقه • تست میکروفون + ۱ سوال دستگرمی + ۸ تسک رسمی",
+    approxTimeEn: "15 min • Mic Check + 1 Practice Task + 8 Scored Tasks",
+    approxTimeFa: "۱۵ دقیقه • تست میکروفون + ۱ سوال دستگرمی + ۸ تسک رسمی",
     partsSummaryEn:
       "First test your microphone, complete 1 unscored Practice Task, and then respond to Tasks 1 through 8.",
     bulletsEn: [

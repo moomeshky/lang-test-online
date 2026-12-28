@@ -97,7 +97,7 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
             {
                 name: "Listening",
                 taskCount: "6 Parts (38 Questions)",
-                duration: "47 – 55 minutes",
+                duration: "46–55 min",
                 description: "Authentic Canadian audio conversations, problem-solving, news items, and a video-based discussion scenario.",
                 questionTypes: [
                     "Part 1: Listening to Problem Solving (8 questions)",
@@ -115,7 +115,7 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
             {
                 name: "Reading",
                 taskCount: "4 Parts (38 Questions)",
-                duration: "55 – 60 minutes",
+                duration: "43–56 min",
                 description: "Reading correspondence, diagrams, informative texts, and competing viewpoints with multiple choice and dropdown menus.",
                 questionTypes: [
                     "Part 1: Reading Correspondence (11 questions)",
@@ -131,7 +131,7 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
             {
                 name: "Writing",
                 taskCount: "2 Tasks",
-                duration: "53 minutes",
+                duration: "53 min",
                 description: "Task 1 (Email: 27 min) and Task 2 (Survey Response: 26 min) with target word counts of 150–200 words each.",
                 questionTypes: [
                     "Task 1: Writing an Email (27 min, 150–200 words)",
@@ -145,7 +145,7 @@ export const EXAM_SPECS: Record<ExamKey, ExamSpec> = {
             {
                 name: "Speaking",
                 taskCount: "8 Tasks",
-                duration: "15 – 20 minutes",
+                duration: "15 min",
                 description: "Computer-recorded responses covering advice, storytelling, scene descriptions, opinions, and visual comparisons.",
                 questionTypes: [
                     "Task 1: Giving Advice (30s prep / 90s rec)",
@@ -666,10 +666,10 @@ const EXAM_SUMMARIES: Record<ExamKey, ExamSummary> = {
         rolloverRule: "خیر؛ زمان ذخیره نمی‌شود. با زدن دکمه مرحله بعد (Next)، زمان باقی‌مانده می‌سوزد.",
         scoring: "معیار CLB از سطح ۴ تا ۱۲ (معیار رسمی اقامت دائم کانادا)",
         sections: [
-            { name: "شنیداری (Listening)", duration: "۴۷ دقیقه", tasks: "۶ بخش", desc: "مکالمات روزمره کانادایی؛ بخش ۵ شامل ویدیو است." },
-            { name: "درک مطلب (Reading)", duration: "۵۵ دقیقه", tasks: "۴ بخش", desc: "متون اداری و جامعه؛ بخش ۳ دارای گزینه Not Given است." },
+            { name: "شنیداری (Listening)", duration: "۴۶–۵۵ دقیقه", tasks: "۶ بخش", desc: "مکالمات روزمره کانادایی؛ بخش ۵ شامل ویدیو است." },
+            { name: "درک مطلب (Reading)", duration: "۴۳–۵۶ دقیقه", tasks: "۴ بخش", desc: "متون اداری و جامعه؛ بخش ۳ دارای گزینه Not Given است." },
             { name: "نگارش (Writing)", duration: "۵۳ دقیقه", tasks: "۲ تسک", desc: "تسک ۱: ایمیل (۲۷ دقیقه)؛ تسک ۲: پاسخ به نظرسنجی (۲۶ دقیقه)." },
-            { name: "گفتاری (Speaking)", duration: "۲۰ دقیقه", tasks: "۸ تسک", desc: "تایمر دومرحله‌ای: زمان آمادگی و سپس ضبط پاسخ." },
+            { name: "گفتاری (Speaking)", duration: "۱۵ دقیقه", tasks: "۸ تسک", desc: "تایمر دومرحله‌ای: زمان آمادگی و سپس ضبط پاسخ." },
         ],
         keyRules: [
             "هر دو املای بریتانیایی/کانادایی و آمریکایی پذیرفته می‌شود.",
