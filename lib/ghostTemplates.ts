@@ -44,10 +44,23 @@ export interface CustomTemplate {
   id: string;
   exam: string;
   taskId: string;
+  questionId?: string | null;
   title: string;
   template_text: string;
   level?: string;
   created_at?: string;
+}
+
+/**
+ * Scopes custom templates to a specific exercise (`questionId`) when present,
+ * falling back to `taskId` only when `questionId` is empty/undefined.
+ * Encoded cleanly inside `task_id` so Supabase `user_custom_templates` (which has no
+ * `question_id` column) filters strictly per exercise without requiring a DB migration.
+ */
+export function buildTemplateScopeKey(taskId: string, questionId?: string | null): string {
+  const cleanTask = String(taskId || "").trim();
+  const cleanQ = String(questionId || "").trim();
+  return cleanQ ? `${cleanTask}::q::${cleanQ}` : cleanTask;
 }
 
 /**
@@ -757,17 +770,26 @@ In conclusion, adopting a measured and proactive approach produces the most bene
 
 const LOCAL_STORAGE_KEY = "lang_user_custom_templates";
 
-export function getLocalTemplates(exam: string, taskId: string): CustomTemplate[] {
+export function getLocalTemplates(
+  exam: string,
+  taskId: string,
+  questionId?: string | null
+): CustomTemplate[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (!raw) return [];
     const parsed: CustomTemplate[] = JSON.parse(raw);
     const cleanExam = exam.toLowerCase();
-    const cleanTask = String(taskId);
-    return parsed.filter(
-      (t) => t.exam.toLowerCase() === cleanExam && String(t.taskId) === cleanTask
-    );
+    const scopeKey = buildTemplateScopeKey(taskId, questionId);
+    const cleanQ = String(questionId || "").trim();
+    return parsed.filter((t) => {
+      if (t.exam.toLowerCase() !== cleanExam) return false;
+      if (cleanQ) {
+        return String(t.taskId) === scopeKey || String(t.questionId || "").trim() === cleanQ;
+      }
+      return String(t.taskId) === scopeKey && !t.questionId;
+    });
   } catch {
     return [];
   }
@@ -815,9 +837,14 @@ export function deleteLocalTemplate(id: string): void {
 const userTemplatesCache = new Map<string, { data: CustomTemplate[]; timestamp: number }>();
 export const USER_TEMPLATES_STALE_TIME = 1000 * 60 * 15; // 15 minutes
 
-export function invalidateUserTemplatesCache(exam?: string, taskId?: string) {
+export function invalidateUserTemplatesCache(
+  exam?: string,
+  taskId?: string,
+  questionId?: string | null
+) {
   if (exam && taskId) {
-    const key = `${(exam || "").toLowerCase()}:${(taskId || "").toLowerCase()}`;
+    const scopeKey = buildTemplateScopeKey(taskId, questionId);
+    const key = `${(exam || "").toLowerCase()}:${scopeKey.toLowerCase()}`;
     userTemplatesCache.delete(key);
   } else {
     userTemplatesCache.clear();
@@ -825,16 +852,18 @@ export function invalidateUserTemplatesCache(exam?: string, taskId?: string) {
 }
 
 /**
- * Fetches user custom templates with in-memory caching and fallback to localStorage.
- * Switching ghost blueprints in local state avoids hitting the database repeatedly.
+ * Fetches user custom templates scoped strictly to `questionId` (falling back to `taskId`
+ * when `questionId` is absent), with in-memory caching and fallback to localStorage.
  */
 export async function fetchUserTemplates(
   exam: string,
   taskId: string,
-  options?: { force?: boolean }
+  options?: { force?: boolean; questionId?: string | null }
 ): Promise<CustomTemplate[]> {
-  const localList = getLocalTemplates(exam, taskId);
-  const cacheKey = `${(exam || "").toLowerCase()}:${(taskId || "").toLowerCase()}`;
+  const questionId = options?.questionId ?? null;
+  const scopeKey = buildTemplateScopeKey(taskId, questionId);
+  const localList = getLocalTemplates(exam, taskId, questionId);
+  const cacheKey = `${(exam || "").toLowerCase()}:${scopeKey.toLowerCase()}`;
 
   // Return fresh in-memory cached templates if available
   if (!options?.force) {
@@ -856,10 +885,13 @@ export async function fetchUserTemplates(
       } catch {}
     }
 
-    const res = await fetch(`/api/user/templates?exam=${encodeURIComponent(exam)}&taskId=${encodeURIComponent(taskId)}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-      cache: "no-store",
-    });
+    const res = await fetch(
+      `/api/user/templates?exam=${encodeURIComponent(exam)}&taskId=${encodeURIComponent(scopeKey)}`,
+      {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        cache: "no-store",
+      }
+    );
 
     if (res.ok) {
       const data = await res.json();
@@ -871,6 +903,7 @@ export async function fetchUserTemplates(
             id: t.id,
             exam: t.exam,
             taskId: t.task_id,
+            questionId: questionId || undefined,
             title: t.title,
             template_text: t.template_text,
             level: t.level,
@@ -894,17 +927,21 @@ export async function fetchUserTemplates(
 }
 
 /**
- * Persists a user custom template to Supabase and saves local mirror.
+ * Persists a user custom template scoped to `questionId` (or `taskId` if omitted)
+ * to Supabase `user_custom_templates` and saves local mirror.
  */
 export async function persistCustomTemplate(
   exam: string,
   taskId: string,
   title: string,
-  templateText: string
+  templateText: string,
+  questionId?: string | null
 ): Promise<CustomTemplate> {
+  const scopeKey = buildTemplateScopeKey(taskId, questionId);
   const savedLocal = saveLocalTemplate({
     exam,
-    taskId,
+    taskId: scopeKey,
+    questionId: questionId || undefined,
     title,
     template_text: templateText,
   });
@@ -932,7 +969,7 @@ export async function persistCustomTemplate(
         user_id: userId,
         exam,
         skill: "writing",
-        task_id: taskId,
+        task_id: scopeKey,
         title,
         template_text: templateText,
         level: "custom",
@@ -946,12 +983,13 @@ export async function persistCustomTemplate(
           id: json.template.id,
           exam: json.template.exam,
           taskId: json.template.task_id,
+          questionId: questionId || undefined,
           title: json.template.title,
           template_text: json.template.template_text,
           created_at: json.template.created_at,
         };
         saveLocalTemplate(remoteTemplate);
-        invalidateUserTemplatesCache(exam, taskId);
+        invalidateUserTemplatesCache(exam, taskId, questionId);
         return remoteTemplate;
       }
     }
@@ -959,7 +997,7 @@ export async function persistCustomTemplate(
     console.warn("[persistCustomTemplate remote error, saved locally]:", err);
   }
 
-  invalidateUserTemplatesCache(exam, taskId);
+  invalidateUserTemplatesCache(exam, taskId, questionId);
   return savedLocal;
 }
 

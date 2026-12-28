@@ -154,6 +154,8 @@ export default function GhostWritingEditor({
   const [historyEntries, setHistoryEntries] = useState<WritingHistoryEntry[]>([]);
 
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const guideBoxRef = useRef<HTMLDivElement | null>(null);
+  const activeWordRef = useRef<HTMLSpanElement | null>(null);
   const prevTimerPausedRef = useRef<boolean>(timerPaused);
 
   // Built-in / question-specific suggested blueprints (NEVER overwritten by user drafts)
@@ -180,10 +182,13 @@ export default function GhostWritingEditor({
     );
   }, [exam, taskId, level, sampleAnswer, question]);
 
-  // Load custom templates
+  // Load custom templates scoped strictly to this exercise (question?.id)
   const refreshCustomTemplates = useCallback(async (force = false) => {
     try {
-      const list = await fetchUserTemplates(exam, taskId, { force });
+      const list = await fetchUserTemplates(exam, taskId, {
+        force,
+        questionId: question?.id ?? null,
+      });
       setCustomTemplates(
         list.map((t) => ({
           ...t,
@@ -193,7 +198,7 @@ export default function GhostWritingEditor({
     } catch (e) {
       console.warn("[refreshCustomTemplates error]:", e);
     }
-  }, [exam, taskId]);
+  }, [exam, taskId, question?.id]);
 
   useEffect(() => {
     refreshCustomTemplates(false);
@@ -380,6 +385,81 @@ export default function GhostWritingEditor({
     [activeGuideText]
   );
 
+  // Split guide text explicitly into paragraphs (\n\n) -> lines (\n) -> word tokens
+  const guideParagraphs = useMemo(() => {
+    const normalized = normalizeTemplateFormatting(activeGuideText);
+    if (!normalized) return [];
+    let globalIdx = 0;
+    return normalized
+      .split(/\n{2,}/)
+      .map((para) =>
+        para
+          .split("\n")
+          .map((line) =>
+            line
+              .trim()
+              .split(/\s+/)
+              .filter(Boolean)
+              .map((word) => ({ text: word, globalIdx: globalIdx++ }))
+          )
+          .filter((lineTokens) => lineTokens.length > 0)
+      )
+      .filter((paraLines) => paraLines.length > 0);
+  }, [activeGuideText]);
+
+  // Live token-by-token comparison against user's typed text
+  const { typedWords, endsWithSpace, activeWordIdx, liveAccuracy } = useMemo(() => {
+    const raw = value || "";
+    const trailingSpace = /\s$/.test(raw);
+    const wordsList = raw.trim() ? raw.trim().split(/\s+/) : [];
+    const activeIdx =
+      wordsList.length === 0 ? 0 : trailingSpace ? wordsList.length : wordsList.length - 1;
+
+    // Accuracy across completed words
+    const completedCount = trailingSpace ? wordsList.length : Math.max(0, wordsList.length - 1);
+    let flatWords: string[] = [];
+    if (completedCount > 0) {
+      flatWords = guideParagraphs.flatMap((p) => p.flatMap((l) => l.map((t) => t.text)));
+    }
+    let matched = 0;
+    const compared = Math.min(completedCount, flatWords.length);
+    for (let i = 0; i < compared; i++) {
+      if (wordsList[i] === flatWords[i]) matched++;
+    }
+    const acc = compared > 0 ? Math.round((matched / compared) * 100) : 100;
+
+    return {
+      typedWords: wordsList,
+      endsWithSpace: trailingSpace,
+      activeWordIdx: activeIdx,
+      liveAccuracy: acc,
+    };
+  }, [value, guideParagraphs]);
+
+  // Smooth container-only auto-scroll so active word stays visible without scrolling the page
+  useEffect(() => {
+    if (!effectiveShadowMode) return;
+    const container = guideBoxRef.current;
+    const activeEl = activeWordRef.current;
+    if (!container || !activeEl) return;
+
+    const cRect = container.getBoundingClientRect();
+    const aRect = activeEl.getBoundingClientRect();
+    const offsetTop = aRect.top - cRect.top + container.scrollTop;
+    const offsetBottom = offsetTop + aRect.height;
+    const viewTop = container.scrollTop;
+    const viewBottom = viewTop + container.clientHeight;
+
+    if (offsetTop < viewTop + 6) {
+      container.scrollTo({ top: Math.max(0, offsetTop - 8), behavior: "smooth" });
+    } else if (offsetBottom > viewBottom - 6) {
+      container.scrollTo({
+        top: Math.max(0, offsetBottom - container.clientHeight + 10),
+        behavior: "smooth",
+      });
+    }
+  }, [activeWordIdx, effectiveShadowMode, activeGuideText, guideExpanded]);
+
   // Handle template shuffle (only for system source with >1 variations)
   const handleShuffleBlueprint = () => {
     if (remainingShuffles <= 0) return;
@@ -399,7 +479,8 @@ export default function GhostWritingEditor({
         exam,
         taskId,
         newTemplateTitle.trim() || `متن دلخواه ${customTemplates.length + 1}`,
-        formatted
+        formatted,
+        question?.id ?? null
       );
 
       await refreshCustomTemplates(true);
@@ -667,9 +748,9 @@ export default function GhostWritingEditor({
       )}
 
       {/* =========================================================================
-          Compact 2–3 Line Guide Box Above the Main Textarea (When سایه‌نویسی is ON)
+          Compact 2–3 Line Live Interactive Guide Box Above the Main Textarea
           ========================================================================= */}
-      {effectiveShadowMode && activeGuideText && (
+      {effectiveShadowMode && guideParagraphs.length > 0 && (
         <div className="rounded-2xl border border-indigo-200/90 dark:border-indigo-800/70 bg-slate-50 dark:bg-slate-900/90 shadow-xs overflow-hidden">
           <div
             dir="rtl"
@@ -677,14 +758,28 @@ export default function GhostWritingEditor({
           >
             <div className="flex items-center gap-2 min-w-0">
               <span className="text-[11px] font-extrabold text-indigo-900 dark:text-indigo-200 truncate">
-                متن راهنمای سایه‌نویسی: {activeSourceLabel}
+                سایه‌نویسی: {activeSourceLabel}
               </span>
               <span
                 dir="ltr"
                 className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-indigo-200/60 dark:border-slate-700 shrink-0"
               >
-                {guideWordCount}w
+                {Math.min(activeWordIdx, guideWordCount)}/{guideWordCount}w
               </span>
+              {typedWords.length > 0 && (
+                <span
+                  dir="ltr"
+                  className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border shrink-0 ${
+                    liveAccuracy >= 95
+                      ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                      : liveAccuracy >= 85
+                      ? "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+                      : "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800"
+                  }`}
+                >
+                  {liveAccuracy}%
+                </span>
+              )}
             </div>
 
             <button
@@ -702,12 +797,63 @@ export default function GhostWritingEditor({
           </div>
 
           <div
+            ref={guideBoxRef}
             dir="ltr"
-            className={`px-4 py-2.5 overflow-y-auto whitespace-pre-wrap break-words font-sans text-sm leading-6 text-slate-800 dark:text-slate-100 select-text transition-[max-height] duration-200 ${
+            className={`px-4 py-2.5 overflow-y-auto space-y-2.5 font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100 select-text transition-[max-height] duration-200 ${
               guideExpanded ? "max-h-[18rem]" : "max-h-[5.5rem]"
             }`}
           >
-            {activeGuideText}
+            {guideParagraphs.map((paraLines, pIdx) => (
+              <p key={pIdx} className="m-0 leading-relaxed">
+                {paraLines.map((lineTokens, lIdx) => (
+                  <React.Fragment key={lIdx}>
+                    {lIdx > 0 && <br />}
+                    {lineTokens.map((tok, wIdx) => {
+                      const idx = tok.globalIdx;
+                      const typed = typedWords[idx];
+                      const isActive = idx === activeWordIdx;
+                      const isCompleted = idx < activeWordIdx;
+                      let cls = "text-slate-700 dark:text-slate-200";
+                      let tooltip: string | undefined;
+
+                      if (isCompleted) {
+                        if (typed === tok.text) {
+                          cls = "text-emerald-700/75 dark:text-emerald-400/70";
+                        } else {
+                          cls =
+                            "bg-rose-100 dark:bg-rose-950/75 text-rose-700 dark:text-rose-300 underline decoration-rose-500 decoration-2 underline-offset-2 rounded px-0.5 font-semibold";
+                          tooltip = typed ? `تایپ شما: "${typed}"` : undefined;
+                        }
+                      } else if (isActive) {
+                        const isMidWordTypo =
+                          !endsWithSpace && Boolean(typed) && !tok.text.startsWith(typed);
+                        if (isMidWordTypo) {
+                          cls =
+                            "bg-rose-600 text-white font-bold rounded-md px-1.5 py-0.5 underline decoration-white/80 decoration-2 underline-offset-2 shadow-2xs";
+                          tooltip = `تایپ شما: "${typed}"`;
+                        } else {
+                          cls =
+                            "bg-indigo-600 text-white dark:bg-indigo-500 font-bold rounded-md px-1.5 py-0.5 shadow-2xs";
+                        }
+                      }
+
+                      return (
+                        <React.Fragment key={idx}>
+                          {wIdx > 0 ? " " : ""}
+                          <span
+                            ref={isActive ? activeWordRef : undefined}
+                            title={tooltip}
+                            className={`inline transition-colors duration-100 ${cls}`}
+                          >
+                            {tok.text}
+                          </span>
+                        </React.Fragment>
+                      );
+                    })}
+                  </React.Fragment>
+                ))}
+              </p>
+            ))}
           </div>
         </div>
       )}
