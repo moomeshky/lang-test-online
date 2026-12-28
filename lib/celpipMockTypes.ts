@@ -277,84 +277,182 @@ export function getCelpipMockProgressMap(): Record<string, MockAttemptRecord> {
   }
 }
 
+export function isEmptyZeroMockAttempt(rec?: MockAttemptRecord | null): boolean {
+  if (!rec) return true;
+  const w0 = Array.isArray(rec.writing_words) ? Number(rec.writing_words[0] || 0) : 0;
+  const w1 = Array.isArray(rec.writing_words) ? Number(rec.writing_words[1] || 0) : 0;
+  return (
+    Number(rec.listening_correct || 0) === 0 &&
+    Number(rec.reading_correct || 0) === 0 &&
+    Number(rec.speaking_recorded || 0) === 0 &&
+    w0 === 0 &&
+    w1 === 0 &&
+    typeof rec.writing_clb !== "number" &&
+    typeof rec.speaking_clb !== "number"
+  );
+}
+
+export function getMockAttemptScoredSkillCount(rec?: MockAttemptRecord | null): number {
+  if (!rec || isEmptyZeroMockAttempt(rec)) return 0;
+  let count = 0;
+  if (Number(rec.listening_correct || 0) > 0 || Number(rec.listening_clb || 0) > 2) count++;
+  if (Number(rec.reading_correct || 0) > 0 || Number(rec.reading_clb || 0) > 2) count++;
+  if (typeof rec.writing_clb === "number" && Number.isFinite(rec.writing_clb)) count++;
+  if (typeof rec.speaking_clb === "number" && Number.isFinite(rec.speaking_clb)) count++;
+  return count;
+}
+
+/**
+ * Picks the richer / more complete mock attempt when deduplicating records for the same mock slug.
+ * Guarantees an empty 0/38 (CLB 2) record NEVER beats a real scored attempt, and a record with
+ * more graded skills (e.g. L+R+W+S) wins over a partial (L+R only) record.
+ */
+export function pickBetterMockAttempt<T extends MockAttemptRecord>(a: T, b: T): T {
+  const aEmpty = isEmptyZeroMockAttempt(a);
+  const bEmpty = isEmptyZeroMockAttempt(b);
+  if (aEmpty && !bEmpty) return b;
+  if (bEmpty && !aEmpty) return a;
+
+  const aSkills = getMockAttemptScoredSkillCount(a);
+  const bSkills = getMockAttemptScoredSkillCount(b);
+  if (bSkills !== aSkills) return bSkills > aSkills ? b : a;
+
+  const aActivity =
+    Number(a.listening_correct || 0) +
+    Number(a.reading_correct || 0) +
+    Number(a.speaking_recorded || 0);
+  const bActivity =
+    Number(b.listening_correct || 0) +
+    Number(b.reading_correct || 0) +
+    Number(b.speaking_recorded || 0);
+  if (aActivity === 0 && bActivity > 0) return b;
+  if (bActivity === 0 && aActivity > 0) return a;
+
+  const aTime = Date.parse(a.completed_at || "") || 0;
+  const bTime = Date.parse(b.completed_at || "") || 0;
+  return bTime >= aTime ? b : a;
+}
+
 export function saveCelpipMockAttempt(slug: string, record: MockAttemptRecord): void {
   if (typeof window === "undefined") return;
   try {
     const map = getCelpipMockProgressMap();
-    const prev = map[slug];
+    const canonical = normalizeCelpipMockSlug(slug);
+    const prev = map[canonical] || map[slug];
+
+    // Never overwrite a real scored attempt with an empty 0/38 (CLB 2) record
+    if (prev && !isEmptyZeroMockAttempt(prev) && isEmptyZeroMockAttempt(record)) {
+      return;
+    }
+
     const bestObj = prev
       ? Math.max(record.average_objective_clb, prev.average_objective_clb)
       : record.average_objective_clb;
-    map[slug] = {
+
+    const merged: MockAttemptRecord = {
       ...(prev || {}),
       ...record,
+      slug: canonical,
       average_objective_clb: bestObj,
+      writing_clb:
+        typeof record.writing_clb === "number"
+          ? record.writing_clb
+          : prev?.writing_clb ?? null,
       writing_scores: record.writing_scores ?? prev?.writing_scores,
+      speaking_clb:
+        typeof record.speaking_clb === "number"
+          ? record.speaking_clb
+          : prev?.speaking_clb ?? null,
       speaking_scores: record.speaking_scores ?? prev?.speaking_scores,
       supabase_submission_id:
         record.supabase_submission_id ?? prev?.supabase_submission_id ?? null,
     };
+
+    map[canonical] = merged;
+    if (slug !== canonical && slug in map) {
+      delete map[slug];
+    }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-    window.dispatchEvent(new CustomEvent("celpip_mock_updated", { detail: { slug } }));
-  } catch {
-    // ignore storage quota errors
+    window.dispatchEvent(new CustomEvent("celpip_mock_updated", { detail: { slug: canonical } }));
+  } catch (err) {
+    console.error("[CELPIP Mock] Failed to save mock attempt to localStorage:", err);
   }
+}
+
+export interface PersistMockResult {
+  ok: boolean;
+  submissionId: string | null;
+  guest?: boolean;
+  skippedEmpty?: boolean;
+  error?: string;
 }
 
 /**
  * Persists a completed CELPIP full-mock attempt (and subsequent W/S AI grade updates)
  * into Supabase `practice_submissions` for authenticated users without requiring schema changes.
+ * Falls back to INSERT if UPDATE is blocked by RLS (0 rows updated or permission error).
  */
 export async function persistCelpipMockAttemptToSupabase(
   record: MockAttemptRecord,
   mockTitle: string,
   existingSubmissionId?: string | null
-): Promise<string | null> {
-  if (typeof window === "undefined") return existingSubmissionId ?? null;
+): Promise<PersistMockResult> {
+  if (typeof window === "undefined") {
+    return { ok: false, submissionId: existingSubmissionId ?? null, error: "server_context" };
+  }
+  if (isEmptyZeroMockAttempt(record)) {
+    return { ok: false, submissionId: existingSubmissionId ?? null, skippedEmpty: true };
+  }
   try {
     const { getSupabaseClient } = await import("@/lib/supabase");
     const supabase = getSupabaseClient();
-    if (!supabase) return existingSubmissionId ?? null;
+    if (!supabase) {
+      return { ok: false, submissionId: existingSubmissionId ?? null, guest: true };
+    }
 
     const {
       data: { session },
     } = await supabase.auth.getSession();
     const userId = session?.user?.id;
-    if (!userId) return existingSubmissionId ?? null;
+    if (!userId) {
+      return { ok: false, submissionId: existingSubmissionId ?? null, guest: true };
+    }
 
-    const overallVal = record.overall_clb ?? record.average_objective_clb;
-    const benchmarkLabel = `CLB ${overallVal}${record.lowest_clb ? ` (Min: CLB ${record.lowest_clb})` : ""}`;
+    const canonicalSlug = normalizeCelpipMockSlug(record.slug);
+    const normalizedRecord: MockAttemptRecord = { ...record, slug: canonicalSlug };
+    const overallVal = normalizedRecord.overall_clb ?? normalizedRecord.average_objective_clb;
+    const benchmarkLabel = `CLB ${overallVal}${normalizedRecord.lowest_clb ? ` (Min: CLB ${normalizedRecord.lowest_clb})` : ""}`;
     const subScores = [
       {
         criterion: "Listening",
-        score: record.listening_clb,
+        score: normalizedRecord.listening_clb,
         max_score: 12,
-        feedback: `${record.listening_correct}/${record.listening_total}`,
+        feedback: `${normalizedRecord.listening_correct}/${normalizedRecord.listening_total}`,
       },
       {
         criterion: "Reading",
-        score: record.reading_clb,
+        score: normalizedRecord.reading_clb,
         max_score: 12,
-        feedback: `${record.reading_correct}/${record.reading_total}`,
+        feedback: `${normalizedRecord.reading_correct}/${normalizedRecord.reading_total}`,
       },
-      ...(typeof record.writing_clb === "number"
-        ? [{ criterion: "Writing", score: record.writing_clb, max_score: 12, feedback: "AI Estimate" }]
+      ...(typeof normalizedRecord.writing_clb === "number"
+        ? [{ criterion: "Writing", score: normalizedRecord.writing_clb, max_score: 12, feedback: "AI Estimate" }]
         : []),
-      ...(typeof record.speaking_clb === "number"
-        ? [{ criterion: "Speaking", score: record.speaking_clb, max_score: 12, feedback: "AI Estimate" }]
+      ...(typeof normalizedRecord.speaking_clb === "number"
+        ? [{ criterion: "Speaking", score: normalizedRecord.speaking_clb, max_score: 12, feedback: "AI Estimate" }]
         : []),
     ];
 
-    const summaryText = `L: ${record.listening_correct}/${record.listening_total} (CLB ${record.listening_clb}) | R: ${record.reading_correct}/${record.reading_total} (CLB ${record.reading_clb}) | W: ${record.writing_clb ?? "pending"} | S: ${record.speaking_clb ?? "pending"}`;
+    const summaryText = `L: ${normalizedRecord.listening_correct}/${normalizedRecord.listening_total} (CLB ${normalizedRecord.listening_clb}) | R: ${normalizedRecord.reading_correct}/${normalizedRecord.reading_total} (CLB ${normalizedRecord.reading_clb}) | W: ${normalizedRecord.writing_clb ?? "pending"} | S: ${normalizedRecord.speaking_clb ?? "pending"}`;
 
     const feedbackPayload = {
       kind: "celpip_full_mock",
-      question_id: record.slug,
-      mock_attempt: record,
+      question_id: canonicalSlug,
+      mock_attempt: normalizedRecord,
     };
 
     if (existingSubmissionId) {
-      const { error } = await supabase
+      const { data: updatedRows, error: updateErr } = await supabase
         .from("practice_submissions")
         .update({
           user_response_text: summaryText,
@@ -364,8 +462,17 @@ export async function persistCelpipMockAttemptToSupabase(
           feedback_data: feedbackPayload,
         })
         .eq("id", existingSubmissionId)
-        .eq("user_id", userId);
-      if (!error) return existingSubmissionId;
+        .eq("user_id", userId)
+        .select("id");
+
+      if (!updateErr && Array.isArray(updatedRows) && updatedRows.length > 0) {
+        return { ok: true, submissionId: existingSubmissionId };
+      }
+
+      console.warn(
+        "[CELPIP Mock] Supabase UPDATE did not modify row (falling back to INSERT):",
+        updateErr?.message || "0 rows updated (likely no UPDATE RLS policy)"
+      );
     }
 
     const insertPayload: Record<string, any> = {
@@ -373,8 +480,8 @@ export async function persistCelpipMockAttemptToSupabase(
       exam: "celpip",
       skill: "listening",
       task_id: "celpip_full_mock",
-      question_id: record.slug,
-      prompt_text: mockTitle || record.slug,
+      question_id: canonicalSlug,
+      prompt_text: mockTitle || canonicalSlug,
       user_response_text: summaryText,
       overall_score: overallVal,
       benchmark_level: benchmarkLabel,
@@ -407,16 +514,28 @@ export async function persistCelpipMockAttemptToSupabase(
       error = retry.error;
     }
 
-    if (error || !data?.id) return existingSubmissionId ?? null;
-    return String(data.id);
-  } catch {
-    return existingSubmissionId ?? null;
+    if (error || !data?.id) {
+      console.error("[CELPIP Mock] Supabase INSERT failed:", error);
+      return {
+        ok: false,
+        submissionId: existingSubmissionId ?? null,
+        error: error?.message || "Insert returned no row ID",
+      };
+    }
+    return { ok: true, submissionId: String(data.id) };
+  } catch (err) {
+    console.error("[CELPIP Mock] Unexpected Supabase persist error:", err);
+    return {
+      ok: false,
+      submissionId: existingSubmissionId ?? null,
+      error: err instanceof Error ? err.message : String(err),
+    };
   }
 }
 
 /**
  * Fetches completed CELPIP full-mock attempts from Supabase `practice_submissions`
- * for the currently authenticated user (newest first). Returns [] for guests or on error.
+ * for the currently authenticated user (deduped per mock slug, keeping the richest/newest record).
  */
 export async function fetchCelpipMockHistoryFromSupabase(): Promise<
   Array<MockAttemptRecord & { mock_title?: string; source: "supabase" }>
@@ -439,25 +558,44 @@ export async function fetchCelpipMockHistoryFromSupabase(): Promise<
       .eq("user_id", userId)
       .eq("task_id", "celpip_full_mock")
       .order("created_at", { ascending: false })
-      .limit(30);
+      .limit(80);
 
-    if (error || !Array.isArray(data)) return [];
+    if (error) {
+      console.error("[CELPIP Mock] Failed to fetch mock history from Supabase:", error);
+      return [];
+    }
+    if (!Array.isArray(data)) return [];
 
-    const out: Array<MockAttemptRecord & { mock_title?: string; source: "supabase" }> = [];
+    const bestBySlug = new Map<
+      string,
+      MockAttemptRecord & { mock_title?: string; source: "supabase" }
+    >();
+
     for (const row of data) {
       const fb = (row.feedback_data || {}) as Record<string, any>;
       const attempt = fb.mock_attempt as MockAttemptRecord | undefined;
       if (!attempt || !attempt.slug) continue;
-      out.push({
+      const canonicalSlug = normalizeCelpipMockSlug(attempt.slug);
+      const candidate: MockAttemptRecord & { mock_title?: string; source: "supabase" } = {
         ...attempt,
+        slug: canonicalSlug,
         completed_at: attempt.completed_at || row.created_at || new Date().toISOString(),
         supabase_submission_id: String(row.id),
         mock_title: String(row.prompt_text || "").trim() || undefined,
         source: "supabase",
-      });
+      };
+      const existing = bestBySlug.get(canonicalSlug);
+      bestBySlug.set(
+        canonicalSlug,
+        existing ? pickBetterMockAttempt(existing, candidate) : candidate
+      );
     }
-    return out;
-  } catch {
+
+    return Array.from(bestBySlug.values()).sort(
+      (a, b) => Date.parse(b.completed_at || "") - Date.parse(a.completed_at || "")
+    );
+  } catch (err) {
+    console.error("[CELPIP Mock] Unexpected error fetching mock history:", err);
     return [];
   }
 }

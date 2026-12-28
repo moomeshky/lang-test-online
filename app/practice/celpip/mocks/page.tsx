@@ -24,6 +24,7 @@ import {
   getCelpipMockProgressMap,
   getCelpipMockCheckpointMap,
   normalizeCelpipMockSlug,
+  pickBetterMockAttempt,
   resolveCelpipMockNumberFromSlug,
   type CelpipMockSummary,
   type MockAttemptRecord,
@@ -89,13 +90,24 @@ function CelpipMocksHubContent() {
       setProgressMap((prev) => {
         const merged = { ...prev };
         for (const r of rows) {
-          if (!merged[r.slug]) merged[r.slug] = r;
+          const canonical = normalizeCelpipMockSlug(r.slug);
+          const existing = merged[canonical] || merged[r.slug];
+          merged[canonical] = existing ? pickBetterMockAttempt(existing, r) : r;
         }
         return merged;
       });
     });
     const syncProgress = () => {
-      setProgressMap((prev) => ({ ...prev, ...getCelpipMockProgressMap() }));
+      const localMap = getCelpipMockProgressMap();
+      setProgressMap((prev) => {
+        const merged = { ...prev };
+        for (const [k, loc] of Object.entries(localMap)) {
+          const canonical = normalizeCelpipMockSlug(loc.slug || k);
+          const existing = merged[canonical];
+          merged[canonical] = existing ? pickBetterMockAttempt(existing, loc) : loc;
+        }
+        return merged;
+      });
       setCheckpointMap(getCelpipMockCheckpointMap());
     };
     window.addEventListener("celpip_mock_updated", syncProgress);
@@ -157,26 +169,32 @@ function CelpipMocksHubContent() {
   }, [mocks, progressMap]);
 
   const mockHistoryList = useMemo(() => {
-    const byKey = new Map<string, MockAttemptRecord & { mock_title?: string }>();
-    // Prefer Supabase attempts for authenticated users
+    const bySlug = new Map<string, MockAttemptRecord & { mock_title?: string }>();
+
+    // Merge Supabase records, picking the richest/newest record per mock slug
     for (const r of remoteHistory) {
       const canonicalSlug = normalizeCelpipMockSlug(r.slug);
-      const k = r.supabase_submission_id || `${canonicalSlug}::${r.completed_at}`;
-      byKey.set(k, { ...r, slug: canonicalSlug });
+      const normalized = { ...r, slug: canonicalSlug };
+      const existing = bySlug.get(canonicalSlug);
+      bySlug.set(
+        canonicalSlug,
+        existing ? pickBetterMockAttempt(existing, normalized) : normalized
+      );
     }
-    const remoteSlugs = new Set(remoteHistory.map((r) => normalizeCelpipMockSlug(r.slug)));
-    // Merge/fallback to localStorage for guests or unsynced local attempts
+
+    // Merge localStorage records so richer/newer local attempts NEVER get shadowed by empty 0/38 remote rows
     for (const loc of Object.values(progressMap)) {
       if (!loc?.slug) continue;
       const canonicalSlug = normalizeCelpipMockSlug(loc.slug);
-      if (loc.supabase_submission_id && byKey.has(loc.supabase_submission_id)) continue;
-      if (remoteSlugs.has(canonicalSlug)) continue;
-      byKey.set(`${canonicalSlug}::${loc.completed_at || "local"}`, {
-        ...loc,
-        slug: canonicalSlug,
-      });
+      const normalized = { ...loc, slug: canonicalSlug };
+      const existing = bySlug.get(canonicalSlug);
+      bySlug.set(
+        canonicalSlug,
+        existing ? pickBetterMockAttempt(existing, normalized) : normalized
+      );
     }
-    return Array.from(byKey.values()).sort(
+
+    return Array.from(bySlug.values()).sort(
       (a, b) => Date.parse(b.completed_at || "") - Date.parse(a.completed_at || "")
     );
   }, [remoteHistory, progressMap]);

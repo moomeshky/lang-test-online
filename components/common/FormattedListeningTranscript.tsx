@@ -13,8 +13,79 @@ interface ParsedTurn {
   text: string;
 }
 
-const SPEAKER_CUE_PATTERN =
-  /(?:^|\n|\s+)((?:MAN|WOMAN|SPEAKER|HOST|GUEST|REPORTER|NEWSREADER|NARRATOR|MANAGER|INTERVIEWER|CLERK|DOCTOR|TEACHER|STUDENT|EMPLOYEE|COLLEAGUE|AGENT|CALLER|CUSTOMER|REPRESENTATIVE|HOMEOWNER)(?:\s+[A-C1-3])?(?:\s*\([^)]{1,28}\))?)\s*:/gi;
+const ROLE_SPEAKER_LABELS =
+  "MAN|WOMAN|SPEAKER|HOST|GUEST|REPORTER|NEWSREADER|NARRATOR|MANAGER|INTERVIEWER|CLERK|DOCTOR|TEACHER|STUDENT|EMPLOYEE|COLLEAGUE|AGENT|CALLER|CUSTOMER|REPRESENTATIVE|HOMEOWNER|ANNOUNCER|MODERATOR|EXPERT|OFFICER|ASSISTANT|RECEPTIONIST|LIBRARIAN|PHARMACIST|NURSE|COACH|TRAINER|DRIVER|GUIDE|CHEF|LANDLORD|TENANT|NEIGHBOUR|NEIGHBOR|FRIEND|BOSS|SUPERVISOR|DIRECTOR|PROFESSOR|PRINCIPAL|COUNSELOR|COUNSELLOR|DENTIST|LAWYER|ACCOUNTANT|MECHANIC|TECHNICIAN|ENGINEER";
+
+const SPEAKER_CUE_PATTERN = new RegExp(
+  `(?:^|\\n|\\s+)((?:${ROLE_SPEAKER_LABELS})(?:\\s+[A-C1-3])?(?:\\s*\\([^)]{1,28}\\))?)\\s*:`,
+  "gi"
+);
+
+const NON_SPEAKER_PROPER_WORDS = new Set([
+  "Note",
+  "Warning",
+  "Example",
+  "Tip",
+  "Hint",
+  "Question",
+  "Answer",
+  "Option",
+  "Part",
+  "Section",
+  "Task",
+  "Intro",
+  "Introduction",
+  "Summary",
+  "Conclusion",
+  "Important",
+  "Remember",
+  "Attention",
+  "Update",
+  "Breaking",
+  "News",
+  "Date",
+  "Time",
+  "Location",
+  "Subject",
+  "From",
+  "To",
+  "Re",
+  "Dear",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+]);
+
+// Matches capitalized proper-name speaker cues (e.g. "Eric:", "Isabella:", "Marie:", "Dr. Patel:", "Eric and Isabella:")
+// when preceded by start-of-line or sentence-ending punctuation.
+const PROPER_NAME_SPEAKER_INLINE_RE =
+  /(^|\n|[.!?…"”]\s+)((?:(?:Mr\.|Mrs\.|Ms\.|Dr\.)\s+)?[A-Z][a-z]{1,20}(?:\s+and\s+[A-Z][a-z]{1,20})?(?:\s*\([^)]{1,28}\))?)\s*:/g;
+
+const PROPER_NAME_SPEAKER_LINE_RE =
+  /^((?:(?:Mr\.|Mrs\.|Ms\.|Dr\.)\s+)?[A-Z][a-z]{1,20}(?:\s+and\s+[A-Z][a-z]{1,20})?(?:\s*\([^)]{1,28}\))?)\s*:\s*(.*)$/;
+
+function isLikelyProperNameSpeaker(label: string): boolean {
+  const clean = label.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const firstWord = clean.split(/\s+/)[0] || "";
+  if (!firstWord || NON_SPEAKER_PROPER_WORDS.has(firstWord)) return false;
+  return true;
+}
 
 const INTRO_PREFIX_RE =
   /^(?:You will (?:hear|watch|listen)|Listen to|Watch the|In this (?:conversation|discussion|news|report|recording))/i;
@@ -26,12 +97,18 @@ function parseListeningTranscript(raw: string): {
   const normalized = String(raw || "").replace(/\r\n/g, "\n").trim();
   if (!normalized) return { intro: null, items: [] };
 
-  // Insert clean newline breaks before inline speaker cues and [Section N] markers
+  // Insert clean newline breaks before inline speaker cues (roles + proper names) and [Section N] markers
   const withBreaks = normalized
     .replace(/\s*(\[Section\s+\d+\])\s*/gi, "\n$1\n")
-    .replace(SPEAKER_CUE_PATTERN, (match, label) => {
+    .replace(SPEAKER_CUE_PATTERN, (_match, label) => {
       const cleanLabel = String(label || "").trim();
       return `\n${cleanLabel}: `;
+    })
+    .replace(PROPER_NAME_SPEAKER_INLINE_RE, (fullMatch, prefix, label) => {
+      const cleanLabel = String(label || "").trim();
+      if (!isLikelyProperNameSpeaker(cleanLabel)) return fullMatch;
+      const trimmedPrefix = String(prefix || "").replace(/\s+$/, "");
+      return `${trimmedPrefix}\n${cleanLabel}: `;
     })
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -42,8 +119,10 @@ function parseListeningTranscript(raw: string): {
   const items: ParsedTurn[] = [];
   let seenFirstSpeaker = false;
 
-  const lineSpeakerRe =
-    /^((?:MAN|WOMAN|SPEAKER|HOST|GUEST|REPORTER|NEWSREADER|NARRATOR|MANAGER|INTERVIEWER|CLERK|DOCTOR|TEACHER|STUDENT|EMPLOYEE|COLLEAGUE|AGENT|CALLER|CUSTOMER|REPRESENTATIVE|HOMEOWNER)(?:\s+[A-C1-3])?(?:\s*\([^)]{1,28}\))?)\s*:\s*(.*)$/i;
+  const lineSpeakerRe = new RegExp(
+    `^((?:${ROLE_SPEAKER_LABELS})(?:\\s+[A-C1-3])?(?:\\s*\\([^)]{1,28}\\))?)\\s*:\\s*(.*)$`,
+    "i"
+  );
 
   for (const line of rawLines) {
     if (/^\[Section\s+\d+\]$/i.test(line)) {
@@ -57,6 +136,17 @@ function parseListeningTranscript(raw: string): {
       seenFirstSpeaker = true;
       const speaker = m[1].trim();
       const body = m[2].trim();
+      if (body) {
+        items.push({ kind: "turn", speaker, text: body });
+      }
+      continue;
+    }
+
+    const pm = line.match(PROPER_NAME_SPEAKER_LINE_RE);
+    if (pm && isLikelyProperNameSpeaker(pm[1].trim())) {
+      seenFirstSpeaker = true;
+      const speaker = pm[1].trim();
+      const body = pm[2].trim();
       if (body) {
         items.push({ kind: "turn", speaker, text: body });
       }

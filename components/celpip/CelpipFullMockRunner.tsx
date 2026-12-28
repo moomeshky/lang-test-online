@@ -46,6 +46,7 @@ import {
 import {
   clearCelpipMockCheckpoint,
   getCelpipMockCheckpoint,
+  isEmptyZeroMockAttempt,
   persistCelpipMockAttemptToSupabase,
   saveCelpipMockAttempt,
   saveCelpipMockCheckpoint,
@@ -422,6 +423,13 @@ export default function CelpipFullMockRunner({
   const [isBatchEvalSpeaking, setIsBatchEvalSpeaking] = useState(false);
   const [isBatchEvalAll, setIsBatchEvalAll] = useState(false);
   const supabaseSubmissionIdRef = useRef<string | null>(null);
+  const aiWritingEvalRef = useRef(aiWritingEval);
+  aiWritingEvalRef.current = aiWritingEval;
+  const aiSpeakingEvalRef = useRef(aiSpeakingEval);
+  aiSpeakingEvalRef.current = aiSpeakingEval;
+  const persistChainRef = useRef<Promise<void>>(Promise.resolve());
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "local_only" | "error">("idle");
+  const [saveErrorMsg, setSaveErrorMsg] = useState<string | null>(null);
   const [s5SelectedChoice, setS5SelectedChoice] = useState<number | null>(null);
   const [micError, setMicError] = useState<string | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -860,19 +868,23 @@ export default function CelpipFullMockRunner({
     };
   }, [mock, listeningAnswers, readingAnswers, writingTexts, speakingRecordings, aiWritingEval, aiSpeakingEval]);
 
+  const scoreSummaryRef = useRef(scoreSummary);
+  scoreSummaryRef.current = scoreSummary;
+
   const buildMockAttemptPayload = (
     wEvalOverride?: typeof aiWritingEval,
     sEvalOverride?: typeof aiSpeakingEval
   ): MockAttemptRecord => {
-    const wMap = wEvalOverride || aiWritingEval;
-    const sMap = sEvalOverride || aiSpeakingEval;
+    const summary = scoreSummaryRef.current;
+    const wMap = wEvalOverride ?? aiWritingEvalRef.current;
+    const sMap = sEvalOverride ?? aiSpeakingEvalRef.current;
 
     const toWritingScore = (key: string): MockWritingTaskScore | null => {
       const e = wMap[key];
       if (!e || typeof e.numericScore !== "number") return null;
       return {
         overall_score: e.numericScore,
-        estimated_clb: e.estimatedClb,
+        estimated_clb: `CLB ${e.numericScore}`,
         sub_scores: e.subScores,
         feedback: e.feedback,
         strengths: e.strengths,
@@ -888,7 +900,7 @@ export default function CelpipFullMockRunner({
         speakingNums.push(e.numericScore);
         speakingScores[st.section] = {
           overall_score: e.numericScore,
-          estimated_clb: e.estimatedClb,
+          estimated_clb: `CLB ${e.numericScore}`,
           transcript: e.transcript,
           wpm: e.wpm,
           pause_count: e.pauseCount,
@@ -910,8 +922,8 @@ export default function CelpipFullMockRunner({
     });
     const sAvg = computeCelpipSpeakingAverage(speakingNums, mock.speaking.length);
     const overall = computeCelpipOverallClb({
-      listening: scoreSummary.lClb,
-      reading: scoreSummary.rClb,
+      listening: summary.lClb,
+      reading: summary.rClb,
       writing: wAvg.clb,
       speaking: sAvg.clb,
     });
@@ -920,20 +932,20 @@ export default function CelpipFullMockRunner({
       slug: mock.slug,
       completed_at: new Date().toISOString(),
       mode: "simulator",
-      listening_correct: scoreSummary.lCorrect,
-      listening_total: scoreSummary.lTotal,
-      listening_clb: scoreSummary.lClb,
-      reading_correct: scoreSummary.rCorrect,
-      reading_total: scoreSummary.rTotal,
-      reading_clb: scoreSummary.rClb,
-      writing_words: [scoreSummary.w1Words, scoreSummary.w2Words],
+      listening_correct: summary.lCorrect,
+      listening_total: summary.lTotal,
+      listening_clb: summary.lClb,
+      reading_correct: summary.rCorrect,
+      reading_total: summary.rTotal,
+      reading_clb: summary.rClb,
+      writing_words: [summary.w1Words, summary.w2Words],
       writing_clb: wAvg.clb,
       writing_scores: w1Score || w2Score ? { w1: w1Score, w2: w2Score } : undefined,
-      speaking_recorded: scoreSummary.sRecorded,
-      speaking_total: scoreSummary.sTotal,
+      speaking_recorded: summary.sRecorded,
+      speaking_total: summary.sTotal,
       speaking_clb: sAvg.clb,
       speaking_scores: Object.keys(speakingScores).length > 0 ? speakingScores : undefined,
-      average_objective_clb: scoreSummary.avgClb,
+      average_objective_clb: summary.avgClb,
       overall_clb: overall.overallClb,
       lowest_clb: overall.lowestClb,
       lowest_skill: overall.lowestSkill,
@@ -944,17 +956,52 @@ export default function CelpipFullMockRunner({
   const persistMockProgress = (
     wEvalOverride?: typeof aiWritingEval,
     sEvalOverride?: typeof aiSpeakingEval
-  ) => {
+  ): Promise<void> => {
     const payload = buildMockAttemptPayload(wEvalOverride, sEvalOverride);
+    if (isEmptyZeroMockAttempt(payload)) {
+      return Promise.resolve();
+    }
     saveCelpipMockAttempt(mock.slug, payload);
-    persistCelpipMockAttemptToSupabase(payload, mock.title, supabaseSubmissionIdRef.current)
-      .then((subId) => {
-        if (subId && subId !== supabaseSubmissionIdRef.current) {
-          supabaseSubmissionIdRef.current = subId;
-          saveCelpipMockAttempt(mock.slug, { ...payload, supabase_submission_id: subId });
+    setSaveStatus("saving");
+    setSaveErrorMsg(null);
+
+    const nextChain = persistChainRef.current.then(async () => {
+      try {
+        const res = await persistCelpipMockAttemptToSupabase(
+          payload,
+          mock.title,
+          supabaseSubmissionIdRef.current
+        );
+        if (res.skippedEmpty) return;
+        if (res.guest) {
+          setSaveStatus("local_only");
+          return;
         }
-      })
-      .catch(() => {});
+        if (res.ok) {
+          if (res.submissionId && res.submissionId !== supabaseSubmissionIdRef.current) {
+            supabaseSubmissionIdRef.current = res.submissionId;
+            saveCelpipMockAttempt(mock.slug, {
+              ...payload,
+              supabase_submission_id: res.submissionId,
+            });
+          }
+          setSaveStatus("saved");
+          setSaveErrorMsg(null);
+        } else {
+          console.error("[CELPIP Mock] Failed to persist report to Supabase:", res.error);
+          setSaveStatus("error");
+          setSaveErrorMsg(res.error || "خطا در ذخیره در حساب کاربری");
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error("[CELPIP Mock] Unexpected error persisting report:", err);
+        setSaveStatus("error");
+        setSaveErrorMsg(msg);
+      }
+    });
+
+    persistChainRef.current = nextChain;
+    return nextChain;
   };
 
   useEffect(() => {
@@ -1164,18 +1211,17 @@ export default function CelpipFullMockRunner({
       const nextEntry = {
         score: numericScore ? `CLB ${numericScore} / 12` : `CLB ${data.overall_score ?? "-"} / 12`,
         numericScore,
-        estimatedClb: typeof data.estimated_clb_or_nclb === "string" ? data.estimated_clb_or_nclb : undefined,
+        estimatedClb: numericScore ? `CLB ${numericScore}` : undefined,
         subScores,
         feedback: strengths[0] || "ارزیابی کامل ثبت شد.",
         strengths,
         improvements,
         loading: false,
       };
-      setAiWritingEval((prev) => {
-        const next = { ...prev, [task.section]: nextEntry };
-        persistMockProgress(next, undefined);
-        return next;
-      });
+      const nextWritingMap = { ...aiWritingEvalRef.current, [task.section]: nextEntry };
+      aiWritingEvalRef.current = nextWritingMap;
+      setAiWritingEval(nextWritingMap);
+      await persistMockProgress(nextWritingMap, aiSpeakingEvalRef.current);
     } catch (err: any) {
       setAiWritingEval((prev) => ({
         ...prev,
@@ -1314,10 +1360,7 @@ export default function CelpipFullMockRunner({
       const nextEntry = {
         score: numericScore ? `CLB ${numericScore} / 12` : `CLB ${evalData.overall_score ?? "-"} / 12`,
         numericScore,
-        estimatedClb:
-          typeof evalData.estimated_benchmark === "string"
-            ? evalData.estimated_benchmark
-            : undefined,
+        estimatedClb: numericScore ? `CLB ${numericScore}` : undefined,
         transcript,
         wpm: Number(trData?.wpm || 0),
         pauseCount: Number(trData?.pause_count || 0),
@@ -1327,11 +1370,10 @@ export default function CelpipFullMockRunner({
         improvements,
         loading: false,
       };
-      setAiSpeakingEval((prev) => {
-        const next = { ...prev, [task.section]: nextEntry };
-        persistMockProgress(undefined, next);
-        return next;
-      });
+      const nextSpeakingMap = { ...aiSpeakingEvalRef.current, [task.section]: nextEntry };
+      aiSpeakingEvalRef.current = nextSpeakingMap;
+      setAiSpeakingEval(nextSpeakingMap);
+      await persistMockProgress(aiWritingEvalRef.current, nextSpeakingMap);
     } catch (err: any) {
       setAiSpeakingEval((prev) => ({
         ...prev,
@@ -1351,7 +1393,7 @@ export default function CelpipFullMockRunner({
     try {
       for (const st of mock.speaking) {
         if (!speakingRecordings[st.section]) continue;
-        if (typeof aiSpeakingEval[st.section]?.numericScore === "number") continue;
+        if (typeof aiSpeakingEvalRef.current[st.section]?.numericScore === "number") continue;
         await handleEvaluateSpeakingTaskInReport(st);
       }
     } finally {
@@ -1366,13 +1408,13 @@ export default function CelpipFullMockRunner({
     setIsBatchEvalSpeaking(true);
     try {
       for (const wt of mock.writing) {
-        if (typeof aiWritingEval[wt.section]?.numericScore === "number") continue;
+        if (typeof aiWritingEvalRef.current[wt.section]?.numericScore === "number") continue;
         await handleEvaluateWritingInReport(wt);
       }
       setIsBatchEvalWriting(false);
       for (const st of mock.speaking) {
         if (!speakingRecordings[st.section]) continue;
-        if (typeof aiSpeakingEval[st.section]?.numericScore === "number") continue;
+        if (typeof aiSpeakingEvalRef.current[st.section]?.numericScore === "number") continue;
         await handleEvaluateSpeakingTaskInReport(st);
       }
     } finally {
@@ -3436,6 +3478,29 @@ export default function CelpipFullMockRunner({
                         </bdi>
                       </span>
                     )}
+                    {saveStatus === "saving" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
+                        در حال ذخیره...
+                      </span>
+                    )}
+                    {saveStatus === "saved" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold">
+                        ✓ ذخیره شده در حساب
+                      </span>
+                    )}
+                    {saveStatus === "local_only" && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
+                        ذخیره محلی
+                      </span>
+                    )}
+                    {saveStatus === "error" && (
+                      <span
+                        title={saveErrorMsg || "خطا در ذخیره در حساب کاربری"}
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-bold"
+                      >
+                        ⚠ خطا در ذخیره
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -3672,11 +3737,6 @@ export default function CelpipFullMockRunner({
                             نمره (تخمین AI):{" "}
                             <bdi dir="ltr" className="font-en">{evalInfo.score}</bdi>
                           </span>
-                          {evalInfo.estimatedClb && (
-                            <span dir="ltr" className="text-[11px] font-en font-bold text-text-muted">
-                              {evalInfo.estimatedClb}
-                            </span>
-                          )}
                         </div>
                         {evalInfo.error ? (
                           <p>{evalInfo.error}</p>

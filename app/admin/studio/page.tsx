@@ -82,6 +82,28 @@ export default function AdminStudioPage() {
   const [repairBusyId, setRepairBusyId] = useState<string | null>(null);
   const [visionBusyId, setVisionBusyId] = useState<string | null>(null);
   const [visionResults, setVisionResults] = useState<Record<string, { ok: boolean; skipped?: boolean; items: Array<{ label: string; matched: boolean; reason: string; skipped?: boolean }> }>>({});
+  const [digestText, setDigestText] = useState("");
+  const [digestBusy, setDigestBusy] = useState(false);
+  const [digestError, setDigestError] = useState("");
+  const [digestResult, setDigestResult] = useState<{
+    total_found: number;
+    inserted: number;
+    skipped_duplicates: number;
+  } | null>(null);
+
+  const refreshQuarantineList = async () => {
+    try {
+      const res = await fetch("/api/admin/studio-recent", { headers: await authHeaders() });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json.publishedCounts && typeof json.publishedCounts === "object") {
+        setPublishedCounts(json.publishedCounts);
+      }
+      if (Array.isArray(json.rows)) {
+        setRows(json.rows);
+      }
+    } catch {}
+  };
 
   useEffect(() => {
     let alive = true;
@@ -242,6 +264,34 @@ export default function AdminStudioPage() {
       setError(err instanceof Error ? err.message : "Error");
     } finally {
       setTgBusy(false);
+    }
+  };
+
+  const handleImportDigest = async () => {
+    if (!digestText.trim()) return;
+    setDigestBusy(true);
+    setDigestError("");
+    setDigestResult(null);
+    try {
+      const res = await fetch("/api/admin/import-digest", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ text: digestText, source: "monday_weekly_digest" }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || "خطا در تحلیل و ورود دایجست هفتگی");
+      }
+      setDigestResult({
+        total_found: Number(data.total_found || 0),
+        inserted: Number(data.inserted || 0),
+        skipped_duplicates: Number(data.skipped_duplicates || 0),
+      });
+      await refreshQuarantineList();
+    } catch (err) {
+      setDigestError(err instanceof Error ? err.message : "خطا در ورود دایجست هفتگی");
+    } finally {
+      setDigestBusy(false);
     }
   };
 
@@ -603,6 +653,47 @@ export default function AdminStudioPage() {
             className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
           >
             {origBusy ? "در حال ساخت..." : "ساخت سوال تالیفی"}
+          </button>
+        </div>
+      </div>
+
+      {/* ورود یک‌جای دایجست هفتگی به قرنطینه */}
+      <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm sm:text-base font-extrabold text-emerald-950 dark:text-emerald-200">
+              ورود یک‌جای دایجست هفتگی به قرنطینه
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+              کل متن دایجست دوشنبه را پیست کنید؛ تمام ریکال‌های جدید به‌صورت خودکار تفکیک، ضدتکراری، جفت‌سازی (S3+S4) و وارد قرنطینه می‌شوند.
+            </p>
+          </div>
+          {digestResult && (
+            <span className="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 border border-emerald-300 dark:border-emerald-700">
+              {digestResult.total_found} پیدا شد • {digestResult.inserted} جدید وارد قرنطینه شد • {digestResult.skipped_duplicates} تکراری رد شد
+            </span>
+          )}
+        </div>
+
+        <textarea
+          rows={4}
+          value={digestText}
+          onChange={(e) => setDigestText(e.target.value)}
+          placeholder="کل متن مارک‌داون دایجست هفتگی (شامل بخش‌های W1/W2, S1-S8, R1-R4, L1-L6) را اینجا پیست کنید..."
+          className="w-full rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 p-3 text-xs sm:text-sm"
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs text-rose-600 dark:text-rose-400 font-semibold">
+            {digestError || ""}
+          </div>
+          <button
+            type="button"
+            disabled={digestBusy || !digestText.trim()}
+            onClick={handleImportDigest}
+            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
+          >
+            {digestBusy ? "در حال تحلیل و ارسال..." : "تحلیل و ارسال همه به قرنطینه"}
           </button>
         </div>
       </div>
