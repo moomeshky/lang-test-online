@@ -19,7 +19,16 @@ from pathlib import Path
 
 DEFAULT_BRAND_NAME = "LinguaPrep"
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-RENDERABLE_TYPES = {"bar", "grouped_bar", "line", "pie", "table"}
+RENDERABLE_TYPES = {
+    "bar",
+    "grouped_bar",
+    "horizontal_bar",
+    "dot_plot",
+    "line",
+    "pie",
+    "table",
+    "compound",
+}
 
 GEMINI_VISION_MODELS = [
     "gemini-3.5-flash-lite",
@@ -118,7 +127,7 @@ def extract_chart_json(image_path: Path, api_key: str) -> tuple[dict, str]:
         "Extract EVERY visible title, axis label, category label, legend series, and exact numeric value with 100% precision.\n"
         "Return ONLY valid JSON matching this exact structure:\n"
         "{\n"
-        '  "chart_type": "bar" | "grouped_bar" | "line" | "pie" | "table" | "other",\n'
+        '  "chart_type": "bar" | "grouped_bar" | "horizontal_bar" | "dot_plot" | "line" | "pie" | "table" | "compound" | "other",\n'
         '  "title": "Main title or empty string",\n'
         '  "subtitle": "Subtitle / note or empty string",\n'
         '  "x_label": "X-axis label or empty string",\n'
@@ -126,15 +135,21 @@ def extract_chart_json(image_path: Path, api_key: str) -> tuple[dict, str]:
         '  "labels": ["Category 1", "Category 2", ...],\n'
         '  "series": [{ "name": "Series name", "values": [47.25, 33.70, ...], "value_labels": ["47.25", "33.70", ...] }],\n'
         '  "decimals": 2,\n'
+        '  "has_data_labels": true,\n'
         '  "unit": "%, $, millions, etc. or empty string",\n'
         '  "table_headers": ["Col 1", "Col 2", ...],\n'
         '  "table_rows": [["r1c1", "r1c2"], ...],\n'
+        '  "subcharts": [],\n'
         '  "visual_description": "Detailed visual description (especially required if chart_type is other)"\n'
         "}\n"
         "Rules:\n"
-        "- Use 'grouped_bar' when there are 2+ bar series side-by-side; use 'bar' for a single bar series.\n"
+        "- Use 'horizontal_bar' when bars run left-to-right (categories on the Y-axis, values on the X-axis); list labels top-to-bottom.\n"
+        "- Use 'dot_plot' when single circular dots are plotted horizontally per category along a numeric X-axis.\n"
+        "- Use 'grouped_bar' when there are 2+ vertical bar series side-by-side; use 'bar' for a single vertical bar series.\n"
+        "- Set 'has_data_labels' to true ONLY if numeric values are visibly printed on/next to bars, dots, or line points in the original screenshot. Set false for axis-only charts where values are only read from axis gridlines.\n"
+        "- If the screenshot contains 2 distinct charts (e.g. a bar chart above a pie chart), set chart_type='compound' and return BOTH charts in 'subcharts' (each with its own chart_type, title, labels, series, has_data_labels, unit, decimals).\n"
         "- In series[*].values, output pure numbers (floats or ints) matching the exact length of labels.\n"
-        "- In series[*].value_labels, copy the EXACT printed number strings from the chart (preserving trailing zeros like '33.70').\n"
+        "- In series[*].value_labels, copy the EXACT printed number strings from the chart when has_data_labels is true (preserving trailing zeros like '33.70'); leave empty [] when has_data_labels is false.\n"
         "- Set 'decimals' to the integer max decimal places shown on the chart's data labels (e.g. 2 for 47.25 / 33.70, 0 for whole integers).\n"
         "- If chart_type is 'table', populate table_headers and table_rows verbatim.\n"
         "- If the image is a map, process flowchart, photo, or non-standard graphic, set chart_type='other' and write a rich visual_description."
@@ -237,18 +252,28 @@ def _fmt_num(val, unit: str = "", decimals: int | None = None, exact_label: str 
     return f"{txt}{(' ' + unit) if unit and len(unit) <= 4 else ''}".strip()
 
 
-def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAND_NAME) -> None:
-    try:
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        import numpy as np
-    except ImportError as exc:
-        raise RuntimeError(
-            "matplotlib (and numpy) is required to render PNGs. Install with:\n"
-            "  pip install matplotlib"
-        ) from exc
+def _should_show_data_labels(data: dict, chart_type: str) -> bool:
+    raw = data.get("has_data_labels")
+    if isinstance(raw, bool):
+        return raw
+    # Default True for pie slices and backward-compatibility with older JSONs lacking has_data_labels
+    return True
 
+
+def _get_valid_subcharts(data: dict) -> list[dict]:
+    subs = data.get("subcharts")
+    if not isinstance(subs, list):
+        return []
+    out = []
+    for s in subs:
+        if isinstance(s, dict):
+            ct = str(s.get("chart_type") or "").strip().lower()
+            if ct in (RENDERABLE_TYPES - {"compound"}):
+                out.append(s)
+    return out
+
+
+def _draw_chart_on_axis(ax, data: dict, np, is_subchart: bool = False) -> None:
     chart_type = str(data.get("chart_type") or "").strip().lower()
     title = smart_title_case(str(data.get("title") or "").strip())
     subtitle = str(data.get("subtitle") or "").strip()
@@ -258,33 +283,15 @@ def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAN
     labels = [str(x) for x in (data.get("labels") or [])]
     series = [s for s in (data.get("series") or []) if isinstance(s, dict)]
     decimals = _infer_decimals(data, series)
-
-    plt.rcParams.update(
-        {
-            "font.family": "sans-serif",
-            "font.sans-serif": ["DejaVu Sans", "Segoe UI", "Arial", "Helvetica"],
-            "axes.edgecolor": "#cbd5e1",
-            "axes.linewidth": 0.9,
-            "figure.facecolor": "#ffffff",
-            "axes.facecolor": "#ffffff",
-        }
-    )
+    show_labels = _should_show_data_labels(data, chart_type)
 
     if chart_type == "table":
+        ax.axis("off")
         headers = [str(h) for h in (data.get("table_headers") or [])]
         rows = [[str(c) for c in r] for r in (data.get("table_rows") or []) if isinstance(r, list)]
-        n_rows = max(1, len(rows))
         n_cols = max(1, len(headers) if headers else (len(rows[0]) if rows else 1))
-        fig_h = max(3.6, 1.4 + (n_rows + 1) * 0.55)
-        fig_w = max(7.5, min(13.0, n_cols * 2.1))
-        fig, ax = plt.subplots(figsize=(fig_w, fig_h), dpi=200)
-        ax.axis("off")
-
         if title:
-            fig.suptitle(title, fontsize=14, fontweight="bold", color="#0f172a", y=0.96)
-        if subtitle:
-            ax.set_title(subtitle, fontsize=10, color="#475569", pad=12)
-
+            ax.set_title(title, fontsize=12.5 if is_subchart else 13.5, fontweight="bold", color="#0f172a", pad=12)
         tbl = ax.table(
             cellText=rows if rows else [[""] * n_cols],
             colLabels=headers if headers else None,
@@ -293,8 +300,8 @@ def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAN
         )
         tbl.auto_set_font_size(False)
         tbl.set_fontsize(10)
-        tbl.scale(1.0, 1.6)
-        for (r_idx, c_idx), cell in tbl.get_celld().items():
+        tbl.scale(1.0, 1.55)
+        for (r_idx, _c_idx), cell in tbl.get_celld().items():
             cell.set_edgecolor("#cbd5e1")
             if headers and r_idx == 0:
                 cell.set_facecolor("#1e293b")
@@ -302,49 +309,146 @@ def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAN
             else:
                 cell.set_facecolor("#f8fafc" if r_idx % 2 == 1 else "#ffffff")
                 cell.set_text_props(color="#0f172a")
-
-        if brand_name:
-            fig.text(0.985, 0.015, brand_name, ha="right", va="bottom", fontsize=8.5, color="#94a3b8", fontweight="bold")
-        plt.tight_layout(rect=[0.02, 0.04, 0.98, 0.90 if title else 0.96])
-        fig.savefig(out_png, dpi=200, facecolor="#ffffff")
-        plt.close(fig)
         return
-
-    is_compact_single_bar = (
-        chart_type in ("bar", "grouped_bar")
-        and len(series) <= 1
-        and 0 < len(labels) <= 5
-    )
-    if is_compact_single_bar:
-        fig_w = max(6.2, min(7.8, 3.0 + len(labels) * 0.95))
-        fig, ax = plt.subplots(figsize=(fig_w, 5.0), dpi=200)
-    else:
-        fig, ax = plt.subplots(figsize=(9.6, 5.8), dpi=200)
 
     if chart_type == "pie":
         vals = [float(v) for v in (series[0].get("values") or [])] if series else []
-        colors = [PALETTE[i % len(PALETTE)] for i in range(len(vals))]
-        wedges, texts, autotexts = ax.pie(
+        colors = [SINGLE_BAR_PALETTE[i % len(SINGLE_BAR_PALETTE)] for i in range(len(vals))]
+        pie_res = ax.pie(
             vals,
             labels=labels if len(labels) == len(vals) else None,
-            autopct=lambda pct: f"{pct:.1f}%",
+            autopct=(lambda pct: f"{pct:.1f}%") if show_labels else None,
             startangle=140,
             colors=colors,
             pctdistance=0.72,
             wedgeprops={"edgecolor": "#ffffff", "linewidth": 1.6},
-            textprops={"fontsize": 10, "color": "#0f172a"},
+            textprops={"fontsize": 10.5, "color": "#0f172a"},
         )
-        for at in autotexts:
-            at.set_color("#ffffff")
-            at.set_fontweight("bold")
-            at.set_fontsize(9.5)
+        if show_labels and len(pie_res) == 3:
+            for at in pie_res[2]:
+                at.set_color("#ffffff")
+                at.set_fontweight("bold")
+                at.set_fontsize(9.5)
         ax.axis("equal")
+
+    elif chart_type == "horizontal_bar":
+        y = np.arange(len(labels))
+        n_series = max(1, len(series))
+        is_single = n_series == 1
+        height = 0.66 if is_single else min(0.66, 0.78 / n_series)
+        for idx, s in enumerate(series):
+            vals = [float(v) for v in (s.get("values") or [])][: len(labels)]
+            val_labels = s.get("value_labels") if isinstance(s.get("value_labels"), list) else []
+            offset = (idx - (n_series - 1) / 2.0) * height
+            bar_colors = (
+                [SINGLE_BAR_PALETTE[i % len(SINGLE_BAR_PALETTE)] for i in range(len(vals))]
+                if is_single
+                else PALETTE[idx % len(PALETTE)]
+            )
+            bars = ax.barh(
+                y + offset,
+                vals,
+                height=height if is_single else height * 0.9,
+                label=str(s.get("name") or f"Series {idx + 1}"),
+                color=bar_colors,
+                edgecolor="#ffffff",
+                linewidth=0.8,
+                zorder=3,
+            )
+            if show_labels:
+                for b_i, (b, v) in enumerate(zip(bars, vals)):
+                    exact_lbl = val_labels[b_i] if b_i < len(val_labels) else None
+                    ax.annotate(
+                        _fmt_num(v, unit, decimals=decimals, exact_label=exact_lbl),
+                        xy=(b.get_width(), b.get_y() + b.get_height() / 2.0),
+                        xytext=(5, 0),
+                        textcoords="offset points",
+                        ha="left",
+                        va="center",
+                        fontsize=10.0,
+                        fontweight="bold",
+                        color="#1e293b",
+                    )
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels, fontsize=11.0, color="#1e293b")
+        ax.invert_yaxis()
+        ax.tick_params(axis="x", labelsize=11.0, colors="#1e293b")
+        ax.grid(axis="x", linestyle="--", alpha=0.45, color="#cbd5e1", zorder=0)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        xmin, xmax = ax.get_xlim()
+        ax.set_xlim(xmin, xmax * (1.16 if show_labels else 1.06) if xmax > 0 else xmax + 1)
+        if n_series > 1:
+            ax.legend(frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=9.5)
+
+    elif chart_type == "dot_plot":
+        y = np.arange(len(labels))
+        n_series = max(1, len(series))
+        all_vals = []
+        for s in series:
+            for v in (s.get("values") or []):
+                try:
+                    all_vals.append(float(v))
+                except Exception:
+                    pass
+        min_v = min(all_vals) if all_vals else 0.0
+        max_v = max(all_vals) if all_vals else 10.0
+        pad_x = max(1.0, (max_v - min_v) * 0.14) if max_v > min_v else max(1.0, abs(max_v) * 0.15)
+        x_base = 0.0 if min_v >= 0 else min_v - pad_x
+
+        # Faint dashed horizontal guide lines across each category row
+        for yi in y:
+            ax.axhline(yi, linestyle="--", linewidth=0.9, color="#cbd5e1", alpha=0.65, zorder=1)
+
+        for idx, s in enumerate(series):
+            vals = [float(v) for v in (s.get("values") or [])][: len(labels)]
+            val_labels = s.get("value_labels") if isinstance(s.get("value_labels"), list) else []
+            dot_colors = (
+                [SINGLE_BAR_PALETTE[i % len(SINGLE_BAR_PALETTE)] for i in range(len(vals))]
+                if n_series == 1
+                else PALETTE[idx % len(PALETTE)]
+            )
+            ax.scatter(
+                vals,
+                y[: len(vals)],
+                s=115,
+                color=dot_colors,
+                edgecolors="#ffffff",
+                linewidths=1.4,
+                label=str(s.get("name") or f"Series {idx + 1}"),
+                zorder=4,
+            )
+            if show_labels:
+                for p_i, (v, yi) in enumerate(zip(vals, y[: len(vals)])):
+                    exact_lbl = val_labels[p_i] if p_i < len(val_labels) else None
+                    ax.annotate(
+                        _fmt_num(v, unit, decimals=decimals, exact_label=exact_lbl),
+                        xy=(v, yi),
+                        xytext=(8, 0),
+                        textcoords="offset points",
+                        ha="left",
+                        va="center",
+                        fontsize=10.0,
+                        fontweight="bold",
+                        color="#1e293b",
+                    )
+        ax.set_yticks(y)
+        ax.set_yticklabels(labels, fontsize=11.0, color="#1e293b")
+        ax.invert_yaxis()
+        ax.tick_params(axis="x", labelsize=11.0, colors="#1e293b")
+        ax.set_xlim(x_base, max_v + pad_x * (1.45 if show_labels else 0.85))
+        ax.grid(axis="x", linestyle="--", alpha=0.45, color="#cbd5e1", zorder=0)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        if n_series > 1:
+            ax.legend(frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=9.5)
 
     elif chart_type in ("bar", "grouped_bar"):
         x = np.arange(len(labels))
         n_series = max(1, len(series))
         is_single = n_series == 1
-        width = 0.68 if is_compact_single_bar else min(0.68, 0.78 / n_series)
+        is_compact = is_single and 0 < len(labels) <= 5 and not is_subchart
+        width = 0.68 if is_compact else min(0.68, 0.78 / n_series)
         for idx, s in enumerate(series):
             vals = [float(v) for v in (s.get("values") or [])][: len(labels)]
             val_labels = s.get("value_labels") if isinstance(s.get("value_labels"), list) else []
@@ -364,27 +468,30 @@ def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAN
                 linewidth=0.8,
                 zorder=3,
             )
-            for b_i, (b, v) in enumerate(zip(bars, vals)):
-                exact_lbl = val_labels[b_i] if b_i < len(val_labels) else None
-                ax.annotate(
-                    _fmt_num(v, unit, decimals=decimals, exact_label=exact_lbl),
-                    xy=(b.get_x() + b.get_width() / 2.0, b.get_height()),
-                    xytext=(0, 4),
-                    textcoords="offset points",
-                    ha="center",
-                    va="bottom",
-                    fontsize=10.5 if is_compact_single_bar else 10.0,
-                    fontweight="bold",
-                    color="#1e293b",
-                )
+            if show_labels:
+                for b_i, (b, v) in enumerate(zip(bars, vals)):
+                    exact_lbl = val_labels[b_i] if b_i < len(val_labels) else None
+                    ax.annotate(
+                        _fmt_num(v, unit, decimals=decimals, exact_label=exact_lbl),
+                        xy=(b.get_x() + b.get_width() / 2.0, b.get_height()),
+                        xytext=(0, 4),
+                        textcoords="offset points",
+                        ha="center",
+                        va="bottom",
+                        fontsize=10.5 if is_compact else 10.0,
+                        fontweight="bold",
+                        color="#1e293b",
+                    )
         ax.set_xticks(x)
         ax.set_xticklabels(labels, fontsize=11.0, color="#1e293b", rotation=18 if len(labels) > 6 else 0, ha="right" if len(labels) > 6 else "center")
         ax.tick_params(axis="y", labelsize=11.0, colors="#1e293b")
-        if is_compact_single_bar:
+        if is_compact:
             ax.set_xlim(-0.58, len(labels) - 0.42)
         ax.grid(axis="y", linestyle="--", alpha=0.45, color="#cbd5e1", zorder=0)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
+        ymin, ymax = ax.get_ylim()
+        ax.set_ylim(ymin, ymax * (1.13 if show_labels else 1.06) if ymax > 0 else ymax + 1)
         if n_series > 1:
             ax.legend(frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=9.5)
 
@@ -404,45 +511,126 @@ def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAN
                 color=color,
                 zorder=3,
             )
-            for p_i, (xi, v) in enumerate(zip(x[: len(vals)], vals)):
-                exact_lbl = val_labels[p_i] if p_i < len(val_labels) else None
-                ax.annotate(
-                    _fmt_num(v, unit, decimals=decimals, exact_label=exact_lbl),
-                    xy=(xi, v),
-                    xytext=(0, 7),
-                    textcoords="offset points",
-                    ha="center",
-                    va="bottom",
-                    fontsize=10.0,
-                    fontweight="bold",
-                    color="#1e293b",
-                )
+            if show_labels:
+                for p_i, (xi, v) in enumerate(zip(x[: len(vals)], vals)):
+                    exact_lbl = val_labels[p_i] if p_i < len(val_labels) else None
+                    ax.annotate(
+                        _fmt_num(v, unit, decimals=decimals, exact_label=exact_lbl),
+                        xy=(xi, v),
+                        xytext=(0, 7),
+                        textcoords="offset points",
+                        ha="center",
+                        va="bottom",
+                        fontsize=10.0,
+                        fontweight="bold",
+                        color="#1e293b",
+                    )
         ax.set_xticks(x)
         ax.set_xticklabels(labels, fontsize=11.0, color="#1e293b", rotation=18 if len(labels) > 6 else 0, ha="right" if len(labels) > 6 else "center")
         ax.tick_params(axis="y", labelsize=11.0, colors="#1e293b")
         ax.grid(True, linestyle="--", alpha=0.45, color="#cbd5e1", zorder=0)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
+        ymin, ymax = ax.get_ylim()
+        ax.set_ylim(ymin, ymax * (1.13 if show_labels else 1.06) if ymax > 0 else ymax + 1)
         if len(series) > 1:
             ax.legend(frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=9.5)
-    else:
-        plt.close(fig)
-        return
 
     if x_label and chart_type != "pie":
         ax.set_xlabel(x_label, fontsize=10.5, fontweight="bold", color="#334155", labelpad=8)
     if y_label and chart_type != "pie":
         ax.set_ylabel(y_label, fontsize=10.5, fontweight="bold", color="#334155", labelpad=8)
     if title:
-        ax.set_title(title, fontsize=13.5, fontweight="bold", color="#0f172a", pad=16 if not subtitle else 24)
-    if subtitle:
+        full_title = f"{title}\n{subtitle}" if (subtitle and is_subchart) else title
+        ax.set_title(
+            full_title,
+            fontsize=12.0 if is_subchart else 13.5,
+            fontweight="bold",
+            color="#0f172a",
+            pad=12 if is_subchart else (16 if not subtitle else 24),
+        )
+
+
+def render_clean_chart(data: dict, out_png: Path, brand_name: str = DEFAULT_BRAND_NAME) -> None:
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        import numpy as np
+    except ImportError as exc:
+        raise RuntimeError(
+            "matplotlib (and numpy) is required to render PNGs. Install with:\n"
+            "  pip install matplotlib"
+        ) from exc
+
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["DejaVu Sans", "Segoe UI", "Arial", "Helvetica"],
+            "axes.edgecolor": "#cbd5e1",
+            "axes.linewidth": 0.9,
+            "figure.facecolor": "#ffffff",
+            "axes.facecolor": "#ffffff",
+        }
+    )
+
+    subcharts = _get_valid_subcharts(data)
+    if len(subcharts) >= 2:
+        top_title = smart_title_case(str(data.get("title") or "").strip())
+        fig, axes = plt.subplots(2, 1, figsize=(9.6, 9.8), dpi=200)
+        _draw_chart_on_axis(axes[0], subcharts[0], np, is_subchart=True)
+        _draw_chart_on_axis(axes[1], subcharts[1], np, is_subchart=True)
+        if top_title:
+            fig.suptitle(top_title, fontsize=14, fontweight="bold", color="#0f172a", y=0.985)
+        if brand_name:
+            fig.text(0.985, 0.01, brand_name, ha="right", va="bottom", fontsize=8.5, color="#94a3b8", fontweight="bold")
+        plt.tight_layout(rect=[0.01, 0.025, 0.99, 0.955 if top_title else 0.99], h_pad=2.8)
+        fig.savefig(out_png, dpi=200, facecolor="#ffffff")
+        plt.close(fig)
+        return
+
+    chart_type = str(data.get("chart_type") or "").strip().lower()
+    title = smart_title_case(str(data.get("title") or "").strip())
+    subtitle = str(data.get("subtitle") or "").strip()
+    labels = [str(x) for x in (data.get("labels") or [])]
+    series = [s for s in (data.get("series") or []) if isinstance(s, dict)]
+
+    if chart_type == "table":
+        headers = [str(h) for h in (data.get("table_headers") or [])]
+        rows = [[str(c) for c in r] for r in (data.get("table_rows") or []) if isinstance(r, list)]
+        n_rows = max(1, len(rows))
+        n_cols = max(1, len(headers) if headers else (len(rows[0]) if rows else 1))
+        fig_h = max(3.6, 1.4 + (n_rows + 1) * 0.55)
+        fig_w = max(7.5, min(13.0, n_cols * 2.1))
+        fig, ax = plt.subplots(figsize=(fig_w, fig_h), dpi=200)
+        _draw_chart_on_axis(ax, data, np, is_subchart=False)
+        if subtitle:
+            fig.text(0.5, 0.915, subtitle, ha="center", va="top", fontsize=9.5, color="#475569")
+        if brand_name:
+            fig.text(0.985, 0.015, brand_name, ha="right", va="bottom", fontsize=8.5, color="#94a3b8", fontweight="bold")
+        plt.tight_layout(rect=[0.02, 0.04, 0.98, 0.92 if title else 0.96])
+        fig.savefig(out_png, dpi=200, facecolor="#ffffff")
+        plt.close(fig)
+        return
+
+    is_compact_single_bar = (
+        chart_type in ("bar", "grouped_bar")
+        and len(series) <= 1
+        and 0 < len(labels) <= 5
+    )
+    if is_compact_single_bar:
+        fig_w = max(6.2, min(7.8, 3.0 + len(labels) * 0.95))
+        fig, ax = plt.subplots(figsize=(fig_w, 5.0), dpi=200)
+    elif chart_type in ("horizontal_bar", "dot_plot"):
+        fig_h = max(4.6, min(8.5, 1.8 + len(labels) * 0.62))
+        fig, ax = plt.subplots(figsize=(9.6, fig_h), dpi=200)
+    else:
+        fig, ax = plt.subplots(figsize=(9.6, 5.8), dpi=200)
+
+    _draw_chart_on_axis(ax, data, np, is_subchart=False)
+
+    if subtitle and chart_type != "table":
         fig.text(0.5, 0.915, subtitle, ha="center", va="top", fontsize=9.5, color="#475569")
-
-    # Add headroom for data labels on bar/line charts
-    if chart_type in ("bar", "grouped_bar", "line"):
-        ymin, ymax = ax.get_ylim()
-        ax.set_ylim(ymin, ymax * 1.12 if ymax > 0 else ymax + 1)
-
     if brand_name:
         fig.text(0.985, 0.015, brand_name, ha="right", va="bottom", fontsize=8.5, color="#94a3b8", fontweight="bold")
     plt.tight_layout(rect=[0.01, 0.03, 0.99, 0.95])
@@ -524,7 +712,7 @@ def main() -> None:
             try:
                 data = json.loads(jf.read_text(encoding="utf-8"))
                 chart_type = str(data.get("chart_type") or "").strip().lower()
-                if chart_type in RENDERABLE_TYPES:
+                if chart_type in RENDERABLE_TYPES or len(_get_valid_subcharts(data)) >= 2:
                     render_clean_chart(data, out_png, brand_name=brand_name)
                     counts["rendered"] += 1
                     print(f"  [{idx}/{len(json_files)}] OK   {jf.name} ({chart_type}) -> {out_png}")
@@ -571,7 +759,7 @@ def main() -> None:
                 data, used_model = extract_chart_json(img_path, api_key)
                 out_json.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
                 chart_type = str(data.get("chart_type") or "").strip().lower()
-                if chart_type in RENDERABLE_TYPES:
+                if chart_type in RENDERABLE_TYPES or len(_get_valid_subcharts(data)) >= 2:
                     render_clean_chart(data, out_png, brand_name=brand_name)
                     counts["rendered"] += 1
                     print(f"  [{idx}/{len(img_files)}] OK   {img_path.name} ({used_model}, {chart_type}) -> {out_png}")
