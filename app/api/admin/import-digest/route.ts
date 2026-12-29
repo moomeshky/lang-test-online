@@ -100,6 +100,395 @@ interface ExtractedDigestItem {
   source_url: string | null;
 }
 
+const CHUNK_MAX_LINES = 28;
+const CHUNK_MAX_CHARS = 3000;
+
+function stripJsonCodeFences(raw: string): string {
+  const trimmed = raw.trim();
+  const fullFence = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fullFence) return fullFence[1].trim();
+  return trimmed
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+}
+
+function trySalvageTruncatedJsonArray(raw: string): unknown[] | null {
+  const start = raw.indexOf("[");
+  if (start === -1) return null;
+  let candidate = raw.slice(start);
+  // Walk backwards across closing braces to find the last valid complete object
+  let lastBrace = candidate.lastIndexOf("}");
+  while (lastBrace > 0) {
+    const attempt = `${candidate.slice(0, lastBrace + 1)}]`;
+    try {
+      const parsed = JSON.parse(attempt);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      // Keep walking back to previous object boundary
+    }
+    lastBrace = candidate.lastIndexOf("}", lastBrace - 1);
+  }
+  return null;
+}
+
+function detectTaskCodeFromHeading(line: string): string | null {
+  const direct = line.match(/\b(celpip_[wlsr][1-8])\b/i);
+  if (direct) return normalizeCelpipTaskCode(direct[1]);
+
+  const shortTag = line.match(/(?:^|[\s#(\[-])([WLSR])([1-8])(?=$|[\s:)\]\-—–])/);
+  if (shortTag) return normalizeCelpipTaskCode(`${shortTag[1]}${shortTag[2]}`);
+
+  const writingMatch = line.match(/\bwriting\s+(?:task|part)\s*([12])\b/i);
+  if (writingMatch) return normalizeCelpipTaskCode(`w${writingMatch[1]}`);
+
+  const speakingMatch = line.match(/\bspeaking\s+(?:task|part)\s*([1-8])\b/i);
+  if (speakingMatch) return normalizeCelpipTaskCode(`s${speakingMatch[1]}`);
+
+  const readingMatch = line.match(/\breading\s+(?:task|part)\s*([1-4])\b/i);
+  if (readingMatch) return normalizeCelpipTaskCode(`r${readingMatch[1]}`);
+
+  const listeningMatch = line.match(/\blistening\s+(?:task|part)\s*([1-6])\b/i);
+  if (listeningMatch) return normalizeCelpipTaskCode(`l${listeningMatch[1]}`);
+
+  return null;
+}
+
+function detectDateFromText(text: string): string | null {
+  const m = text.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+  return m ? normalizeExamDate(m[1]) : null;
+}
+
+function splitDigestIntoChunks(rawText: string): string[] {
+  const lines = rawText.replace(/\r\n/g, "\n").split("\n");
+  const chunks: string[] = [];
+  let currentLines: string[] = [];
+  let currentNonEmpty = 0;
+  let currentChars = 0;
+  let activeSectionHeader = "";
+  let activeDateHeader = "";
+
+  const flush = () => {
+    const joined = currentLines.join("\n").trim();
+    if (joined) chunks.push(joined);
+    currentLines = [];
+    currentNonEmpty = 0;
+    currentChars = 0;
+  };
+
+  const seedChunkWithContext = () => {
+    if (activeDateHeader && activeDateHeader !== activeSectionHeader) {
+      currentLines.push(activeDateHeader);
+      currentChars += activeDateHeader.length + 1;
+    }
+    if (activeSectionHeader) {
+      currentLines.push(activeSectionHeader);
+      currentChars += activeSectionHeader.length + 1;
+    }
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    const isHeading = /^#{1,4}\s+/.test(trimmed);
+
+    if (isHeading) {
+      const hasTask = Boolean(detectTaskCodeFromHeading(trimmed));
+      const hasDate = Boolean(detectDateFromText(trimmed));
+
+      // Prefer breaking cleanly right before a new section heading when chunk is already substantial
+      if (currentNonEmpty >= 8 || currentChars >= CHUNK_MAX_CHARS * 0.65) {
+        flush();
+      }
+      if (hasDate && !hasTask) {
+        activeDateHeader = trimmed;
+      } else if (hasTask) {
+        activeSectionHeader = trimmed;
+      } else if (hasDate) {
+        activeDateHeader = trimmed;
+      }
+    }
+
+    const lineLen = line.length + 1;
+    if (
+      currentNonEmpty > 0 &&
+      (currentNonEmpty >= CHUNK_MAX_LINES || currentChars + lineLen > CHUNK_MAX_CHARS)
+    ) {
+      flush();
+      if (!isHeading) {
+        seedChunkWithContext();
+      }
+    }
+
+    currentLines.push(line);
+    currentChars += lineLen;
+    if (trimmed.length > 0) currentNonEmpty++;
+  }
+
+  flush();
+  return chunks;
+}
+
+function isStructuredRecallLine(trimmed: string): boolean {
+  if (!trimmed.includes("|")) return false;
+  return /\b(?:exam_date|source_url|task_code)\s*:/i.test(trimmed);
+}
+
+function parseStructuredDigestLines(rawText: string): {
+  items: ExtractedDigestItem[];
+  unstructuredText: string;
+} {
+  const lines = rawText.replace(/\r\n/g, "\n").split("\n");
+  const items: ExtractedDigestItem[] = [];
+  const remainingLines: string[] = [];
+
+  let ctxTaskCode: string | null = null;
+  let ctxExamDate: string | null = null;
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      remainingLines.push(line);
+      continue;
+    }
+
+    if (/^#{1,4}\s+/.test(trimmed)) {
+      const hTask = detectTaskCodeFromHeading(trimmed);
+      const hDate = detectDateFromText(trimmed);
+      if (hTask) ctxTaskCode = hTask;
+      if (hDate) ctxExamDate = hDate;
+      remainingLines.push(line);
+      continue;
+    }
+
+    if (!isStructuredRecallLine(trimmed)) {
+      remainingLines.push(line);
+      continue;
+    }
+
+    const cleanedLine = trimmed.replace(/^[-*•]\s*/, "");
+    const parts = cleanedLine.split("|").map((p) => p.trim()).filter(Boolean);
+
+    let taskCode: string | null = null;
+    let examDate: string | null = null;
+    let sourceUrl: string | null = null;
+    let title = "";
+    let promptText = "";
+    const freeParts: string[] = [];
+
+    for (const part of parts) {
+      const kv = part.match(/^([a-zA-Z_]+)\s*:\s*(.*)$/);
+      if (kv) {
+        const key = kv[1].toLowerCase();
+        const val = kv[2].trim();
+        if (key === "exam_date" || key === "date") {
+          examDate = normalizeExamDate(val) ?? detectDateFromText(val);
+          continue;
+        }
+        if (key === "source_url" || key === "url" || key === "link") {
+          const urlMatch = val.match(/https?:\/\/\S+/i);
+          sourceUrl = urlMatch ? urlMatch[0].replace(/[),.;]+$/, "") : val || null;
+          continue;
+        }
+        if (key === "task_code" || key === "task") {
+          taskCode = normalizeCelpipTaskCode(val) ?? detectTaskCodeFromHeading(val);
+          continue;
+        }
+        if (key === "title") {
+          title = val;
+          continue;
+        }
+        if (key === "prompt" || key === "prompt_text" || key === "text" || key === "topic") {
+          promptText = val;
+          continue;
+        }
+      }
+
+      if (!taskCode) {
+        const bareCode = normalizeCelpipTaskCode(part.replace(/^[\[*_`]+|[\]*_`]+$/g, ""));
+        if (bareCode) {
+          taskCode = bareCode;
+          continue;
+        }
+      }
+
+      if (!sourceUrl && /^https?:\/\/\S+$/i.test(part)) {
+        sourceUrl = part.replace(/[),.;]+$/, "");
+        continue;
+      }
+
+      freeParts.push(part);
+    }
+
+    if (!taskCode && freeParts.length > 0) {
+      const inlineMatch = freeParts[0].match(
+        /^(?:\*\*|\[|\()?(celpip_[wlsr][1-8]|[wlsr][1-8])(?:\*\*|\]|\))?[\s:\-—–]+(.+)$/i
+      );
+      if (inlineMatch) {
+        const candidate = normalizeCelpipTaskCode(inlineMatch[1]);
+        if (candidate) {
+          taskCode = candidate;
+          freeParts[0] = inlineMatch[2].trim();
+        }
+      }
+    }
+
+    if (!taskCode) taskCode = ctxTaskCode;
+    if (!examDate) examDate = ctxExamDate;
+
+    if (!promptText && freeParts.length > 0) {
+      if (!title && freeParts.length >= 2) {
+        title = freeParts[0];
+        promptText = freeParts.slice(1).join(" — ");
+      } else {
+        promptText = freeParts.join(" — ");
+      }
+    }
+
+    if (!title && promptText) {
+      title = promptText.slice(0, 88).trim();
+    }
+
+    if (!taskCode || !promptText || promptText.length < 15) {
+      remainingLines.push(line);
+      continue;
+    }
+
+    items.push({
+      task_code: taskCode,
+      title: title.slice(0, 140) || `CELPIP ${taskCode.replace("celpip_", "").toUpperCase()} Recall`,
+      prompt_text: promptText,
+      exam_date: examDate,
+      digest_week: computeIsoWeek(examDate),
+      source_url: sourceUrl,
+    });
+  }
+
+  const meaningfulUnstructured = remainingLines.filter((l) => {
+    const t = l.trim();
+    return t.length > 0 && !/^#{1,4}\s+/.test(t) && !/^[-=_*]{3,}$/.test(t);
+  });
+
+  return {
+    items,
+    unstructuredText: meaningfulUnstructured.length > 0 ? remainingLines.join("\n").trim() : "",
+  };
+}
+
+function normalizeExtractedArray(rawItems: unknown[]): ExtractedDigestItem[] {
+  const out: ExtractedDigestItem[] = [];
+  for (const item of rawItems) {
+    if (!item || typeof item !== "object") continue;
+    const rec = item as Record<string, unknown>;
+    const task_code = normalizeCelpipTaskCode(rec.task_code);
+    const title = String(rec.title || "").trim().slice(0, 140);
+    const prompt_text = String(rec.prompt_text || "").trim();
+    const exam_date = normalizeExamDate(rec.exam_date);
+    const digest_week = computeIsoWeek(exam_date);
+    const rawUrl = typeof rec.source_url === "string" ? rec.source_url.trim() : "";
+    const source_url = rawUrl ? rawUrl : null;
+    if (!task_code || !prompt_text || prompt_text.length < 15) continue;
+    out.push({
+      task_code,
+      title: title || `CELPIP ${task_code.replace("celpip_", "").toUpperCase()} Recall`,
+      prompt_text,
+      exam_date,
+      digest_week,
+      source_url,
+    });
+  }
+  return out;
+}
+
+async function extractChunkWithGemini(
+  apiKey: string,
+  chunkText: string,
+  chunkIndex: number,
+  totalChunks: number
+): Promise<{ items: ExtractedDigestItem[]; error?: string }> {
+  const extractionPrompt = [
+    "You are an expert CELPIP General exam recall extractor.",
+    "You will receive a chunk of raw copy-pasted weekly digest markdown containing student recalls organized across sections such as W1, W2, S1-S8, R1-R4, L1-L6.",
+    "Task: Extract EVERY distinct real CELPIP exam recall item in this chunk into a clean JSON array.",
+    "Rules:",
+    "- Ignore section headers, intro/outro chatter, formatting dividers, statistics, duplicates within the chunk, and placeholder notes like 'no recalls found', 'none reported', or 'هیچ گزارشی یافت نشد'.",
+    "- Map each item to its exact canonical CELPIP task_code from: celpip_w1, celpip_w2, celpip_s1, celpip_s2, celpip_s3, celpip_s4, celpip_s5, celpip_s6, celpip_s7, celpip_s8, celpip_r1, celpip_r2, celpip_r3, celpip_r4, celpip_l1, celpip_l2, celpip_l3, celpip_l4, celpip_l5, celpip_l6.",
+    "- Write a concise, clear English title (max 90 chars) and a clean English prompt_text preserving all concrete details from the recall.",
+    "- Capture exam_date as an ISO date string \"YYYY-MM-DD\" when a date is present in the post/section header (e.g. '## [2026-10-04]') or inline text; otherwise set exam_date to null.",
+    "- Capture source_url as a direct URL string if a link (e.g. Reddit, YouTube, Telegram, forum URL) is attached to that recall item; otherwise set source_url to null.",
+    "- Do NOT invent fake recalls or fake dates. If no valid recalls exist in this chunk, return [].",
+    'Return ONLY a valid JSON array of objects: [{ "task_code": string, "title": string, "prompt_text": string, "exam_date": string | null, "source_url": string | null }]',
+    "",
+    `RAW WEEKLY DIGEST (CHUNK ${chunkIndex + 1}/${totalChunks}):`,
+    chunkText,
+  ].join("\n");
+
+  const gRes = await fetchGeminiWithFallback(apiKey, {
+    contents: [{ role: "user", parts: [{ text: extractionPrompt }] }],
+    generationConfig: {
+      temperature: 0.2,
+      responseMimeType: "application/json",
+      maxOutputTokens: 8192,
+    },
+  });
+
+  if (!gRes.ok) {
+    const errTxt = await gRes.text().catch(() => "");
+    console.error("[import-digest] Gemini HTTP error:", {
+      chunkIndex,
+      totalChunks,
+      status: gRes.status,
+      snippet: errTxt.slice(0, 240),
+    });
+    return {
+      items: [],
+      error: `Gemini extraction failed (${gRes.status}): ${errTxt.slice(0, 180)}`,
+    };
+  }
+
+  const gJson = await gRes.json();
+  const candidate = gJson?.candidates?.[0];
+  const finishReason = String(candidate?.finishReason || "UNKNOWN");
+  const rawPartText = String(candidate?.content?.parts?.[0]?.text || "[]");
+  const cleaned = stripJsonCodeFences(rawPartText);
+
+  try {
+    const parsed = JSON.parse(cleaned);
+    const rawItems = Array.isArray(parsed) ? parsed : [];
+    return { items: normalizeExtractedArray(rawItems) };
+  } catch (parseErr) {
+    console.error("[import-digest] Gemini JSON parse failed:", {
+      chunkIndex,
+      totalChunks,
+      finishReason,
+      rawLength: rawPartText.length,
+      cleanedLength: cleaned.length,
+      head: cleaned.slice(0, 140),
+      tail: cleaned.slice(-140),
+      error: parseErr instanceof Error ? parseErr.message : String(parseErr),
+    });
+
+    // Attempt to salvage complete objects from a truncated JSON array
+    const salvaged = trySalvageTruncatedJsonArray(cleaned);
+    if (salvaged && salvaged.length > 0) {
+      console.warn(
+        `[import-digest] Salvaged ${salvaged.length} items from truncated chunk ${chunkIndex + 1}/${totalChunks} (finishReason=${finishReason})`
+      );
+      return { items: normalizeExtractedArray(salvaged) };
+    }
+
+    // Fallback to deterministic parser for structured pipe-delimited lines
+    const fallback = parseStructuredDigestLines(chunkText);
+    if (fallback.items.length > 0) {
+      return { items: fallback.items };
+    }
+
+    return {
+      items: [],
+      error: `پاسخ استخراج‌شده از Gemini فرمت JSON معتبر نداشت (chunk ${chunkIndex + 1}/${totalChunks}, finishReason=${finishReason}, len=${rawPartText.length}).`,
+    };
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const auth = await verifyAdminRequest(req);
@@ -124,85 +513,44 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json(
-        { ok: false, error: "GEMINI_API_KEY is missing on the server." },
-        { status: 500 }
-      );
+    // 1. Fast deterministic parse for structured pipe-delimited lines (zero token truncation)
+    const structuredPass = parseStructuredDigestLines(rawText);
+    const extracted: ExtractedDigestItem[] = [...structuredPass.items];
+    const chunkErrors: string[] = [];
+
+    // 2. For any remaining unstructured markdown/free-text lines, split into safe chunks & call Gemini
+    if (structuredPass.unstructuredText.length >= 15) {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        if (extracted.length === 0) {
+          return NextResponse.json(
+            { ok: false, error: "GEMINI_API_KEY is missing on the server." },
+            { status: 500 }
+          );
+        }
+      } else {
+        const chunks = splitDigestIntoChunks(structuredPass.unstructuredText);
+        const CONCURRENCY = 2;
+        for (let i = 0; i < chunks.length; i += CONCURRENCY) {
+          const batch = chunks.slice(i, i + CONCURRENCY);
+          const results = await Promise.all(
+            batch.map((chunk, offset) =>
+              extractChunkWithGemini(apiKey, chunk, i + offset, chunks.length)
+            )
+          );
+          for (const res of results) {
+            if (res.items.length > 0) extracted.push(...res.items);
+            if (res.error) chunkErrors.push(res.error);
+          }
+        }
+      }
     }
 
-    const extractionPrompt = [
-      "You are an expert CELPIP General exam recall extractor.",
-      "You will receive raw copy-pasted weekly digest markdown containing student recalls organized across sections such as W1, W2, S1-S8, R1-R4, L1-L6.",
-      "Task: Extract EVERY distinct real CELPIP exam recall item into a clean JSON array.",
-      "Rules:",
-      "- Ignore section headers, intro/outro chatter, formatting dividers, statistics, duplicates within the digest, and placeholder notes like 'no recalls found', 'none reported', or 'هیچ گزارشی یافت نشد'.",
-      "- Map each item to its exact canonical CELPIP task_code from: celpip_w1, celpip_w2, celpip_s1, celpip_s2, celpip_s3, celpip_s4, celpip_s5, celpip_s6, celpip_s7, celpip_s8, celpip_r1, celpip_r2, celpip_r3, celpip_r4, celpip_l1, celpip_l2, celpip_l3, celpip_l4, celpip_l5, celpip_l6.",
-      "- Write a concise, clear English title (max 90 chars) and a clean English prompt_text preserving all concrete details from the recall.",
-      "- Capture exam_date as an ISO date string \"YYYY-MM-DD\" when a date is present in the post/section header (e.g. '## [2026-10-04]') or inline text; otherwise set exam_date to null.",
-      "- Capture source_url as a direct URL string if a link (e.g. Reddit, YouTube, Telegram, forum URL) is attached to that recall item; otherwise set source_url to null.",
-      "- Do NOT invent fake recalls or fake dates. If no valid recalls exist, return [].",
-      'Return ONLY a valid JSON array of objects: [{ "task_code": string, "title": string, "prompt_text": string, "exam_date": string | null, "source_url": string | null }]',
-      "",
-      "RAW WEEKLY DIGEST:",
-      rawText.slice(0, 45000),
-    ].join("\n");
-
-    const gRes = await fetchGeminiWithFallback(apiKey, {
-      contents: [{ role: "user", parts: [{ text: extractionPrompt }] }],
-      generationConfig: {
-        temperature: 0.2,
-        responseMimeType: "application/json",
-        maxOutputTokens: 8192,
-      },
-    });
-
-    if (!gRes.ok) {
-      const errTxt = await gRes.text().catch(() => "");
+    if (extracted.length === 0 && chunkErrors.length > 0) {
       return NextResponse.json(
-        { ok: false, error: `Gemini extraction failed (${gRes.status}): ${errTxt.slice(0, 180)}` },
+        { ok: false, error: chunkErrors[0] },
         { status: 502 }
       );
-    }
-
-    const gJson = await gRes.json();
-    const rawJsonStr = String(gJson?.candidates?.[0]?.content?.parts?.[0]?.text || "[]")
-      .replace(/^```json\s*/i, "")
-      .replace(/\s*```$/, "")
-      .trim();
-
-    let parsed: unknown = [];
-    try {
-      parsed = JSON.parse(rawJsonStr);
-    } catch {
-      return NextResponse.json(
-        { ok: false, error: "پاسخ استخراج‌شده از Gemini فرمت JSON معتبر نداشت." },
-        { status: 502 }
-      );
-    }
-
-    const rawItems = Array.isArray(parsed) ? parsed : [];
-    const extracted: ExtractedDigestItem[] = [];
-    for (const item of rawItems) {
-      if (!item || typeof item !== "object") continue;
-      const rec = item as Record<string, unknown>;
-      const task_code = normalizeCelpipTaskCode(rec.task_code);
-      const title = String(rec.title || "").trim().slice(0, 140);
-      const prompt_text = String(rec.prompt_text || "").trim();
-      const exam_date = normalizeExamDate(rec.exam_date);
-      const digest_week = computeIsoWeek(exam_date);
-      const rawUrl = typeof rec.source_url === "string" ? rec.source_url.trim() : "";
-      const source_url = rawUrl ? rawUrl : null;
-      if (!task_code || !prompt_text || prompt_text.length < 15) continue;
-      extracted.push({
-        task_code,
-        title: title || `CELPIP ${task_code.replace("celpip_", "").toUpperCase()} Recall`,
-        prompt_text,
-        exam_date,
-        digest_week,
-        source_url,
-      });
     }
 
     if (extracted.length === 0) {
