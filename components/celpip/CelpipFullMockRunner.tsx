@@ -345,6 +345,7 @@ export default function CelpipFullMockRunner({
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [savedCheckpoint, setSavedCheckpoint] = useState<MockInProgressCheckpoint | null>(null);
   const [practiceListeningChoice, setPracticeListeningChoice] = useState<number | undefined>(undefined);
+  const [practiceListeningAudioDone, setPracticeListeningAudioDone] = useState<boolean>(false);
   const [practiceReadingChoice, setPracticeReadingChoice] = useState<number | undefined>(undefined);
   const [practiceSpeakingPhase, setPracticeSpeakingPhase] = useState<"prep" | "recording" | "done">("prep");
   const [practiceSpeakingSec, setPracticeSpeakingSec] = useState<number>(CELPIP_SPEAKING_PRACTICE_TASK.prepSeconds);
@@ -548,8 +549,21 @@ export default function CelpipFullMockRunner({
       currentStep.kind === "practice_task" &&
       (currentStep.skill === "reading" || currentStep.skill === "listening")
     ) {
-      setStepTimerLeft(60);
+      if (autoAdvanceTimerRef.current) {
+        clearTimeout(autoAdvanceTimerRef.current);
+        autoAdvanceTimerRef.current = null;
+      }
+      stopActiveRecording();
+      if (currentStep.skill === "listening") {
+        setPracticeListeningAudioDone(false);
+        setStepTimerLeft(45);
+      } else {
+        setStepTimerLeft(60);
+      }
       setTimerSyncedStepIdx(stepIdx);
+      if (typeof window !== "undefined") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       return;
     }
 
@@ -610,10 +624,14 @@ export default function CelpipFullMockRunner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIdx]);
 
-  // Countdown effect for Listening (L4-L6 after media finishes) / Reading (R1-R4) / Writing (W1-W2)
+  // Countdown effect for Practice Tasks (Listening after audio / Reading) & Scored Listening (L4-L6 after media) / Reading (R1-R4) / Writing (W1-W2)
   // Guarded by timerSyncedStepIdx so entering a new step NEVER auto-skips, and NEVER ticks while media plays!
   useEffect(() => {
+    const isTimedPracticeTask =
+      currentStep.kind === "practice_task" &&
+      (currentStep.skill === "listening" || currentStep.skill === "reading");
     if (
+      !isTimedPracticeTask &&
       currentStep.kind !== "listening" &&
       currentStep.kind !== "reading" &&
       currentStep.kind !== "writing"
@@ -622,6 +640,10 @@ export default function CelpipFullMockRunner({
     }
     if (timerSyncedStepIdx !== stepIdx) return;
     if (!isSimulation && isTimerPaused) return;
+
+    if (currentStep.kind === "practice_task" && currentStep.skill === "listening") {
+      if (!practiceListeningAudioDone) return;
+    }
 
     if (currentStep.kind === "listening") {
       const part = currentStep.part;
@@ -637,7 +659,7 @@ export default function CelpipFullMockRunner({
     }
 
     if (stepTimerLeft <= 0) {
-      if (isSimulation && stepIdx < steps.length - 1) {
+      if ((isSimulation || isTimedPracticeTask) && stepIdx < steps.length - 1) {
         proceedNextStep();
       }
       return;
@@ -656,6 +678,7 @@ export default function CelpipFullMockRunner({
     steps.length,
     listeningSegByPart,
     listeningSimSegDone,
+    practiceListeningAudioDone,
   ]);
 
   // Speaking prep / select / recording countdown
@@ -1831,7 +1854,10 @@ export default function CelpipFullMockRunner({
               );
             })()}
 
-            {(currentStep.kind === "reading" || currentStep.kind === "writing") && (
+            {(currentStep.kind === "reading" ||
+              currentStep.kind === "writing" ||
+              (currentStep.kind === "practice_task" &&
+                (currentStep.skill === "reading" || currentStep.skill === "listening"))) && (
               <div className="text-[13px] font-en text-[#222222]">
                 <span>Time Remaining: </span>
                 <span
@@ -2172,6 +2198,8 @@ export default function CelpipFullMockRunner({
                   autoPlay
                   paragon
                   label="Playing..."
+                  onPlaybackComplete={() => setPracticeListeningAudioDone(true)}
+                  onPlaybackError={() => setPracticeListeningAudioDone(true)}
                 />
                 <div className="border border-[#000000] bg-white px-4 py-3 text-center text-[13px] text-[#222222] font-en">
                   You will not be able to replay the media in the official test.

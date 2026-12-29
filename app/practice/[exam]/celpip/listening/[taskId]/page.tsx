@@ -174,7 +174,27 @@ function CelpipListeningContent() {
     const [videoDurationSec, setVideoDurationSec] = useState<number | null>(null);
     const [autoUnpauseDone, setAutoUnpauseDone] = useState<boolean>(false);
     const [userToggledTimerManually, setUserToggledTimerManually] = useState<boolean>(false);
+    const [isPracticeMediaPlaying, setIsPracticeMediaPlaying] = useState<boolean>(false);
+    const playingPracticeMediaRef = useRef<Set<string>>(new Set());
     const questionOpenedAtRef = useRef<number>(Date.now());
+
+    const setPracticeMediaState = (mediaKey: string, playing: boolean) => {
+        if (playing) {
+            playingPracticeMediaRef.current.add(mediaKey);
+        } else {
+            playingPracticeMediaRef.current.delete(mediaKey);
+        }
+        setIsPracticeMediaPlaying(playingPracticeMediaRef.current.size > 0);
+    };
+
+    const clearPracticeMediaPlaying = () => {
+        playingPracticeMediaRef.current.clear();
+        setIsPracticeMediaPlaying(false);
+    };
+
+    useEffect(() => {
+        clearPracticeMediaPlaying();
+    }, [activeSegmentIdx]);
 
     const isPart456 = taskNum === "4" || taskNum === "5" || taskNum === "6";
     const isPart123 = taskNum === "1" || taskNum === "2" || taskNum === "3";
@@ -206,6 +226,7 @@ function CelpipListeningContent() {
         setUserToggledTimerManually(false);
         setVideoDurationSec(null);
         setAutoUnpauseDone(false);
+        clearPracticeMediaPlaying();
         setIsTimerPaused(isVideoTask);
         setTimeLeft(resolveValidDuration(q));
     };
@@ -333,7 +354,7 @@ function CelpipListeningContent() {
                 ? audioSegments[activeSegmentIdx]?.audio_url || audioUrl
                 : audioSegments[0]?.audio_url || audioUrl;
         if (isSimulation && Boolean(videoUrl || activeSegAudio) && !simSegDone[activeSegmentIdx]) return;
-        if (!isSimulation && isTimerPaused) return;
+        if (!isSimulation && (isTimerPaused || isPracticeMediaPlaying)) return;
         if (timeLeft <= 0) {
             handleSubmitPart();
             return;
@@ -356,6 +377,7 @@ function CelpipListeningContent() {
         activeSegmentIdx,
         simSegDone,
         isTimerPaused,
+        isPracticeMediaPlaying,
         timeLeft,
     ]);
 
@@ -908,14 +930,22 @@ function CelpipListeningContent() {
                         )}
 
                         {videoUrl ? (
-                            <StrictExamVideoPlayer
-                                key={`${currentQ?.id || currentIndex}-${videoUrl}-vid`}
-                                videoSrc={videoUrl}
-                                isSimulation={false}
-                                onDurationKnown={(durSec) => {
-                                    setVideoDurationSec(durSec);
-                                }}
-                            />
+                            <div
+                                onPlayCapture={() => setPracticeMediaState("main-video", true)}
+                                onPauseCapture={() => setPracticeMediaState("main-video", false)}
+                                onEndedCapture={() => setPracticeMediaState("main-video", false)}
+                            >
+                                <StrictExamVideoPlayer
+                                    key={`${currentQ?.id || currentIndex}-${videoUrl}-vid`}
+                                    videoSrc={videoUrl}
+                                    isSimulation={false}
+                                    onPlayStart={() => setPracticeMediaState("main-video", true)}
+                                    onPlaybackComplete={() => setPracticeMediaState("main-video", false)}
+                                    onDurationKnown={(durSec) => {
+                                        setVideoDurationSec(durSec);
+                                    }}
+                                />
+                            </div>
                         ) : activeTrackAudioUrl ? (
                             <div className="bg-[#dcdfe5] border border-[#c6cbd1] rounded-md p-3.5 space-y-2">
                                 <audio
@@ -923,7 +953,13 @@ function CelpipListeningContent() {
                                     controls
                                     preload="metadata"
                                     src={activeTrackAudioUrl}
-                                    onError={(e) => { e.currentTarget.title = "Audio failed to load"; }}
+                                    onPlay={() => setPracticeMediaState(`seg-audio-${activeSegmentIdx}`, true)}
+                                    onPause={() => setPracticeMediaState(`seg-audio-${activeSegmentIdx}`, false)}
+                                    onEnded={() => setPracticeMediaState(`seg-audio-${activeSegmentIdx}`, false)}
+                                    onError={(e) => {
+                                        setPracticeMediaState(`seg-audio-${activeSegmentIdx}`, false);
+                                        e.currentTarget.title = "Audio failed to load";
+                                    }}
                                     className="w-full"
                                 />
                             </div>
@@ -1131,7 +1167,11 @@ function CelpipListeningContent() {
                                                 controls
                                                 preload="none"
                                                 src={item.questionAudioUrl}
+                                                onPlay={() => setPracticeMediaState(`q-audio-${item.id}`, true)}
+                                                onPause={() => setPracticeMediaState(`q-audio-${item.id}`, false)}
+                                                onEnded={() => setPracticeMediaState(`q-audio-${item.id}`, false)}
                                                 onError={(e) => {
+                                                    setPracticeMediaState(`q-audio-${item.id}`, false);
                                                     e.currentTarget.style.display = "none";
                                                     setRevealedQuestionText((prev) => ({ ...prev, [item.id]: true }));
                                                 }}
