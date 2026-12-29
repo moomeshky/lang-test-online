@@ -25,9 +25,9 @@ function UniversalPracticeBar() {
 
   const effectivePath = pathname || currentPath;
 
-  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب اصلی CELPIP، صفحات کاتالوگ تسک‌های CELPIP، و داخل محیط فعال اجرای یک آزمون ماک
+  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب‌های اصلی آزمون‌ها (CELPIP/PTE Core/TCF Canada)، صفحات کاتالوگ تسک‌های CELPIP، و داخل محیط فعال اجرای یک آزمون ماک
   const isInsideActiveMockRunner = /^\/practice\/(celpip|pte-core)\/mocks\/[^/]+/.test(effectivePath);
-  const isCelpipHub = effectivePath === "/practice/celpip" || effectivePath === "/practice/celpip/";
+  const isMainExamHub = /^\/practice\/(celpip|pte-core|tcf-canada)\/?$/.test(effectivePath);
   const isCelpipTaskCatalog =
     /^\/practice\/celpip\/(speaking|writing|reading|listening)\/\d+\/?$/.test(effectivePath) &&
     !searchParams?.has("q") &&
@@ -35,7 +35,7 @@ function UniversalPracticeBar() {
   if (
     effectivePath.includes("/mode-select") ||
     isInsideActiveMockRunner ||
-    isCelpipHub ||
+    isMainExamHub ||
     isCelpipTaskCatalog
   ) {
     return null;

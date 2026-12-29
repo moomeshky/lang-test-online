@@ -31,14 +31,17 @@
 
 /* تغییر هوشمند پالت رنگی و بوم صفحه بر اساس کاراکتر هر آزمون */
 [data-exam="pte-core"],
+[data-exam="pte_core"],
 [data-exam="pte"] {
-  --background: #f3f6fc;
-  --theme-primary: #4338ca;
-  --theme-accent: #0284c7;
-  --theme-surface: #eef2ff;
+  --background: #F4F6FB;
+  --theme-primary: #4F46E5;
+  --theme-accent: #6366F1;
+  --theme-surface: #EEF2FF;
 }
 .dark [data-exam="pte-core"],
 [data-exam="pte-core"].dark,
+.dark [data-exam="pte_core"],
+[data-exam="pte_core"].dark,
 .dark [data-exam="pte"],
 [data-exam="pte"].dark {
   --background: #070b18;
@@ -47,9 +50,9 @@
 
 [data-exam="celpip"] {
   --background: #F4F6FB;
-  --theme-primary: #be123c;
-  --theme-accent: #f43f5e;
-  --theme-surface: #fff1f2;
+  --theme-primary: #E11D48;
+  --theme-accent: #F43F5E;
+  --theme-surface: #FFF1F2;
 }
 .dark [data-exam="celpip"],
 [data-exam="celpip"].dark {
@@ -58,15 +61,20 @@
 }
 
 [data-exam="tcf-canada"],
+[data-exam="tcf_canada"],
 [data-exam="tcf"] {
-  --theme-primary: #1d4ed8;
-  --theme-accent: #3b82f6;
-  --theme-surface: #eff6ff;
+  --background: #F4F6FB;
+  --theme-primary: #2563EB;
+  --theme-accent: #3B82F6;
+  --theme-surface: #EFF6FF;
 }
 .dark [data-exam="tcf-canada"],
 [data-exam="tcf-canada"].dark,
+.dark [data-exam="tcf_canada"],
+[data-exam="tcf_canada"].dark,
 .dark [data-exam="tcf"],
 [data-exam="tcf"].dark {
+  --background: #070d1a;
   --theme-surface: #172554;
 }
 
@@ -132,6 +140,43 @@ body {
     radial-gradient(50% 44% at 14% 8%, rgba(225, 29, 72, 0.15) 0%, rgba(225, 29, 72, 0) 72%),
     radial-gradient(50% 44% at 86% 12%, rgba(99, 102, 241, 0.17) 0%, rgba(99, 102, 241, 0) 74%),
     radial-gradient(52% 44% at 50% 96%, rgba(14, 165, 233, 0.13) 0%, rgba(14, 165, 233, 0) 75%);
+}
+
+/* Signature ambient mesh glow tint per exam */
+body[data-exam="pte-core"],
+body[data-exam="pte_core"],
+body[data-exam="pte"] {
+  background-image:
+    radial-gradient(56% 48% at 10% 8%, rgba(79, 70, 229, 0.17) 0%, rgba(79, 70, 229, 0) 70%),
+    radial-gradient(54% 48% at 90% 10%, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0) 72%),
+    radial-gradient(52% 46% at 50% 94%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 74%);
+}
+
+.dark body[data-exam="pte-core"],
+.dark body[data-exam="pte_core"],
+.dark body[data-exam="pte"] {
+  background-image:
+    radial-gradient(52% 44% at 12% 8%, rgba(79, 70, 229, 0.18) 0%, rgba(79, 70, 229, 0) 72%),
+    radial-gradient(50% 44% at 88% 12%, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0) 74%),
+    radial-gradient(50% 42% at 50% 96%, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 75%);
+}
+
+body[data-exam="tcf-canada"],
+body[data-exam="tcf_canada"],
+body[data-exam="tcf"] {
+  background-image:
+    radial-gradient(56% 48% at 10% 8%, rgba(37, 99, 235, 0.165) 0%, rgba(37, 99, 235, 0) 70%),
+    radial-gradient(54% 48% at 90% 10%, rgba(14, 165, 233, 0.165) 0%, rgba(14, 165, 233, 0) 72%),
+    radial-gradient(52% 46% at 50% 94%, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 74%);
+}
+
+.dark body[data-exam="tcf-canada"],
+.dark body[data-exam="tcf_canada"],
+.dark body[data-exam="tcf"] {
+  background-image:
+    radial-gradient(52% 44% at 12% 8%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0) 72%),
+    radial-gradient(50% 44% at 88% 12%, rgba(14, 165, 233, 0.16) 0%, rgba(14, 165, 233, 0) 74%),
+    radial-gradient(50% 42% at 50% 96%, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0) 75%);
 }
 
 /* Style 8: Luminous Frosted Glassmorphism Utilities */

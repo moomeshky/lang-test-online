@@ -2,17 +2,35 @@
 
 import React, { useEffect, useRef, useState, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   Mic,
   PenTool,
   BookOpen,
   Headphones,
-  ChevronRight,
+  ChevronDown,
+  Check,
   Clock,
+  Target,
+  Info,
+  Volume2,
+  Repeat,
+  Image as ImageIcon,
+  MessageSquare,
+  HelpCircle,
+  FileText,
+  Mail,
+  ListChecks,
+  CheckSquare,
+  ArrowUpDown,
+  BookMarked,
+  CircleDot,
+  AudioLines,
+  Highlighter,
+  Keyboard,
 } from "lucide-react";
 import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
-import { FlagIcon } from "@/components/FlagIcon";
+import ExamGuideModal from "@/components/common/ExamGuideModal";
 import {
   getQuestionCountForTask,
   fetchRemoteTaskCounts,
@@ -21,6 +39,8 @@ import {
 } from "@/lib/questionsRepo";
 import { usePlatform } from "@/components/PlatformContext";
 
+type PteTileTone = "indigo" | "violet" | "sky" | "emerald" | "slate";
+
 interface PteTask {
   code: string;
   label: string;
@@ -28,6 +48,8 @@ interface PteTask {
   faName: string;
   duration: string;
   href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  tone: PteTileTone;
 }
 
 interface PteSkillSection {
@@ -40,6 +62,19 @@ interface PteSkillSection {
   icon: React.ComponentType<{ className?: string }>;
   tasks: PteTask[];
 }
+
+const PTE_TILE_STYLES: Record<PteTileTone, string> = {
+  indigo:
+    "bg-gradient-to-br from-indigo-500/18 via-indigo-500/10 to-violet-500/15 text-indigo-600 border-indigo-200/80 dark:from-indigo-500/25 dark:to-violet-500/20 dark:text-indigo-300 dark:border-indigo-400/30",
+  violet:
+    "bg-gradient-to-br from-violet-500/18 via-purple-500/10 to-indigo-500/15 text-violet-600 border-violet-200/80 dark:from-violet-500/25 dark:to-indigo-500/20 dark:text-violet-300 dark:border-violet-400/30",
+  sky:
+    "bg-gradient-to-br from-sky-500/18 via-cyan-500/10 to-indigo-500/15 text-sky-600 border-sky-200/80 dark:from-sky-500/25 dark:to-indigo-500/20 dark:text-sky-300 dark:border-sky-400/30",
+  emerald:
+    "bg-gradient-to-br from-emerald-500/16 via-teal-500/10 to-sky-500/14 text-emerald-600 border-emerald-200/80 dark:from-emerald-500/24 dark:to-sky-500/18 dark:text-emerald-300 dark:border-emerald-400/30",
+  slate:
+    "bg-gradient-to-br from-slate-500/16 via-slate-500/10 to-indigo-500/14 text-slate-700 border-slate-200/80 dark:from-slate-500/24 dark:to-indigo-500/18 dark:text-slate-200 dark:border-slate-500/30",
+};
 
 const PTE_SKILLS: PteSkillSection[] = [
   {
@@ -58,6 +93,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "روخوانی متن با تلفظ صحیح",
         duration: "35s prep • 40s rec",
         href: "/practice/pte-core/speaking/read_aloud",
+        icon: Volume2,
+        tone: "indigo",
       },
       {
         code: "repeat_sentence",
@@ -66,6 +103,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "تکرار جمله بلافاصله پس از شنیدن",
         duration: "15s rec • 10–12 items",
         href: "/practice/pte-core/speaking/repeat_sentence",
+        icon: Repeat,
+        tone: "violet",
       },
       {
         code: "describe_image",
@@ -74,6 +113,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "توصیف نمودار یا تصویر",
         duration: "25s prep • 40s rec",
         href: "/practice/pte-core/speaking/describe_image",
+        icon: ImageIcon,
+        tone: "sky",
       },
       {
         code: "respond_situation",
@@ -82,6 +123,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "پاسخ گفتاری به موقعیت کاری یا روزمره",
         duration: "20s prep • 40s rec",
         href: "/practice/pte-core/speaking/respond_situation",
+        icon: MessageSquare,
+        tone: "emerald",
       },
       {
         code: "answer_short_question",
@@ -90,6 +133,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "پاسخ کوتاه تک‌کلمه‌ای به پرسش",
         duration: "10s rec • 5–6 items",
         href: "/practice/pte-core/speaking/answer_short_question",
+        icon: HelpCircle,
+        tone: "slate",
       },
     ],
   },
@@ -109,6 +154,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "خلاصه‌سازی متن نوشتاری (۲۵ تا ۵۰ کلمه)",
         duration: "10 min • 25–50 words",
         href: "/practice/pte-core/writing/summarize_written_text",
+        icon: FileText,
+        tone: "indigo",
       },
       {
         code: "write_email",
@@ -117,6 +164,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "نگارش ایمیل کاری یا روزمره",
         duration: "9 min • 50–120 words",
         href: "/practice/pte-core/writing/write_email",
+        icon: Mail,
+        tone: "violet",
       },
     ],
   },
@@ -136,6 +185,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "پر کردن جای خالی کشویی (خواندن و نگارش)",
         duration: "2–3 min • 5–6 items",
         href: "/practice/pte-core/reading/fib_rw",
+        icon: ListChecks,
+        tone: "indigo",
       },
       {
         code: "mcm_r",
@@ -144,6 +195,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "چندگزینه‌ای چندپاسخی درک مطلب",
         duration: "1.5 min • 1–2 items",
         href: "/practice/pte-core/reading/mcm_r",
+        icon: CheckSquare,
+        tone: "violet",
       },
       {
         code: "reorder",
@@ -152,6 +205,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "مرتب‌سازی منطقی پاراگراف‌ها",
         duration: "2 min • 2–3 items",
         href: "/practice/pte-core/reading/reorder",
+        icon: ArrowUpDown,
+        tone: "sky",
       },
       {
         code: "fib_r",
@@ -160,6 +215,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "پر کردن جای خالی از بانک کلمات",
         duration: "1.5 min • 4–5 items",
         href: "/practice/pte-core/reading/fib_r",
+        icon: BookMarked,
+        tone: "emerald",
       },
       {
         code: "mcs_r",
@@ -168,6 +225,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "چندگزینه‌ای تک‌پاسخی درک مطلب",
         duration: "1 min • 1–2 items",
         href: "/practice/pte-core/reading/mcs_r",
+        icon: CircleDot,
+        tone: "slate",
       },
     ],
   },
@@ -187,6 +246,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "خلاصه‌سازی فایل صوتی (۲۰ تا ۳۰ کلمه)",
         duration: "8 min • 20–30 words",
         href: "/practice/pte-core/listening/sst",
+        icon: AudioLines,
+        tone: "indigo",
       },
       {
         code: "mcm_l",
@@ -195,6 +256,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "چندگزینه‌ای شنیداری چندپاسخی",
         duration: "1 min • 1–2 items",
         href: "/practice/pte-core/listening/mcm_l",
+        icon: CheckSquare,
+        tone: "violet",
       },
       {
         code: "fib_l",
@@ -203,6 +266,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "پر کردن جای خالی متن از روی صوت",
         duration: "1 min • 2–3 items",
         href: "/practice/pte-core/listening/fib_l",
+        icon: ListChecks,
+        tone: "sky",
       },
       {
         code: "mcs_l",
@@ -211,6 +276,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "چندگزینه‌ای شنیداری تک‌پاسخی",
         duration: "1 min • 1–2 items",
         href: "/practice/pte-core/listening/mcs_l",
+        icon: CircleDot,
+        tone: "emerald",
       },
       {
         code: "smw",
@@ -219,6 +286,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "انتخاب کلمه یا عبارت جایگزین بوق",
         duration: "45s • 1–2 items",
         href: "/practice/pte-core/listening/smw",
+        icon: HelpCircle,
+        tone: "slate",
       },
       {
         code: "hiw",
@@ -227,6 +296,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "یافتن کلمات مغایر با متن صوتی",
         duration: "1 min • 2–3 items",
         href: "/practice/pte-core/listening/hiw",
+        icon: Highlighter,
+        tone: "violet",
       },
       {
         code: "wfd",
@@ -235,6 +306,8 @@ const PTE_SKILLS: PteSkillSection[] = [
         faName: "املا و نگارش جمله از فایل صوتی",
         duration: "30s • 3–4 items",
         href: "/practice/pte-core/listening/wfd",
+        icon: Keyboard,
+        tone: "indigo",
       },
     ],
   },
@@ -242,6 +315,8 @@ const PTE_SKILLS: PteSkillSection[] = [
 
 function PteCoreDashboardContent() {
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname() || "";
   const {
     practiceMode,
     examMode,
@@ -256,10 +331,33 @@ function PteCoreDashboardContent() {
   const [activeSkill, setActiveSkill] = useState<
     "speaking" | "writing" | "reading" | "listening"
   >("speaking");
+  const [skillMenuOpen, setSkillMenuOpen] = useState<boolean>(false);
+  const skillMenuRef = useRef<HTMLDivElement>(null);
   const [liveCounts, setLiveCounts] = useState<Record<string, number> | null>(
     null
   );
   const lastSyncedUrlModeRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!skillMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        skillMenuRef.current &&
+        !skillMenuRef.current.contains(event.target as Node)
+      ) {
+        setSkillMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSkillMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [skillMenuOpen]);
 
   useEffect(() => {
     let alive = true;
@@ -305,6 +403,25 @@ function PteCoreDashboardContent() {
     }
   }, [searchParams, setActiveExam, setPracticeMode, setExamMode]);
 
+  const handleSkillSelect = (
+    next: "speaking" | "writing" | "reading" | "listening"
+  ) => {
+    setActiveSkill(next);
+    setSkillMenuOpen(false);
+    if (pathname) {
+      const params = new URLSearchParams(searchParams?.toString() || "");
+      params.set("skill", next);
+      params.set("mode", platformMode);
+      router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    }
+  };
+
+  const orderedDropdownSkills = (
+    ["listening", "reading", "writing", "speaking"] as const
+  )
+    .map((id) => PTE_SKILLS.find((s) => s.id === id))
+    .filter((s): s is PteSkillSection => Boolean(s));
+
   const currentSection =
     PTE_SKILLS.find((s) => s.id === activeSkill) || PTE_SKILLS[0];
   const ActiveIcon = currentSection.icon;
@@ -312,60 +429,147 @@ function PteCoreDashboardContent() {
   return (
     <div
       data-exam="pte-core"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-5"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 space-y-6"
     >
-      {/* نوار هویت بصری اختصاصی Pearson PTE Core (کاراکتر آبی نیلی و فیروزه‌ای مدرن پیرسون) */}
-      <div
-        className="relative overflow-hidden rounded-2xl border border-indigo-200/85 dark:border-indigo-900/65 bg-gradient-to-l from-indigo-50/95 via-card to-sky-50/55 dark:from-indigo-950/45 dark:via-card dark:to-slate-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(79,70,229,0.08) 1px, transparent 0)",
-          backgroundSize: "18px 18px",
-        }}
-      >
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="h-10 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-indigo-200/80 dark:border-indigo-800/70 flex items-center justify-center gap-1.5 shrink-0 shadow-2xs">
-            <FlagIcon country="ca" className="w-4 h-3 rounded-xs object-cover" />
-            <FlagIcon country="gb" className="w-4 h-3 rounded-xs object-cover" />
+      {/* Airy Unboxed Hero Row — Interactive Skill Switcher Dropdown + Royal Indigo Mock CTA */}
+      <header className="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div className="relative min-w-0" ref={skillMenuRef}>
+          <button
+            type="button"
+            onClick={() => setSkillMenuOpen((prev) => !prev)}
+            aria-expanded={skillMenuOpen}
+            aria-haspopup="menu"
+            aria-label="تغییر مهارت PTE Core"
+            className="group inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-2.5 py-1.5 -mx-2.5 hover:bg-white/75 dark:hover:bg-slate-900/70 hover:backdrop-blur-md border border-transparent hover:border-slate-200/80 dark:hover:border-slate-700/70 hover:shadow-2xs transition-all cursor-pointer text-start"
+          >
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                <ActiveIcon className="w-4.5 h-4.5" />
+              </span>
+              <span>{currentSection.faTitle}</span>
+            </h1>
             <span
               dir="ltr"
-              className="font-en font-black text-xs text-indigo-700 dark:text-indigo-300 tracking-tight"
+              className="font-en text-sm sm:text-base font-bold text-slate-400 dark:text-slate-500 tracking-tight"
             >
-              PTE
+              {currentSection.title} Hub
             </span>
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1
-                dir="ltr"
-                className="text-sm sm:text-base font-black text-text-main font-en tracking-tight"
-              >
-                Pearson PTE Core
-              </h1>
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100/85 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border border-indigo-200/75 dark:border-indigo-800/60">
-                ارزیابی کامپیوتری Pearson AI
-              </span>
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/75 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-slate-500 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors shrink-0">
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  skillMenuOpen ? "rotate-180" : ""
+                }`}
+              />
+            </span>
+          </button>
+
+          {skillMenuOpen && (
+            <div
+              role="menu"
+              aria-label="انتخاب مهارت PTE Core"
+              className="absolute start-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white/90 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/80 shadow-xl p-2 space-y-1 z-50"
+            >
+              <div className="px-3 pt-1 pb-1.5 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span className="font-bold text-slate-700 dark:text-slate-200">
+                  انتخاب مهارت PTE Core
+                </span>
+                <span
+                  dir="ltr"
+                  className="font-en text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700"
+                >
+                  Esc
+                </span>
+              </div>
+
+              {orderedDropdownSkills.map((skill) => {
+                const SkillIcon = skill.icon;
+                const isActive = skill.id === activeSkill;
+                return (
+                  <button
+                    key={skill.id}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => handleSkillSelect(skill.id)}
+                    className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-start transition cursor-pointer ${
+                      isActive
+                        ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs"
+                        : "text-slate-800 dark:text-slate-100 hover:bg-slate-100/85 dark:hover:bg-slate-800/80"
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                          isActive
+                            ? "bg-white/15 text-white dark:bg-slate-900/15 dark:text-slate-950"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200"
+                        }`}
+                      >
+                        <SkillIcon className="w-4 h-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold leading-tight truncate">
+                          {skill.faTitle}
+                        </div>
+                        <div
+                          dir="ltr"
+                          className={`text-[11px] font-en font-semibold leading-tight text-end ${
+                            isActive
+                              ? "text-slate-300 dark:text-slate-600"
+                              : "text-slate-500 dark:text-slate-400"
+                          }`}
+                        >
+                          {skill.title}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span
+                        dir="ltr"
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-en font-bold ${
+                          isActive
+                            ? "bg-white/15 text-white dark:bg-slate-900/15 dark:text-slate-950"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                        }`}
+                      >
+                        {skill.tasks.length}
+                      </span>
+                      {isActive && <Check className="w-4 h-4 shrink-0" />}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-[11px] text-text-muted truncate">
-              {currentSection.faTitle} — تسک‌های تلفیقی و زمان‌بندی استاندارد پیرسون کور
-            </p>
-          </div>
+          )}
         </div>
 
-        <div
-          dir="ltr"
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-indigo-200/80 dark:border-indigo-800/60 text-xs font-en font-bold text-indigo-800 dark:text-indigo-200 shrink-0"
-        >
-          <ActiveIcon className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-          <span>{currentSection.title}</span>
-          <span className="text-indigo-300 dark:text-indigo-700">•</span>
-          <span>{currentSection.totalTasks}</span>
-          <span className="text-indigo-300 dark:text-indigo-700">•</span>
-          <span>{currentSection.durationBadge}</span>
-        </div>
-      </div>
+        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          <Link
+            href="/practice/pte-core/mocks"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-500/20 transition-colors whitespace-nowrap"
+          >
+            <Target className="w-4 h-4 shrink-0" />
+            <span>آزمون کامل ماک PTE</span>
+          </Link>
 
-      {/* Balanced Symmetric Task Grid — PTE Core Royal Indigo & Cyan Character */}
+          <ExamGuideModal
+            examKey="pte-core"
+            trigger={(open) => (
+              <button
+                type="button"
+                onClick={open}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white bg-white/75 dark:bg-slate-900/75 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 backdrop-blur-md transition-colors cursor-pointer whitespace-nowrap"
+                title="راهنما و ساختار رسمی آزمون PTE Core"
+              >
+                <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span>راهنما</span>
+              </button>
+            )}
+          />
+        </div>
+      </header>
+
+      {/* Centered Vertical Bento Task Grid — Unified Glass × Obsidian (Royal Indigo Accent) */}
       <div className={`grid gap-4 ${currentSection.gridCols}`}>
         {currentSection.tasks.map((task) => {
           const canonical = canonicalTaskCode(
@@ -382,77 +586,96 @@ function PteCoreDashboardContent() {
             liveCount > 0
               ? liveCount
               : getQuestionCountForTask("pte", currentSection.id, task.code);
+          const TaskIcon = task.icon;
+          const tileStyle = PTE_TILE_STYLES[task.tone];
 
           return (
-            <Link
+            <div
               key={task.code}
-              href={`${task.href}?mode=${platformMode}`}
-              className="group relative overflow-hidden rounded-2xl bg-card border border-indigo-200/85 dark:border-indigo-900/55 hover:border-indigo-500 dark:hover:border-indigo-400 p-5 pr-6 flex flex-col justify-between gap-4 shadow-xs hover:shadow-lg hover:shadow-indigo-500/15 hover:-translate-y-0.5 transition-all duration-200"
+              className="glass-card group relative overflow-hidden rounded-3xl p-5 flex flex-col items-center text-center gap-3.5"
             >
-              {/* خط عمودی سمت راست اختصاصی PTE Core (متمایز از نوار افقی بالای کارت‌های CELPIP) */}
-              <div className="absolute inset-y-3 right-0 w-1.5 rounded-l-full bg-gradient-to-b from-indigo-600 via-blue-500 to-cyan-400 opacity-90 group-hover:opacity-100 group-hover:inset-y-0 group-hover:rounded-none transition-all duration-200" />
-
-              <div className="space-y-3 pt-0.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    dir="ltr"
-                    className="px-3 py-1 rounded-lg border font-mono font-black text-sm tracking-tight transition-colors bg-indigo-50 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800/70 text-indigo-700 dark:text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600"
-                  >
-                    {task.label}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50/60 dark:bg-indigo-950/40 text-text-muted font-bold text-[11px] border border-indigo-200/70 dark:border-indigo-900/55"
-                    dir="rtl"
-                  >
-                    <span className="font-mono text-indigo-800 dark:text-indigo-200">
-                      {questionCount}
-                    </span>{" "}
-                    تمرین
-                  </span>
-                </div>
-
-                <div className="space-y-1">
-                  <h3
-                    dir="ltr"
-                    className="text-base font-black text-text-main font-en leading-snug transition-colors text-end group-hover:text-indigo-700 dark:group-hover:text-indigo-300"
-                  >
-                    {task.name}
-                  </h3>
-                  <div
-                    className="text-xs font-semibold text-text-muted leading-snug"
-                    dir="rtl"
-                  >
-                    {task.faName}
-                  </div>
-                </div>
+              {/* Gradient Icon Tile */}
+              <div
+                className={`w-16 h-16 rounded-2xl border flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105 ${tileStyle}`}
+              >
+                <TaskIcon className="w-8 h-8" />
               </div>
 
-              <div className="pt-3 border-t border-indigo-100 dark:border-indigo-950/70 flex items-center justify-between gap-2">
+              {/* Acronym & Question Count Pills */}
+              <div className="flex items-center justify-center gap-1.5 flex-wrap">
                 <span
                   dir="ltr"
-                  className="inline-flex items-center gap-1 text-[11px] font-en font-semibold text-text-muted"
+                  className="px-2.5 py-0.5 rounded-full bg-slate-900/6 dark:bg-white/10 font-mono font-extrabold text-[11px] text-slate-800 dark:text-slate-200 tracking-tight"
                 >
-                  <Clock className="w-3.5 h-3.5 shrink-0 text-indigo-500 dark:text-sky-400" />
-                  {task.duration}
+                  {task.label}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 text-xs font-extrabold group-hover:gap-1.5 transition-all ${
-                    isSimulation
-                      ? "text-rose-700 dark:text-rose-400"
-                      : "text-indigo-700 dark:text-sky-400"
-                  }`}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 font-bold text-[11px] border border-slate-200/70 dark:border-slate-700/60"
                   dir="rtl"
                 >
                   <span
-                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                      isSimulation ? "bg-rose-600" : "bg-emerald-500"
-                    }`}
-                  />
-                  <span>{isSimulation ? "شروع آزمون" : "تمرین آزاد"}</span>
-                  <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                    className="font-mono font-black text-slate-900 dark:text-white"
+                    suppressHydrationWarning
+                  >
+                    {questionCount}
+                  </span>{" "}
+                  تمرین
                 </span>
               </div>
-            </Link>
+
+              {/* Title & Persian Subtitle */}
+              <div className="space-y-1">
+                <h3
+                  dir="ltr"
+                  className="text-base font-black text-slate-900 dark:text-white font-en leading-snug transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-400"
+                >
+                  {task.name}
+                </h3>
+                <div
+                  className="text-xs font-semibold text-slate-500 dark:text-slate-400 leading-relaxed"
+                  dir="rtl"
+                >
+                  {task.faName}
+                </div>
+              </div>
+
+              {/* Single-Line Timing */}
+              <span
+                dir="ltr"
+                className="inline-flex items-center justify-center gap-1.5 text-[11px] font-en font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap tracking-tight"
+              >
+                <Clock className="w-3.5 h-3.5 shrink-0 text-indigo-500 dark:text-indigo-400" />
+                {task.duration}
+              </span>
+
+              {/* Dual Action Buttons Row: Practice (Obsidian) + Simulator (Outline) */}
+              <div
+                className="mt-auto w-full pt-2 flex items-center gap-2"
+                dir="rtl"
+              >
+                <Link
+                  href={`${task.href}?mode=practice`}
+                  onClick={() => {
+                    setPracticeMode("practice");
+                    setExamMode("practice");
+                  }}
+                  className="flex-1 inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-indigo-600 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-indigo-500 dark:hover:text-white shadow-sm transition-colors whitespace-nowrap"
+                >
+                  تمرین آزاد
+                </Link>
+                <Link
+                  href={`${task.href}?mode=simulation`}
+                  onClick={() => {
+                    setPracticeMode("simulator");
+                    setExamMode("simulation");
+                  }}
+                  title="شبیه‌ساز رسمی: تایمر واقعی Pearson و قفل راهنما تا ثبت پاسخ"
+                  className="inline-flex items-center justify-center rounded-xl py-2.5 px-3.5 text-xs sm:text-sm font-medium bg-white/80 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700/70 transition-colors whitespace-nowrap shrink-0"
+                >
+                  شبیه‌ساز
+                </Link>
+              </div>
+            </div>
           );
         })}
       </div>
