@@ -105,11 +105,11 @@ export default function ExamModeSwitcher({
     <div
       dir="rtl"
       data-exam={resolvedExamKey}
-      className={`glass-surface w-full min-h-[48px] px-3 py-2 rounded-2xl flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-all ${!isMocksPage && !isSimulation ? "ring-1 ring-emerald-500/20 dark:ring-emerald-400/20" : !isMocksPage && isSimulation ? "ring-1 ring-rose-500/20 dark:ring-rose-400/20" : ""} ${className}`}
+      className={`w-full min-h-[42px] py-0.5 flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-all ${className}`}
     >
       {/* 1. Right Side (RTL): Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
       <div
-        className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-md p-1 rounded-xl border border-white/85 dark:border-slate-700/60 inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar shadow-2xs"
+        className="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/70 inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar shadow-xs"
         role="radiogroup"
         aria-label="انتخاب حالت آزمون"
       >
@@ -118,7 +118,7 @@ export default function ExamModeSwitcher({
           onClick={() => handleSelect("practice")}
           className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && !isSimulation
-              ? "bg-emerald-600 text-white shadow-2xs"
+              ? "bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isMocksPage && !isSimulation}
@@ -133,7 +133,7 @@ export default function ExamModeSwitcher({
           onClick={() => handleSelect("simulation")}
           className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && isSimulation
-              ? "bg-rose-600 text-white shadow-2xs"
+              ? "bg-rose-600 text-white shadow-xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isMocksPage && isSimulation}
@@ -150,11 +150,11 @@ export default function ExamModeSwitcher({
             className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isMocksPage
                 ? resolvedExamKey === "pte-core"
-                  ? "bg-indigo-900 text-white shadow-2xs"
-                  : "bg-rose-900 text-white shadow-2xs"
+                  ? "bg-indigo-900 text-white shadow-xs"
+                  : "bg-slate-900 text-white shadow-xs"
                 : resolvedExamKey === "pte-core"
                 ? "text-indigo-800 dark:text-indigo-300 hover:bg-indigo-900/10"
-                : "text-rose-800 dark:text-rose-300 hover:bg-rose-900/10"
+                : "text-rose-700 dark:text-rose-300 hover:bg-rose-500/10"
             }`}
             aria-checked={isMocksPage}
             role="radio"
