@@ -35,6 +35,72 @@ interface ProgressiveAuthModalProps {
   customSubtitle?: string;
 }
 
+const AUTH_TIMEOUT_MS = 15000;
+
+function withAuthTimeout<T>(promise: Promise<T>, label: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new Error(`AUTH_TIMEOUT:${label}`));
+    }, AUTH_TIMEOUT_MS);
+    promise.then(
+      (val) => {
+        clearTimeout(timer);
+        resolve(val);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
+function mapAuthErrorToFa(err: unknown): string {
+  const raw =
+    err instanceof Error
+      ? err.message
+      : typeof err === "object" && err !== null && "message" in err
+      ? String((err as { message?: unknown }).message || "")
+      : String(err || "");
+  const lower = raw.toLowerCase();
+
+  if (raw.startsWith("AUTH_TIMEOUT")) {
+    return "پاسخ سرور بیش از حد طول کشید (۱۵ ثانیه). لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.";
+  }
+  if (lower.includes("invalid login credentials")) {
+    return "ایمیل یا گذرواژه وارد شده صحیح نمی‌باشد.";
+  }
+  if (lower.includes("email not confirmed")) {
+    return "ایمیل شما هنوز تأیید نشده است. لطفاً صندوق ورودی یا پوشه Spam ایمیل خود را بررسی کنید.";
+  }
+  if (
+    lower.includes("user already registered") ||
+    lower.includes("already been registered") ||
+    lower.includes("already exists")
+  ) {
+    return "این ایمیل قبلاً ثبت‌نام شده است. لطفاً گزینه «ورود به حساب» را انتخاب کنید.";
+  }
+  if (lower.includes("password should be at least") || lower.includes("weak_password")) {
+    return "گذرواژه ضعیف یا کوتاه است. لطفاً حداقل ۶ کاراکتر وارد کنید.";
+  }
+  if (
+    lower.includes("rate limit") ||
+    lower.includes("too many requests") ||
+    lower.includes("for security purposes")
+  ) {
+    return "تعداد درخواست‌ها بیش از حد مجاز بوده است. لطفاً یک دقیقه دیگر دوباره تلاش کنید.";
+  }
+  if (
+    lower.includes("failed to fetch") ||
+    lower.includes("networkerror") ||
+    lower.includes("load failed") ||
+    lower.includes("network")
+  ) {
+    return "خطا در برقراری ارتباط با سرور. لطفاً اتصال اینترنت خود را بررسی کنید.";
+  }
+  return raw || "خطا در پردازش درخواست ورود/ثبت‌نام. لطفاً دوباره تلاش کنید.";
+}
+
 export default function ProgressiveAuthModal({
   isOpen,
   onClose,
@@ -67,6 +133,8 @@ export default function ProgressiveAuthModal({
         latestScore: summary.latestScore,
         latestBenchmark: summary.latestBenchmark,
       });
+      setIsLoading(false);
+      setGoogleLoading(false);
       setErrorMessage(null);
       setSuccessNotice(null);
     }
@@ -128,11 +196,14 @@ export default function ProgressiveAuthModal({
   // Complete post-auth actions: sync local guest data and notify caller
   const handleAuthComplete = async (userId: string, token?: string) => {
     try {
-      await syncGuestDataToAccount(userId, token);
+      await Promise.race([
+        syncGuestDataToAccount(userId, token),
+        new Promise<void>((resolve) => setTimeout(resolve, 6000)),
+      ]);
     } catch (e) {
       console.warn("[ProgressiveAuthModal] Auto-sync notice:", e);
     }
-    setSuccessNotice("اطلاعات شما با موفقیت ذخیره شد.");
+    setSuccessNotice("ورود با موفقیت انجام شد و اطلاعات شما ذخیره گردید.");
     setTimeout(() => {
       onClose();
       if (onSuccess) onSuccess();
@@ -143,10 +214,10 @@ export default function ProgressiveAuthModal({
   const handleGoogleSignIn = async () => {
     setGoogleLoading(true);
     setErrorMessage(null);
+    setSuccessNotice(null);
     const supabase = getSupabaseClient();
 
     if (!supabase) {
-      // Local dev bypass
       setTimeout(() => {
         setGoogleLoading(false);
         try {
@@ -160,26 +231,34 @@ export default function ProgressiveAuthModal({
             })
           );
         } catch {}
-        handleAuthComplete("google-demo-user");
+        void handleAuthComplete("google-demo-user");
       }, 700);
       return;
     }
 
     try {
-      const returnUrl = typeof window !== "undefined" ? window.location.pathname + window.location.search : "/dashboard";
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback?returnTo=${encodeURIComponent(
-            returnUrl
-          )}`,
-        },
-      });
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const returnUrl =
+        typeof window !== "undefined"
+          ? window.location.pathname + window.location.search
+          : "/dashboard";
+      const { error } = await withAuthTimeout(
+        supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: `${origin}/auth/callback?returnTo=${encodeURIComponent(
+              returnUrl
+            )}`,
+          },
+        }),
+        "google_oauth"
+      );
 
       if (error) throw error;
-    } catch (err: any) {
+    } catch (err: unknown) {
+      console.error("[ProgressiveAuthModal] Google OAuth failed:", err);
+      setErrorMessage(mapAuthErrorToFa(err));
       setGoogleLoading(false);
-      setErrorMessage(err.message || "خطا در برقراری ارتباط با گوگل.");
     }
   };
 
@@ -187,6 +266,7 @@ export default function ProgressiveAuthModal({
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    setSuccessNotice(null);
 
     if (!email.trim() || !email.includes("@")) {
       setErrorMessage("لطفاً یک آدرس ایمیل معتبر وارد فرمایید.");
@@ -207,7 +287,6 @@ export default function ProgressiveAuthModal({
     const supabase = getSupabaseClient();
 
     if (!supabase) {
-      // Offline fallback
       setTimeout(() => {
         setIsLoading(false);
         const demoId = `user_${Date.now()}`;
@@ -222,55 +301,62 @@ export default function ProgressiveAuthModal({
             })
           );
         } catch {}
-        handleAuthComplete(demoId);
+        void handleAuthComplete(demoId);
       }, 600);
       return;
     }
 
     try {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
       if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
-          password,
-          options: {
-            emailRedirectTo: `${typeof window !== "undefined" ? window.location.origin : ""}/auth/callback`,
-            data: {
-              full_name: fullName.trim(),
+        const { data, error } = await withAuthTimeout(
+          supabase.auth.signUp({
+            email: email.trim(),
+            password,
+            options: {
+              emailRedirectTo: `${origin}/auth/callback`,
+              data: {
+                full_name: fullName.trim(),
+                name: fullName.trim(),
+              },
             },
-          },
-        });
+          }),
+          "email_signup"
+        );
 
         if (error) throw error;
 
         if (data.session) {
-          handleAuthComplete(data.session.user.id, data.session.access_token);
+          await handleAuthComplete(data.session.user.id, data.session.access_token);
+        } else if (data.user) {
+          setSuccessNotice(
+            "حساب شما ایجاد شد! لینک تأیید به ایمیل شما ارسال گردید. لطفاً صندوق ورودی (Inbox) یا پوشه Spam ایمیل خود را بررسی کنید."
+          );
         } else {
-          setSuccessNotice("لینک تأیید به ایمیل شما ارسال شد. حساب ایجاد گردید.");
-          setTimeout(() => {
-            onClose();
-            if (onSuccess) onSuccess();
-          }, 1500);
+          setErrorMessage("پاسخ معتبری از سرور دریافت نشد. لطفاً دوباره تلاش کنید.");
         }
       } else {
-        // Sign In
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
+        const { data, error } = await withAuthTimeout(
+          supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+          }),
+          "email_signin"
+        );
 
         if (error) throw error;
 
         if (data.session) {
-          handleAuthComplete(data.session.user.id, data.session.access_token);
+          await handleAuthComplete(data.session.user.id, data.session.access_token);
+        } else {
+          setErrorMessage("نشست کاربری ایجاد نشد. لطفاً ایمیل خود را تأیید کرده یا دوباره تلاش کنید.");
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      console.error(`[ProgressiveAuthModal] ${mode} failed:`, err);
+      setErrorMessage(mapAuthErrorToFa(err));
+    } finally {
       setIsLoading(false);
-      setErrorMessage(
-        err.message?.includes("Invalid login credentials")
-          ? "ایمیل یا گذرواژه وارد شده صحیح نمی‌باشد."
-          : err.message || "خطا در پردازش درخواست ورود/ثبت‌نام."
-      );
     }
   };
 

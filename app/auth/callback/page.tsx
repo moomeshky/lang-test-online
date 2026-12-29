@@ -41,8 +41,17 @@ function CallbackHandler() {
       }
 
       try {
+        const oauthError = searchParams.get("error_description") || searchParams.get("error");
+        if (oauthError) {
+          console.error("[AuthCallback] OAuth returned error:", oauthError);
+          setStatus("خطا در احراز هویت: " + oauthError);
+          setTimeout(() => router.push("/auth/login"), 2500);
+          return;
+        }
+
         const { data: { session }, error } = await supabase.auth.getSession();
         if (error) {
+          console.error("[AuthCallback] getSession error:", error);
           setStatus("خطا در بازیابی نشست کاربر: " + error.message);
           setTimeout(() => router.push("/auth/login"), 2000);
           return;

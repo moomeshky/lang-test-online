@@ -38,10 +38,66 @@ export default function SignUpForm({
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+
+  const withAuthTimeout = <T,>(promise: Promise<T>, label: string): Promise<T> =>
+    new Promise<T>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`AUTH_TIMEOUT:${label}`)), 15000);
+      promise.then(
+        (v) => {
+          clearTimeout(timer);
+          resolve(v);
+        },
+        (e) => {
+          clearTimeout(timer);
+          reject(e);
+        }
+      );
+    });
+
+  const mapAuthErrorToFa = (err: unknown): string => {
+    const raw =
+      err instanceof Error
+        ? err.message
+        : typeof err === "object" && err !== null && "message" in err
+        ? String((err as { message?: unknown }).message || "")
+        : String(err || "");
+    const lower = raw.toLowerCase();
+    if (raw.startsWith("AUTH_TIMEOUT")) {
+      return "پاسخ سرور بیش از حد طول کشید (۱۵ ثانیه). لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.";
+    }
+    if (
+      lower.includes("user already registered") ||
+      lower.includes("already been registered") ||
+      lower.includes("already exists")
+    ) {
+      return "این ایمیل قبلاً ثبت‌نام شده است. لطفاً وارد حساب خود شوید.";
+    }
+    if (lower.includes("password should be at least") || lower.includes("weak_password")) {
+      return "گذرواژه باید حداقل شامل ۶ کاراکتر باشد.";
+    }
+    if (
+      lower.includes("rate limit") ||
+      lower.includes("too many requests") ||
+      lower.includes("for security purposes")
+    ) {
+      return "تعداد درخواست‌ها بیش از حد مجاز بوده است. لطفاً یک دقیقه دیگر دوباره تلاش کنید.";
+    }
+    if (
+      lower.includes("failed to fetch") ||
+      lower.includes("networkerror") ||
+      lower.includes("load failed") ||
+      lower.includes("network")
+    ) {
+      return "خطا در برقراری ارتباط با سرور. لطفاً اتصال اینترنت خود را بررسی کنید.";
+    }
+    return raw || "خطای غیرمنتظره در ثبت‌نام";
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    setSuccessMessage(null);
 
     // 1. Validation
     if (!fullName.trim()) {
@@ -94,23 +150,22 @@ export default function SignUpForm({
       const trimmedName = fullName.trim();
 
       // Sign up with full_name metadata
-      const { data, error } = await supabase.auth.signUp({
-        email: trimmedEmail,
-        password,
-        options: {
-          data: {
-            full_name: trimmedName,
-            name: trimmedName,
+      const { data, error } = await withAuthTimeout(
+        supabase.auth.signUp({
+          email: trimmedEmail,
+          password,
+          options: {
+            data: {
+              full_name: trimmedName,
+              name: trimmedName,
+            },
+            emailRedirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
           },
-          emailRedirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
-        },
-      });
+        }),
+        "email_signup"
+      );
 
-      if (error) {
-        setErrorMessage(error.message);
-        setIsLoading(false);
-        return;
-      }
+      if (error) throw error;
 
       // Sync to localStorage for instant local experience
       try {
@@ -126,10 +181,11 @@ export default function SignUpForm({
       } catch {}
 
       if (data.session) {
-        // Direct session created without email confirmation requirement
         router.push(returnTo || "/dashboard");
       } else {
-        // Email verification required: redirect to verify-email page
+        setSuccessMessage(
+          "حساب کاربری ایجاد شد! لینک تأیید به ایمیل شما ارسال گردید. لطفاً صندوق ورودی (Inbox) یا پوشه Spam را بررسی کنید."
+        );
         if (onSuccess) {
           onSuccess(trimmedEmail);
         } else {
@@ -137,8 +193,9 @@ export default function SignUpForm({
         }
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "خطای غیرمنتظره در ثبت‌نام";
-      setErrorMessage(msg);
+      console.error("[SignUpForm] Sign up failed:", err);
+      setErrorMessage(mapAuthErrorToFa(err));
+    } finally {
       setIsLoading(false);
     }
   };
@@ -146,6 +203,7 @@ export default function SignUpForm({
   const handleGoogleSignUp = async () => {
     setGoogleLoading(true);
     setErrorMessage(null);
+    setSuccessMessage(null);
     const supabase = getSupabaseClient();
 
     if (!supabase) {
@@ -156,19 +214,19 @@ export default function SignUpForm({
 
     try {
       const origin = typeof window !== "undefined" ? window.location.origin : "";
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
-        },
-      });
-      if (error) {
-        setErrorMessage(error.message);
-        setGoogleLoading(false);
-      }
+      const { error } = await withAuthTimeout(
+        supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
+          },
+        }),
+        "google_oauth"
+      );
+      if (error) throw error;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "خطای ورود با گوگل";
-      setErrorMessage(msg);
+      console.error("[SignUpForm] Google OAuth failed:", err);
+      setErrorMessage(mapAuthErrorToFa(err));
       setGoogleLoading(false);
     }
   };
@@ -215,11 +273,17 @@ export default function SignUpForm({
         </span>
       </div>
 
-      {/* Error Feedback */}
+      {/* Error / Success Feedback */}
       {errorMessage && (
         <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
           <span>{errorMessage}</span>
+        </div>
+      )}
+      {successMessage && (
+        <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+          <span>{successMessage}</span>
         </div>
       )}
 

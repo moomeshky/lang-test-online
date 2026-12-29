@@ -89,6 +89,66 @@ function LoginForm() {
     }
   };
 
+  const withAuthTimeout = <T,>(promise: Promise<T>, label: string): Promise<T> =>
+    new Promise<T>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`AUTH_TIMEOUT:${label}`)), 15000);
+      promise.then(
+        (v) => {
+          clearTimeout(timer);
+          resolve(v);
+        },
+        (e) => {
+          clearTimeout(timer);
+          reject(e);
+        }
+      );
+    });
+
+  const mapAuthErrorToFa = (err: unknown): string => {
+    const raw =
+      err instanceof Error
+        ? err.message
+        : typeof err === "object" && err !== null && "message" in err
+        ? String((err as { message?: unknown }).message || "")
+        : String(err || "");
+    const lower = raw.toLowerCase();
+    if (raw.startsWith("AUTH_TIMEOUT")) {
+      return "پاسخ سرور بیش از حد طول کشید (۱۵ ثانیه). لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.";
+    }
+    if (lower.includes("invalid login credentials")) {
+      return "ایمیل یا رمز عبور وارد شده نادرست است.";
+    }
+    if (lower.includes("email not confirmed")) {
+      return "ایمیل شما هنوز تأیید نشده است. لطفاً صندوق ورودی یا پوشه Spam ایمیل خود را بررسی کنید.";
+    }
+    if (
+      lower.includes("user already registered") ||
+      lower.includes("already been registered") ||
+      lower.includes("already exists")
+    ) {
+      return "این ایمیل قبلاً ثبت‌نام شده است. لطفاً از تب ورود وارد حساب خود شوید.";
+    }
+    if (lower.includes("password should be at least") || lower.includes("weak_password")) {
+      return "رمز عبور باید حداقل ۶ کاراکتر باشد.";
+    }
+    if (
+      lower.includes("rate limit") ||
+      lower.includes("too many requests") ||
+      lower.includes("for security purposes")
+    ) {
+      return "تعداد درخواست‌ها بیش از حد مجاز بوده است. لطفاً یک دقیقه دیگر دوباره تلاش کنید.";
+    }
+    if (
+      lower.includes("failed to fetch") ||
+      lower.includes("networkerror") ||
+      lower.includes("load failed") ||
+      lower.includes("network")
+    ) {
+      return "خطا در برقراری ارتباط با سرور. لطفاً اتصال اینترنت خود را بررسی کنید.";
+    }
+    return raw || "خطای غیرمنتظره در فرآیند احراز هویت";
+  };
+
   // Google OAuth sign-in
   const handleGoogleSignIn = async () => {
     setGoogleLoading(true);
@@ -96,7 +156,6 @@ function LoginForm() {
     const supabase = getSupabaseClient();
 
     if (!supabase) {
-      // Fallback in local development without Supabase keys: proceed via demo session
       setGoogleLoading(false);
       localStorage.setItem("lang_auth_user", JSON.stringify({ email: "google.candidate@example.com", name: "Google Candidate" }));
       await handlePostAuthRedirect();
@@ -105,20 +164,20 @@ function LoginForm() {
 
     try {
       const origin = typeof window !== "undefined" ? window.location.origin : "";
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
-        },
-      });
+      const { error } = await withAuthTimeout(
+        supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
+          },
+        }),
+        "google_oauth"
+      );
 
-      if (error) {
-        setErrorMessage(error.message || "خطا در برقراری ارتباط با گوگل. لطفاً دوباره تلاش کنید.");
-        setGoogleLoading(false);
-      }
+      if (error) throw error;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "خطای غیرمنتظره در احراز هویت با گوگل";
-      setErrorMessage(msg);
+      console.error("[LoginPage] Google OAuth failed:", err);
+      setErrorMessage(mapAuthErrorToFa(err));
       setGoogleLoading(false);
     }
   };
@@ -171,18 +230,18 @@ function LoginForm() {
 
     try {
       if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
-          password,
-        });
+        const { data, error } = await withAuthTimeout(
+          supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password,
+          }),
+          "email_signin"
+        );
 
-        if (error) {
-          setErrorMessage(
-            error.message.includes("Invalid login credentials")
-              ? "ایمیل یا رمز عبور وارد شده نادرست است."
-              : error.message
-          );
-          setIsLoading(false);
+        if (error) throw error;
+
+        if (!data.session) {
+          setErrorMessage("نشست کاربری ایجاد نشد. لطفاً ایمیل خود را تأیید کرده یا دوباره تلاش کنید.");
           return;
         }
 
@@ -192,23 +251,22 @@ function LoginForm() {
         const trimmedEmail = email.trim();
         const trimmedName = fullName.trim();
 
-        const { data, error } = await supabase.auth.signUp({
-          email: trimmedEmail,
-          password,
-          options: {
-            data: {
-              full_name: trimmedName,
-              name: trimmedName,
+        const { data, error } = await withAuthTimeout(
+          supabase.auth.signUp({
+            email: trimmedEmail,
+            password,
+            options: {
+              data: {
+                full_name: trimmedName,
+                name: trimmedName,
+              },
+              emailRedirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
             },
-            emailRedirectTo: `${origin}/auth/callback${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`,
-          },
-        });
+          }),
+          "email_signup"
+        );
 
-        if (error) {
-          setErrorMessage(error.message);
-          setIsLoading(false);
-          return;
-        }
+        if (error) throw error;
 
         try {
           localStorage.setItem(
@@ -225,12 +283,16 @@ function LoginForm() {
         if (data.session) {
           await handlePostAuthRedirect();
         } else {
+          setSuccessMessage(
+            "ثبت‌نام انجام شد! لینک تأیید به ایمیل شما ارسال گردید. لطفاً صندوق ورودی یا پوشه Spam را بررسی کنید."
+          );
           router.push(`/auth/verify-email?email=${encodeURIComponent(trimmedEmail)}`);
         }
       }
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "خطای غیرمنتظره در فرآیند احراز هویت";
-      setErrorMessage(msg);
+      console.error(`[LoginPage] ${mode} failed:`, err);
+      setErrorMessage(mapAuthErrorToFa(err));
+    } finally {
       setIsLoading(false);
     }
   };
