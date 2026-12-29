@@ -3,7 +3,7 @@
 import React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { usePlatform, type ExamMode } from "@/components/PlatformContext";
-import { BookOpen, Trophy, Sparkles, ShieldCheck, Target } from "lucide-react";
+import { BookOpen, Trophy, Target, Info } from "lucide-react";
 import ExamGuideModal from "@/components/common/ExamGuideModal";
 ​
 export interface ExamModeSwitcherProps {
@@ -63,6 +63,8 @@ export default function ExamModeSwitcher({
       : "pte-core");
   const isWritingPage = pathname.includes("/writing");
   const isReadingPage = pathname.includes("/reading");
+  const isActivePracticePage =
+    /^\/practice\/[^/]+\/(speaking|writing|reading|listening)(\/|$)/.test(lowerPath);
   const isMocksPage =
     pathname.startsWith("/practice/celpip/mocks") ||
     pathname.startsWith("/practice/pte-core/mocks");
@@ -105,20 +107,20 @@ export default function ExamModeSwitcher({
     <div
       dir="rtl"
       data-exam={resolvedExamKey}
-      className={`w-full min-h-[42px] py-0.5 flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-all ${className}`}
+      className={`w-full min-h-[36px] flex flex-wrap items-center justify-between gap-2 min-w-0 select-none transition-all ${className}`}
     >
-      {/* 1. Right Side (RTL): Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
+      {/* 1. Right Side (RTL): Compact Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
       <div
-        className="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/70 inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar shadow-xs"
+        className="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl p-0.5 rounded-xl border border-slate-200/80 dark:border-slate-700/70 inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar shadow-2xs"
         role="radiogroup"
         aria-label="انتخاب حالت آزمون"
       >
         <button
           type="button"
           onClick={() => handleSelect("practice")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+          className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && !isSimulation
-              ? "bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-xs"
+              ? "bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isMocksPage && !isSimulation}
@@ -131,9 +133,9 @@ export default function ExamModeSwitcher({
         <button
           type="button"
           onClick={() => handleSelect("simulation")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+          className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && isSimulation
-              ? "bg-rose-600 text-white shadow-xs"
+              ? "bg-rose-600 text-white shadow-2xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isMocksPage && isSimulation}
@@ -147,14 +149,14 @@ export default function ExamModeSwitcher({
           <button
             type="button"
             onClick={handleSelectMock}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
               isMocksPage
                 ? resolvedExamKey === "pte-core"
-                  ? "bg-indigo-900 text-white shadow-xs"
-                  : "bg-slate-900 text-white shadow-xs"
+                  ? "bg-indigo-900 text-white shadow-2xs"
+                  : "bg-slate-900 text-white shadow-2xs"
                 : resolvedExamKey === "pte-core"
                 ? "text-indigo-800 dark:text-indigo-300 hover:bg-indigo-900/10"
-                : "text-rose-700 dark:text-rose-300 hover:bg-rose-500/10"
+                : "text-slate-700 dark:text-slate-300 hover:bg-slate-900/5 dark:hover:bg-white/10"
             }`}
             aria-checked={isMocksPage}
             role="radio"
@@ -167,30 +169,40 @@ export default function ExamModeSwitcher({
         )}
       </div>
 ​
-      {/* 2. Center: Dynamic Persian Status Text (Full Mode Explanation) */}
-      
-​
-      {/* 2. Concise 1-line mode indicator */}
-      {!isMocksPage && (
-        <div data-testid="mode-short-desc" className="flex-1 min-w-[200px] flex items-center justify-center sm:justify-start">
+      {/* 2. Concise 1-line mode indicator (hidden inside active practice question views to save vertical chrome) */}
+      {!isMocksPage && !isActivePracticePage && (
+        <div data-testid="mode-short-desc" className="hidden md:flex flex-1 min-w-[200px] items-center justify-start">
           {isSimulation ? (
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-300">
-              <span className="w-2 h-2 rounded-full bg-rose-600 shrink-0" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
               شبیه‌ساز تسک: تایمر رسمی و قفل راهنما تا ثبت پاسخ
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
               تمرین آزاد: تایمر قابل توقف و دسترسی کامل به راهنما
             </span>
           )}
         </div>
       )}
 
-      {/* 3. Left Side (RTL): Exam Guide Modal Trigger */}
+      {/* 3. Left Side (RTL): Compact Subtle Guide Trigger */}
       {showGuideButton && (
-        <div className="shrink-0 self-end md:self-center">
-          <ExamGuideModal examKey={resolvedExamKey} />
+        <div className="shrink-0">
+          <ExamGuideModal
+            examKey={resolvedExamKey}
+            trigger={(open) => (
+              <button
+                type="button"
+                onClick={open}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70 border border-transparent hover:border-slate-200/80 dark:hover:border-slate-700/70 transition-colors cursor-pointer"
+                title="راهنما و ساختار آزمون"
+              >
+                <Info className="w-3.5 h-3.5 text-slate-400 dark:text-slate-400 shrink-0" />
+                <span>راهنما</span>
+              </button>
+            )}
+          />
         </div>
       )}
     </div>

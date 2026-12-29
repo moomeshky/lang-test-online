@@ -356,18 +356,19 @@ export default function TopNav() {
       dir="rtl"
       data-exam={activeBrand.dataExam}
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
-      className={`sticky top-0 z-[60] px-2.5 sm:px-4 pt-2 pb-1 text-text-main select-none w-full transition-colors duration-200`}
+      className="sticky top-0 z-[60] px-2.5 sm:px-4 pt-2 pb-1 text-text-main select-none w-full transition-colors duration-200"
     >
-      <div className={`w-full max-w-7xl mx-auto px-3.5 sm:px-5 py-2 min-h-[58px] rounded-2xl glass-nav flex items-center justify-between gap-2 lg:gap-3 min-w-0 ${topHeaderBorderClass}`}>
+      <div className="w-full max-w-7xl mx-auto px-3.5 sm:px-5 py-1.5 min-h-[54px] rounded-2xl glass-nav flex items-center justify-between gap-2 lg:gap-3 min-w-0">
         {/* ۱. راست: لوگو + منوی کشویی آزمون */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 group focus:outline-none h-9 sm:h-10 whitespace-nowrap"
+            className="flex items-center gap-2 shrink-0 group focus:outline-none h-9 whitespace-nowrap"
             title="صفحه اصلی انتخاب آزمون"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-primary to-indigo-600 flex items-center justify-center font-black text-white shadow-md shadow-rose-500/20 ring-1 ring-white/40 group-hover:scale-105 transition-transform font-en shrink-0">
+            <div className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-white flex items-center justify-center font-black text-white dark:text-slate-950 shadow-sm group-hover:bg-rose-600 dark:group-hover:bg-rose-500 dark:group-hover:text-white transition-colors font-en shrink-0 relative">
               C
+              <span className="absolute -top-0.5 -end-0.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900" aria-hidden="true" />
             </div>
             <span dir="ltr" className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en whitespace-nowrap">
               CLBTrack
@@ -381,28 +382,26 @@ export default function TopNav() {
                 type="button"
                 onClick={() => {
                   setExamDropdownOpen((prev) => !prev);
-                            setUserDropdownOpen(false);
+                  setUserDropdownOpen(false);
                 }}
                 aria-expanded={examDropdownOpen}
                 aria-haspopup="menu"
                 aria-label={`آزمون فعال: ${activeBrand.name}`}
-                className="inline-flex items-center gap-1.5 sm:gap-2 h-9 sm:h-10 px-2 sm:px-3 rounded-xl bg-surface hover:bg-surface/80 border border-card-border text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 sm:gap-2 h-9 px-2.5 sm:px-3 rounded-xl bg-white/75 dark:bg-slate-900/70 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 text-xs font-bold text-slate-800 dark:text-slate-100 transition cursor-pointer whitespace-nowrap shrink-0 shadow-2xs"
                 title={`آزمون فعال: ${activeBrand.name}`}
               >
-                <span className="inline-flex items-center gap-1.5 h-6 px-2 rounded-lg bg-primary text-white text-[11px] font-extrabold shadow-2xs shrink-0">
-                  <FlagIcon
-                    country={activeBrand.flags[0]}
-                    className="w-3.5 h-2.5 rounded-[2px] object-cover shrink-0"
-                  />
-                  <span dir="ltr" className="font-en tracking-wide sm:hidden">
-                    {activeBrand.shortName}
-                  </span>
-                  <span dir="ltr" className="font-en tracking-wide hidden sm:inline">
-                    {activeBrand.name}
-                  </span>
+                <FlagIcon
+                  country={activeBrand.flags[0]}
+                  className="w-4 h-2.5 rounded-[2px] object-cover shrink-0"
+                />
+                <span dir="ltr" className="font-en font-extrabold tracking-tight sm:hidden">
+                  {activeBrand.shortName}
+                </span>
+                <span dir="ltr" className="font-en font-extrabold tracking-tight hidden sm:inline">
+                  {activeBrand.name}
                 </span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-text-muted shrink-0 transition-transform ${
+                  className={`w-3.5 h-3.5 text-slate-400 dark:text-slate-400 shrink-0 transition-transform ${
                     examDropdownOpen ? "rotate-180" : ""
                   }`}
                 />
@@ -510,7 +509,7 @@ export default function TopNav() {
               data-testid="top-nav-skill-tabs"
               aria-label="Exam Skills"
               dir="ltr"
-              className="hidden md:flex items-center gap-1 lg:gap-1.5 p-1 lg:p-1.5 rounded-2xl bg-surface border border-card-border shadow-inner shrink-0"
+              className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/75 dark:border-slate-700/65 shrink-0"
             >
               {SKILL_KEYS.map((sKey) => {
                 const meta = getSkillMeta(sKey, examKey);
@@ -530,12 +529,10 @@ export default function TopNav() {
                       setQuerySkill(sKey);
                       router.push(href);
                     }}
-                    className={`px-2.5 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-[13px] font-en font-black tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-[13px] font-en font-bold tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                       active
-                        ? isPteTheme
-                          ? "bg-gradient-to-b from-indigo-600 to-indigo-800 text-white shadow-[0_3px_0_rgba(49,46,129,0.7),0_6px_12px_rgba(67,56,202,0.24)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
-                          : "bg-gradient-to-b from-primary to-rose-700 text-white shadow-[0_3px_0_rgba(136,19,55,0.65),0_6px_12px_rgba(190,18,60,0.22)] -translate-y-[1px] active:translate-y-[1px] active:shadow-none"
-                        : "text-text-main font-black bg-card/60 border border-card-border/70 shadow-[0_2px_0_rgba(15,23,42,0.08)] hover:bg-card hover:-translate-y-[1px]"
+                        ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-950"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     {meta.title}
@@ -733,7 +730,7 @@ export default function TopNav() {
                 className="inline-flex items-center gap-1.5 sm:gap-2 h-9 sm:h-10 px-2 sm:px-3 rounded-xl text-xs font-bold transition shrink-0 border bg-surface hover:bg-surface/80 text-text-main border-card-border cursor-pointer"
                 title={currentUser.email}
               >
-                <span className="w-6 h-6 rounded-full bg-primary text-[11px] text-white flex items-center justify-center font-black uppercase font-en shrink-0">
+                <span className="w-6 h-6 rounded-full bg-slate-900 dark:bg-slate-100 text-[11px] text-white dark:text-slate-950 flex items-center justify-center font-black uppercase font-en shrink-0">
                   {currentUser.email.charAt(0)}
                 </span>
                 <span dir="ltr" className="hidden sm:inline max-w-[115px] truncate font-en">
@@ -841,7 +838,7 @@ export default function TopNav() {
               <button
                 type="button"
                 onClick={() => openAuthModal("general_convert")}
-                className="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer bg-primary text-white shadow-2xs hover:opacity-95 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-9 px-3 sm:px-3.5 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer bg-rose-600 hover:bg-rose-700 text-white shadow-xs whitespace-nowrap"
               >
                 <span className="sm:hidden">ورود</span>
                 <span className="hidden sm:inline">ورود / عضویت</span>

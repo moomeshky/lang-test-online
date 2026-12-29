@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, ChevronLeft, Flame, ArrowRight, CornerDownLeft } from "lucide-react";
+import { ChevronRight, ChevronLeft, ChevronDown, Flame, ArrowRight, CornerDownLeft } from "lucide-react";
 import CelpipInlineTaskSwitcher from "./CelpipInlineTaskSwitcher";
 
 export interface QuestionNavigatorBarProps {
@@ -44,7 +44,27 @@ export default function QuestionNavigatorBar({
   const isCelpip = String(exam || "").toLowerCase().includes("celpip");
   const showCoreP = isPte && Boolean(isPrediction);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const barContainerRef = useRef<HTMLDivElement>(null);
   const [jumpInput, setJumpInput] = useState<string>("");
+  const [showNumberDrawer, setShowNumberDrawer] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!showNumberDrawer) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (barContainerRef.current && !barContainerRef.current.contains(event.target as Node)) {
+        setShowNumberDrawer(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowNumberDrawer(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showNumberDrawer]);
 
   const handleJumpCommit = () => {
     const trimmed = jumpInput.trim();
@@ -209,13 +229,24 @@ export default function QuestionNavigatorBar({
         <span dir="rtl">سوال قبلی</span>
       </button>
 
-      <div
-        className="px-3 py-1.5 rounded-lg bg-[var(--theme-surface)] border border-[var(--card-border)] text-[var(--theme-primary)] font-bold text-xs whitespace-nowrap shrink-0"
+      <button
+        type="button"
+        onClick={() => setShowNumberDrawer((prev) => !prev)}
+        aria-expanded={showNumberDrawer}
+        title="باز کردن فهرست شماره‌های تمرین"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/5 dark:bg-white/10 hover:bg-slate-900/10 dark:hover:bg-white/15 border border-slate-200/80 dark:border-slate-700/70 text-slate-900 dark:text-white font-bold text-xs whitespace-nowrap shrink-0 transition cursor-pointer"
         dir="rtl"
       >
-        تمرین <span className="font-mono text-sm">{currentIndex + 1}</span> از{" "}
-        <span className="font-mono text-sm">{totalCount}</span>
-      </div>
+        <span>
+          تمرین <span className="font-mono text-[13px]">{currentIndex + 1}</span> از{" "}
+          <span className="font-mono text-[13px]">{totalCount}</span>
+        </span>
+        <ChevronDown
+          className={`w-3.5 h-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-150 ${
+            showNumberDrawer ? "rotate-180" : ""
+          }`}
+        />
+      </button>
 
       <button
         type="button"
@@ -290,54 +321,70 @@ export default function QuestionNavigatorBar({
     </div>
   );
 
-  const pillTrack = (
+  const numberGridDrawer = showNumberDrawer ? (
     <div
-      ref={scrollContainerRef}
       dir="rtl"
-      onWheel={(e) => { if (e.deltaY !== 0) e.currentTarget.scrollLeft += e.deltaY; }}
-      className={`flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700 scroll-smooth ${
-        isCustomRow ? "min-w-0 flex-1 px-2 no-scrollbar" : position === "bottom" ? "mt-2" : ""
-      }`}
+      className="mt-2 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80"
     >
-      {Array.from({ length: totalCount }, (_, idx) => {
-        const isActive = idx === currentIndex;
-        return (
-          <button
-            key={idx}
-            data-pill-index={idx}
-            onClick={() => onSelectIndex(idx)}
-            className={`min-w-[34px] h-[32px] px-2 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center shrink-0 cursor-pointer ${
-              isActive
-                ? "bg-[var(--theme-primary)] text-white shadow-xs ring-2 ring-[var(--theme-accent)]/30 scale-105"
-                : "bg-slate-100 dark:bg-slate-800 text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-slate-200 dark:hover:bg-slate-700"
-            }`}
-            title={`رفتن به تمرین #${idx + 1}`}
-          >
-            {idx + 1}
-          </button>
-        );
-      })}
+      <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
+        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+          فهرست شماره‌ها ({totalCount} تمرین)
+        </span>
+        <button
+          type="button"
+          onClick={() => setShowNumberDrawer(false)}
+          className="text-[11px] font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
+        >
+          بستن
+        </button>
+      </div>
+      <div
+        ref={scrollContainerRef}
+        className="grid grid-cols-8 sm:grid-cols-12 md:grid-cols-16 gap-1.5 max-h-44 overflow-y-auto pe-1"
+      >
+        {Array.from({ length: totalCount }, (_, idx) => {
+          const isActive = idx === currentIndex;
+          return (
+            <button
+              key={idx}
+              type="button"
+              data-pill-index={idx}
+              onClick={() => {
+                onSelectIndex(idx);
+                setShowNumberDrawer(false);
+              }}
+              className={`h-8 px-1.5 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center cursor-pointer ${
+                isActive
+                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs"
+                  : "bg-slate-100/90 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/80 dark:hover:bg-slate-700"
+              }`}
+              title={`رفتن به تمرین #${idx + 1}`}
+            >
+              {idx + 1}
+            </button>
+          );
+        })}
+      </div>
     </div>
-  );
+  ) : null;
 
   if (isCustomRow) {
     return (
-      <div className={className}>
+      <div ref={barContainerRef} className={className}>
         {leadingControls}
-        {pillTrack}
         {trailingControls}
+        {numberGridDrawer}
       </div>
     );
   }
 
   return (
     <div
-      className={`rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] shadow-2xs ${
-        position === "bottom" ? "p-3" : "p-3.5 space-y-3"
-      } ${className}`}
+      ref={barContainerRef}
+      className={`rounded-xl border border-slate-200/75 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/70 backdrop-blur-md shadow-2xs px-3 py-2 ${className}`}
     >
-      {/* Top Header Row: Back to List, Prev/Next, Inline Task Switcher (center), and Numeric Jump */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      {/* Sleek Single Main Row: Back to List, Prev/Count(toggle)/Next, Inline Task Switcher (center), and Numeric Jump */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
         {leadingControls}
         {isCelpip && skill && taskId !== undefined && (
           <CelpipInlineTaskSwitcher
@@ -349,8 +396,8 @@ export default function QuestionNavigatorBar({
         {trailingControls}
       </div>
 
-      {/* Pill Track Carousel */}
-      {pillTrack}
+      {/* Collapsible Wrapped Grid Drawer (hidden by default) */}
+      {numberGridDrawer}
     </div>
   );
 }
