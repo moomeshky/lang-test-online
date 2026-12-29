@@ -326,6 +326,17 @@ export default function ProgressiveAuthModal({
 
         if (error) throw error;
 
+        if (
+          data.user &&
+          Array.isArray(data.user.identities) &&
+          data.user.identities.length === 0
+        ) {
+          setErrorMessage(
+            "این ایمیل قبلاً ثبت شده است. لطفاً وارد حساب شوید یا از فراموشی رمز استفاده کنید."
+          );
+          return;
+        }
+
         if (data.session) {
           await handleAuthComplete(data.session.user.id, data.session.access_token);
         } else if (data.user) {
@@ -362,22 +373,23 @@ export default function ProgressiveAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto"
       dir="rtl"
     >
       <div
-        className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-7 space-y-5"
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto my-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-7 space-y-5"
         role="dialog"
         aria-modal="true"
       >
-        {/* Close Button */}
+        {/* Always-visible Close Button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 left-4 p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          className="sticky top-0 float-left z-10 -mt-1 -ml-1 p-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80 transition cursor-pointer"
           aria-label="بستن پنجره"
+          title="بستن"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {/* Dynamic Earned Value Highlight */}

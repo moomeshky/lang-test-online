@@ -124,7 +124,7 @@ const ENGLISH_BENCHMARKS = [
   },
   {
     id: "CLB 10+",
-    title: "CLB 10+ (تسلط کامل Native)",
+    title: "CLB 10+ — پیشرفته (C1)",
     badge: "بالاترین سطح سنجش",
     desc: "حداکثر نمره ممکن زبان انگلیسی در اکسپرس انتری و قبولی در دراوهای عمومی",
     pointsBonus: "حداکثر سقف ممکن زبان",
@@ -445,9 +445,14 @@ function OnboardingContent() {
                           : "bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300"
                       }`}
                     >
-                      <div className="flex items-center justify-between mb-1">
+                      <div className="flex items-center justify-between mb-1 gap-2">
                         <span className="font-extrabold text-sm">{item.label}</span>
-                        <span className="text-xs font-mono text-slate-400" dir="ltr">{item.enLabel}</span>
+                        <bdi
+                          dir="ltr"
+                          className="text-xs font-mono text-slate-400 inline-block [unicode-bidi:isolate] shrink-0"
+                        >
+                          {item.enLabel}
+                        </bdi>
                       </div>
                       <span className="text-[11px] text-slate-500 dark:text-slate-400">{item.hint}</span>
                     </button>
@@ -504,8 +509,8 @@ function OnboardingContent() {
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="font-extrabold text-sm text-slate-900 dark:text-white" dir="ltr">
+                        <div className="flex items-center justify-between mb-1 gap-2">
+                          <span className="font-extrabold text-sm text-slate-900 dark:text-white" dir="rtl">
                             {bench.title}
                           </span>
                           {"recommended" in bench && bench.recommended && (

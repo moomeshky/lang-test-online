@@ -167,6 +167,17 @@ export default function SignUpForm({
 
       if (error) throw error;
 
+      if (
+        data.user &&
+        Array.isArray(data.user.identities) &&
+        data.user.identities.length === 0
+      ) {
+        setErrorMessage(
+          "این ایمیل قبلاً ثبت شده است. لطفاً وارد حساب شوید یا از فراموشی رمز استفاده کنید."
+        );
+        return;
+      }
+
       // Sync to localStorage for instant local experience
       try {
         localStorage.setItem(
