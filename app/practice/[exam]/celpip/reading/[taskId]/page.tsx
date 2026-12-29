@@ -400,6 +400,9 @@ function CelpipReadingContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/reading/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="reading"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}

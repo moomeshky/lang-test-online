@@ -716,6 +716,9 @@ function CelpipSpeakingContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="speaking"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}
@@ -1400,6 +1403,9 @@ function CelpipSpeakingContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="speaking"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}

@@ -524,6 +524,9 @@ function CelpipListeningContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="listening"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={stripListeningTitlePrefix(currentQ?.title)}
@@ -1238,6 +1241,9 @@ function CelpipListeningContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="listening"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}

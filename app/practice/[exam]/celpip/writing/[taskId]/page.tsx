@@ -336,6 +336,9 @@ function CelpipWritingContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/writing/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="writing"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}
@@ -662,6 +665,9 @@ function CelpipWritingContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/writing/${rawTaskId}?mode=${modeParamValue}`}
                     exam="celpip"
+                    skill="writing"
+                    taskId={taskNum}
+                    modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}

@@ -1,14 +1,18 @@
-﻿"use client";
+"use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, ChevronLeft, Flame, ArrowRight, ListFilter } from "lucide-react";
+import { ChevronRight, ChevronLeft, Flame, ArrowRight, CornerDownLeft } from "lucide-react";
+import CelpipInlineTaskSwitcher from "./CelpipInlineTaskSwitcher";
 
 export interface QuestionNavigatorBarProps {
   currentIndex: number;
   totalCount: number;
   onSelectIndex: (index: number) => void;
   exam?: string;
+  skill?: string;
+  taskId?: string | number;
+  modeParam?: string;
   isPrediction?: boolean;
   difficulty?: "Easy" | "Medium" | "Hard" | "easy" | "medium" | "hard" | string;
   questionNumber?: string;
@@ -24,6 +28,9 @@ export default function QuestionNavigatorBar({
   totalCount,
   onSelectIndex,
   exam,
+  skill,
+  taskId,
+  modeParam,
   isPrediction,
   difficulty,
   questionNumber,
@@ -34,8 +41,25 @@ export default function QuestionNavigatorBar({
   backToListHref,
 }: QuestionNavigatorBarProps) {
   const isPte = exam === "pte-core" || exam === "pte";
+  const isCelpip = String(exam || "").toLowerCase().includes("celpip");
   const showCoreP = isPte && Boolean(isPrediction);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [jumpInput, setJumpInput] = useState<string>("");
+
+  const handleJumpCommit = () => {
+    const trimmed = jumpInput.trim();
+    if (!trimmed) return;
+    const parsed = parseInt(trimmed, 10);
+    if (!Number.isFinite(parsed)) {
+      setJumpInput("");
+      return;
+    }
+    const clamped = Math.max(1, Math.min(totalCount, parsed));
+    setJumpInput("");
+    if (clamped - 1 !== currentIndex) {
+      onSelectIndex(clamped - 1);
+    }
+  };
 
   // Bug 2 Fix: Auto-scroll the active pill horizontally inside container only (never scroll the browser window)
   useEffect(() => {
@@ -119,6 +143,13 @@ export default function QuestionNavigatorBar({
               </span>
             )}
         </div>
+        {isCelpip && skill && taskId !== undefined && (
+          <CelpipInlineTaskSwitcher
+            skill={skill}
+            activeTaskId={taskId}
+            modeParam={modeParam}
+          />
+        )}
         <div className="flex items-center gap-2">
           {diffLabel && (
             <span
@@ -202,22 +233,43 @@ export default function QuestionNavigatorBar({
 
   const trailingControls = (
     <div className="flex items-center gap-2 shrink-0 flex-wrap">
-      {totalCount > 10 && (
+      {totalCount > 1 && (
         <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] shrink-0">
-          <span className="hidden sm:inline" dir="rtl">
-            پرش سریع:
+          <span className="text-[11px] font-bold whitespace-nowrap" dir="rtl">
+            برو به:
           </span>
-          <select
-            value={currentIndex}
-            onChange={(e) => onSelectIndex(Number(e.target.value))}
-            className="bg-[var(--theme-surface)] border border-[var(--card-border)] rounded-lg px-2 py-1 text-xs font-semibold text-[var(--text-main)] focus:outline-teal-500 cursor-pointer"
-          >
-            {Array.from({ length: totalCount }, (_, i) => (
-              <option key={i} value={i}>
-                سوال #{i + 1}
-              </option>
-            ))}
-          </select>
+          <div className="inline-flex items-center rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] overflow-hidden focus-within:ring-2 focus-within:ring-[var(--theme-primary)]/30">
+            <input
+              type="number"
+              min={1}
+              max={totalCount}
+              value={jumpInput}
+              onChange={(e) => setJumpInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  handleJumpCommit();
+                }
+              }}
+              onBlur={handleJumpCommit}
+              placeholder="#"
+              aria-label={`برو به شماره تمرین (۱ تا ${totalCount})`}
+              dir="ltr"
+              className="w-16 bg-transparent px-2 py-1 text-xs font-mono font-bold text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            />
+            <button
+              type="button"
+              onMouseDown={(e) => {
+                e.preventDefault();
+                handleJumpCommit();
+              }}
+              aria-label="رفتن به تمرین"
+              title="رفتن به شماره تمرین"
+              className="px-1.5 py-1 text-[var(--text-muted)] hover:text-[var(--theme-primary)] hover:bg-[var(--card-border)]/40 transition cursor-pointer"
+            >
+              <CornerDownLeft className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       )}
 
@@ -284,9 +336,16 @@ export default function QuestionNavigatorBar({
         position === "bottom" ? "p-3" : "p-3.5 space-y-3"
       } ${className}`}
     >
-      {/* Top Header Row: Back to List, Counter, Prev/Next buttons, and Status Badges */}
+      {/* Top Header Row: Back to List, Prev/Next, Inline Task Switcher (center), and Numeric Jump */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         {leadingControls}
+        {isCelpip && skill && taskId !== undefined && (
+          <CelpipInlineTaskSwitcher
+            skill={skill}
+            activeTaskId={taskId}
+            modeParam={modeParam}
+          />
+        )}
         {trailingControls}
       </div>
 
