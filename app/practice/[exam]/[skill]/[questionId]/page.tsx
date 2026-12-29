@@ -71,7 +71,25 @@ function WorkspaceInner() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const target = await getQuestionById(id, { exam, skill });
+      const resolvedCanonical = canonicalTaskCode(id, normExam, skill);
+      const isTaskSlug = Boolean(findTask(resolvedCanonical));
+
+      if (isTaskSlug) {
+        const allForTask = await loadQuestionsByTask(normExam, skill, resolvedCanonical, {
+          force: true,
+        });
+        if (!alive) return;
+        const activeIdx =
+          initialQParam !== null
+            ? Math.min(Number(initialQParam) || 0, Math.max(0, allForTask.length - 1))
+            : 0;
+        setQuestions(allForTask);
+        setCurrentIndex(activeIdx);
+        setQ(allForTask[activeIdx] || null);
+        return;
+      }
+
+      const target = await getQuestionById(id, { exam: normExam, skill });
       if (!alive) return;
       if (!target) {
         setQ(null);
@@ -99,7 +117,7 @@ function WorkspaceInner() {
     return () => {
       alive = false;
     };
-  }, [id, exam, skill, initialQParam]);
+  }, [id, exam, normExam, skill, initialQParam]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {

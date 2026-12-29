@@ -2260,19 +2260,29 @@ export async function getQuestionById(
   const taskCode = canonicalTaskCode(id, normExam, normSkill);
 
   const allSeeds = getSeedQuestions();
-  const taskMatches = allSeeds.filter((q) => {
+  const exactTaskMatches = allSeeds.filter((q) => {
     const codeMatch =
       normTaskCode(q.task_code) === normTaskCode(taskCode) ||
-      normTaskCode(q.task_code) === normTarget ||
-      normTaskCode(q.id).includes(normTarget);
+      normTaskCode(q.task_code) === normTarget;
     if (!codeMatch) return false;
     if (normExam && normTaskCode(q.exam_type) !== normTaskCode(normExam)) return false;
     if (normSkill && normTaskCode(q.skill) !== normTaskCode(normSkill)) return false;
     return true;
   });
 
-  if (taskMatches.length > 0) {
-    return normalizeExamQuestion(taskMatches[0]);
+  if (exactTaskMatches.length > 0) {
+    return normalizeExamQuestion(exactTaskMatches[0]);
+  }
+
+  const looseTaskMatches = allSeeds.filter((q) => {
+    if (!normTaskCode(q.id).includes(normTarget)) return false;
+    if (normExam && normTaskCode(q.exam_type) !== normTaskCode(normExam)) return false;
+    if (normSkill && normTaskCode(q.skill) !== normTaskCode(normSkill)) return false;
+    return true;
+  });
+
+  if (looseTaskMatches.length > 0) {
+    return normalizeExamQuestion(looseTaskMatches[0]);
   }
 
   // 6. Check loaded questions from remote/local

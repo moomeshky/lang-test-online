@@ -243,7 +243,7 @@ export default function TaskQuestionCatalog({
   }, [backHref]);
 
   const acronymTag = useMemo(() => {
-    const key = (taskId ? taskId : "").toLowerCase().trim();
+    const key = (taskId ? taskId : "").toLowerCase().trim().replace(/-/g, "_");
     if (isPte && PTE_ACRONYMS[key]) {
       return PTE_ACRONYMS[key];
     }
