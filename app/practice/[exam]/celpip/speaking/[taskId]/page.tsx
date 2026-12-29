@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
-import { Mic, HelpCircle, ArrowRight, Sparkles, Loader2, Play, Image as ImageIcon, CheckCircle2 } from "lucide-react";
+import { Mic, HelpCircle, ArrowRight, Sparkles, Loader2, Play, Pause, RotateCcw, SkipForward, Image as ImageIcon, CheckCircle2 } from "lucide-react";
 import NaturalAudioPlayer from "@/components/common/NaturalAudioPlayer";
 import ExamAudioRecorder, { playOfficialStartBeep } from "@/components/common/ExamAudioRecorder";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
@@ -728,16 +728,26 @@ function CelpipSpeakingContent() {
             <ParagonExamFrame
                 title={`Speaking Task ${taskNum}: ${(currentQ?.task_title || taskMeta.title).replace(/^Task\s+\d+:\s*/i, "")}`}
                 rightHeaderContent={
-                    <div className="flex flex-wrap items-center gap-2.5 text-[12px] font-en">
+                    <div className="flex flex-wrap items-center gap-3 text-[12px] font-en">
                         {!isSimulation && (
                             <div className="flex items-center gap-1.5" dir="rtl">
                                 {(phase === "select" || phase === "prep" || phase === "recording") && (
                                     <button
                                         type="button"
                                         onClick={() => setIsTimerPaused((p) => !p)}
-                                        className="px-2 py-1 bg-white/85 hover:bg-white border border-[#b5bec7] text-[#333333] font-bold text-[11px] transition cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 bg-white/80 hover:bg-slate-100 border border-slate-200/80 text-slate-700 hover:text-slate-900 font-semibold text-xs shadow-2xs transition-colors cursor-pointer"
                                     >
-                                        {isTimerPaused ? "▶ ادامه" : "⏸ توقف"}
+                                        {isTimerPaused ? (
+                                            <>
+                                                <Play className="w-3.5 h-3.5 shrink-0" />
+                                                <span>ادامه</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Pause className="w-3.5 h-3.5 shrink-0" />
+                                                <span>توقف</span>
+                                            </>
+                                        )}
                                     </button>
                                 )}
                                 <button
@@ -746,10 +756,11 @@ function CelpipSpeakingContent() {
                                         resetEvaluationState();
                                         initTimersForQuestion(currentQ);
                                     }}
-                                    className="px-2 py-1 bg-white/85 hover:bg-white border border-[#b5bec7] text-[#333333] font-bold text-[11px] transition cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 bg-white/80 hover:bg-slate-100 border border-slate-200/80 text-slate-700 hover:text-slate-900 font-semibold text-xs shadow-2xs transition-colors cursor-pointer"
                                     title="ریست تایمر و شروع دوباره سوال"
                                 >
-                                    ↺ ریست
+                                    <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                                    <span>ریست</span>
                                 </button>
                                 {phase === "select" && (
                                     <button
@@ -758,9 +769,10 @@ function CelpipSpeakingContent() {
                                             setSelectSeconds(0);
                                             setPhase("prep");
                                         }}
-                                        className="px-2.5 py-1 bg-[#337ab7] hover:bg-[#286090] border border-[#2e6da4] text-white font-bold text-[11px] transition cursor-pointer"
+                                        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-900 text-white hover:bg-rose-600 shadow-xs transition-colors cursor-pointer"
                                     >
-                                        تأیید و آماده‌سازی ⬅
+                                        <span>تأیید و آماده‌سازی</span>
+                                        <SkipForward className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
                                     </button>
                                 )}
                                 {phase === "prep" && (
@@ -771,34 +783,38 @@ function CelpipSpeakingContent() {
                                             playOfficialStartBeep();
                                             setPhase("recording");
                                         }}
-                                        className="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-[11px] transition cursor-pointer"
+                                        dir="ltr"
+                                        className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold bg-slate-900 text-white hover:bg-rose-600 shadow-xs transition-colors cursor-pointer"
                                         title="رد کردن زمان آماده‌سازی و شروع بلافاصله ضبط"
                                     >
-                                        ⚡ Skip Prep
+                                        <SkipForward className="w-3.5 h-3.5 shrink-0" />
+                                        <span>Skip Prep</span>
                                     </button>
                                 )}
                             </div>
                         )}
-                        {isTask5 && (
+                        <div dir="ltr" className="flex items-center gap-3 pr-10">
+                            {isTask5 && (
+                                <span className="text-[#53565a]">
+                                    Selection:{" "}
+                                    <strong className={`font-mono ${phase === "select" ? "text-[#1d557e]" : "text-[#7a828c]"}`}>
+                                        {selectSeconds}s
+                                    </strong>
+                                </span>
+                            )}
                             <span className="text-[#53565a]">
-                                Selection:{" "}
-                                <strong className={`font-mono ${phase === "select" ? "text-[#1d557e]" : "text-[#7a828c]"}`}>
-                                    {selectSeconds}s
+                                Preparation:{" "}
+                                <strong className={`font-mono ${phase === "prep" ? "text-[#000000]" : "text-[#7a828c]"}`}>
+                                    {prepSeconds}s
                                 </strong>
                             </span>
-                        )}
-                        <span className="text-[#53565a]">
-                            Preparation:{" "}
-                            <strong className={`font-mono ${phase === "prep" ? "text-[#000000]" : "text-[#7a828c]"}`}>
-                                {prepSeconds}s
-                            </strong>
-                        </span>
-                        <span className="text-[#53565a]">
-                            Recording:{" "}
-                            <strong className={`font-mono ${phase === "recording" ? "text-[#cc0000] animate-pulse" : "text-[#7a828c]"}`}>
-                                {recordSeconds}s
-                            </strong>
-                        </span>
+                            <span className="text-[#53565a]">
+                                Recording:{" "}
+                                <strong className={`font-mono ${phase === "recording" ? "text-[#cc0000] animate-pulse" : "text-[#7a828c]"}`}>
+                                    {recordSeconds}s
+                                </strong>
+                            </span>
+                        </div>
                     </div>
                 }
             >

@@ -106,7 +106,7 @@ export default function CelpipInlineTaskSwitcher({
               aria-current={isActive ? "page" : undefined}
               className={`px-2.5 py-1 rounded-lg text-xs font-en font-extrabold transition whitespace-nowrap shrink-0 ${
                 isActive
-                  ? "bg-rose-600 text-white shadow-2xs"
+                  ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-950"
                   : "text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--card-bg)]"
               }`}
             >
