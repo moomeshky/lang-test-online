@@ -9,7 +9,7 @@ import {
   Mail,
   Lock,
   User,
-  ArrowRight,
+  ArrowLeft,
   AlertCircle,
   Cloud,
   FileCheck2,
@@ -104,7 +104,7 @@ function mapAuthErrorToFa(err: unknown): string {
 export default function ProgressiveAuthModal({
   isOpen,
   onClose,
-  triggerReason = "save_report",
+  triggerReason = "general_convert",
   onSuccess,
   customTitle,
   customSubtitle,
@@ -486,7 +486,7 @@ export default function ProgressiveAuthModal({
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="گذرواژه (حداقل ۶ نویسه)"
+              placeholder="رمز عبور (حداقل ۶ کاراکتر)"
               dir="ltr"
               className="w-full pr-9 pl-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition text-left"
             />
@@ -501,10 +501,12 @@ export default function ProgressiveAuthModal({
               {isLoading
                 ? "در حال پردازش..."
                 : mode === "signup"
-                ? "ایجاد حساب و ذخیره فوری کارنامه"
+                ? triggerReason === "save_report"
+                  ? "ایجاد حساب و ذخیره کارنامه"
+                  : "ایجاد حساب رایگان"
                 : "ورود به حساب و همگام‌سازی"}
             </span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5" />
           </button>
         </form>
 
