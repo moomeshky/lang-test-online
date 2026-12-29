@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, Suspense } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import ExamModeSwitcher from "@/components/practice/ExamModeSwitcher";
 import SelectableTextPopover from "@/components/common/SelectableTextPopover";
 
@@ -9,6 +9,7 @@ export { default as ExamModeSwitcher } from "@/components/practice/ExamModeSwitc
 
 function UniversalPracticeBar() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [currentPath, setCurrentPath] = useState<string>(() => {
     if (typeof window !== "undefined") {
       return window.location.pathname;
@@ -24,10 +25,19 @@ function UniversalPracticeBar() {
 
   const effectivePath = pathname || currentPath;
 
-  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب اصلی CELPIP (که دکمه ماک و دو حالت تمرین/شبیه‌ساز در خود صفحه دارد)، و داخل محیط فعال اجرای یک آزمون ماک
+  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب اصلی CELPIP، صفحات کاتالوگ تسک‌های CELPIP، و داخل محیط فعال اجرای یک آزمون ماک
   const isInsideActiveMockRunner = /^\/practice\/(celpip|pte-core)\/mocks\/[^/]+/.test(effectivePath);
   const isCelpipHub = effectivePath === "/practice/celpip" || effectivePath === "/practice/celpip/";
-  if (effectivePath.includes("/mode-select") || isInsideActiveMockRunner || isCelpipHub) {
+  const isCelpipTaskCatalog =
+    /^\/practice\/celpip\/(speaking|writing|reading|listening)\/\d+\/?$/.test(effectivePath) &&
+    !searchParams?.has("q") &&
+    !searchParams?.has("qid");
+  if (
+    effectivePath.includes("/mode-select") ||
+    isInsideActiveMockRunner ||
+    isCelpipHub ||
+    isCelpipTaskCatalog
+  ) {
     return null;
   }
 

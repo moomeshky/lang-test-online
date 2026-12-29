@@ -183,19 +183,19 @@ export default function TaskQuestionCard({
   return (
     <div
       onClick={() => onLaunch(index, question)}
-      className={`flex items-center justify-between gap-4 px-4 py-3.5 border-b border-card-border bg-card hover:bg-surface/60 transition-colors cursor-pointer group ${className}`}
+      className={`flex items-center justify-between gap-4 px-4 py-3.5 border-b border-slate-200/70 dark:border-slate-800/80 bg-transparent hover:bg-white/65 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group ${className}`}
       dir="ltr"
     >
       {/* سمت چپ (LTR): شماره سوال + عنوان کوتاه + بج‌های وضعیت (دقیقاً به سبک APEUni) */}
       <div className="flex items-center gap-2.5 min-w-0 flex-1 font-en">
         <span
-          className="text-sm sm:text-[15px] font-semibold text-text-main truncate group-hover:text-primary transition-colors"
+          className="text-sm sm:text-[15px] font-semibold text-slate-900 dark:text-slate-100 truncate group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors"
           title={question.title}
         >
           {cleanTitle}
         </span>
 
-        <span className="px-2 py-0.5 rounded bg-surface text-text-muted font-mono text-[11px] font-semibold border border-card-border shrink-0">
+        <span className="px-2 py-0.5 rounded bg-slate-100/90 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/70 shrink-0">
           {formattedNum}
         </span>
 
@@ -290,7 +290,7 @@ export default function TaskQuestionCard({
                 e.stopPropagation();
                 onLaunch(index, question);
               }}
-              className="px-3 py-1 rounded-md bg-surface hover:bg-primary hover:text-white text-text-main border border-card-border text-xs font-semibold transition cursor-pointer min-w-[92px] text-center"
+              className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-600 text-white dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-rose-500 dark:hover:text-white text-xs font-semibold shadow-2xs transition cursor-pointer min-w-[92px] text-center"
             >
               Practice
             </button>

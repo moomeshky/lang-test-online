@@ -637,6 +637,21 @@ export default function TaskQuestionCatalog({
   }, [totalPages, currentPage]);
 
   const defaultBack = `/practice/${exam}`;
+  const skillBackLabel =
+    normalizedSkillKey === "listening"
+      ? "Listening"
+      : normalizedSkillKey === "reading"
+      ? "Reading"
+      : normalizedSkillKey === "writing"
+      ? "Writing"
+      : normalizedSkillKey === "speaking"
+      ? "Speaking"
+      : "انتخاب تسک";
+  const resolvedBackHref =
+    backHref ||
+    (isCelpip && normalizedSkillKey
+      ? `/practice/celpip?skill=${normalizedSkillKey}`
+      : defaultBack);
 
   const QUICK_TABS: {
     id: QuickFilterTab;
@@ -654,41 +669,40 @@ export default function TaskQuestionCatalog({
 
   return (
     <div
-      className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5 pb-20"
+      className="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-16 space-y-4"
       dir="rtl"
     >
-      {/* ۱. هدر بالای تسک */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 lg:gap-6 p-3.5 sm:p-4 rounded-xl border border-card-border bg-card shadow-2xs">
-        {/* سمت راست (RTL): دکمه بازگشت فشرده + عنوان + زمان */}
-        <div className="flex items-center gap-2.5 min-w-0 lg:shrink-0">
+      {/* ۱. هدر باز و خلوت بالای تسک (بدون کادر سنگین) */}
+      <header className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 px-1">
+        {/* سمت راست (RTL): دکمه بازگشت به مهارت + عنوان + زمان */}
+        <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
           <Link
-            href={backHref ? backHref : defaultBack}
-            aria-label="انتخاب تسک"
-            title="انتخاب تسک"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-card-border bg-surface hover:bg-surface/80 text-text-main transition shrink-0"
+            href={resolvedBackHref}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-slate-900/75 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white shadow-2xs transition shrink-0 whitespace-nowrap"
           >
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            <span>بازگشت به {skillBackLabel}</span>
           </Link>
 
-          <div className="flex items-center gap-2 min-w-0 flex-wrap sm:flex-nowrap">
+          <div className="flex items-center gap-2 min-w-0 flex-wrap">
             {acronymTag && !celpipSkillMeta && (
               <span
                 dir="ltr"
-                className="px-2 py-0.5 rounded-md bg-primary text-white font-en font-extrabold text-xs shadow-2xs shrink-0"
+                className="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-en font-extrabold text-xs shadow-2xs shrink-0"
               >
                 {acronymTag}
               </span>
             )}
-            <h1 className="text-sm sm:text-base font-extrabold text-text-main truncate">
+            <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate">
               {displayTitle}
             </h1>
 
             {resolvedDuration && (
               <span
                 dir="ltr"
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-surface border border-card-border text-[11px] font-mono text-text-muted shrink-0 font-en whitespace-nowrap"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-700/70 text-[11px] font-mono text-slate-600 dark:text-slate-300 shrink-0 font-en whitespace-nowrap"
               >
-                <Clock className="w-3 h-3 text-text-muted" />
+                <Clock className="w-3 h-3 text-slate-400" />
                 <span>{resolvedDuration}</span>
               </span>
             )}
@@ -702,12 +716,12 @@ export default function TaskQuestionCatalog({
             aria-label="تغییر تسک"
             className="flex items-center justify-start lg:justify-center lg:flex-1 gap-2 overflow-x-auto whitespace-nowrap max-w-full py-0.5 lg:py-0"
           >
-            <span className="text-[11px] font-bold text-text-muted whitespace-nowrap shrink-0">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
               تغییر تسک:
             </span>
             <div
               dir="ltr"
-              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-surface border border-card-border shrink-0"
+              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shrink-0 shadow-2xs"
             >
               {celpipSkillMeta.tasks.map((t) => {
                 const isActive = activeCelpipTaskNum === t.num;
@@ -720,8 +734,8 @@ export default function TaskQuestionCatalog({
                     aria-current={isActive ? "page" : undefined}
                     className={`px-2.5 py-1 rounded-lg text-xs font-en font-extrabold transition whitespace-nowrap shrink-0 ${
                       isActive
-                        ? celpipSkillMeta.activeClass
-                        : "text-text-muted hover:text-text-main hover:bg-card"
+                        ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-950"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     {t.label}
@@ -732,28 +746,28 @@ export default function TaskQuestionCatalog({
           </nav>
         )}
 
-        {/* سمت چپ (RTL): دکمه اصلی شروع تمرین */}
+        {/* سمت چپ (RTL): تنها دکمه اصلی قرمز صفحه */}
         {questions.length > 0 && (
           <button
             type="button"
             onClick={() => handleLaunch(0, questions[0])}
-            className="bg-primary text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-bold hover:opacity-95 flex items-center justify-center gap-2 transition cursor-pointer shadow-2xs whitespace-nowrap shrink-0"
+            className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm shadow-rose-500/20 whitespace-nowrap shrink-0"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>شروع از تمرین ۱</span>
           </button>
         )}
-      </div>
+      </header>
 
-      {/* ۲. نوار فیلترها و جستجو */}
-      <div className="p-4 rounded-2xl ui-card shadow-2xs space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+      {/* ۲. نوار فشرده فیلترها و جستجو */}
+      <div className="p-3 sm:p-3.5 rounded-2xl glass-surface space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             {/* 1. Status Segmented Control (single-select) */}
             <div
               role="tablist"
               aria-label="فیلتر وضعیت تمرین"
-              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-surface border border-card-border"
+              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-slate-100/85 dark:bg-slate-900/70 border border-slate-200/75 dark:border-slate-700/70"
             >
               {QUICK_TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
@@ -766,10 +780,10 @@ export default function TaskQuestionCatalog({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer select-none whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer select-none whitespace-nowrap ${
                       isActive
-                        ? "bg-primary text-white shadow-2xs"
-                        : "text-text-muted hover:text-text-main hover:bg-card"
+                        ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs"
+                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/75 dark:hover:bg-slate-800/70"
                     }`}
                   >
                     {tab.icon && !isActive ? tab.icon : null}
@@ -777,7 +791,9 @@ export default function TaskQuestionCatalog({
                     <span
                       dir="ltr"
                       className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold font-en ${
-                        isActive ? "bg-white/20 text-white" : "bg-background text-text-muted"
+                        isActive
+                          ? "bg-white/20 text-white dark:bg-slate-900/15 dark:text-slate-950"
+                          : "bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                       }`}
                     >
                       {count}
@@ -815,24 +831,24 @@ export default function TaskQuestionCatalog({
               return (
                 <div
                   data-source-pills="true"
-                  className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl bg-surface/70 border border-card-border"
+                  className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/75 dark:bg-slate-900/65 border border-slate-200/80 dark:border-slate-700/70"
                 >
-                  <span className="text-[11px] font-bold text-text-muted">منبع:</span>
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">منبع:</span>
                   {sourceOpts.map((opt) => {
                     const checked = sourceFilter === opt.id;
                     return (
                       <label
                         key={opt.id}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-text-main cursor-pointer select-none whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer select-none whitespace-nowrap"
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => setSourceFilter((prev) => (prev === opt.id ? "all" : opt.id))}
-                          className="w-3.5 h-3.5 rounded accent-primary cursor-pointer"
+                          className="w-3.5 h-3.5 rounded accent-slate-900 dark:accent-white cursor-pointer"
                         />
                         <span>{opt.label}</span>
-                        <span dir="ltr" className="text-[10px] font-mono text-text-muted font-en">
+                        <span dir="ltr" className="text-[10px] font-mono text-slate-500 dark:text-slate-400 font-en">
                           ({opt.cnt})
                         </span>
                       </label>
@@ -843,30 +859,55 @@ export default function TaskQuestionCatalog({
             })()}
           </div>
 
-          {/* 3. Standalone Topic Drawer Button */}
-          {isCelpip && topicCategoryStats.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowTopicPanel((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none border shrink-0 ${
-                showTopicPanel || selectedTopicId !== "all"
-                  ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-                  : "bg-card text-text-main border-card-border hover:border-emerald-400"
-              }`}
-            >
-              <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
-              <span>{selectedTopicObj ? selectedTopicObj.labelFa : "موضوعات"}</span>
-              <span
-                dir="ltr"
-                className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold font-en ${
-                  showTopicPanel || selectedTopicId !== "all" ? "bg-white/20 text-white" : "bg-surface text-text-muted"
+          {/* 3. Compact Search + Topic Drawer Trigger */}
+          <div className="flex items-center gap-2 flex-1 sm:flex-initial justify-end min-w-[220px]">
+            <div className="relative flex-1 sm:w-64 lg:w-72">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="جستجو شماره (#101) یا عنوان..."
+                className="w-full pr-8 pl-7 py-1.5 text-xs rounded-xl bg-white/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700/75 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/15 dark:focus:ring-white/20 focus:border-slate-400 transition"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-800 dark:hover:text-white rounded transition cursor-pointer"
+                  aria-label="پاک کردن جستجو"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {isCelpip && topicCategoryStats.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowTopicPanel((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer select-none border shrink-0 whitespace-nowrap ${
+                  showTopicPanel || selectedTopicId !== "all"
+                    ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white shadow-xs"
+                    : "bg-white/80 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700/70 hover:bg-white dark:hover:bg-slate-800"
                 }`}
               >
-                {topicCategoryStats.length}
-              </span>
-              <span className="text-[10px] leading-none">{showTopicPanel ? "▴" : "▾"}</span>
-            </button>
-          )}
+                <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+                <span>{selectedTopicObj ? selectedTopicObj.labelFa : "موضوعات"}</span>
+                <span
+                  dir="ltr"
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold font-en ${
+                    showTopicPanel || selectedTopicId !== "all"
+                      ? "bg-white/20 text-white dark:bg-slate-900/15 dark:text-slate-950"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                  }`}
+                >
+                  {topicCategoryStats.length}
+                </span>
+                <span className="text-[10px] leading-none">{showTopicPanel ? "▴" : "▾"}</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {isCelpipW1 && (
@@ -948,30 +989,6 @@ export default function TaskQuestionCatalog({
             })}
           </div>
         )}
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2.5 border-t border-card-border">
-          <div className="flex-1 min-w-[200px] relative">
-            <Search className="w-4 h-4 text-text-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جستجو بر اساس شماره (#101)، عنوان یا متن سوال..."
-              className="w-full pr-9 pl-8 py-2 text-xs sm:text-sm rounded-xl border border-card-border bg-surface text-text-main placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 p-0.5 text-text-muted hover:text-text-main rounded transition cursor-pointer"
-                aria-label="پاک کردن جستجو"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
-
-        </div>
       </div>
 
       {/* بنر نمایش دسته موضوعی انتخاب‌شده */}
@@ -1030,11 +1047,11 @@ export default function TaskQuestionCatalog({
           {/* نوار هدر بالای لیست دقیقاً مشابه APEUni */}
           <div
             dir="ltr"
-            className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-surface/60 border-b border-card-border text-xs font-en"
+            className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-white/60 dark:bg-slate-900/50 border-b border-slate-200/75 dark:border-slate-800 text-xs font-en"
           >
-            <div className="text-text-muted font-semibold">
-              Done <strong className="text-primary">{filteredSolvedCount}</strong> , Found{" "}
-              <strong className="text-text-main">
+            <div className="text-slate-500 dark:text-slate-400 font-semibold">
+              Done <strong className="text-slate-900 dark:text-white">{filteredSolvedCount}</strong> , Found{" "}
+              <strong className="text-slate-900 dark:text-white">
                 {filteredQuestions.length}
               </strong>{" "}
               Questions
@@ -1046,8 +1063,8 @@ export default function TaskQuestionCatalog({
                 onClick={toggleScoreSort}
                 className={`inline-flex items-center gap-1 font-bold transition cursor-pointer ${
                   scoreSort !== "default"
-                    ? "text-primary"
-                    : "text-text-muted hover:text-text-main"
+                    ? "text-slate-900 dark:text-white"
+                    : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
                 title="مرتب‌سازی بر اساس نمره (My Score)"
               >
@@ -1129,7 +1146,7 @@ export default function TaskQuestionCatalog({
                       <button
                         type="button"
                         onClick={() => openAuthModal("general_convert")}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold transition cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer shrink-0"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         <span>ورود رایگان</span>
@@ -1191,8 +1208,8 @@ export default function TaskQuestionCatalog({
                         onClick={() => handlePageChange(p)}
                         className={`w-8 h-8 rounded-lg text-xs font-mono font-bold transition flex items-center justify-center cursor-pointer font-en ${
                           currentPage === p
-                            ? "bg-primary text-white shadow-2xs"
-                            : "bg-card text-text-muted hover:text-text-main border border-card-border"
+                            ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-2xs"
+                            : "bg-white/80 dark:bg-slate-900/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-slate-700/70"
                         }`}
                       >
                         {p}
