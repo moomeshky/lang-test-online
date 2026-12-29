@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getVisibleExamConfigs } from "@/lib/examConfig";
+import BrandLogoMark from "@/components/BrandLogoMark";
 
 export default function SiteFooter() {
   const pathname = usePathname() || "";
@@ -23,9 +24,10 @@ export default function SiteFooter() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-3 text-start">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-primary to-indigo-600 text-white flex items-center justify-center font-black font-en shadow-md shadow-rose-500/20 ring-1 ring-white/40 group-hover:scale-105 transition-transform shrink-0">
-                C
-              </div>
+              <BrandLogoMark
+                size={36}
+                className="shrink-0 group-hover:scale-105 transition-transform"
+              />
               <div className="flex flex-col leading-tight">
                 <span dir="ltr" className="font-en font-black text-base text-text-main tracking-tight">
                   CLBTrack

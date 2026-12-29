@@ -4,6 +4,7 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import SignUpForm from "@/components/auth/SignUpForm";
+import BrandLogoMark from "@/components/BrandLogoMark";
 
 function SignUpContent() {
   const searchParams = useSearchParams();
@@ -17,9 +18,10 @@ function SignUpContent() {
           href="/"
           className="inline-flex items-center gap-2 mb-3 group focus:outline-none"
         >
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-indigo-700 flex items-center justify-center font-black text-white text-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-            C
-          </div>
+          <BrandLogoMark
+            size={44}
+            className="shrink-0 group-hover:scale-105 transition-transform"
+          />
           <span className="font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white">
             CLBTrack
           </span>

@@ -14,6 +14,7 @@ import {
   type ExamKey,
 } from "@/lib/questionsRepo";
 import { FlagIcon } from "@/components/FlagIcon";
+import BrandLogoMark from "@/components/BrandLogoMark";
 import { checkIsAdmin } from "@/lib/adminAuth";
 import { getSupabaseClient } from "@/lib/supabase";
 import { ChevronDown, Cloud } from "lucide-react";
@@ -366,10 +367,10 @@ export default function TopNav() {
             className="flex items-center gap-2 shrink-0 group focus:outline-none h-9 whitespace-nowrap"
             title="صفحه اصلی انتخاب آزمون"
           >
-            <div className="w-8 h-8 rounded-xl bg-slate-900 dark:bg-white flex items-center justify-center font-black text-white dark:text-slate-950 shadow-sm group-hover:bg-rose-600 dark:group-hover:bg-rose-500 dark:group-hover:text-white transition-colors font-en shrink-0 relative">
-              C
-              <span className="absolute -top-0.5 -end-0.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900" aria-hidden="true" />
-            </div>
+            <BrandLogoMark
+              size={34}
+              className="shrink-0 group-hover:scale-105 transition-transform"
+            />
             <span dir="ltr" className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en whitespace-nowrap">
               CLBTrack
             </span>
