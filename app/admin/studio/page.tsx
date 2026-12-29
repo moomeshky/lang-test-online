@@ -75,7 +75,9 @@ export default function AdminStudioPage() {
   const [origBusy, setOrigBusy] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [publishedCounts, setPublishedCounts] = useState<Record<string, number>>({});
+  const [queueExamFilter, setQueueExamFilter] = useState<"all" | "celpip" | "pte" | "tcf">("all");
   const [queueTaskFilter, setQueueTaskFilter] = useState<string>("all");
+  const [queueQaFilter, setQueueQaFilter] = useState<"all" | "ready" | "blocked">("all");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<{ title: string; content: Record<string, any> } | null>(null);
   const [saveBusyId, setSaveBusyId] = useState<string | null>(null);
@@ -126,18 +128,66 @@ export default function AdminStudioPage() {
     return () => { alive = false; };
   }, []);
 
+  const normalizeQueueExam = (examType?: string): "celpip" | "pte" | "tcf" | "other" => {
+    const lower = String(examType || "").toLowerCase().trim();
+    if (lower === "celpip") return "celpip";
+    if (lower === "pte" || lower === "pte_core" || lower === "pte-core") return "pte";
+    if (lower === "tcf" || lower === "tcf_canada" || lower === "tcf-canada") return "tcf";
+    return "other";
+  };
+
+  const queueCountsByExam = useMemo(() => {
+    const counts = { all: rows.length, celpip: 0, pte: 0, tcf: 0 };
+    for (const r of rows) {
+      const k = normalizeQueueExam(r.exam_type);
+      if (k === "celpip") counts.celpip++;
+      else if (k === "pte") counts.pte++;
+      else if (k === "tcf") counts.tcf++;
+    }
+    return counts;
+  }, [rows]);
+
+  const examScopedRows = useMemo(() => {
+    if (queueExamFilter === "all") return rows;
+    return rows.filter((r) => normalizeQueueExam(r.exam_type) === queueExamFilter);
+  }, [rows, queueExamFilter]);
+
   const queueCountsByTask = useMemo(() => {
     const map: Record<string, number> = {};
-    for (const r of rows) {
+    for (const r of examScopedRows) {
       map[r.task_code] = (map[r.task_code] || 0) + 1;
+    }
+    return map;
+  }, [examScopedRows]);
+
+  const taskScopedRows = useMemo(() => {
+    if (queueTaskFilter === "all") return examScopedRows;
+    return examScopedRows.filter((r) => r.task_code === queueTaskFilter);
+  }, [examScopedRows, queueTaskFilter]);
+
+  const qaStatusById = useMemo(() => {
+    const map: Record<string, boolean> = {};
+    for (const r of rows) {
+      map[r.id] = validateCelpipRowForPublish(r).ok;
     }
     return map;
   }, [rows]);
 
+  const qaFilterCounts = useMemo(() => {
+    let ready = 0;
+    let blocked = 0;
+    for (const r of taskScopedRows) {
+      if (qaStatusById[r.id]) ready++;
+      else blocked++;
+    }
+    return { all: taskScopedRows.length, ready, blocked };
+  }, [taskScopedRows, qaStatusById]);
+
   const filteredRows = useMemo(() => {
-    if (queueTaskFilter === "all") return rows;
-    return rows.filter((r) => r.task_code === queueTaskFilter);
-  }, [rows, queueTaskFilter]);
+    if (queueQaFilter === "all") return taskScopedRows;
+    if (queueQaFilter === "ready") return taskScopedRows.filter((r) => Boolean(qaStatusById[r.id]));
+    return taskScopedRows.filter((r) => !qaStatusById[r.id]);
+  }, [taskScopedRows, queueQaFilter, qaStatusById]);
 
   const authHeaders = async () => {
     const sb = getSupabaseClient();
@@ -788,39 +838,143 @@ export default function AdminStudioPage() {
 
 
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-3">
-          <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-            صف قرنطینه و بررسی ({filteredRows.length} از {rows.length})
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              value={queueTaskFilter}
-              onChange={(e) => setQueueTaskFilter(e.target.value)}
-              className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-bold"
-            >
-              <option value="all">همه تسک‌ها ({rows.length})</option>
-              {CELPIP_20_TASKS.map((t) => (
-                <option key={t.code} value={t.code}>
-                  {t.short} — {t.code} ({queueCountsByTask[t.code] || 0})
-                </option>
-              ))}
-              {Object.keys(queueCountsByTask)
-                .filter((tc) => !CELPIP_20_TASKS.some((t) => t.code === tc))
-                .map((tc) => (
-                  <option key={tc} value={tc}>
-                    {tc} ({queueCountsByTask[tc]})
-                  </option>
-                ))}
-            </select>
-            {queueTaskFilter !== "all" && (
-              <button
-                type="button"
-                onClick={() => setQueueTaskFilter("all")}
-                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
+        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+              صف قرنطینه و بررسی ({filteredRows.length} از {rows.length})
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Exam Type Filter Pills */}
+              <div
+                role="tablist"
+                aria-label="فیلتر آزمون"
+                className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
               >
-                نمایش همه
-              </button>
-            )}
+                {(
+                  [
+                    { id: "all", label: "همه آزمون‌ها", count: queueCountsByExam.all },
+                    { id: "celpip", label: "CELPIP", count: queueCountsByExam.celpip },
+                    { id: "pte", label: "PTE Core", count: queueCountsByExam.pte },
+                    { id: "tcf", label: "TCF Canada", count: queueCountsByExam.tcf },
+                  ] as const
+                ).map((opt) => {
+                  const active = queueExamFilter === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setQueueExamFilter(opt.id);
+                        setQueueTaskFilter("all");
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap ${
+                        active
+                          ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-2xs"
+                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70"
+                      }`}
+                    >
+                      <span>{opt.label}</span>
+                      <span
+                        dir="ltr"
+                        className={`px-1.5 py-0.2 rounded-md text-[10px] font-mono ${
+                          active
+                            ? "bg-white/20 text-white dark:bg-slate-900/15 dark:text-slate-950"
+                            : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+                        }`}
+                      >
+                        {opt.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Task Filter Dropdown (scoped to selected exam) */}
+              <select
+                value={queueTaskFilter}
+                onChange={(e) => setQueueTaskFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-xs font-bold"
+              >
+                <option value="all">همه تسک‌ها ({examScopedRows.length})</option>
+                {(queueExamFilter === "all" || queueExamFilter === "celpip") &&
+                  CELPIP_20_TASKS.map((t) => (
+                    <option key={t.code} value={t.code}>
+                      {t.short} — {t.code} ({queueCountsByTask[t.code] || 0})
+                    </option>
+                  ))}
+                {Object.keys(queueCountsByTask)
+                  .filter(
+                    (tc) =>
+                      queueExamFilter === "pte" ||
+                      queueExamFilter === "tcf" ||
+                      !CELPIP_20_TASKS.some((t) => t.code === tc)
+                  )
+                  .sort()
+                  .map((tc) => (
+                    <option key={tc} value={tc}>
+                      {tc} ({queueCountsByTask[tc]})
+                    </option>
+                  ))}
+              </select>
+
+              {/* Subtle QA Status Filter Toggle */}
+              <div
+                role="tablist"
+                aria-label="فیلتر وضعیت QA"
+                className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              >
+                {(
+                  [
+                    { id: "all", label: "همه", count: qaFilterCounts.all, activeCls: "bg-slate-900 text-white dark:bg-white dark:text-slate-950" },
+                    { id: "ready", label: "آماده انتشار", count: qaFilterCounts.ready, activeCls: "bg-emerald-600 text-white" },
+                    { id: "blocked", label: "دارای خطای QA", count: qaFilterCounts.blocked, activeCls: "bg-rose-600 text-white" },
+                  ] as const
+                ).map((opt) => {
+                  const active = queueQaFilter === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setQueueQaFilter(opt.id)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
+                        active
+                          ? `${opt.activeCls} shadow-2xs`
+                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70"
+                      }`}
+                    >
+                      <span>{opt.label}</span>
+                      <span
+                        dir="ltr"
+                        className={`px-1 py-0.2 rounded text-[10px] font-mono ${
+                          active ? "bg-white/20 text-white dark:bg-black/15" : "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+                        }`}
+                      >
+                        {opt.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(queueExamFilter !== "all" || queueTaskFilter !== "all" || queueQaFilter !== "all") && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQueueExamFilter("all");
+                    setQueueTaskFilter("all");
+                    setQueueQaFilter("all");
+                  }}
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-white dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  نمایش همه
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
