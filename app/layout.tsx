@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.clbtrack.com"),
   title: "CLBTrack — Your Canadian Language Test Companion",
   description:
-    "CLBTrack — Your Canadian Language Test Companion. Bilingual (English + Persian) AI-powered CELPIP & PTE Core exam simulator and CLB 9+ writing tutor.",
+    "CLBTrack — Your Canadian Language Test Companion. Bilingual (English + Persian) AI-powered CELPIP General, PTE Core & TCF Canada exam simulator and CLB 9+ prep platform.",
   openGraph: {
     title: "CLBTrack — Your Canadian Language Test Companion",
     description:
-      "Bilingual (English + Persian) AI-powered CELPIP & PTE Core exam simulator and CLB 9+ writing tutor.",
+      "Bilingual (English + Persian) AI-powered CELPIP General, PTE Core & TCF Canada exam simulator and CLB 9+ prep platform.",
     url: "https://www.clbtrack.com",
     siteName: "CLBTrack",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CLBTrack — Your Canadian Language Test Companion",
     description:
-      "Bilingual (English + Persian) AI-powered CELPIP & PTE Core exam simulator and CLB 9+ writing tutor.",
+      "Bilingual (English + Persian) AI-powered CELPIP General, PTE Core & TCF Canada exam simulator and CLB 9+ prep platform.",
   },
   robots: {
     index: false,
