@@ -1,0 +1,47 @@
+name: CLBTrack Telegram Autopost
+
+on:
+  schedule:
+    # Mon / Wed / Fri at 14:00 UTC (~9:00 AM EST / 10:00 AM EDT Toronto)
+    - cron: "0 14 * * 1,3,5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print formatted message without posting)"
+        required: false
+        default: false
+        type: boolean
+      kind:
+        description: "Content source (auto | recall | learning)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - recall
+          - learning
+
+jobs:
+  post-to-telegram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Post to @clbtrack Telegram channel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '@clbtrack' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          ARGS="--kind=${{ github.event.inputs.kind || 'auto' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          node scripts/post_to_telegram.mjs $ARGS
