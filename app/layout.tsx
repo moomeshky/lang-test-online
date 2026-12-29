@@ -21,9 +21,24 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "LinguaPrep AI | CELPIP & PTE Core Exam Simulator",
+  metadataBase: new URL("https://www.clbtrack.com"),
+  title: "CLBTrack — Your Canadian Language Test Companion",
   description:
-    "Bilingual (English + Persian) AI-powered language exam simulator and CLB 9+ writing tutor.",
+    "CLBTrack — Your Canadian Language Test Companion. Bilingual (English + Persian) AI-powered CELPIP & PTE Core exam simulator and CLB 9+ writing tutor.",
+  openGraph: {
+    title: "CLBTrack — Your Canadian Language Test Companion",
+    description:
+      "Bilingual (English + Persian) AI-powered CELPIP & PTE Core exam simulator and CLB 9+ writing tutor.",
+    url: "https://www.clbtrack.com",
+    siteName: "CLBTrack",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CLBTrack — Your Canadian Language Test Companion",
+    description:
+      "Bilingual (English + Persian) AI-powered CELPIP & PTE Core exam simulator and CLB 9+ writing tutor.",
+  },
   robots: {
     index: false,
     follow: false,

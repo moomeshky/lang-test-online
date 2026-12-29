@@ -153,8 +153,8 @@ async function callOpenRouterJson(
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer":
-          process.env.NEXT_PUBLIC_SITE_URL || "https://linguaprep.ai",
-        "X-Title": "LinguaPrep AI Study Lookup",
+          process.env.NEXT_PUBLIC_SITE_URL || "https://www.clbtrack.com",
+        "X-Title": "CLBTrack Study Lookup",
       },
       body: JSON.stringify({
         model,

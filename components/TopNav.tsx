@@ -367,10 +367,10 @@ export default function TopNav() {
             title="صفحه اصلی انتخاب آزمون"
           >
             <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-xs group-hover:scale-105 transition-transform font-en shrink-0">
-              L
+              C
             </div>
             <span dir="ltr" className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en whitespace-nowrap">
-              LinguaPrep
+              CLBTrack
             </span>
           </Link>
 ​

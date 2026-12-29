@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "پنل مدیریت سیستم | LinguaPrep AI",
+  title: "پنل مدیریت سیستم | CLBTrack",
   description: "پنل مدیریت و راهبری سیستم جهت مدیریت سوالات آزمون‌ها، نظارت بر خزشگر و آمار پلتفرم.",
   robots: {
     index: false,

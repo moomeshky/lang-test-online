@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -24,14 +24,14 @@ export default function SiteFooter() {
           <div className="lg:col-span-4 space-y-3 text-start">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-primary text-white flex items-center justify-center font-black font-en shadow-sm group-hover:scale-105 transition-transform shrink-0">
-                L
+                C
               </div>
               <div className="flex flex-col leading-tight">
                 <span dir="ltr" className="font-en font-black text-base text-text-main tracking-tight">
-                  LinguaPrep AI
+                  CLBTrack
                 </span>
                 <span className="text-[11px] text-text-muted">
-                  شبیه‌ساز هوشمند آزمون‌های بین‌المللی زبان
+                  همراه هوشمند آزمون‌های زبان کانادا
                 </span>
               </div>
             </Link>
@@ -128,7 +128,7 @@ export default function SiteFooter() {
         {/* Bottom Copyright & Disclaimer Bar */}
         <div className="mt-10 pt-6 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-text-muted text-center sm:text-start">
           <p>
-            © 2026 <span dir="ltr" className="inline-block font-en font-bold text-text-main">LinguaPrep AI</span> — تمامی حقوق محفوظ است.
+            © 2026 <span dir="ltr" className="inline-block font-en font-bold text-text-main">CLBTrack</span> — تمامی حقوق محفوظ است.
           </p>
           <p className="opacity-80">
             طراحی‌شده برای آمادگی استاندارد آزمون‌های بین‌المللی زبان

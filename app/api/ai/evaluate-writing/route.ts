@@ -982,8 +982,8 @@ Guidelines:
             headers: {
               Authorization: `Bearer ${apiKey}`,
               "Content-Type": "application/json",
-              "HTTP-Referer": "https://linguaprep.ai",
-              "X-Title": "LinguaPrep AI Writing Evaluator",
+              "HTTP-Referer": "https://www.clbtrack.com",
+              "X-Title": "CLBTrack Writing Evaluator",
             },
             signal: AbortSignal.timeout(45000),
             body: JSON.stringify({
@@ -1009,8 +1009,8 @@ Guidelines:
                 headers: {
                   Authorization: `Bearer ${apiKey}`,
                   "Content-Type": "application/json",
-                  "HTTP-Referer": "https://linguaprep.ai",
-                  "X-Title": "LinguaPrep AI Writing Evaluator",
+                  "HTTP-Referer": "https://www.clbtrack.com",
+                  "X-Title": "CLBTrack Writing Evaluator",
                 },
                 signal: AbortSignal.timeout(45000),
                 body: JSON.stringify({

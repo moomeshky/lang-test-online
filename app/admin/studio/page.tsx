@@ -220,7 +220,7 @@ export default function AdminStudioPage() {
     try {
       setSyncLog(["در حال اتصال به pteCrawler..."]);
       const hdrs = await authHeaders();
-      const targetUrl = typeof window !== "undefined" ? window.location.origin : "https://lang-test-online.vercel.app";
+      const targetUrl = typeof window !== "undefined" ? window.location.origin : "https://www.clbtrack.com";
       const r = await fetch(`http://127.0.0.1:8000/api/studio-sync/start?limit=${syncLimit}&url=${encodeURIComponent(targetUrl)}`, {
         method: "POST",
         headers: hdrs,

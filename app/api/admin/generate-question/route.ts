@@ -333,8 +333,8 @@ Rules:
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
-          "HTTP-Referer": "https://linguaprep.ai",
-          "X-Title": "LinguaPrep AI Question Generator",
+          "HTTP-Referer": "https://www.clbtrack.com",
+          "X-Title": "CLBTrack Question Generator",
         },
         body: JSON.stringify({
           model: "openai/gpt-4o-mini",

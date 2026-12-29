@@ -237,7 +237,7 @@ function LoginForm() {
 
   // Fast Demo / Guest Login for Instant Practice
   const handleGuestLogin = async () => {
-    localStorage.setItem("lang_auth_user", JSON.stringify({ email: "guest@linguaprep.ai", name: "Guest Candidate" }));
+    localStorage.setItem("lang_auth_user", JSON.stringify({ email: "guest@clbtrack.com", name: "Guest Candidate" }));
     await handlePostAuthRedirect();
   };
 
@@ -250,10 +250,10 @@ function LoginForm() {
           className="inline-flex items-center gap-2 mb-3 group focus:outline-none"
         >
           <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-indigo-700 flex items-center justify-center font-black text-white text-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-            L
+            C
           </div>
           <span className="font-extrabold text-2xl tracking-tight text-slate-900 dark:text-white">
-            LinguaPrep AI
+            CLBTrack
           </span>
         </Link>
         <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">

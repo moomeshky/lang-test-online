@@ -223,13 +223,13 @@ function VerifyEmailContent() {
           </p>
 
           <a
-            href="https://instagram.com/linguaprep.ai"
+            href="https://instagram.com/clbtrack"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-rose-600/30 flex items-center justify-center gap-2 transition-transform hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
           >
             <InstagramIcon className="w-4 h-4 shrink-0" />
-            <span>دنبال کردن در اینستاگرام (@linguaprep.ai)</span>
+            <span>دنبال کردن در اینستاگرام (@clbtrack)</span>
             <ExternalLink className="w-3.5 h-3.5 opacity-80" />
           </a>
         </div>

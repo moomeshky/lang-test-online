@@ -251,8 +251,8 @@ Return STRICT valid JSON only:
         headers: {
           Authorization: `Bearer ${apiKey}`,
           "Content-Type": "application/json",
-          "HTTP-Referer": "https://linguaprep.ai",
-          "X-Title": "LinguaPrep AI Bulk Question Parser",
+          "HTTP-Referer": "https://www.clbtrack.com",
+          "X-Title": "CLBTrack Bulk Question Parser",
         },
         body: JSON.stringify({
           model: "openai/gpt-4o-mini",
