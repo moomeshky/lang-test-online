@@ -117,6 +117,8 @@ export default function ProgressiveAuthModal({
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
+  const [autoCloseSeconds, setAutoCloseSeconds] = useState<number>(10);
 
   // Read guest state metrics for dynamic personalization
   const [guestSummary, setGuestSummary] = useState<{
@@ -137,8 +139,29 @@ export default function ProgressiveAuthModal({
       setGoogleLoading(false);
       setErrorMessage(null);
       setSuccessNotice(null);
+      setConfirmationEmail(null);
+      setAutoCloseSeconds(10);
+    } else {
+      setConfirmationEmail(null);
+      setAutoCloseSeconds(10);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !confirmationEmail) return;
+    setAutoCloseSeconds(10);
+    const interval = setInterval(() => {
+      setAutoCloseSeconds((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          onClose();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isOpen, confirmationEmail, onClose]);
 
   if (!isOpen) return null;
 
@@ -340,9 +363,10 @@ export default function ProgressiveAuthModal({
         if (data.session) {
           await handleAuthComplete(data.session.user.id, data.session.access_token);
         } else if (data.user) {
-          setSuccessNotice(
-            "حساب شما ایجاد شد! لینک تأیید به ایمیل شما ارسال گردید. لطفاً صندوق ورودی (Inbox) یا پوشه Spam ایمیل خود را بررسی کنید."
-          );
+          setErrorMessage(null);
+          setSuccessNotice(null);
+          setConfirmationEmail(email.trim());
+          setAutoCloseSeconds(10);
         } else {
           setErrorMessage("پاسخ معتبری از سرور دریافت نشد. لطفاً دوباره تلاش کنید.");
         }
@@ -392,6 +416,53 @@ export default function ProgressiveAuthModal({
           <X className="w-4 h-4" />
         </button>
 
+        {confirmationEmail ? (
+          <div className="py-4 px-2 text-center space-y-5 clear-both">
+            <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center mx-auto shadow-sm">
+              <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+            </div>
+
+            <div className="space-y-2">
+              <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                لینک تأیید ارسال شد
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-sm mx-auto">
+                ایمیل فعال‌سازی به نشانی{" "}
+                <bdi dir="ltr" className="font-en font-bold text-slate-900 dark:text-white">
+                  {confirmationEmail}
+                </bdi>{" "}
+                ارسال گردید. لطفاً صندوق ورودی (Inbox) یا پوشه Spam خود را بررسی کرده و روی لینک تأیید کلیک کنید.
+              </p>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+              >
+                متوجه شدم، بستن
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmationEmail(null);
+                  setErrorMessage(null);
+                  setSuccessNotice(null);
+                }}
+                className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:underline transition cursor-pointer"
+              >
+                تغییر ایمیل / بازگشت به فرم
+              </button>
+
+              <p className="text-[11px] text-slate-400 dark:text-slate-500">
+                بستن خودکار در <span className="font-mono font-bold">{autoCloseSeconds}</span> ثانیه
+              </p>
+            </div>
+          </div>
+        ) : (
+        <>
         {/* Dynamic Earned Value Highlight */}
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-center shrink-0">
@@ -545,6 +616,8 @@ export default function ProgressiveAuthModal({
             فعلاً به عنوان مهمان ادامه می‌دهم ›
           </button>
         </div>
+        </>
+        )}
       </div>
     </div>
   );
