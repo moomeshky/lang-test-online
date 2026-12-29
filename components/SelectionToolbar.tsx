@@ -24,9 +24,10 @@ function UniversalPracticeBar() {
 
   const effectivePath = pathname || currentPath;
 
-  // عدم نمایش نوار در صفحه انتخاب حالت آزمون و داخل محیط فعال اجرای یک آزمون ماک (ولی در لیست ماک‌ها نمایش داده می‌شود)
+  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب اصلی CELPIP (که دکمه ماک و دو حالت تمرین/شبیه‌ساز در خود صفحه دارد)، و داخل محیط فعال اجرای یک آزمون ماک
   const isInsideActiveMockRunner = /^\/practice\/(celpip|pte-core)\/mocks\/[^/]+/.test(effectivePath);
-  if (effectivePath.includes("/mode-select") || isInsideActiveMockRunner) {
+  const isCelpipHub = effectivePath === "/practice/celpip" || effectivePath === "/practice/celpip/";
+  if (effectivePath.includes("/mode-select") || isInsideActiveMockRunner || isCelpipHub) {
     return null;
   }
 
