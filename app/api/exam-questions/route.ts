@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseServerClient } from "@/lib/supabase";
+import { resolveRequestAccessTier } from "@/lib/quotaGuard";
+import {
+  getUnlockedQuestionIdsForTask,
+  isFullAccessTier,
+  stripLockedQuestionPayload,
+} from "@/lib/accessPolicy";
 
 
 export const CATALOG_COLS =
@@ -199,15 +205,27 @@ export async function GET(req: NextRequest) {
       return String(a?.id || "").localeCompare(String(b?.id || ""));
     });
 
+    // Enforce server-side paywall gating on task-level fetches (strip locked payloads for guest/free)
+    let outputQuestions = sortedQuestions;
+    if (task && !includeAll) {
+      const tier = await resolveRequestAccessTier(req);
+      if (!isFullAccessTier(tier)) {
+        const unlockedIds = getUnlockedQuestionIdsForTask(sortedQuestions as any[], tier);
+        outputQuestions = sortedQuestions.map((q: any) =>
+          unlockedIds.has(String(q?.id || "")) ? q : stripLockedQuestionPayload(q)
+        );
+      }
+    }
+
     return NextResponse.json(
       {
         success: true,
-        count: sortedQuestions.length,
-        total: count ?? sortedQuestions.length,
-        questions: sortedQuestions,
+        count: outputQuestions.length,
+        total: count ?? outputQuestions.length,
+        questions: outputQuestions,
         error: null,
       },
-      { headers: { "Cache-Control": "no-store" } }
+      { headers: { "Cache-Control": "private, no-store" } }
     );
   } catch (err: any) {
     return NextResponse.json(

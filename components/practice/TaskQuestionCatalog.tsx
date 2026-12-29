@@ -16,9 +16,17 @@ import {
   RotateCcw,
   LayoutGrid,
   Check,
+  Lock,
 } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import { resolveSourceType } from "@/lib/questionsRepo";
+import { getSupabaseClient } from "@/lib/supabase";
+import { usePlatform } from "@/components/PlatformContext";
+import {
+  getUnlockedQuestionIdsForTask,
+  isFullAccessTier,
+  type EffectiveAccessTier,
+} from "@/lib/accessPolicy";
 import {
   classifyCelpipQuestion,
   getCelpipCategoriesForTask,
@@ -138,6 +146,43 @@ export default function TaskQuestionCatalog({
 }: TaskQuestionCatalogProps) {
   const isPte = exam === "pte-core" ? true : exam === "pte";
   const isCelpip = exam.toLowerCase().includes("celpip");
+  const { openAuthModal } = usePlatform();
+  const [accessTier, setAccessTier] = useState<EffectiveAccessTier>("free");
+  const [tierLoaded, setTierLoaded] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const headers: Record<string, string> = {};
+        const sb = getSupabaseClient();
+        if (sb) {
+          const { data: { session } } = await sb.auth.getSession();
+          if (session?.access_token) {
+            headers.Authorization = `Bearer ${session.access_token}`;
+          }
+        }
+        const res = await fetch("/api/ai/quota", { headers, cache: "no-store" });
+        if (res.ok) {
+          const q = await res.json();
+          if (alive && q?.tier) {
+            setAccessTier(q.tier as EffectiveAccessTier);
+          }
+        }
+      } catch {
+      } finally {
+        if (alive) setTierLoaded(true);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const unlockedQuestionIds = useMemo(
+    () => getUnlockedQuestionIdsForTask(questions, accessTier),
+    [questions, accessTier]
+  );
   const resolvedTaskTitle = taskTitle
     ? taskTitle
     : taskTitleEn
@@ -1047,6 +1092,57 @@ export default function TaskQuestionCatalog({
                 ? actualIndex + 1
                 : (currentPage - 1) * PAGE_SIZE + index + 1;
               const stats = mergedStatsMap[q.id];
+              const isLocked =
+                Boolean((q as any).is_locked) ||
+                (tierLoaded && !isFullAccessTier(accessTier) && !unlockedQuestionIds.has(q.id));
+
+              if (isLocked) {
+                return (
+                  <div
+                    key={q.id ? q.id : index}
+                    dir="rtl"
+                    className="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-surface/40 opacity-85"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-card-border text-slate-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                        #{displayNumber}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs sm:text-sm font-bold text-text-main truncate">
+                            {q.title || `تمرین #${displayNumber}`}
+                          </span>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800 text-[10px] font-bold shrink-0">
+                            <Lock className="w-3 h-3" />
+                            <span>{accessTier === "guest" ? "نیاز به ورود رایگان" : "ویژه نسخه Pro"}</span>
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-text-muted mt-0.5">
+                          {accessTier === "guest"
+                            ? "۲ نمونه اول برای مهمان باز است؛ برای باز شدن نمونه‌های بیشتر رایگان وارد شوید."
+                            : "نمونه‌های رایگان این تسک باز هستند؛ برای دسترسی به کل بانک سوالات، نسخه Pro را فعال کنید."}
+                        </p>
+                      </div>
+                    </div>
+
+                    {accessTier === "guest" ? (
+                      <button
+                        type="button"
+                        onClick={() => openAuthModal("general_convert")}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold transition cursor-pointer shrink-0"
+                      >
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>ورود رایگان</span>
+                      </button>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold shrink-0">
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>بانک کامل Pro</span>
+                      </span>
+                    )}
+                  </div>
+                );
+              }
 
               return (
                 <TaskQuestionCard

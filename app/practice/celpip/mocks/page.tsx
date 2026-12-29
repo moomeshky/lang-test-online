@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock,
   Headphones,
+  Lock,
   Mic,
   PenTool,
   Play,
@@ -19,6 +20,11 @@ import {
 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
+import { getSupabaseClient } from "@/lib/supabase";
+import {
+  canAccessCelpipMock,
+  type EffectiveAccessTier,
+} from "@/lib/accessPolicy";
 import {
   fetchCelpipMockHistoryFromSupabase,
   getCelpipMockProgressMap,
@@ -37,11 +43,13 @@ function CelpipMocksHubContent() {
   const router = useRouter();
   const pathname = usePathname();
   const isSimulation = useIsOfficialSimulator();
-  const { setActiveExam, setPracticeMode, setExamMode } = usePlatform();
+  const { setActiveExam, setPracticeMode, setExamMode, openAuthModal } = usePlatform();
   const lastSyncedUrlModeRef = useRef<string | null>(null);
 
   const [mocks, setMocks] = useState<CelpipMockSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [accessTier, setAccessTier] = useState<EffectiveAccessTier>("free");
+  const [tierLoaded, setTierLoaded] = useState(false);
   const [progressMap, setProgressMap] = useState<Record<string, MockAttemptRecord>>({});
   const [remoteHistory, setRemoteHistory] = useState<
     Array<MockAttemptRecord & { mock_title?: string; source: "supabase" }>
@@ -84,6 +92,30 @@ function CelpipMocksHubContent() {
 
     setProgressMap(getCelpipMockProgressMap());
     setCheckpointMap(getCelpipMockCheckpointMap());
+
+    // Resolve user's effective access tier (guest / free / pro / beta / admin)
+    (async () => {
+      try {
+        const headers: Record<string, string> = {};
+        const sb = getSupabaseClient();
+        if (sb) {
+          const { data: { session } } = await sb.auth.getSession();
+          if (session?.access_token) {
+            headers.Authorization = `Bearer ${session.access_token}`;
+          }
+        }
+        const res = await fetch("/api/ai/quota", { headers, cache: "no-store" });
+        if (res.ok) {
+          const q = await res.json();
+          if (alive && q?.tier) {
+            setAccessTier(q.tier as EffectiveAccessTier);
+          }
+        }
+      } catch {
+      } finally {
+        if (alive) setTierLoaded(true);
+      }
+    })();
     fetchCelpipMockHistoryFromSupabase().then((rows) => {
       if (!alive || rows.length === 0) return;
       setRemoteHistory(rows);
@@ -203,11 +235,17 @@ function CelpipMocksHubContent() {
     const attempt = progressMap[mock.slug];
     const checkpoint = checkpointMap[mock.slug];
     const startHref = `/practice/celpip/mocks/${mock.slug}`;
+    const isLocked = tierLoaded && !canAccessCelpipMock(mock.displayNumber, accessTier);
+    const isGuestFreeMock1 = isLocked && accessTier === "guest" && mock.displayNumber === 1;
 
     return (
       <div
         key={mock.slug}
-        className="p-4 rounded-2xl ui-card border border-rose-200/80 dark:border-rose-900/70 hover:border-rose-700 dark:hover:border-rose-600 transition flex flex-col justify-between gap-3 shadow-2xs"
+        className={`p-4 rounded-2xl ui-card border transition flex flex-col justify-between gap-3 shadow-2xs ${
+          isLocked
+            ? "border-card-border/90 opacity-90"
+            : "border-rose-200/80 dark:border-rose-900/70 hover:border-rose-700 dark:hover:border-rose-600"
+        }`}
       >
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2" dir="rtl">
@@ -277,29 +315,59 @@ function CelpipMocksHubContent() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-card-border min-w-0">
-          {checkpoint ? (
-            <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold truncate max-w-[210px]" title={checkpoint.stepLabel}>
-              💾 ادامه از: {checkpoint.stepLabel}
-            </span>
+          {isLocked ? (
+            <>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700 dark:text-amber-300 whitespace-nowrap">
+                <Lock className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  {isGuestFreeMock1
+                    ? "رایگان با ساخت حساب کاربری"
+                    : "ویژه نسخه Pro (آزمون‌های ۲ تا ۲۸)"}
+                </span>
+              </span>
+              {isGuestFreeMock1 ? (
+                <button
+                  type="button"
+                  onClick={() => openAuthModal("general_convert")}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Lock className="w-3.5 h-3.5 shrink-0" />
+                  <span>ورود رایگان و شروع ماک ۱</span>
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold whitespace-nowrap shrink-0">
+                  <Lock className="w-3.5 h-3.5 shrink-0" />
+                  <span>ارتقا به Pro</span>
+                </span>
+              )}
+            </>
           ) : (
-            <span className="text-[11px] text-rose-800 dark:text-rose-300 font-semibold whitespace-nowrap">
-              🏁 ۴ مهارت متوالی • ~{mock.duration_minutes || 160} دقیقه
-            </span>
-          )}
+            <>
+              {checkpoint ? (
+                <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold truncate max-w-[210px]" title={checkpoint.stepLabel}>
+                  💾 ادامه از: {checkpoint.stepLabel}
+                </span>
+              ) : (
+                <span className="text-[11px] text-rose-800 dark:text-rose-300 font-semibold whitespace-nowrap">
+                  🏁 ۴ مهارت متوالی • ~{mock.duration_minutes || 160} دقیقه
+                </span>
+              )}
 
-          <Link
-            href={startHref}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition whitespace-nowrap shrink-0"
-          >
-            <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-            <span>
-              {checkpoint
-                ? "ادامه نشست ماک"
-                : attempt
-                ? "تکرار نشست ماک"
-                : "شروع نشست کامل ماک"}
-            </span>
-          </Link>
+              <Link
+                href={startHref}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition whitespace-nowrap shrink-0"
+              >
+                <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                <span>
+                  {checkpoint
+                    ? "ادامه نشست ماک"
+                    : attempt
+                    ? "تکرار نشست ماک"
+                    : "شروع نشست کامل ماک"}
+                </span>
+              </Link>
+            </>
+          )}
         </div>
       </div>
     );

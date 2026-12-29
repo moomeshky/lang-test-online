@@ -1,20 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseClient, getSupabaseServerClient } from "@/lib/supabase";
+import {
+  resolveEffectivePlanTier,
+  type EffectiveAccessTier,
+} from "@/lib/accessPolicy";
 
 export const QUOTA_LIMITS = {
+  guest: 2,
   free: 5,
   pro: 30,
-  admin: 999,
+  beta: 30,
+  admin: 999999,
 } as const;
 
-export type UserTier = "free" | "pro" | "admin";
+export const MONTHLY_QUOTA_LIMITS = {
+  guest: 2,
+  free: 20,
+  pro: 350,
+  beta: 350,
+  admin: 999999,
+} as const;
+
+export type UserTier = EffectiveAccessTier;
 
 export interface QuotaStatus {
   allowed: boolean;
   limit: number;
   used: number;
   remaining: number;
+  monthly_limit?: number;
+  monthly_used?: number;
+  monthly_remaining?: number;
   reset_at: string;
   is_admin?: boolean;
   tier?: UserTier;
@@ -37,6 +54,9 @@ export interface QuotaGuardResult {
   limit: number;
   used: number;
   remaining: number;
+  monthlyLimit: number;
+  monthlyUsed: number;
+  monthlyRemaining: number;
   reset_at: string;
   is_admin?: boolean;
   response?: NextResponse; // Pre-configured 429 response when allowed is false
@@ -46,9 +66,11 @@ export interface QuotaGuardResult {
 // In-memory fallback tracking for guest sessions, offline tests, or unmigrated DB
 interface MemoryUsageEntry {
   evaluations: number;
+  monthlyEvaluations: number;
   tokens: number;
   tier: UserTier;
   dayString: string;
+  monthString: string;
 }
 const memoryQuotaStore = new Map<string, MemoryUsageEntry>();
 
@@ -71,10 +93,13 @@ function getAdminSupabaseClient() {
 }
 
 /**
- * Computes current UTC date string (YYYY-MM-DD) and next UTC midnight timestamp.
+ * Computes current UTC date string (YYYY-MM-DD), UTC month start (YYYY-MM-01),
+ * and next UTC midnight timestamp.
  */
 export function getUtcDateBounds(): {
   todayString: string;
+  monthStartString: string;
+  monthKey: string;
   nextResetUtc: string;
 } {
   const now = new Date();
@@ -83,10 +108,16 @@ export function getUtcDateBounds(): {
   const date = String(now.getUTCDate()).padStart(2, "0");
 
   const todayString = `${year}-${month}-${date}`;
-  const nextReset = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0, 0));
+  const monthStartString = `${year}-${month}-01`;
+  const monthKey = `${year}-${month}`;
+  const nextReset = new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0, 0)
+  );
 
   return {
     todayString,
+    monthStartString,
+    monthKey,
     nextResetUtc: nextReset.toISOString(),
   };
 }
@@ -225,25 +256,43 @@ export async function resolveUserFromRequest(
 }
 
 /**
- * Resolves user tier ('free' | 'pro' | 'admin').
+ * Resolves effective user tier ('guest' | 'free' | 'pro' | 'beta' | 'admin')
+ * with automatic `app_metadata.pro_expires_at` expiration back to 'free'.
  */
 async function resolveUserTier(
   userId: string,
   userEmail: string | null,
   token: string | null,
-  appMetadata?: Record<string, any> | null,
-  userMetadata?: Record<string, any> | null
+  appMetadata?: Record<string, any> | null
 ): Promise<UserTier> {
-  // 1. Direct admin check (email whitelist, app_metadata, user_metadata)
+  const isGuest =
+    !userId || userId.startsWith("guest_") || userId === "anonymous_guest";
+
+  // 1. Direct admin check (exact email allowlist or server-controlled app_metadata.role)
   if (
     isUserAdmin({
       email: userEmail,
       app_metadata: appMetadata,
-      user_metadata: userMetadata,
     })
   ) {
     return "admin";
   }
+
+  if (isGuest) {
+    return "guest";
+  }
+
+  const proExpiresAt =
+    typeof appMetadata?.pro_expires_at === "string"
+      ? appMetadata.pro_expires_at
+      : null;
+
+  let rawTier: string | null =
+    typeof appMetadata?.plan_tier === "string"
+      ? appMetadata.plan_tier
+      : typeof appMetadata?.tier === "string"
+      ? appMetadata.tier
+      : null;
 
   // 2. Query user profile & quota record from database
   const supabase =
@@ -251,9 +300,8 @@ async function resolveUserTier(
     (token ? getSupabaseServerClient(token) : null) ||
     getSupabaseClient();
 
-  if (supabase && userId && !userId.startsWith("guest_") && userId !== "anonymous_guest") {
+  if (supabase) {
     try {
-      // Check profiles table
       const { data: profile } = await supabase
         .from("profiles")
         .select("role, tier, email")
@@ -270,12 +318,11 @@ async function resolveUserTier(
         ) {
           return "admin";
         }
-        if (profile.tier === "pro" || (profile as any).is_pro === true) {
-          return "pro";
+        if (profile.tier === "pro" || profile.tier === "beta" || (profile as any).is_pro === true) {
+          rawTier = rawTier || (profile.tier === "beta" ? "beta" : "pro");
         }
       }
 
-      // Check user_usage_quotas table: quotaRecord?.plan_tier === 'admin'
       const { data: quotaRecord } = await supabase
         .from("user_usage_quotas")
         .select("tier, plan_tier")
@@ -293,8 +340,9 @@ async function resolveUserTier(
         ) {
           return "admin";
         }
-        if (quotaRecord.tier === "pro" || (quotaRecord as any).plan_tier === "pro") {
-          return "pro";
+        const qt = String((quotaRecord as any).plan_tier || quotaRecord.tier || "").toLowerCase();
+        if (qt === "pro" || qt === "beta") {
+          rawTier = rawTier || qt;
         }
       }
     } catch {
@@ -302,18 +350,52 @@ async function resolveUserTier(
     }
   }
 
-  return "free";
+  return resolveEffectivePlanTier({
+    isAuthenticated: true,
+    isAdmin: false,
+    rawTier,
+    proExpiresAt,
+  });
 }
 
 /**
- * Core Quota Guard:
- * Checks daily evaluations limit for the user in `user_usage_quotas` table.
- * - Free: max 5 evaluations / day
- * - Pro: max 30 evaluations / day
- * - Admin: unlimited (never returns 429)
- *
- * If exceeded, returns HTTP 429 response with exact JSON requirement:
- * `{ error: "QUOTA_EXCEEDED", message: "سهمیه ارزیابی هوش مصنوعی شما برای امروز به پایان رسیده است. فردا مجدداً تلاش کنید." }`
+ * Lightweight server helper to resolve a request's effective access tier
+ * (`guest` | `free` | `pro` | `beta` | `admin`) for paywall/API gating.
+ */
+export async function resolveRequestAccessTier(
+  req: NextRequest,
+  explicitUserId?: string | null
+): Promise<EffectiveAccessTier> {
+  const { userId, userEmail, token, appMetadata } = await resolveUserFromRequest(
+    req,
+    explicitUserId
+  );
+  return resolveUserTier(userId, userEmail, token, appMetadata);
+}
+
+function buildFairUseLimitMessage(
+  tier: UserTier,
+  reason: "daily" | "monthly" | "guest_total"
+): string {
+  if (tier === "guest" || reason === "guest_total") {
+    return "سهمیه استفاده منصفانه مهمان (۲ ارزیابی رایگان) به پایان رسید. برای دریافت سهمیه روزانه و ماهانه رایگان، وارد حساب کاربری خود شوید.";
+  }
+  if (tier === "free") {
+    return reason === "monthly"
+      ? "سهمیه استفاده منصفانه ماهانه طرح رایگان (۲۰ ارزیابی) تکمیل شده است. برای ادامه تمرین گسترده‌تر، حساب خود را به نسخه Pro ارتقا دهید."
+      : "سهمیه استفاده منصفانه روزانه شما (۵ ارزیابی) برای امروز تکمیل شد. فردا مجدداً تلاش کنید یا حساب خود را به نسخه Pro ارتقا دهید.";
+  }
+  return reason === "monthly"
+    ? "سهمیه استفاده منصفانه ماهانه طرح Pro (۳۵۰ ارزیابی) برای این ماه تکمیل شده است. سهمیه شما در ابتدای ماه آینده تجدید می‌شود."
+    : "سهمیه استفاده منصفانه روزانه شما (۳۰ ارزیابی) برای امروز تکمیل شده است. فردا پس از ریست روزانه مجدداً در دسترس خواهد بود.";
+}
+
+/**
+ * Core Fair-Use Quota Guard:
+ * - guest: 2 evaluations total (per IP/window)
+ * - free: 5/day AND 20/month
+ * - pro / active beta: 30/day AND 350/month (auto-downgrades to free if `pro_expires_at` passed)
+ * - admin: unlimited
  */
 export async function checkQuotaGuard(
   req: NextRequest,
@@ -322,21 +404,21 @@ export async function checkQuotaGuard(
     skill?: "writing" | "speaking";
   }
 ): Promise<QuotaGuardResult> {
-  const { userId, userEmail, clientIp, token, appMetadata, userMetadata } = await resolveUserFromRequest(
+  const { userId, userEmail, token, appMetadata } = await resolveUserFromRequest(
     req,
     options?.explicitUserId
   );
-  const { todayString, nextResetUtc } = getUtcDateBounds();
-  const tier = await resolveUserTier(userId, userEmail, token, appMetadata, userMetadata);
+  const { todayString, monthStartString, monthKey, nextResetUtc } = getUtcDateBounds();
+  const tier = await resolveUserTier(userId, userEmail, token, appMetadata);
   const limit = QUOTA_LIMITS[tier];
+  const monthlyLimit = MONTHLY_QUOTA_LIMITS[tier];
 
-  // 1. Admin gets instant bypass: Never return 429, unlimited test attempts, speech recordings, and AI reviews
+  // 1. Admin gets instant bypass: Never returns 429
   if (
     tier === "admin" ||
     isUserAdmin({
       email: userEmail,
       app_metadata: appMetadata,
-      user_metadata: userMetadata,
     })
   ) {
     return {
@@ -344,9 +426,12 @@ export async function checkQuotaGuard(
       userId,
       userEmail,
       tier: "admin",
-      limit: 999999, // unlimited
+      limit: 999999,
       used: 0,
-      remaining: 999999, // unlimited
+      remaining: 999999,
+      monthlyLimit: 999999,
+      monthlyUsed: 0,
+      monthlyRemaining: 999999,
       reset_at: nextResetUtc,
       is_admin: true,
       recordSuccess: async () => {},
@@ -354,25 +439,42 @@ export async function checkQuotaGuard(
   }
 
   let usedEvaluations = 0;
+  let monthlyUsed = 0;
   let tokensUsed = 0;
   let dbRecordFound = false;
 
-  const supabase = getAdminSupabaseClient() || (token ? getSupabaseServerClient(token) : null) || getSupabaseClient();
+  const supabase =
+    getAdminSupabaseClient() ||
+    (token ? getSupabaseServerClient(token) : null) ||
+    getSupabaseClient();
 
-  // 2. Query user_usage_quotas in Supabase for current_date
+  // 2. Query user_usage_quotas in Supabase for current UTC month (and all-time total for guests)
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      let query = supabase
         .from("user_usage_quotas")
-        .select("ai_evaluations_count, tokens_used, tier")
-        .eq("user_id", userId)
-        .eq("current_date", todayString)
-        .maybeSingle();
+        .select("current_date, ai_evaluations_count, tokens_used")
+        .eq("user_id", userId);
 
-      if (!error && data) {
+      if (tier !== "guest") {
+        query = query.gte("current_date", monthStartString);
+      }
+
+      const { data, error } = await query;
+
+      if (!error && Array.isArray(data) && data.length > 0) {
         dbRecordFound = true;
-        usedEvaluations = Number(data.ai_evaluations_count) || 0;
-        tokensUsed = Number(data.tokens_used) || 0;
+        for (const row of data) {
+          const rowCount = Number((row as any).ai_evaluations_count) || 0;
+          monthlyUsed += rowCount;
+          if (String((row as any).current_date || "").slice(0, 10) === todayString) {
+            usedEvaluations = rowCount;
+            tokensUsed = Number((row as any).tokens_used) || 0;
+          }
+        }
+        if (tier === "guest") {
+          usedEvaluations = monthlyUsed;
+        }
       }
     } catch (err) {
       console.warn("[quotaGuard] Database read warning:", err);
@@ -381,42 +483,53 @@ export async function checkQuotaGuard(
 
   // Fallback to in-memory store if DB record wasn't found
   if (!dbRecordFound) {
-    const memKey = `${userId}_${todayString}`;
+    const memKey = tier === "guest" ? `${userId}_total` : `${userId}_${monthKey}`;
     const mem = memoryQuotaStore.get(memKey);
-    if (mem && mem.dayString === todayString) {
-      usedEvaluations = mem.evaluations;
-      tokensUsed = mem.tokens;
+    if (mem) {
+      if (tier === "guest") {
+        usedEvaluations = mem.monthlyEvaluations;
+        monthlyUsed = mem.monthlyEvaluations;
+      } else if (mem.monthString === monthKey) {
+        monthlyUsed = mem.monthlyEvaluations;
+        usedEvaluations = mem.dayString === todayString ? mem.evaluations : 0;
+        tokensUsed = mem.dayString === todayString ? mem.tokens : 0;
+      }
     }
   }
 
   const remaining = Math.max(0, limit - usedEvaluations);
-  const allowed = usedEvaluations < limit;
+  const monthlyRemaining = Math.max(0, monthlyLimit - monthlyUsed);
+  const dailyExceeded = usedEvaluations >= limit;
+  const monthlyExceeded = monthlyUsed >= monthlyLimit;
+  const allowed = !dailyExceeded && !monthlyExceeded;
 
-  // Callback to increment evaluations & tokens on successful LLM completion
+  // Callback to increment evaluations on successful LLM completion
   const recordSuccess = async (successOptions?: { tokensUsed?: number }) => {
     const addedTokens = successOptions?.tokensUsed || 650;
     const nextEvaluations = usedEvaluations + 1;
+    const nextMonthlyEvaluations = monthlyUsed + 1;
     const nextTokens = tokensUsed + addedTokens;
 
-    // Update in-memory fallback
-    const memKey = `${userId}_${todayString}`;
+    const memKey = tier === "guest" ? `${userId}_total` : `${userId}_${monthKey}`;
     memoryQuotaStore.set(memKey, {
       evaluations: nextEvaluations,
+      monthlyEvaluations: nextMonthlyEvaluations,
       tokens: nextTokens,
       tier,
       dayString: todayString,
+      monthString: monthKey,
     });
 
-    // Upsert into Supabase user_usage_quotas
     if (supabase) {
       try {
+        const dbTier = tier === "beta" ? "pro" : tier === "guest" ? "free" : tier;
         await supabase
           .from("user_usage_quotas")
           .upsert(
             {
               user_id: userId,
               current_date: todayString,
-              tier,
+              tier: dbTier,
               ai_evaluations_count: nextEvaluations,
               tokens_used: nextTokens,
               updated_at: new Date().toISOString(),
@@ -429,16 +542,20 @@ export async function checkQuotaGuard(
     }
   };
 
-  // If quota is exhausted, prepare standard HTTP 429 response
   if (!allowed) {
+    const reason =
+      tier === "guest" ? "guest_total" : monthlyExceeded ? "monthly" : "daily";
+    const message = buildFairUseLimitMessage(tier, reason);
     const response = NextResponse.json(
       {
         error: "QUOTA_EXCEEDED",
-        message:
-          "سهمیه ارزیابی هوش مصنوعی شما برای امروز به پایان رسیده است. فردا مجدداً تلاش کنید.",
+        message,
         limit,
         used: usedEvaluations,
-        remaining: 0,
+        remaining,
+        monthly_limit: monthlyLimit,
+        monthly_used: monthlyUsed,
+        monthly_remaining: monthlyRemaining,
         tier,
         reset_at: nextResetUtc,
       },
@@ -452,7 +569,10 @@ export async function checkQuotaGuard(
       tier,
       limit,
       used: usedEvaluations,
-      remaining: 0,
+      remaining,
+      monthlyLimit,
+      monthlyUsed,
+      monthlyRemaining,
       reset_at: nextResetUtc,
       response,
       recordSuccess,
@@ -467,6 +587,9 @@ export async function checkQuotaGuard(
     limit,
     used: usedEvaluations,
     remaining,
+    monthlyLimit,
+    monthlyUsed,
+    monthlyRemaining,
     reset_at: nextResetUtc,
     recordSuccess,
   };

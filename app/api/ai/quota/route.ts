@@ -10,10 +10,13 @@ export async function GET(req: NextRequest) {
     const isAdmin = guard.tier === "admin" || guard.is_admin === true;
 
     return NextResponse.json({
-      allowed: true,
+      allowed: isAdmin ? true : guard.allowed,
       limit: isAdmin ? 999999 : guard.limit,
       used: isAdmin ? 0 : guard.used,
       remaining: isAdmin ? 999999 : guard.remaining,
+      monthly_limit: isAdmin ? 999999 : guard.monthlyLimit,
+      monthly_used: isAdmin ? 0 : guard.monthlyUsed,
+      monthly_remaining: isAdmin ? 999999 : guard.monthlyRemaining,
       tier: guard.tier,
       reset_at: guard.reset_at,
       is_admin: isAdmin,
@@ -21,7 +24,7 @@ export async function GET(req: NextRequest) {
         ? "دسترسی مدیریت (نامحدود)"
         : guard.allowed
         ? undefined
-        : "سهمیه ارزیابی هوش مصنوعی شما برای امروز به پایان رسیده است. فردا مجدداً تلاش کنید.",
+        : "سهمیه استفاده منصفانه شما برای این بازه تکمیل شده است.",
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Error querying quota";

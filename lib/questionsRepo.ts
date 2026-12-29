@@ -1770,7 +1770,17 @@ export async function fetchRemoteQuestions(options?: {
       if (options?.columns) params.set("columns", options.columns);
       params.set("limit", "5000");
 
+      const apiHeaders: Record<string, string> = {};
+      if (typeof window !== "undefined") {
+        try {
+          const sb = getSupabaseClient();
+          const token = (await sb?.auth.getSession())?.data.session?.access_token;
+          if (token) apiHeaders.Authorization = `Bearer ${token}`;
+        } catch {}
+      }
+
       const res = await fetch(`/api/exam-questions?${params.toString()}`, {
+        headers: apiHeaders,
         cache: "no-store",
       });
       if (res.ok) {
@@ -1826,9 +1836,15 @@ export async function fetchSingleRemoteQuestion(id: string): Promise<ExamQuestio
 
   if (typeof window !== "undefined") {
     try {
+      const apiHeaders: Record<string, string> = {};
+      try {
+        const sb = getSupabaseClient();
+        const token = (await sb?.auth.getSession())?.data.session?.access_token;
+        if (token) apiHeaders.Authorization = `Bearer ${token}`;
+      } catch {}
       const res = await fetch(
         `/api/exam-questions?id=${encodeURIComponent(id)}&view=full`,
-        { cache: "no-store" }
+        { headers: apiHeaders, cache: "no-store" }
       );
       if (res.ok) {
         const json = await res.json();
