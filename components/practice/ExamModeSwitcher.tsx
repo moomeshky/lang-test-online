@@ -105,11 +105,11 @@ export default function ExamModeSwitcher({
     <div
       dir="rtl"
       data-exam={resolvedExamKey}
-      className={`w-full min-h-[48px] px-3 py-2 rounded-2xl border flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-all ${!isMocksPage && !isSimulation ? "bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800/50" : !isMocksPage && isSimulation ? "bg-rose-50/70 dark:bg-rose-950/25 border-rose-200 dark:border-rose-800/50" : "bg-card border-card-border"} ${className}`}
+      className={`glass-surface w-full min-h-[48px] px-3 py-2 rounded-2xl flex flex-wrap items-center justify-between gap-2.5 min-w-0 select-none transition-all ${!isMocksPage && !isSimulation ? "ring-1 ring-emerald-500/20 dark:ring-emerald-400/20" : !isMocksPage && isSimulation ? "ring-1 ring-rose-500/20 dark:ring-rose-400/20" : ""} ${className}`}
     >
       {/* 1. Right Side (RTL): Segmented Mode Switcher (Practice / Simulator / Full Mock for CELPIP) */}
       <div
-        className="bg-surface p-1 rounded-xl border border-card-border inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar"
+        className="bg-white/60 dark:bg-slate-900/60 backdrop-blur-md p-1 rounded-xl border border-white/85 dark:border-slate-700/60 inline-flex items-center gap-0.5 shrink-0 max-w-full overflow-x-auto no-scrollbar shadow-2xs"
         role="radiogroup"
         aria-label="انتخاب حالت آزمون"
       >

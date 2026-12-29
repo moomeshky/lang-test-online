@@ -165,10 +165,10 @@ function CelpipDashboardContent() {
 
     return (
         <div data-exam="celpip" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 space-y-5">
-            {/* نوار هویت بصری اختصاصی CELPIP General (کاراکتر سرخ و گرم کانادایی) */}
-            <div className="relative overflow-hidden rounded-2xl border border-rose-200/85 dark:border-rose-900/60 bg-gradient-to-l from-rose-50/90 via-card to-amber-50/40 dark:from-rose-950/40 dark:via-card dark:to-slate-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+            {/* نوار هویت بصری اختصاصی CELPIP General (سبک شیشه‌ای Style 8) */}
+            <div className="glass-surface relative overflow-hidden rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                    <div className="h-10 px-2.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-800/70 flex items-center justify-center gap-1.5 shrink-0 shadow-2xs">
+                    <div className="h-10 px-2.5 rounded-xl bg-gradient-to-br from-rose-500/12 via-white/90 to-indigo-500/12 dark:from-rose-500/20 dark:via-slate-900/90 dark:to-indigo-500/20 border border-white/90 dark:border-slate-700/70 flex items-center justify-center gap-1.5 shrink-0 shadow-2xs">
                         <FlagIcon country="ca" className="w-5 h-3.5 rounded-xs object-cover" />
                         <span dir="ltr" className="font-en font-black text-xs text-rose-700 dark:text-rose-300 tracking-tight">
                             CELPIP
@@ -179,7 +179,7 @@ function CelpipDashboardContent() {
                             <h1 dir="ltr" className="text-sm sm:text-base font-black text-text-main font-en tracking-tight">
                                 CELPIP General
                             </h1>
-                            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100/80 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800/60">
+                            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-l from-rose-500/12 to-indigo-500/12 dark:from-rose-500/20 dark:to-indigo-500/20 text-rose-800 dark:text-rose-200 border border-rose-200/70 dark:border-rose-400/25">
                                 استاندارد Paragon کانادا
                             </span>
                         </div>
@@ -191,18 +191,18 @@ function CelpipDashboardContent() {
 
                 <div
                     dir="ltr"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-rose-200/80 dark:border-rose-800/60 text-xs font-en font-bold text-rose-800 dark:text-rose-200 shrink-0"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-white/90 dark:border-slate-700/70 text-xs font-en font-bold text-slate-800 dark:text-slate-100 shrink-0 shadow-2xs"
                 >
                     <ActiveIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                     <span>{currentSection.title}</span>
-                    <span className="text-rose-300 dark:text-rose-700">•</span>
+                    <span className="text-slate-300 dark:text-slate-600">•</span>
                     <span>{currentSection.totalTasks}</span>
-                    <span className="text-rose-300 dark:text-rose-700">•</span>
+                    <span className="text-slate-300 dark:text-slate-600">•</span>
                     <span>{currentSection.durationBadge}</span>
                 </div>
             </div>
 
-            {/* Balanced Symmetric Task Grid — CELPIP Maple-Crimson Character */}
+            {/* Balanced Symmetric Task Grid — Style 8 Frosted Glass Cards */}
             <div className={`grid gap-4 ${currentSection.gridCols}`}>
                 {currentSection.tasks.map((task) => {
                     const canonical = canonicalTaskCode(task.id, "celpip", currentSection.id);
@@ -215,30 +215,28 @@ function CelpipDashboardContent() {
                         <Link
                             key={task.id}
                             href={`${task.href}?mode=${platformMode}`}
-                            className="group relative overflow-hidden rounded-2xl bg-card border border-rose-200/85 dark:border-rose-900/55 hover:border-rose-500 dark:hover:border-rose-500 p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-lg hover:shadow-rose-500/15 hover:-translate-y-0.5 transition-all duration-200"
+                            className="glass-card group relative overflow-hidden rounded-3xl p-5 flex flex-col justify-between gap-4"
                         >
-                            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l from-rose-700 via-rose-500 to-amber-500 opacity-90 group-hover:opacity-100 transition-opacity" />
-
-                            <div className="space-y-3 pt-0.5">
+                            <div className="space-y-3.5">
                                 <div className="flex items-center justify-between gap-2">
                                     <span
                                         dir="ltr"
-                                        className="px-3 py-1 rounded-lg border font-en font-black text-sm tracking-tight transition-colors bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 group-hover:bg-rose-600 group-hover:text-white group-hover:border-rose-600"
+                                        className="px-3 py-1 rounded-xl border font-en font-black text-xs sm:text-sm tracking-tight transition-all bg-gradient-to-br from-rose-500/12 via-rose-500/8 to-indigo-500/12 dark:from-rose-500/20 dark:to-indigo-500/20 border-rose-200/75 dark:border-rose-400/25 text-rose-700 dark:text-rose-200 shadow-2xs group-hover:from-rose-600 group-hover:via-rose-600 group-hover:to-indigo-600 group-hover:text-white group-hover:border-transparent"
                                     >
                                         {task.label}
                                     </span>
                                     <span
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50/60 dark:bg-rose-950/35 text-text-muted font-bold text-[11px] border border-rose-200/70 dark:border-rose-900/50"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/75 dark:bg-slate-900/65 text-text-muted font-bold text-[11px] border border-white/90 dark:border-slate-700/60 shadow-2xs"
                                         dir="rtl"
                                     >
-                                        <span className="font-mono text-rose-800 dark:text-rose-200" suppressHydrationWarning>{questionCount}</span> تمرین
+                                        <span className="font-mono text-slate-800 dark:text-slate-100" suppressHydrationWarning>{questionCount}</span> تمرین
                                     </span>
                                 </div>
 
                                 <div className="space-y-1">
                                     <h3
                                         dir="ltr"
-                                        className="text-base font-black text-text-main font-en leading-snug transition-colors text-end group-hover:text-rose-700 dark:group-hover:text-rose-400"
+                                        className="text-base font-black text-text-main font-en leading-snug transition-colors text-end group-hover:text-rose-700 dark:group-hover:text-rose-300"
                                     >
                                         {task.title}
                                     </h3>
@@ -248,18 +246,18 @@ function CelpipDashboardContent() {
                                 </div>
                             </div>
 
-                            <div className="pt-3 border-t border-rose-100 dark:border-rose-950/70 flex items-center justify-between gap-2">
+                            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between gap-1.5">
                                 <span
                                     dir="ltr"
-                                    className="inline-flex items-center gap-1 text-[11px] font-en font-semibold text-text-muted"
+                                    className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-en font-semibold text-text-muted whitespace-nowrap tracking-tight"
                                 >
-                                    <Clock className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                    <Clock className="w-3.5 h-3.5 shrink-0 text-rose-500 dark:text-rose-400" />
                                     {task.duration}
                                 </span>
                                 <span
-                                    className={`inline-flex items-center gap-1 text-xs font-extrabold group-hover:gap-1.5 transition-all ${
+                                    className={`inline-flex items-center gap-1 text-[11px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 group-hover:gap-1.5 transition-all ${
                                         isSimulation
-                                            ? "text-rose-700 dark:text-rose-400"
+                                            ? "text-rose-700 dark:text-rose-300"
                                             : "text-emerald-700 dark:text-emerald-400"
                                     }`}
                                     dir="rtl"
@@ -270,7 +268,7 @@ function CelpipDashboardContent() {
                                         }`}
                                     />
                                     <span>{isSimulation ? "شروع آزمون" : "تمرین آزاد"}</span>
-                                    <ChevronRight className="w-4 h-4 rtl:rotate-180" />
+                                    <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 rtl:rotate-180" />
                                 </span>
                             </div>
                         </Link>

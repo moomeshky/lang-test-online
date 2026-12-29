@@ -3,7 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #F8FAFC;
+  --background: #F4F6FB;
   --foreground: #0F172A;
 
   --card-bg: #ffffff;
@@ -46,7 +46,7 @@
 }
 
 [data-exam="celpip"] {
-  --background: #fcf8f9;
+  --background: #F4F6FB;
   --theme-primary: #be123c;
   --theme-accent: #f43f5e;
   --theme-surface: #fff1f2;
@@ -116,9 +116,10 @@ body {
 body {
   background-color: var(--background);
   background-image:
-    radial-gradient(48% 42% at 12% 8%, rgba(244, 63, 94, 0.085) 0%, rgba(244, 63, 94, 0) 72%),
-    radial-gradient(46% 44% at 88% 10%, rgba(99, 102, 241, 0.095) 0%, rgba(99, 102, 241, 0) 74%),
-    radial-gradient(52% 46% at 52% 96%, rgba(56, 189, 248, 0.085) 0%, rgba(56, 189, 248, 0) 75%);
+    radial-gradient(54% 46% at 10% 8%, rgba(244, 63, 94, 0.15) 0%, rgba(244, 63, 94, 0) 70%),
+    radial-gradient(52% 48% at 90% 10%, rgba(99, 102, 241, 0.165) 0%, rgba(99, 102, 241, 0) 72%),
+    radial-gradient(48% 42% at 50% 45%, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0) 72%),
+    radial-gradient(58% 50% at 52% 96%, rgba(56, 189, 248, 0.155) 0%, rgba(56, 189, 248, 0) 74%);
   background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-vazir), sans-serif;
@@ -128,75 +129,87 @@ body {
 
 .dark body {
   background-image:
-    radial-gradient(46% 40% at 14% 8%, rgba(225, 29, 72, 0.12) 0%, rgba(225, 29, 72, 0) 72%),
-    radial-gradient(46% 42% at 86% 12%, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0) 74%),
-    radial-gradient(50% 42% at 50% 96%, rgba(14, 165, 233, 0.1) 0%, rgba(14, 165, 233, 0) 75%);
+    radial-gradient(50% 44% at 14% 8%, rgba(225, 29, 72, 0.15) 0%, rgba(225, 29, 72, 0) 72%),
+    radial-gradient(50% 44% at 86% 12%, rgba(99, 102, 241, 0.17) 0%, rgba(99, 102, 241, 0) 74%),
+    radial-gradient(52% 44% at 50% 96%, rgba(14, 165, 233, 0.13) 0%, rgba(14, 165, 233, 0) 75%);
 }
 
 /* Style 8: Luminous Frosted Glassmorphism Utilities */
 .glass-surface {
-  background-color: rgba(255, 255, 255, 0.76);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 10px 30px -14px rgba(15, 23, 42, 0.1),
+    0 10px 30px -10px rgba(15, 23, 42, 0.08),
     0 1px 2px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
 .dark .glass-surface {
-  background-color: rgba(15, 23, 42, 0.72);
-  border-color: rgba(148, 163, 184, 0.18);
+  background-color: rgba(15, 23, 42, 0.68);
+  border-color: rgba(148, 163, 184, 0.2);
   box-shadow:
     0 12px 32px -14px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .glass-nav {
-  background-color: rgba(255, 255, 255, 0.8);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    0 10px 28px -12px rgba(15, 23, 42, 0.12),
-    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 10px 28px -12px rgba(15, 23, 42, 0.1),
+    0 1px 3px rgba(15, 23, 42, 0.04),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .dark .glass-nav {
-  background-color: rgba(15, 23, 42, 0.78);
-  border-color: rgba(148, 163, 184, 0.2);
+  background-color: rgba(15, 23, 42, 0.74);
+  border-color: rgba(148, 163, 184, 0.22);
   box-shadow:
     0 14px 32px -12px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background-color: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  background-color: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    0 12px 32px -16px rgba(15, 23, 42, 0.12),
-    0 2px 6px -2px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    0 10px 32px -8px rgba(15, 23, 42, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 
 .glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
   box-shadow:
-    0 20px 42px -18px rgba(15, 23, 42, 0.16),
-    0 4px 10px -4px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    0 18px 40px -10px rgba(15, 23, 42, 0.13),
+    0 0 0 1px rgba(244, 63, 94, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .dark .glass-card {
-  background-color: rgba(17, 24, 39, 0.74);
-  border-color: rgba(148, 163, 184, 0.18);
+  background-color: rgba(15, 23, 42, 0.66);
+  border-color: rgba(148, 163, 184, 0.2);
   box-shadow:
-    0 14px 36px -14px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 12px 34px -10px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.dark .glass-card:hover {
+  background-color: rgba(15, 23, 42, 0.78);
+  border-color: rgba(244, 63, 94, 0.35);
+  box-shadow:
+    0 20px 42px -12px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(244, 63, 94, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* کلاس اختصاصی برای باکس سوالات انگلیسی و اعداد (جلوگیری از به‌هم‌ریختگی RTL) */

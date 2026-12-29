@@ -54,7 +54,7 @@ export default function ClientLayoutWrapper({
   return (
     <div
       data-exam={effectiveSlug}
-      className="flex-1 flex flex-col w-full min-h-[calc(100vh-4rem)] bg-background text-foreground transition-colors duration-200"
+      className="flex-1 flex flex-col w-full min-h-[calc(100vh-4rem)] text-foreground transition-colors duration-200"
     >
       <Suspense fallback={null}>
         <RouteSlugSync onSlugChange={setRouteSlug} />
