@@ -6,6 +6,8 @@ import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
 import { CELPIP_20_TASKS, checkDuplicateContent } from "@/lib/celpipPublishGate";
 import type { SkillKey } from "@/lib/questionsRepo";
 
+export const maxDuration = 60;
+
 const STUDIO_GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
@@ -26,6 +28,7 @@ async function fetchGeminiWithFallback(apiKey: string, payload: unknown): Promis
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(25000),
       }
     );
     if (res.ok) return res;
@@ -229,8 +232,32 @@ function splitDigestIntoChunks(rawText: string): string[] {
 }
 
 function isStructuredRecallLine(trimmed: string): boolean {
-  if (!trimmed.includes("|")) return false;
-  return /\b(?:exam_date|source_url|task_code)\s*:/i.test(trimmed);
+  const unformatted = trimmed.replace(/[`*]/g, "");
+  if (!unformatted.includes("|")) return false;
+  return /\b(?:exam_date|source_url|task_code)\s*:/i.test(unformatted);
+}
+
+function isNonRecallNoiseLine(trimmed: string): boolean {
+  if (!trimmed) return true;
+  if (/^#{1,6}\s+/.test(trimmed)) return true;
+  if (/^[-=_*]{3,}$/.test(trimmed)) return true;
+  if (/^\|?[\s:-]+\|[\s|:-]*$/.test(trimmed)) return true;
+  const plain = trimmed.replace(/^(?:[-*•]|\d+[.)])\s+/, "").replace(/[`*_~]/g, "").trim();
+  if (!plain) return true;
+  if (
+    /\bno\s+(?:concrete\s+)?(?:prompt\s+|exam\s+)?recalls?\s+(?:found|reported|available)\b/i.test(plain) ||
+    /\b(?:none\s+reported|no\s+reports?\s+found|no\s+items?\s+found|nothing\s+reported)\b/i.test(plain) ||
+    /هیچ\s+گزارشی\s+یافت\s+نشد/.test(plain)
+  ) {
+    return true;
+  }
+  if (
+    !plain.includes("|") &&
+    /^(?:total|summary|coverage|gaps?|missing\s+tasks?|notes?|period|date\s+range|generated|stats?)\s*:/i.test(plain)
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function parseStructuredDigestLines(rawText: string): {
@@ -251,7 +278,7 @@ function parseStructuredDigestLines(rawText: string): {
       continue;
     }
 
-    if (/^#{1,4}\s+/.test(trimmed)) {
+    if (/^#{1,6}\s+/.test(trimmed)) {
       const hTask = detectTaskCodeFromHeading(trimmed);
       const hDate = detectDateFromText(trimmed);
       if (hTask) ctxTaskCode = hTask;
@@ -260,12 +287,16 @@ function parseStructuredDigestLines(rawText: string): {
       continue;
     }
 
+    if (isNonRecallNoiseLine(trimmed)) {
+      continue;
+    }
+
     if (!isStructuredRecallLine(trimmed)) {
       remainingLines.push(line);
       continue;
     }
 
-    const cleanedLine = trimmed.replace(/^[-*•]\s*/, "");
+    const cleanedLine = trimmed.replace(/^(?:[-*•]|\d+[.)])\s+/, "");
     const parts = cleanedLine.split("|").map((p) => p.trim()).filter(Boolean);
 
     let taskCode: string | null = null;
@@ -275,17 +306,18 @@ function parseStructuredDigestLines(rawText: string): {
     let promptText = "";
     const freeParts: string[] = [];
 
-    for (const part of parts) {
-      const kv = part.match(/^([a-zA-Z_]+)\s*:\s*(.*)$/);
+    for (const rawPart of parts) {
+      const part = rawPart.replace(/^[`]+|[`]+$/g, "").trim();
+      const kv = part.match(/^[`*_]*([a-zA-Z_]+)[`*_]*\s*:\s*(.*)$/);
       if (kv) {
         const key = kv[1].toLowerCase();
-        const val = kv[2].trim();
+        const val = kv[2].replace(/^[`*_]+|[`*_]+$/g, "").trim();
         if (key === "exam_date" || key === "date") {
           examDate = normalizeExamDate(val) ?? detectDateFromText(val);
           continue;
         }
         if (key === "source_url" || key === "url" || key === "link") {
-          const urlMatch = val.match(/https?:\/\/\S+/i);
+          const urlMatch = val.match(/https?:\/\/[^\s)<>\]"']+/i);
           sourceUrl = urlMatch ? urlMatch[0].replace(/[),.;]+$/, "") : val || null;
           continue;
         }
@@ -304,15 +336,16 @@ function parseStructuredDigestLines(rawText: string): {
       }
 
       if (!taskCode) {
-        const bareCode = normalizeCelpipTaskCode(part.replace(/^[\[*_`]+|[\]*_`]+$/g, ""));
+        const bareCode = normalizeCelpipTaskCode(part.replace(/^[\[*_`()]+|[\]*_`()]+$/g, ""));
         if (bareCode) {
           taskCode = bareCode;
           continue;
         }
       }
 
-      if (!sourceUrl && /^https?:\/\/\S+$/i.test(part)) {
-        sourceUrl = part.replace(/[),.;]+$/, "");
+      if (!sourceUrl && /^<?https?:\/\/\S+>?$/i.test(part)) {
+        const urlMatch = part.match(/https?:\/\/[^\s)<>\]"']+/i);
+        sourceUrl = urlMatch ? urlMatch[0].replace(/[),.;]+$/, "") : null;
         continue;
       }
 
@@ -321,7 +354,7 @@ function parseStructuredDigestLines(rawText: string): {
 
     if (!taskCode && freeParts.length > 0) {
       const inlineMatch = freeParts[0].match(
-        /^(?:\*\*|\[|\()?(celpip_[wlsr][1-8]|[wlsr][1-8])(?:\*\*|\]|\))?[\s:\-—–]+(.+)$/i
+        /^(?:[`*_\[(\s]*)(celpip_[wlsr][1-8]|[wlsr][1-8])(?:[`*_\]\)]*)[\s:\-—–]+(.+)$/i
       );
       if (inlineMatch) {
         const candidate = normalizeCelpipTaskCode(inlineMatch[1]);
@@ -337,7 +370,7 @@ function parseStructuredDigestLines(rawText: string): {
 
     if (!promptText && freeParts.length > 0) {
       if (!title && freeParts.length >= 2) {
-        title = freeParts[0];
+        title = freeParts[0].replace(/^[`*_]+|[`*_]+$/g, "").trim();
         promptText = freeParts.slice(1).join(" — ");
       } else {
         promptText = freeParts.join(" — ");
@@ -363,10 +396,7 @@ function parseStructuredDigestLines(rawText: string): {
     });
   }
 
-  const meaningfulUnstructured = remainingLines.filter((l) => {
-    const t = l.trim();
-    return t.length > 0 && !/^#{1,4}\s+/.test(t) && !/^[-=_*]{3,}$/.test(t);
-  });
+  const meaningfulUnstructured = remainingLines.filter((l) => !isNonRecallNoiseLine(l.trim()));
 
   return {
     items,
@@ -573,7 +603,7 @@ export async function POST(req: NextRequest) {
       .eq("exam_type", "celpip")
       .in("task_code", Array.from(neededCodes))
       .in("status", ["published", "quarantined"])
-      .limit(1000);
+      .limit(2000);
 
     if (exErr) {
       return NextResponse.json(
@@ -685,14 +715,18 @@ export async function POST(req: NextRequest) {
     }
 
     if (rowsToInsert.length > 0) {
-      const { error: upsertErr } = await supabase
-        .from("exam_questions")
-        .upsert(rowsToInsert, { onConflict: "id" });
-      if (upsertErr) {
-        return NextResponse.json(
-          { ok: false, error: `Supabase insert error: ${upsertErr.message}` },
-          { status: 500 }
-        );
+      const BATCH_SIZE = 100;
+      for (let i = 0; i < rowsToInsert.length; i += BATCH_SIZE) {
+        const batch = rowsToInsert.slice(i, i + BATCH_SIZE);
+        const { error: upsertErr } = await supabase
+          .from("exam_questions")
+          .upsert(batch, { onConflict: "id" });
+        if (upsertErr) {
+          return NextResponse.json(
+            { ok: false, error: `Supabase insert error: ${upsertErr.message}` },
+            { status: 500 }
+          );
+        }
       }
     }
 
