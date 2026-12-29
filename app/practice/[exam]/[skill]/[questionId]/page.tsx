@@ -79,7 +79,9 @@ function WorkspaceInner() {
         return;
       }
       const taskCode = target.task_code || id;
-      const allForTask = await loadQuestionsByTask(exam, skill, taskCode);
+      const allForTask = await loadQuestionsByTask(normExam, skill, taskCode, {
+        force: true,
+      });
       if (!alive) return;
 
       const foundIdx = allForTask.findIndex((item) => item.id === target.id);

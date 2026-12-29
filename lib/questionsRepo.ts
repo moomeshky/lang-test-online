@@ -1902,14 +1902,27 @@ export async function loadAllQuestions(
 
       // Set of task codes that exist in live Supabase data
       const liveTasks = new Set<string>();
+      const livePteTitleKeys = new Set<string>();
       for (const q of remote) {
         if (q.task_code) liveTasks.add(normTaskCode(q.task_code));
+        if (normTaskCode(q.exam_type) === "pte" && q.task_code && q.title) {
+          livePteTitleKeys.add(`${normTaskCode(q.task_code)}|${q.title.trim().toLowerCase()}`);
+        }
       }
 
-      // 1. Add seeds ONLY if there are no live questions for that specific task
+      // 1. Add seeds:
+      //    - For PTE Core: merge non-colliding seed items alongside live Supabase rows
+      //      so publishing the first few Tier 1 items expands the bank instead of hiding seeds.
+      //    - For CELPIP / other exams: add seeds ONLY if there are no live questions for that task.
       for (const q of getSeedQuestions()) {
         if (deleted.has(q.id)) continue;
-        if (liveTasks.has(normTaskCode(q.task_code))) continue;
+        const isPteSeed = normTaskCode(q.exam_type) === "pte";
+        if (isPteSeed) {
+          const titleKey = `${normTaskCode(q.task_code)}|${(q.title || "").trim().toLowerCase()}`;
+          if (livePteTitleKeys.has(titleKey)) continue;
+        } else if (liveTasks.has(normTaskCode(q.task_code))) {
+          continue;
+        }
         map.set(q.id, normalizeExamQuestion(q));
       }
 

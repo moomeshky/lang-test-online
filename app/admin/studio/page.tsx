@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useMemo } from "react";
 import { getSupabaseClient } from "@/lib/supabase";
+import { catalogCache } from "@/lib/catalogCache";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { CELPIP_20_TASKS, validateCelpipRowForPublish } from "@/lib/celpipPublishGate";
 
@@ -399,6 +400,7 @@ export default function AdminStudioPage() {
       });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در انتشار سوال");
+      catalogCache.invalidate();
       setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status: "published" } : r)));
       if (targetRow?.task_code) {
         setPublishedCounts((prev) => ({
@@ -510,6 +512,7 @@ export default function AdminStudioPage() {
       });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در حذف سوال");
+      catalogCache.invalidate();
       setRows((prev) => prev.filter((r) => r.id !== id));
     } catch (err) {
       setError(err instanceof Error ? err.message : "خطا در حذف سوال");
