@@ -34,6 +34,7 @@ import {
 } from "@/lib/studyPlanStorage";
 import { FlagIcon } from "@/components/FlagIcon";
 import { ENABLED_EXAMS, type EnabledExamSlug } from "@/lib/examConfig";
+import { usePlatform } from "@/components/PlatformContext";
 
 const EXAM_OPTIONS: {
   id: TargetExamId;
@@ -200,6 +201,7 @@ const SKILL_ITEMS: { id: SkillId; title: string; faTitle: string; icon: React.Re
 function OnboardingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { setActiveExam, setActiveLanguage } = usePlatform();
 
   const [step, setStep] = useState<number>(1);
   const [isSaving, setIsSaving] = useState(false);
@@ -292,8 +294,40 @@ function OnboardingContent() {
     };
 
     await saveStudyPlan(finalPlan);
+
+    // Sync chosen exam into PlatformContext and localStorage, then route directly to its hub
+    const normalizedExam = String(targetExam || "celpip").toLowerCase().replace(/_/g, "-");
+    let platformExam: "CELPIP" | "PTE Core" | "TCF" | "TEF" = "CELPIP";
+    let examKeyShort: "celpip" | "pte" | "tcf" | "tef" = "celpip";
+    let examLang: "en" | "fr" = "en";
+    let targetHub = "/practice/celpip";
+
+    if (normalizedExam === "pte-core" || normalizedExam === "pte") {
+      platformExam = "PTE Core";
+      examKeyShort = "pte";
+      examLang = "en";
+      targetHub = "/practice/pte-core";
+    } else if (normalizedExam === "tcf-canada" || normalizedExam === "tcf") {
+      platformExam = "TCF";
+      examKeyShort = "tcf";
+      examLang = "fr";
+      targetHub = "/practice/tcf-canada";
+    } else if (normalizedExam === "tef-canada" || normalizedExam === "tef") {
+      platformExam = "TEF";
+      examKeyShort = "tef";
+      examLang = "fr";
+      targetHub = "/practice/tef-canada";
+    }
+
+    setActiveExam(platformExam);
+    setActiveLanguage(examLang);
+    try {
+      localStorage.setItem("lang_active_exam", platformExam);
+      localStorage.setItem("activeExam", examKeyShort);
+    } catch {}
+
     setIsSaving(false);
-    router.push("/dashboard");
+    router.push(targetHub);
   };
 
   // Build preview of daily milestones for Step 4
@@ -717,8 +751,8 @@ function OnboardingContent() {
 
                     <div className="flex items-center gap-2 shrink-0">
                       {task.isWeakArea && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">
-                          اولویت ضعف
+                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60">
+                          اولویت تمرکز
                         </span>
                       )}
                       <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">

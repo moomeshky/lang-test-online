@@ -1,18 +1,20 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { usePlatform } from "@/components/PlatformContext";
 import {
   EXAM_CATALOG,
   SKILL_KEYS,
+  canonicalExamKey,
   examKeyFromType,
   examTypeFromKey,
   getSkillMeta,
   getTasks,
   type ExamKey,
 } from "@/lib/questionsRepo";
+import { loadStudyPlan } from "@/lib/studyPlanStorage";
 import { isExamKeyVisible } from "@/lib/examConfig";
 import { EXAM_ROOT_HUBS } from "@/components/TopNav";
 import { FlagIcon } from "@/components/FlagIcon";
@@ -26,6 +28,39 @@ function DashboardContent() {
   const [dashboardView, setDashboardView] = useState<"practice" | "analytics">(initialTab);
 
   const { activeExam, setActiveExam, setActiveLanguage, practiceMode } = usePlatform();
+  const userSwitchedRef = useRef(false);
+
+  // Respect saved study-plan / onboarding exam on initial load instead of silently defaulting to PTE Core
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const storedKey =
+          canonicalExamKey(localStorage.getItem("activeExam") || undefined) ||
+          canonicalExamKey(localStorage.getItem("lang_active_exam") || undefined);
+        if (storedKey && !userSwitchedRef.current) {
+          setActiveExam(examTypeFromKey(storedKey));
+          setActiveLanguage(storedKey === "tcf" || storedKey === "tef" ? "fr" : "en");
+          return;
+        }
+        const plan = await loadStudyPlan();
+        if (!alive || userSwitchedRef.current || !plan?.targetExam) return;
+        const planKey = canonicalExamKey(plan.targetExam);
+        if (planKey) {
+          setActiveExam(examTypeFromKey(planKey));
+          setActiveLanguage(planKey === "tcf" || planKey === "tef" ? "fr" : "en");
+          try {
+            localStorage.setItem("activeExam", planKey);
+            localStorage.setItem("lang_active_exam", examTypeFromKey(planKey));
+          } catch {}
+        }
+      } catch {}
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [setActiveExam, setActiveLanguage]);
+
   const visibleCatalog = EXAM_CATALOG.filter((e) => isExamKeyVisible(e.key));
   const rawExamKey = examKeyFromType(activeExam);
   const currentExam =
@@ -33,10 +68,12 @@ function DashboardContent() {
   const examKey = currentExam.key;
 
   const handleSwitchExam = (key: ExamKey) => {
+    userSwitchedRef.current = true;
     setActiveExam(examTypeFromKey(key));
     setActiveLanguage(key === "tcf" || key === "tef" ? "fr" : "en");
     try {
       localStorage.setItem("activeExam", key);
+      localStorage.setItem("lang_active_exam", examTypeFromKey(key));
     } catch {}
   };
 
