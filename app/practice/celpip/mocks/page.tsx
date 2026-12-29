@@ -241,10 +241,10 @@ function CelpipMocksHubContent() {
     return (
       <div
         key={mock.slug}
-        className={`p-4 rounded-2xl ui-card border transition flex flex-col justify-between gap-3 shadow-2xs ${
+        className={`p-4 rounded-2xl glass-card flex flex-col justify-between gap-3 ${
           isLocked
-            ? "border-card-border/90 opacity-90"
-            : "border-rose-200/80 dark:border-rose-900/70 hover:border-rose-700 dark:hover:border-rose-600"
+            ? "opacity-90"
+            : "hover:border-rose-400/80 dark:hover:border-rose-600/80 hover:-translate-y-0.5"
         }`}
       >
         <div className="space-y-2.5">

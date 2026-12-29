@@ -356,9 +356,9 @@ export default function TopNav() {
       dir="rtl"
       data-exam={activeBrand.dataExam}
       data-mode={practiceMode === "simulator" ? "simulator" : "practice"}
-      className={`sticky top-0 z-[60] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-text-main border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_1px_2px_rgba(15,23,42,0.04)] select-none w-full transition-colors duration-200 ${topHeaderBorderClass}`}
+      className={`sticky top-0 z-[60] px-2.5 sm:px-4 pt-2 pb-1 text-text-main select-none w-full transition-colors duration-200`}
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 min-h-[60px] flex items-center justify-between gap-2 lg:gap-3 min-w-0">
+      <div className={`w-full max-w-7xl mx-auto px-3.5 sm:px-5 py-2 min-h-[58px] rounded-2xl glass-nav flex items-center justify-between gap-2 lg:gap-3 min-w-0 ${topHeaderBorderClass}`}>
         {/* ۱. راست: لوگو + منوی کشویی آزمون */}
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0">
           <Link
@@ -366,7 +366,7 @@ export default function TopNav() {
             className="flex items-center gap-2 shrink-0 group focus:outline-none h-9 sm:h-10 whitespace-nowrap"
             title="صفحه اصلی انتخاب آزمون"
           >
-            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center font-black text-white shadow-xs group-hover:scale-105 transition-transform font-en shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 via-primary to-indigo-600 flex items-center justify-center font-black text-white shadow-md shadow-rose-500/20 ring-1 ring-white/40 group-hover:scale-105 transition-transform font-en shrink-0">
               C
             </div>
             <span dir="ltr" className="font-extrabold tracking-tight text-sm sm:text-base text-text-main hidden md:inline-block font-en whitespace-nowrap">

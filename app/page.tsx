@@ -65,30 +65,23 @@ export default function LanguagePortalPage() {
   return (
     <main
       dir="rtl"
-      className="relative w-full overflow-hidden min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center py-12 bg-background text-foreground"
+      className="relative w-full overflow-hidden min-h-[calc(100vh-4.5rem)] flex flex-col items-center justify-center py-12 text-foreground"
     >
-      {/* Subtle Ambient Gradient Backdrop */}
+      {/* Luminous Style 8 Ambient Aurora Orbs */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-0 overflow-hidden"
       >
-        <div className="absolute -top-28 right-1/4 w-[28rem] h-[28rem] rounded-full bg-rose-500/10 dark:bg-rose-500/15 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/4 w-[26rem] h-[26rem] rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl" />
-        <div
-          className="absolute inset-0 opacity-[0.35] dark:opacity-[0.18]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(100,116,139,0.22) 1px, transparent 0)",
-            backgroundSize: "26px 26px",
-          }}
-        />
+        <div className="absolute -top-24 right-1/4 w-[30rem] h-[30rem] rounded-full bg-rose-400/15 dark:bg-rose-500/15 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 w-[28rem] h-[28rem] rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-3xl" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[24rem] h-[24rem] rounded-full bg-sky-300/15 dark:bg-sky-500/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
         {/* 1. Focused International Hero Header */}
         <header className="text-center space-y-3.5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card/90 backdrop-blur-xs border border-card-border shadow-2xs text-xs font-bold text-text-muted">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-surface text-xs font-bold text-slate-700 dark:text-slate-200">
+            <span className="w-2 h-2 rounded-full bg-gradient-to-r from-rose-500 to-indigo-500 animate-pulse" />
             <span>شبیه‌ساز هوشمند آزمون‌های بین‌المللی زبان</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-text-main tracking-tight text-balance">
@@ -106,17 +99,17 @@ export default function LanguagePortalPage() {
             const isPrimary = exam.isPrimary;
 
             const topBarClass = isPrimary
-              ? "from-rose-600 via-primary to-rose-400"
-              : "from-indigo-600 via-blue-600 to-indigo-400";
+              ? "from-rose-600 via-primary to-indigo-500"
+              : "from-indigo-600 via-blue-500 to-sky-400";
             const cardBorderClass = isPrimary
-              ? "border-rose-200/80 dark:border-rose-900/50 hover:border-rose-400 dark:hover:border-rose-600 hover:shadow-rose-500/15"
-              : "border-indigo-200/80 dark:border-indigo-900/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:shadow-indigo-500/15";
+              ? "hover:border-rose-300 dark:hover:border-rose-600/80"
+              : "hover:border-indigo-300 dark:hover:border-indigo-500/80";
             const checkColorClass = isPrimary
-              ? "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/60"
-              : "text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60";
+              ? "text-rose-600 dark:text-rose-400 bg-rose-50/90 dark:bg-rose-950/60 ring-1 ring-rose-200/70 dark:ring-rose-800/60"
+              : "text-indigo-600 dark:text-indigo-400 bg-indigo-50/90 dark:bg-indigo-950/60 ring-1 ring-indigo-200/70 dark:ring-indigo-800/60";
             const btnGradientClass = isPrimary
-              ? "from-rose-600 to-primary hover:from-rose-500 hover:to-rose-600 shadow-rose-600/25 hover:shadow-rose-600/35"
-              : "from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 shadow-indigo-600/25 hover:shadow-indigo-600/35";
+              ? "from-rose-600 via-primary to-indigo-600 hover:from-rose-500 hover:via-rose-600 hover:to-indigo-500 shadow-rose-600/25 hover:shadow-indigo-600/30"
+              : "from-indigo-600 via-blue-600 to-sky-500 hover:from-indigo-500 hover:via-blue-500 hover:to-sky-400 shadow-indigo-600/25 hover:shadow-sky-500/30";
 
             return (
               <section
@@ -131,7 +124,7 @@ export default function LanguagePortalPage() {
                     handleLaunchExam(exam);
                   }
                 }}
-                className={`group relative overflow-hidden rounded-2xl bg-card/95 backdrop-blur-xs border min-w-0 flex flex-col justify-between gap-6 p-6 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 ${cardBorderClass}`}
+                className={`group relative overflow-hidden rounded-3xl glass-card min-w-0 flex flex-col justify-between gap-6 p-6 sm:p-7 cursor-pointer hover:-translate-y-1 ${cardBorderClass}`}
               >
                 {/* Top Colored Accent Bar */}
                 <div
@@ -141,7 +134,7 @@ export default function LanguagePortalPage() {
                 <div className="space-y-4 min-w-0 pt-1">
                   {/* Top Row: Flags + Title */}
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="h-11 px-3 rounded-xl bg-surface border border-card-border flex items-center justify-center gap-1.5 shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
+                    <div className="h-12 px-3.5 rounded-2xl bg-gradient-to-b from-white to-slate-100/90 dark:from-slate-800 dark:to-slate-900 border border-white/90 dark:border-slate-700/80 flex items-center justify-center gap-1.5 shrink-0 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] group-hover:scale-105 transition-transform">
                       {exam.flags.map((flag) => (
                         <FlagIcon
                           key={flag}
@@ -221,7 +214,7 @@ export default function LanguagePortalPage() {
             <Link
               href={savedExamCfg.hubHref}
               data-exam={savedExamCfg.dataExam}
-              className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-card/90 backdrop-blur-xs border border-card-border hover:border-primary text-xs font-bold text-text-main shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all group"
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full glass-surface hover:border-primary/60 text-xs font-bold text-text-main hover:-translate-y-0.5 transition-all group"
             >
               <span className="w-2 h-2 rounded-full bg-primary" />
               <span>

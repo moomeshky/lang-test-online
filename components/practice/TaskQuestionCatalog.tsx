@@ -1026,7 +1026,7 @@ export default function TaskQuestionCatalog({
           </button>
         </div>
       ) : (
-        <div className="rounded-2xl border border-card-border bg-card overflow-hidden shadow-2xs">
+        <div className="rounded-2xl glass-surface overflow-hidden">
           {/* نوار هدر بالای لیست دقیقاً مشابه APEUni */}
           <div
             dir="ltr"
