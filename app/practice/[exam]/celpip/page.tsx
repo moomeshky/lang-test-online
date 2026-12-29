@@ -12,11 +12,9 @@ import {
     Check,
     Clock,
     Target,
-    Info,
 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
-import ExamGuideModal from "@/components/common/ExamGuideModal";
 import {
     getQuestionCountForTask,
     fetchRemoteTaskCounts,
@@ -210,20 +208,16 @@ function CelpipDashboardContent() {
                         aria-expanded={skillMenuOpen}
                         aria-haspopup="menu"
                         aria-label="تغییر مهارت CELPIP"
-                        className="group inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-2.5 py-1.5 -mx-2.5 hover:bg-white/75 dark:hover:bg-slate-900/70 hover:backdrop-blur-md border border-transparent hover:border-slate-200/80 dark:hover:border-slate-700/70 hover:shadow-2xs transition-all cursor-pointer text-start"
+                        className="group inline-flex items-center gap-2 rounded-2xl px-2.5 py-1.5 -mx-2.5 hover:bg-white/75 dark:hover:bg-slate-900/70 hover:backdrop-blur-md border border-transparent hover:border-slate-200/80 dark:hover:border-slate-700/70 hover:shadow-2xs transition-all cursor-pointer text-start"
                     >
                         <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
                             <span className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
                                 <ActiveIcon className="w-4.5 h-4.5" />
                             </span>
-                            <span>{currentSection.faTitle}</span>
+                            <span dir="ltr" className="font-en">
+                                {currentSection.title}
+                            </span>
                         </h1>
-                        <span
-                            dir="ltr"
-                            className="font-en text-sm sm:text-base font-bold text-slate-400 dark:text-slate-500 tracking-tight"
-                        >
-                            {currentSection.title} Hub
-                        </span>
                         <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white/75 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/70 text-slate-500 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors shrink-0">
                             <ChevronDown
                                 className={`w-4 h-4 transition-transform duration-200 ${
@@ -237,7 +231,7 @@ function CelpipDashboardContent() {
                         <div
                             role="menu"
                             aria-label="انتخاب مهارت CELPIP"
-                            className="absolute start-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white/90 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/80 shadow-xl p-2 space-y-1 z-50"
+                            className="absolute start-0 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-2xl bg-white/90 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-700/80 shadow-xl p-2 space-y-1 z-50"
                         >
                             <div className="px-3 pt-1 pb-1.5 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                                 <span className="font-bold text-slate-700 dark:text-slate-200">
@@ -257,7 +251,7 @@ function CelpipDashboardContent() {
                                         type="button"
                                         role="menuitem"
                                         onClick={() => handleSkillSelect(skill.id)}
-                                        className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-start transition cursor-pointer ${
+                                        className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-start transition cursor-pointer ${
                                             isActive
                                                 ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs"
                                                 : "text-slate-800 dark:text-slate-100 hover:bg-slate-100/85 dark:hover:bg-slate-800/80"
@@ -273,21 +267,9 @@ function CelpipDashboardContent() {
                                             >
                                                 <SkillIcon className="w-4 h-4" />
                                             </span>
-                                            <div className="min-w-0">
-                                                <div className="text-xs font-extrabold leading-tight truncate">
-                                                    {skill.faTitle}
-                                                </div>
-                                                <div
-                                                    dir="ltr"
-                                                    className={`text-[11px] font-en font-semibold leading-tight text-end ${
-                                                        isActive
-                                                            ? "text-slate-300 dark:text-slate-600"
-                                                            : "text-slate-500 dark:text-slate-400"
-                                                    }`}
-                                                >
-                                                    {skill.title}
-                                                </div>
-                                            </div>
+                                            <span dir="ltr" className="text-sm font-en font-extrabold leading-tight truncate">
+                                                {skill.title}
+                                            </span>
                                         </div>
 
                                         <div className="flex items-center gap-2 shrink-0">
@@ -312,30 +294,13 @@ function CelpipDashboardContent() {
                     )}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                    <Link
-                        href="/practice/celpip/mocks"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-rose-500/20 transition-colors whitespace-nowrap"
-                    >
-                        <Target className="w-4 h-4 shrink-0" />
-                        <span>آزمون کامل ماک (۲۸)</span>
-                    </Link>
-
-                    <ExamGuideModal
-                        examKey="celpip"
-                        trigger={(open) => (
-                            <button
-                                type="button"
-                                onClick={open}
-                                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white bg-white/75 dark:bg-slate-900/75 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 backdrop-blur-md transition-colors cursor-pointer whitespace-nowrap"
-                                title="راهنما و ساختار رسمی آزمون CELPIP"
-                            >
-                                <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                                <span>راهنما</span>
-                            </button>
-                        )}
-                    />
-                </div>
+                <Link
+                    href="/practice/celpip/mocks"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-rose-500/20 transition-colors whitespace-nowrap shrink-0"
+                >
+                    <Target className="w-4 h-4 shrink-0" />
+                    <span>آزمون کامل ماک (۲۸)</span>
+                </Link>
             </header>
 
             {/* Centered Vertical Bento Task Grid — Style 12 Obsidian Bento × Style 8 Frosted Glass */}

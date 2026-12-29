@@ -21,6 +21,8 @@ import { ChevronDown, Cloud } from "lucide-react";
 import { useAIQuota } from "@/hooks/useAIQuota";
 import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
+import ExamGuideModal from "@/components/common/ExamGuideModal";
+import SiteGuideModal from "@/components/SiteGuideModal";
 import { getGuestPendingCount } from "@/lib/guestStore";
 import { getVisibleExamConfigs, isExamKeyVisible } from "@/lib/examConfig";
 ​
@@ -107,6 +109,8 @@ export default function TopNav() {
   } | null>(null);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const [isQuotaModalOpen, setIsQuotaModalOpen] = useState(false);
+  const [isExamGuideOpen, setIsExamGuideOpen] = useState(false);
+  const [isSiteGuideOpen, setIsSiteGuideOpen] = useState(false);
   const { quota, isLoading: quotaLoading } = useAIQuota();
 ​
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -720,6 +724,39 @@ export default function TopNav() {
                     به زودی اضافه می‌شوند.
                   </div>
                 )}
+
+                <div className="my-1 border-t border-card-border" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setLearningDropdownOpen(false);
+                    setIsExamGuideOpen(true);
+                  }}
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold text-text-main hover:bg-surface transition cursor-pointer text-start"
+                >
+                  <span className="flex items-center gap-2">
+                    <span>📘</span>
+                    <span>راهنمای آزمون</span>
+                  </span>
+                  <span dir="ltr" className="text-[10px] font-en font-bold text-text-muted">
+                    {activeBrand.shortName}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setLearningDropdownOpen(false);
+                    setIsSiteGuideOpen(true);
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-text-main hover:bg-surface transition cursor-pointer text-start"
+                >
+                  <span>🧭</span>
+                  <span>راهنمای سایت</span>
+                </button>
               </div>
             )}
           </div>
@@ -953,24 +990,15 @@ export default function TopNav() {
                     setQuerySkill(s);
                     setMobileMenuOpen(false);
                   }}
-                  className={`p-2.5 rounded-xl transition text-start flex flex-col gap-0.5 border ${
+                  className={`p-2.5 rounded-xl transition text-start flex items-center gap-2 border ${
                     active
-                      ? "bg-primary text-white border-primary"
+                      ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white"
                       : "bg-surface text-text-main border-card-border"
                   }`}
                 >
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-sm">{meta.icon}</span>
-                    <span className="font-en font-bold text-xs truncate">
-                      {meta.title}
-                    </span>
-                  </div>
-                  <span
-                    className={`text-[10px] ${
-                      active ? "text-white/85" : "text-text-muted"
-                    }`}
-                  >
-                    {meta.subFa}
+                  <span className="text-sm shrink-0">{meta.icon}</span>
+                  <span dir="ltr" className="font-en font-bold text-xs truncate">
+                    {meta.title}
                   </span>
                 </Link>
               );
@@ -1073,6 +1101,31 @@ export default function TopNav() {
                   </Link>
                 </div>
               )}
+
+              <div className="grid grid-cols-2 gap-1.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsExamGuideOpen(true);
+                  }}
+                  className="p-2.5 rounded-xl text-xs font-bold border border-card-border bg-surface text-text-main hover:bg-card transition cursor-pointer text-start flex items-center gap-1.5"
+                >
+                  <span>📘</span>
+                  <span>راهنمای آزمون</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setIsSiteGuideOpen(true);
+                  }}
+                  className="p-2.5 rounded-xl text-xs font-bold border border-card-border bg-surface text-text-main hover:bg-card transition cursor-pointer text-start flex items-center gap-1.5"
+                >
+                  <span>🧭</span>
+                  <span>راهنمای سایت</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -1082,6 +1135,24 @@ export default function TopNav() {
         isOpen={isQuotaModalOpen}
         onClose={() => setIsQuotaModalOpen(false)}
         quota={quota}
+      />
+
+      <ExamGuideModal
+        examKey={
+          activeBrand.dataExam === "pte-core" ||
+          activeBrand.dataExam === "tcf-canada" ||
+          activeBrand.dataExam === "tef-canada"
+            ? activeBrand.dataExam
+            : "celpip"
+        }
+        isOpen={isExamGuideOpen}
+        onClose={() => setIsExamGuideOpen(false)}
+        trigger={null}
+      />
+
+      <SiteGuideModal
+        isOpen={isSiteGuideOpen}
+        onClose={() => setIsSiteGuideOpen(false)}
       />
     </header>
   );
