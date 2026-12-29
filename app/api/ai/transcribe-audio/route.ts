@@ -1,4 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isUserAdmin, resolveUserFromRequest } from "@/lib/quotaGuard";
+
+const TRANSCRIBE_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+const TRANSCRIBE_GUEST_HOURLY_LIMIT = 6;
+const TRANSCRIBE_AUTH_HOURLY_LIMIT = 60;
+const transcribeRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function checkTranscribeRateLimit(
+  key: string,
+  limit: number
+): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const entry = transcribeRateBuckets.get(key);
+  if (!entry || now >= entry.resetAt) {
+    transcribeRateBuckets.set(key, { count: 1, resetAt: now + TRANSCRIBE_WINDOW_MS });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (entry.count >= limit) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+    };
+  }
+  entry.count += 1;
+  return { allowed: true, retryAfterSec: 0 };
+}
 
 export interface TranscribedWord {
   word: string;
@@ -62,6 +88,40 @@ function buildSynthesizedWords(
 
 export async function POST(req: NextRequest) {
   try {
+    const resolved = await resolveUserFromRequest(req);
+    const isAdmin = isUserAdmin({
+      email: resolved.userEmail,
+      app_metadata: resolved.appMetadata,
+    });
+
+    if (!isAdmin) {
+      const isAuthenticated =
+        Boolean(resolved.token) &&
+        Boolean(resolved.userId) &&
+        !resolved.userId.startsWith("guest_") &&
+        resolved.userId !== "anonymous_guest";
+      const rateKey = isAuthenticated
+        ? `user:${resolved.userId}`
+        : `guest:${resolved.clientIp || "anon"}`;
+      const hourlyLimit = isAuthenticated
+        ? TRANSCRIBE_AUTH_HOURLY_LIMIT
+        : TRANSCRIBE_GUEST_HOURLY_LIMIT;
+
+      const rl = checkTranscribeRateLimit(rateKey, hourlyLimit);
+      if (!rl.allowed) {
+        return NextResponse.json(
+          {
+            error: "RATE_LIMIT_EXCEEDED",
+            message: isAuthenticated
+              ? "تعداد درخواست‌های پیاده‌سازی صوتی شما در این ساعت به سقف مجاز رسیده است. لطفاً کمی بعد دوباره تلاش کنید."
+              : "برای استفاده بیشتر از پیاده‌سازی صوتی هوشمند، لطفاً وارد حساب کاربری خود شوید.",
+            retry_after_seconds: rl.retryAfterSec,
+          },
+          { status: 429 }
+        );
+      }
+    }
+
     const formData = await req.formData();
     const audioFile =
       (formData.get("file") as Blob | null) ||

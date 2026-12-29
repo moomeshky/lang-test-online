@@ -21,13 +21,12 @@ export interface QuotaStatus {
   message?: string;
 }
 
-// Admin emails with unlimited quota
+// Verified admin emails with unlimited quota (exact match only)
 export const ADMIN_WHITELIST: readonly string[] = [
   "1siamak1@gmail.com",
   "admin@linguaprep.ai",
   "developer@linguaprep.ai",
   "admin@celpip.ir",
-  "admin@example.com",
 ];
 
 export interface QuotaGuardResult {
@@ -93,23 +92,18 @@ export function getUtcDateBounds(): {
 }
 
 /**
- * Checks whether an email is recognized as an administrator.
+ * Checks whether an email is recognized as a verified administrator (exact match only).
  */
 export function isWhitelistedAdminEmail(email?: string | null): boolean {
   if (!email) return false;
   const normalized = email.trim().toLowerCase();
-  return (
-    normalized === "1siamak1@gmail.com" ||
-    ADMIN_WHITELIST.some((adm) => adm.toLowerCase() === normalized) ||
-    normalized.startsWith("admin@") ||
-    normalized.includes("+admin@")
-  );
+  return ADMIN_WHITELIST.some((adm) => adm.toLowerCase() === normalized);
 }
 
 /**
- * Checks whether user has admin privileges based on:
- * - user.email === '1siamak1@gmail.com'
- * - user.app_metadata?.role === 'admin'
+ * Checks whether user has admin privileges based on server-controlled signals only:
+ * - exact match against ADMIN_WHITELIST
+ * - user.app_metadata?.role === 'admin' (server-controlled; NEVER client-mutable user_metadata)
  * - quotaRecord?.plan_tier === 'admin' || quotaRecord?.tier === 'admin'
  * - profile?.role === 'admin' || profile?.tier === 'admin'
  */
@@ -121,15 +115,12 @@ export function isUserAdmin(options: {
   tier?: string | null;
   role?: string | null;
 }): boolean {
-  // 1. Direct Email Check
-  if (options.email) {
-    const norm = options.email.trim().toLowerCase();
-    if (norm === "1siamak1@gmail.com" || isWhitelistedAdminEmail(norm)) {
-      return true;
-    }
+  // 1. Direct Email Check (exact allowlist match only)
+  if (options.email && isWhitelistedAdminEmail(options.email)) {
+    return true;
   }
 
-  // 2. App Metadata Role Check
+  // 2. Server-Controlled App Metadata Role Check (never trust client-mutable user_metadata)
   if (
     options.app_metadata?.role === "admin" ||
     options.app_metadata?.is_admin === true ||
@@ -138,15 +129,7 @@ export function isUserAdmin(options: {
     return true;
   }
 
-  // 3. User Metadata Check
-  if (
-    options.user_metadata?.role === "admin" ||
-    options.user_metadata?.is_admin === true
-  ) {
-    return true;
-  }
-
-  // 4. Quota Record / Profile plan_tier Check
+  // 3. Quota Record / Profile plan_tier Check
   if (
     options.plan_tier?.toLowerCase() === "admin" ||
     options.tier?.toLowerCase() === "admin"
@@ -154,7 +137,7 @@ export function isUserAdmin(options: {
     return true;
   }
 
-  // 5. Database Profile Role Check
+  // 4. Database Profile Role Check
   if (options.role?.toLowerCase() === "admin") {
     return true;
   }

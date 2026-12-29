@@ -1267,23 +1267,74 @@ export default function CelpipFullMockRunner({
     }));
 
     try {
-      const audioBlob: Blob = rec.blob ?? (await fetch(rec.url).then((r) => r.blob()));
-      const formData = new FormData();
-      formData.append("file", audioBlob, `${task.section}.webm`);
-      formData.append("duration", String(rec.durationSec || 1));
-      formData.append("language", "en");
+      const fetchJsonWithTransientRetry = async (
+        url: string,
+        initFactory: () => RequestInit
+      ): Promise<{ res: Response; data: any }> => {
+        const RETRY_DELAYS_MS = [1500, 3000];
+        let lastErr: unknown = null;
+        for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+          try {
+            const res = await fetch(url, initFactory());
+            const raw = await res.text();
+            let parsed: any = {};
+            try {
+              parsed = raw ? JSON.parse(raw) : {};
+            } catch {
+              parsed = { error: `HTTP ${res.status}`, detail: raw.slice(0, 160) };
+            }
 
-      const trRes = await fetch("/api/ai/transcribe-audio", {
-        method: "POST",
-        body: formData,
-      });
-      const trRaw = await trRes.text();
-      let trData: any = {};
-      try {
-        trData = trRaw ? JSON.parse(trRaw) : {};
-      } catch {
-        trData = { error: `HTTP ${trRes.status}` };
+            if (res.ok) return { res, data: parsed };
+
+            const errCode = String(parsed?.error || "").toUpperCase();
+            const errMsg = String(parsed?.message || parsed?.error || "");
+            const isUserQuotaExhausted =
+              res.status === 429 &&
+              (errCode === "QUOTA_EXCEEDED" ||
+                errCode === "RATE_LIMIT_EXCEEDED" ||
+                errMsg.includes("سهمیه") ||
+                errMsg.includes("سقف"));
+
+            // Never retry real user-quota 429 responses
+            if (isUserQuotaExhausted) {
+              return { res, data: parsed };
+            }
+
+            const isTransient = res.status === 503 || res.status === 429;
+            if (isTransient && attempt < RETRY_DELAYS_MS.length) {
+              await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+              continue;
+            }
+            return { res, data: parsed };
+          } catch (netErr) {
+            lastErr = netErr;
+            if (attempt < RETRY_DELAYS_MS.length) {
+              await new Promise((r) => setTimeout(r, RETRY_DELAYS_MS[attempt]));
+              continue;
+            }
+            throw lastErr;
+          }
+        }
+        throw lastErr || new Error("Request failed");
+      };
+
+      const { headers, userId } = await getAuthContextForAi();
+      const transcribeHeaders: Record<string, string> = {};
+      if (headers.Authorization) {
+        transcribeHeaders.Authorization = headers.Authorization;
       }
+
+      const audioBlob: Blob = rec.blob ?? (await fetch(rec.url).then((r) => r.blob()));
+      const { res: trRes, data: trData } = await fetchJsonWithTransientRetry(
+        "/api/ai/transcribe-audio",
+        () => {
+          const fd = new FormData();
+          fd.append("file", audioBlob, `${task.section}.webm`);
+          fd.append("duration", String(rec.durationSec || 1));
+          fd.append("language", "en");
+          return { method: "POST", headers: transcribeHeaders, body: fd };
+        }
+      );
       if (!trRes.ok) {
         throw new Error(trData?.message || trData?.error || `خطا در پیاده‌سازی متن صوتی (HTTP ${trRes.status})`);
       }
@@ -1304,33 +1355,29 @@ export default function CelpipFullMockRunner({
         },
       }));
 
-      const { headers, userId } = await getAuthContextForAi();
       const officialTiming = getOfficialSpeakingTiming(task.task_number);
-      const evalRes = await fetch("/api/ai/evaluate-speaking", {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          exam: "celpip",
-          question_id: `${mock.slug}_${task.section}`,
-          task_id: String(task.task_number),
-          task_type: `CELPIP Speaking ${task.title}`,
-          prompt_text: task.prompt_text,
-          transcript,
-          wpm: Number(trData?.wpm || 0),
-          pause_count: Number(trData?.pause_count || 0),
-          recorded_seconds: rec.durationSec || Number(trData?.duration || 30),
-          target_duration_seconds: officialTiming.recordSeconds,
-          is_visual_task: [3, 4, 5, 8].includes(task.task_number),
-          user_id: userId,
-        }),
+      const evalBody = JSON.stringify({
+        exam: "celpip",
+        question_id: `${mock.slug}_${task.section}`,
+        task_id: String(task.task_number),
+        task_type: `CELPIP Speaking ${task.title}`,
+        prompt_text: task.prompt_text,
+        transcript,
+        wpm: Number(trData?.wpm || 0),
+        pause_count: Number(trData?.pause_count || 0),
+        recorded_seconds: rec.durationSec || Number(trData?.duration || 30),
+        target_duration_seconds: officialTiming.recordSeconds,
+        is_visual_task: [3, 4, 5, 8].includes(task.task_number),
+        user_id: userId,
       });
-      const evalRaw = await evalRes.text();
-      let evalData: any = {};
-      try {
-        evalData = evalRaw ? JSON.parse(evalRaw) : {};
-      } catch {
-        evalData = { error: `HTTP ${evalRes.status}` };
-      }
+      const { res: evalRes, data: evalData } = await fetchJsonWithTransientRetry(
+        "/api/ai/evaluate-speaking",
+        () => ({
+          method: "POST",
+          headers,
+          body: evalBody,
+        })
+      );
       if (!evalRes.ok) {
         const baseMsg = evalData?.message || evalData?.error || `خطا در ارزیابی اسپیکینگ (HTTP ${evalRes.status})`;
         const detail = evalData?.detail ? ` — ${evalData.detail}` : "";

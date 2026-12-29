@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getModelRoutingConfig } from "@/lib/modelRouter";
+import { checkQuotaGuard, resolveUserFromRequest } from "@/lib/quotaGuard";
 
 export interface SmartRewriteReason {
   original: string;
@@ -12,8 +13,30 @@ export interface SmartRewriteResponse {
   reasons: SmartRewriteReason[];
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
+    const resolved = await resolveUserFromRequest(request);
+    const isAuthenticated =
+      Boolean(resolved.token) &&
+      Boolean(resolved.userId) &&
+      !resolved.userId.startsWith("guest_") &&
+      resolved.userId !== "anonymous_guest";
+
+    if (!isAuthenticated) {
+      return NextResponse.json(
+        { error: "برای استفاده از بازنویسی هوشمند، ورود به حساب کاربری الزامی است." },
+        { status: 401 }
+      );
+    }
+
+    const guard = await checkQuotaGuard(request, {
+      explicitUserId: resolved.userId,
+      skill: "writing",
+    });
+    if (!guard.allowed && guard.response) {
+      return guard.response;
+    }
+
     const body = await request.json();
     const {
       text,
@@ -145,6 +168,7 @@ Return ONLY a valid JSON object matching this exact schema:
     }
 
     const parsed: SmartRewriteResponse = JSON.parse(rawContent);
+    await guard.recordSuccess();
     return NextResponse.json(parsed);
   } catch (err) {
     return NextResponse.json(

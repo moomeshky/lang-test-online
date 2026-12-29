@@ -1674,8 +1674,9 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
       }
     } else if (geminiKey) {
       const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`;
+      const GEMINI_RETRY_DELAYS_MS = [1200, 2400];
       let lastGemErr: unknown = null;
-      for (let attempt = 1; attempt <= 2; attempt++) {
+      for (let attempt = 1; attempt <= GEMINI_RETRY_DELAYS_MS.length + 1; attempt++) {
         try {
           const res = await fetch(geminiUrl, {
             method: "POST",
@@ -1696,7 +1697,12 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
 
           if (!res.ok) {
             const errBody = await res.text().catch(() => "");
-            throw new Error(`Gemini error ${res.status}: ${errBody.slice(0, 200)}`);
+            const isTransient = res.status === 429 || res.status === 503;
+            const err = new Error(`Gemini error ${res.status}: ${errBody.slice(0, 200)}`) as Error & {
+              isTransient?: boolean;
+            };
+            err.isTransient = isTransient;
+            throw err;
           }
 
           const data = await res.json();
@@ -1715,11 +1721,12 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
           rawText = maybeCleaned;
           lastGemErr = null;
           break;
-        } catch (gemErr) {
+        } catch (gemErr: any) {
           lastGemErr = gemErr;
           console.warn(`[evaluate-speaking] Gemini attempt ${attempt} failed:`, gemErr);
-          if (attempt < 2) {
-            await new Promise((r) => setTimeout(r, 800));
+          const delayMs = GEMINI_RETRY_DELAYS_MS[attempt - 1];
+          if (delayMs !== undefined) {
+            await new Promise((r) => setTimeout(r, gemErr?.isTransient ? delayMs : 800));
           }
         }
       }
