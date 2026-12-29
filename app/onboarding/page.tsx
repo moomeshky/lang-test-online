@@ -149,10 +149,45 @@ const FRENCH_BENCHMARKS = [
   },
 ];
 
-const DAILY_TIME_OPTIONS = [
-  { minutes: 30, label: "۳۰ دقیقه در روز", enLabel: "30 mins / day", desc: "تمرین سبک: ۱ الی ۲ تسک کلیدی در روز برای داوطلبان شاغل" },
-  { minutes: 60, label: "۶۰ دقیقه در روز (پیشنهادی)", enLabel: "60 mins / day", desc: "تعادل بهینه: پوشش ۲ الی ۳ تسک روزانه شامل رفع اشکال", recommended: true },
-  { minutes: 90, label: "۹۰+ دقیقه در روز (فشرده)", enLabel: "90+ mins / day", desc: "سرعت حداکثری: پوشش کامل ۴ مهارت و شبیه‌ساز آزمون آزمایشی" },
+const DAILY_TIME_OPTIONS: Array<{
+  minutes: number;
+  label: React.ReactNode;
+  enLabel: string;
+  desc: string;
+  recommended?: boolean;
+}> = [
+  {
+    minutes: 30,
+    label: "30 دقیقه در روز",
+    enLabel: "30 mins / day",
+    desc: "سبک — مناسب افراد شاغل",
+  },
+  {
+    minutes: 60,
+    label: "1 ساعت در روز",
+    enLabel: "1 hour / day",
+    desc: "پیشنهادی و بهینه",
+    recommended: true,
+  },
+  {
+    minutes: 120,
+    label: "2 ساعت در روز",
+    enLabel: "2 hours / day",
+    desc: "متمرکز و جدی",
+  },
+  {
+    minutes: 210,
+    label: (
+      <>
+        <span dir="ltr" className="inline-block [unicode-bidi:isolate]">
+          3–4+
+        </span>{" "}
+        ساعت در روز
+      </>
+    ),
+    enLabel: "3–4+ hours / day",
+    desc: "فشرده — کمپ قبل از آزمون",
+  },
 ];
 
 const SKILL_ITEMS: { id: SkillId; title: string; faTitle: string; icon: React.ReactNode }[] = [
@@ -551,7 +586,7 @@ function OnboardingContent() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 {DAILY_TIME_OPTIONS.map((time) => {
                   const isSelected = dailyMinutes === time.minutes;
                   return (
@@ -618,7 +653,7 @@ function OnboardingContent() {
                           نیاز به تقویت ویژه
                         </span>
                       ) : (
-                        <span className="text-[10px] text-slate-400">سطح عادی</span>
+                        <span className="text-[10px] text-slate-400">اولویت عادی</span>
                       )}
                     </button>
                   );
