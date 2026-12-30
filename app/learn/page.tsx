@@ -15,6 +15,7 @@ import {
   LEARNING_MODULES,
 } from "@/data/learning";
 import ActiveCardRunner from "@/components/learning/ActiveCardRunner";
+import PteCoreLearningGuide from "@/components/learning/PteCoreLearningGuide";
 
 export default function LearningHubPage() {
   const { activeExam } = usePlatform();
@@ -111,27 +112,31 @@ export default function LearningHubPage() {
         )}
       </div>
 
-      {/* PTE Core Exam-Scoped Notice */}
+      {/* PTE Core Full Official Exam Guide & Learning Hub */}
       {learningExam === "pte_core" ? (
-        <div className="rounded-2xl border border-card-border bg-card p-6 space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="text-3xl">📚</span>
-            <div>
-              <h2 className="text-base font-extrabold text-text-main">
-                بانک لغات و فلش‌کارت (فعال برای PTE Core)
-              </h2>
-              <p className="text-xs text-text-muted mt-0.5">
-                لغات ذخیره‌شده از تمرین‌های PTE Core و مرور روزانه فلش‌کارت‌ها
-              </p>
+        <div className="space-y-6">
+          <PteCoreLearningGuide />
+
+          <div className="rounded-2xl border border-indigo-200/75 dark:border-indigo-500/25 bg-card p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="text-3xl">📚</span>
+              <div>
+                <h2 className="text-sm sm:text-base font-extrabold text-text-main">
+                  بانک لغات و فلش‌کارت شخصی (<bdi dir="ltr">PTE Core</bdi>)
+                </h2>
+                <p className="text-xs text-text-muted mt-0.5">
+                  لغات ذخیره‌شده از تمرین‌های <bdi dir="ltr">PTE Core</bdi> و مرور روزانه فلش‌کارت‌ها
+                </p>
+              </div>
             </div>
+            <Link
+              href="/vocabulary"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition"
+            >
+              <span>باز کردن بانک لغات</span>
+              <span>←</span>
+            </Link>
           </div>
-          <Link
-            href="/vocabulary"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:opacity-95 transition"
-          >
-            <span>باز کردن بانک لغات</span>
-            <span>←</span>
-          </Link>
         </div>
       ) : (
         <>

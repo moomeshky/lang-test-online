@@ -13,6 +13,7 @@ import {
     CheckCircle2,
 } from "lucide-react";
 import { EXAM_SPECS } from "@/data/exam-specifications";
+import { PTE_CORE_CLB_ALIGNMENT } from "@/data/pteCoreOfficialSpec";
 
 export interface ExamGuideModalProps {
     examKey: "celpip" | "pte-core" | "tcf-canada" | "tef-canada";
@@ -164,11 +165,72 @@ export default function ExamGuideModal({
 
                             {/* منطق نمره‌دهی ترکیبی (Integrated Scoring) در صورت وجود */}
                             {data.scoringLogic && (
-                                <div className="bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/60 p-3 rounded-lg flex items-start gap-2.5 text-teal-900 dark:text-teal-200">
-                                    <Zap className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
+                                <div className="bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 p-3 rounded-lg flex items-start gap-2.5 text-indigo-900 dark:text-indigo-200">
+                                    <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                                     <div className="text-[11px]">
-                                        <span className="font-bold">منطق نمره‌دهی ترکیبی (Integrated Scoring): </span>
+                                        <span className="font-bold">منطق نمره‌دهی ترکیبی (<bdi dir="ltr">Integrated Scoring</bdi>): </span>
                                         {data.scoringLogic}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* تله‌های نمره‌دهی و جدول رسمی معادل‌سازی CLB ویژه PTE Core */}
+                            {examKey === "pte-core" && (
+                                <div className="space-y-3">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 space-y-0.5">
+                                            <div className="font-extrabold text-[11px] text-amber-900 dark:text-amber-200">
+                                                ⏱️ قانون سکوت ۳ ثانیه (<bdi dir="ltr">Speaking</bdi>)
+                                            </div>
+                                            <p className="text-[11px] text-amber-800 dark:text-amber-300">
+                                                بیش از ۳ ثانیه سکوت پس از شروع ضبط، میکروفون را خودکار متوقف (<bdi dir="ltr">Completed</bdi>) می‌کند. در <bdi dir="ltr">RS</bdi> و <bdi dir="ltr">ASQ</bdi> بوق شروع وجود ندارد.
+                                            </p>
+                                        </div>
+                                        <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-800/60 space-y-0.5">
+                                            <div className="font-extrabold text-[11px] text-rose-900 dark:text-rose-200">
+                                                🚫 قانون صفرشدن کل نمره و بدون <bdi dir="ltr">Essay</bdi>
+                                            </div>
+                                            <p className="text-[11px] text-rose-800 dark:text-rose-300">
+                                                در <bdi dir="ltr">PTE Core</bdi> تسک <bdi dir="ltr">Write Essay</bdi> نداریم. در <bdi dir="ltr">Write Email</bdi> و <bdi dir="ltr">SST</bdi>، اگر <bdi dir="ltr">Content=0</bdi> یا <bdi dir="ltr">Form=0</bdi> شود کل نمره تسک صفر می‌شود.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="rounded-xl border border-indigo-200/80 dark:border-indigo-800/60 bg-white dark:bg-slate-900 overflow-hidden">
+                                        <div className="px-3.5 py-2 bg-indigo-50/80 dark:bg-indigo-950/50 border-b border-indigo-200/70 dark:border-indigo-800/60 flex flex-wrap items-center justify-between gap-2">
+                                            <span className="font-extrabold text-[11px] text-indigo-950 dark:text-indigo-200">
+                                                جدول رسمی معادل‌سازی <bdi dir="ltr">PTE Core ↔ CLB</bdi> (ژانویه ۲۰۲۶)
+                                            </span>
+                                            <span className="text-[10px] text-indigo-700 dark:text-indigo-300">
+                                                نمره کل (<bdi dir="ltr">Overall 10–90</bdi>) میانگین ساده چهار مهارت نیست
+                                            </span>
+                                        </div>
+                                        <div className="overflow-x-auto">
+                                            <table className="w-full text-[11px] text-center divide-y divide-slate-200 dark:divide-slate-800" dir="ltr">
+                                                <thead className="bg-slate-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-bold">
+                                                    <tr>
+                                                        <th className="py-1.5 px-2">CLB</th>
+                                                        <th className="py-1.5 px-2">Listening</th>
+                                                        <th className="py-1.5 px-2">Reading</th>
+                                                        <th className="py-1.5 px-2">Speaking</th>
+                                                        <th className="py-1.5 px-2">Writing</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                                                    {PTE_CORE_CLB_ALIGNMENT.map((row) => (
+                                                        <tr key={row.clb} className={row.clb >= 9 ? "bg-indigo-50/35 dark:bg-indigo-950/20 font-semibold" : ""}>
+                                                            <td className="py-1.5 px-2 font-extrabold text-indigo-700 dark:text-indigo-300">CLB {row.clb}</td>
+                                                            <td className="py-1.5 px-2 font-mono">{row.listening.min}–{row.listening.max}</td>
+                                                            <td className="py-1.5 px-2 font-mono">{row.reading.min}–{row.reading.max}</td>
+                                                            <td className="py-1.5 px-2 font-mono">{row.speaking.min}–{row.speaking.max}</td>
+                                                            <td className="py-1.5 px-2 font-mono">
+                                                                {row.writing.min === row.writing.max ? String(row.writing.min) : `${row.writing.min}–${row.writing.max}`}
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             )}
@@ -325,7 +387,7 @@ export default function ExamGuideModal({
                                     نکات و مقررات کلیدی آزمون
                                 </h4>
                                 <ul className="list-disc list-inside space-y-1 text-slate-600 dark:text-slate-400 text-[11px] bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                                    {data.keyRules?.map((rule, idx) => (
+                                    {(data.keyRules ?? data.importantRules ?? []).map((rule, idx) => (
                                         <li key={idx}>{rule}</li>
                                     ))}
                                 </ul>
