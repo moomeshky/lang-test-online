@@ -483,6 +483,46 @@ export default function ProgressiveAuthModal({
           {currentCopy.subtitle}
         </p>
 
+        {/* Clear Segmented Mode Toggle for Returning Users */}
+        <div
+          role="tablist"
+          aria-label="حالت احراز هویت"
+          className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "signup"}
+            onClick={() => {
+              setMode("signup");
+              setErrorMessage(null);
+            }}
+            className={`py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+              mode === "signup"
+                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+            }`}
+          >
+            عضویت رایگان
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "signin"}
+            onClick={() => {
+              setMode("signin");
+              setErrorMessage(null);
+            }}
+            className={`py-2 px-3 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+              mode === "signin"
+                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+            }`}
+          >
+            ورود به حساب
+          </button>
+        </div>
+
         {/* Alert / Feedback messages */}
         {errorMessage && (
           <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
@@ -601,11 +641,11 @@ export default function ProgressiveAuthModal({
               setMode(mode === "signup" ? "signin" : "signup");
               setErrorMessage(null);
             }}
-            className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold"
+            className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 font-bold transition cursor-pointer"
           >
             {mode === "signup"
               ? "قبلاً حساب داشته‌اید؟ ورود به حساب"
-              : "حساب کاربری ندارید؟ ثبت‌نام رایگان"}
+              : "حساب کاربری ندارید؟ عضویت رایگان"}
           </button>
 
           <button

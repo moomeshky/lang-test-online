@@ -127,7 +127,7 @@ export default function TaskQuestionCard({
   const deriveDisplayTitle = (): string => {
     const raw = (question.title || "")
       .replace(
-        /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|WFD|FIB[-_\s]*[A-Z]*|RO|ROP)\s*[—–\-:]+\s*/i,
+        /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|FIB[-_\s]*[A-Z]*|MCM[-_\s]*[A-Z]*|MCS[-_\s]*[A-Z]*|RO|ROP|SMW|HIW|WFD)\s*[—–\-:]+\s*/i,
         ""
       )
       .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")

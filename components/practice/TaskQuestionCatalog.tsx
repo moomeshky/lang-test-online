@@ -199,16 +199,58 @@ export default function TaskQuestionCatalog({
     [accessTier, allowedExams, exam]
   );
 
-  const unlockedQuestionIds = useMemo(
-    () => getUnlockedQuestionIdsForTask(questions, effectiveExamTier),
-    [questions, effectiveExamTier]
-  );
-  const resolvedTaskTitle = taskTitle
+  const PTE_FULL_TASK_NAMES: Record<string, string> = {
+    read_aloud: "Read Aloud",
+    ra: "Read Aloud",
+    repeat_sentence: "Repeat Sentence",
+    rs: "Repeat Sentence",
+    describe_image: "Describe Image",
+    di: "Describe Image",
+    respond_to_a_situation: "Respond to a Situation",
+    respond_situation: "Respond to a Situation",
+    rts: "Respond to a Situation",
+    answer_short_question: "Answer Short Question",
+    asq: "Answer Short Question",
+    summarize_written_text: "Summarize Written Text",
+    swt: "Summarize Written Text",
+    write_email: "Write Email",
+    we: "Write Email",
+    fib_rw: "Reading & Writing: Fill in the Blanks",
+    mcm_r: "Multiple Choice, Multiple Answers",
+    reorder_paragraphs: "Re-order Paragraphs",
+    reorder: "Re-order Paragraphs",
+    ro: "Re-order Paragraphs",
+    rop: "Re-order Paragraphs",
+    fib_r: "Reading: Fill in the Blanks",
+    mcs_r: "Multiple Choice, Single Answer",
+    sst: "Summarize Spoken Text",
+    mcm_l: "Multiple Choice, Multiple Answers",
+    fib_l: "Fill in the Blanks",
+    mcs_l: "Multiple Choice, Single Answer",
+    smw: "Select Missing Word",
+    hiw: "Highlight Incorrect Words",
+    wfd: "Write from Dictation",
+  };
+
+  const normalizedTaskKey = (taskId ? taskId : "")
+    .toLowerCase()
+    .trim()
+    .replace(/-/g, "_");
+  const fullPteTitleEn = isPte ? PTE_FULL_TASK_NAMES[normalizedTaskKey] : undefined;
+
+  const resolvedTaskTitle = fullPteTitleEn
+    ? fullPteTitleEn
+    : taskTitle
     ? taskTitle
     : taskTitleEn
     ? taskTitleEn
     : "تمرین";
-  const displayTitle = taskTitleFa ? taskTitleFa : resolvedTaskTitle;
+  const displayTitle = isPte
+    ? resolvedTaskTitle
+    : taskTitleFa
+    ? taskTitleFa
+    : resolvedTaskTitle;
+  const displaySubtitleFa = isPte && taskTitleFa && taskTitleFa !== displayTitle ? taskTitleFa : "";
   const resolvedDuration = taskDuration
     ? taskDuration
     : officialTiming
@@ -333,6 +375,11 @@ export default function TaskQuestionCatalog({
       return 0; // preserve canonical 1-28 mock slot order from sortQuestionsCanonical
     });
   }, [questions]);
+
+  const unlockedQuestionIds = useMemo(
+    () => getUnlockedQuestionIdsForTask(publishedQuestions, effectiveExamTier),
+    [publishedQuestions, effectiveExamTier]
+  );
 
   const resolveCatalogSource = (
     item: ExamQuestion
@@ -582,15 +629,27 @@ export default function TaskQuestionCatalog({
       return true;
     });
 
-    if (scoreSort !== "default") {
-      return [...list].sort((a, b) => {
-        const scoreA = mergedStatsMap[a.id]?.latest_score ?? -1;
-        const scoreB = mergedStatsMap[b.id]?.latest_score ?? -1;
-        return scoreSort === "high" ? scoreB - scoreA : scoreA - scoreB;
+    const sortedByScore =
+      scoreSort !== "default"
+        ? [...list].sort((a, b) => {
+            const scoreA = mergedStatsMap[a.id]?.latest_score ?? -1;
+            const scoreB = mergedStatsMap[b.id]?.latest_score ?? -1;
+            return scoreSort === "high" ? scoreB - scoreA : scoreA - scoreB;
+          })
+        : list;
+
+    // Ensure unlocked rows for guests / free users ALWAYS appear at the very top before locked rows
+    if (tierLoaded && !isFullAccessTier(effectiveExamTier)) {
+      const isRowLocked = (item: ExamQuestion) =>
+        Boolean((item as any).is_locked) || !unlockedQuestionIds.has(item.id);
+      return [...sortedByScore].sort((a, b) => {
+        const la = isRowLocked(a) ? 1 : 0;
+        const lb = isRowLocked(b) ? 1 : 0;
+        return la - lb;
       });
     }
 
-    return list;
+    return sortedByScore;
   }, [
     publishedQuestions,
     searchQuery,
@@ -604,6 +663,9 @@ export default function TaskQuestionCatalog({
     emailToneFilter, sourceFilter,
     selectedTopicId,
     questionTopicMap,
+    tierLoaded,
+    effectiveExamTier,
+    unlockedQuestionIds,
   ]);
 
   const filteredSolvedCount = useMemo(() => {
@@ -705,17 +767,21 @@ export default function TaskQuestionCatalog({
           </Link>
 
           <div className="flex items-center gap-2 min-w-0 flex-wrap">
-            {acronymTag && !celpipSkillMeta && (
-              <span
-                dir="ltr"
-                className="px-2 py-0.5 rounded-md bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-en font-extrabold text-xs shadow-2xs shrink-0"
-              >
-                {acronymTag}
+            <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate flex items-center gap-2">
+              {isPte ? (
+                <bdi dir="ltr" className="font-en">
+                  {displayTitle}
+                </bdi>
+              ) : (
+                <span>{displayTitle}</span>
+              )}
+            </h1>
+
+            {displaySubtitleFa && (
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+                ({displaySubtitleFa})
               </span>
             )}
-            <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate">
-              {displayTitle}
-            </h1>
 
             {resolvedDuration && (
               <span
@@ -1132,15 +1198,24 @@ export default function TaskQuestionCatalog({
               const actualIndex = questions.findIndex(
                 (item) => item.id === q.id
               );
+              const sequentialNumber = (currentPage - 1) * PAGE_SIZE + index + 1;
               const rawQNum = q.question_number
                 ? String(q.question_number).replace(/^#+/, "").trim()
                 : "";
               const isCleanQNum = /^\d{1,6}$/.test(rawQNum);
-              const displayNumber = isCleanQNum
+              const displayNumber = isPte
+                ? sequentialNumber
+                : isCleanQNum
                 ? rawQNum
-                : actualIndex >= 0
-                ? actualIndex + 1
-                : (currentPage - 1) * PAGE_SIZE + index + 1;
+                : sequentialNumber;
+              const cleanLockedTitle =
+                (q.title || "")
+                  .replace(
+                    /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|FIB[-_\s]*[A-Z]*|MCM[-_\s]*[A-Z]*|MCS[-_\s]*[A-Z]*|RO|ROP|SMW|HIW|WFD)\s*[—–\-:]+\s*/i,
+                    ""
+                  )
+                  .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")
+                  .trim() || `Question #${displayNumber}`;
               const stats = mergedStatsMap[q.id];
               const isLocked =
                 Boolean((q as any).is_locked) ||
@@ -1152,54 +1227,62 @@ export default function TaskQuestionCatalog({
                 return (
                   <div
                     key={q.id ? q.id : index}
-                    dir="rtl"
-                    className="px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 bg-surface/40 opacity-85"
+                    dir="ltr"
+                    className="flex items-center justify-between gap-4 px-4 py-3.5 bg-surface/40 opacity-85"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-card-border text-slate-400 font-mono text-xs font-bold flex items-center justify-center shrink-0">
-                        #{displayNumber}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-xs sm:text-sm font-bold text-text-main truncate">
-                            {q.title || `تمرین #${displayNumber}`}
+                    {/* LEFT (LTR): Clean Title + # + Lock Badge — exact same alignment as unlocked TaskQuestionCard */}
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex items-center gap-2.5 flex-wrap font-en">
+                        <span
+                          className="text-sm sm:text-[15px] font-semibold text-slate-700 dark:text-slate-200 truncate"
+                          title={q.title}
+                        >
+                          {cleanLockedTitle}
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-slate-100/90 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-mono text-[11px] font-semibold border border-slate-200/80 dark:border-slate-700/70 shrink-0">
+                          #{displayNumber}
+                        </span>
+                        <span
+                          dir="rtl"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800 text-[10px] font-bold shrink-0"
+                        >
+                          <Lock className="w-3 h-3" />
+                          <span>
+                            {effectiveExamTier === "guest"
+                              ? "نیاز به ورود رایگان"
+                              : examRestrictedByPlan
+                              ? "خارج از آزمون‌های اشتراک شما"
+                              : "ویژه نسخه Pro"}
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800 text-[10px] font-bold shrink-0">
-                            <Lock className="w-3 h-3" />
-                            <span>
-                              {effectiveExamTier === "guest"
-                                ? "نیاز به ورود رایگان"
-                                : examRestrictedByPlan
-                                ? "خارج از آزمون‌های اشتراک شما"
-                                : "ویژه نسخه Pro"}
-                            </span>
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-text-muted mt-0.5">
-                          {effectiveExamTier === "guest"
-                            ? "۲ نمونه اول برای مهمان باز است؛ برای باز شدن نمونه‌های بیشتر رایگان وارد شوید."
-                            : examRestrictedByPlan
-                            ? `${formatAllowedExamsRestrictionFa(allowedExams)} نمونه‌های رایگان این بخش برای شما باز است.`
-                            : "نمونه‌های رایگان این تسک باز هستند؛ برای دسترسی به کل بانک سوالات، نسخه Pro را فعال کنید."}
-                        </p>
+                        </span>
                       </div>
+                      <p dir="rtl" className="text-[11px] text-text-muted text-left">
+                        {effectiveExamTier === "guest"
+                          ? "۲ نمونه اول برای مهمان باز است؛ برای باز شدن نمونه‌های بیشتر رایگان وارد شوید."
+                          : examRestrictedByPlan
+                          ? `${formatAllowedExamsRestrictionFa(allowedExams)} نمونه‌های رایگان این بخش برای شما باز است.`
+                          : "نمونه‌های رایگان این تسک باز هستند؛ برای دسترسی به کل بانک سوالات، نسخه Pro را فعال کنید."}
+                      </p>
                     </div>
 
-                    {effectiveExamTier === "guest" ? (
-                      <button
-                        type="button"
-                        onClick={() => openAuthModal("general_convert")}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white text-xs font-bold transition cursor-pointer shrink-0"
-                      >
-                        <Lock className="w-3.5 h-3.5" />
-                        <span>ورود رایگان</span>
-                      </button>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold shrink-0">
-                        <Lock className="w-3.5 h-3.5" />
-                        <span>{examRestrictedByPlan ? "به‌زودی" : "بانک کامل Pro"}</span>
-                      </span>
-                    )}
+                    {/* RIGHT (LTR): CTA / Lock Pill — exact same side as Practice button */}
+                    <div dir="rtl" className="shrink-0">
+                      {effectiveExamTier === "guest" ? (
+                        <button
+                          type="button"
+                          onClick={() => openAuthModal("general_convert")}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition cursor-pointer shrink-0"
+                        >
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>ورود رایگان</span>
+                        </button>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold shrink-0">
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>{examRestrictedByPlan ? "به‌زودی" : "بانک کامل Pro"}</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
                 );
               }
