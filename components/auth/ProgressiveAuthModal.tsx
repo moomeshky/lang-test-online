@@ -68,7 +68,7 @@ function mapAuthErrorToFa(err: unknown): string {
     return "پاسخ سرور بیش از حد طول کشید (۱۵ ثانیه). لطفاً اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.";
   }
   if (lower.includes("invalid login credentials")) {
-    return "ایمیل یا گذرواژه وارد شده صحیح نمی‌باشد.";
+    return "ایمیل یا رمز عبور وارد شده صحیح نمی‌باشد.";
   }
   if (lower.includes("email not confirmed")) {
     return "ایمیل شما هنوز تأیید نشده است. لطفاً صندوق ورودی یا پوشه Spam ایمیل خود را بررسی کنید.";
@@ -215,22 +215,27 @@ export default function ProgressiveAuthModal({
   };
 
   const currentCopy = triggerCopy[triggerReason] || triggerCopy.save_report;
+  const displayedTitle =
+    mode === "signin" ? "ورود به حساب کاربری" : currentCopy.title;
+  const displayedSubtitle =
+    mode === "signin"
+      ? "برای دسترسی به سوابق تمرین‌ها، کارنامه‌ها و همگام‌سازی در تمام دستگاه‌ها وارد شوید."
+      : currentCopy.subtitle;
+  const displayedBadge =
+    mode === "signin" && triggerReason === "general_convert"
+      ? "ورود داوطلب"
+      : currentCopy.badgeText;
 
-  // Complete post-auth actions: sync local guest data and notify caller
-  const handleAuthComplete = async (userId: string, token?: string) => {
-    try {
-      await Promise.race([
-        syncGuestDataToAccount(userId, token),
-        new Promise<void>((resolve) => setTimeout(resolve, 6000)),
-      ]);
-    } catch (e) {
+  // Complete post-auth actions: run guest sync non-blocking and close immediately
+  const handleAuthComplete = (userId: string, token?: string) => {
+    void Promise.race([
+      syncGuestDataToAccount(userId, token),
+      new Promise<void>((resolve) => setTimeout(resolve, 4000)),
+    ]).catch((e) => {
       console.warn("[ProgressiveAuthModal] Auto-sync notice:", e);
-    }
-    setSuccessNotice("ورود با موفقیت انجام شد و اطلاعات شما ذخیره گردید.");
-    setTimeout(() => {
-      onClose();
-      if (onSuccess) onSuccess();
-    }, 600);
+    });
+    if (onSuccess) onSuccess();
+    onClose();
   };
 
   // 1-Click Google OAuth Sign-In
@@ -297,7 +302,7 @@ export default function ProgressiveAuthModal({
     }
 
     if (password.length < 6) {
-      setErrorMessage("گذرواژه باید حداقل شامل ۶ کاراکتر باشد.");
+      setErrorMessage("رمز عبور باید حداقل شامل ۶ کاراکتر باشد.");
       return;
     }
 
@@ -361,7 +366,7 @@ export default function ProgressiveAuthModal({
         }
 
         if (data.session) {
-          await handleAuthComplete(data.session.user.id, data.session.access_token);
+          handleAuthComplete(data.session.user.id, data.session.access_token);
         } else if (data.user) {
           setErrorMessage(null);
           setSuccessNotice(null);
@@ -382,7 +387,9 @@ export default function ProgressiveAuthModal({
         if (error) throw error;
 
         if (data.session) {
-          await handleAuthComplete(data.session.user.id, data.session.access_token);
+          handleAuthComplete(data.session.user.id, data.session.access_token);
+        } else if (data.user) {
+          handleAuthComplete(data.user.id);
         } else {
           setErrorMessage("نشست کاربری ایجاد نشد. لطفاً ایمیل خود را تأیید کرده یا دوباره تلاش کنید.");
         }
@@ -401,7 +408,7 @@ export default function ProgressiveAuthModal({
       dir="rtl"
     >
       <div
-        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto my-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-7 space-y-5"
+        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto my-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl p-5 sm:p-6 space-y-3.5"
         role="dialog"
         aria-modal="true"
       >
@@ -409,7 +416,7 @@ export default function ProgressiveAuthModal({
         <button
           type="button"
           onClick={onClose}
-          className="sticky top-0 float-left z-10 -mt-1 -ml-1 p-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80 transition cursor-pointer"
+          className="absolute top-4 left-4 z-10 p-2 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80 transition cursor-pointer"
           aria-label="بستن پنجره"
           title="بستن"
         >
@@ -464,23 +471,23 @@ export default function ProgressiveAuthModal({
         ) : (
         <>
         {/* Dynamic Earned Value Highlight */}
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-center shrink-0">
+        <div className="flex items-center gap-3 pl-9">
+          <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-center shrink-0">
             {currentCopy.icon}
           </div>
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
               <Sparkles className="w-3 h-3 text-indigo-500" />
-              <span>{currentCopy.badgeText}</span>
+              <span>{displayedBadge}</span>
             </span>
-            <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1">
-              {currentCopy.title}
+            <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white mt-0.5">
+              {displayedTitle}
             </h2>
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-          {currentCopy.subtitle}
+        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          {displayedSubtitle}
         </p>
 
         {/* Clear Segmented Mode Toggle for Returning Users */}
@@ -543,7 +550,7 @@ export default function ProgressiveAuthModal({
           type="button"
           onClick={handleGoogleSignIn}
           disabled={googleLoading || isLoading}
-          className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition active:scale-[0.99] cursor-pointer disabled:opacity-50"
+          className="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white hover:bg-slate-50 dark:bg-slate-800 dark:hover:bg-slate-750 text-slate-800 dark:text-slate-100 font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition active:scale-[0.99] cursor-pointer disabled:opacity-50"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -577,7 +584,7 @@ export default function ProgressiveAuthModal({
         </div>
 
         {/* Email / Password Form */}
-        <form onSubmit={handleEmailAuth} className="space-y-3">
+        <form onSubmit={handleEmailAuth} className="space-y-2.5">
           {mode === "signup" && (
             <div className="relative">
               <User className="w-4 h-4 text-slate-400 absolute right-3 top-3.5" />
