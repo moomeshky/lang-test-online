@@ -37,7 +37,18 @@ import {
 } from "@/lib/questionsRepo";
 import { usePlatform } from "@/components/PlatformContext";
 
-type PteTileTone = "indigo" | "violet" | "sky" | "emerald" | "slate";
+type PteTileTone =
+  | "indigo"
+  | "violet"
+  | "sky"
+  | "iris"
+  | "lavender"
+  | "slateViolet"
+  | "cobalt"
+  | "cyan"
+  | "blueViolet"
+  | "periwinkle"
+  | "tealBlue";
 
 interface PteTask {
   code: string;
@@ -46,7 +57,7 @@ interface PteTask {
   faName: string;
   duration: string;
   href: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   tone: PteTileTone;
 }
 
@@ -61,17 +72,103 @@ interface PteSkillSection {
   tasks: PteTask[];
 }
 
-const PTE_TILE_STYLES: Record<PteTileTone, string> = {
-  indigo:
-    "bg-gradient-to-br from-indigo-500/18 via-indigo-500/10 to-violet-500/15 text-indigo-600 border-indigo-200/80 dark:from-indigo-500/25 dark:to-violet-500/20 dark:text-indigo-300 dark:border-indigo-400/30",
-  violet:
-    "bg-gradient-to-br from-violet-500/18 via-purple-500/10 to-indigo-500/15 text-violet-600 border-violet-200/80 dark:from-violet-500/25 dark:to-indigo-500/20 dark:text-violet-300 dark:border-violet-400/30",
-  sky:
-    "bg-gradient-to-br from-sky-500/18 via-cyan-500/10 to-indigo-500/15 text-sky-600 border-sky-200/80 dark:from-sky-500/25 dark:to-indigo-500/20 dark:text-sky-300 dark:border-sky-400/30",
-  emerald:
-    "bg-gradient-to-br from-emerald-500/16 via-teal-500/10 to-sky-500/14 text-emerald-600 border-emerald-200/80 dark:from-emerald-500/24 dark:to-sky-500/18 dark:text-emerald-300 dark:border-emerald-400/30",
-  slate:
-    "bg-gradient-to-br from-slate-500/16 via-slate-500/10 to-indigo-500/14 text-slate-700 border-slate-200/80 dark:from-slate-500/24 dark:to-indigo-500/18 dark:text-slate-200 dark:border-slate-500/30",
+interface Pte3DTileStyle {
+  backPlate: string;
+  surface: string;
+  innerGlow: string;
+  iconColor: string;
+  shadow: string;
+}
+
+const PTE_3D_TILE_STYLES: Record<PteTileTone, Pte3DTileStyle> = {
+  indigo: {
+    backPlate: "from-indigo-400/55 via-indigo-500/35 to-violet-400/45 dark:from-indigo-500/45 dark:to-violet-600/35",
+    surface:
+      "from-indigo-100/95 via-white/90 to-indigo-200/80 border-indigo-200/90 dark:from-indigo-950/95 dark:via-indigo-900/75 dark:to-violet-950/90 dark:border-indigo-400/35",
+    innerGlow: "bg-indigo-400/22 dark:bg-indigo-400/25",
+    iconColor: "text-indigo-700 dark:text-indigo-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(79,70,229,0.38),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(79,70,229,0.55),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  violet: {
+    backPlate: "from-violet-400/55 via-purple-400/35 to-indigo-400/45 dark:from-violet-500/45 dark:to-indigo-600/35",
+    surface:
+      "from-violet-100/95 via-white/90 to-purple-200/75 border-violet-200/90 dark:from-violet-950/95 dark:via-violet-900/75 dark:to-indigo-950/90 dark:border-violet-400/35",
+    innerGlow: "bg-violet-400/22 dark:bg-violet-400/25",
+    iconColor: "text-violet-700 dark:text-violet-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(124,58,237,0.36),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(124,58,237,0.52),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  sky: {
+    backPlate: "from-sky-400/55 via-cyan-400/35 to-indigo-400/45 dark:from-sky-500/45 dark:to-indigo-600/35",
+    surface:
+      "from-sky-100/95 via-white/90 to-sky-200/80 border-sky-200/90 dark:from-sky-950/95 dark:via-sky-900/75 dark:to-indigo-950/90 dark:border-sky-400/35",
+    innerGlow: "bg-sky-400/22 dark:bg-sky-400/25",
+    iconColor: "text-sky-700 dark:text-sky-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(2,132,199,0.34),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(14,165,233,0.48),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  iris: {
+    backPlate: "from-indigo-500/50 via-blue-400/35 to-violet-500/45 dark:from-indigo-500/45 dark:to-blue-600/35",
+    surface:
+      "from-indigo-100/95 via-blue-50/90 to-violet-200/75 border-indigo-200/90 dark:from-indigo-950/95 dark:via-blue-950/80 dark:to-violet-950/90 dark:border-indigo-400/35",
+    innerGlow: "bg-indigo-500/20 dark:bg-indigo-400/24",
+    iconColor: "text-indigo-800 dark:text-indigo-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(67,56,202,0.36),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(99,102,241,0.5),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  lavender: {
+    backPlate: "from-purple-300/60 via-indigo-300/40 to-violet-400/45 dark:from-purple-500/40 dark:to-indigo-500/35",
+    surface:
+      "from-purple-100/95 via-white/92 to-indigo-100/85 border-purple-200/90 dark:from-purple-950/90 dark:via-slate-900/80 dark:to-indigo-950/90 dark:border-purple-400/30",
+    innerGlow: "bg-purple-400/20 dark:bg-purple-400/22",
+    iconColor: "text-purple-700 dark:text-purple-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(139,92,246,0.32),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(139,92,246,0.45),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  slateViolet: {
+    backPlate: "from-slate-400/50 via-indigo-400/35 to-violet-400/45 dark:from-slate-500/40 dark:to-violet-600/35",
+    surface:
+      "from-slate-100/95 via-white/92 to-indigo-100/85 border-slate-200/90 dark:from-slate-900/95 dark:via-indigo-950/80 dark:to-violet-950/90 dark:border-indigo-400/30",
+    innerGlow: "bg-indigo-400/18 dark:bg-indigo-400/22",
+    iconColor: "text-slate-700 dark:text-indigo-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(71,85,105,0.32),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(99,102,241,0.42),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  cobalt: {
+    backPlate: "from-blue-500/50 via-indigo-400/35 to-sky-400/45 dark:from-blue-500/45 dark:to-indigo-600/35",
+    surface:
+      "from-blue-100/95 via-white/90 to-indigo-200/75 border-blue-200/90 dark:from-blue-950/95 dark:via-blue-900/75 dark:to-indigo-950/90 dark:border-blue-400/35",
+    innerGlow: "bg-blue-400/22 dark:bg-blue-400/25",
+    iconColor: "text-blue-700 dark:text-blue-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(37,99,235,0.36),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(59,130,246,0.5),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  cyan: {
+    backPlate: "from-cyan-400/50 via-sky-400/35 to-indigo-400/45 dark:from-cyan-500/40 dark:to-indigo-600/35",
+    surface:
+      "from-cyan-100/95 via-white/90 to-indigo-100/80 border-cyan-200/90 dark:from-cyan-950/95 dark:via-sky-950/80 dark:to-indigo-950/90 dark:border-cyan-400/35",
+    innerGlow: "bg-cyan-400/22 dark:bg-cyan-400/24",
+    iconColor: "text-cyan-700 dark:text-cyan-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(8,145,178,0.34),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(6,182,212,0.46),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  blueViolet: {
+    backPlate: "from-blue-400/50 via-indigo-500/35 to-violet-400/50 dark:from-blue-500/40 dark:to-violet-600/35",
+    surface:
+      "from-blue-100/92 via-indigo-50/92 to-violet-200/80 border-indigo-200/90 dark:from-blue-950/95 dark:via-indigo-950/85 dark:to-violet-950/90 dark:border-violet-400/35",
+    innerGlow: "bg-indigo-400/22 dark:bg-violet-400/24",
+    iconColor: "text-indigo-700 dark:text-violet-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(79,70,229,0.36),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(124,58,237,0.48),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  periwinkle: {
+    backPlate: "from-indigo-300/60 via-blue-300/40 to-sky-400/45 dark:from-indigo-400/40 dark:to-sky-600/35",
+    surface:
+      "from-indigo-100/90 via-white/92 to-blue-100/85 border-indigo-200/85 dark:from-indigo-950/90 dark:via-slate-900/85 dark:to-blue-950/90 dark:border-indigo-400/30",
+    innerGlow: "bg-blue-400/18 dark:bg-indigo-400/22",
+    iconColor: "text-indigo-700 dark:text-blue-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(99,102,241,0.32),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(99,102,241,0.44),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
+  tealBlue: {
+    backPlate: "from-teal-400/45 via-cyan-400/35 to-blue-500/45 dark:from-teal-500/40 dark:to-blue-600/35",
+    surface:
+      "from-teal-50/95 via-sky-50/90 to-blue-100/85 border-sky-200/90 dark:from-teal-950/90 dark:via-sky-950/80 dark:to-blue-950/90 dark:border-sky-400/35",
+    innerGlow: "bg-cyan-400/20 dark:bg-teal-400/22",
+    iconColor: "text-teal-700 dark:text-sky-200",
+    shadow: "shadow-[0_14px_28px_-10px_rgba(14,116,144,0.32),inset_0_1.5px_0_rgba(255,255,255,0.92)] dark:shadow-[0_14px_30px_-10px_rgba(20,184,166,0.42),inset_0_1px_0_rgba(255,255,255,0.16)]",
+  },
 };
 
 const PTE_SKILLS: PteSkillSection[] = [
@@ -122,7 +219,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "20s prep • 40s rec",
         href: "/practice/pte-core/speaking/respond_situation",
         icon: MessageSquare,
-        tone: "emerald",
+        tone: "iris",
       },
       {
         code: "answer_short_question",
@@ -132,7 +229,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "10s rec • 5–6 items",
         href: "/practice/pte-core/speaking/answer_short_question",
         icon: HelpCircle,
-        tone: "slate",
+        tone: "lavender",
       },
     ],
   },
@@ -163,7 +260,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "9 min • 80–120 words",
         href: "/practice/pte-core/writing/write_email",
         icon: Mail,
-        tone: "violet",
+        tone: "slateViolet",
       },
     ],
   },
@@ -184,7 +281,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "2–3 min • 5–6 items",
         href: "/practice/pte-core/reading/fib_rw",
         icon: ListChecks,
-        tone: "indigo",
+        tone: "cobalt",
       },
       {
         code: "mcm_r",
@@ -194,7 +291,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1.5 min • 1–2 items",
         href: "/practice/pte-core/reading/mcm_r",
         icon: CheckSquare,
-        tone: "violet",
+        tone: "indigo",
       },
       {
         code: "reorder",
@@ -204,7 +301,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "2 min • 2–3 items",
         href: "/practice/pte-core/reading/reorder",
         icon: ArrowUpDown,
-        tone: "sky",
+        tone: "cyan",
       },
       {
         code: "fib_r",
@@ -214,7 +311,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1.5 min • 4–5 items",
         href: "/practice/pte-core/reading/fib_r",
         icon: BookMarked,
-        tone: "emerald",
+        tone: "blueViolet",
       },
       {
         code: "mcs_r",
@@ -224,7 +321,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1 min • 1–2 items",
         href: "/practice/pte-core/reading/mcs_r",
         icon: CircleDot,
-        tone: "slate",
+        tone: "periwinkle",
       },
     ],
   },
@@ -245,7 +342,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "8 min • 20–30 words",
         href: "/practice/pte-core/listening/sst",
         icon: AudioLines,
-        tone: "indigo",
+        tone: "sky",
       },
       {
         code: "mcm_l",
@@ -255,7 +352,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1 min • 1–2 items",
         href: "/practice/pte-core/listening/mcm_l",
         icon: CheckSquare,
-        tone: "violet",
+        tone: "indigo",
       },
       {
         code: "fib_l",
@@ -265,7 +362,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1 min • 2–3 items",
         href: "/practice/pte-core/listening/fib_l",
         icon: ListChecks,
-        tone: "sky",
+        tone: "tealBlue",
       },
       {
         code: "mcs_l",
@@ -275,7 +372,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1 min • 1–2 items",
         href: "/practice/pte-core/listening/mcs_l",
         icon: CircleDot,
-        tone: "emerald",
+        tone: "periwinkle",
       },
       {
         code: "smw",
@@ -285,7 +382,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "45s • 1–2 items",
         href: "/practice/pte-core/listening/smw",
         icon: HelpCircle,
-        tone: "slate",
+        tone: "violet",
       },
       {
         code: "hiw",
@@ -295,7 +392,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "1 min • 2–3 items",
         href: "/practice/pte-core/listening/hiw",
         icon: Highlighter,
-        tone: "violet",
+        tone: "cobalt",
       },
       {
         code: "wfd",
@@ -305,7 +402,7 @@ const PTE_SKILLS: PteSkillSection[] = [
         duration: "30s • 3–4 items",
         href: "/practice/pte-core/listening/wfd",
         icon: Keyboard,
-        tone: "indigo",
+        tone: "iris",
       },
     ],
   },
@@ -555,18 +652,44 @@ function PteCoreDashboardContent() {
               ? liveCount
               : getQuestionCountForTask("pte", currentSection.id, task.code);
           const TaskIcon = task.icon;
-          const tileStyle = PTE_TILE_STYLES[task.tone];
+          const tile = PTE_3D_TILE_STYLES[task.tone];
 
           return (
             <div
               key={task.code}
               className="glass-card group relative overflow-hidden rounded-3xl p-5 flex flex-col items-center text-center gap-3.5 border-indigo-200/80 dark:border-indigo-500/25 hover:border-indigo-400/60 dark:hover:border-indigo-400/50"
             >
-              {/* Gradient Icon Tile */}
-              <div
-                className={`w-16 h-16 rounded-2xl border flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105 ${tileStyle}`}
-              >
-                <TaskIcon className="w-8 h-8" />
+              {/* Layered 3D Glossy Glass Icon Badge (matches CELPIP 3D footprint) */}
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0 my-0.5">
+                {/* Floating tilted depth back-plate */}
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-1.5 rounded-[22px] bg-gradient-to-br rotate-6 group-hover:rotate-10 transition-transform duration-300 opacity-75 blur-[1px] ${tile.backPlate}`}
+                />
+                {/* Main frosted 3D glass badge */}
+                <div
+                  className={`relative w-full h-full rounded-[24px] border bg-gradient-to-br flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-[1.03] ${tile.surface} ${tile.shadow}`}
+                >
+                  {/* Top-left specular glass sheen */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-4 -left-4 w-14 h-14 rounded-full bg-white/70 dark:bg-white/15 blur-md"
+                  />
+                  {/* Micro-depth halo orb behind icon */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute w-12 h-12 sm:w-14 sm:h-14 rounded-full blur-md ${tile.innerGlow}`}
+                  />
+                  {/* Subtle top glossy bevel arc */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2 top-0.5 h-5 rounded-t-[20px] bg-gradient-to-b from-white/75 to-transparent dark:from-white/12"
+                  />
+                  <TaskIcon
+                    strokeWidth={1.85}
+                    className={`relative z-10 w-9 h-9 sm:w-10 sm:h-10 drop-shadow-[0_4px_8px_rgba(79,70,229,0.22)] ${tile.iconColor}`}
+                  />
+                </div>
               </div>
 
               {/* Acronym & Question Count Pills */}
