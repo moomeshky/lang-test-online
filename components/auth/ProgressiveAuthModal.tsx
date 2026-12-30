@@ -120,7 +120,6 @@ export default function ProgressiveAuthModal({
   const [resendLoading, setResendLoading] = useState(false);
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
-  const [autoCloseSeconds, setAutoCloseSeconds] = useState<number>(10);
 
   // Read guest state metrics for dynamic personalization
   const [guestSummary, setGuestSummary] = useState<{
@@ -144,28 +143,10 @@ export default function ProgressiveAuthModal({
       setResendLoading(false);
       setSuccessNotice(null);
       setConfirmationEmail(null);
-      setAutoCloseSeconds(10);
     } else {
       setConfirmationEmail(null);
-      setAutoCloseSeconds(10);
     }
   }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen || !confirmationEmail) return;
-    setAutoCloseSeconds(10);
-    const interval = setInterval(() => {
-      setAutoCloseSeconds((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          onClose();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [isOpen, confirmationEmail, onClose]);
 
   if (!isOpen) return null;
 
@@ -410,7 +391,6 @@ export default function ProgressiveAuthModal({
           setErrorMessage(null);
           setSuccessNotice(null);
           setConfirmationEmail(email.trim());
-          setAutoCloseSeconds(10);
         } else {
           setErrorMessage("پاسخ معتبری از سرور دریافت نشد. لطفاً دوباره تلاش کنید.");
         }
@@ -452,7 +432,7 @@ export default function ProgressiveAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto"
       dir="rtl"
     >
       <div
@@ -510,10 +490,6 @@ export default function ProgressiveAuthModal({
               >
                 تغییر ایمیل / بازگشت به فرم
               </button>
-
-              <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                بستن خودکار در <span className="font-mono font-bold">{autoCloseSeconds}</span> ثانیه
-              </p>
             </div>
           </div>
         ) : (

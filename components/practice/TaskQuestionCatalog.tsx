@@ -755,7 +755,7 @@ export default function TaskQuestionCatalog({
       dir="rtl"
     >
       {/* ۱. هدر باز و خلوت بالای تسک (بدون کادر سنگین) */}
-      <header className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 px-1">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-1">
         {/* سمت راست (RTL): دکمه بازگشت به مهارت + عنوان + زمان */}
         <div className="flex items-center gap-2.5 min-w-0 flex-wrap">
           <Link
@@ -767,7 +767,7 @@ export default function TaskQuestionCatalog({
           </Link>
 
           <div className="flex items-center gap-2 min-w-0 flex-wrap">
-            <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight truncate flex items-center gap-2">
+            <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
               {isPte ? (
                 <bdi dir="ltr" className="font-en">
                   {displayTitle}
@@ -778,7 +778,7 @@ export default function TaskQuestionCatalog({
             </h1>
 
             {displaySubtitleFa && (
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                 ({displaySubtitleFa})
               </span>
             )}
@@ -800,14 +800,14 @@ export default function TaskQuestionCatalog({
           <nav
             dir="rtl"
             aria-label="تغییر تسک"
-            className="flex items-center justify-start lg:justify-center lg:flex-1 gap-2 overflow-x-auto whitespace-nowrap max-w-full py-0.5 lg:py-0"
+            className="flex flex-wrap items-center gap-2 max-w-full shrink-0"
           >
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
               تغییر تسک:
             </span>
             <div
               dir="ltr"
-              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shrink-0 shadow-2xs"
+              className="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shadow-2xs"
             >
               {celpipSkillMeta.tasks.map((t) => {
                 const isActive = activeCelpipTaskNum === t.num;

@@ -86,14 +86,14 @@ export default function CelpipInlineTaskSwitcher({
     <nav
       dir="rtl"
       aria-label="تغییر تسک"
-      className={`flex items-center justify-start lg:justify-center lg:flex-1 gap-2 overflow-x-auto whitespace-nowrap max-w-full py-0.5 lg:py-0 ${className}`}
+      className={`flex flex-wrap items-center gap-2 max-w-full shrink-0 ${className}`}
     >
       <span className="text-[11px] font-bold text-[var(--text-muted)] whitespace-nowrap shrink-0">
         تغییر تسک:
       </span>
       <div
         dir="ltr"
-        className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-[var(--theme-surface)] border border-[var(--card-border)] shrink-0"
+        className="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-xl bg-[var(--theme-surface)] border border-[var(--card-border)]"
       >
         {meta.tasks.map((t) => {
           const isActive = activeNum === t.num;

@@ -529,6 +529,9 @@ function PteCoreDashboardContent() {
       {/* Airy Unboxed Hero Row — Interactive Skill Switcher Dropdown + Royal Indigo Mock CTA */}
       <header className="flex flex-wrap items-center justify-between gap-3 px-1">
         <div className="relative min-w-0" ref={skillMenuRef}>
+          <div className="text-xs font-medium text-slate-400 dark:text-slate-500 mb-0.5 px-0.5">
+            انتخاب مهارت:
+          </div>
           <button
             type="button"
             onClick={() => setSkillMenuOpen((prev) => !prev)}
@@ -745,7 +748,7 @@ function PteCoreDashboardContent() {
 
               {/* Dual Action Buttons Row: Balanced Proportions (Obsidian + Outline) */}
               <div
-                className="mt-auto w-full max-w-[340px] mx-auto pt-2 grid grid-cols-[1.35fr_1fr] gap-2"
+                className="mt-auto w-full pt-2 grid grid-cols-[1.35fr_1fr] gap-2"
                 dir="rtl"
               >
                 <Link
@@ -754,7 +757,7 @@ function PteCoreDashboardContent() {
                     setPracticeMode("practice");
                     setExamMode("practice");
                   }}
-                  className="inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-indigo-600 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-indigo-500 dark:hover:text-white shadow-sm transition-colors whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-indigo-600 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-indigo-500 dark:hover:text-white shadow-sm transition-colors whitespace-nowrap"
                 >
                   تمرین آزاد
                 </Link>
@@ -765,7 +768,7 @@ function PteCoreDashboardContent() {
                     setExamMode("simulation");
                   }}
                   title="شبیه‌ساز رسمی: تایمر واقعی Pearson و قفل راهنما تا ثبت پاسخ"
-                  className="inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-medium bg-white/80 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700/70 transition-colors whitespace-nowrap"
+                  className="w-full inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-medium bg-white/80 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700/70 transition-colors whitespace-nowrap"
                 >
                   شبیه‌ساز
                 </Link>
