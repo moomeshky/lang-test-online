@@ -49,9 +49,68 @@ function getStudioDisplayTitle(r: StudioRow): string {
   return `${raw || r.task_code} — ${src.slice(0, 72)}${src.length > 72 ? "…" : ""}`;
 }
 
+const CELPIP_CREATE_TASKS: Array<{ value: string; label: string }> = [
+  { value: "celpip_w1", label: "CELPIP W1 — Writing an Email" },
+  { value: "celpip_w2", label: "CELPIP W2 — Survey Response" },
+  { value: "celpip_s1", label: "CELPIP S1 — Giving Advice" },
+  { value: "celpip_s2", label: "CELPIP S2 — Personal Experience" },
+  { value: "celpip_s3", label: "CELPIP S3+S4 — Scene & Predictions (جفت مشترک)" },
+  { value: "celpip_s4", label: "CELPIP S4 — Making Predictions" },
+  { value: "celpip_s5", label: "CELPIP S5 — Comparing & Persuading" },
+  { value: "celpip_s6", label: "CELPIP S6 — Difficult Situation" },
+  { value: "celpip_s7", label: "CELPIP S7 — Expressing Opinions" },
+  { value: "celpip_s8", label: "CELPIP S8 — Unusual Situation" },
+  { value: "celpip_r1", label: "CELPIP R1 — Correspondence" },
+  { value: "celpip_r2", label: "CELPIP R2 — Apply a Diagram" },
+  { value: "celpip_r3", label: "CELPIP R3 — Information" },
+  { value: "celpip_r4", label: "CELPIP R4 — Viewpoints" },
+  { value: "celpip_l1", label: "CELPIP L1 — Problem Solving" },
+  { value: "celpip_l2", label: "CELPIP L2 — Daily Life Conversation" },
+  { value: "celpip_l3", label: "CELPIP L3 — Listening for Information" },
+  { value: "celpip_l4", label: "CELPIP L4 — News Item" },
+  { value: "celpip_l5", label: "CELPIP L5 — Discussion (Video)" },
+  { value: "celpip_l6", label: "CELPIP L6 — Viewpoints" },
+];
+
+const PTE_CREATE_TASKS: Array<{ value: string; label: string }> = [
+  { value: "ra", label: "PTE RA — Read Aloud" },
+  { value: "rs", label: "PTE RS — Repeat Sentence" },
+  { value: "di", label: "PTE DI — Describe Image" },
+  { value: "rts", label: "PTE RTS — Respond to a Situation" },
+  { value: "asq", label: "PTE ASQ — Answer Short Question" },
+  { value: "swt", label: "PTE SWT — Summarize Written Text" },
+  { value: "we", label: "PTE WE — Write Email" },
+  { value: "fib_rw", label: "PTE FIB-RW — Reading & Writing: Fill in the Blanks" },
+  { value: "mcm_r", label: "PTE MCM-R — Reading Multiple Choice (Multiple)" },
+  { value: "ro", label: "PTE RO — Re-order Paragraphs" },
+  { value: "fib_r", label: "PTE FIB-R — Reading: Fill in the Blanks" },
+  { value: "mcs_r", label: "PTE MCS-R — Reading Multiple Choice (Single)" },
+  { value: "sst", label: "PTE SST — Summarize Spoken Text" },
+  { value: "mcm_l", label: "PTE MCM-L — Listening Multiple Choice (Multiple)" },
+  { value: "fib_l", label: "PTE FIB-L — Listening: Fill in the Blanks" },
+  { value: "mcs_l", label: "PTE MCS-L — Listening Multiple Choice (Single)" },
+  { value: "smw", label: "PTE SMW — Select Missing Word" },
+  { value: "hiw", label: "PTE HIW — Highlight Incorrect Words" },
+  { value: "wfd", label: "PTE WFD — Write from Dictation" },
+];
+
+const TCF_CREATE_TASKS: Array<{ value: string; label: string }> = [
+  { value: "tcf_co", label: "TCF CO — Compréhension orale" },
+  { value: "tcf_ce", label: "TCF CE — Compréhension écrite" },
+  { value: "tcf_ee_t1", label: "TCF EE T1 — Message simple" },
+  { value: "tcf_ee_t2", label: "TCF EE T2 — Récit / Article" },
+  { value: "tcf_ee_t3", label: "TCF EE T3 — Synthèse & Opinion" },
+  { value: "tcf_eo_t1", label: "TCF EO T1 — Entretien dirigé" },
+  { value: "tcf_eo_t2", label: "TCF EO T2 — Exercice en interaction" },
+  { value: "tcf_eo_t3", label: "TCF EO T3 — Expression d'un point de vue" },
+];
+
+const QUEUE_PAGE_SIZE = 20;
+
 export default function AdminStudioPage() {
+  const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk">("create");
   const [text, setText] = useState("");
-  const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte">("auto");
+  const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte" | "tcf">("auto");
   const [taskOverride, setTaskOverride] = useState("");
   const [imgData, setImgData] = useState<{ b64: string; mime: string; name: string } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -79,6 +138,7 @@ export default function AdminStudioPage() {
   const [queueExamFilter, setQueueExamFilter] = useState<"all" | "celpip" | "pte" | "tcf">("all");
   const [queueTaskFilter, setQueueTaskFilter] = useState<string>("all");
   const [queueQaFilter, setQueueQaFilter] = useState<"all" | "ready" | "blocked">("all");
+  const [queuePage, setQueuePage] = useState<number>(1);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<{ title: string; content: Record<string, any> } | null>(null);
   const [saveBusyId, setSaveBusyId] = useState<string | null>(null);
@@ -190,6 +250,17 @@ export default function AdminStudioPage() {
     return taskScopedRows.filter((r) => !qaStatusById[r.id]);
   }, [taskScopedRows, queueQaFilter, qaStatusById]);
 
+  useEffect(() => {
+    setQueuePage(1);
+  }, [queueExamFilter, queueTaskFilter, queueQaFilter]);
+
+  const totalQueuePages = Math.max(1, Math.ceil(filteredRows.length / QUEUE_PAGE_SIZE));
+  const safeQueuePage = Math.min(queuePage, totalQueuePages);
+  const paginatedRows = useMemo(() => {
+    const start = (safeQueuePage - 1) * QUEUE_PAGE_SIZE;
+    return filteredRows.slice(start, start + QUEUE_PAGE_SIZE);
+  }, [filteredRows, safeQueuePage]);
+
   const authHeaders = async () => {
     const sb = getSupabaseClient();
     const token = (await sb?.auth.getSession())?.data.session?.access_token;
@@ -261,7 +332,12 @@ export default function AdminStudioPage() {
         setWatchMsg("فعال شد! با Win+Shift+S عکس بگیر تا خودکار به استودیو ارسال شود.");
       }
     } catch (e) {
-      setWatchMsg(e instanceof Error ? e.message : "خطا در اتصال به pteCrawler");
+      const msg = e instanceof Error ? e.message : "";
+      if (!msg || /failed to fetch|networkerror|load failed|fetch/i.test(msg)) {
+        setWatchMsg("ابزار لوکال در حال اجرا نیست (python scripts/media_studio.py)");
+      } else {
+        setWatchMsg(msg);
+      }
     }
   };
 
@@ -295,7 +371,12 @@ export default function AdminStudioPage() {
       }, 2000);
     } catch (e) {
       setSyncRunning(false);
-      setSyncLog([e instanceof Error ? e.message : "خطا در اتصال به pteCrawler روی پورت 8000"]);
+      const msg = e instanceof Error ? e.message : "";
+      setSyncLog([
+        !msg || /failed to fetch|networkerror|load failed|fetch/i.test(msg)
+          ? "ابزار لوکال در حال اجرا نیست (python scripts/media_studio.py / pteCrawler روی پورت 8000)"
+          : msg,
+      ]);
     }
   };
 
@@ -549,295 +630,393 @@ export default function AdminStudioPage() {
 
   return (
     <AdminLayout activeTab="studio">
-    <div dir="rtl" className="max-w-5xl mx-auto space-y-6" onPaste={handlePaste}>
-      <h1 className="text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
+    <div dir="rtl" className="max-w-5xl mx-auto space-y-5" onPaste={handlePaste}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-xl sm:text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
 
-      {/* آمار زنده سوالات منتشرشده ۲۰ تسک CELPIP (هایلایت تسک‌های زیر ۵۰) */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-            موجودی زنده سوالات منتشرشده CELPIP (هدف: ۵۰+ برای هر تسک)
-          </div>
-          <div className="flex items-center gap-3 text-[11px] font-bold">
-            <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" /> زیر ۵۰ (اولویت تولید)
-            </span>
-            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" /> ۵۰ و بیشتر
-            </span>
-          </div>
-        </div>
-        <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-1.5">
-          {CELPIP_20_TASKS.map((t) => {
-            const cnt = publishedCounts[t.code] ?? 0;
-            const under50 = cnt < 50;
-            const isActive = origTask === t.code;
-            return (
-              <button
-                key={t.code}
-                type="button"
-                title={`${t.label}: ${cnt} published — click to select for batch generation`}
-                onClick={() => {
-                  setOrigTask(t.code);
-                  setQueueTaskFilter(t.code);
-                }}
-                className={`px-2 py-1.5 rounded-xl border text-center transition cursor-pointer ${
-                  under50
-                    ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200"
-                    : "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
-                } ${isActive ? "ring-2 ring-indigo-600 dark:ring-indigo-400" : ""}`}
-              >
-                <div className="text-[11px] font-extrabold">{t.short}</div>
-                <div className="text-xs font-mono font-bold">{cnt}</div>
-              </button>
-            );
-          })}
+        {/* Top Compact Tool Tabs */}
+        <div
+          role="tablist"
+          aria-label="ابزارهای استودیو"
+          className="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioToolTab === "create"}
+            onClick={() => setStudioToolTab("create")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+              studioToolTab === "create"
+                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            ایجاد سوال
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioToolTab === "bulk"}
+            onClick={() => setStudioToolTab("bulk")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+              studioToolTab === "bulk"
+                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            ایمپورت گروهی (Digest / تلگرام / Crawler)
+          </button>
         </div>
       </div>
 
-      {/* کارخانه ساخت سوال تالیفی (Original) */}
-      <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-5 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-base font-extrabold text-indigo-950 dark:text-indigo-200">
-              کارخانه ساخت سوال تالیفی (Original)
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-              ساخت استاندارد و ضدتکراری با برچسب تالیفی — قرارگیری خودکار بعد از ۲۸ سوال رسمی
-            </p>
-          </div>
-          <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
-            CELPIP: کامل ۲۰ تسک (R1–R4, L1–L6, S1–S8, W1–W2)
-          </span>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <select
-            value={origTask}
-            onChange={(e) => setOrigTask(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
-          >
-            <option value="celpip_r1">CELPIP Reading — Part 1 (Correspondence)</option>
-            <option value="celpip_r2">CELPIP Reading — Part 2 (Apply a Diagram • Auto SVG)</option>
-            <option value="celpip_r3">CELPIP Reading — Part 3 (Information)</option>
-            <option value="celpip_r4">CELPIP Reading — Part 4 (Viewpoints)</option>
-            <option value="celpip_l1">CELPIP Listening — Part 1 (Problem Solving)</option>
-            <option value="celpip_l2">CELPIP Listening — Part 2 (Daily Life Conversation)</option>
-            <option value="celpip_l3">CELPIP Listening — Part 3 (Information)</option>
-            <option value="celpip_l4">CELPIP Listening — Part 4 (News Item)</option>
-            <option value="celpip_l5">CELPIP Listening — Part 5 (Video Discussion Slot)</option>
-            <option value="celpip_l6">CELPIP Listening — Part 6 (Viewpoints)</option>
-            <option value="celpip_s1">CELPIP Speaking — Task 1 (Advice)</option>
-            <option value="celpip_s2">CELPIP Speaking — Task 2 (Experience)</option>
-            <option value="celpip_s3">CELPIP Speaking — Task 3 (Scene)</option>
-            <option value="celpip_s4">CELPIP Speaking — Task 4 (Predictions)</option>
-            <option value="celpip_s5">CELPIP Speaking — Task 5 (Comparing)</option>
-            <option value="celpip_s6">CELPIP Speaking — Task 6 (Difficult)</option>
-            <option value="celpip_s7">CELPIP Speaking — Task 7 (Opinions)</option>
-            <option value="celpip_s8">CELPIP Speaking — Task 8 (Unusual)</option>
-            <option value="celpip_w1">CELPIP Writing — Task 1 (Email)</option>
-            <option value="celpip_w2">CELPIP Writing — Task 2 (Survey)</option>
-          </select>
-
-          <select
-            value={origCount}
-            onChange={(e) => setOrigCount(Math.max(1, Math.min(5, Number(e.target.value) || 1)))}
-            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
-            title="تعداد سوال در هر دسته (۱ تا ۵)"
-          >
-            {[1, 2, 3, 4, 5].map((n) => (
-              <option key={n} value={n}>بچ {n} تایی</option>
-            ))}
-          </select>
-
-          <select
-            value={origDifficulty}
-            onChange={(e) => setOrigDifficulty(e.target.value as "auto" | "easy" | "medium" | "hard")}
-            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
-            title="سطح سختی سوال (Auto: چرخش متعادل بین Easy/Medium/Hard)"
-          >
-            <option value="auto">سختی: Auto (متعادل)</option>
-            <option value="easy">Easy (CLB 6–7)</option>
-            <option value="medium">Medium (CLB 8–9)</option>
-            <option value="hard">Hard (CLB 10–12)</option>
-          </select>
-
-          <select
-            value={origCategory}
-            onChange={(e) => setOrigCategory(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
-            title="دسته‌بندی موضوعی (Auto: چرخش روی کم‌تکرارترین دسته)"
-          >
-            <option value="auto">موضوع: Auto (کم‌تکرارترین)</option>
-            <option value="Workplace">Workplace</option>
-            <option value="Housing/Landlord">Housing/Landlord</option>
-            <option value="Healthcare">Healthcare</option>
-            <option value="Community/Events">Community/Events</option>
-            <option value="Travel/Transit">Travel/Transit</option>
-            <option value="Retail/Customer Service">Retail/Customer Service</option>
-            <option value="Education/Training">Education/Training</option>
-            <option value="Technology/Software">Technology/Software</option>
-            <option value="Environment/City Services">Environment/City Services</option>
-            <option value="Personal/Family">Personal/Family</option>
-          </select>
-
-          <input
-            type="text"
-            value={origTopic}
-            onChange={(e) => setOrigTopic(e.target.value)}
-            placeholder="موضوع پیشنهادی (اختیاری، فارسی یا انگلیسی)..."
-            className="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm"
-          />
-
-          <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
-            <input
-              type="checkbox"
-              checked={origPublish}
-              onChange={(e) => setOrigPublish(e.target.checked)}
-              className="w-4 h-4 accent-indigo-600 rounded"
+      {studioToolTab === "create" ? (
+        <div className="space-y-3">
+          {/* ایجاد سریع سوال از متن یا اسکرین‌شات */}
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3.5">
+            <textarea
+              rows={4}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="توصیف ۲ خطی دانش‌آموز (فارسی یا انگلیسی) یا گزارش چند تسک همزمان را اینجا پیست کن... (اسکرین‌شات را هم می‌توانی با Ctrl+V همین‌جا بیندازی)"
+              className="w-full rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-sm bg-slate-50 dark:bg-slate-800"
             />
-            <span>انتشار مستقیم</span>
-          </label>
 
-          <button
-            type="button"
-            disabled={origBusy}
-            onClick={handleGenerateOriginal}
-            className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
-          >
-            {origBusy ? "در حال ساخت..." : "ساخت سوال تالیفی"}
-          </button>
-        </div>
-      </div>
+            <div className="flex flex-wrap gap-2.5 items-center">
+              <select
+                value={examOverride}
+                onChange={(e) => {
+                  const nextExam = e.target.value as "auto" | "celpip" | "pte" | "tcf";
+                  setExamOverride(nextExam);
+                  setTaskOverride("");
+                }}
+                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold bg-slate-50 dark:bg-slate-800"
+              >
+                <option value="auto">آزمون: تشخیص خودکار</option>
+                <option value="celpip">CELPIP</option>
+                <option value="pte">PTE Core</option>
+                <option value="tcf">TCF Canada</option>
+              </select>
 
-      {/* ورود یک‌جای دایجست هفتگی به قرنطینه */}
-      <div className="rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm sm:text-base font-extrabold text-emerald-950 dark:text-emerald-200">
-              ورود یک‌جای دایجست هفتگی به قرنطینه
-            </h2>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-              کل متن دایجست دوشنبه را پیست کنید؛ تمام ریکال‌های جدید به‌صورت خودکار تفکیک، ضدتکراری، جفت‌سازی (S3+S4) و وارد قرنطینه می‌شوند.
-            </p>
+              <select
+                value={taskOverride}
+                onChange={(e) => setTaskOverride(e.target.value)}
+                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm bg-slate-50 dark:bg-slate-800 max-w-full"
+              >
+                <option value="">تسک: تشخیص خودکار</option>
+                {examOverride === "celpip" &&
+                  CELPIP_CREATE_TASKS.map((t) => (
+                    <option key={t.value} value={t.value}>
+                      {t.label}
+                    </option>
+                  ))}
+                {examOverride === "pte" &&
+                  PTE_CREATE_TASKS.map((t) => (
+                    <option key={t.value} value={t.value}>
+                      {t.label}
+                    </option>
+                  ))}
+                {examOverride === "tcf" &&
+                  TCF_CREATE_TASKS.map((t) => (
+                    <option key={t.value} value={t.value}>
+                      {t.label}
+                    </option>
+                  ))}
+                {examOverride === "auto" && (
+                  <>
+                    <optgroup label="CELPIP General (20 Tasks)">
+                      {CELPIP_CREATE_TASKS.map((t) => (
+                        <option key={t.value} value={t.value}>
+                          {t.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="PTE Core (19 Tasks)">
+                      {PTE_CREATE_TASKS.map((t) => (
+                        <option key={t.value} value={t.value}>
+                          {t.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="TCF Canada">
+                      {TCF_CREATE_TASKS.map((t) => (
+                        <option key={t.value} value={t.value}>
+                          {t.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </>
+                )}
+              </select>
+
+              <label className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm cursor-pointer bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
+                {imgData ? `تصویر: ${imgData.name}` : "انتخاب اسکرین‌شات"}
+                <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
+              </label>
+
+              <button
+                type="button"
+                disabled={busy || (!text.trim() && !imgData)}
+                onClick={handleGenerate}
+                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer"
+              >
+                {busy ? "در حال ساخت..." : "ساخت سوال + مدیا"}
+              </button>
+              <button
+                type="button"
+                onClick={toggleWatcher}
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer ${watching ? "bg-rose-600 hover:bg-rose-500" : "bg-amber-600 hover:bg-amber-500"}`}
+              >
+                {watching ? "توقف شکارچی اسکرین‌شات" : "شکارچی اسکرین‌شات (Win+Shift+S)"}
+              </button>
+            </div>
+
+            {watchMsg && <div className="text-xs text-amber-700 dark:text-amber-300 font-semibold">{watchMsg}</div>}
+            {error && <div className="text-sm text-rose-600 dark:text-rose-400 font-bold">{error}</div>}
+            {warnings.map((w, i) => <div key={i} className="text-xs text-amber-600 dark:text-amber-400">{w}</div>)}
           </div>
-          {digestResult && (
-            <span className="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 border border-emerald-300 dark:border-emerald-700">
-              {digestResult.total_found} پیدا شد • {digestResult.inserted} جدید وارد قرنطینه شد • {digestResult.skipped_duplicates} تکراری رد شد
-            </span>
-          )}
+
+          {/* بخش‌های کمکی تاشو (بسته به‌صورت پیش‌فرض برای خلوت نگه داشتن صفحه) */}
+          <details className="rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 group">
+            <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-indigo-950 dark:text-indigo-200 list-none">
+              <span>کارخانه ساخت سوال تالیفی (Original) + موجودی زنده ۲۰ تسک CELPIP</span>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+                باز / بسته
+              </span>
+            </summary>
+
+            <div className="mt-4 space-y-4">
+              {/* آمار زنده سوالات منتشرشده ۲۰ تسک CELPIP */}
+              <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                    موجودی زنده سوالات منتشرشده CELPIP (هدف: ۵۰+ برای هر تسک)
+                  </div>
+                  <div className="flex items-center gap-3 text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
+                      <span className="w-2 h-2 rounded-full bg-amber-500 inline-block" /> زیر ۵۰
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" /> ۵۰+
+                    </span>
+                  </div>
+                </div>
+                <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-1.5">
+                  {CELPIP_20_TASKS.map((t) => {
+                    const cnt = publishedCounts[t.code] ?? 0;
+                    const under50 = cnt < 50;
+                    const isActive = origTask === t.code;
+                    return (
+                      <button
+                        key={t.code}
+                        type="button"
+                        title={`${t.label}: ${cnt} published — click to select for batch generation`}
+                        onClick={() => {
+                          setOrigTask(t.code);
+                          setQueueExamFilter("celpip");
+                          setQueueTaskFilter(t.code);
+                        }}
+                        className={`px-2 py-1.5 rounded-xl border text-center transition cursor-pointer ${
+                          under50
+                            ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200"
+                            : "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200"
+                        } ${isActive ? "ring-2 ring-indigo-600 dark:ring-indigo-400" : ""}`}
+                      >
+                        <div className="text-[11px] font-extrabold">{t.short}</div>
+                        <div className="text-xs font-mono font-bold">{cnt}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <select
+                  value={origTask}
+                  onChange={(e) => setOrigTask(e.target.value)}
+                  className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+                >
+                  <option value="celpip_r1">CELPIP Reading — Part 1 (Correspondence)</option>
+                  <option value="celpip_r2">CELPIP Reading — Part 2 (Apply a Diagram • Auto SVG)</option>
+                  <option value="celpip_r3">CELPIP Reading — Part 3 (Information)</option>
+                  <option value="celpip_r4">CELPIP Reading — Part 4 (Viewpoints)</option>
+                  <option value="celpip_l1">CELPIP Listening — Part 1 (Problem Solving)</option>
+                  <option value="celpip_l2">CELPIP Listening — Part 2 (Daily Life Conversation)</option>
+                  <option value="celpip_l3">CELPIP Listening — Part 3 (Information)</option>
+                  <option value="celpip_l4">CELPIP Listening — Part 4 (News Item)</option>
+                  <option value="celpip_l5">CELPIP Listening — Part 5 (Video Discussion Slot)</option>
+                  <option value="celpip_l6">CELPIP Listening — Part 6 (Viewpoints)</option>
+                  <option value="celpip_s1">CELPIP Speaking — Task 1 (Advice)</option>
+                  <option value="celpip_s2">CELPIP Speaking — Task 2 (Experience)</option>
+                  <option value="celpip_s3">CELPIP Speaking — Task 3 (Scene)</option>
+                  <option value="celpip_s4">CELPIP Speaking — Task 4 (Predictions)</option>
+                  <option value="celpip_s5">CELPIP Speaking — Task 5 (Comparing)</option>
+                  <option value="celpip_s6">CELPIP Speaking — Task 6 (Difficult)</option>
+                  <option value="celpip_s7">CELPIP Speaking — Task 7 (Opinions)</option>
+                  <option value="celpip_s8">CELPIP Speaking — Task 8 (Unusual)</option>
+                  <option value="celpip_w1">CELPIP Writing — Task 1 (Email)</option>
+                  <option value="celpip_w2">CELPIP Writing — Task 2 (Survey)</option>
+                </select>
+
+                <select
+                  value={origCount}
+                  onChange={(e) => setOrigCount(Math.max(1, Math.min(5, Number(e.target.value) || 1)))}
+                  className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+                  title="تعداد سوال در هر دسته (۱ تا ۵)"
+                >
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <option key={n} value={n}>بچ {n} تایی</option>
+                  ))}
+                </select>
+
+                <select
+                  value={origDifficulty}
+                  onChange={(e) => setOrigDifficulty(e.target.value as "auto" | "easy" | "medium" | "hard")}
+                  className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+                  title="سطح سختی سوال (Auto: چرخش متعادل بین Easy/Medium/Hard)"
+                >
+                  <option value="auto">سختی: Auto (متعادل)</option>
+                  <option value="easy">Easy (CLB 6–7)</option>
+                  <option value="medium">Medium (CLB 8–9)</option>
+                  <option value="hard">Hard (CLB 10–12)</option>
+                </select>
+
+                <select
+                  value={origCategory}
+                  onChange={(e) => setOrigCategory(e.target.value)}
+                  className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+                  title="دسته‌بندی موضوعی (Auto: چرخش روی کم‌تکرارترین دسته)"
+                >
+                  <option value="auto">موضوع: Auto (کم‌تکرارترین)</option>
+                  <option value="Workplace">Workplace</option>
+                  <option value="Housing/Landlord">Housing/Landlord</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Community/Events">Community/Events</option>
+                  <option value="Travel/Transit">Travel/Transit</option>
+                  <option value="Retail/Customer Service">Retail/Customer Service</option>
+                  <option value="Education/Training">Education/Training</option>
+                  <option value="Technology/Software">Technology/Software</option>
+                  <option value="Environment/City Services">Environment/City Services</option>
+                  <option value="Personal/Family">Personal/Family</option>
+                </select>
+
+                <input
+                  type="text"
+                  value={origTopic}
+                  onChange={(e) => setOrigTopic(e.target.value)}
+                  placeholder="موضوع پیشنهادی (اختیاری، فارسی یا انگلیسی)..."
+                  className="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm"
+                />
+
+                <label className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={origPublish}
+                    onChange={(e) => setOrigPublish(e.target.checked)}
+                    className="w-4 h-4 accent-indigo-600 rounded"
+                  />
+                  <span>انتشار مستقیم</span>
+                </label>
+
+                <button
+                  type="button"
+                  disabled={origBusy}
+                  onClick={handleGenerateOriginal}
+                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
+                >
+                  {origBusy ? "در حال ساخت..." : "ساخت سوال تالیفی"}
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
+      ) : (
+        <div className="space-y-3">
+          {/* ورود یک‌جای دایجست هفتگی به قرنطینه */}
+          <details open className="rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
+            <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-emerald-950 dark:text-emerald-200 list-none">
+              <span>ورود یک‌جای دایجست هفتگی به قرنطینه</span>
+              {digestResult ? (
+                <span className="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 border border-emerald-300 dark:border-emerald-700">
+                  {digestResult.total_found} پیدا شد • {digestResult.inserted} جدید • {digestResult.skipped_duplicates} تکراری
+                </span>
+              ) : (
+                <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">باز / بسته</span>
+              )}
+            </summary>
 
-        <textarea
-          rows={4}
-          value={digestText}
-          onChange={(e) => setDigestText(e.target.value)}
-          placeholder="کل متن مارک‌داون دایجست هفتگی (شامل بخش‌های W1/W2, S1-S8, R1-R4, L1-L6) را اینجا پیست کنید..."
-          className="w-full rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 p-3 text-xs sm:text-sm"
-        />
+            <div className="mt-3 space-y-2.5">
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                کل متن دایجست دوشنبه را پیست کنید؛ تمام ریکال‌های جدید به‌صورت خودکار تفکیک، ضدتکراری، جفت‌سازی (S3+S4) و وارد قرنطینه می‌شوند.
+              </p>
+              <textarea
+                rows={4}
+                value={digestText}
+                onChange={(e) => setDigestText(e.target.value)}
+                placeholder="کل متن مارک‌داون دایجست هفتگی (شامل بخش‌های W1/W2, S1-S8, R1-R4, L1-L6) را اینجا پیست کنید..."
+                className="w-full rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 p-3 text-xs sm:text-sm"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs text-rose-600 dark:text-rose-400 font-semibold">
+                  {digestError || ""}
+                </div>
+                <button
+                  type="button"
+                  disabled={digestBusy || !digestText.trim()}
+                  onClick={handleImportDigest}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
+                >
+                  {digestBusy ? "در حال تحلیل و ارسال..." : "تحلیل و ارسال همه به قرنطینه"}
+                </button>
+              </div>
+            </div>
+          </details>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs text-rose-600 dark:text-rose-400 font-semibold">
-            {digestError || ""}
-          </div>
-          <button
-            type="button"
-            disabled={digestBusy || !digestText.trim()}
-            onClick={handleImportDigest}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer whitespace-nowrap"
-          >
-            {digestBusy ? "در حال تحلیل و ارسال..." : "تحلیل و ارسال همه به قرنطینه"}
-          </button>
+          {/* اسکن کانال تلگرام */}
+          <details className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4">
+            <summary className="cursor-pointer select-none flex items-center justify-between text-sm font-extrabold text-amber-900 dark:text-amber-200 list-none">
+              <span>اسکن کانال تلگرام</span>
+              <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300">باز / بسته</span>
+            </summary>
+            <div className="mt-3 flex flex-wrap gap-2.5 items-center">
+              <input dir="ltr" value={tgUrl} onChange={(e) => setTgUrl(e.target.value)} placeholder="https://t.me/s/CELPIPQuestions" className="flex-1 min-w-[220px] px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800" />
+              <select value={tgExam} onChange={(e) => setTgExam(e.target.value as "celpip" | "pte")} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
+                <option value="celpip">CELPIP</option>
+                <option value="pte">PTE Core</option>
+              </select>
+              <select value={tgPages} onChange={(e) => setTgPages(Number(e.target.value))} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
+                {[1,2,3,4,5].map((n) => <option key={n} value={n}>{n} صفحه</option>)}
+              </select>
+              <button type="button" disabled={tgBusy || !tgUrl.trim()} onClick={handleTelegramScan} className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer">
+                {tgBusy ? "در حال اسکن..." : "اسکن و ساخت سوالات استاندارد"}
+              </button>
+            </div>
+          </details>
+
+          {/* ارسال صف pteCrawler */}
+          <details className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+            <summary className="cursor-pointer select-none flex items-center justify-between text-sm font-extrabold text-emerald-900 dark:text-emerald-200 list-none">
+              <span>ارسال صف pteCrawler به استودیو</span>
+              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">باز / بسته</span>
+            </summary>
+            <div className="mt-3 space-y-3">
+              <div className="flex flex-wrap gap-2.5 items-center">
+                <select value={syncLimit} onChange={(e) => setSyncLimit(Number(e.target.value))} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
+                  {[5, 10, 20, 50].map((n) => <option key={n} value={n}>{n} سوال بعدی</option>)}
+                </select>
+                <button type="button" disabled={syncRunning} onClick={startQueueSync} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer">
+                  {syncRunning ? "در حال ارسال صف..." : "ارسال صف تلگرام به استودیو"}
+                </button>
+              </div>
+              {syncLog.length > 0 && (
+                <pre dir="ltr" className="max-h-48 overflow-y-auto rounded-xl bg-slate-900 text-emerald-300 text-xs p-3 whitespace-pre-wrap">{syncLog.join("\n")}</pre>
+              )}
+            </div>
+          </details>
+
+          {error && <div className="text-sm text-rose-600 dark:text-rose-400 font-bold">{error}</div>}
+          {warnings.map((w, i) => <div key={i} className="text-xs text-amber-600 dark:text-amber-400">{w}</div>)}
         </div>
-      </div>
-
-
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-4">
-        <textarea
-          rows={5}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="توصیف ۲ خطی دانش‌آموز (فارسی یا انگلیسی) یا گزارش چند تسک همزمان را اینجا پیست کن... (اسکرین‌شات را هم می‌توانی با Ctrl+V همین‌جا بیندازی)"
-          className="w-full rounded-xl border p-3 text-sm bg-slate-50 dark:bg-slate-800"
-        />
-
-        <div className="flex flex-wrap gap-3 items-center">
-          <select value={examOverride} onChange={(e) => setExamOverride(e.target.value as any)} className="px-3 py-2 rounded-xl border text-sm bg-slate-50 dark:bg-slate-800">
-            <option value="auto">آزمون: تشخیص خودکار</option>
-            <option value="celpip">CELPIP</option>
-            <option value="pte">PTE Core</option>
-          </select>
-
-          <select value={taskOverride} onChange={(e) => setTaskOverride(e.target.value)} className="px-3 py-2 rounded-xl border text-sm bg-slate-50 dark:bg-slate-800">
-            <option value="">تسک: تشخیص خودکار</option>
-            <option value="celpip_w1">CELPIP W1 (Email)</option>
-            <option value="celpip_w2">CELPIP W2 (Survey)</option>
-            <option value="celpip_s1">CELPIP S1 (Advice)</option>
-            <option value="celpip_s2">CELPIP S2 (Experience)</option>
-            <option value="celpip_s3">CELPIP S3+S4 (جفت تصویر مشترک)</option>
-            <option value="celpip_s5">CELPIP S5 (Compare A/B)</option>
-            <option value="celpip_s6">CELPIP S6 (Difficult)</option>
-            <option value="celpip_s7">CELPIP S7 (Opinion)</option>
-            <option value="celpip_s8">CELPIP S8 (Unusual)</option>
-            <option value="celpip_r2">CELPIP R2 (Diagram)</option>
-            <option value="celpip_l4">CELPIP L4 (News)</option>
-            <option value="celpip_l5">CELPIP L5 (Discussion Video)</option>
-            <option value="celpip_l6">CELPIP L6 (Viewpoints)</option>
-            <option value="describe_image">PTE Describe Image</option>
-            <option value="write_email">PTE Write Email</option>
-          </select>
-
-          <label className="px-3 py-2 rounded-xl border text-sm cursor-pointer bg-slate-100 dark:bg-slate-800">
-            {imgData ? `تصویر: ${imgData.name}` : "انتخاب اسکرین‌شات"}
-            <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
-          </label>
-
-          <button
-            type="button"
-            disabled={busy || (!text.trim() && !imgData)}
-            onClick={handleGenerate}
-            className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm disabled:opacity-50"
-          >
-            {busy ? "در حال ساخت..." : "ساخت سوال + مدیا"}
-          </button>
-          <button type="button" onClick={toggleWatcher} className={`px-4 py-2 rounded-xl text-sm font-bold text-white ${watching ? "bg-rose-600 hover:bg-rose-500" : "bg-amber-600 hover:bg-amber-500"}`}>{watching ? "توقف شکارچی اسکرین‌شات" : "شکارچی اسکرین‌شات (Win+Shift+S)"}</button>
-        </div>
-
-        {watchMsg && <div className="text-xs text-amber-600 font-bold">{watchMsg}</div>}
-        {error && <div className="text-sm text-rose-600 font-bold">{error}</div>}
-        {warnings.map((w, i) => <div key={i} className="text-xs text-amber-600">{w}</div>)}
-      </div>
-
-      
-      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 flex flex-wrap gap-3 items-center">
-        <span className="text-sm font-bold whitespace-nowrap">اسکن کانال تلگرام:</span>
-        <input dir="ltr" value={tgUrl} onChange={(e) => setTgUrl(e.target.value)} placeholder="https://t.me/s/CELPIPQuestions" className="flex-1 min-w-[220px] px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800" />
-        <select value={tgExam} onChange={(e) => setTgExam(e.target.value as "celpip" | "pte")} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
-          <option value="celpip">CELPIP</option>
-          <option value="pte">PTE Core</option>
-        </select>
-        <select value={tgPages} onChange={(e) => setTgPages(Number(e.target.value))} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
-          {[1,2,3,4,5].map((n) => <option key={n} value={n}>{n} صفحه</option>)}
-        </select>
-        <button type="button" disabled={tgBusy || !tgUrl.trim()} onClick={handleTelegramScan} className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm disabled:opacity-50">
-          {tgBusy ? "در حال اسکن..." : "اسکن و ساخت سوالات استاندارد"}
-        </button>
-      </div>
-
-      <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-3">
-        <div className="flex flex-wrap gap-3 items-center">
-          <span className="text-sm font-bold whitespace-nowrap">ارسال صف pteCrawler به استودیو:</span>
-          <select value={syncLimit} onChange={(e) => setSyncLimit(Number(e.target.value))} className="px-3 py-2 rounded-xl border text-sm bg-white dark:bg-slate-800">
-            {[5, 10, 20, 50].map((n) => <option key={n} value={n}>{n} سوال بعدی</option>)}
-          </select>
-          <button type="button" disabled={syncRunning} onClick={startQueueSync} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50">
-            {syncRunning ? "در حال ارسال صف..." : "ارسال صف تلگرام به استودیو"}
-          </button>
-        </div>
-        {syncLog.length > 0 && (
-          <pre dir="ltr" className="max-h-48 overflow-y-auto rounded-xl bg-slate-900 text-emerald-300 text-xs p-3 whitespace-pre-wrap">{syncLog.join("\n")}</pre>
-        )}
-      </div>
+      )}
 
 
       <div className="space-y-4">
@@ -981,7 +1160,7 @@ export default function AdminStudioPage() {
           </div>
         </div>
 
-        {filteredRows.map((r) => {
+        {paginatedRows.map((r) => {
           const qa = validateCelpipRowForPublish(r);
           const isEditing = editingId === r.id && editDraft !== null;
           return (
@@ -1284,6 +1463,43 @@ export default function AdminStudioPage() {
           </div>
           );
         })}
+
+        {filteredRows.length === 0 && (
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            سوالی با این فیلترها در صف قرنطینه یافت نشد.
+          </div>
+        )}
+
+        {totalQueuePages > 1 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3">
+            <div className="text-xs font-bold text-slate-600 dark:text-slate-300">
+              نمایش {(safeQueuePage - 1) * QUEUE_PAGE_SIZE + 1} تا{" "}
+              {Math.min(safeQueuePage * QUEUE_PAGE_SIZE, filteredRows.length)} از{" "}
+              <span className="font-mono font-black text-slate-900 dark:text-white">{filteredRows.length}</span> مورد
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={safeQueuePage <= 1}
+                onClick={() => setQueuePage((p) => Math.max(1, p - 1))}
+                className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              >
+                صفحه قبلی
+              </button>
+              <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                صفحه <span className="font-mono">{safeQueuePage}</span> از <span className="font-mono">{totalQueuePages}</span>
+              </span>
+              <button
+                type="button"
+                disabled={safeQueuePage >= totalQueuePages}
+                onClick={() => setQueuePage((p) => Math.min(totalQueuePages, p + 1))}
+                className="px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              >
+                صفحه بعد
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
     </AdminLayout>
