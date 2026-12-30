@@ -116,6 +116,8 @@ export default function ProgressiveAuthModal({
   const [isLoading, setIsLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState(false);
+  const [resendLoading, setResendLoading] = useState(false);
   const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
   const [autoCloseSeconds, setAutoCloseSeconds] = useState<number>(10);
@@ -138,6 +140,8 @@ export default function ProgressiveAuthModal({
       setIsLoading(false);
       setGoogleLoading(false);
       setErrorMessage(null);
+      setUnconfirmedEmail(false);
+      setResendLoading(false);
       setSuccessNotice(null);
       setConfirmationEmail(null);
       setAutoCloseSeconds(10);
@@ -290,10 +294,45 @@ export default function ProgressiveAuthModal({
     }
   };
 
+  // Resend confirmation email when sign-in reports unconfirmed email
+  const handleResendConfirmation = async () => {
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes("@")) {
+      setErrorMessage("لطفاً یک آدرس ایمیل معتبر وارد فرمایید.");
+      return;
+    }
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    setResendLoading(true);
+    try {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const { error } = await withAuthTimeout(
+        supabase.auth.resend({
+          type: "signup",
+          email: trimmed,
+          options: {
+            emailRedirectTo: `${origin}/auth/callback`,
+          },
+        }),
+        "resend_confirmation"
+      );
+      if (error) throw error;
+      setUnconfirmedEmail(false);
+      setErrorMessage(null);
+      setSuccessNotice("ایمیل تایید دوباره ارسال شد. صندوق ورودی و Spam را چک کنید.");
+    } catch (err: unknown) {
+      console.error("[ProgressiveAuthModal] Resend confirmation failed:", err);
+      setErrorMessage(mapAuthErrorToFa(err));
+    } finally {
+      setResendLoading(false);
+    }
+  };
+
   // Email/Password Submit
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    setUnconfirmedEmail(false);
     setSuccessNotice(null);
 
     if (!email.trim() || !email.includes("@")) {
@@ -396,6 +435,15 @@ export default function ProgressiveAuthModal({
       }
     } catch (err: unknown) {
       console.error(`[ProgressiveAuthModal] ${mode} failed:`, err);
+      const rawMsg =
+        err instanceof Error
+          ? err.message
+          : typeof err === "object" && err !== null && "message" in err
+          ? String((err as { message?: unknown }).message || "")
+          : String(err || "");
+      if (rawMsg.toLowerCase().includes("email not confirmed")) {
+        setUnconfirmedEmail(true);
+      }
       setErrorMessage(mapAuthErrorToFa(err));
     } finally {
       setIsLoading(false);
@@ -532,9 +580,21 @@ export default function ProgressiveAuthModal({
 
         {/* Alert / Feedback messages */}
         {errorMessage && (
-          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{errorMessage}</span>
+          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs space-y-2">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{errorMessage}</span>
+            </div>
+            {unconfirmedEmail && email.trim() && (
+              <button
+                type="button"
+                onClick={handleResendConfirmation}
+                disabled={resendLoading}
+                className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition cursor-pointer disabled:opacity-60"
+              >
+                {resendLoading ? "در حال ارسال..." : "ارسال مجدد ایمیل تایید"}
+              </button>
+            )}
           </div>
         )}
 
