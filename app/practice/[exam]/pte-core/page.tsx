@@ -81,7 +81,7 @@ const PTE_SKILLS: PteSkillSection[] = [
     faTitle: "مهارت گفتاری",
     durationBadge: "~30–35 min",
     totalTasks: "5 Tasks",
-    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
     icon: Mic,
     tasks: [
       {
@@ -173,7 +173,7 @@ const PTE_SKILLS: PteSkillSection[] = [
     faTitle: "درک مطلب",
     durationBadge: "27–37 min",
     totalTasks: "5 Tasks",
-    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+    gridCols: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
     icon: BookOpen,
     tasks: [
       {
@@ -560,7 +560,7 @@ function PteCoreDashboardContent() {
           return (
             <div
               key={task.code}
-              className="glass-card group relative overflow-hidden rounded-3xl p-5 flex flex-col items-center text-center gap-3.5"
+              className="glass-card group relative overflow-hidden rounded-3xl p-5 flex flex-col items-center text-center gap-3.5 border-indigo-200/80 dark:border-indigo-500/25 hover:border-indigo-400/60 dark:hover:border-indigo-400/50"
             >
               {/* Gradient Icon Tile */}
               <div
