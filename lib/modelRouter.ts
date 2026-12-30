@@ -23,7 +23,6 @@ export const DEFAULT_MODELS = {
   LIGHTWEIGHT_FALLBACKS: [
     "anthropic/claude-3-5-haiku",
     "openai/gpt-4o-mini",
-    "google/gemini-2.0-flash-001",
   ],
   LIGHTWEIGHT_MAX_TOKENS: 600,
 
