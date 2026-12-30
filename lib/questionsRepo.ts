@@ -407,14 +407,14 @@ export const TASK_CATALOG: Record<ExamKey, Record<SkillKey, TaskDef[]>> = {
   pte: {
     speaking: [
       { code: "ra", title: "RA — Read Aloud", fa: "روانخوانی متن", engine: "speaking", prep: 35, duration: 40 },
-      { code: "rs", title: "RS — Repeat Sentence", fa: "تکرار جمله", engine: "speaking", prep: 3, duration: 15 },
+      { code: "rs", title: "RS — Repeat Sentence", fa: "تکرار جمله", engine: "speaking", prep: 0, duration: 40 },
       { code: "di", title: "DI — Describe Image", fa: "توصیف تصویر", engine: "speaking", prep: 25, duration: 40 },
       { code: "rts", title: "RTS — Respond to a Situation", fa: "پاسخ به موقعیت", engine: "speaking", prep: 20, duration: 40 },
-      { code: "asq", title: "ASQ — Answer Short Question", fa: "پاسخ کوتاه", engine: "speaking", prep: 2, duration: 10 },
+      { code: "asq", title: "ASQ — Answer Short Question", fa: "پاسخ کوتاه", engine: "speaking", prep: 0, duration: 10 },
     ],
     writing: [
       { code: "swt", title: "SWT — Summarize Written Text", fa: "خلاصه‌نویسی متن (۲۵–۵۰ کلمه)", engine: "writing", duration: 600, min: 25, max: 50 },
-      { code: "we", title: "WE — Write Email", fa: "نوشتن ایمیل (۵۰–۱۲۰ کلمه)", engine: "writing", duration: 540, min: 50, max: 120 },
+      { code: "we", title: "WE — Write Email", fa: "نوشتن ایمیل (۸۰–۱۲۰ کلمه)", engine: "writing", duration: 540, min: 80, max: 120 },
     ],
     reading: [
       { code: "fib_rw", title: "FIB-RW — Reading & Writing: Fill in the Blanks", fa: "جای‌خالی با لیست کشویی", engine: "fib" },

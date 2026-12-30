@@ -4,6 +4,11 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { ExamQuestion, McqItem } from "@/lib/questionsRepo";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
+import {
+  hasPteNegativeMarking,
+  pteCoreScoreToClb,
+  type PteCoreSkill,
+} from "@/data/pteCoreOfficialSpec";
 import { CARD, TtsButton, langFor } from "./shared";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
@@ -13,7 +18,11 @@ function toArray(v: string | string[] | undefined): string[] {
   return Array.isArray(v) ? v : [v];
 }
 
-function scoreMcqItem(want: string[], selected: string[]) {
+function scoreMcqItem(
+  want: string[],
+  selected: string[],
+  negativeMarking: boolean
+) {
   const multi = want.length > 1;
   if (!multi) {
     const ok = selected.length === 1 && want.includes(selected[0]);
@@ -21,7 +30,9 @@ function scoreMcqItem(want: string[], selected: string[]) {
   }
   const rightHits = selected.filter((s) => want.includes(s)).length;
   const wrongHits = selected.filter((s) => !want.includes(s)).length;
-  const earned = Math.max(0, rightHits - wrongHits);
+  const earned = negativeMarking
+    ? Math.max(0, rightHits - wrongHits)
+    : rightHits;
   return { earned, max: want.length, rightHits, wrongHits };
 }
 
@@ -52,6 +63,9 @@ export default function McqEngine({
 
   const isSimulator = mode === "simulator";
   const isSmw = q.task_code === "smw";
+  const isPte = q.exam_type === "pte";
+  // Official Jan 2026 PTE Core rule: +1 / -1 (min 0) applies strictly to mcm_r and mcm_l
+  const applyNegativeMarking = isPte ? hasPteNegativeMarking(q.task_code) : false;
 
   const [picked, setPicked] = useState<Record<number, string[]>>({});
   const [locked, setLocked] = useState<Record<number, boolean>>({});
@@ -82,15 +96,27 @@ export default function McqEngine({
     let totalEarned = 0;
     let totalMax = 0;
     items.forEach((it, idx) => {
-      const s = scoreMcqItem(toArray(it.correct_answer), nextPicked[idx] ?? []);
+      const s = scoreMcqItem(
+        toArray(it.correct_answer),
+        nextPicked[idx] ?? [],
+        applyNegativeMarking
+      );
       totalEarned += s.earned;
       totalMax += s.max;
     });
     markQuestionAsSolved(q.id);
     const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
     const scaled90 = Math.max(10, Math.round(10 + (pct / 100) * 80));
-    const clb =
-      pct >= 90 ? "CLB 10" : pct >= 80 ? "CLB 9" : pct >= 65 ? "CLB 8" : pct >= 50 ? "CLB 7" : "CLB 6";
+    let clb: string;
+    if (isPte) {
+      const pteSkill: PteCoreSkill =
+        q.skill === "listening" ? "listening" : "reading";
+      const mapped = pteCoreScoreToClb(pteSkill, scaled90);
+      clb = mapped === null ? "Below CLB 3" : `CLB ${mapped}`;
+    } else {
+      clb =
+        pct >= 90 ? "CLB 10" : pct >= 80 ? "CLB 9" : pct >= 65 ? "CLB 8" : pct >= 50 ? "CLB 7" : "CLB 6";
+    }
     recordLocalQuestionAttempt({
       questionId: q.id,
       score: scaled90,
@@ -105,7 +131,11 @@ export default function McqEngine({
   let totalEarnedPoints = 0;
   let totalMaxPoints = 0;
   items.forEach((it, i) => {
-    const s = scoreMcqItem(toArray(it.correct_answer), picked[i] ?? []);
+    const s = scoreMcqItem(
+      toArray(it.correct_answer),
+      picked[i] ?? [],
+      applyNegativeMarking
+    );
     totalMaxPoints += s.max;
     if (locked[i]) totalEarnedPoints += s.earned;
   });
@@ -222,7 +252,9 @@ export default function McqEngine({
               {multi && !isLocked && (
                 <p className="text-xs text-slate-500">
                   چند پاسخ درست انتخاب کنید.{" "}
-                  <strong>(نمره‌دهی رسمی Pearson: هر انتخاب درست ۱+ و هر انتخاب غلط ۱- امتیاز، حداقل ۰)</strong>
+                  {applyNegativeMarking && (
+                    <strong>(نمره‌دهی رسمی Pearson: هر انتخاب درست ۱+ و هر انتخاب غلط ۱- امتیاز، حداقل ۰)</strong>
+                  )}
                 </p>
               )}
               <div className="ltr-box space-y-2">
@@ -256,7 +288,7 @@ export default function McqEngine({
                       )}
                       {isLocked && !isRight && isSel && (
                         <span className="text-xs font-bold text-rose-700 shrink-0">
-                          ✗ انتخاب نادرست ({multi ? "-1" : "0"})
+                          ✗ انتخاب نادرست ({multi && applyNegativeMarking ? "-1" : "0"})
                         </span>
                       )}
                     </button>

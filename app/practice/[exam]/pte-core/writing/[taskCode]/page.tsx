@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import { usePlatform } from "@/components/PlatformContext";
@@ -31,7 +31,7 @@ const PTE_WRITING_METAS: Record<string, { title: string; faTitle: string; durati
     write_email: {
         title: "Write Email",
         faTitle: "نگارش ایمیل اداری یا کاری",
-        duration: "9 mins • 50–120 words",
+        duration: "9 mins • 80–120 words",
         desc: "Read the situation prompt and write a professional email addressing all specified requirements.",
     },
 };
@@ -50,7 +50,7 @@ function PteCoreWritingContent() {
     const taskMeta = PTE_WRITING_METAS[taskCode] || {
         title: isEmail ? "Write Email" : "Summarize Written Text",
         faTitle: isEmail ? "نگارش ایمیل" : "خلاصه‌سازی متن",
-        duration: isEmail ? "9 mins • 50–120 words" : "10 mins • 25–50 words",
+        duration: isEmail ? "9 mins • 80–120 words" : "10 mins • 25–50 words",
         desc: "Complete this PTE Core writing task according to Pearson specifications.",
     };
 
@@ -65,6 +65,67 @@ function PteCoreWritingContent() {
     const [evalError, setEvalError] = useState("");
     const [timerResetKey, setTimerResetKey] = useState(0);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
+    const editorContainerRef = useRef<HTMLDivElement | null>(null);
+    const clipboardFallbackRef = useRef<string>("");
+
+    const getEditorTextarea = (): HTMLTextAreaElement | null =>
+        editorContainerRef.current?.querySelector("textarea") ?? null;
+
+    const handlePteCut = async () => {
+        const ta = getEditorTextarea();
+        if (!ta) return;
+        const start = ta.selectionStart ?? 0;
+        const end = ta.selectionEnd ?? 0;
+        if (start === end) return;
+        const selected = text.slice(start, end);
+        clipboardFallbackRef.current = selected;
+        try {
+            await navigator.clipboard?.writeText(selected);
+        } catch {}
+        const next = text.slice(0, start) + text.slice(end);
+        setText(next);
+        requestAnimationFrame(() => {
+            ta.focus();
+            ta.setSelectionRange(start, start);
+        });
+    };
+
+    const handlePteCopy = async () => {
+        const ta = getEditorTextarea();
+        if (!ta) return;
+        const start = ta.selectionStart ?? 0;
+        const end = ta.selectionEnd ?? 0;
+        if (start === end) return;
+        const selected = text.slice(start, end);
+        clipboardFallbackRef.current = selected;
+        try {
+            await navigator.clipboard?.writeText(selected);
+        } catch {}
+        ta.focus();
+    };
+
+    const handlePtePaste = async () => {
+        const ta = getEditorTextarea();
+        let clip = clipboardFallbackRef.current;
+        try {
+            const fromNav = await navigator.clipboard?.readText();
+            if (typeof fromNav === "string" && fromNav.length > 0) clip = fromNav;
+        } catch {}
+        if (!clip) return;
+        if (!ta) {
+            setText((prev) => prev + clip);
+            return;
+        }
+        const start = ta.selectionStart ?? text.length;
+        const end = ta.selectionEnd ?? text.length;
+        const next = text.slice(0, start) + clip + text.slice(end);
+        setText(next);
+        const caret = start + clip.length;
+        requestAnimationFrame(() => {
+            ta.focus();
+            ta.setSelectionRange(caret, caret);
+        });
+    };
 
     const urlModeParam = (searchParams.get("mode") || "").trim().toLowerCase();
     const studyMode: "practice" | "exam" | "mock" =
@@ -430,7 +491,7 @@ function PteCoreWritingContent() {
                 </div>
 
                 {/* ادیتور تایپ پاسخ و شابلون‌زنی */}
-                <div className="flex flex-col space-y-3">
+                <div ref={editorContainerRef} className="flex flex-col space-y-3">
                     <GhostWritingEditor
                         value={text}
                         onChange={setText}
@@ -449,6 +510,39 @@ function PteCoreWritingContent() {
                         warnMaxWords={spec.warnMaxWords}
                         placeholder="Type your PTE Core response here..."
                     />
+
+                    {/* Official Pearson PTE Core Cut / Copy / Paste + Total Word Count Bar */}
+                    <div
+                        dir="ltr"
+                        className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs"
+                    >
+                        <div className="flex items-center gap-1.5">
+                            <button
+                                type="button"
+                                onClick={handlePteCut}
+                                className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                            >
+                                Cut
+                            </button>
+                            <button
+                                type="button"
+                                onClick={handlePteCopy}
+                                className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                            >
+                                Copy
+                            </button>
+                            <button
+                                type="button"
+                                onClick={handlePtePaste}
+                                className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                            >
+                                Paste
+                            </button>
+                        </div>
+                        <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                            Total Word Count: <span className="font-extrabold text-indigo-600 dark:text-indigo-400">{wordCount}</span>
+                        </span>
+                    </div>
 
                     <div className="flex items-center justify-between pt-2 text-xs">
                         <span dir="ltr" className="text-slate-400 text-left">

@@ -39,6 +39,11 @@ import {
   isVisualTaskCode,
   type ExamQuestion,
 } from "@/lib/questionsRepo";
+import {
+  PTE_CORE_SPEAKING_SPECS,
+  PTE_SPEAKING_SILENCE_AUTO_STOP_SECONDS,
+  type PteSpeakingTaskSpec,
+} from "@/data/pteCoreOfficialSpec";
 
 const PTE_SPEAKING_METAS: Record<
   string,
@@ -47,34 +52,44 @@ const PTE_SPEAKING_METAS: Record<
   read_aloud: {
     title: "Read Aloud",
     faTitle: "روخوانی متن با تلفظ و روانی کلام طبیعی",
-    duration: "30–40s • 6–7 items",
+    duration: "30–40s prep • 30–40s rec",
     desc: "Read a short academic or workplace passage aloud naturally with proper pronunciation and oral fluency.",
   },
   repeat_sentence: {
     title: "Repeat Sentence",
     faTitle: "تکرار جمله بلافاصله پس از شنیدن فایل صوتی",
-    duration: "15s • 10–12 items",
+    duration: "40s max rec • No tone",
     desc: "Listen to a 3–9 second recording and repeat the exact sentence with matching rhythm and intonation.",
   },
   describe_image: {
     title: "Describe Image",
     faTitle: "توصیف نمودار، چارت یا شکل در ۴۰ ثانیه",
-    duration: "40s • 3–4 items",
+    duration: "25s prep • 40s rec",
     desc: "Analyze a chart, graph, map, or process illustration and describe its key trends within 40 seconds.",
   },
   respond_situation: {
     title: "Respond to a Situation",
     faTitle: "پاسخ گفتاری به موقعیت کاری/روزمره (اختصاصی PTE Core)",
-    duration: "20s prep • 40s response",
+    duration: "20s prep • 40s rec",
     desc: "Listen to and read a description of a situation. You will have 20 seconds to think about your answer, then 40 seconds to respond.",
   },
   answer_short_question: {
     title: "Answer Short Question",
     faTitle: "پاسخ کوتاه تک‌کلمه‌ای به پرسش عمومی",
-    duration: "10s • 5–6 items",
+    duration: "10s rec • No tone",
     desc: "Listen to a simple question and provide a direct, single-word or few-word accurate response.",
   },
 };
+
+function resolveOfficialSpeakingSpec(code: string): PteSpeakingTaskSpec {
+  const c = (code || "").toLowerCase();
+  if (c === "repeat_sentence" || c === "rs") return PTE_CORE_SPEAKING_SPECS.rs;
+  if (c === "describe_image" || c === "di") return PTE_CORE_SPEAKING_SPECS.di;
+  if (c === "respond_situation" || c === "respond_to_a_situation" || c === "rts")
+    return PTE_CORE_SPEAKING_SPECS.rts;
+  if (c === "answer_short_question" || c === "asq") return PTE_CORE_SPEAKING_SPECS.asq;
+  return PTE_CORE_SPEAKING_SPECS.ra;
+}
 
 function isRespondSituationTask(code: string): boolean {
   return code === "respond_situation" || code === "rts";
@@ -98,6 +113,8 @@ function getInitialStatusForTask(
 }
 
 function getDefaultPrepSeconds(taskCode: string, fallback?: number): number {
+  const spec = resolveOfficialSpeakingSpec(taskCode);
+  if (spec.code === "rs" || spec.code === "asq") return 0;
   if (isRespondSituationTask(taskCode)) {
     if (fallback !== undefined && fallback !== 25 && fallback > 0) {
       return fallback;
@@ -105,17 +122,16 @@ function getDefaultPrepSeconds(taskCode: string, fallback?: number): number {
     return 20;
   }
   if (fallback !== undefined) return fallback;
-  if (taskCode === "read_aloud" || taskCode === "ra") return 35;
-  if (taskCode === "repeat_sentence" || taskCode === "rs") return 3;
-  if (taskCode === "answer_short_question" || taskCode === "asq") return 3;
-  return 25;
+  if (spec.code === "ra") return 35;
+  return typeof spec.prepSeconds === "number" ? spec.prepSeconds : 25;
 }
 
 function getDefaultRecordSeconds(taskCode: string, fallback?: number): number {
+  const spec = resolveOfficialSpeakingSpec(taskCode);
+  if (spec.code === "rs") return 40;
+  if (spec.code === "asq") return 10;
   if (fallback !== undefined) return fallback;
-  if (taskCode === "repeat_sentence" || taskCode === "rs") return 15;
-  if (taskCode === "answer_short_question" || taskCode === "asq") return 10;
-  return 40;
+  return typeof spec.recordSeconds === "number" ? spec.recordSeconds : 40;
 }
 
 function PteCoreSpeakingContent() {
@@ -124,6 +140,7 @@ function PteCoreSpeakingContent() {
   const searchParams = useSearchParams();
   const taskCode = params?.taskCode ? (params.taskCode as string) : "read_aloud";
   const canonical = canonicalTaskCode(taskCode, "pte", "speaking");
+  const officialSpeakingSpec = resolveOfficialSpeakingSpec(canonical || taskCode);
   const foundTask = findTask(canonical);
   const taskDef = foundTask ? foundTask : findTask(taskCode);
   const taskMeta = PTE_SPEAKING_METAS[taskCode]
@@ -890,8 +907,31 @@ function PteCoreSpeakingContent() {
         </div>
       )}
 
-      <div className="ui-card p-5 sm:p-7 flex flex-col gap-6">
+      <div
+        dir={officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right" ? "ltr" : undefined}
+        className={`ui-card p-5 sm:p-7 gap-6 ${
+          officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right"
+            ? "grid grid-cols-1 lg:grid-cols-2 items-start"
+            : officialSpeakingSpec.officialUiLayout === "recorder_above_passage"
+            ? "flex flex-col-reverse"
+            : "flex flex-col"
+        }`}
+      >
         <div className="space-y-4">
+          {/* Official RTS layout: Prompt text at top, Audio Player in the middle */}
+          {officialSpeakingSpec.officialUiLayout === "prompt_top_audio_middle_recorder_bottom" &&
+            promptText && (
+              <div
+                dir="ltr"
+                data-selectable-study-text="true"
+                className="ltr-box p-5 sm:p-6 bg-surface/60 rounded-xl border border-card-border"
+              >
+                <p className="font-en text-base sm:text-lg leading-relaxed text-text-main select-text font-medium">
+                  {promptText}
+                </p>
+              </div>
+            )}
+
           {showAudioBar && (
             <div className="pb-3 border-b border-card-border flex items-center justify-between flex-wrap gap-2">
               <NaturalAudioPlayer
@@ -1017,7 +1057,12 @@ function PteCoreSpeakingContent() {
                   (!trimmedPrompt ||
                     trimmedPrompt.toLowerCase().startsWith("look at the image") ||
                     trimmedPrompt.toLowerCase() === (currentQ?.title || "").trim().toLowerCase());
-                if (isRedundantDescribePrompt) return null;
+                if (
+                  isRedundantDescribePrompt ||
+                  officialSpeakingSpec.officialUiLayout === "prompt_top_audio_middle_recorder_bottom"
+                ) {
+                  return null;
+                }
                 return (
                   <div data-selectable-study-text="true" className="p-5 sm:p-6 bg-surface/60 rounded-xl border border-card-border">
                     <p className="font-en text-base sm:text-lg leading-relaxed text-text-main select-text font-medium">
@@ -1153,13 +1198,15 @@ function PteCoreSpeakingContent() {
                   {status === "prep"
                     ? `Preparing (${prepSeconds}s)...`
                     : status === "recording"
-                    ? "Recording in progress (after beep)..."
+                    ? officialSpeakingSpec.playStartTone
+                      ? "Recording in progress (after tone)..."
+                      : "Recording in progress (no tone)..."
                     : status === "playing"
                     ? isRespondSituation
                       ? "Listening to situation..."
                       : "Listening..."
                     : status === "completed"
-                    ? "Finished"
+                    ? "Completed"
                     : "Standby"}
                 </strong>
               </span>
@@ -1210,6 +1257,8 @@ function PteCoreSpeakingContent() {
               isRecordingExternal={status === "recording"}
               hideManualStartButton={shouldHideManualStart}
               autoStopSeconds={totalDuration}
+              playStartTone={officialSpeakingSpec.playStartTone}
+              silenceAutoStopSec={PTE_SPEAKING_SILENCE_AUTO_STOP_SECONDS}
               allowRetryRecording={!isSimulation || Boolean(evaluationResult)}
               onStartRecording={() => {
                 setIsPrepPaused(false);

@@ -7,6 +7,13 @@ import { getSupabaseServerClient } from "@/lib/supabase";
 import { savePracticeSubmission } from "@/lib/submissionsRepo";
 import { checkQuotaGuard } from "@/lib/quotaGuard";
 import { getModelRoutingConfig, estimateTokenUsage } from "@/lib/modelRouter";
+import { pteCoreScoreToClb } from "@/data/pteCoreOfficialSpec";
+
+function formatPteSpeakingClbLabel(score: number): string {
+  const clb = pteCoreScoreToClb("speaking", score);
+  if (clb === null) return "Below CLB 3";
+  return `CLB ${clb} (PTE ${Math.round(score)}/90)`;
+}
 
 export interface EvaluateSpeakingPayload {
   exam: string;
@@ -698,17 +705,7 @@ function ensureRichSpeakingDiagnostics(
     )
   ) {
     if (isPte) {
-      const s = rawResult.overall_score;
-      benchmark =
-        s >= 84
-          ? "CLB 9 (PTE 84+)"
-          : s >= 76
-          ? "CLB 8 (PTE 76+)"
-          : s >= 65
-          ? "CLB 7 (PTE 65+)"
-          : s >= 50
-          ? "CLB 6 (PTE 50+)"
-          : "CLB 5";
+      benchmark = formatPteSpeakingClbLabel(rawResult.overall_score);
     } else if (isFrench) {
       benchmark = rawResult.overall_score >= 14 ? "NCLC 8 (B2+)" : "NCLC 7 (B2)";
     } else {
@@ -1011,14 +1008,7 @@ function generateHeuristicSpeakingFallback(
     const overall90 = Math.round(
       contentScore90 * 0.4 + pronScore90 * 0.3 + fluencyScore90 * 0.3
     );
-    const clb =
-      overall90 >= 84
-        ? "CLB 9 (PTE 84+)"
-        : overall90 >= 76
-        ? "CLB 8 (PTE 76+)"
-        : overall90 >= 65
-        ? "CLB 7 (PTE 65+)"
-        : "CLB 6 (PTE 50+)";
+    const clb = formatPteSpeakingClbLabel(overall90);
 
     const baseRes: SpeakingEvaluationResponse = {
       overall_score: overall90,
@@ -1415,7 +1405,7 @@ Return ONLY a valid JSON object matching this exact schema:
 Do NOT compare the candidate's transcript word-by-word against the task instruction prompt! Instead, evaluate how well the candidate described the image/situation, their Oral Fluency (${payload.wpm || 0} WPM, ${payload.pause_count || 0} pauses), and Pronunciation/Vocabulary.
 ${visualRubricBlock}
 STRICT REQUIREMENTS:
-1. "estimated_benchmark" MUST be formatted like "CLB 7 (PTE 65+)", "CLB 8 (PTE 76+)", or "CLB 9 (PTE 84+)" — NEVER return "Intermediate".
+1. "estimated_benchmark" MUST follow the official Jan 2026 PTE Core Speaking CLB alignment: CLB 10 (89-90), CLB 9 (84-88), CLB 8 (76-83), CLB 7 (68-75), CLB 6 (59-67), CLB 5 (51-58), CLB 4 (42-50), CLB 3 (34-41), formatted like "CLB 7 (PTE 68/90)" — NEVER return "Intermediate".
 2. "sub_scores" MUST contain all 3 Pearson components ("Content", "Pronunciation", "Oral Fluency") on the 0-90 scale, each with a detailed 1-2 sentence Persian diagnostic "feedback" explaining specifically which steps/elements of the image the user covered well and which ones they missed.
 3. "strengths" MUST contain at least 3 specific, non-empty Persian bullet points analyzing the candidate's response (e.g., use of sequence connectors like "First of all", "Then", coverage of key visual elements, or fluency/WPM).
 4. "areas_for_improvement" MUST contain at least 3 specific, actionable Persian bullet points (pointing out the exact missed visual key point from Expected Key Visual Elements, grammar/vocabulary upgrades, and speaking speed target 110-135 WPM).
@@ -1424,7 +1414,7 @@ STRICT REQUIREMENTS:
 Return ONLY a valid JSON object matching this exact schema:
 {
   "overall_score": number,
-  "estimated_benchmark": "CLB 7 (PTE 65+)",
+  "estimated_benchmark": "CLB 7 (PTE 68/90)",
   "fluency_analysis": {
     "wpm_status": "optimal" | "too_slow" | "too_fast",
     "pause_feedback": string,
@@ -1796,14 +1786,17 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
       }
     });
 
+    const parsedOverall = Number.isFinite(Number(parsed.overall_score))
+      ? Number(parsed.overall_score)
+      : 0;
     const rawResult: SpeakingEvaluationResponse = {
-      overall_score: Number.isFinite(Number(parsed.overall_score))
-        ? Number(parsed.overall_score)
-        : 0,
+      overall_score: parsedOverall,
       max_score: isPte ? 90 : rubric.maxScore,
-      estimated_benchmark: parsed.estimated_benchmark
+      estimated_benchmark: isPte
+        ? formatPteSpeakingClbLabel(parsedOverall)
+        : parsed.estimated_benchmark
         ? parsed.estimated_benchmark
-        : "CLB 7 (PTE 65+)",
+        : `CLB ${Math.max(5, Math.min(10, Math.round(parsedOverall)))}`,
       fluency_analysis: parsed.fluency_analysis
         ? parsed.fluency_analysis
         : {

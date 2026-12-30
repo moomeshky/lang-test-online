@@ -19,6 +19,8 @@ export interface ExamAudioRecorderProps {
   hideManualStartButton?: boolean;
   autoStopSeconds?: number;
   maxDurationSeconds?: number;
+  playStartTone?: boolean;
+  silenceAutoStopSec?: number;
   onRecordingComplete?: (
     audioBlob: Blob,
     audioUrl: string,
@@ -227,6 +229,8 @@ export default function ExamAudioRecorder({
   hideManualStartButton = false,
   autoStopSeconds,
   maxDurationSeconds,
+  playStartTone = true,
+  silenceAutoStopSec,
   onRecordingComplete,
   onStartRecording,
   onStopRecording,
@@ -250,6 +254,7 @@ export default function ExamAudioRecorder({
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isPlayingPreview, setIsPlayingPreview] = useState(false);
   const [recordingDuration, setRecordingDuration] = useState(0);
+  const [autoStoppedBySilence, setAutoStoppedBySilence] = useState(false);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -261,6 +266,8 @@ export default function ExamAudioRecorder({
   const animationFrameRef = useRef<number | null>(null);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const silenceMonitorRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lastSpeechMsRef = useRef<number>(0);
   const durationRef = useRef<number>(0);
   const startTimeMsRef = useRef<number>(0);
   const speechRecRef = useRef<any>(null);
@@ -354,6 +361,10 @@ export default function ExamAudioRecorder({
       clearInterval(timerIntervalRef.current);
       timerIntervalRef.current = null;
     }
+    if (silenceMonitorRef.current) {
+      clearInterval(silenceMonitorRef.current);
+      silenceMonitorRef.current = null;
+    }
   }, []);
 
   const stopRecording = useCallback(() => {
@@ -370,6 +381,7 @@ export default function ExamAudioRecorder({
   const startRecording = useCallback(async () => {
     try {
       setErrorMessage("");
+      setAutoStoppedBySilence(false);
       audioChunksRef.current = [];
       liveTranscriptRef.current = "";
       durationRef.current = 0;
@@ -389,8 +401,10 @@ export default function ExamAudioRecorder({
       if (!isMountedRef.current) { stream.getTracks().forEach((t) => t.stop()); return; }
       streamRef.current = stream;
 
-      // ۲. پخش صدای بیپ رسمی شروع ضبط (در کل وب‌سایت)
-      await playOfficialStartBeep();
+      // ۲. پخش صدای بیپ رسمی شروع ضبط (فقط وقتی playStartTone فعال باشد)
+      if (playStartTone) {
+        await playOfficialStartBeep();
+      }
 
       startTimeMsRef.current = Date.now();
 
@@ -497,6 +511,33 @@ export default function ExamAudioRecorder({
         });
       }, 1000);
 
+      if (typeof silenceAutoStopSec === "number" && silenceAutoStopSec > 0) {
+        const timeData = new Uint8Array(analyser.fftSize);
+        lastSpeechMsRef.current = Date.now();
+        silenceMonitorRef.current = setInterval(() => {
+          if (
+            !analyserRef.current ||
+            !mediaRecorderRef.current ||
+            mediaRecorderRef.current.state !== "recording"
+          ) {
+            return;
+          }
+          analyserRef.current.getByteTimeDomainData(timeData);
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const norm = (timeData[i] - 128) / 128;
+            sumSq += norm * norm;
+          }
+          const rms = Math.sqrt(sumSq / timeData.length);
+          if (rms > 0.015) {
+            lastSpeechMsRef.current = Date.now();
+          } else if (Date.now() - lastSpeechMsRef.current >= silenceAutoStopSec * 1000) {
+            setAutoStoppedBySilence(true);
+            stopRecording();
+          }
+        }, 150);
+      }
+
       drawVisualizer();
     } catch (err: unknown) {
       const name = (err as { name?: string }).name;
@@ -511,7 +552,7 @@ export default function ExamAudioRecorder({
       }
       setStatus("error");
     }
-  }, [drawVisualizer, lang, t]);
+  }, [drawVisualizer, lang, playStartTone, silenceAutoStopSec, stopRecording, t]);
 
   const prevExternalRef = useRef<boolean | undefined>(false);
   useEffect(() => {
@@ -606,7 +647,8 @@ export default function ExamAudioRecorder({
           <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold py-0.5 font-en">
             <CheckCircle2 className="w-4 h-4" />
             <span>
-              {t.recordedSuccess} ({formatSeconds(recordingDuration)})
+              {autoStoppedBySilence ? "Completed" : t.recordedSuccess} (
+              {formatSeconds(recordingDuration)})
             </span>
           </div>
         ) : status === "error" ? (

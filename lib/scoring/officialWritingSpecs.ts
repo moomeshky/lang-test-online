@@ -87,15 +87,15 @@ export const OFFICIAL_WRITING_SPECS: Record<string, OfficialWritingSpec> = {
     timerSeconds: 540,
     minWords: 50,
     maxWords: 120,
-    targetMinWords: 100,
+    targetMinWords: 80,
     targetMaxWords: 120,
     warnMinWords: 30,
     warnMaxWords: 140,
     language: "en",
     instruction:
-      "Read the description of a situation. Then write an email about the situation. You will have 9 minutes. You should aim to write at least 100 words. Write using complete sentences.",
+      "Read the description of a situation. Then write an email about the situation. You will have 9 minutes. You should aim to write 80–120 words using complete sentences.",
     helperNote:
-      "Official word count range: 50–120 words (100–120 words recommended for maximum score). Include a proper greeting and sign-off.",
+      "Target: 80–120 words (Form 2 accepts 50–120 words). Include a proper greeting and sign-off.",
     traits: [
       { id: "content", name: "Content", max: 3 },
       { id: "email_conventions", name: "Email Conventions", max: 2 },

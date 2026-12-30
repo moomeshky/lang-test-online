@@ -132,7 +132,7 @@ Evaluate the candidate's spoken transcript, speaking telemetry (WPM, duration, f
 Grading Rules:
 1. Exam-Specific Scale:
    - CELPIP: "overall_score" like "CLB 9", "numeric_score" from 1 to 12, each dimension maxScore = 12.
-   - PTE Core: "overall_score" like "79 / 90 (CLB 9)", "numeric_score" from 10 to 90, each dimension maxScore = 90.
+   - PTE Core: "overall_score" like "84 / 90 (CLB 9)" using official Jan 2026 Speaking CLB thresholds (CLB 10: 89-90, CLB 9: 84-88, CLB 8: 76-83, CLB 7: 68-75, CLB 6: 59-67, CLB 5: 51-58, CLB 4: 42-50, CLB 3: 34-41), "numeric_score" from 10 to 90, each dimension maxScore = 90.
    - TCF / TEF: "overall_score" like "16 / 20 (NCLC 9 - C1)", "numeric_score" from 1 to 20, each dimension maxScore = 20.
 2. Telemetry Check:
    - Natural speaking rate is 115–155 WPM. Penalize coherence_fluency if WPM < 75 or if filler words are excessive.

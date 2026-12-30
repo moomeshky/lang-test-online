@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { EXAM_LABEL, type ExamQuestion } from "@/lib/questionsRepo";
 import WritingFeedbackCard from "@/components/practice/WritingFeedbackCard";
 import type { WritingEvaluationResponse } from "@/app/api/ai/evaluate-writing/route";
@@ -38,6 +38,74 @@ export default function WritingEngine({
   const [error, setError] = useState("");
   const [showQuotaModal, setShowQuotaModal] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
+  const editorContainerRef = useRef<HTMLDivElement | null>(null);
+  const clipboardFallbackRef = useRef<string>("");
+
+  const isPteWritingSummary =
+    q.exam_type === "pte" &&
+    ["swt", "we", "sst", "summarize_written_text", "write_email", "summarize_spoken_text"].includes(
+      q.task_code
+    );
+  const liveWordCount = text.trim() ? text.trim().split(/\s+/).filter(Boolean).length : 0;
+
+  const getEditorTextarea = (): HTMLTextAreaElement | null =>
+    editorContainerRef.current?.querySelector("textarea") ?? null;
+
+  const handlePteCut = async () => {
+    const ta = getEditorTextarea();
+    if (!ta) return;
+    const start = ta.selectionStart ?? 0;
+    const end = ta.selectionEnd ?? 0;
+    if (start === end) return;
+    const selected = text.slice(start, end);
+    clipboardFallbackRef.current = selected;
+    try {
+      await navigator.clipboard?.writeText(selected);
+    } catch {}
+    const next = text.slice(0, start) + text.slice(end);
+    setText(next);
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(start, start);
+    });
+  };
+
+  const handlePteCopy = async () => {
+    const ta = getEditorTextarea();
+    if (!ta) return;
+    const start = ta.selectionStart ?? 0;
+    const end = ta.selectionEnd ?? 0;
+    if (start === end) return;
+    const selected = text.slice(start, end);
+    clipboardFallbackRef.current = selected;
+    try {
+      await navigator.clipboard?.writeText(selected);
+    } catch {}
+    ta.focus();
+  };
+
+  const handlePtePaste = async () => {
+    const ta = getEditorTextarea();
+    let clip = clipboardFallbackRef.current;
+    try {
+      const fromNav = await navigator.clipboard?.readText();
+      if (typeof fromNav === "string" && fromNav.length > 0) clip = fromNav;
+    } catch {}
+    if (!clip) return;
+    if (!ta) {
+      setText((prev) => prev + clip);
+      return;
+    }
+    const start = ta.selectionStart ?? text.length;
+    const end = ta.selectionEnd ?? text.length;
+    const next = text.slice(0, start) + clip + text.slice(end);
+    setText(next);
+    const caret = start + clip.length;
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(caret, caret);
+    });
+  };
 
   const { quota, isLoading: quotaLoading, isExceeded, refreshQuota } = useAIQuota();
 
@@ -328,24 +396,60 @@ export default function WritingEngine({
               </div>
             )}
 
-            <GhostWritingEditor
-              value={text}
-              onChange={setText}
-              exam={q.exam_type}
-              taskId={q.task_code}
-              taskTitle={q.title || `${EXAM_LABEL[q.exam_type]} Writing`}
-              question={q}
-              sampleAnswer={c.sample_answer}
-              goldenRewrite={evaluation?.model_rewrite_clb9}
-              minWords={min ?? 150}
-              maxWords={max ?? 250}
-              isSimulation={isSimulator}
-              placeholder={
-                isSimulator
-                  ? "Type your response here..."
-                  : "پاسخ خود را در این بخش تایپ نمایید یا با فعال‌سازی سایه‌نویسی، ساختار استاندارد را تمرین کنید..."
-              }
-            />
+            <div ref={editorContainerRef} className="space-y-2.5">
+              <GhostWritingEditor
+                value={text}
+                onChange={setText}
+                exam={q.exam_type}
+                taskId={q.task_code}
+                taskTitle={q.title || `${EXAM_LABEL[q.exam_type]} Writing`}
+                question={q}
+                sampleAnswer={c.sample_answer}
+                goldenRewrite={evaluation?.model_rewrite_clb9}
+                minWords={min ?? 150}
+                maxWords={max ?? 250}
+                isSimulation={isSimulator}
+                placeholder={
+                  isSimulator
+                    ? "Type your response here..."
+                    : "پاسخ خود را در این بخش تایپ نمایید یا با فعال‌سازی سایه‌نویسی، ساختار استاندارد را تمرین کنید..."
+                }
+              />
+
+              {isPteWritingSummary && (
+                <div
+                  dir="ltr"
+                  className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handlePteCut}
+                      className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    >
+                      Cut
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handlePteCopy}
+                      className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handlePtePaste}
+                      className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                    >
+                      Paste
+                    </button>
+                  </div>
+                  <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                    Total Word Count: <span className="font-extrabold text-indigo-600 dark:text-indigo-400">{liveWordCount}</span>
+                  </span>
+                </div>
+              )}
+            </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <div className="flex items-center gap-3">

@@ -11,6 +11,17 @@ import { getSupabaseServerClient } from "@/lib/supabase";
 import { savePracticeSubmission } from "@/lib/submissionsRepo";
 import { checkQuotaGuard } from "@/lib/quotaGuard";
 import { getModelRoutingConfig, estimateTokenUsage } from "@/lib/modelRouter";
+import {
+  scorePteWritingForm,
+  scorePteSpelling,
+  pteCoreScoreToClb,
+} from "@/data/pteCoreOfficialSpec";
+
+function formatPteWritingClb(score: number): string {
+  if (score <= 0) return "CLB <3 (0)";
+  const clb = pteCoreScoreToClb("writing", score);
+  return clb === null ? "Below CLB 3" : `CLB ${clb}`;
+}
 
 export interface EvaluateWritingPayload {
   exam: string; // "pte-core" | "celpip" | "tcf-canada" | "tef-canada"
@@ -136,21 +147,22 @@ function computePteSwtFormScore(text: string, wordCount: number): {
         "امتیاز Form صفر شد: نوشتن تمام کلمات با حروف بزرگ (ALL CAPS) در پیرسون نمره فرم را صفر می‌کند.",
     };
   }
-  if (wordCount >= 25 && wordCount <= 50) {
+  const formScore = scorePteWritingForm("swt", wordCount);
+  if (formScore === 2) {
     return {
       score: 2,
       feedback: `عالی! تعداد کلمات شما (${wordCount} کلمه) دقیقاً در بازه طلایی و رسمی PTE Core (۲۵ تا ۵۰ کلمه) قرار دارد (۲ از ۲ امتیاز).`,
     };
   }
-  if ((wordCount >= 20 && wordCount <= 24) || (wordCount >= 51 && wordCount <= 60)) {
+  if (formScore === 1) {
     return {
       score: 1,
-      feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه ایده‌آل ۲۵ تا ۵۰ کلمه است (در بازه مرزی ۲۰–۲۴ یا ۵۱–۶۰ کلمه ۱ امتیاز از ۲ امتیاز تعلق می‌گیرد).`,
+      feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه ایده‌آل ۲۵ تا ۵۰ کلمه است (در بازه مرزی ۵–۲۴ یا ۵۱–۶۰ کلمه ۱ امتیاز از ۲ امتیاز تعلق می‌گیرد).`,
     };
   }
   return {
     score: 0,
-    feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از سقف مجاز پیرسون (کمتر از ۲۰ یا بیشتر از ۶۰ کلمه) است و امتیاز Form صفر محاسبه شد.`,
+    feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از سقف مجاز پیرسون (کمتر از ۵ یا بیشتر از ۶۰ کلمه) است و امتیاز Form صفر محاسبه شد.`,
   };
 }
 
@@ -178,21 +190,22 @@ function computePteSstFormScore(
         "امتیاز Form صفر شد: نوشتن تمام کلمات با حروف بزرگ (ALL CAPS) در پیرسون نمره فرم را صفر می‌کند.",
     };
   }
-  if (wordCount >= 20 && wordCount <= 30) {
+  const formScore = scorePteWritingForm("sst", wordCount);
+  if (formScore === 2) {
     return {
       score: 2,
       feedback: `عالی! تعداد کلمات شما (${wordCount} کلمه) دقیقاً در بازه رسمی PTE Core برای Summarize Spoken Text (۲۰ تا ۳۰ کلمه) قرار دارد (۲ از ۲ امتیاز).`,
     };
   }
-  if ((wordCount >= 15 && wordCount <= 19) || (wordCount >= 31 && wordCount <= 35)) {
+  if (formScore === 1) {
     return {
       score: 1,
-      feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه ایده‌آل ۲۰ تا ۳۰ کلمه است (در بازه مرزی ۱۵–۱۹ یا ۳۱–۳۵ کلمه ۱ امتیاز از ۲ امتیاز تعلق می‌گیرد).`,
+      feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه ایده‌آل ۲۰ تا ۳۰ کلمه است (در بازه مرزی ۵–۱۹ یا ۳۱–۴۰ کلمه ۱ امتیاز از ۲ امتیاز تعلق می‌گیرد).`,
     };
   }
   return {
     score: 0,
-    feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه مجاز پیرسون (کمتر از ۱۵ یا بیشتر از ۳۵ کلمه) است و امتیاز Form صفر محاسبه شد.`,
+    feedback: `تعداد کلمات شما (${wordCount} کلمه) خارج از بازه مجاز پیرسون (کمتر از ۵ یا بیشتر از ۴۰ کلمه) است و امتیاز Form صفر محاسبه شد.`,
   };
 }
 
@@ -237,25 +250,22 @@ function generateHeuristicFallback(
     const struct = analyzeEmailStructure(text);
 
     // Form (0-2): 50-120 words = 2, 30-49 or 121-140 = 1, otherwise 0
-    const emailFormScore =
-      wordCount >= 50 && wordCount <= 120
-        ? 2
-        : (wordCount >= 30 && wordCount <= 49) || (wordCount >= 121 && wordCount <= 140)
-        ? 1
-        : 0;
+    const emailFormScore = scorePteWritingForm("we", wordCount);
     const emailFormFeedback =
       emailFormScore === 2
         ? `تعداد کلمات شما (${wordCount}) در بازه رسمی ۵۰ تا ۱۲۰ کلمه است (۲ از ۲).`
         : emailFormScore === 1
-        ? `تعداد کلمات شما (${wordCount}) در بازه مرزی قرار دارد (۱ از ۲).`
-        : `تعداد کلمات شما (${wordCount}) خارج از بازه مجاز است (۰ از ۲).`;
+        ? `تعداد کلمات شما (${wordCount}) در بازه مرزی ۳۰–۴۹ یا ۱۲۱–۱۴۰ کلمه قرار دارد (۱ از ۲).`
+        : `تعداد کلمات شما (${wordCount}) خارج از بازه مجاز (<۳۰ یا >۱۴۰ کلمه) است (۰ از ۲).`;
 
-    // Spelling (0-2): MUST be 2/2 if 0 spelling errors
-    const spellingScore = spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length);
+    // Spelling (0-2): official Jan 2026 rubric (<=2 errors = 2, 3-4 = 1, >4 = 0)
+    const spellingScore = scorePteSpelling("we", spellingIssues.length);
     const spellingFeedback =
-      spellingScore === 2
+      spellingIssues.length === 0
         ? "املای تمامی کلمات صحیح است و هیچ خطای املایی در متن مشاهده نشد (۲ از ۲)."
-        : `تعداد ${spellingIssues.length} مورد خطای املایی در متن مشاهده شد.`;
+        : spellingScore === 2
+        ? `تعداد ${spellingIssues.length} خطای املایی جزئی مشاهده شد (مطابق روبریک رسمی Write Email تا ۲ خطا همچنان ۲ از ۲ دریافت می‌کند).`
+        : `تعداد ${spellingIssues.length} مورد خطای املایی در متن مشاهده شد (${spellingScore} از ۲).`;
 
     // Organization (0-2): MUST be 2/2 if clear paragraphs (greeting, body, sign-off)
     const isWellOrganized = struct.hasGreeting && struct.hasSignOff && struct.paragraphs >= 2;
@@ -280,7 +290,14 @@ function generateHeuristicFallback(
         : "قواعد آغازین یا پایانی ایمیل اداری (Salutation / Sign-off) به طور کامل درج نشده است.";
 
     // Content (0-3)
-    const contentScore = wordCount >= 80 ? 3 : wordCount >= 50 ? 2.5 : 2;
+    const contentScore: number =
+      emailFormScore === 0 && wordCount < 15
+        ? 0
+        : wordCount >= 80
+        ? 3
+        : wordCount >= 50
+        ? 2.5
+        : 2;
     const contentFeedback =
       contentScore >= 3
         ? "تمام محورهای اصلی سناریوی ایمیل با جزئیات کافی پوشش داده شده است (۳ از ۳)."
@@ -301,9 +318,12 @@ function generateHeuristicFallback(
     ];
 
     const rawTotal = subScores.reduce((sum, s) => sum + s.score, 0);
-    const overallScore = Math.min(90, Math.max(10, Math.round((rawTotal / 15) * 90)));
-    const benchmark =
-      rawTotal >= 14 ? "CLB 10" : rawTotal >= 12 ? "CLB 9" : rawTotal >= 10 ? "CLB 8" : rawTotal >= 8 ? "CLB 7" : rawTotal >= 6 ? "CLB 6" : "CLB 5";
+    // Official Jan 2026 zero-score gating: Content === 0 OR Form === 0 => total score = 0
+    const overallScore =
+      contentScore === 0 || emailFormScore === 0
+        ? 0
+        : Math.min(90, Math.max(10, Math.round((rawTotal / 15) * 90)));
+    const benchmark = formatPteWritingClb(overallScore);
 
     return {
       overall_score: overallScore,
@@ -387,12 +407,13 @@ function generateHeuristicFallback(
       },
     ];
 
-    const { overallScore, estimatedBenchmark } = rubric.calculateOverall({
+    const { overallScore } = rubric.calculateOverall({
       content: contentScore,
       form: formCheck.score,
       grammar: grammarScore,
       vocabulary: vocabScore,
     });
+    const estimatedBenchmark = formatPteWritingClb(overallScore);
 
     const modelAnswer =
       payload.sample_answer ||
@@ -445,7 +466,7 @@ function generateHeuristicFallback(
         : 1;
     const grammarScore = grammarIssues.length === 0 ? 2 : 1;
     const vocabScore = matchedKeywords.length >= 2 ? 2 : 1.5;
-    const spellingScore = spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length);
+    const spellingScore = scorePteSpelling("sst", spellingIssues.length);
 
     const subScores: SubScoreItem[] = [
       {
@@ -494,13 +515,17 @@ function generateHeuristicFallback(
       },
     ];
 
-    const { overallScore, estimatedBenchmark } = rubric.calculateOverall({
+    const computed = rubric.calculateOverall({
       content: contentScore,
       form: formCheck.score,
       grammar: grammarScore,
       vocabulary: vocabScore,
       spelling: spellingScore,
     });
+    // Official Jan 2026 zero-score gating: Content === 0 OR Form === 0 => total score = 0
+    const overallScore =
+      contentScore === 0 || formCheck.score === 0 ? 0 : computed.overallScore;
+    const estimatedBenchmark = formatPteWritingClb(overallScore);
 
     const modelAnswer =
       payload.sample_answer ||
@@ -1230,16 +1255,18 @@ Guidelines:
           };
         }
         if (c.criterion_id === "spelling") {
-          const score = spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length);
+          const score = scorePteSpelling("we", spellingIssues.length);
           return {
             criterion: c.criterion,
             criterion_id: c.criterion_id,
             score,
             max_score: 2,
             feedback:
-              score === 2
+              spellingIssues.length === 0
                 ? "املای تمامی واژگان صحیح و منطبق بر استاندارد نگارش است (۲ از ۲ امتیاز)."
-                : `تعداد ${spellingIssues.length} خطای املایی در متن مشاهده شد.`,
+                : score === 2
+                ? `تعداد ${spellingIssues.length} خطای املایی جزئی مشاهده شد (تا ۲ خطا در Write Email امتیاز ۲ از ۲ دریافت می‌کند).`
+                : `تعداد ${spellingIssues.length} خطای املایی در متن مشاهده شد (${score} از ۲ امتیاز).`,
           };
         }
         if (c.criterion_id === "organization") {
@@ -1295,9 +1322,16 @@ Guidelines:
       });
 
       const total = normalizedSubScores.reduce((sum, s) => sum + s.score, 0);
-      finalOverall = Math.min(90, Math.max(10, Math.round((total / 15) * 90)));
-      finalBenchmark =
-        total >= 14 ? "CLB 10" : total >= 12 ? "CLB 9" : total >= 10 ? "CLB 8" : total >= 8 ? "CLB 7" : total >= 6 ? "CLB 6" : total >= 4 ? "CLB 5" : "CLB 4";
+      const emailContentScore =
+        normalizedSubScores.find((s) => s.criterion_id === "content")?.score ?? 0;
+      const emailFormTraitScore =
+        normalizedSubScores.find((s) => s.criterion_id === "form")?.score ?? 0;
+      // Official Jan 2026 zero-score gating: Content === 0 OR Form === 0 => total = 0
+      finalOverall =
+        emailContentScore === 0 || emailFormTraitScore === 0
+          ? 0
+          : Math.min(90, Math.max(10, Math.round((total / 15) * 90)));
+      finalBenchmark = formatPteWritingClb(finalOverall);
     }
 
     // PTE Core SWT: enforce strict consistency between sub-scores and overall score
@@ -1308,19 +1342,19 @@ Guidelines:
       });
 
       const rawTotal = normalizedSubScores.reduce((sum, s) => sum + s.score, 0);
-      const SWT_MAP: Record<number, { score: number; clb: string }> = {
-        8: { score: 90, clb: "CLB 10" },
-        7: { score: 82, clb: "CLB 9" },
-        6: { score: 72, clb: "CLB 8" },
-        5: { score: 64, clb: "CLB 7" },
-        4: { score: 55, clb: "CLB 6" },
-        3: { score: 45, clb: "CLB 5" },
-        2: { score: 35, clb: "CLB 4" },
-        1: { score: 25, clb: "CLB 3" },
-        0: { score: 10, clb: "CLB 3" },
+      const SWT_SCORE_MAP: Record<number, number> = {
+        8: 90,
+        7: 82,
+        6: 72,
+        5: 64,
+        4: 55,
+        3: 45,
+        2: 35,
+        1: 25,
+        0: 10,
       };
-      finalOverall = SWT_MAP[rawTotal].score;
-      finalBenchmark = SWT_MAP[rawTotal].clb;
+      finalOverall = SWT_SCORE_MAP[rawTotal] ?? 10;
+      finalBenchmark = formatPteWritingClb(finalOverall);
     }
 
     // PTE Core SST: enforce strict 5-trait normalization (Content, Form, Grammar, Vocabulary, Spelling, 2 pts each = 10 pts)
@@ -1333,11 +1367,14 @@ Guidelines:
       const gItem = findSub("grammar");
       const vItem = findSub("vocab");
 
+      const sstContentScore = Math.min(2, Math.max(0, Math.round(Number(cItem?.score ?? 2))));
+      const sstSpellingScore = scorePteSpelling("sst", spellingIssues.length);
+
       normalizedSubScores = [
         {
           criterion: "Content",
           criterion_id: "content",
-          score: Math.min(2, Math.max(0, Math.round(Number(cItem?.score ?? 2)))),
+          score: sstContentScore,
           max_score: 2,
           feedback:
             cItem?.feedback || "پوشش نکات اصلی فایل صوتی در خلاصه شما بررسی شد.",
@@ -1370,29 +1407,24 @@ Guidelines:
         {
           criterion: "Spelling",
           criterion_id: "spelling",
-          score: spellingIssues.length === 0 ? 2 : Math.max(0, 2 - spellingIssues.length),
+          score: sstSpellingScore,
           max_score: 2,
           feedback:
             spellingIssues.length === 0
               ? "املای تمامی واژگان صحیح است (۲ از ۲)."
-              : `تعداد ${spellingIssues.length} خطای املایی مشاهده شد.`,
+              : sstSpellingScore === 2
+              ? "تعداد ۱ خطای املایی جزئی مشاهده شد (مطابق روبریک رسمی SST تا ۱ خطا همچنان ۲ از ۲ دریافت می‌کند)."
+              : `تعداد ${spellingIssues.length} خطای املایی مشاهده شد (${sstSpellingScore} از ۲).`,
         },
       ];
 
       const rawTotal = normalizedSubScores.reduce((sum, s) => sum + s.score, 0);
-      finalOverall = sstFormEval.score === 0 && wordCount < 10 ? 10 : Math.min(90, Math.max(10, Math.round(10 + (rawTotal / 10) * 80)));
-      finalBenchmark =
-        finalOverall >= 88
-          ? "CLB 10"
-          : finalOverall >= 79
-          ? "CLB 9"
-          : finalOverall >= 69
-          ? "CLB 8"
-          : finalOverall >= 60
-          ? "CLB 7"
-          : finalOverall >= 51
-          ? "CLB 6"
-          : "CLB 5";
+      // Official Jan 2026 zero-score gating: Content === 0 OR Form === 0 => total = 0
+      finalOverall =
+        sstContentScore === 0 || sstFormEval.score === 0
+          ? 0
+          : Math.min(90, Math.max(10, Math.round(10 + (rawTotal / 10) * 80)));
+      finalBenchmark = formatPteWritingClb(finalOverall);
     }
 
     const fallbackModelAnswer =
