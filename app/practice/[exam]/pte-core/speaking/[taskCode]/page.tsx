@@ -913,12 +913,26 @@ function PteCoreSpeakingContent() {
         dir={officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right" ? "ltr" : undefined}
         className={`ui-card p-5 sm:p-7 gap-6 ${
           officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right"
-            ? "grid grid-cols-1 lg:grid-cols-2 items-start"
+            ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start"
             : officialSpeakingSpec.officialUiLayout === "recorder_above_passage"
             ? "flex flex-col-reverse"
             : "flex flex-col"
         }`}
       >
+        {/* Official Describe Image layout: Full-width instruction ABOVE the 2-column chart + recorder grid */}
+        {officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right" &&
+          promptText && (
+            <div
+              dir="ltr"
+              data-selectable-study-text="true"
+              className="lg:col-span-2 ltr-box px-4 py-3 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70"
+            >
+              <p className="font-en text-sm md:text-base font-medium leading-relaxed text-slate-800 dark:text-slate-100 select-text">
+                {promptText}
+              </p>
+            </div>
+          )}
+
         <div className="space-y-4">
           {/* Official RTS layout: Prompt text at top, Audio Player in the middle */}
           {officialSpeakingSpec.officialUiLayout === "prompt_top_audio_middle_recorder_bottom" &&
@@ -1028,23 +1042,24 @@ function PteCoreSpeakingContent() {
           ) : (
             <div dir="ltr" className="ltr-box space-y-4">
               {questionImageUrl ? (
-                <div className="p-4 rounded-xl border border-card-border bg-surface/40 space-y-3">
-                  <div className="flex items-center justify-between text-xs font-bold text-text-muted">
-                    <span className="flex items-center gap-1.5 text-primary font-en">
-                      <ImageIcon className="w-4 h-4" />
-                      <span>Official Visual Prompt — Click image to zoom</span>
-                    </span>
-                    <span dir="rtl" className="text-[11px] font-normal">
-                      برای بزرگ‌نمایی روی تصویر کلیک کنید
-                    </span>
-                  </div>
-                  <div className="rounded-xl bg-white p-2.5 border border-card-border flex items-center justify-center">
+                <div className="relative rounded-2xl bg-white p-3 sm:p-4 border border-slate-200/90 dark:border-slate-700 shadow-2xs">
+                  <button
+                    type="button"
+                    onClick={() => setZoomImageUrl(questionImageUrl)}
+                    dir="rtl"
+                    title="برای بزرگ‌نمایی روی تصویر کلیک کنید"
+                    className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white text-[11px] font-medium backdrop-blur-xs shadow-xs transition cursor-pointer whitespace-nowrap"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>برای بزرگ‌نمایی کلیک کنید</span>
+                  </button>
+                  <div className="flex items-center justify-center pt-5 sm:pt-4">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={questionImageUrl}
                       alt={currentQ?.title || "Visual Prompt"}
                       onClick={() => setZoomImageUrl(questionImageUrl)}
-                      className="max-h-[420px] w-auto max-w-full mx-auto rounded-lg object-contain shadow-2xs cursor-zoom-in"
+                      className="max-h-[440px] w-auto max-w-full mx-auto rounded-lg object-contain cursor-zoom-in"
                     />
                   </div>
                 </div>
@@ -1053,14 +1068,9 @@ function PteCoreSpeakingContent() {
               ) : null}
 
               {(() => {
-                const trimmedPrompt = (promptText || "").trim();
-                const isRedundantDescribePrompt =
-                  isDescribeImage &&
-                  (!trimmedPrompt ||
-                    trimmedPrompt.toLowerCase().startsWith("look at the image") ||
-                    trimmedPrompt.toLowerCase() === (currentQ?.title || "").trim().toLowerCase());
                 if (
-                  isRedundantDescribePrompt ||
+                  isDescribeImage ||
+                  officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right" ||
                   officialSpeakingSpec.officialUiLayout === "prompt_top_audio_middle_recorder_bottom"
                 ) {
                   return null;
