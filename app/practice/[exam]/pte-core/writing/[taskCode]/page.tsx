@@ -265,23 +265,40 @@ function PteCoreWritingContent() {
                 }
             } catch {}
 
-            const res = await fetch("/api/ai/evaluate-writing", {
-                method: "POST",
-                headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-                body: JSON.stringify({
-                    exam: "pte-core",
-                    question_id: currentQ.id,
-                    task_id: taskCode,
-                    prompt_text: effectivePromptText,
-                    user_response: text,
-                    user_text: text,
-                    word_count: wordCount,
-                    sample_answer: currentQ.content?.sample_answer,
-                    user_id: userId,
-                }),
-            });
-            const data = await res.json();
-            if (!res.ok) throw new Error(data?.message || data?.error || "خطا در ارزیابی نگارش");
+            const retryDelaysMs = [1500, 3000];
+            let res: Response | null = null;
+            let data: any = null;
+            for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+                try {
+                    res = await fetch("/api/ai/evaluate-writing", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+                        body: JSON.stringify({
+                            exam: "pte-core",
+                            question_id: currentQ.id,
+                            task_id: taskCode,
+                            prompt_text: effectivePromptText,
+                            user_response: text,
+                            user_text: text,
+                            word_count: wordCount,
+                            sample_answer: currentQ.content?.sample_answer,
+                            user_id: userId,
+                        }),
+                    });
+                    data = await res.json().catch(() => ({}));
+                    const isRealQuota =
+                        data?.error === "QUOTA_EXCEEDED" ||
+                        data?.error === "quota_exceeded";
+                    if (res.ok || isRealQuota) break;
+                    const isTransient = res.status === 503 || res.status === 429;
+                    if (!isTransient || attempt === retryDelaysMs.length) break;
+                    await new Promise((r) => setTimeout(r, retryDelaysMs[attempt]));
+                } catch (netErr) {
+                    if (attempt === retryDelaysMs.length) throw netErr;
+                    await new Promise((r) => setTimeout(r, retryDelaysMs[attempt]));
+                }
+            }
+            if (!res || !res.ok) throw new Error(data?.message || data?.error || "خطا در ارزیابی نگارش");
 
             const result = data as WritingEvaluationResponse;
             // Guarantee non-empty Persian strengths / improvement tips
@@ -341,7 +358,7 @@ function PteCoreWritingContent() {
 
     // Runner View
     return (
-        <div className="flex-1 flex flex-col gap-4 max-w-5xl w-full mx-auto px-4 py-4">
+        <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4">
             {/* Question Navigator Carousel with Back to List Button */}
             {questions.length > 0 && (
                 <QuestionNavigatorBar

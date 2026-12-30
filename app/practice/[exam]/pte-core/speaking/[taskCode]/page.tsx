@@ -596,24 +596,45 @@ function PteCoreSpeakingContent() {
         audio_url: audioUrl,
       };
 
-      const evalRes = await fetch("/api/ai/evaluate-speaking", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify(evaluationPayload),
-      });
+      const retryDelaysMs = [1500, 3000];
+      let evalRes: Response | null = null;
+      let evalData: any = null;
+      for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+        try {
+          evalRes = await fetch("/api/ai/evaluate-speaking", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: JSON.stringify(evaluationPayload),
+          });
+          evalData = await evalRes.json().catch(() => ({}));
+          const isRealQuota =
+            evalData?.error === "QUOTA_EXCEEDED" ||
+            evalData?.error === "quota_exceeded";
+          if (evalRes.ok || isRealQuota) break;
+          const isTransient = evalRes.status === 503 || evalRes.status === 429;
+          if (!isTransient || attempt === retryDelaysMs.length) break;
+          await new Promise((r) => setTimeout(r, retryDelaysMs[attempt]));
+        } catch (netErr) {
+          if (attempt === retryDelaysMs.length) throw netErr;
+          await new Promise((r) => setTimeout(r, retryDelaysMs[attempt]));
+        }
+      }
 
-      const evalData = await evalRes.json();
-      if (!evalRes.ok) {
-        if (evalRes.status === 429 ? true : evalData?.error === "quota_exceeded") {
+      if (!evalRes || !evalRes.ok) {
+        if (
+          evalData?.error === "QUOTA_EXCEEDED" ||
+          evalData?.error === "quota_exceeded" ||
+          evalRes?.status === 429
+        ) {
           setShowQuotaModal(true);
         }
         throw new Error(
-          evalData.message
+          evalData?.message
             ? evalData.message
-            : evalData.error
+            : evalData?.error
             ? evalData.error
             : "خطا در ارزیابی گفتار"
         );
@@ -738,7 +759,7 @@ function PteCoreSpeakingContent() {
   return (
     <div
       data-exam="pte-core"
-      className="flex-1 flex flex-col gap-5 max-w-4xl w-full mx-auto px-4 py-5 pb-24"
+      className="flex-1 flex flex-col gap-5 max-w-7xl w-full mx-auto px-4 py-5 pb-24"
     >
       {questions.length > 0 && (
         <QuestionNavigatorBar
@@ -1386,7 +1407,7 @@ function PteCoreSpeakingContent() {
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setZoomImageUrl(null)}
         >
-          <div className="relative max-w-5xl max-h-[90vh] bg-white p-3 rounded-2xl shadow-2xl">
+          <div className="relative max-w-7xl max-h-[90vh] bg-white p-3 rounded-2xl shadow-2xl">
             <button
               type="button"
               onClick={() => setZoomImageUrl(null)}

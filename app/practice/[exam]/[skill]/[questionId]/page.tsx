@@ -238,7 +238,7 @@ function WorkspaceInner() {
   return (
     <div
       data-exam={isPteExam ? "pte_core" : undefined}
-      className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4"
+      className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4"
     >
       {questions.length > 0 && (
         <QuestionNavigatorBar

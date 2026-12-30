@@ -176,26 +176,42 @@ export default function WritingEngine({
         }
       }
 
-      const res = await fetch("/api/ai/evaluate-writing", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({
-          exam: q.exam_type,
-          question_id: q.id,
-          task_id: q.task_code,
-          task_type: `${q.task_title} — ${q.title}`,
-          prompt_text: taskPrompt,
-          user_response: text,
-          time_spent: total - (timer.seconds || 0),
-          user_id: userId,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        if (res.status === 429 || data?.error === "QUOTA_EXCEEDED" || data?.error === "quota_exceeded") {
+      const retryDelaysMs = [1500, 3000];
+      let res: Response | null = null;
+      let data: any = null;
+      for (let attempt = 0; attempt <= retryDelaysMs.length; attempt++) {
+        try {
+          res = await fetch("/api/ai/evaluate-writing", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: JSON.stringify({
+              exam: q.exam_type,
+              question_id: q.id,
+              task_id: q.task_code,
+              task_type: `${q.task_title} — ${q.title}`,
+              prompt_text: taskPrompt,
+              user_response: text,
+              time_spent: total - (timer.seconds || 0),
+              user_id: userId,
+            }),
+          });
+          data = await res.json().catch(() => ({}));
+          const isRealQuota =
+            data?.error === "QUOTA_EXCEEDED" || data?.error === "quota_exceeded";
+          if (res.ok || isRealQuota) break;
+          const isTransient = res.status === 503 || res.status === 429;
+          if (!isTransient || attempt === retryDelaysMs.length) break;
+          await new Promise((r) => setTimeout(r, retryDelaysMs[attempt]));
+        } catch (netErr) {
+          if (attempt === retryDelaysMs.length) throw netErr;
+          await new Promise((r) => setTimeout(r, retryDelaysMs[attempt]));
+        }
+      }
+      if (!res || !res.ok) {
+        if (res?.status === 429 || data?.error === "QUOTA_EXCEEDED" || data?.error === "quota_exceeded") {
           setShowQuotaModal(true);
         }
         throw new Error(data?.message || data?.error || "خطا در ارزیابی نگارش");

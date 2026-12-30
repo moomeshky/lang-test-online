@@ -392,6 +392,32 @@ Alex Mercer`,
     ],
   },
 
+  // PTE Core Summarize Spoken Text (SST)
+  "pte_sst": {
+    standard: [
+      {
+        id: "pte_sst_std_1",
+        exam: "pte",
+        taskId: "sst",
+        level: "standard",
+        title: "PTE Core SST Concise Summary (20–30 words)",
+        templateText: `The speaker explains the main cause behind the topic and highlights its key practical impact, concluding with a clear recommendation for future action.`,
+        wordCount: 23,
+      },
+    ],
+    advanced: [
+      {
+        id: "pte_sst_adv_1",
+        exam: "pte",
+        taskId: "sst",
+        level: "advanced",
+        title: "PTE Core Band 90 SST Summary (24–29 words)",
+        templateText: `The talk outlines the primary factors driving recent changes in this field and emphasizes their measurable outcomes, while stressing that coordinated planning remains essential for sustained progress.`,
+        wordCount: 27,
+      },
+    ],
+  },
+
   // TCF Canada Expression Écrite - Tâche 1 (Message court)
   "tcf_1": {
     standard: [
