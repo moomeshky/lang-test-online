@@ -395,7 +395,12 @@ function PteCoreWritingContent() {
                 <span className="font-medium">
                     {isSimulation
                         ? "شرایط شبیه‌ساز رسمی Pearson: تایمر بدون توقف، عدم امکان کپی از متن سوال، و قفل بودن راهنما و نمونه پاسخ تا ارسال نهایی."
-                        : "تمرین آزاد: امکان مکث/ریست تایمر، سایه‌نویسی (Ghost Mode)، ترجمه فارسی و مشاهده نمونه پاسخ CLB 9+."}
+                        : (
+                            <>
+                                تمرین آزاد: امکان مکث/ریست تایمر، سایه‌نویسی (Ghost Mode)، ترجمه فارسی و مشاهده نمونه پاسخ{" "}
+                                <bdi dir="ltr">CLB 9+</bdi>.
+                            </>
+                        )}
                 </span>
             </div>
 
@@ -404,101 +409,36 @@ function PteCoreWritingContent() {
                 data-selectable-study-text="true"
                 data-study-unlocked={evaluation ? "true" : undefined}
                 dir="ltr"
-                className="text-left bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-200 shadow-xs"
+                className="text-left bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-200 shadow-xs"
             >
                 <span className="font-bold text-[var(--theme-primary)] dark:text-[var(--theme-accent)]">PTE Core Instructions: </span>
                 {spec.instruction}
             </div>
 
-            {/* Practice Mode Helper Drawer (Translation, Key Points, Model Answer) */}
-            {!isExamOrMock && (
-                <div
-                    dir="rtl"
-                    className="rounded-2xl border border-indigo-500/25 bg-indigo-500/5 overflow-hidden"
-                >
-                    <button
-                        type="button"
-                        onClick={() => setShowPracticeHelper((p) => !p)}
-                        className="w-full px-4 py-3 flex items-center justify-between text-right cursor-pointer hover:bg-indigo-500/10 transition"
-                    >
-                        <div className="flex items-center gap-2">
-                            <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                            <span className="text-xs sm:text-sm font-extrabold text-text-main">
-                                🛠️ راهنمای تمرین آزاد: ترجمه فارسی، نکات کلیدی، استراتژی نمره کامل و نمونه پاسخ CLB 9+
-                            </span>
-                        </div>
-                        <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                            {showPracticeHelper ? "بستن راهنما ▲" : "مشاهده راهنما ▼"}
-                        </span>
-                    </button>
-
-                    {showPracticeHelper && (
-                        <div className="p-4 pt-2 border-t border-emerald-500/20 space-y-3 text-xs">
-                            {currentQ?.content?.fa_translation && (
-                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
-                                    <div className="font-extrabold text-emerald-700 dark:text-emerald-400">
-                                        🇮🇷 ترجمه فارسی صورت سوال:
-                                    </div>
-                                    <p className="text-text-main leading-relaxed">
-                                        {currentQ.content.fa_translation}
-                                    </p>
-                                </div>
-                            )}
-
-                            {currentQ?.content?.key_points && currentQ.content.key_points.length > 0 && (
-                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
-                                    <div className="font-extrabold text-primary">
-                                        🎯 محورهای کلیدی متن که باید در خلاصه پوشش دهید (Key Ideas):
-                                    </div>
-                                    <ul
-                                        dir="ltr"
-                                        className="list-disc list-inside space-y-1 font-en text-text-main"
-                                    >
-                                        {currentQ.content.key_points.map((pt, i) => (
-                                            <li key={i}>{pt}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-
-                            {currentQ?.content?.explanation_fa && (
-                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
-                                    <div className="font-extrabold text-indigo-600 dark:text-indigo-400">
-                                        💡 نکته طلایی نمره‌دهی پیرسون:
-                                    </div>
-                                    <p className="text-text-main leading-relaxed">
-                                        {currentQ.content.explanation_fa}
-                                    </p>
-                                </div>
-                            )}
-
-                            {currentQ?.content?.sample_answer && (
-                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
-                                    <div className="font-extrabold text-emerald-700 dark:text-emerald-400">
-                                        ✨ نمونه پاسخ استاندارد CLB 9+ ({currentQ.content.sample_answer.trim().split(/\s+/).length} کلمه):
-                                    </div>
-                                    <p
-                                        data-selectable-study-text="true"
-                                        data-study-unlocked="true"
-                                        dir="ltr"
-                                        className="font-en text-text-main leading-relaxed whitespace-pre-wrap bg-surface/60 p-3 rounded-lg border border-card-border"
-                                    >
-                                        {currentQ.content.sample_answer}
-                                    </p>
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </div>
-            )}
-
             {/* محیط آزمون نوشتن پیرسون */}
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col space-y-6 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col space-y-5 shadow-xs">
                 {/* صورت سوال یا متن خواندن */}
                 <div data-selectable-study-text="true" className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100 select-text" dir="ltr" onCopy={isSimulation ? (e) => e.preventDefault() : undefined} onCut={isSimulation ? (e) => e.preventDefault() : undefined} onContextMenu={isSimulation ? (e) => e.preventDefault() : undefined}>
                     {isEmail ? (
                         <div className="space-y-3">
-                            <p className="font-semibold text-slate-900 dark:text-white">{situationText}</p>
+                            <p className="font-semibold text-slate-900 dark:text-white whitespace-pre-line">
+                                {(() => {
+                                    // Avoid duplicating inline bullets when emailBullets are rendered as <ul> below
+                                    if (!emailBullets || emailBullets.length === 0) return situationText;
+                                    const inlineBulletMatch = situationText.match(
+                                        /^([\s\S]*?(?:include|cover|address|mention|points)\s*:)\s*(?:[-•*]\s+[\s\S]+)$/i
+                                    );
+                                    if (inlineBulletMatch) return inlineBulletMatch[1].trim();
+                                    const dashListIdx = situationText.search(/\s+-\s+/);
+                                    if (
+                                        dashListIdx > 20 &&
+                                        situationText.slice(dashListIdx).includes(emailBullets[0].slice(0, 18))
+                                    ) {
+                                        return situationText.slice(0, dashListIdx).trim();
+                                    }
+                                    return situationText;
+                                })()}
+                            </p>
                             <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200">
                                 {emailBullets.map((b, i) => (
                                     <li key={i}>{b}</li>
@@ -506,7 +446,7 @@ function PteCoreWritingContent() {
                             </ul>
                         </div>
                     ) : (
-                        <p className="font-serif leading-loose">{passageText}</p>
+                        <p className="font-serif leading-loose whitespace-pre-line">{passageText}</p>
                     )}
                 </div>
 
@@ -589,6 +529,89 @@ function PteCoreWritingContent() {
                     )}
                 </div>
             </div>
+
+            {/* Practice Mode Helper Drawer (Placed BELOW the writing response editor) */}
+            {!isExamOrMock && (
+                <div
+                    dir="rtl"
+                    className="rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/25 overflow-hidden"
+                >
+                    <button
+                        type="button"
+                        onClick={() => setShowPracticeHelper((p) => !p)}
+                        className="w-full px-4 py-2.5 flex items-center justify-between text-right cursor-pointer hover:bg-indigo-100/50 dark:hover:bg-indigo-950/45 transition"
+                    >
+                        <div className="flex items-center gap-2">
+                            <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                            <span className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                                🛠️ راهنمای تمرین آزاد: ترجمه فارسی، نکات کلیدی، استراتژی نمره کامل و نمونه پاسخ{" "}
+                                <bdi dir="ltr">CLB 9+</bdi>
+                            </span>
+                        </div>
+                        <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 shrink-0">
+                            {showPracticeHelper ? "بستن راهنما ▲" : "مشاهده راهنما ▼"}
+                        </span>
+                    </button>
+
+                    {showPracticeHelper && (
+                        <div className="p-4 pt-2 border-t border-indigo-200/70 dark:border-indigo-500/20 space-y-3 text-xs">
+                            {currentQ?.content?.fa_translation && (
+                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
+                                    <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                                        🇮🇷 ترجمه فارسی صورت سوال:
+                                    </div>
+                                    <p className="text-text-main leading-relaxed">
+                                        {currentQ.content.fa_translation}
+                                    </p>
+                                </div>
+                            )}
+
+                            {currentQ?.content?.key_points && currentQ.content.key_points.length > 0 && (
+                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
+                                    <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                                        🎯 محورهای کلیدی متن که باید در خلاصه پوشش دهید (<bdi dir="ltr">Key Ideas</bdi>):
+                                    </div>
+                                    <ul
+                                        dir="ltr"
+                                        className="list-disc list-inside space-y-1 font-en text-text-main"
+                                    >
+                                        {currentQ.content.key_points.map((pt, i) => (
+                                            <li key={i}>{pt}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {currentQ?.content?.explanation_fa && (
+                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
+                                    <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                                        💡 نکته طلایی نمره‌دهی پیرسون:
+                                    </div>
+                                    <p className="text-text-main leading-relaxed">
+                                        {currentQ.content.explanation_fa}
+                                    </p>
+                                </div>
+                            )}
+
+                            {currentQ?.content?.sample_answer && (
+                                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
+                                    <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                                        ✨ نمونه پاسخ استاندارد <bdi dir="ltr">CLB 9+</bdi> ({currentQ.content.sample_answer.trim().split(/\s+/).length} کلمه):
+                                    </div>
+                                    <p
+                                        data-selectable-study-text="true"
+                                        data-study-unlocked="true"
+                                        dir="ltr"
+                                        className="font-en text-text-main leading-relaxed whitespace-pre-wrap bg-surface/60 p-3 rounded-lg border border-card-border"
+                                    >
+                                        {currentQ.content.sample_answer}
+                                    </p>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
+            )}
 
             {(isEvaluating || evaluation) && (
                 <div dir="rtl">

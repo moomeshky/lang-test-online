@@ -802,24 +802,24 @@ function PteCoreSpeakingContent() {
         </span>
       </div>
 
-      <div
-        data-selectable-study-text="true"
-        data-study-unlocked={evaluationResult ? "true" : undefined}
-        dir="ltr"
-        className="ltr-box ui-card !p-3 sm:!p-3.5 text-xs sm:text-sm leading-relaxed text-text-muted"
-      >
-        <span className="font-bold text-primary">PTE Core Instructions: </span>
-        {(taskCode === "read_aloud" || taskCode === "ra") &&
-          "Look at the text below. In 35 seconds, you must read this text aloud as naturally and clearly as possible. You have 35–40 seconds to read aloud."}
-        {(taskCode === "repeat_sentence" || taskCode === "rs") &&
-          "You will hear a sentence. Please repeat the sentence exactly as you hear it. You will hear the sentence only once."}
-        {(taskCode === "describe_image" || taskCode === "di") &&
-          "Look at the image below. In 25 seconds, please speak into the microphone and describe in detail what the image is showing. You will have 40 seconds to give your response."}
-        {isRespondSituation &&
-          "Listen to and read a description of a situation. You will have 20 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question. Please answer as completely as you can."}
-        {(taskCode === "answer_short_question" || taskCode === "asq") &&
-          "You will hear a question. Please give a simple and short answer to the question."}
-      </div>
+      {!isDescribeImage && (
+        <div
+          data-selectable-study-text="true"
+          data-study-unlocked={evaluationResult ? "true" : undefined}
+          dir="ltr"
+          className="ltr-box ui-card !p-3 sm:!p-3.5 text-xs sm:text-sm leading-relaxed text-text-muted"
+        >
+          <span className="font-bold text-primary">PTE Core Instructions: </span>
+          {(taskCode === "read_aloud" || taskCode === "ra") &&
+            "Look at the text below. In 35 seconds, you must read this text aloud as naturally and clearly as possible. You have 35–40 seconds to read aloud."}
+          {(taskCode === "repeat_sentence" || taskCode === "rs") &&
+            "You will hear a sentence. Please repeat the sentence exactly as you hear it. You will hear the sentence only once."}
+          {isRespondSituation &&
+            "Listen to and read a description of a situation. You will have 20 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question. Please answer as completely as you can."}
+          {(taskCode === "answer_short_question" || taskCode === "asq") &&
+            "You will hear a question. Please give a simple and short answer to the question."}
+        </div>
+      )}
 
       <div
         dir={officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right" ? "ltr" : undefined}
@@ -954,18 +954,20 @@ function PteCoreSpeakingContent() {
           ) : (
             <div dir="ltr" className="ltr-box space-y-4">
               {questionImageUrl ? (
-                <div className="relative rounded-2xl bg-white p-3 sm:p-4 border border-slate-200/90 dark:border-slate-700 shadow-2xs">
-                  <button
-                    type="button"
-                    onClick={() => setZoomImageUrl(questionImageUrl)}
-                    dir="rtl"
-                    title="برای بزرگ‌نمایی روی تصویر کلیک کنید"
-                    className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white text-[11px] font-medium backdrop-blur-xs shadow-xs transition cursor-pointer whitespace-nowrap"
-                  >
-                    <ImageIcon className="w-3.5 h-3.5 shrink-0" />
-                    <span>برای بزرگ‌نمایی کلیک کنید</span>
-                  </button>
-                  <div className="flex items-center justify-center pt-5 sm:pt-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setZoomImageUrl(questionImageUrl)}
+                      dir="rtl"
+                      title="برای بزرگ‌نمایی روی تصویر کلیک کنید"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 text-slate-600 hover:text-indigo-700 dark:text-slate-300 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700 text-[11px] font-medium transition cursor-pointer whitespace-nowrap"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5 shrink-0" />
+                      <span>برای بزرگ‌نمایی کلیک کنید</span>
+                    </button>
+                  </div>
+                  <div className="rounded-2xl bg-white p-3 sm:p-4 border border-slate-200/90 dark:border-slate-700 shadow-2xs flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={questionImageUrl}

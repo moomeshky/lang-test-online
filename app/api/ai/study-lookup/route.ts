@@ -34,9 +34,10 @@ export interface StudyLookupResponse {
 }
 
 const GEMINI_MODELS = [
+  "gemini-2.5-flash-lite",
+  "gemini-2.5-flash",
   "gemini-3.5-flash-lite",
   "gemini-flash-lite-latest",
-  "gemini-3.1-flash-lite",
 ];
 
 const LOCAL_DICTIONARY: Record<
@@ -387,7 +388,9 @@ Exam: ${exam}`;
         synonyms: [],
         grammar_note_fa: "",
         source: "local",
-      } satisfies StudyLookupResponse,
+        error: "SERVICE_UNAVAILABLE",
+        message: "سرویس ترجمه هوشمند موقتاً پاسخ نداد. لطفاً چند لحظه بعد دوباره تلاش کنید.",
+      },
       { status: 503 }
     );
   } catch {
@@ -397,7 +400,9 @@ Exam: ${exam}`;
         synonyms: [],
         grammar_note_fa: "",
         source: "local",
-      } satisfies StudyLookupResponse,
+        error: "INTERNAL_ERROR",
+        message: "خطا در پردازش درخواست ترجمه. لطفاً دوباره تلاش کنید.",
+      },
       { status: 500 }
     );
   }

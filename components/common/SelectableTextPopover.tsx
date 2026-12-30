@@ -14,6 +14,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
+import { getSupabaseClient } from "@/lib/supabase";
 import { playNaturalSpeech } from "@/lib/ttsClient";
 import {
   saveStudyVocabItem,
@@ -153,6 +154,7 @@ export default function SelectableTextPopover() {
   const [lookupResult, setLookupResult] = useState<StudyLookupResponse | null>(
     null
   );
+  const [lookupError, setLookupError] = useState<string | null>(null);
   const [isLookupLoading, setIsLookupLoading] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -186,6 +188,7 @@ export default function SelectableTextPopover() {
     setIsOpen(false);
     setActivePanel("none");
     setLookupResult(null);
+    setLookupError(null);
     setToastMsg(null);
     savedRangeRef.current = null;
     containerRef.current = null;
@@ -258,6 +261,7 @@ export default function SelectableTextPopover() {
     setPosition({ x: clampedX, y: anchorY, placement });
     setActivePanel("none");
     setLookupResult(null);
+    setLookupError(null);
     setToastMsg(null);
     setIsSaved(isStudyVocabSaved(text, activeExam));
     setIsOpen(true);
@@ -316,19 +320,38 @@ export default function SelectableTextPopover() {
     closePopover();
   }, [pathname, closePopover]);
 
-  const fetchLookup = useCallback(async () => {
+  const fetchLookup = useCallback(async (forceRefresh = false) => {
     const cacheKey = `${isFrenchExam ? "fr" : "en"}|${activeExam}|${selectedText.toLowerCase()}|${contextSentence.slice(0, 80)}`;
-    const cached = lookupSessionCache.get(cacheKey);
-    if (cached) {
-      setLookupResult(cached);
-      return cached;
+    if (!forceRefresh) {
+      const cached = lookupSessionCache.get(cacheKey);
+      if (cached && cached.translation_fa?.trim()) {
+        setLookupError(null);
+        setLookupResult(cached);
+        return cached;
+      }
     }
 
     setIsLookupLoading(true);
+    setLookupError(null);
     try {
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      try {
+        const sb = getSupabaseClient();
+        if (sb) {
+          const {
+            data: { session },
+          } = await sb.auth.getSession();
+          if (session?.access_token) {
+            headers.Authorization = `Bearer ${session.access_token}`;
+          }
+        }
+      } catch {}
+
       const res = await fetch("/api/ai/study-lookup", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           text: selectedText,
           contextSentence,
@@ -336,19 +359,37 @@ export default function SelectableTextPopover() {
           language: isFrenchExam ? "fr" : "en",
         }),
       });
-      const data: StudyLookupResponse = await res.json();
+      const raw = (await res.json().catch(() => ({}))) as Partial<StudyLookupResponse> & {
+        message?: string;
+        error?: string;
+      };
+
+      const trFa = typeof raw?.translation_fa === "string" ? raw.translation_fa.trim() : "";
+      if (!res.ok || !trFa) {
+        const errMsg =
+          (typeof raw?.message === "string" && raw.message.trim()) ||
+          (res.status === 429
+            ? "سقف درخواست‌های ترجمه در این ساعت تکمیل شد. لطفاً کمی بعد دوباره تلاش کنید."
+            : "سرویس ترجمه هوشمند موقتاً در دسترس نیست. لطفاً دوباره تلاش کنید.");
+        setLookupResult(null);
+        setLookupError(errMsg);
+        return null;
+      }
+
+      const data: StudyLookupResponse = {
+        translation_fa: trFa,
+        synonyms: Array.isArray(raw.synonyms) ? raw.synonyms : [],
+        grammar_note_fa:
+          typeof raw.grammar_note_fa === "string" ? raw.grammar_note_fa.trim() : "",
+        source: raw.source === "local" ? "local" : "ai",
+      };
       lookupSessionCache.set(cacheKey, data);
       setLookupResult(data);
       return data;
     } catch {
-      const fallback: StudyLookupResponse = {
-        translation_fa: "خطا در برقراری ارتباط با سرویس ترجمه.",
-        synonyms: [],
-        grammar_note_fa: "",
-        source: "local",
-      };
-      setLookupResult(fallback);
-      return fallback;
+      setLookupResult(null);
+      setLookupError("خطا در برقراری ارتباط با سرویس ترجمه. لطفاً دوباره تلاش کنید.");
+      return null;
     } finally {
       setIsLookupLoading(false);
     }
@@ -624,6 +665,23 @@ export default function SelectableTextPopover() {
               <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
               <span>در حال تحلیل ترجمه در بافت جمله…</span>
             </div>
+          ) : lookupError ? (
+            <div className="space-y-1.5 py-0.5">
+              <p className="text-amber-300 leading-relaxed font-medium">
+                {lookupError}
+              </p>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  void fetchLookup(true);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-bold transition cursor-pointer"
+              >
+                ↻ تلاش مجدد
+              </button>
+            </div>
           ) : lookupResult ? (
             <>
               <p className="text-slate-100 leading-relaxed font-medium">
@@ -647,7 +705,11 @@ export default function SelectableTextPopover() {
                 </div>
               )}
             </>
-          ) : null}
+          ) : (
+            <p className="text-slate-400 py-0.5">
+              ترجمه‌ای یافت نشد.
+            </p>
+          )}
         </div>
       )}
 
@@ -662,11 +724,32 @@ export default function SelectableTextPopover() {
               <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-400" />
               <span>در حال استخراج نکته گرامری…</span>
             </div>
+          ) : lookupError ? (
+            <div className="space-y-1.5 py-0.5">
+              <p className="text-amber-300 leading-relaxed font-medium">
+                {lookupError}
+              </p>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  void fetchLookup(true);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-violet-300 text-[11px] font-bold transition cursor-pointer"
+              >
+                ↻ تلاش مجدد
+              </button>
+            </div>
           ) : lookupResult ? (
             <p className="text-slate-100 leading-relaxed">
-              {lookupResult.grammar_note_fa}
+              {lookupResult.grammar_note_fa || "نکته گرامری جداگانه‌ای برای این عبارت ثبت نشد."}
             </p>
-          ) : null}
+          ) : (
+            <p className="text-slate-400 py-0.5">
+              نکته گرامری یافت نشد.
+            </p>
+          )}
         </div>
       )}
 
