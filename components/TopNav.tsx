@@ -715,6 +715,36 @@ export default function TopNav() {
                       <span>حروف اضافه کاربردی</span>
                     </Link>
                   </>
+                ) : examKey === "pte" ? (
+                  <>
+                    <Link
+                      href="/learn#tasks-guide"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-text-main hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition"
+                    >
+                      <span>📝</span>
+                      <span>راهنمای کامل ۱۹ تسک</span>
+                    </Link>
+                    <Link
+                      href="/learn#scoring-traps"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-text-main hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition"
+                    >
+                      <span>⚠️</span>
+                      <span>تله‌های نمره‌دهی</span>
+                    </Link>
+                    <Link
+                      href="/learn#clb-table"
+                      role="menuitem"
+                      onClick={() => setLearningDropdownOpen(false)}
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-text-main hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition"
+                    >
+                      <span>📊</span>
+                      <span>جدول رسمی <bdi dir="ltr">CLB</bdi></span>
+                    </Link>
+                  </>
                 ) : (
                   <div className="px-3 py-2 rounded-xl bg-surface/70 text-[11px] text-text-muted leading-relaxed">
                     ماژول‌های گرامر و کالوکیشن اختصاصی{" "}
@@ -1098,6 +1128,35 @@ export default function TopNav() {
                     }`}
                   >
                     🎯 حروف اضافه
+                  </Link>
+                </div>
+              )}
+
+              {examKey === "pte" && (
+                <div className="grid grid-cols-1 gap-1.5">
+                  <Link
+                    href="/learn#tasks-guide"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2.5 rounded-xl text-xs font-bold border border-card-border bg-surface text-text-main hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition flex items-center gap-2"
+                  >
+                    <span>📝</span>
+                    <span>راهنمای کامل ۱۹ تسک</span>
+                  </Link>
+                  <Link
+                    href="/learn#scoring-traps"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2.5 rounded-xl text-xs font-bold border border-card-border bg-surface text-text-main hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition flex items-center gap-2"
+                  >
+                    <span>⚠️</span>
+                    <span>تله‌های نمره‌دهی</span>
+                  </Link>
+                  <Link
+                    href="/learn#clb-table"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-2.5 rounded-xl text-xs font-bold border border-card-border bg-surface text-text-main hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 transition flex items-center gap-2"
+                  >
+                    <span>📊</span>
+                    <span>جدول رسمی <bdi dir="ltr">CLB</bdi></span>
                   </Link>
                 </div>
               )}

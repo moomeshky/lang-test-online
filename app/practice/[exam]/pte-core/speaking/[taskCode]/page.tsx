@@ -759,7 +759,7 @@ function PteCoreSpeakingContent() {
   return (
     <div
       data-exam="pte-core"
-      className="flex-1 flex flex-col gap-5 max-w-7xl w-full mx-auto px-4 py-5 pb-24"
+      className="flex-1 flex flex-col gap-3.5 max-w-7xl w-full mx-auto px-4 py-3.5 pb-20"
     >
       {questions.length > 0 && (
         <QuestionNavigatorBar
@@ -784,16 +784,16 @@ function PteCoreSpeakingContent() {
       {/* Compact Rules Hint Strip (Mode switcher sits directly above in UniversalPracticeBar) */}
       <div
         dir="rtl"
-        className={`px-3.5 py-2 rounded-xl border text-[11px] flex items-center gap-2 ${
+        className={`px-3.5 py-1.5 rounded-xl border text-[11px] flex items-center gap-2 ${
           isSimulation
             ? "border-indigo-500/40 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-200"
             : "border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
         }`}
       >
         {isSimulation ? (
-          <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+          <ShieldAlert className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
         ) : (
-          <Sliders className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+          <Sliders className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
         )}
         <span className="font-medium">
           {isSimulation
@@ -806,7 +806,7 @@ function PteCoreSpeakingContent() {
         data-selectable-study-text="true"
         data-study-unlocked={evaluationResult ? "true" : undefined}
         dir="ltr"
-        className="ltr-box ui-card p-4 text-xs sm:text-sm leading-relaxed text-text-muted"
+        className="ltr-box ui-card !p-3 sm:!p-3.5 text-xs sm:text-sm leading-relaxed text-text-muted"
       >
         <span className="font-bold text-primary">PTE Core Instructions: </span>
         {(taskCode === "read_aloud" || taskCode === "ra") &&
@@ -821,118 +821,9 @@ function PteCoreSpeakingContent() {
           "You will hear a question. Please give a simple and short answer to the question."}
       </div>
 
-      {/* Practice Mode Helper Drawer (Translation, Key Points, Templates, Model Answer) */}
-      {!isSimulation && (
-        <div
-          dir="rtl"
-          className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 overflow-hidden"
-        >
-          <button
-            type="button"
-            onClick={() => setShowPracticeHelper((p) => !p)}
-            className="w-full px-4 py-3 flex items-center justify-between text-right cursor-pointer hover:bg-emerald-500/10 transition"
-          >
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-              <span className="text-xs sm:text-sm font-extrabold text-text-main">
-                🛠️ راهنمای تمرین آزاد: ترجمه فارسی، نکات کلیدی، قالب استاندارد و نمونه پاسخ CLB 9+
-              </span>
-            </div>
-            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              {showPracticeHelper ? "بستن راهنما ▲" : "مشاهده راهنما ▼"}
-            </span>
-          </button>
-
-          {showPracticeHelper && (
-            <div className="p-4 pt-2 border-t border-emerald-500/20 space-y-4 text-xs">
-              {isReadAloudTask && (
-                <div className="p-3 rounded-xl bg-card border border-card-border flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-bold text-text-main">
-                    🎧 شنیدن تلفظ و ریتم استاندارد متن (Native Model Audio):
-                  </span>
-                  <NaturalAudioPlayer
-                    text={promptText}
-                    voice="en-CA-LiamNeural"
-                    label="🔊 پخش تلفظ نیتیو متن"
-                  />
-                </div>
-              )}
-
-              {currentQ?.content?.fa_translation && (
-                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
-                  <div className="font-extrabold text-emerald-700 dark:text-emerald-400">
-                    🇮🇷 ترجمه فارسی صورت سوال:
-                  </div>
-                  <p className="text-text-main leading-relaxed">
-                    {currentQ.content.fa_translation}
-                  </p>
-                </div>
-              )}
-
-              {imageKeyElements.length > 0 && (
-                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
-                  <div className="font-extrabold text-primary">
-                    🎯 نکات کلیدی که باید در پاسخ خود پوشش دهید (Key Rubric Points):
-                  </div>
-                  <ul
-                    dir="ltr"
-                    className="list-disc list-inside space-y-1 font-en text-text-main"
-                  >
-                    {imageKeyElements.map((pt, i) => (
-                      <li key={i}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {speakingTemplateLines.length > 0 && (
-                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
-                  <div className="font-extrabold text-indigo-600 dark:text-indigo-400">
-                    📐 قالب استاندارد پاسخ‌دهی ۴ مرحله‌ای (CLB 9+ Speaking Template):
-                  </div>
-                  <div
-                    dir="ltr"
-                    className="space-y-1 font-en text-text-main bg-surface/60 p-2.5 rounded-lg border border-card-border"
-                  >
-                    {speakingTemplateLines.map((line, i) => (
-                      <p key={i} className="leading-relaxed">
-                        {line}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {sampleAnswer && (
-                <div className="p-3 rounded-xl bg-card border border-card-border space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-extrabold text-emerald-700 dark:text-emerald-400">
-                      ✨ نمونه پاسخ نمره کامل (CLB 9+ / PTE 90 Model Answer):
-                    </span>
-                    <NaturalAudioPlayer
-                      text={sampleAnswer.split(/[\/,]/)[0]?.trim() || sampleAnswer}
-                      voice="en-CA-LiamNeural"
-                      label="🔊 شنیدن نمونه پاسخ"
-                    />
-                  </div>
-                  <p
-                    data-selectable-study-text="true"
-                    data-study-unlocked="true"
-                    dir="ltr"
-                    className="font-en text-text-main leading-relaxed bg-surface/60 p-3 rounded-lg border border-card-border"
-                  >
-                    {sampleAnswer}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
       <div
         dir={officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right" ? "ltr" : undefined}
-        className={`ui-card p-5 sm:p-7 gap-6 ${
+        className={`ui-card !p-4 sm:!p-5 gap-4 ${
           officialSpeakingSpec.officialUiLayout === "two_col_image_left_recorder_right"
             ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start"
             : officialSpeakingSpec.officialUiLayout === "recorder_above_passage"
@@ -1110,9 +1001,9 @@ function PteCoreSpeakingContent() {
 
         <div
           dir="ltr"
-          className="ltr-box rounded-xl border border-card-border bg-background/50 p-4 sm:p-5 space-y-4"
+          className="ltr-box rounded-xl border border-card-border bg-background/50 p-3.5 sm:p-4 space-y-3"
         >
-          <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-card-border">
+          <div className="flex items-center justify-between flex-wrap gap-2.5 pb-2.5 border-b border-card-border">
             <div className="flex items-center gap-2.5">
               <span className="text-xs uppercase font-extrabold tracking-wider text-text-muted font-en">
                 Recorded Answer
@@ -1363,6 +1254,116 @@ function PteCoreSpeakingContent() {
           </div>
         </div>
       </div>
+
+      {/* Practice Mode Helper Drawer (Positioned BELOW the main task card so Recorded Answer + Passage stay above the fold) */}
+      {!isSimulation && (
+        <div
+          dir="rtl"
+          className="rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/25 text-slate-700 dark:text-slate-200 overflow-hidden"
+        >
+          <button
+            type="button"
+            onClick={() => setShowPracticeHelper((p) => !p)}
+            className="w-full px-4 py-2.5 flex items-center justify-between text-right cursor-pointer hover:bg-indigo-100/50 dark:hover:bg-indigo-950/45 transition"
+          >
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+              <span className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                🛠️ راهنمای تمرین آزاد: ترجمه فارسی، نکات کلیدی، قالب استاندارد و نمونه پاسخ{" "}
+                <bdi dir="ltr">CLB 9+</bdi>
+              </span>
+            </div>
+            <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300 shrink-0">
+              {showPracticeHelper ? "بستن راهنما ▲" : "مشاهده راهنما ▼"}
+            </span>
+          </button>
+
+          {showPracticeHelper && (
+            <div className="p-4 pt-2 border-t border-indigo-200/70 dark:border-indigo-500/20 space-y-3.5 text-xs">
+              {isReadAloudTask && (
+                <div className="p-3 rounded-xl bg-card border border-card-border flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-bold text-text-main">
+                    🎧 شنیدن تلفظ و ریتم استاندارد متن (<bdi dir="ltr">Native Model Audio</bdi>):
+                  </span>
+                  <NaturalAudioPlayer
+                    text={promptText}
+                    voice="en-CA-LiamNeural"
+                    label="🔊 پخش تلفظ نیتیو متن"
+                  />
+                </div>
+              )}
+
+              {currentQ?.content?.fa_translation && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1">
+                  <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                    🇮🇷 ترجمه فارسی صورت سوال:
+                  </div>
+                  <p className="text-text-main leading-relaxed">
+                    {currentQ.content.fa_translation}
+                  </p>
+                </div>
+              )}
+
+              {imageKeyElements.length > 0 && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
+                  <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                    🎯 نکات کلیدی که باید در پاسخ خود پوشش دهید (<bdi dir="ltr">Key Rubric Points</bdi>):
+                  </div>
+                  <ul
+                    dir="ltr"
+                    className="list-disc list-inside space-y-1 font-en text-text-main"
+                  >
+                    {imageKeyElements.map((pt, i) => (
+                      <li key={i}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {speakingTemplateLines.length > 0 && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-1.5">
+                  <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                    📐 قالب استاندارد پاسخ‌دهی ۴ مرحله‌ای (<bdi dir="ltr">CLB 9+ Speaking Template</bdi>):
+                  </div>
+                  <div
+                    dir="ltr"
+                    className="space-y-1 font-en text-text-main bg-surface/60 p-2.5 rounded-lg border border-card-border"
+                  >
+                    {speakingTemplateLines.map((line, i) => (
+                      <p key={i} className="leading-relaxed">
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {sampleAnswer && (
+                <div className="p-3 rounded-xl bg-card border border-card-border space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold text-indigo-700 dark:text-indigo-300">
+                      ✨ نمونه پاسخ نمره کامل (<bdi dir="ltr">CLB 9+ / PTE 90 Model Answer</bdi>):
+                    </span>
+                    <NaturalAudioPlayer
+                      text={sampleAnswer.split(/[\/,]/)[0]?.trim() || sampleAnswer}
+                      voice="en-CA-LiamNeural"
+                      label="🔊 شنیدن نمونه پاسخ"
+                    />
+                  </div>
+                  <p
+                    data-selectable-study-text="true"
+                    data-study-unlocked="true"
+                    dir="ltr"
+                    className="font-en text-text-main leading-relaxed bg-surface/60 p-3 rounded-lg border border-card-border"
+                  >
+                    {sampleAnswer}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {transcriptionResult && (
         <SpeakingFeedbackCard

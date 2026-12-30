@@ -635,7 +635,11 @@ function PteCoreDashboardContent() {
       </header>
 
       {/* Centered Vertical Bento Task Grid — Unified Glass × Obsidian (Royal Indigo Accent) */}
-      <div className={`grid gap-4 ${currentSection.gridCols}`}>
+      <div
+        className={`grid gap-4 ${currentSection.gridCols} ${
+          currentSection.id === "writing" ? "max-w-3xl mx-auto w-full" : ""
+        }`}
+      >
         {currentSection.tasks.map((task) => {
           const canonical = canonicalTaskCode(
             task.code,
@@ -739,9 +743,9 @@ function PteCoreDashboardContent() {
                 {task.duration}
               </span>
 
-              {/* Dual Action Buttons Row: Practice (Obsidian) + Simulator (Outline) */}
+              {/* Dual Action Buttons Row: Balanced Proportions (Obsidian + Outline) */}
               <div
-                className="mt-auto w-full pt-2 flex items-center gap-2"
+                className="mt-auto w-full max-w-[340px] mx-auto pt-2 grid grid-cols-[1.35fr_1fr] gap-2"
                 dir="rtl"
               >
                 <Link
@@ -750,7 +754,7 @@ function PteCoreDashboardContent() {
                     setPracticeMode("practice");
                     setExamMode("practice");
                   }}
-                  className="flex-1 inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-indigo-600 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-indigo-500 dark:hover:text-white shadow-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-indigo-600 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-indigo-500 dark:hover:text-white shadow-sm transition-colors whitespace-nowrap"
                 >
                   تمرین آزاد
                 </Link>
@@ -761,7 +765,7 @@ function PteCoreDashboardContent() {
                     setExamMode("simulation");
                   }}
                   title="شبیه‌ساز رسمی: تایمر واقعی Pearson و قفل راهنما تا ثبت پاسخ"
-                  className="inline-flex items-center justify-center rounded-xl py-2.5 px-3.5 text-xs sm:text-sm font-medium bg-white/80 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700/70 transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center rounded-xl py-2.5 px-3 text-xs sm:text-sm font-medium bg-white/80 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 border border-slate-200/80 dark:border-slate-700/70 transition-colors whitespace-nowrap"
                 >
                   شبیه‌ساز
                 </Link>

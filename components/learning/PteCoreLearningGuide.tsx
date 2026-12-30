@@ -447,7 +447,7 @@ export default function PteCoreLearningGuide() {
       </section>
 
       {/* 2. Quick-Reference "تله‌های نمره‌دهی" (Scoring Traps) */}
-      <section className="space-y-3">
+      <section id="scoring-traps" className="scroll-mt-24 space-y-3">
         <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
           <ShieldAlert className="w-4.5 h-4.5 text-rose-600 dark:text-rose-400" />
           <span>تله‌های نمره‌دهی <bdi dir="ltr">PTE Core</bdi> (حتماً قبل از آزمون بخوانید)</span>
@@ -479,7 +479,7 @@ export default function PteCoreLearningGuide() {
       </section>
 
       {/* 3. Official Jan 2026 PTE Core <-> CLB Alignment Table */}
-      <section className="rounded-2xl border border-indigo-200/75 dark:border-indigo-500/25 bg-white/90 dark:bg-slate-900/85 p-4 sm:p-5 space-y-3 shadow-2xs">
+      <section id="clb-table" className="scroll-mt-24 rounded-2xl border border-indigo-200/75 dark:border-indigo-500/25 bg-white/90 dark:bg-slate-900/85 p-4 sm:p-5 space-y-3 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
@@ -543,7 +543,7 @@ export default function PteCoreLearningGuide() {
       </section>
 
       {/* 4. All 19 Task Guide Cards */}
-      <section className="space-y-4">
+      <section id="tasks-guide" className="scroll-mt-24 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
             <PenTool className="w-4.5 h-4.5 text-indigo-600 dark:text-indigo-400" />
