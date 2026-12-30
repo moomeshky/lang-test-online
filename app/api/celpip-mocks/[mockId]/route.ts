@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "node:fs";
 import path from "node:path";
-import { resolveRequestAccessTier } from "@/lib/quotaGuard";
-import { canAccessCelpipMock } from "@/lib/accessPolicy";
+import { resolveRequestAccessContext } from "@/lib/quotaGuard";
+import {
+  canAccessCelpipMock,
+  formatAllowedExamsRestrictionFa,
+  getEffectiveTierForExam,
+  isExamRestrictedByPlan,
+} from "@/lib/accessPolicy";
 
 const VALID_MOCK_ID = /^mock-(0[1-9]|1[0-9]|2[0-8])$/;
 
@@ -18,8 +23,10 @@ export async function GET(
     }
 
     const mockNumber = parseInt(cleanId.replace(/^mock-0?/, ""), 10);
-    const tier = await resolveRequestAccessTier(req);
+    const accessCtx = await resolveRequestAccessContext(req);
+    const tier = getEffectiveTierForExam(accessCtx, "celpip");
     if (!canAccessCelpipMock(mockNumber, tier)) {
+      const examRestricted = isExamRestrictedByPlan(accessCtx, "celpip");
       return NextResponse.json(
         {
           error: "MOCK_LOCKED",
@@ -28,6 +35,8 @@ export async function GET(
           message:
             tier === "guest"
               ? "برای شروع رایگان آزمون ماک ۱، لطفاً وارد حساب کاربری خود شوید."
+              : examRestricted
+              ? `${formatAllowedExamsRestrictionFa(accessCtx.allowedExams)} آزمون ماک ۱ CELPIP به صورت رایگان در دسترس شماست.`
               : "آزمون‌های ماک ۲ تا ۲۸ ویژه کاربران نسخه Pro است. آزمون ماک ۱ به صورت رایگان در دسترس شماست.",
         },
         { status: 403, headers: { "Cache-Control": "private, no-store" } }

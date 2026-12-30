@@ -208,7 +208,12 @@ export async function GET(req: NextRequest) {
     // Enforce server-side paywall gating on task-level fetches (strip locked payloads for guest/free)
     let outputQuestions = sortedQuestions;
     if (task && !includeAll) {
-      const tier = await resolveRequestAccessTier(req);
+      const targetExam =
+        exam ||
+        (sortedQuestions[0] && typeof (sortedQuestions[0] as any).exam_type === "string"
+          ? String((sortedQuestions[0] as any).exam_type)
+          : null);
+      const tier = await resolveRequestAccessTier(req, undefined, targetExam);
       if (!isFullAccessTier(tier)) {
         const unlockedIds = getUnlockedQuestionIdsForTask(sortedQuestions as any[], tier);
         outputQuestions = sortedQuestions.map((q: any) =>

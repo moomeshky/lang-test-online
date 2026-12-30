@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseClient, getSupabaseServerClient } from "@/lib/supabase";
 import {
+  getEffectiveTierForExam,
+  parseAllowedExams,
   resolveEffectivePlanTier,
+  type AllowedExamKey,
   type EffectiveAccessTier,
+  type UserAccessContext,
 } from "@/lib/accessPolicy";
 
 export const QUOTA_LIMITS = {
@@ -51,6 +55,8 @@ export interface QuotaGuardResult {
   userId: string;
   userEmail: string | null;
   tier: UserTier;
+  allowedExams: AllowedExamKey[];
+  effectiveExamTier: UserTier;
   limit: number;
   used: number;
   remaining: number;
@@ -359,18 +365,35 @@ async function resolveUserTier(
 }
 
 /**
- * Lightweight server helper to resolve a request's effective access tier
- * (`guest` | `free` | `pro` | `beta` | `admin`) for paywall/API gating.
+ * Lightweight server helper to resolve a request's access context
+ * (`tier` + optional `allowedExams` from `app_metadata.allowed_exams`).
  */
-export async function resolveRequestAccessTier(
+export async function resolveRequestAccessContext(
   req: NextRequest,
   explicitUserId?: string | null
-): Promise<EffectiveAccessTier> {
+): Promise<UserAccessContext & { allowedExams: AllowedExamKey[] }> {
   const { userId, userEmail, token, appMetadata } = await resolveUserFromRequest(
     req,
     explicitUserId
   );
-  return resolveUserTier(userId, userEmail, token, appMetadata);
+  const tier = await resolveUserTier(userId, userEmail, token, appMetadata);
+  const allowedExams =
+    tier === "admin" ? [] : parseAllowedExams(appMetadata?.allowed_exams);
+  return { tier, allowedExams };
+}
+
+/**
+ * Lightweight server helper to resolve a request's effective access tier
+ * (`guest` | `free` | `pro` | `beta` | `admin`) for paywall/API gating.
+ * When `exam` is supplied, respects `app_metadata.allowed_exams` scoping.
+ */
+export async function resolveRequestAccessTier(
+  req: NextRequest,
+  explicitUserId?: string | null,
+  exam?: string | null
+): Promise<EffectiveAccessTier> {
+  const ctx = await resolveRequestAccessContext(req, explicitUserId);
+  return getEffectiveTierForExam(ctx, exam);
 }
 
 function buildFairUseLimitMessage(
@@ -402,6 +425,7 @@ export async function checkQuotaGuard(
   options?: {
     explicitUserId?: string | null;
     skill?: "writing" | "speaking";
+    exam?: string | null;
   }
 ): Promise<QuotaGuardResult> {
   const { userId, userEmail, token, appMetadata } = await resolveUserFromRequest(
@@ -410,6 +434,13 @@ export async function checkQuotaGuard(
   );
   const { todayString, monthStartString, monthKey, nextResetUtc } = getUtcDateBounds();
   const tier = await resolveUserTier(userId, userEmail, token, appMetadata);
+  const allowedExams =
+    tier === "admin" ? [] : parseAllowedExams(appMetadata?.allowed_exams);
+  const effectiveExamTier = getEffectiveTierForExam(
+    { tier, allowedExams },
+    options?.exam
+  );
+  // Daily/monthly fair-use quota remains unified across the account
   const limit = QUOTA_LIMITS[tier];
   const monthlyLimit = MONTHLY_QUOTA_LIMITS[tier];
 
@@ -426,6 +457,8 @@ export async function checkQuotaGuard(
       userId,
       userEmail,
       tier: "admin",
+      allowedExams: [],
+      effectiveExamTier: "admin",
       limit: 999999,
       used: 0,
       remaining: 999999,
@@ -567,6 +600,8 @@ export async function checkQuotaGuard(
       userId,
       userEmail,
       tier,
+      allowedExams,
+      effectiveExamTier,
       limit,
       used: usedEvaluations,
       remaining,
@@ -584,6 +619,8 @@ export async function checkQuotaGuard(
     userId,
     userEmail,
     tier,
+    allowedExams,
+    effectiveExamTier,
     limit,
     used: usedEvaluations,
     remaining,

@@ -23,6 +23,11 @@ import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import { getSupabaseClient } from "@/lib/supabase";
 import {
   canAccessCelpipMock,
+  formatAllowedExamsRestrictionFa,
+  getEffectiveTierForExam,
+  isExamRestrictedByPlan,
+  parseAllowedExams,
+  type AllowedExamKey,
   type EffectiveAccessTier,
 } from "@/lib/accessPolicy";
 import {
@@ -49,6 +54,7 @@ function CelpipMocksHubContent() {
   const [mocks, setMocks] = useState<CelpipMockSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [accessTier, setAccessTier] = useState<EffectiveAccessTier>("free");
+  const [allowedExams, setAllowedExams] = useState<AllowedExamKey[]>([]);
   const [tierLoaded, setTierLoaded] = useState(false);
   const [progressMap, setProgressMap] = useState<Record<string, MockAttemptRecord>>({});
   const [remoteHistory, setRemoteHistory] = useState<
@@ -104,11 +110,12 @@ function CelpipMocksHubContent() {
             headers.Authorization = `Bearer ${session.access_token}`;
           }
         }
-        const res = await fetch("/api/ai/quota", { headers, cache: "no-store" });
+        const res = await fetch("/api/ai/quota?exam=celpip", { headers, cache: "no-store" });
         if (res.ok) {
           const q = await res.json();
           if (alive && q?.tier) {
             setAccessTier(q.tier as EffectiveAccessTier);
+            setAllowedExams(parseAllowedExams(q?.allowed_exams));
           }
         }
       } catch {
@@ -231,12 +238,21 @@ function CelpipMocksHubContent() {
     );
   }, [remoteHistory, progressMap]);
 
+  const effectiveCelpipTier = useMemo(
+    () => getEffectiveTierForExam({ tier: accessTier, allowedExams }, "celpip"),
+    [accessTier, allowedExams]
+  );
+  const celpipRestrictedByPlan = useMemo(
+    () => isExamRestrictedByPlan({ tier: accessTier, allowedExams }, "celpip"),
+    [accessTier, allowedExams]
+  );
+
   const renderMockTestCard = (mock: CelpipMockSummary & { displayNumber: number }) => {
     const attempt = progressMap[mock.slug];
     const checkpoint = checkpointMap[mock.slug];
     const startHref = `/practice/celpip/mocks/${mock.slug}`;
-    const isLocked = tierLoaded && !canAccessCelpipMock(mock.displayNumber, accessTier);
-    const isGuestFreeMock1 = isLocked && accessTier === "guest" && mock.displayNumber === 1;
+    const isLocked = tierLoaded && !canAccessCelpipMock(mock.displayNumber, effectiveCelpipTier);
+    const isGuestFreeMock1 = isLocked && effectiveCelpipTier === "guest" && mock.displayNumber === 1;
 
     return (
       <div
@@ -322,6 +338,8 @@ function CelpipMocksHubContent() {
                 <span>
                   {isGuestFreeMock1
                     ? "رایگان با ساخت حساب کاربری"
+                    : celpipRestrictedByPlan
+                    ? formatAllowedExamsRestrictionFa(allowedExams)
                     : "ویژه نسخه Pro (آزمون‌های ۲ تا ۲۸)"}
                 </span>
               </span>

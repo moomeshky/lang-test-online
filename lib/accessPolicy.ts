@@ -5,6 +5,13 @@
 
 export type EffectiveAccessTier = "guest" | "free" | "pro" | "beta" | "admin";
 
+export type AllowedExamKey = "celpip" | "pte" | "tcf";
+
+export interface UserAccessContext {
+  tier: EffectiveAccessTier;
+  allowedExams?: readonly AllowedExamKey[] | null;
+}
+
 export type QuestionSourceCategory = "official" | "original" | "recall";
 
 export interface AccessPolicyQuestionLike {
@@ -17,6 +24,102 @@ export interface AccessPolicyQuestionLike {
 
 export function isFullAccessTier(tier: EffectiveAccessTier): boolean {
   return tier === "admin" || tier === "pro" || tier === "beta";
+}
+
+/**
+ * Normalizes any exam slug/code (`celpip`, `pte-core`, `pte_core`, `pte`, `tcf-canada`, `tcf_canada`, `tcf`)
+ * into a canonical `AllowedExamKey` (`'celpip' | 'pte' | 'tcf'`).
+ */
+export function normalizeExamKey(exam?: string | null): AllowedExamKey | null {
+  if (!exam) return null;
+  const s = String(exam).trim().toLowerCase().replace(/[\s_]+/g, "-");
+  if (!s) return null;
+  if (s === "celpip" || s.startsWith("celpip-")) return "celpip";
+  if (s === "pte" || s === "pte-core" || s.startsWith("pte-")) return "pte";
+  if (s === "tcf" || s === "tcf-canada" || s.startsWith("tcf-")) return "tcf";
+  return null;
+}
+
+/**
+ * Extracts and normalizes optional `app_metadata.allowed_exams` into canonical exam keys.
+ * Returns an empty array when omitted, null, or empty (meaning full-platform access).
+ */
+export function parseAllowedExams(raw: unknown): AllowedExamKey[] {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+  const seen = new Set<AllowedExamKey>();
+  for (const item of raw) {
+    const key = normalizeExamKey(typeof item === "string" ? item : null);
+    if (key) seen.add(key);
+  }
+  return Array.from(seen);
+}
+
+/**
+ * Computes the effective access tier for a specific exam:
+ * - `admin`: always `'admin'`.
+ * - If `allowedExams` is present and non-empty AND does NOT include `exam`:
+ *   downgrades `'pro'` / `'beta'` to `'free'` for that exam (keeping `'guest'`/`'free'` as-is).
+ * - If `allowedExams` is omitted or empty: preserves existing full-platform behavior.
+ */
+export function getEffectiveTierForExam(
+  access: UserAccessContext | EffectiveAccessTier,
+  exam?: string | null
+): EffectiveAccessTier {
+  const tier: EffectiveAccessTier =
+    typeof access === "string" ? access : access.tier;
+  if (tier === "admin") return "admin";
+
+  const allowedExams =
+    typeof access === "string" ? null : access.allowedExams;
+  if (!allowedExams || allowedExams.length === 0) {
+    return tier;
+  }
+
+  const normalizedExam = normalizeExamKey(exam);
+  if (!normalizedExam) return tier;
+
+  if (allowedExams.includes(normalizedExam)) {
+    return tier;
+  }
+
+  if (tier === "pro" || tier === "beta") {
+    return "free";
+  }
+  return tier;
+}
+
+/**
+ * Returns true when an active Pro/Beta subscriber is viewing an exam
+ * outside their plan's `allowed_exams` list.
+ */
+export function isExamRestrictedByPlan(
+  access: UserAccessContext,
+  exam?: string | null
+): boolean {
+  if (access.tier !== "pro" && access.tier !== "beta") return false;
+  if (!access.allowedExams || access.allowedExams.length === 0) return false;
+  const normalizedExam = normalizeExamKey(exam);
+  if (!normalizedExam) return false;
+  return !access.allowedExams.includes(normalizedExam);
+}
+
+const EXAM_DISPLAY_NAMES: Record<AllowedExamKey, string> = {
+  celpip: "CELPIP",
+  pte: "PTE Core",
+  tcf: "TCF Canada",
+};
+
+/**
+ * Builds a friendly Persian message explaining which exam(s) are active in the user's plan.
+ */
+export function formatAllowedExamsRestrictionFa(
+  allowedExams?: readonly AllowedExamKey[] | null
+): string {
+  if (!allowedExams || allowedExams.length === 0) {
+    return "برای دسترسی کامل به این آزمون، اشتراک خود را ارتقا دهید.";
+  }
+  const labels = allowedExams.map((k) => EXAM_DISPLAY_NAMES[k]);
+  return `در اشتراک شما فقط ${labels.join(" و ")} فعال است.`;
 }
 
 /**

@@ -23,8 +23,13 @@ import { resolveSourceType } from "@/lib/questionsRepo";
 import { getSupabaseClient } from "@/lib/supabase";
 import { usePlatform } from "@/components/PlatformContext";
 import {
+  formatAllowedExamsRestrictionFa,
+  getEffectiveTierForExam,
   getUnlockedQuestionIdsForTask,
+  isExamRestrictedByPlan,
   isFullAccessTier,
+  parseAllowedExams,
+  type AllowedExamKey,
   type EffectiveAccessTier,
 } from "@/lib/accessPolicy";
 import {
@@ -148,6 +153,7 @@ export default function TaskQuestionCatalog({
   const isCelpip = exam.toLowerCase().includes("celpip");
   const { openAuthModal } = usePlatform();
   const [accessTier, setAccessTier] = useState<EffectiveAccessTier>("free");
+  const [allowedExams, setAllowedExams] = useState<AllowedExamKey[]>([]);
   const [tierLoaded, setTierLoaded] = useState(false);
 
   useEffect(() => {
@@ -162,11 +168,15 @@ export default function TaskQuestionCatalog({
             headers.Authorization = `Bearer ${session.access_token}`;
           }
         }
-        const res = await fetch("/api/ai/quota", { headers, cache: "no-store" });
+        const res = await fetch(`/api/ai/quota?exam=${encodeURIComponent(exam)}`, {
+          headers,
+          cache: "no-store",
+        });
         if (res.ok) {
           const q = await res.json();
           if (alive && q?.tier) {
             setAccessTier(q.tier as EffectiveAccessTier);
+            setAllowedExams(parseAllowedExams(q?.allowed_exams));
           }
         }
       } catch {
@@ -177,11 +187,20 @@ export default function TaskQuestionCatalog({
     return () => {
       alive = false;
     };
-  }, []);
+  }, [exam]);
+
+  const effectiveExamTier = useMemo(
+    () => getEffectiveTierForExam({ tier: accessTier, allowedExams }, exam),
+    [accessTier, allowedExams, exam]
+  );
+  const examRestrictedByPlan = useMemo(
+    () => isExamRestrictedByPlan({ tier: accessTier, allowedExams }, exam),
+    [accessTier, allowedExams, exam]
+  );
 
   const unlockedQuestionIds = useMemo(
-    () => getUnlockedQuestionIdsForTask(questions, accessTier),
-    [questions, accessTier]
+    () => getUnlockedQuestionIdsForTask(questions, effectiveExamTier),
+    [questions, effectiveExamTier]
   );
   const resolvedTaskTitle = taskTitle
     ? taskTitle
@@ -1111,7 +1130,9 @@ export default function TaskQuestionCatalog({
               const stats = mergedStatsMap[q.id];
               const isLocked =
                 Boolean((q as any).is_locked) ||
-                (tierLoaded && !isFullAccessTier(accessTier) && !unlockedQuestionIds.has(q.id));
+                (tierLoaded &&
+                  !isFullAccessTier(effectiveExamTier) &&
+                  !unlockedQuestionIds.has(q.id));
 
               if (isLocked) {
                 return (
@@ -1131,18 +1152,26 @@ export default function TaskQuestionCatalog({
                           </span>
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800 text-[10px] font-bold shrink-0">
                             <Lock className="w-3 h-3" />
-                            <span>{accessTier === "guest" ? "نیاز به ورود رایگان" : "ویژه نسخه Pro"}</span>
+                            <span>
+                              {effectiveExamTier === "guest"
+                                ? "نیاز به ورود رایگان"
+                                : examRestrictedByPlan
+                                ? "خارج از آزمون‌های اشتراک شما"
+                                : "ویژه نسخه Pro"}
+                            </span>
                           </span>
                         </div>
                         <p className="text-[11px] text-text-muted mt-0.5">
-                          {accessTier === "guest"
+                          {effectiveExamTier === "guest"
                             ? "۲ نمونه اول برای مهمان باز است؛ برای باز شدن نمونه‌های بیشتر رایگان وارد شوید."
+                            : examRestrictedByPlan
+                            ? `${formatAllowedExamsRestrictionFa(allowedExams)} نمونه‌های رایگان این بخش برای شما باز است.`
                             : "نمونه‌های رایگان این تسک باز هستند؛ برای دسترسی به کل بانک سوالات، نسخه Pro را فعال کنید."}
                         </p>
                       </div>
                     </div>
 
-                    {accessTier === "guest" ? (
+                    {effectiveExamTier === "guest" ? (
                       <button
                         type="button"
                         onClick={() => openAuthModal("general_convert")}
@@ -1154,7 +1183,7 @@ export default function TaskQuestionCatalog({
                     ) : (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-bold shrink-0">
                         <Lock className="w-3.5 h-3.5" />
-                        <span>بانک کامل Pro</span>
+                        <span>{examRestrictedByPlan ? "به‌زودی" : "بانک کامل Pro"}</span>
                       </span>
                     )}
                   </div>

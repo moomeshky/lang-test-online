@@ -5,8 +5,9 @@ export async function GET(req: NextRequest) {
   try {
     const url = new URL(req.url);
     const explicitUserId = url.searchParams.get("userId") || undefined;
+    const exam = url.searchParams.get("exam") || undefined;
 
-    const guard = await checkQuotaGuard(req, { explicitUserId });
+    const guard = await checkQuotaGuard(req, { explicitUserId, exam });
     const isAdmin = guard.tier === "admin" || guard.is_admin === true;
 
     return NextResponse.json({
@@ -18,6 +19,8 @@ export async function GET(req: NextRequest) {
       monthly_used: isAdmin ? 0 : guard.monthlyUsed,
       monthly_remaining: isAdmin ? 999999 : guard.monthlyRemaining,
       tier: guard.tier,
+      allowed_exams: isAdmin ? [] : guard.allowedExams,
+      effective_exam_tier: isAdmin ? "admin" : guard.effectiveExamTier,
       reset_at: guard.reset_at,
       is_admin: isAdmin,
       message: isAdmin

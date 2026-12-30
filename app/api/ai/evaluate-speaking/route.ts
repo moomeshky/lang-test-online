@@ -1228,6 +1228,7 @@ export async function POST(req: NextRequest) {
   const guard = await checkQuotaGuard(req, {
     explicitUserId: payload.user_id,
     skill: "speaking",
+    exam,
   });
 
   if (!guard.allowed && guard.response) {
