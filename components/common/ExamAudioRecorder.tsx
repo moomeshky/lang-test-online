@@ -644,12 +644,19 @@ export default function ExamAudioRecorder({
             </div>
           </div>
         ) : status === "recorded" ? (
-          <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold py-0.5 font-en">
-            <CheckCircle2 className="w-4 h-4" />
-            <span>
-              {autoStoppedBySilence ? "Completed" : t.recordedSuccess} (
-              {formatSeconds(recordingDuration)})
-            </span>
+          <div className="flex flex-col items-center gap-0.5 py-0.5 font-en">
+            <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>
+                {autoStoppedBySilence ? "Completed" : t.recordedSuccess} (
+                {formatSeconds(recordingDuration)})
+              </span>
+            </div>
+            {autoStoppedBySilence && silenceAutoStopSec && (
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                Auto-stopped after {silenceAutoStopSec}s of silence
+              </span>
+            )}
           </div>
         ) : status === "error" ? (
           <div className="flex items-start gap-2 text-rose-600 dark:text-rose-400 text-xs p-2 bg-rose-500/10 rounded border border-rose-500/25">

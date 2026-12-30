@@ -47,6 +47,7 @@ import {
 } from "@/lib/submissionsRepo";
 import { useQuestionAttemptHistory } from "@/hooks/useQuestionAttemptHistory";
 import TaskQuestionCard from "./TaskQuestionCard";
+import PteInlineTaskSwitcher from "./PteInlineTaskSwitcher";
 
 export interface TaskQuestionCatalogProps {
   exam: string;
@@ -765,12 +766,25 @@ export default function TaskQuestionCatalog({
           </nav>
         )}
 
-        {/* سمت چپ (RTL): تنها دکمه اصلی قرمز صفحه */}
+        {/* مرکز: نوار جابه‌جایی سریع بین تسک‌های همین مهارت (PTE Core) */}
+        {isPte && !celpipSkillMeta && (
+          <PteInlineTaskSwitcher
+            skill={skill}
+            activeTaskId={taskId}
+            modeParam={preservedModeQuery ? preservedModeQuery.replace(/^\?mode=/, "") : undefined}
+          />
+        )}
+
+        {/* سمت چپ (RTL): تنها دکمه اصلی صفحه (قرمز برای CELPIP، نیلی برای PTE Core) */}
         {questions.length > 0 && (
           <button
             type="button"
             onClick={() => handleLaunch(0, questions[0])}
-            className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm shadow-rose-500/20 whitespace-nowrap shrink-0"
+            className={`${
+              isPte
+                ? "bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/20"
+                : "bg-rose-600 hover:bg-rose-700 shadow-rose-500/20"
+            } text-white px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm whitespace-nowrap shrink-0`}
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>شروع از تمرین ۱</span>

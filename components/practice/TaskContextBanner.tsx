@@ -212,8 +212,8 @@ function TaskContextBannerInner({
                         <span className="text-slate-400 dark:text-slate-500 font-normal">
                             مهارت:
                         </span>
-                        <span className="font-bold">
-                            {skillMeta.fa} <span className="text-[11px] font-normal text-slate-400">({skillMeta.en})</span>
+                        <span dir="ltr" className="font-bold font-en">
+                            {skillMeta.en}
                         </span>
                     </span>
 
@@ -223,7 +223,7 @@ function TaskContextBannerInner({
                         <span className="text-slate-400 dark:text-slate-500 font-normal shrink-0">
                             تسک:
                         </span>
-                        <span className="font-semibold text-slate-900 dark:text-white truncate">
+                        <span dir="ltr" className="font-semibold text-slate-900 dark:text-white truncate font-en">
                             {taskName}
                         </span>
                     </span>
@@ -234,7 +234,7 @@ function TaskContextBannerInner({
                     href={examConfig.hubHref}
                     className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition shrink-0 ms-auto"
                 >
-                    <span>داشبورد {examConfig.faName}</span>
+                    <span>بازگشت به <bdi dir="ltr">{examConfig.name}</bdi></span>
                     <ArrowLeft className="w-3 h-3 rotate-180" />
                 </Link>
             </div>

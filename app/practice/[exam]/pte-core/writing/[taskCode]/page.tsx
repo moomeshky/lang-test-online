@@ -351,6 +351,9 @@ function PteCoreWritingContent() {
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/pte-core/writing/${taskCode}?mode=${isSimulation ? "simulator" : "practice"}`}
                     exam="pte-core"
+                    skill="writing"
+                    taskId={taskCode}
+                    modeParam={isSimulation ? "simulator" : "practice"}
                     isPrediction={currentQ?.is_prediction}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -363,14 +366,14 @@ function PteCoreWritingContent() {
                 dir="rtl"
                 className={`px-3.5 py-2 rounded-xl border text-[11px] flex items-center gap-2 ${
                     isSimulation
-                        ? "border-rose-500/35 bg-rose-500/5 text-rose-900 dark:text-rose-200"
-                        : "border-emerald-500/30 bg-emerald-500/5 text-emerald-900 dark:text-emerald-200"
+                        ? "border-indigo-500/40 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-200"
+                        : "border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
                 }`}
             >
                 {isSimulation ? (
-                    <ShieldAlert className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                    <ShieldAlert className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 ) : (
-                    <Sliders className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <Sliders className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 )}
                 <span className="font-medium">
                     {isSimulation
@@ -394,20 +397,20 @@ function PteCoreWritingContent() {
             {!isExamOrMock && (
                 <div
                     dir="rtl"
-                    className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 overflow-hidden"
+                    className="rounded-2xl border border-indigo-500/25 bg-indigo-500/5 overflow-hidden"
                 >
                     <button
                         type="button"
                         onClick={() => setShowPracticeHelper((p) => !p)}
-                        className="w-full px-4 py-3 flex items-center justify-between text-right cursor-pointer hover:bg-emerald-500/10 transition"
+                        className="w-full px-4 py-3 flex items-center justify-between text-right cursor-pointer hover:bg-indigo-500/10 transition"
                     >
                         <div className="flex items-center gap-2">
-                            <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                            <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                             <span className="text-xs sm:text-sm font-extrabold text-text-main">
                                 🛠️ راهنمای تمرین آزاد: ترجمه فارسی، نکات کلیدی، استراتژی نمره کامل و نمونه پاسخ CLB 9+
                             </span>
                         </div>
-                        <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                        <span className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
                             {showPracticeHelper ? "بستن راهنما ▲" : "مشاهده راهنما ▼"}
                         </span>
                     </button>

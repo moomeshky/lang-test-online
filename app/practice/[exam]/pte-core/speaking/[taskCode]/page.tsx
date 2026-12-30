@@ -750,11 +750,13 @@ function PteCoreSpeakingContent() {
             isSimulation ? "simulator" : "practice"
           }`}
           exam="pte-core"
+          skill="speaking"
+          taskId={taskCode}
+          modeParam={isSimulation ? "simulator" : "practice"}
           isPrediction={currentQ?.is_prediction}
           difficulty={currentQ?.difficulty}
           questionNumber={currentQ?.question_number}
           title={currentQ?.title}
-          className="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-card-border bg-card overflow-x-auto no-scrollbar"
         />
       )}
 
@@ -763,8 +765,8 @@ function PteCoreSpeakingContent() {
         dir="rtl"
         className={`px-3.5 py-2 rounded-xl border text-[11px] flex items-center gap-2 ${
           isSimulation
-            ? "border-rose-500/35 bg-rose-500/5 text-rose-900 dark:text-rose-200"
-            : "border-emerald-500/30 bg-emerald-500/5 text-emerald-900 dark:text-emerald-200"
+            ? "border-indigo-500/40 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-200"
+            : "border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
         }`}
       >
         {isSimulation ? (

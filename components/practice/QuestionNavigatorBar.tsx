@@ -4,6 +4,7 @@ import React, { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronRight, ChevronLeft, ChevronDown, Flame, ArrowRight, CornerDownLeft } from "lucide-react";
 import CelpipInlineTaskSwitcher from "./CelpipInlineTaskSwitcher";
+import PteInlineTaskSwitcher from "./PteInlineTaskSwitcher";
 
 export interface QuestionNavigatorBarProps {
   currentIndex: number;
@@ -165,6 +166,13 @@ export default function QuestionNavigatorBar({
         </div>
         {isCelpip && skill && taskId !== undefined && (
           <CelpipInlineTaskSwitcher
+            skill={skill}
+            activeTaskId={taskId}
+            modeParam={modeParam}
+          />
+        )}
+        {isPte && skill && taskId !== undefined && (
+          <PteInlineTaskSwitcher
             skill={skill}
             activeTaskId={taskId}
             modeParam={modeParam}
@@ -388,6 +396,13 @@ export default function QuestionNavigatorBar({
         {leadingControls}
         {isCelpip && skill && taskId !== undefined && (
           <CelpipInlineTaskSwitcher
+            skill={skill}
+            activeTaskId={taskId}
+            modeParam={modeParam}
+          />
+        )}
+        {isPte && skill && taskId !== undefined && (
+          <PteInlineTaskSwitcher
             skill={skill}
             activeTaskId={taskId}
             modeParam={modeParam}

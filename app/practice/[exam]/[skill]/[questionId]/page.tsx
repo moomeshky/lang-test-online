@@ -214,79 +214,47 @@ function WorkspaceInner() {
 
   // 2. Runner View (Only when candidate clicks "شروع تمرین" on a question)
   const engine = engineForTask(q.task_code);
+  const cleanQuestionNumber = String(q.question_number ?? "").trim();
+  const hasQuestionNumber = Boolean(cleanQuestionNumber && cleanQuestionNumber !== "#");
+  const cleanDifficulty = String(q.difficulty ?? "").trim();
+
+  const handleBackToCatalog = () => {
+    setView("catalog");
+    if (typeof window !== "undefined") {
+      try {
+        const qs = new URLSearchParams(search.toString());
+        qs.delete("q");
+        const newQuery = qs.toString();
+        window.history.pushState(
+          null,
+          "",
+          `${window.location.pathname}${newQuery ? `?${newQuery}` : ""}`
+        );
+      } catch {}
+      window.dispatchEvent(new CustomEvent("practice-submission-created"));
+    }
+  };
 
   return (
-    <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <TaskContextBanner defaultExamKey={exam} skill={skill} taskTitle={q.task_title || q.title} />
-      <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 !p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={() => {
-              setView("catalog");
-              if (typeof window !== "undefined") {
-                try {
-                  const qs = new URLSearchParams(search.toString());
-                  qs.delete("q");
-                  const newQuery = qs.toString();
-                  window.history.pushState(
-                    null,
-                    "",
-                    `${window.location.pathname}${newQuery ? `?${newQuery}` : ""}`
-                  );
-                } catch {}
-                window.dispatchEvent(new CustomEvent("practice-submission-created"));
-              }
-            }}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 transition cursor-pointer shrink-0"
-            aria-label="Back to Catalog"
-          >
-            <span>←</span>
-            <span>فهرست سوالات این تسک</span>
-          </button>
-          <div className="min-w-0">
-            <h1 className="ltr-box text-base font-semibold truncate">
-              {q.title}
-            </h1>
-            <p className="ltr-box text-xs text-slate-500 truncate">
-              {q.task_title}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="ltr-box flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 text-xs font-semibold border border-indigo-100 dark:border-indigo-800">
-              {q.question_number}
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-300 text-xs font-semibold border border-emerald-100 dark:border-emerald-800">
-              {q.difficulty}
-            </span>
-            {(q.exam_type === "pte" || (q.exam_type as string) === "pte-core" || exam === "pte" || exam === "pte-core") && q.is_prediction && (
-              <span className="px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 text-xs font-semibold border border-orange-100 dark:border-orange-800">
-                🔥 Core P
-              </span>
-            )}
-          </div>
-
-          <button
-            type="button"
-            disabled={deleting}
-            onClick={handleDeleteCurrent}
-            className="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50"
-          >
-            {deleting ? "…" : "🗑 حذف"}
-          </button>
-        </div>
-      </div>
-
+    <div
+      data-exam={isPteExam ? "pte_core" : undefined}
+      className="max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4"
+    >
       {questions.length > 0 && (
         <QuestionNavigatorBar
           currentIndex={currentIndex}
           totalCount={questions.length}
           onSelectIndex={handleSelectIndex}
-          backToListHref={back}
-          exam={exam}
+          onBackToList={handleBackToCatalog}
+          backToListHref={
+            isPteExam
+              ? `/practice/pte-core/${skill}/${q.task_code}?mode=${effectiveMode}`
+              : back
+          }
+          exam={isPteExam ? "pte-core" : exam}
+          skill={skill}
+          taskId={q.task_code}
+          modeParam={effectiveMode}
           isPrediction={q.is_prediction}
           difficulty={q.difficulty}
           questionNumber={q.question_number}
@@ -294,51 +262,137 @@ function WorkspaceInner() {
         />
       )}
 
-      {/* Mode Status Indicator Banner (Read-Only) */}
-      <div
-        className={`p-3.5 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs transition ${
-          effectiveMode === "simulator"
-            ? "bg-[var(--theme-primary)] border-[var(--theme-accent)] text-white rounded-xl shadow-xs"
-            : "bg-[var(--card-bg)] border-[var(--card-border)] text-[var(--text-main)] rounded-xl shadow-xs"
-        }`}
-      >
-        <div className="flex items-center gap-2.5">
-          <span className="text-xl shrink-0">
-            {effectiveMode === "simulator" ? "⏱️" : "💡"}
-          </span>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className={`font-extrabold text-sm ${effectiveMode === "simulator" ? "text-white" : "text-[var(--text-main)]"}`}>
-                {effectiveMode === "simulator"
-                  ? "شبیه‌ساز رسمی آزمون (Official Mock Mode)"
-                  : "مود تمرینی-آموزشی (Practice Mode)"}
-              </span>
-              <span
-                className={`text-[10px] px-2 py-0.5 font-bold ${
-                  effectiveMode === "simulator"
-                    ? "bg-amber-400 text-slate-950 rounded-md font-mono font-black"
-                    : "bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20 rounded-full"
-                }`}
-              >
-                {effectiveMode === "simulator" ? "زمان‌دار، شرایط رسمی" : "زمان آزاد، فیدبک آنی"}
-              </span>
-            </div>
-            <p className="text-[11px] opacity-85 mt-0.5">
-              {effectiveMode === "simulator"
-                ? "تایمر رسمی غیرقابل توقف است و پاسخ‌های نمونه تا پایان آزمون قفل هستند."
-                : "بدون محدودیت زمان؛ نکات کلیدی، راهنماها و پاسخ نمونه برای یادگیری آزاد در دسترس شماست."}
+      {!isPteExam && (
+        <TaskContextBanner defaultExamKey={exam} skill={skill} taskTitle={q.task_title || q.title} />
+      )}
+
+      <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 !p-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          {!isPteExam && (
+            <button
+              type="button"
+              onClick={handleBackToCatalog}
+              className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 transition cursor-pointer shrink-0"
+              aria-label="Back to Catalog"
+            >
+              <span>←</span>
+              <span>فهرست سوالات این تسک</span>
+            </button>
+          )}
+          <div className="min-w-0">
+            <h1 dir="ltr" className="ltr-box text-base font-bold text-slate-900 dark:text-white truncate">
+              {q.title}
+            </h1>
+            <p dir="ltr" className="ltr-box text-xs text-slate-500 dark:text-slate-400 truncate">
+              {q.task_title}
             </p>
           </div>
         </div>
 
-        <span className={`text-[11px] font-mono font-semibold px-2.5 py-1 ${
-          effectiveMode === "simulator"
-            ? "bg-blue-900/60 text-blue-200 rounded-sm border border-blue-700/60"
-            : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg border border-slate-200 dark:border-slate-700"
-        }`}>
-          {effectiveMode === "simulator" ? "🔒 Lockdown Active" : "🔓 Assisted Mode"}
-        </span>
+        <div className="flex items-center gap-2">
+          <div dir="ltr" className="ltr-box flex items-center gap-2">
+            {hasQuestionNumber && (
+              <span className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 text-xs font-semibold border border-indigo-100 dark:border-indigo-800">
+                {cleanQuestionNumber.startsWith("#") ? cleanQuestionNumber : `#${cleanQuestionNumber}`}
+              </span>
+            )}
+            {cleanDifficulty && (
+              <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700">
+                {cleanDifficulty}
+              </span>
+            )}
+            {(q.exam_type === "pte" || (q.exam_type as string) === "pte-core" || exam === "pte" || exam === "pte-core") && q.is_prediction && (
+              <span className="px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 text-xs font-semibold border border-orange-100 dark:border-orange-800">
+                🔥 Core P
+              </span>
+            )}
+          </div>
+
+          {!isPteExam && (
+            <button
+              type="button"
+              disabled={deleting}
+              onClick={handleDeleteCurrent}
+              className="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-300 text-xs font-semibold transition cursor-pointer disabled:opacity-50"
+            >
+              {deleting ? "…" : "🗑 حذف"}
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Mode Status Indicator Banner (Calm Royal Indigo strip for PTE Core, unchanged for others) */}
+      {isPteExam ? (
+        <div
+          dir="rtl"
+          className={`px-3.5 py-2 rounded-xl border text-[11px] flex flex-wrap items-center justify-between gap-2 ${
+            effectiveMode === "simulator"
+              ? "border-indigo-500/40 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-950 dark:text-indigo-200"
+              : "border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300"
+          }`}
+        >
+          <span className="font-medium">
+            {effectiveMode === "simulator"
+              ? "شبیه‌ساز رسمی Pearson PTE Core: پخش تک‌بار صوت و قفل بودن راهنما تا بررسی پاسخ."
+              : "تمرین آزاد: امکان مرور راهنما، ترجمه فارسی و تکرار پخش فایل صوتی."}
+          </span>
+          <span
+            dir="ltr"
+            className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
+              effectiveMode === "simulator"
+                ? "bg-indigo-600 text-white"
+                : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800"
+            }`}
+          >
+            {effectiveMode === "simulator" ? "Official Simulator" : "Practice Mode"}
+          </span>
+        </div>
+      ) : (
+        <div
+          className={`p-3.5 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs transition ${
+            effectiveMode === "simulator"
+              ? "bg-[var(--theme-primary)] border-[var(--theme-accent)] text-white rounded-xl shadow-xs"
+              : "bg-[var(--card-bg)] border-[var(--card-border)] text-[var(--text-main)] rounded-xl shadow-xs"
+          }`}
+        >
+          <div className="flex items-center gap-2.5">
+            <span className="text-xl shrink-0">
+              {effectiveMode === "simulator" ? "⏱️" : "💡"}
+            </span>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className={`font-extrabold text-sm ${effectiveMode === "simulator" ? "text-white" : "text-[var(--text-main)]"}`}>
+                  {effectiveMode === "simulator"
+                    ? "شبیه‌ساز رسمی آزمون (Official Mock Mode)"
+                    : "مود تمرینی-آموزشی (Practice Mode)"}
+                </span>
+                <span
+                  className={`text-[10px] px-2 py-0.5 font-bold ${
+                    effectiveMode === "simulator"
+                      ? "bg-amber-400 text-slate-950 rounded-md font-mono font-black"
+                      : "bg-[var(--theme-surface)] text-[var(--theme-primary)] border border-[var(--theme-accent)]/20 rounded-full"
+                  }`}
+                >
+                  {effectiveMode === "simulator" ? "زمان‌دار، شرایط رسمی" : "زمان آزاد، فیدبک آنی"}
+                </span>
+              </div>
+              <p className="text-[11px] opacity-85 mt-0.5">
+                {effectiveMode === "simulator"
+                  ? "تایمر رسمی غیرقابل توقف است و پاسخ‌های نمونه تا پایان آزمون قفل هستند."
+                  : "بدون محدودیت زمان؛ نکات کلیدی، راهنماها و پاسخ نمونه برای یادگیری آزاد در دسترس شماست."}
+              </p>
+            </div>
+          </div>
+
+          <span className={`text-[11px] font-mono font-semibold px-2.5 py-1 ${
+            effectiveMode === "simulator"
+              ? "bg-blue-900/60 text-blue-200 rounded-sm border border-blue-700/60"
+              : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-lg border border-slate-200 dark:border-slate-700"
+          }`}>
+            {effectiveMode === "simulator" ? "🔒 Lockdown Active" : "🔓 Assisted Mode"}
+          </span>
+        </div>
+      )}
 
       {engine === "writing" && <WritingEngine key={q.id} q={q} mode={effectiveMode} />}
       {engine === "speaking" && <SpeakingEngine key={q.id} q={q} mode={effectiveMode} />}
