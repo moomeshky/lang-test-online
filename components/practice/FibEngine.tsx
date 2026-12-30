@@ -1,16 +1,30 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
+import PteCoreMediaPlayer from "./PteCoreMediaPlayer";
 import {
   CARD,
   TtsButton,
+  countWords,
   diffWords,
   langFor,
   normalizeToken,
 } from "./shared";
+
+const PTE_FIB_INSTRUCTIONS: Record<string, string> = {
+  fib_rw:
+    "Below is a text with blanks. Click on each blank, a list of choices will appear. Select the appropriate answer choice for each blank.",
+  fib_r:
+    "In the text below some words are missing. Drag words from the box below to the appropriate place in the text. To undo an answer choice, drag the word back to the box below the text.",
+  ro: "The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.",
+  fib_l:
+    "You will hear a recording. Type the missing words in each blank.",
+  hiw: "You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker said. Please click on the words that are different.",
+  wfd: "You will hear a sentence. Type the sentence in the box below exactly as you hear it. Write as much of the sentence as you can. You will hear the sentence only once.",
+};
 
 function recordFibCompletion(q: ExamQuestion, right: number, total: number) {
   markQuestionAsSolved(q.id);
@@ -76,17 +90,20 @@ function GapEngine({
 }) {
   const c = q.content;
   const code = q.task_code;
+  const isPte = q.exam_type === "pte";
   const gaps = c.dropdown_gaps ?? [];
   const lang = langFor(q.exam_type);
   const isSimulator = mode === "simulator";
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [active, setActive] = useState<number | null>(null);
+  const [dragOverGap, setDragOverGap] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
     setAnswers({});
     setActive(null);
+    setDragOverGap(null);
     setChecked(false);
     setShowHint(false);
   }, [q.id, mode]);
@@ -112,47 +129,105 @@ function GapEngine({
   const right = gaps.filter(isCorrect).length;
   const used = new Set(Object.values(answers));
 
-  const fillFromBank = (word: string) => {
+  const fillFromBank = (word: string, targetIdx?: number) => {
     const target =
-      active ?? gaps.find((g) => !answers[g.index])?.index ?? null;
+      targetIdx ?? active ?? gaps.find((g) => !answers[g.index])?.index ?? null;
     if (target === null) return;
-    setAnswers((a) => ({ ...a, [target]: word }));
+    setAnswers((a) => {
+      const next = { ...a };
+      // If word was already placed in another gap, clear that old gap
+      for (const [k, v] of Object.entries(next)) {
+        if (v === word) delete next[Number(k)];
+      }
+      next[target] = word;
+      return next;
+    });
     setActive(null);
   };
 
+  const removeFromGap = (gapIdx: number) => {
+    setAnswers((a) => {
+      const next = { ...a };
+      delete next[gapIdx];
+      return next;
+    });
+  };
+
+  const pteInstruction = isPte ? PTE_FIB_INSTRUCTIONS[code] : undefined;
+
   return (
     <div className="space-y-5">
+      {pteInstruction && (
+        <div
+          dir="ltr"
+          className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed"
+        >
+          {pteInstruction}
+        </div>
+      )}
+
       {code === "fib_l" && c.audio_script && (
-        <div className={`${CARD} space-y-3`}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <TtsButton
+        isPte ? (
+          <div className="space-y-3">
+            <PteCoreMediaPlayer
               text={c.audio_script}
+              audioUrl={c.audio_url}
               lang={lang}
               singlePlay={isSimulator}
-              hideSpeed={isSimulator}
-              label={
-                isSimulator
-                  ? "🔊 Play Official Audio (Plays Once)"
-                  : "🔊 پخش متن شنیداری"
-              }
+              countdownSeconds={5}
+              centered
+              resetKey={`${q.id}-${mode}`}
             />
-            {!isSimulator && (
-              <button
-                type="button"
-                onClick={() => setShowHint((p) => !p)}
-                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-              >
-                {showHint ? "پنهان کردن راهنمای تمرین" : "💡 راهنمای تمرین آزاد"}
-              </button>
+            {!isSimulator && (c.fa_translation || c.explanation_fa) && (
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowHint((p) => !p)}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {showHint ? "پنهان کردن راهنمای تمرین" : "💡 راهنمای تمرین آزاد"}
+                </button>
+              </div>
+            )}
+            {!isSimulator && showHint && (
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                {c.fa_translation && <p>{c.fa_translation}</p>}
+                {c.explanation_fa && <p className="whitespace-pre-line">{c.explanation_fa}</p>}
+              </div>
             )}
           </div>
-          {!isSimulator && showHint && (
-            <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-slate-700 dark:text-slate-200 space-y-1">
-              {c.fa_translation && <p>{c.fa_translation}</p>}
-              {c.explanation_fa && <p className="whitespace-pre-line">{c.explanation_fa}</p>}
+        ) : (
+          <div className={`${CARD} space-y-3`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <TtsButton
+                text={c.audio_script}
+                lang={lang}
+                singlePlay={isSimulator}
+                hideSpeed={isSimulator}
+                label={
+                  isSimulator
+                    ? "🔊 Play Official Audio (Plays Once)"
+                    : "🔊 پخش متن شنیداری"
+                }
+              />
+              {!isSimulator && (
+                <button
+                  type="button"
+                  onClick={() => setShowHint((p) => !p)}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {showHint ? "پنهان کردن راهنمای تمرین" : "💡 راهنمای تمرین آزاد"}
+                </button>
+              )}
             </div>
-          )}
-        </div>
+            {!isSimulator && showHint && (
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-xs text-slate-700 dark:text-slate-200 space-y-1">
+                {c.fa_translation && <p>{c.fa_translation}</p>}
+                {c.explanation_fa && <p className="whitespace-pre-line">{c.explanation_fa}</p>}
+              </div>
+            )}
+          </div>
+        )
       )}
 
       {(c.image_url || q.metadata?.image_url) && (
@@ -206,22 +281,48 @@ function GapEngine({
                 </select>
               );
             } else if (code === "fib_r") {
+              const filledWord = answers[idx];
               control = (
                 <button
                   type="button"
                   disabled={checked}
+                  draggable={isPte && Boolean(filledWord) && !checked}
+                  onDragStart={(e) => {
+                    if (!filledWord || checked) return;
+                    e.dataTransfer.setData("text/plain", JSON.stringify({ word: filledWord, fromGap: idx }));
+                    e.dataTransfer.effectAllowed = "move";
+                  }}
+                  onDragOver={(e) => {
+                    if (!isPte || checked) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    if (dragOverGap !== idx) setDragOverGap(idx);
+                  }}
+                  onDragLeave={() => {
+                    if (dragOverGap === idx) setDragOverGap(null);
+                  }}
+                  onDrop={(e) => {
+                    if (!isPte || checked) return;
+                    e.preventDefault();
+                    setDragOverGap(null);
+                    try {
+                      const raw = e.dataTransfer.getData("text/plain");
+                      const parsed = JSON.parse(raw) as { word?: string };
+                      if (parsed?.word) fillFromBank(parsed.word, idx);
+                    } catch {}
+                  }}
                   onClick={() =>
-                    answers[idx]
-                      ? setAnswers((a) => {
-                          const n = { ...a };
-                          delete n[idx];
-                          return n;
-                        })
-                      : setActive(idx)
+                    filledWord ? removeFromGap(idx) : setActive(idx)
                   }
-                  className={`mx-1 min-w-24 px-3 py-0.5 rounded-lg border text-base cursor-pointer ${border}`}
+                  className={`mx-1 min-w-28 h-9 px-3 rounded-md border-2 text-base font-medium cursor-pointer transition ${
+                    dragOverGap === idx
+                      ? "border-amber-500 bg-amber-100/80 dark:bg-amber-900/40"
+                      : filledWord
+                      ? `${border} shadow-2xs`
+                      : `${border} border-dashed`
+                  }`}
                 >
-                  {answers[idx] || `(${idx})`}
+                  {filledWord || (isPte ? "\u00A0" : `(${idx})`)}
                 </button>
               );
             } else {
@@ -249,19 +350,67 @@ function GapEngine({
       </div>
 
       {code === "fib_r" && c.options && (
-        <div className={`${CARD} !p-4 ltr-box flex flex-wrap gap-2`}>
-          {c.options.map((w) => (
-            <button
-              key={w}
-              type="button"
-              disabled={checked || used.has(w)}
-              onClick={() => fillFromBank(w)}
-              className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-sm font-medium bg-white dark:bg-slate-900 hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
-            >
-              {w}
-            </button>
-          ))}
-        </div>
+        isPte ? (
+          <div
+            dir="ltr"
+            onDragOver={(e) => {
+              if (checked) return;
+              e.preventDefault();
+            }}
+            onDrop={(e) => {
+              if (checked) return;
+              e.preventDefault();
+              try {
+                const raw = e.dataTransfer.getData("text/plain");
+                const parsed = JSON.parse(raw) as { fromGap?: number };
+                if (typeof parsed?.fromGap === "number") {
+                  removeFromGap(parsed.fromGap);
+                }
+              } catch {}
+            }}
+            className={`${CARD} !p-4 ltr-box bg-slate-50/80 dark:bg-slate-900/80 border-2 border-slate-300 dark:border-slate-700`}
+          >
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+              {c.options.map((w) => {
+                const isUsed = used.has(w);
+                return (
+                  <button
+                    key={w}
+                    type="button"
+                    disabled={checked || isUsed}
+                    draggable={!checked && !isUsed}
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData("text/plain", JSON.stringify({ word: w }));
+                      e.dataTransfer.effectAllowed = "move";
+                    }}
+                    onClick={() => fillFromBank(w)}
+                    className={`px-3 py-2 rounded-md border text-sm font-medium text-center transition ${
+                      isUsed
+                        ? "border-dashed border-slate-300 dark:border-slate-700 text-transparent bg-slate-100/60 dark:bg-slate-800/40 select-none cursor-default"
+                        : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shadow-2xs hover:border-indigo-400 hover:bg-indigo-50/40 cursor-grab active:cursor-grabbing"
+                    }`}
+                  >
+                    {w}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className={`${CARD} !p-4 ltr-box flex flex-wrap gap-2`}>
+            {c.options.map((w) => (
+              <button
+                key={w}
+                type="button"
+                disabled={checked || used.has(w)}
+                onClick={() => fillFromBank(w)}
+                className="px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 text-sm font-medium bg-white dark:bg-slate-900 hover:border-indigo-400 disabled:opacity-35 cursor-pointer"
+              >
+                {w}
+              </button>
+            ))}
+          </div>
+        )
       )}
 
       <div className="flex flex-wrap items-center gap-3">
@@ -319,8 +468,14 @@ function ReorderEngine({
   mode?: "simulator" | "practice";
 }) {
   const correct = q.content.reorder_items ?? [];
+  const isPte = q.exam_type === "pte";
   const isSimulator = mode === "simulator";
   const [order, setOrder] = useState<string[]>([]);
+  // Official PTE Core 2-panel state (Source LEFT, Target RIGHT)
+  const [sourceItems, setSourceItems] = useState<string[]>([]);
+  const [targetItems, setTargetItems] = useState<string[]>([]);
+  const [selectedPanel, setSelectedPanel] = useState<"source" | "target" | null>(null);
+  const [selectedText, setSelectedText] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
   const [showHint, setShowHint] = useState(false);
 
@@ -328,6 +483,10 @@ function ReorderEngine({
     let s = shuffle(correct);
     if (correct.length > 1 && s.join() === correct.join()) s = shuffle(correct);
     setOrder(s);
+    setSourceItems(s);
+    setTargetItems([]);
+    setSelectedPanel(null);
+    setSelectedText(null);
     setChecked(false);
     setShowHint(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -337,6 +496,313 @@ function ReorderEngine({
     return (
       <div className={CARD}>
         <p className="text-sm text-slate-500">این سوال پاراگراف‌های مرتب‌شده ندارد.</p>
+      </div>
+    );
+  }
+
+  // Official Pearson PTE Core 2-panel Source/Target Reorder UI
+  if (isPte) {
+    const moveToTarget = (item: string, insertAt?: number) => {
+      if (checked) return;
+      setSourceItems((prev) => prev.filter((x) => x !== item));
+      setTargetItems((prev) => {
+        const cleaned = prev.filter((x) => x !== item);
+        if (typeof insertAt === "number" && insertAt >= 0 && insertAt <= cleaned.length) {
+          const next = [...cleaned];
+          next.splice(insertAt, 0, item);
+          return next;
+        }
+        return [...cleaned, item];
+      });
+      setSelectedPanel("target");
+      setSelectedText(item);
+    };
+
+    const moveToSource = (item: string) => {
+      if (checked) return;
+      setTargetItems((prev) => prev.filter((x) => x !== item));
+      setSourceItems((prev) => (prev.includes(item) ? prev : [...prev, item]));
+      setSelectedPanel("source");
+      setSelectedText(item);
+    };
+
+    const moveTargetUpDown = (delta: -1 | 1) => {
+      if (checked || selectedPanel !== "target" || !selectedText) return;
+      setTargetItems((prev) => {
+        const idx = prev.indexOf(selectedText);
+        const nextIdx = idx + delta;
+        if (idx < 0 || nextIdx < 0 || nextIdx >= prev.length) return prev;
+        const copy = [...prev];
+        [copy[idx], copy[nextIdx]] = [copy[nextIdx], copy[idx]];
+        return copy;
+      });
+    };
+
+    const isTargetPairCorrect = (i: number) => {
+      if (i < 0 || i >= targetItems.length - 1) return false;
+      const pos = correct.indexOf(targetItems[i]);
+      return pos >= 0 && correct[pos + 1] === targetItems[i + 1];
+    };
+
+    const targetPairs = targetItems.slice(0, -1).filter((_, i) => isTargetPairCorrect(i)).length;
+    const selectedTargetIdx =
+      selectedPanel === "target" && selectedText ? targetItems.indexOf(selectedText) : -1;
+
+    return (
+      <div className="space-y-4">
+        <div
+          dir="ltr"
+          className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed"
+        >
+          {PTE_FIB_INSTRUCTIONS.ro}
+        </div>
+
+        {/* 2-Panel Source (LEFT) + Center Move Arrows + Target (RIGHT) + Far-Right Up/Down Arrows */}
+        <div dir="ltr" className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto] gap-3 items-stretch">
+          {/* SOURCE PANEL (LEFT) */}
+          <div
+            onDragOver={(e) => {
+              if (!checked) e.preventDefault();
+            }}
+            onDrop={(e) => {
+              if (checked) return;
+              e.preventDefault();
+              try {
+                const payload = JSON.parse(e.dataTransfer.getData("text/plain")) as { item?: string };
+                if (payload?.item) moveToSource(payload.item);
+              } catch {}
+            }}
+            className="rounded-xl border-2 border-slate-300 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/80 p-3 flex flex-col gap-2.5 min-h-[280px]"
+          >
+            <div className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 pb-1.5">
+              Source
+            </div>
+            {sourceItems.length === 0 ? (
+              <div className="flex-1 flex items-center justify-center text-xs text-slate-400 italic">
+                All paragraphs moved to Target
+              </div>
+            ) : (
+              sourceItems.map((item) => {
+                const isSel = selectedPanel === "source" && selectedText === item;
+                return (
+                  <div
+                    key={item}
+                    draggable={!checked}
+                    onDragStart={(e) => {
+                      e.dataTransfer.setData("text/plain", JSON.stringify({ item, from: "source" }));
+                      e.dataTransfer.effectAllowed = "move";
+                    }}
+                    onClick={() => {
+                      if (checked) return;
+                      setSelectedPanel("source");
+                      setSelectedText(item);
+                    }}
+                    onDoubleClick={() => moveToTarget(item)}
+                    className={`p-3 rounded-lg border text-sm leading-relaxed transition cursor-grab active:cursor-grabbing ${
+                      isSel
+                        ? "border-amber-400 bg-amber-100/90 dark:bg-amber-900/50 text-slate-900 dark:text-amber-50 shadow-xs"
+                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 hover:border-indigo-300"
+                    }`}
+                  >
+                    {item}
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* CENTER LEFT/RIGHT ARROWS */}
+          <div className="flex lg:flex-col items-center justify-center gap-2 py-1">
+            <button
+              type="button"
+              disabled={checked || selectedPanel !== "source" || !selectedText}
+              onClick={() => selectedText && moveToTarget(selectedText)}
+              aria-label="Move selected paragraph to Target"
+              title="Move to Target"
+              className="w-10 h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold disabled:opacity-35 cursor-pointer"
+            >
+              →
+            </button>
+            <button
+              type="button"
+              disabled={checked || selectedPanel !== "target" || !selectedText}
+              onClick={() => selectedText && moveToSource(selectedText)}
+              aria-label="Move selected paragraph back to Source"
+              title="Move to Source"
+              className="w-10 h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold disabled:opacity-35 cursor-pointer"
+            >
+              ←
+            </button>
+          </div>
+
+          {/* TARGET PANEL (RIGHT) */}
+          <div
+            onDragOver={(e) => {
+              if (!checked) e.preventDefault();
+            }}
+            onDrop={(e) => {
+              if (checked) return;
+              e.preventDefault();
+              try {
+                const payload = JSON.parse(e.dataTransfer.getData("text/plain")) as { item?: string };
+                if (payload?.item) moveToTarget(payload.item);
+              } catch {}
+            }}
+            className="rounded-xl border-2 border-indigo-300/80 dark:border-indigo-700/70 bg-white dark:bg-slate-900/90 p-3 flex flex-col gap-2.5 min-h-[280px]"
+          >
+            <div className="text-xs font-bold uppercase tracking-wide text-indigo-700 dark:text-indigo-300 border-b border-slate-200 dark:border-slate-700 pb-1.5">
+              Target
+            </div>
+            {targetItems.length === 0 ? (
+              <div className="flex-1 flex items-center justify-center text-xs text-slate-400 italic text-center px-4">
+                Drag paragraphs here or select from Source and click →
+              </div>
+            ) : (
+              targetItems.map((item, idx) => {
+                const isSel = selectedPanel === "target" && selectedText === item;
+                const ok = checked && correct[idx] === item;
+                const bad = checked && correct[idx] !== item;
+                const pairOkWithNext =
+                  checked && idx < targetItems.length - 1 && isTargetPairCorrect(idx);
+                return (
+                  <React.Fragment key={item}>
+                    <div
+                      draggable={!checked}
+                      onDragStart={(e) => {
+                        e.dataTransfer.setData("text/plain", JSON.stringify({ item, from: "target" }));
+                        e.dataTransfer.effectAllowed = "move";
+                      }}
+                      onDragOver={(e) => {
+                        if (!checked) e.preventDefault();
+                      }}
+                      onDrop={(e) => {
+                        if (checked) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        try {
+                          const payload = JSON.parse(e.dataTransfer.getData("text/plain")) as { item?: string };
+                          if (payload?.item && payload.item !== item) {
+                            moveToTarget(payload.item, idx);
+                          }
+                        } catch {}
+                      }}
+                      onClick={() => {
+                        if (checked) return;
+                        setSelectedPanel("target");
+                        setSelectedText(item);
+                      }}
+                      className={`p-3 rounded-lg border text-sm leading-relaxed transition cursor-grab active:cursor-grabbing ${
+                        ok
+                          ? "border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40"
+                          : bad
+                          ? "border-rose-400 bg-rose-50/60 dark:bg-rose-950/30"
+                          : isSel
+                          ? "border-amber-400 bg-amber-100/90 dark:bg-amber-900/50 text-slate-900 dark:text-amber-50 shadow-xs"
+                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 hover:border-indigo-300"
+                      }`}
+                    >
+                      <span className="font-mono text-xs text-slate-400 me-2">{idx + 1}.</span>
+                      {item}
+                      {checked && (
+                        <p className="text-[11px] font-semibold text-slate-500 mt-1">
+                          {ok
+                            ? "✓ Exact position"
+                            : `Original position: #${correct.indexOf(item) + 1}`}
+                        </p>
+                      )}
+                    </div>
+                    {checked && idx < targetItems.length - 1 && (
+                      <div className="flex justify-center">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                            pairOkWithNext
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
+                              : "bg-rose-50 text-rose-600 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800"
+                          }`}
+                        >
+                          {pairOkWithNext ? "🔗 Adjacent Pair (+1)" : "⛓️‍💥 Not Adjacent (0)"}
+                        </span>
+                      </div>
+                    )}
+                  </React.Fragment>
+                );
+              })
+            )}
+          </div>
+
+          {/* FAR-RIGHT UP/DOWN REORDER ARROWS FOR TARGET */}
+          <div className="flex lg:flex-col items-center justify-center gap-2 py-1">
+            <button
+              type="button"
+              disabled={checked || selectedTargetIdx <= 0}
+              onClick={() => moveTargetUpDown(-1)}
+              aria-label="Move Target item up"
+              title="Move Up"
+              className="w-10 h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold disabled:opacity-35 cursor-pointer"
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              disabled={checked || selectedTargetIdx < 0 || selectedTargetIdx >= targetItems.length - 1}
+              onClick={() => moveTargetUpDown(1)}
+              aria-label="Move Target item down"
+              title="Move Down"
+              className="w-10 h-10 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold disabled:opacity-35 cursor-pointer"
+            >
+              ↓
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {!checked ? (
+            <>
+              <button
+                type="button"
+                disabled={targetItems.length < 2}
+                onClick={() => {
+                  setChecked(true);
+                  recordFibCompletion(q, targetPairs, correct.length - 1);
+                }}
+                className="px-5 py-2.5 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium shadow-sm disabled:opacity-50 cursor-pointer"
+              >
+                ✓ بررسی پاسخ (Check Answer)
+              </button>
+              {!isSimulator && q.content.explanation_fa && (
+                <button
+                  type="button"
+                  onClick={() => setShowHint((p) => !p)}
+                  className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline cursor-pointer"
+                >
+                  {showHint ? "پنهان کردن راهنمای منطقی" : "💡 راهنمای زنجیره منطقی (Practice)"}
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <ScoreBar right={targetPairs} total={correct.length - 1} />
+              <span className="text-xs text-slate-500">
+                امتیاز جفت‌های متوالی (Adjacent Pairs: {targetPairs}/{correct.length - 1})
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  const s = shuffle(correct);
+                  setSourceItems(s);
+                  setTargetItems([]);
+                  setSelectedPanel(null);
+                  setSelectedText(null);
+                  setChecked(false);
+                }}
+                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm cursor-pointer"
+              >
+                ↺ تلاش مجدد
+              </button>
+            </>
+          )}
+        </div>
+        {(checked || (!isSimulator && showHint)) && <Explanation q={q} />}
       </div>
     );
   }
@@ -491,6 +957,7 @@ function DictationEngine({
   mode?: "simulator" | "practice";
 }) {
   const c = q.content;
+  const isPte = q.exam_type === "pte";
   const lang = langFor(q.exam_type);
   const isSimulator = mode === "simulator";
   const reference =
@@ -500,6 +967,8 @@ function DictationEngine({
   const [text, setText] = useState("");
   const [checked, setChecked] = useState(false);
   const [showScriptHint, setShowScriptHint] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const clipFallbackRef = useRef<string>("");
 
   useEffect(() => {
     setText("");
@@ -507,59 +976,200 @@ function DictationEngine({
     setShowScriptHint(false);
   }, [q.id, mode]);
 
+  const handleCut = async () => {
+    const ta = textareaRef.current;
+    if (!ta || checked) return;
+    const start = ta.selectionStart ?? 0;
+    const end = ta.selectionEnd ?? 0;
+    if (start === end) return;
+    const selected = text.slice(start, end);
+    clipFallbackRef.current = selected;
+    try {
+      await navigator.clipboard?.writeText(selected);
+    } catch {}
+    setText(text.slice(0, start) + text.slice(end));
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(start, start);
+    });
+  };
+
+  const handleCopy = async () => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart ?? 0;
+    const end = ta.selectionEnd ?? 0;
+    if (start === end) return;
+    const selected = text.slice(start, end);
+    clipFallbackRef.current = selected;
+    try {
+      await navigator.clipboard?.writeText(selected);
+    } catch {}
+    ta.focus();
+  };
+
+  const handlePaste = async () => {
+    const ta = textareaRef.current;
+    if (checked) return;
+    let clip = clipFallbackRef.current;
+    try {
+      const fromNav = await navigator.clipboard?.readText();
+      if (typeof fromNav === "string" && fromNav.length > 0) clip = fromNav;
+    } catch {}
+    if (!clip) return;
+    if (!ta) {
+      setText((prev) => prev + clip);
+      return;
+    }
+    const start = ta.selectionStart ?? text.length;
+    const end = ta.selectionEnd ?? text.length;
+    setText(text.slice(0, start) + clip + text.slice(end));
+    const caret = start + clip.length;
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(caret, caret);
+    });
+  };
+
   const diff = checked ? diffWords(reference, text) : null;
   const hit = diff ? diff.tokens.filter((t) => t.ok).length : 0;
+  const totalWordCount = countWords(text);
 
   return (
     <div className="space-y-5">
-      <div className={`${CARD} space-y-3`}>
-        {c.audio_script ? (
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <TtsButton
-              text={c.audio_script}
-              lang={lang}
-              singlePlay={isSimulator}
-              hideSpeed={isSimulator}
-              label={
-                isSimulator
-                  ? "🔊 Play Official Sentence (Plays Once)"
-                  : "🔊 پخش جمله دیکته"
-              }
-            />
-            {!isSimulator && (
-              <button
-                type="button"
-                onClick={() => setShowScriptHint((p) => !p)}
-                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-              >
-                {showScriptHint
-                  ? "👁️ پنهان کردن جمله اصلی"
-                  : "👁️ نمایش متن جمله (Practice Mode)"}
-              </button>
-            )}
-          </div>
-        ) : (
-          <p className="text-sm text-slate-500">متن صوتی ثبت نشده است.</p>
-        )}
-        {!isSimulator && showScriptHint && reference && (
-          <div
-            dir="ltr"
-            className="ltr-box p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-800 dark:text-slate-200"
-          >
-            {reference}
-          </div>
-        )}
-      </div>
+      {isPte && (
+        <div
+          dir="ltr"
+          className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed"
+        >
+          {PTE_FIB_INSTRUCTIONS.wfd}
+        </div>
+      )}
+
+      {isPte ? (
+        <div className="space-y-3">
+          {c.audio_script ? (
+            <>
+              <PteCoreMediaPlayer
+                text={c.audio_script}
+                audioUrl={c.audio_url}
+                lang={lang}
+                singlePlay={isSimulator}
+                countdownSeconds={4}
+                centered
+                resetKey={`${q.id}-${mode}`}
+              />
+              {!isSimulator && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowScriptHint((p) => !p)}
+                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                  >
+                    {showScriptHint
+                      ? "👁️ پنهان کردن جمله اصلی"
+                      : "👁️ نمایش متن جمله (Practice Mode)"}
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="text-sm text-slate-500 text-center">متن صوتی ثبت نشده است.</p>
+          )}
+          {!isSimulator && showScriptHint && reference && (
+            <div
+              dir="ltr"
+              className="ltr-box p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-800 dark:text-slate-200"
+            >
+              {reference}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className={`${CARD} space-y-3`}>
+          {c.audio_script ? (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <TtsButton
+                text={c.audio_script}
+                lang={lang}
+                singlePlay={isSimulator}
+                hideSpeed={isSimulator}
+                label={
+                  isSimulator
+                    ? "🔊 Play Official Sentence (Plays Once)"
+                    : "🔊 پخش جمله دیکته"
+                }
+              />
+              {!isSimulator && (
+                <button
+                  type="button"
+                  onClick={() => setShowScriptHint((p) => !p)}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {showScriptHint
+                    ? "👁️ پنهان کردن جمله اصلی"
+                    : "👁️ نمایش متن جمله (Practice Mode)"}
+                </button>
+              )}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500">متن صوتی ثبت نشده است.</p>
+          )}
+          {!isSimulator && showScriptHint && reference && (
+            <div
+              dir="ltr"
+              className="ltr-box p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-800 dark:text-slate-200"
+            >
+              {reference}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className={`${CARD} space-y-3`}>
         <textarea
+          ref={textareaRef}
           dir="ltr"
-          rows={3}
+          rows={4}
           value={text}
           disabled={checked}
           onChange={(e) => setText(e.target.value)}
           placeholder="Type the sentence exactly as you hear it (1 point per correct word)…"
           className="ltr-box w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-base"
         />
+        {isPte && (
+          <div dir="ltr" className="space-y-2">
+            {/* Official Pearson Cut (left) / Copy (center) / Paste (right) */}
+            <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+              <button
+                type="button"
+                disabled={checked}
+                onClick={handleCut}
+                className="px-4 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 transition cursor-pointer"
+              >
+                Cut
+              </button>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="px-4 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+              >
+                Copy
+              </button>
+              <button
+                type="button"
+                disabled={checked}
+                onClick={handlePaste}
+                className="px-4 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 transition cursor-pointer"
+              >
+                Paste
+              </button>
+            </div>
+            <div className="text-left text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums px-1">
+              Total Word Count: <span className="font-extrabold text-indigo-600 dark:text-indigo-400">{totalWordCount}</span>
+            </div>
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-3">
           {!checked ? (
             <button
@@ -618,6 +1228,7 @@ function HiwEngine({
   mode?: "simulator" | "practice";
 }) {
   const c = q.content;
+  const isPte = q.exam_type === "pte";
   const lang = langFor(q.exam_type);
   const isSimulator = mode === "simulator";
   const passage = c.passage_text ?? "";
@@ -689,57 +1300,110 @@ function HiwEngine({
 
   return (
     <div className="space-y-5">
-      <div className={`${CARD} space-y-3`}>
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {isPte && (
+        <div
+          dir="ltr"
+          className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed"
+        >
+          {PTE_FIB_INSTRUCTIONS.hiw}
+        </div>
+      )}
+
+      {isPte ? (
+        <div className="space-y-3">
           {audioScript ? (
-            <TtsButton
+            <PteCoreMediaPlayer
               text={audioScript}
+              audioUrl={c.audio_url}
               lang={lang}
               singlePlay={isSimulator}
-              hideSpeed={isSimulator}
-              label={
-                isSimulator
-                  ? "🔊 Play Official Audio (Plays Once)"
-                  : "🔊 پخش فایل صوتی (Highlight Incorrect Words)"
-              }
+              countdownSeconds={5}
+              centered
+              resetKey={`${q.id}-${mode}`}
             />
           ) : (
-            <p className="text-sm text-slate-500">فایل صوتی یافت نشد.</p>
+            <p className="text-sm text-slate-500 text-center">فایل صوتی یافت نشد.</p>
           )}
           {!isSimulator && (
-            <button
-              type="button"
-              onClick={() => setShowAudioScript((p) => !p)}
-              className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => setShowAudioScript((p) => !p)}
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+              >
+                {showAudioScript
+                  ? "👁️ پنهان کردن متن صوتی اصلی"
+                  : "👁️ نمایش متن صوتی اصلی (Practice Mode)"}
+              </button>
+            </div>
+          )}
+          {!isSimulator && showAudioScript && audioScript && (
+            <div
+              data-selectable-study-text="true"
+              data-study-unlocked="true"
+              dir="ltr"
+              className="ltr-box p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
             >
-              {showAudioScript
-                ? "👁️ پنهان کردن متن صوتی اصلی"
-                : "👁️ نمایش متن صوتی اصلی (Practice Mode)"}
-            </button>
+              <span className="font-bold text-amber-800 dark:text-amber-300 block mb-1">
+                Spoken Audio Script:
+              </span>
+              {audioScript}
+            </div>
           )}
         </div>
-
-        <p className="text-xs text-slate-500 dark:text-slate-400">
-          🎧 همزمان با گوش دادن به فایل صوتی، روی کلماتی از متن زیر که با صدای گوینده تفاوت دارند کلیک کنید تا هایلایت شوند.{" "}
-          <strong>
-            (نمره‌دهی رسمی Pearson: هر انتخاب درست ۱+ امتیاز، هر انتخاب اشتباه ۱- امتیاز، حداقل نمره ۰)
-          </strong>
-        </p>
-
-        {!isSimulator && showAudioScript && audioScript && (
-          <div
-            data-selectable-study-text="true"
-            data-study-unlocked="true"
-            dir="ltr"
-            className="ltr-box p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
-          >
-            <span className="font-bold text-amber-800 dark:text-amber-300 block mb-1">
-              Spoken Audio Script:
-            </span>
-            {audioScript}
+      ) : (
+        <div className={`${CARD} space-y-3`}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {audioScript ? (
+              <TtsButton
+                text={audioScript}
+                lang={lang}
+                singlePlay={isSimulator}
+                hideSpeed={isSimulator}
+                label={
+                  isSimulator
+                    ? "🔊 Play Official Audio (Plays Once)"
+                    : "🔊 پخش فایل صوتی (Highlight Incorrect Words)"
+                }
+              />
+            ) : (
+              <p className="text-sm text-slate-500">فایل صوتی یافت نشد.</p>
+            )}
+            {!isSimulator && (
+              <button
+                type="button"
+                onClick={() => setShowAudioScript((p) => !p)}
+                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+              >
+                {showAudioScript
+                  ? "👁️ پنهان کردن متن صوتی اصلی"
+                  : "👁️ نمایش متن صوتی اصلی (Practice Mode)"}
+              </button>
+            )}
           </div>
-        )}
-      </div>
+
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            🎧 همزمان با گوش دادن به فایل صوتی، روی کلماتی از متن زیر که با صدای گوینده تفاوت دارند کلیک کنید تا هایلایت شوند.{" "}
+            <strong>
+              (نمره‌دهی رسمی Pearson: هر انتخاب درست ۱+ امتیاز، هر انتخاب اشتباه ۱- امتیاز، حداقل نمره ۰)
+            </strong>
+          </p>
+
+          {!isSimulator && showAudioScript && audioScript && (
+            <div
+              data-selectable-study-text="true"
+              data-study-unlocked="true"
+              dir="ltr"
+              className="ltr-box p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
+            >
+              <span className="font-bold text-amber-800 dark:text-amber-300 block mb-1">
+                Spoken Audio Script:
+              </span>
+              {audioScript}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className={`${CARD} ltr-box space-y-4`}>
         <div className="leading-[2.3] text-lg select-none">

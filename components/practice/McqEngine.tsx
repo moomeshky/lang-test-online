@@ -9,7 +9,20 @@ import {
   pteCoreScoreToClb,
   type PteCoreSkill,
 } from "@/data/pteCoreOfficialSpec";
+import PteCoreMediaPlayer from "./PteCoreMediaPlayer";
 import { CARD, TtsButton, langFor } from "./shared";
+
+const PTE_MCQ_INSTRUCTIONS: Record<string, string> = {
+  mcm_r:
+    "Read the text and answer the question by selecting all the correct responses. More than one response is correct.",
+  mcs_r:
+    "Read the text and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+  mcm_l:
+    "Listen to the recording and answer the question by selecting all the correct responses. You will need to select more than one response.",
+  mcs_l:
+    "Listen to the recording and answer the multiple-choice question by selecting the correct response. Only one response is correct.",
+  smw: "You will hear a recording. At the end of the recording the last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
+};
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
@@ -150,6 +163,15 @@ export default function McqEngine({
           [qi]: cur.includes(opt) ? cur.filter((x) => x !== opt) : [...cur, opt],
         };
       });
+    } else if (isPte) {
+      // Official Pearson PTE Core single-choice: clicking selected option again deselects it
+      setPicked((p) => {
+        const cur = p[qi] ?? [];
+        return {
+          ...p,
+          [qi]: cur.includes(opt) ? [] : [opt],
+        };
+      });
     } else {
       const nextPicked = { ...picked, [qi]: [opt] };
       const nextLocked = { ...locked, [qi]: true };
@@ -160,7 +182,183 @@ export default function McqEngine({
   };
 
   const imageUrl = c.image_url || q.metadata?.image_url;
-  const hasSource = Boolean(c.passage_text || c.document_2 || c.audio_script || imageUrl);
+  const isPteListeningMcq =
+    isPte && (q.task_code === "mcm_l" || q.task_code === "mcs_l" || q.task_code === "smw");
+  const isPteReadingMcq = isPte && (q.task_code === "mcm_r" || q.task_code === "mcs_r");
+  const pteInstruction = isPte ? PTE_MCQ_INSTRUCTIONS[q.task_code] : undefined;
+  const hasSource = Boolean(
+    c.passage_text || c.document_2 || c.audio_script || imageUrl || isPteListeningMcq
+  );
+
+  // Official Pearson PTE Core Listening 2-column layout: Options LEFT, Media Player RIGHT
+  if (isPteListeningMcq) {
+    const countdownSec =
+      q.task_code === "mcm_l" ? 7 : q.task_code === "mcs_l" ? 5 : 3;
+    return (
+      <div dir="ltr" className="space-y-4">
+        {pteInstruction && (
+          <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+            {pteInstruction}
+          </div>
+        )}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* LEFT: Question + Checkboxes/Radios */}
+          <div className="lg:col-span-7 space-y-4">
+            {items.map((it, qi) => {
+              const want = toArray(it.correct_answer);
+              const multi = q.task_code === "mcm_l" || want.length > 1;
+              const sel = picked[qi] ?? [];
+              const isLocked = Boolean(locked[qi]);
+              return (
+                <div key={qi} className={`${CARD} space-y-3`}>
+                  {it.prompt && (
+                    <p className="ltr-box text-base font-bold text-slate-900 dark:text-white leading-relaxed">
+                      {items.length > 1 && <span className="text-slate-400 me-2">{qi + 1}.</span>}
+                      {it.prompt}
+                    </p>
+                  )}
+                  <div className="ltr-box space-y-2">
+                    {it.options.map((o, oi) => {
+                      const isSel = sel.includes(o);
+                      const isRight = want.includes(o);
+                      const tone = isLocked
+                        ? isRight
+                          ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200"
+                          : isSel
+                            ? "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-950/50 dark:text-rose-200"
+                            : "border-slate-200 dark:border-slate-700 opacity-70"
+                        : isSel
+                          ? "border-amber-400 bg-amber-100/90 text-slate-900 dark:bg-amber-900/50 dark:text-amber-50 dark:border-amber-500"
+                          : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60";
+                      return (
+                        <button
+                          key={oi}
+                          type="button"
+                          onClick={() => choose(qi, o, multi)}
+                          className={`w-full flex items-start gap-3 text-start p-3 rounded-lg border text-sm transition cursor-pointer ${tone}`}
+                        >
+                          <span
+                            className={`mt-0.5 w-4 h-4 shrink-0 border-2 flex items-center justify-center ${
+                              multi ? "rounded" : "rounded-full"
+                            } ${
+                              isSel
+                                ? "border-amber-600 bg-amber-500 text-white"
+                                : "border-slate-400 dark:border-slate-500 bg-white dark:bg-slate-900"
+                            }`}
+                          >
+                            {isSel && (
+                              multi ? (
+                                <span className="text-[10px] font-black leading-none">✓</span>
+                              ) : (
+                                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                              )
+                            )}
+                          </span>
+                          <span className="leading-relaxed flex-1">{o}</span>
+                          {isLocked && isRight && (
+                            <span className="text-xs font-bold text-emerald-700 shrink-0">
+                              {isSel ? "✓ (+1)" : "✓ Correct"}
+                            </span>
+                          )}
+                          {isLocked && !isRight && isSel && (
+                            <span className="text-xs font-bold text-rose-700 shrink-0">
+                              ✗ ({multi && applyNegativeMarking ? "-1" : "0"})
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {!isLocked && (
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <span className="text-[11px] text-slate-500">
+                        {multi
+                          ? "Select all correct options (+1 / -1, min 0)"
+                          : "Click a selected option again to deselect"}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={sel.length === 0}
+                        onClick={() => {
+                          const nextLocked = { ...locked, [qi]: true };
+                          setLocked(nextLocked);
+                          recordIfAllLocked(nextLocked, picked);
+                        }}
+                        className="px-4 py-2 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-xs sm:text-sm font-semibold disabled:opacity-50 cursor-pointer"
+                      >
+                        ✓ بررسی پاسخ
+                      </button>
+                    </div>
+                  )}
+                  {isLocked && it.explanation_fa && (
+                    <p dir="rtl" className="p-3 rounded-xl bg-[var(--theme-surface)] text-sm whitespace-pre-line">
+                      💡 {it.explanation_fa}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+
+            {answered === items.length && (
+              <div dir="rtl" className="ui-card dark:!bg-slate-900 !p-4 flex flex-wrap items-center justify-between gap-3 text-sm font-semibold">
+                <div>
+                  امتیاز کسب‌شده:{" "}
+                  <span className="ltr-box inline-block px-2.5 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                    {totalEarnedPoints} / {totalMaxPoints}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPicked({});
+                    setLocked({});
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"
+                >
+                  ↺ تلاش مجدد
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT: Official Pearson Media Player (Optional Video/Image + Status + Volume + Green Bar) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-20 space-y-3">
+            <PteCoreMediaPlayer
+              text={c.audio_script || ""}
+              audioUrl={c.audio_url}
+              imageUrl={imageUrl}
+              lang={lang}
+              singlePlay={isSimulator}
+              countdownSeconds={countdownSec}
+              playBeepAtEnd={isSmw}
+              resetKey={`${q.id}-${mode}`}
+            />
+            {c.audio_script && (!isSimulator || answered === items.length) && (
+              <div dir="rtl" className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setShowScript((p) => !p)}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {showScript ? "👁️ پنهان کردن متن صوتی (Transcript)" : "👁️ نمایش متن صوتی (Transcript)"}
+                </button>
+                {showScript && (
+                  <div
+                    dir="ltr"
+                    data-selectable-study-text="true"
+                    data-study-unlocked="true"
+                    className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
+                  >
+                    {c.audio_script}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div dir="ltr" className={`grid grid-cols-1 ${hasSource ? "lg:grid-cols-2" : ""} gap-5 items-start`}>
@@ -236,9 +434,16 @@ export default function McqEngine({
       )}
 
       <div className="space-y-4">
+        {isPteReadingMcq && pteInstruction && (
+          <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-relaxed">
+            {pteInstruction}
+          </div>
+        )}
         {items.map((it, qi) => {
           const want = toArray(it.correct_answer);
-          const multi = want.length > 1;
+          const multi = isPteReadingMcq
+            ? q.task_code === "mcm_r"
+            : want.length > 1;
           const sel = picked[qi] ?? [];
           const isLocked = Boolean(locked[qi]);
           return (
@@ -268,7 +473,9 @@ export default function McqEngine({
                         ? "border-rose-500 bg-rose-50 text-rose-900"
                         : "border-slate-200 opacity-70"
                     : isSel
-                      ? "border-indigo-500 bg-indigo-50"
+                      ? isPteReadingMcq
+                        ? "border-amber-400 bg-amber-100/90 text-slate-900 dark:bg-amber-900/50 dark:text-amber-50 dark:border-amber-500"
+                        : "border-indigo-500 bg-indigo-50"
                       : "border-slate-200 dark:border-slate-700 hover:border-indigo-300";
                   return (
                     <button
@@ -277,9 +484,29 @@ export default function McqEngine({
                       onClick={() => choose(qi, o, multi)}
                       className={`w-full flex items-start gap-3 text-start p-3 rounded-xl border text-sm transition cursor-pointer ${tone}`}
                     >
-                      <span className="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
-                        {LETTERS[oi]}
-                      </span>
+                      {isPteReadingMcq ? (
+                        <span
+                          className={`mt-0.5 w-4 h-4 shrink-0 border-2 flex items-center justify-center ${
+                            multi ? "rounded" : "rounded-full"
+                          } ${
+                            isSel
+                              ? "border-amber-600 bg-amber-500 text-white"
+                              : "border-slate-400 dark:border-slate-500 bg-white dark:bg-slate-900"
+                          }`}
+                        >
+                          {isSel && (
+                            multi ? (
+                              <span className="text-[10px] font-black leading-none">✓</span>
+                            ) : (
+                              <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                            )
+                          )}
+                        </span>
+                      ) : (
+                        <span className="w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                          {LETTERS[oi]}
+                        </span>
+                      )}
                       <span className="leading-relaxed flex-1">{o}</span>
                       {isLocked && isRight && (
                         <span className="text-xs font-bold text-emerald-700 shrink-0">
@@ -295,19 +522,26 @@ export default function McqEngine({
                   );
                 })}
               </div>
-              {multi && !isLocked && (
-                <button
-                  type="button"
-                  disabled={sel.length === 0}
-                  onClick={() => {
-                    const nextLocked = { ...locked, [qi]: true };
-                    setLocked(nextLocked);
-                    recordIfAllLocked(nextLocked, picked);
-                  }}
-                  className="px-4 py-2 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
-                >
-                  ✓ بررسی پاسخ
-                </button>
+              {(multi || isPteReadingMcq) && !isLocked && (
+                <div className="flex items-center justify-between gap-2">
+                  {isPteReadingMcq && !multi && (
+                    <span className="text-[11px] text-slate-500">
+                      Click a selected option again to deselect
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    disabled={sel.length === 0}
+                    onClick={() => {
+                      const nextLocked = { ...locked, [qi]: true };
+                      setLocked(nextLocked);
+                      recordIfAllLocked(nextLocked, picked);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-[var(--theme-primary)] hover:opacity-90 text-white text-sm font-medium disabled:opacity-50 cursor-pointer"
+                  >
+                    ✓ بررسی پاسخ
+                  </button>
+                </div>
               )}
               {isLocked && it.explanation_fa && (
                 <p className="p-3 rounded-xl bg-[var(--theme-surface)] text-sm whitespace-pre-line">

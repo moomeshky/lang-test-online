@@ -11,6 +11,7 @@ import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import GhostWritingEditor from "@/components/practice/GhostWritingEditor";
+import PteCoreMediaPlayer from "@/components/practice/PteCoreMediaPlayer";
 import {
   CARD,
   TabBar,
@@ -46,6 +47,9 @@ export default function WritingEngine({
     ["swt", "we", "sst", "summarize_written_text", "write_email", "summarize_spoken_text"].includes(
       q.task_code
     );
+  const isPteSst =
+    q.exam_type === "pte" &&
+    (q.task_code === "sst" || q.task_code === "summarize_spoken_text");
   const liveWordCount = text.trim() ? text.trim().split(/\s+/).filter(Boolean).length : 0;
 
   const getEditorTextarea = (): HTMLTextAreaElement | null =>
@@ -235,9 +239,57 @@ export default function WritingEngine({
         ]}
       />
 
+      {/* Official Pearson PTE Core SST Top 2-Line Instruction */}
+      {isPteSst && (
+        <div
+          dir="ltr"
+          className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed space-y-1"
+        >
+          <p className="font-semibold">
+            You will hear a short report. Write a summary for a fellow student who was not present. You should write 20–30 words.
+          </p>
+          <p className="text-slate-600 dark:text-slate-300">
+            You have 8 minutes to finish this task. Your response will be judged on the quality of your writing and on how well your response presents the key points presented in the report.
+          </p>
+        </div>
+      )}
+
       {/* Source material */}
       <div className={`${isSimulator ? "rounded-sm border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs" : `${CARD} p-6`} ltr-box space-y-4`}>
-        {c.audio_script && (
+        {c.audio_script && isPteSst ? (
+          <div className="space-y-3">
+            <PteCoreMediaPlayer
+              text={c.audio_script}
+              audioUrl={c.audio_url}
+              lang={lang}
+              singlePlay={isSimulator}
+              countdownSeconds={5}
+              centered
+              resetKey={`${q.id}-${mode}`}
+            />
+            {(!isSimulator || Boolean(evaluation)) && (
+              <div dir="rtl" className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowTranscript((p) => !p)}
+                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                >
+                  {showTranscript
+                    ? "👁️ پنهان کردن متن صوتی (Transcript)"
+                    : "👁️ نمایش متن فایل صوتی (Transcript)"}
+                </button>
+              </div>
+            )}
+            {showTranscript && (!isSimulator || Boolean(evaluation)) && (
+              <div
+                dir="ltr"
+                className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
+              >
+                {c.audio_script}
+              </div>
+            )}
+          </div>
+        ) : c.audio_script ? (
           <div className="rtl-fa space-y-3" dir="rtl">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <TtsButton
@@ -274,7 +326,7 @@ export default function WritingEngine({
               </div>
             )}
           </div>
-        )}
+        ) : null}
         {c.passage_text && (
           <p className="text-lg leading-relaxed whitespace-pre-line">
             {c.passage_text}
@@ -417,36 +469,34 @@ export default function WritingEngine({
               />
 
               {isPteWritingSummary && (
-                <div
-                  dir="ltr"
-                  className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs"
-                >
-                  <div className="flex items-center gap-1.5">
+                <div dir="ltr" className="space-y-2">
+                  {/* Official Pearson Cut (left) / Copy (center) / Paste (right) */}
+                  <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
                     <button
                       type="button"
                       onClick={handlePteCut}
-                      className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                      className="px-4 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                     >
                       Cut
                     </button>
                     <button
                       type="button"
                       onClick={handlePteCopy}
-                      className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                      className="px-4 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                     >
                       Copy
                     </button>
                     <button
                       type="button"
                       onClick={handlePtePaste}
-                      className="px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                      className="px-4 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                     >
                       Paste
                     </button>
                   </div>
-                  <span className="font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+                  <div className="text-left text-xs font-semibold text-slate-700 dark:text-slate-200 tabular-nums px-1">
                     Total Word Count: <span className="font-extrabold text-indigo-600 dark:text-indigo-400">{liveWordCount}</span>
-                  </span>
+                  </div>
                 </div>
               )}
             </div>
