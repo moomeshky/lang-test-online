@@ -23,6 +23,7 @@ import type { SpeakingEvaluationResponse } from "@/app/api/ai/evaluate-speaking/
 
 export interface SpeakingFeedbackCardProps {
   evaluation?: SpeakingEvaluationResponse | null;
+  evaluationError?: string | null;
   isLoadingEvaluation?: boolean;
   transcript: string;
   targetText?: string;
@@ -258,6 +259,7 @@ function alignTargetWithTranscript(
 
 export default function SpeakingFeedbackCard({
   evaluation,
+  evaluationError = null,
   isLoadingEvaluation = false,
   transcript,
   targetText,
@@ -698,6 +700,93 @@ export default function SpeakingFeedbackCard({
   const checkIconClass = isPersistedToCloud
     ? "w-4 h-4 text-emerald-500"
     : "w-4 h-4 text-text-muted";
+
+  // Clean error state when AI evaluation failed (never render an empty AI Score Report)
+  if (!isLoadingEvaluation && !evaluation) {
+    return (
+      <div
+        className={`rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-card shadow-md overflow-hidden transition-all p-5 space-y-4 ${className}`}
+        dir="rtl"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400" />
+            </div>
+            <div className="space-y-1">
+              <h2 className="text-sm sm:text-base font-extrabold text-rose-700 dark:text-rose-300">
+                ارزیابی هوشمند گفتار انجام نشد
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                {evaluationError ||
+                  "سرویس ارزیابی گفتاری هوشمند با خطا مواجه شد و هیچ نمره‌ای ثبت نشد. لطفاً دوباره تلاش کنید."}
+              </p>
+            </div>
+          </div>
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-lg border border-card-border bg-card hover:bg-surface text-text-muted hover:text-text-main transition cursor-pointer shrink-0"
+              title="بستن"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        {recordedAudioUrl && (
+          <div className="rounded-xl border border-card-border bg-surface/50 p-3">
+            <audio controls src={recordedAudioUrl} className="w-full h-9" />
+          </div>
+        )}
+
+        {transcript.trim() && (
+          <div className="rounded-xl border border-card-border bg-surface/40 p-3.5 space-y-2">
+            <div className="flex items-center justify-between gap-2 text-xs font-bold text-text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-slate-400" />
+                <span>متن پیاده‌شده (بدون نمره‌دهی AI)</span>
+              </span>
+              <span dir="ltr" className="font-mono text-[11px]">
+                {wordCount} words • {Math.round(durationSeconds)}s
+              </span>
+            </div>
+            <p
+              dir="ltr"
+              className="text-xs sm:text-sm font-en text-text-main leading-relaxed whitespace-pre-wrap"
+            >
+              {transcript}
+            </p>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-card-border">
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 text-xs font-bold transition cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>تلاش مجدد</span>
+            </button>
+          )}
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface hover:bg-surface/80 text-text-main text-xs font-bold transition cursor-pointer border border-card-border"
+            >
+              <span>بستن</span>
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

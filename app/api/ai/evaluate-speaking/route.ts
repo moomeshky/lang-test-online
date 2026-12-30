@@ -1660,67 +1660,86 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
         }
       }
 
-      if (!rawText.trim() && lastErr) {
+      if (!rawText.trim() && lastErr && !geminiKey) {
         throw lastErr;
       }
-    } else if (geminiKey) {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`;
-      const GEMINI_RETRY_DELAYS_MS = [1200, 2400];
+    }
+
+    if (!rawText.trim() && geminiKey) {
+      const GEMINI_MODELS = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash",
+      ];
+      const GEMINI_RETRY_DELAYS_MS = [1000, 2000];
       let lastGemErr: unknown = null;
-      for (let attempt = 1; attempt <= GEMINI_RETRY_DELAYS_MS.length + 1; attempt++) {
-        try {
-          const res = await fetch(geminiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [
-                {
-                  role: "user",
-                  parts: [{ text: `${guardedSystemPrompt}\n\n${userPrompt}` }],
+
+      for (const model of GEMINI_MODELS) {
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+        for (let attempt = 1; attempt <= GEMINI_RETRY_DELAYS_MS.length + 1; attempt++) {
+          try {
+            const res = await fetch(geminiUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [
+                  {
+                    role: "user",
+                    parts: [{ text: `${guardedSystemPrompt}\n\n${userPrompt}` }],
+                  },
+                ],
+                generationConfig: {
+                  temperature: 0.1,
+                  responseMimeType: "application/json",
                 },
-              ],
-              generationConfig: {
-                temperature: 0.1,
-                responseMimeType: "application/json",
-              },
-            }),
-          });
+              }),
+            });
 
-          if (!res.ok) {
-            const errBody = await res.text().catch(() => "");
-            const isTransient = res.status === 429 || res.status === 503;
-            const err = new Error(`Gemini error ${res.status}: ${errBody.slice(0, 200)}`) as Error & {
-              isTransient?: boolean;
-            };
-            err.isTransient = isTransient;
-            throw err;
-          }
+            if (!res.ok) {
+              const errBody = await res.text().catch(() => "");
+              const isTransient = res.status === 429 || res.status === 503;
+              const isModelUnavailable = res.status === 404 || res.status === 400;
+              const err = new Error(`Gemini (${model}) error ${res.status}: ${errBody.slice(0, 200)}`) as Error & {
+                isTransient?: boolean;
+                isModelUnavailable?: boolean;
+              };
+              err.isTransient = isTransient;
+              err.isModelUnavailable = isModelUnavailable;
+              throw err;
+            }
 
-          const data = await res.json();
-          const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-          if (!candidateText.trim()) {
-            throw new Error("Gemini returned empty response text");
-          }
-          // Verify JSON parses cleanly before exiting retry loop
-          const maybeCleaned = candidateText
-            .trim()
-            .replace(/^```json\s*/i, "")
-            .replace(/^```\s*/i, "")
-            .replace(/```$/, "")
-            .trim();
-          JSON.parse(maybeCleaned);
-          rawText = maybeCleaned;
-          lastGemErr = null;
-          break;
-        } catch (gemErr: any) {
-          lastGemErr = gemErr;
-          console.warn(`[evaluate-speaking] Gemini attempt ${attempt} failed:`, gemErr);
-          const delayMs = GEMINI_RETRY_DELAYS_MS[attempt - 1];
-          if (delayMs !== undefined) {
-            await new Promise((r) => setTimeout(r, gemErr?.isTransient ? delayMs : 800));
+            const data = await res.json();
+            const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            if (!candidateText.trim()) {
+              throw new Error(`Gemini (${model}) returned empty response text`);
+            }
+            // Verify JSON parses cleanly before exiting retry loop
+            const maybeCleaned = candidateText
+              .trim()
+              .replace(/^```json\s*/i, "")
+              .replace(/^```\s*/i, "")
+              .replace(/```$/, "")
+              .trim();
+            JSON.parse(maybeCleaned);
+            rawText = maybeCleaned;
+            lastGemErr = null;
+            break;
+          } catch (gemErr: any) {
+            lastGemErr = gemErr;
+            console.warn(`[evaluate-speaking] Gemini (${model}) attempt ${attempt} failed:`, gemErr);
+            if (gemErr?.isModelUnavailable) {
+              break; // Immediately move to next model on 404/400
+            }
+            const delayMs = GEMINI_RETRY_DELAYS_MS[attempt - 1];
+            if (delayMs !== undefined) {
+              await new Promise((r) => setTimeout(r, gemErr?.isTransient ? delayMs : 600));
+            }
           }
         }
+        if (rawText.trim()) break;
       }
+
       if (!rawText.trim() && lastGemErr) {
         throw lastGemErr;
       }
