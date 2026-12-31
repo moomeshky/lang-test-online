@@ -1130,7 +1130,9 @@ export default function SpeakingFeedbackCard({
                 <span>✏️ اصلاحات گرامری و واژگانی گفتار شما (Grammar &amp; Phrasing Upgrades):</span>
               </div>
               <div className="space-y-2">
-                {effectiveSpeechErrors.map((err, idx) => (
+                {effectiveSpeechErrors.map((err, idx) => {
+                  const correctionIsPersian = /[\u0600-\u06FF]/.test(err.correction || "");
+                  return (
                   <div
                     key={idx}
                     className="p-2.5 rounded-lg bg-card border border-card-border space-y-1"
@@ -1142,22 +1144,27 @@ export default function SpeakingFeedbackCard({
                       <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-600 dark:text-rose-400 line-through font-semibold">
                         {err.phrase}
                       </span>
-                      <span className="text-text-muted font-bold">→</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/25">
-                        {err.correction}
-                      </span>
+                      {err.correction && !correctionIsPersian && (
+                        <>
+                          <span className="text-text-muted font-bold">→</span>
+                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/25">
+                            {err.correction}
+                          </span>
+                        </>
+                      )}
                     </div>
-                    {err.explanation && (
+                    {(err.explanation || (correctionIsPersian && err.correction)) && (
                       <p
                         dir="rtl"
                         className="text-xs text-text-muted leading-relaxed"
                         style={{ unicodeBidi: "plaintext" }}
                       >
-                        💡 {err.explanation}
+                        💡 {err.explanation || err.correction}
                       </p>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

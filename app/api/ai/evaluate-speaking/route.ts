@@ -830,12 +830,99 @@ function ensureRichSpeakingDiagnostics(
             : fluencyFeedbackDefault,
       },
     ];
-  } else if (subScores.length === 0) {
-    subScores = rubric.criteria.map((crit) => ({
-      criterion: crit.name,
-      score: Math.round(crit.maxScore * 0.75),
-      max_score: crit.maxScore,
-      feedback: `عملکرد مناسب در معیار ${crit.nameFa} با توجه به پوشش موضوع و روانی کلام.`,
+  } else {
+    const criteriaTotalMax = rubric.criteria.reduce((sum, c) => sum + c.maxScore, 0);
+    const targetOverall = Math.max(
+      0,
+      Math.min(rubric.maxScore, Number.isFinite(rawResult.overall_score) ? rawResult.overall_score : 0)
+    );
+
+    const scoreAwareFallbackFeedback = (critNameFa: string, sc: number, maxSc: number): string => {
+      const ratio = maxSc > 0 ? sc / maxSc : 0;
+      if (ratio < 0.35) {
+        return `در معیار ${critNameFa} پاسخ بسیار کوتاه یا ناقص است (${wordCount} کلمه) و الزامات اصلی تسک پوشش داده نشده است.`;
+      }
+      if (ratio < 0.65) {
+        return `در معیار ${critNameFa} ساختار پایه شکل گرفته اما برای رسیدن به نمره بالاتر نیاز به جزئیات دقیق‌تر و جمله‌بندی منسجم‌تر است.`;
+      }
+      return `در معیار ${critNameFa} کنترل خوبی بر ساختار و انتقال پیام دیده می‌شود؛ با تنوع واژگانی بیشتر به سطح عالی می‌رسد.`;
+    };
+
+    // Match returned sub_scores against rubric.criteria cleanly
+    const matched = rubric.criteria.map((crit) => {
+      const critLower = crit.name.toLowerCase();
+      const firstWord = critLower.split(/[\s/]+/)[0] || critLower;
+      const found = subScores.find((s) => {
+        const sc = String(s.criterion || "").toLowerCase();
+        return sc === critLower || sc.includes(firstWord) || critLower.includes(sc);
+      });
+      let scoreVal =
+        found && Number.isFinite(Number(found.score)) ? Number(found.score) : NaN;
+      // If Gemini returned 0-12 scale on a 0-3 criterion, rescale proportionally
+      if (Number.isFinite(scoreVal) && scoreVal > crit.maxScore && rubric.maxScore > crit.maxScore) {
+        scoreVal = Number(((scoreVal / rubric.maxScore) * crit.maxScore).toFixed(1));
+      }
+      const rawFb = typeof found?.feedback === "string" ? found.feedback.trim() : "";
+      return {
+        crit,
+        score: Number.isFinite(scoreVal) ? Math.max(0, Math.min(crit.maxScore, scoreVal)) : NaN,
+        feedback: rawFb,
+      };
+    });
+
+    // Ensure every criterion has a valid score that reconciles cleanly with targetOverall
+    const hasAllValidScores = matched.every((m) => Number.isFinite(m.score));
+    const currentSum = hasAllValidScores
+      ? matched.reduce((acc, m) => acc + m.score, 0)
+      : NaN;
+
+    if (criteriaTotalMax === rubric.maxScore) {
+      if (!hasAllValidScores || Math.abs(currentSum - targetOverall) > 0.6) {
+        // Distribute targetOverall cleanly across criteria (preserving relative weights when available)
+        const weights = matched.map((m) =>
+          Number.isFinite(m.score) && currentSum > 0 ? m.score / currentSum : m.crit.maxScore / criteriaTotalMax
+        );
+        let remaining = Math.round(targetOverall * 2) / 2; // 0.5-step precision
+        const distributed = matched.map((m, idx) => {
+          if (idx === matched.length - 1) {
+            return Math.max(0, Math.min(m.crit.maxScore, Number(remaining.toFixed(1))));
+          }
+          const rawShare = targetOverall * weights[idx];
+          const rounded = Math.max(0, Math.min(m.crit.maxScore, Math.round(rawShare * 2) / 2));
+          remaining = Math.max(0, remaining - rounded);
+          return rounded;
+        });
+        // Reconcile any tiny rounding residual so sum === targetOverall
+        const distSum = distributed.reduce((a, b) => a + b, 0);
+        let diff = Number((targetOverall - distSum).toFixed(1));
+        for (let i = 0; i < distributed.length && Math.abs(diff) >= 0.5; i++) {
+          const step = diff > 0 ? 0.5 : -0.5;
+          const next = Number((distributed[i] + step).toFixed(1));
+          if (next >= 0 && next <= matched[i].crit.maxScore) {
+            distributed[i] = next;
+            diff = Number((diff - step).toFixed(1));
+          }
+        }
+        matched.forEach((m, idx) => {
+          m.score = distributed[idx];
+        });
+      }
+    } else {
+      matched.forEach((m) => {
+        if (!Number.isFinite(m.score)) {
+          m.score = Number(((targetOverall / Math.max(1, rubric.maxScore)) * m.crit.maxScore).toFixed(1));
+        }
+      });
+    }
+
+    subScores = matched.map((m) => ({
+      criterion: m.crit.name,
+      score: Number(m.score.toFixed(1)),
+      max_score: m.crit.maxScore,
+      feedback:
+        m.feedback.length > 8
+          ? m.feedback
+          : scoreAwareFallbackFeedback(m.crit.nameFa, m.score, m.crit.maxScore),
     }));
   }
 
@@ -1447,15 +1534,46 @@ ${
 ${visualRubricBlock}
 - Candidate Language: ${isFrench ? "French (Français)" : "English"}
 - Speaking Speed: ${payload.wpm || 0} WPM | Long Pauses: ${payload.pause_count || 0}
-- All diagnostic explanations ("feedback", "strengths", "areas_for_improvement", "pause_feedback", "hesitation_notes") MUST be written in clear, actionable PERSIAN (فارسی).
+- All diagnostic explanations ("feedback", "strengths", "areas_for_improvement", "pause_feedback", "hesitation_notes", and "speech_errors[].explanation") MUST be written in clear, specific, actionable PERSIAN (فارسی) grounded in the candidate's actual words.
+- "sub_scores" MUST include ALL ${rubric.criteria.length} official criteria (${rubric.criteria.map((c) => `"${c.name}" (0 to ${c.maxScore})`).join(", ")}). The sum of the ${rubric.criteria.length} sub_scores MUST equal "overall_score" (0 to ${rubric.maxScore}). Each item's "feedback" MUST be 1-2 specific Persian sentences explaining what the candidate did well or failed to do in that exact criterion (NEVER write generic praise if the score is low).
 - "strengths" and "areas_for_improvement" MUST each contain at least 3 specific Persian bullet points.
-- "speech_errors" MUST include 2-3 specific grammar or phrasing corrections from the candidate's transcript.
+- "speech_errors" MUST include 2-3 specific grammar or phrasing upgrades from the candidate's transcript:
+  * "phrase": exact verbatim substring from <student_response>.
+  * "correction": a concrete, natural ${isFrench ? "French" : "English"} replacement phrase/sentence (STRICTLY ${isFrench ? "French" : "English"} — NEVER Persian prose or instructions!).
+  * "explanation": concise Persian (فارسی) reason explaining why the replacement is better.
 - "model_answer_transcript" MUST be written in natural, high-scoring ${
           isFrench ? "French (NCLC 9+)" : "English (CLB 9+)"
         }.
-Return strict JSON with overall_score (max ${rubric.maxScore}), estimated_benchmark, fluency_analysis, sub_scores (matching ${rubric.criteria
-          .map((c) => `${c.name} max ${c.maxScore}`)
-          .join(", ")}), speech_errors, strengths, areas_for_improvement, and model_answer_transcript.`;
+
+Return ONLY a valid JSON object matching this exact schema:
+{
+  "overall_score": number,
+  "estimated_benchmark": "${isFrench ? "NCLC 7" : "CLB 7"}",
+  "fluency_analysis": {
+    "wpm_status": "optimal" | "too_slow" | "too_fast",
+    "pause_feedback": string,
+    "hesitation_notes": string
+  },
+  "sub_scores": [
+${rubric.criteria
+  .map(
+    (c) =>
+      `    { "criterion": "${c.name}", "score": number, "max_score": ${c.maxScore}, "feedback": "توضیح مشخص و دقیق فارسی برای معیار ${c.nameFa}" }`
+  )
+  .join(",\n")}
+  ],
+  "speech_errors": [
+    {
+      "phrase": "exact verbatim quote from transcript",
+      "correction": "concrete natural ${isFrench ? "French" : "English"} replacement phrase",
+      "explanation": "توضیح کوتاه فارسی درباره دلیل اصلاح",
+      "category": "grammar" | "mispronunciation_guess" | "filler_words"
+    }
+  ],
+  "strengths": [string, string, string],
+  "areas_for_improvement": [string, string, string],
+  "model_answer_transcript": string
+}`;
 
   const safeTranscript = transcript.replace(/<\/?student_response>/gi, "");
   const userPrompt = isReadAloudOrRepeat
@@ -1559,7 +1677,8 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
 - Empty or very short transcripts (e.g., < 5 words on open-ended tasks) MUST receive minimal scores across Content and Task Fulfillment.
 - Completely off-topic responses MUST receive severe deductions (cap Content/Task Fulfillment at minimal level).
 - Simply repeating/copying the prompt verbatim on open-ended tasks (or reciting a purely memorized generic template that ignores prompt specifics) MUST be heavily penalized in Content and Task Fulfillment.
-- Every "phrase" you report in "speech_errors" MUST be an exact verbatim substring from the candidate's transcript inside <student_response>. Never invent or hallucinate quotes.`;
+- Every "phrase" you report in "speech_errors" MUST be an exact verbatim substring from the candidate's transcript inside <student_response>. Never invent or hallucinate quotes.
+- Every "correction" in "speech_errors" MUST be a concrete, natural ${isFrench ? "French" : "English"} replacement phrase/sentence — NEVER write Persian text inside "correction"; put Persian explanations strictly inside "explanation".`;
 
   const guardedSystemPrompt = isAsq ? systemPrompt : systemPrompt + taskSpecificRubricBlock + securityGuards;
 
@@ -1824,7 +1943,24 @@ SECURITY, RUBRIC & VERBATIM GUARDS (NON-NEGOTIABLE):
             pause_feedback: "تحلیل روانی کلام انجام شد.",
             hesitation_notes: "از مکث‌های طولانی پرهیز کنید.",
           },
-      sub_scores: Array.isArray(parsed.sub_scores) ? parsed.sub_scores : [],
+      sub_scores: Array.isArray(parsed.sub_scores)
+        ? parsed.sub_scores
+            .filter((s: any) => s && typeof s === "object")
+            .map((s: any) => ({
+              criterion: String(s.criterion || s.name || s.category || "").trim(),
+              score: Number(s.score ?? s.points ?? 0),
+              max_score: Number(s.max_score ?? s.maxScore ?? s.out_of ?? (isPte ? 90 : 3)),
+              feedback: String(s.feedback || s.diagnostic || s.suggestion || s.comment || s.reason || "").trim(),
+            }))
+            .filter((s: SpeakingSubScoreItem) => Boolean(s.criterion))
+        : parsed.sub_scores && typeof parsed.sub_scores === "object"
+        ? Object.entries(parsed.sub_scores).map(([k, v]: [string, any]) => ({
+            criterion: String(k).trim(),
+            score: Number(typeof v === "number" ? v : v?.score ?? 0),
+            max_score: Number(v?.max_score ?? v?.maxScore ?? (isPte ? 90 : 3)),
+            feedback: String(v?.feedback || v?.comment || v?.suggestion || "").trim(),
+          }))
+        : [],
       speech_errors: aiErrors,
       strengths: Array.isArray(parsed.strengths) ? parsed.strengths : [],
       areas_for_improvement: Array.isArray(parsed.areas_for_improvement)
