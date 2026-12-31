@@ -33,8 +33,8 @@ RENDERABLE_TYPES = {
 GEMINI_VISION_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-flash-lite-latest",
-    "gemini-2.5-flash-lite",
     "gemini-3.1-flash-lite",
+    "gemini-3.5-flash",
 ]
 
 PALETTE = [
@@ -314,7 +314,7 @@ def _draw_chart_on_axis(ax, data: dict, np, is_subchart: bool = False) -> None:
     if chart_type == "pie":
         vals = [float(v) for v in (series[0].get("values") or [])] if series else []
         colors = [SINGLE_BAR_PALETTE[i % len(SINGLE_BAR_PALETTE)] for i in range(len(vals))]
-        pie_res = ax.pie(
+        wedges, texts, *rest = ax.pie(
             vals,
             labels=labels if len(labels) == len(vals) else None,
             autopct=(lambda pct: f"{pct:.1f}%") if show_labels else None,
@@ -324,8 +324,9 @@ def _draw_chart_on_axis(ax, data: dict, np, is_subchart: bool = False) -> None:
             wedgeprops={"edgecolor": "#ffffff", "linewidth": 1.6},
             textprops={"fontsize": 10.5, "color": "#0f172a"},
         )
-        if show_labels and len(pie_res) == 3:
-            for at in pie_res[2]:
+        autotexts = rest[0] if rest else []
+        if show_labels and autotexts:
+            for at in autotexts:
                 at.set_color("#ffffff")
                 at.set_fontweight("bold")
                 at.set_fontsize(9.5)
