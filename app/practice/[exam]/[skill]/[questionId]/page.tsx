@@ -53,6 +53,45 @@ function WorkspaceInner() {
   const activeQuestionIdRef = React.useRef<string | null>(initialQidParam);
   const initialQParamRef = React.useRef<string | null>(initialQParam);
   const initialQidParamRef = React.useRef<string | null>(initialQidParam);
+  const questionsRef = React.useRef<ExamQuestion[]>([]);
+
+  useEffect(() => {
+    questionsRef.current = questions;
+  }, [questions]);
+
+  // Browser Back / Forward support: 1-click return to Catalog preserving URL filters, or sync exact qid
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPopState = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const nextQid = sp.get("qid");
+      const nextQIdx = sp.get("q");
+      if (!nextQid && nextQIdx === null) {
+        setView("catalog");
+        return;
+      }
+      const list = questionsRef.current;
+      if (list.length === 0) return;
+      let idx = -1;
+      if (nextQid) {
+        idx = list.findIndex((item) => item.id === nextQid);
+      }
+      if (idx < 0 && nextQIdx !== null) {
+        const parsed = Number(nextQIdx);
+        if (Number.isFinite(parsed) && parsed >= 0 && parsed < list.length) {
+          idx = parsed;
+        }
+      }
+      if (idx >= 0 && list[idx]) {
+        activeQuestionIdRef.current = list[idx].id;
+        setCurrentIndex(idx);
+        setQ(list[idx]);
+        setView("runner");
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   useEffect(() => {
     setIsMounted(true);
@@ -150,7 +189,9 @@ function WorkspaceInner() {
     activeQuestionIdRef.current = nextQ.id;
     setQ(nextQ);
     try {
-      const qs = new URLSearchParams(search.toString());
+      const qs = new URLSearchParams(
+        typeof window !== "undefined" ? window.location.search : search.toString()
+      );
       qs.set("qid", nextQ.id);
       qs.set("q", String(newIdx));
       qs.set("mode", effectiveMode);
@@ -243,7 +284,9 @@ function WorkspaceInner() {
           setQ(question);
           setView("runner");
           try {
-            const qs = new URLSearchParams(search.toString());
+            const qs = new URLSearchParams(
+              typeof window !== "undefined" ? window.location.search : search.toString()
+            );
             qs.set("qid", question.id);
             qs.set("q", String(safeIdx));
             qs.set("mode", effectiveMode);
@@ -270,11 +313,11 @@ function WorkspaceInner() {
     setView("catalog");
     if (typeof window !== "undefined") {
       try {
-        const qs = new URLSearchParams(search.toString());
+        const qs = new URLSearchParams(window.location.search);
         qs.delete("q");
         qs.delete("qid");
         const newQuery = qs.toString();
-        window.history.pushState(
+        window.history.replaceState(
           null,
           "",
           `${window.location.pathname}${newQuery ? `?${newQuery}` : ""}`

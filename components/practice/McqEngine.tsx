@@ -269,6 +269,11 @@ export default function McqEngine({
     });
     markQuestionAsSolved(q.id);
     const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+    const isPteObjective =
+      isPte &&
+      ["mcm_r", "mcm_l", "mcs_r", "mcs_l", "smw"].includes(
+        String(q.task_code || "").toLowerCase().replace(/-/g, "_")
+      );
     const scaled90 = Math.max(10, Math.round(10 + (pct / 100) * 80));
     let clb: string;
     if (isPte) {
@@ -282,7 +287,7 @@ export default function McqEngine({
     }
     recordLocalQuestionAttempt({
       questionId: q.id,
-      score: scaled90,
+      score: isPteObjective ? pct : scaled90,
       correctCount: totalEarned,
       totalCount: totalMax,
       benchmarkLevel: clb,

@@ -13,6 +13,8 @@ export interface TaskQuestionCardProps {
   displayNumber?: number | string;
   stats?: QuestionAttemptStats;
   isSolvedFallback?: boolean;
+  isBookmarked?: boolean;
+  onToggleBookmark?: (questionId: string) => void;
   onLaunch: (index: number, question: ExamQuestion) => void;
   exam?: string;
   topicBadge?: string;
@@ -21,12 +23,30 @@ export interface TaskQuestionCardProps {
   className?: string;
 }
 
+const PTE_OBJECTIVE_TASK_CODES = new Set([
+  "fib_rw",
+  "fib_r",
+  "fib_l",
+  "ro",
+  "rop",
+  "reorder_paragraphs",
+  "mcm_r",
+  "mcm_l",
+  "mcs_r",
+  "mcs_l",
+  "smw",
+  "hiw",
+  "asq",
+]);
+
 export default function TaskQuestionCard({
   question,
   index,
   displayNumber,
   stats,
   isSolvedFallback = false,
+  isBookmarked = false,
+  onToggleBookmark,
   onLaunch,
   exam,
   topicBadge,
@@ -82,11 +102,17 @@ export default function TaskQuestionCard({
     return sk;
   })();
   const isCelpipObjectiveLR = isCelpip && (inferredSkill === "listening" || inferredSkill === "reading");
+  const normalizedTaskCode = String(question.task_code || "")
+    .toLowerCase()
+    .trim()
+    .replace(/-/g, "_");
+  const isPteObjective = isPte && PTE_OBJECTIVE_TASK_CODES.has(normalizedTaskCode);
   const maxScore = isPte ? 90 : isCelpip ? 12 : 90;
   const rawCorrect =
     typeof stats?.correct_count === "number" ? stats.correct_count : null;
   const rawTotal =
     typeof stats?.total_count === "number" ? stats.total_count : null;
+  const hasRawPair = rawCorrect !== null && rawTotal !== null && rawTotal > 0;
   const celpipDisplayScore = isCelpip
     ? formatCelpipPracticeScore({
         skill: inferredSkill,
@@ -96,18 +122,38 @@ export default function TaskQuestionCard({
       })
     : null;
   const hasDisplayScore =
-    (rawCorrect !== null && rawTotal !== null && rawTotal > 0) ||
-    (rawScore !== null && rawScore > 0);
+    hasRawPair || (rawScore !== null && rawScore > 0);
   const scoreRatio =
-    isCelpipObjectiveLR && rawCorrect !== null && rawTotal && rawTotal > 0
+    hasRawPair
       ? rawCorrect / rawTotal
       : rawScore === null
       ? 0
+      : isPteObjective
+      ? rawScore > 100
+        ? 0
+        : rawScore / 100
       : isCelpipObjectiveLR
       ? rawScore / 100
       : isCelpip && rawScore > 12
       ? rawScore / 100
       : rawScore / maxScore;
+
+  const scoreToneClass =
+    scoreRatio >= 0.8
+      ? "text-emerald-600 dark:text-emerald-400"
+      : scoreRatio >= 0.5
+      ? "text-amber-600 dark:text-amber-400"
+      : "text-rose-600 dark:text-rose-400";
+
+  const rawDiff = String(question.difficulty || "").trim().toLowerCase();
+  const normalizedDifficulty: "Easy" | "Medium" | "Hard" | null =
+    rawDiff === "easy"
+      ? "Easy"
+      : rawDiff === "medium"
+      ? "Medium"
+      : rawDiff === "hard"
+      ? "Hard"
+      : null;
 
   // شماره سوال (مثلاً #4 یا #147) — جلوگیری از نمایش شناسه‌های طولانی مثل #pte-core-read-aloud-7e10...
   const resolveCleanQuestionNumber = (): string => {
@@ -177,37 +223,43 @@ export default function TaskQuestionCard({
         )}
       </div>
 
+      {/* ستون میانی خلوت: فقط پیل سطح سختی (در صورت وجود مقدار واقعی) */}
+      {normalizedDifficulty && (
+        <span
+          className={`hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border shrink-0 font-en ${
+            normalizedDifficulty === "Easy"
+              ? "bg-emerald-50/70 text-emerald-700/90 border-emerald-200/70 dark:bg-emerald-950/30 dark:text-emerald-300/90 dark:border-emerald-900/60"
+              : normalizedDifficulty === "Hard"
+              ? "bg-rose-50/70 text-rose-700/90 border-rose-200/70 dark:bg-rose-950/30 dark:text-rose-300/90 dark:border-rose-900/60"
+              : "bg-slate-100/80 text-slate-600 border-slate-200/80 dark:bg-slate-800/70 dark:text-slate-300 dark:border-slate-700/70"
+          }`}
+        >
+          {normalizedDifficulty}
+        </span>
+      )}
+
       {/* سمت راست (LTR): آخرین نمره (My Score) + دکمه Practice * N + نشانک */}
       <div className="flex items-center gap-4 sm:gap-6 shrink-0 font-en">
         {/* ستون نمره (My Score) */}
         <div className="min-w-[68px] text-right whitespace-nowrap">
           {hasDisplayScore ? (
             isCelpip && celpipDisplayScore ? (
-              <span
-                className={`text-xs sm:text-sm font-bold ${
-                  scoreRatio >= 0.85
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : scoreRatio >= 0.65
-                    ? "text-amber-600 dark:text-amber-400"
-                    : "text-rose-600 dark:text-rose-400"
-                }`}
-              >
+              <span className={`text-xs sm:text-sm font-bold ${scoreToneClass}`}>
                 {celpipDisplayScore}
               </span>
+            ) : isPteObjective ? (
+              hasRawPair ? (
+                <span className="text-xs sm:text-sm font-bold text-text-muted">
+                  <strong className={scoreToneClass}>{rawCorrect}</strong> / {rawTotal}
+                </span>
+              ) : (
+                <span className={`text-xs sm:text-sm font-bold ${scoreToneClass}`}>
+                  {Math.round(scoreRatio * 100)}%
+                </span>
+              )
             ) : (
               <span className="text-xs sm:text-sm font-bold text-text-muted">
-                <strong
-                  className={
-                    scoreRatio >= 0.85
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : scoreRatio >= 0.65
-                      ? "text-amber-600 dark:text-amber-400"
-                      : "text-rose-600 dark:text-rose-400"
-                  }
-                >
-                  {rawScore}
-                </strong>{" "}
-                / {maxScore}
+                <strong className={scoreToneClass}>{rawScore}</strong> / {maxScore}
               </span>
             )
           ) : (
@@ -241,7 +293,24 @@ export default function TaskQuestionCard({
             </button>
           )}
 
-          <Bookmark className="w-4 h-4 text-text-muted/30 hover:text-amber-500 transition-colors hidden sm:block" />
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggleBookmark?.(question.id);
+            }}
+            aria-label={isBookmarked ? "حذف از بوکمارک" : "افزودن به بوکمارک"}
+            title={isBookmarked ? "حذف از بوکمارک" : "ذخیره در بوکمارک"}
+            className="p-1 rounded-md transition-colors hidden sm:inline-flex items-center justify-center cursor-pointer hover:bg-amber-50 dark:hover:bg-amber-950/40"
+          >
+            <Bookmark
+              className={`w-4 h-4 transition-colors ${
+                isBookmarked
+                  ? "text-amber-500 fill-amber-500"
+                  : "text-text-muted/35 hover:text-amber-500"
+              }`}
+            />
+          </button>
         </div>
       </div>
     </div>

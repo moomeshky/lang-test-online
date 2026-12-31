@@ -17,9 +17,11 @@ import {
   LayoutGrid,
   Check,
   Lock,
+  Bookmark,
 } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import { resolveSourceType } from "@/lib/questionsRepo";
+import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
 import { getSupabaseClient } from "@/lib/supabase";
 import { usePlatform } from "@/components/PlatformContext";
 import {
@@ -133,7 +135,31 @@ export type QuickFilterTab =
   | "all"
   | "high_frequency"
   | "unsolved"
-  | "needs_improvement";
+  | "needs_improvement"
+  | "bookmarked";
+
+export type CatalogSortMode = "default" | "score" | "difficulty" | "newest";
+
+const BOOKMARKS_STORAGE_KEY = "clbtrack_bookmarked_questions_v1";
+
+function loadBookmarkedIds(): Set<string> {
+  if (typeof window === "undefined") return new Set();
+  try {
+    const raw = window.localStorage.getItem(BOOKMARKS_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? new Set(parsed.map((x) => String(x))) : new Set();
+  } catch {
+    return new Set();
+  }
+}
+
+function saveBookmarkedIds(ids: Set<string>): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(Array.from(ids)));
+  } catch {}
+}
 
 export default function TaskQuestionCatalog({
   exam,
@@ -338,12 +364,54 @@ export default function TaskQuestionCatalog({
     }
   };
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeTab, setActiveTab] = useState<QuickFilterTab>("all");
+  const readInitialUrlFilters = () => {
+    if (typeof window === "undefined") {
+      return {
+        search: "",
+        tab: "all" as QuickFilterTab,
+        sort: "default" as CatalogSortMode,
+        source: "all" as "all" | "official" | "recall" | "original",
+      };
+    }
+    const sp = new URLSearchParams(window.location.search);
+    const rawStatus = (sp.get("status") || "").toLowerCase().trim();
+    const tab: QuickFilterTab =
+      rawStatus === "unpracticed" || rawStatus === "unsolved"
+        ? "unsolved"
+        : rawStatus === "needs_work" || rawStatus === "needs_improvement"
+        ? "needs_improvement"
+        : rawStatus === "bookmarked"
+        ? "bookmarked"
+        : rawStatus === "high_frequency"
+        ? "high_frequency"
+        : "all";
+    const rawSource = (sp.get("source") || "").toLowerCase().trim();
+    const source: "all" | "official" | "recall" | "original" =
+      rawSource === "corep" || rawSource === "recall"
+        ? "recall"
+        : rawSource === "official"
+        ? "official"
+        : rawSource === "original"
+        ? "original"
+        : "all";
+    const rawSort = (sp.get("sort") || "").toLowerCase().trim();
+    const sort: CatalogSortMode =
+      rawSort === "score" || rawSort === "difficulty" || rawSort === "newest"
+        ? rawSort
+        : "default";
+    const search = sp.get("search") || "";
+    return { search, tab, sort, source };
+  };
+
+  const initialFilters = readInitialUrlFilters();
+  const [searchQuery, setSearchQuery] = useState(initialFilters.search);
+  const [activeTab, setActiveTab] = useState<QuickFilterTab>(initialFilters.tab);
+  const [sortMode, setSortMode] = useState<CatalogSortMode>(initialFilters.sort);
   const [scoreSort, setScoreSort] = useState<"default" | "high" | "low">(
-    "default"
+    initialFilters.sort === "score" ? "high" : "default"
   );
   const [solvedSet, setSolvedSet] = useState<Set<string>>(new Set());
+  const [bookmarkedSet, setBookmarkedSet] = useState<Set<string>>(() => loadBookmarkedIds());
   const [localStatsMap, setLocalStatsMap] = useState<
     Record<string, QuestionAttemptStats>
   >({});
@@ -354,7 +422,19 @@ export default function TaskQuestionCatalog({
   const [selectedTopicId, setSelectedTopicId] = useState<string>("all");
   const isCelpipW1 = isCelpip && resolveCelpipCanonicalTask(skill, taskId) === "celpip_w1";
   const [emailToneFilter, setEmailToneFilter] = useState<"all" | "formal" | "informal">("all");
-  const [sourceFilter, setSourceFilter] = useState<"all" | "official" | "recall" | "original">("all");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "official" | "recall" | "original">(
+    initialFilters.source
+  );
+
+  const toggleBookmark = (questionId: string) => {
+    setBookmarkedSet((prev) => {
+      const next = new Set(prev);
+      if (next.has(questionId)) next.delete(questionId);
+      else next.add(questionId);
+      saveBookmarkedIds(next);
+      return next;
+    });
+  };
 
   const publishedQuestions = useMemo(() => {
     const parseNum = (v: unknown): number | null => {
@@ -403,16 +483,53 @@ export default function TaskQuestionCatalog({
     return resolveSourceType(item);
   };
 
+  const prevTaskKeyRef = React.useRef(`${exam}:${skill}:${taskId}`);
   useEffect(() => {
-    setSelectedTopicId("all");
-    setShowTopicPanel(false);
-    setEmailToneFilter("all");
-    setSourceFilter("all");
+    const nextKey = `${exam}:${skill}:${taskId}`;
+    if (prevTaskKeyRef.current !== nextKey) {
+      prevTaskKeyRef.current = nextKey;
+      setSelectedTopicId("all");
+      setShowTopicPanel(false);
+      setEmailToneFilter("all");
+      setSourceFilter("all");
+      setActiveTab("all");
+      setSortMode("default");
+      setScoreSort("default");
+      setSearchQuery("");
+    }
   }, [taskId, skill, exam]);
+
+  // Persist active catalog filters into URL query params via replaceState (preserves filters on Back / مشاهده تمرین‌ها)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (sourceFilter === "all") sp.delete("source");
+      else sp.set("source", isPte && sourceFilter === "recall" ? "corep" : sourceFilter);
+
+      if (activeTab === "all") sp.delete("status");
+      else if (activeTab === "unsolved") sp.set("status", "unpracticed");
+      else if (activeTab === "needs_improvement") sp.set("status", "needs_work");
+      else sp.set("status", activeTab);
+
+      if (sortMode === "default") sp.delete("sort");
+      else sp.set("sort", sortMode);
+
+      const trimmedQ = searchQuery.trim();
+      if (!trimmedQ) sp.delete("search");
+      else sp.set("search", trimmedQ);
+
+      const nextQs = sp.toString();
+      const nextUrl = `${window.location.pathname}${nextQs ? `?${nextQs}` : ""}`;
+      if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
+        window.history.replaceState(null, "", nextUrl);
+      }
+    } catch {}
+  }, [sourceFilter, activeTab, sortMode, searchQuery, isPte]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [taskId, searchQuery, activeTab, scoreSort, selectedTopicId, emailToneFilter, sourceFilter]);
+  }, [taskId, searchQuery, activeTab, sortMode, scoreSort, selectedTopicId, emailToneFilter, sourceFilter]);
 
   const { statsMap: remoteStatsMap, resetStatsMap } = useQuestionAttemptHistory(
     exam,
@@ -485,6 +602,7 @@ export default function TaskQuestionCatalog({
     let high = 0;
     let unsolved = 0;
     let needsImprovement = 0;
+    let bookmarked = 0;
 
     publishedQuestions.forEach((q) => {
       const isCoreP =
@@ -509,6 +627,10 @@ export default function TaskQuestionCatalog({
       if (stats?.needs_improvement) {
         needsImprovement++;
       }
+
+      if (bookmarkedSet.has(q.id)) {
+        bookmarked++;
+      }
     });
 
     return {
@@ -516,8 +638,9 @@ export default function TaskQuestionCatalog({
       high_frequency: high,
       unsolved,
       needs_improvement: needsImprovement,
+      bookmarked,
     };
-  }, [publishedQuestions, mergedStatsMap, solvedSet, isPte]);
+  }, [publishedQuestions, mergedStatsMap, solvedSet, bookmarkedSet, isPte]);
 
   const solvedCount = useMemo(() => {
     return publishedQuestions.filter((item) => {
@@ -593,6 +716,9 @@ export default function TaskQuestionCatalog({
       if (activeTab === "needs_improvement" && !stats?.needs_improvement) {
         return false;
       }
+      if (activeTab === "bookmarked" && !bookmarkedSet.has(item.id)) {
+        return false;
+      }
 
       if (
         isCelpip &&
@@ -631,33 +757,66 @@ export default function TaskQuestionCatalog({
       return true;
     });
 
-    const sortedByScore =
-      scoreSort !== "default"
-        ? [...list].sort((a, b) => {
-            const scoreA = mergedStatsMap[a.id]?.latest_score ?? -1;
-            const scoreB = mergedStatsMap[b.id]?.latest_score ?? -1;
-            return scoreSort === "high" ? scoreB - scoreA : scoreA - scoreB;
-          })
-        : list;
+    const getNormalizedScore = (item: ExamQuestion): number => {
+      const st = mergedStatsMap[item.id];
+      if (!st) return -1;
+      if (typeof st.correct_count === "number" && typeof st.total_count === "number" && st.total_count > 0) {
+        return st.correct_count / st.total_count;
+      }
+      if (typeof st.latest_score === "number") return st.latest_score / 100;
+      return -1;
+    };
+
+    const getDifficultyRank = (item: ExamQuestion): number => {
+      const d = String(item.difficulty || "").trim().toLowerCase();
+      if (d === "easy") return 1;
+      if (d === "medium") return 2;
+      if (d === "hard") return 3;
+      return 4;
+    };
+
+    let sortedList = list;
+    if (sortMode === "score" || scoreSort !== "default") {
+      const dir = scoreSort === "low" ? "low" : "high";
+      sortedList = [...list].sort((a, b) => {
+        const scoreA = getNormalizedScore(a);
+        const scoreB = getNormalizedScore(b);
+        if (scoreA === -1 && scoreB === -1) return 0;
+        if (scoreA === -1) return 1;
+        if (scoreB === -1) return -1;
+        return dir === "high" ? scoreB - scoreA : scoreA - scoreB;
+      });
+    } else if (sortMode === "difficulty") {
+      sortedList = [...list].sort((a, b) => getDifficultyRank(a) - getDifficultyRank(b));
+    } else if (sortMode === "newest") {
+      sortedList = [...list].sort((a, b) => {
+        const ca = String((a as any).created_at || "");
+        const cb = String((b as any).created_at || "");
+        if (ca !== cb) return cb.localeCompare(ca);
+        return String(b.id || "").localeCompare(String(a.id || ""));
+      });
+    }
 
     // Ensure unlocked rows for guests / free users ALWAYS appear at the very top before locked rows
     if (tierLoaded && !isFullAccessTier(effectiveExamTier)) {
       const isRowLocked = (item: ExamQuestion) =>
         Boolean((item as any).is_locked) || !unlockedQuestionIds.has(item.id);
-      return [...sortedByScore].sort((a, b) => {
+      return [...sortedList].sort((a, b) => {
         const la = isRowLocked(a) ? 1 : 0;
         const lb = isRowLocked(b) ? 1 : 0;
         return la - lb;
       });
     }
 
-    return sortedByScore;
+    return sortedList;
   }, [
     publishedQuestions,
     searchQuery,
     activeTab,
+    sortMode,
     scoreSort,
     solvedSet,
+    bookmarkedSet,
     mergedStatsMap,
     isPte,
     isCelpip,
@@ -670,24 +829,12 @@ export default function TaskQuestionCatalog({
     unlockedQuestionIds,
   ]);
 
-  const defaultOrderedQuestions = useMemo(() => {
-    if (tierLoaded && !isFullAccessTier(effectiveExamTier)) {
-      const isRowLocked = (item: ExamQuestion) =>
-        Boolean((item as any).is_locked) || !unlockedQuestionIds.has(item.id);
-      return [...publishedQuestions].sort((a, b) => {
-        const la = isRowLocked(a) ? 1 : 0;
-        const lb = isRowLocked(b) ? 1 : 0;
-        return la - lb;
-      });
-    }
-    return publishedQuestions;
-  }, [publishedQuestions, tierLoaded, effectiveExamTier, unlockedQuestionIds]);
-
+  // Scope Next / Prev sequence in parent runner to the active filtered & sorted list
   useEffect(() => {
-    if (onOrderedQuestionsChange && defaultOrderedQuestions.length > 0) {
-      onOrderedQuestionsChange(defaultOrderedQuestions);
+    if (onOrderedQuestionsChange && filteredQuestions.length > 0) {
+      onOrderedQuestionsChange(filteredQuestions);
     }
-  }, [defaultOrderedQuestions, onOrderedQuestionsChange]);
+  }, [filteredQuestions, onOrderedQuestionsChange]);
 
   const filteredSolvedCount = useMemo(() => {
     return filteredQuestions.filter((item) => {
@@ -718,9 +865,11 @@ export default function TaskQuestionCatalog({
   };
 
   const toggleScoreSort = () => {
-    setScoreSort((prev) =>
-      prev === "default" ? "high" : prev === "high" ? "low" : "default"
-    );
+    setScoreSort((prev) => {
+      const next = prev === "default" ? "high" : prev === "high" ? "low" : "default";
+      setSortMode(next === "default" ? "default" : "score");
+      return next;
+    });
   };
 
   const pageNumbers = useMemo(() => {
@@ -767,6 +916,11 @@ export default function TaskQuestionCatalog({
       id: "needs_improvement",
       labelFa: "نیاز به تمرین بیشتر",
       icon: <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />,
+    },
+    {
+      id: "bookmarked",
+      labelFa: "بوکمارک",
+      icon: <Bookmark className="w-3.5 h-3.5 text-amber-500" />,
     },
   ];
 
@@ -868,14 +1022,12 @@ export default function TaskQuestionCatalog({
             type="button"
             onClick={() => {
               const firstQ = filteredQuestions[0];
-              const idxInOrdered = defaultOrderedQuestions.findIndex((item) => item.id === firstQ.id);
+              if (onOrderedQuestionsChange) {
+                onOrderedQuestionsChange(filteredQuestions);
+              }
               const idxInRaw = questions.findIndex((item) => item.id === firstQ.id);
               handleLaunch(
-                onOrderedQuestionsChange && idxInOrdered >= 0
-                  ? idxInOrdered
-                  : idxInRaw >= 0
-                  ? idxInRaw
-                  : 0,
+                onOrderedQuestionsChange ? 0 : idxInRaw >= 0 ? idxInRaw : 0,
                 firstQ
               );
             }}
@@ -1189,7 +1341,31 @@ export default function TaskQuestionCatalog({
               Questions
             </div>
 
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-4 flex-wrap">
+              <div className="inline-flex items-center gap-1.5">
+                <label
+                  htmlFor="catalog-sort-select"
+                  className="text-[11px] font-semibold text-slate-400 dark:text-slate-500"
+                >
+                  Sort:
+                </label>
+                <select
+                  id="catalog-sort-select"
+                  value={sortMode}
+                  onChange={(e) => {
+                    const next = e.target.value as CatalogSortMode;
+                    setSortMode(next);
+                    setScoreSort(next === "score" ? "high" : "default");
+                  }}
+                  className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
+                >
+                  <option value="default">Default</option>
+                  <option value="score">Score</option>
+                  <option value="difficulty">Difficulty</option>
+                  <option value="newest">Newest</option>
+                </select>
+              </div>
+
               <button
                 type="button"
                 onClick={toggleScoreSort}
@@ -1229,7 +1405,7 @@ export default function TaskQuestionCatalog({
           <div className="divide-y divide-card-border">
             {paginatedQuestions.map((q, index) => {
               const actualIndex = onOrderedQuestionsChange
-                ? defaultOrderedQuestions.findIndex((item) => item.id === q.id)
+                ? filteredQuestions.findIndex((item) => item.id === q.id)
                 : questions.findIndex((item) => item.id === q.id);
               const sequentialNumber = (currentPage - 1) * PAGE_SIZE + index + 1;
               const rawQNum = q.question_number
@@ -1241,14 +1417,7 @@ export default function TaskQuestionCatalog({
                 : isCleanQNum
                 ? rawQNum
                 : sequentialNumber;
-              const cleanLockedTitle =
-                (q.title || "")
-                  .replace(
-                    /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|FIB[-_\s]*[A-Z]*|MCM[-_\s]*[A-Z]*|MCS[-_\s]*[A-Z]*|RO|ROP|SMW|HIW|WFD)\s*[—–\-:]+\s*/i,
-                    ""
-                  )
-                  .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")
-                  .trim() || `Question #${displayNumber}`;
+              const cleanLockedTitle = cleanQuestionDisplayTitle(q, displayNumber);
               const stats = mergedStatsMap[q.id];
               const isLocked =
                 Boolean((q as any).is_locked) ||
@@ -1329,10 +1498,17 @@ export default function TaskQuestionCatalog({
                   displayNumber={displayNumber}
                   stats={stats}
                   isSolvedFallback={solvedSet.has(q.id)}
+                  isBookmarked={bookmarkedSet.has(q.id)}
+                  onToggleBookmark={toggleBookmark}
                   topicBadge={isCelpip ? questionTopicMap[q.id]?.labelFa : undefined}
                   topicAccentClass={isCelpip ? questionTopicMap[q.id]?.accentClass : undefined}
                   emailTone={isCelpipW1 ? resolveCelpipEmailTone(q) : undefined}
-                  onLaunch={(idx, targetQ) => handleLaunch(idx, targetQ)}
+                  onLaunch={(idx, targetQ) => {
+                    if (onOrderedQuestionsChange) {
+                      onOrderedQuestionsChange(filteredQuestions);
+                    }
+                    handleLaunch(idx, targetQ);
+                  }}
                 />
               );
             })}

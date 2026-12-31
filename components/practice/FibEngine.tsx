@@ -29,12 +29,19 @@ const PTE_FIB_INSTRUCTIONS: Record<string, string> = {
 function recordFibCompletion(q: ExamQuestion, right: number, total: number) {
   markQuestionAsSolved(q.id);
   const pct = total > 0 ? Math.round((right / total) * 100) : 0;
-  const scaled90 = Math.max(10, Math.round(10 + (pct / 100) * 80));
+  const isPteObjective =
+    q.exam_type === "pte" &&
+    ["fib_rw", "fib_r", "fib_l", "ro", "hiw"].includes(
+      String(q.task_code || "").toLowerCase().replace(/-/g, "_")
+    );
+  const storedScore = isPteObjective
+    ? pct
+    : Math.max(10, Math.round(10 + (pct / 100) * 80));
   const clb =
     pct >= 90 ? "CLB 10" : pct >= 80 ? "CLB 9" : pct >= 65 ? "CLB 8" : pct >= 50 ? "CLB 7" : "CLB 6";
   recordLocalQuestionAttempt({
     questionId: q.id,
-    score: scaled90,
+    score: storedScore,
     correctCount: right,
     totalCount: total,
     benchmarkLevel: clb,
