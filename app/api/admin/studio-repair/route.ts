@@ -8,6 +8,7 @@ import {
 } from "@/lib/celpipPublishGate";
 import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
 import { normalizeAdminExamKey, type AdminExamKey } from "@/lib/adminExamRegistry";
+import { isGenericOrInvalidTitle } from "@/lib/qaGate";
 
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
@@ -671,6 +672,111 @@ async function generateL1SegmentMcqs(
   });
 }
 
+async function generateMissingOrStubReadingPassage(
+  taskCode: string,
+  title: string,
+  content: Record<string, any>
+): Promise<{ generated: boolean; note?: string }> {
+  const existing = String(content.passage_text || "").trim();
+  const existingWords = countWords(existing);
+
+  const isR3Missing =
+    taskCode === "celpip_r3" &&
+    (existingWords < 200 ||
+      (["A", "B", "C", "D"] as const).some(
+        (letter) => !new RegExp(`(?:^|\\n)\\s*${letter}\\.\\s+\\S`, "m").test(existing)
+      ));
+  const isR1Missing = taskCode === "celpip_r1" && existingWords < 120;
+  const isR2Missing =
+    taskCode === "celpip_r2" &&
+    !content.image_url &&
+    !(content.diagram_table && Array.isArray(content.diagram_table.rows) && content.diagram_table.rows.length > 0) &&
+    existingWords < 80;
+  const isR4Missing = taskCode === "celpip_r4" && existingWords < 200;
+
+  if (!isR3Missing && !isR1Missing && !isR2Missing && !isR4Missing) {
+    return { generated: false };
+  }
+
+  const mcqItems = Array.isArray(content.mcq_items) ? content.mcq_items : [];
+  const letterByAns: Record<string, string> = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E (Not Given)" };
+  const mcqSummary = mcqItems
+    .map((it: any, idx: number) => {
+      const ansRaw = String(it?.correct_answer ?? "").trim();
+      const ansLabel =
+        taskCode === "celpip_r3"
+          ? letterByAns[ansRaw] || ansRaw
+          : Array.isArray(it?.options) && /^[1-4]$/.test(ansRaw)
+          ? `${ansRaw}: ${it.options[Number(ansRaw) - 1] || ""}`
+          : ansRaw;
+      return `Q${idx + 1}: ${String(it?.prompt || "").trim()} | Answer: ${ansLabel}${
+        it?.explanation_fa ? ` | Hint: ${String(it.explanation_fa).trim()}` : ""
+      }`;
+    })
+    .join("\n");
+
+  const topicContext = [
+    title ? `TITLE: ${title}` : "",
+    content.prompt_text ? `STUB/TOPIC: ${content.prompt_text}` : "",
+    existing ? `EXISTING SHORT PASSAGE: ${existing}` : "",
+    content.inline_cloze_text ? `INLINE CLOZE:\n${content.inline_cloze_text}` : "",
+    mcqSummary ? `EXISTING MCQ ITEMS (passage MUST match these exact answers):\n${mcqSummary}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n")
+    .slice(0, 6000);
+
+  let taskInstructions = "";
+  if (taskCode === "celpip_r3") {
+    taskInstructions = [
+      `Write a cohesive, official-style CELPIP Reading Part 3 (Information) passage totaling 320–400 words with EXACTLY 4 labeled paragraphs: "A. ...", "B. ...", "C. ...", "D. ..." (~80–100 words each), separated by \\n\\n, and ending with the exact line:`,
+      `${R3_NOT_GIVEN_LINE}`,
+      `CRITICAL GROUNDING RULE: For every Q1–Q9 whose answer is A, B, C, or D, place the exact factual evidence clearly inside THAT specific paragraph letter (and NOT in the other paragraphs). For any question whose answer is E (Not Given), do NOT include that fact anywhere in paragraphs A–D.`,
+      `NEVER write a 5th content paragraph E — E must ONLY be "${R3_NOT_GIVEN_LINE}".`,
+    ].join("\n");
+  } else if (taskCode === "celpip_r1") {
+    taskInstructions = [
+      `Write a realistic official-style CELPIP Reading Part 1 (Correspondence) letter/email totaling 240–340 words (greeting + 3–4 clear paragraphs + sign-off, separated by \\n\\n).`,
+      `Ground every detail cleanly so ALL existing MCQ questions and answers are unambiguously supported by the letter.`,
+    ].join("\n");
+  } else if (taskCode === "celpip_r2") {
+    taskInstructions = [
+      `Write a structured, realistic official-style CELPIP Reading Part 2 brochure/schedule/guide totaling 130–200 words with 3–4 clear labeled sections (times, prices, options, rules).`,
+      `Ensure ALL existing MCQ questions and answers match the brochure details verbatim.`,
+    ].join("\n");
+  } else {
+    taskInstructions = [
+      `Write a realistic official-style CELPIP Reading Part 4 (Viewpoints) website article totaling 300–370 words across 4 clear paragraphs (separated by \\n\\n) presenting TWO distinct competing viewpoints/experts.`,
+      `Ensure ALL existing MCQ questions and answers are unambiguously supported by the article.`,
+    ].join("\n");
+  }
+
+  const prompt = [
+    `You are generating a missing official-exam CELPIP ${taskCode.toUpperCase()} reading passage.`,
+    taskInstructions,
+    `\nCONTEXT:\n${topicContext}`,
+    `\nReturn ONLY valid JSON: {"passage_text":"...full passage..."}`,
+  ].join("\n");
+
+  const res = await callRepairLLM(prompt);
+  const generatedText = String(res?.passage_text || "").trim();
+  const newWords = countWords(generatedText);
+
+  if (taskCode === "celpip_r3") {
+    const hasAD = (["A", "B", "C", "D"] as const).every((letter) =>
+      new RegExp(`(?:^|\\n)\\s*${letter}\\.\\s+\\S`, "m").test(generatedText)
+    );
+    if (newWords < 200 || !hasAD) return { generated: false };
+    content.passage_text = ensureR3NotGivenLine(generatedText);
+    return { generated: true, note: `generated R3 4-paragraph passage (${newWords}w) matching existing MCQs` };
+  }
+
+  const minWords = taskCode === "celpip_r2" ? 80 : taskCode === "celpip_r1" ? 120 : 200;
+  if (newWords < minWords) return { generated: false };
+  content.passage_text = generatedText;
+  return { generated: true, note: `generated ${taskCode.toUpperCase()} passage (${newWords}w)` };
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return NextResponse.json({ success: false, error: auth.error }, { status: auth.status });
@@ -777,11 +883,23 @@ export async function POST(req: NextRequest) {
   });
 
   // Determine which text/structured fields still need LLM repair (ignore pure missing-media errors)
-  const needsTitle = !title || title.length < 6 || BROKEN_TITLE_RE.test(title);
+  const needsTitle =
+    !title ||
+    title.length < 6 ||
+    BROKEN_TITLE_RE.test(title) ||
+    Boolean(isGenericOrInvalidTitle(title));
   const nonMediaErrors = midQa.errors.filter(
     (e) =>
       !/requires (?:a diagram )?image_url|requires audio_url|requires video_url|missing image_url|3 distinct image_urls/i.test(e)
   );
+
+  // Generate missing/stub reading passage (R1, R2, R3, R4) grounded in existing MCQs BEFORE MCQ repair
+  if (taskCode.startsWith("celpip_r") && content.source_type !== "official") {
+    const genReading = await generateMissingOrStubReadingPassage(taskCode, title, content);
+    if (genReading.generated) {
+      repairedFields.push(genReading.note || `generated ${taskCode} passage_text`);
+    }
+  }
 
   const expectedMcq = taskSpec?.questionCount ?? 0;
   const existingL1SegScripts = taskCode === "celpip_l1" ? extractL1ThreeSegmentScripts(content) : null;

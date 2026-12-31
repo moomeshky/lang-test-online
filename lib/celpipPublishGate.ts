@@ -9,10 +9,12 @@ import {
   CELPIP_CANONICAL_TASK_LIST,
   getCelpipTaskSpec,
 } from "@/lib/celpipCanonicalSpec";
+import { runSupplementalOfficialQaChecks } from "@/lib/qaGate";
 
 export interface CelpipPublishCheckResult {
   ok: boolean;
   errors: string[];
+  warnings?: string[];
 }
 
 export interface DuplicateCheckResult {
@@ -415,6 +417,7 @@ export function stripLeadingClozeIntro(text: string): string {
 }
 
 export function validateCelpipRowForPublish(row: {
+  id?: string;
   exam_type?: string;
   task_code?: string;
   title?: string;
@@ -426,14 +429,19 @@ export function validateCelpipRowForPublish(row: {
   const title = String(row.title || "").trim();
   const c = (row.content && typeof row.content === "object" ? row.content : {}) as Record<string, any>;
 
+  const sup = runSupplementalOfficialQaChecks(row);
+  errors.push(...sup.errors);
+  const warnings = [...sup.warnings];
+
   if (!title || title.length < 3 || PLACEHOLDER_RE.test(title)) {
     errors.push("Title is missing or contains placeholder text.");
   }
 
-  // Non-CELPIP tasks only enforce basic title + prompt presence
+  // Non-CELPIP tasks are validated by runSupplementalOfficialQaChecks (19 PTE Core + 8 TCF Canada tasks)
   const spec = getCelpipTaskSpec(taskCode);
   if (exam !== "celpip" || !spec) {
-    return { ok: errors.length === 0, errors };
+    const deduped = Array.from(new Set(errors));
+    return { ok: deduped.length === 0, errors: deduped, warnings };
   }
 
   const promptText = String(c.prompt_text || "").trim();
@@ -484,8 +492,13 @@ export function validateCelpipRowForPublish(row: {
       errors.push(`${taskCode.toUpperCase()} requires exactly ${expected} mcq_items (found ${items.length}).`);
     }
 
-    if (taskCode === "celpip_r2" && !isValidHttpsMediaUrl(c.image_url)) {
-      errors.push("R2 requires a valid https diagram image_url.");
+    if (taskCode === "celpip_r2") {
+      const hasImg = isValidHttpsMediaUrl(c.image_url);
+      const hasTable = Boolean(c.diagram_table && Array.isArray(c.diagram_table.rows) && c.diagram_table.rows.length > 0);
+      const hasBrochureText = countCleanWords(passageText) >= 80;
+      if (!hasImg && !hasTable && !hasBrochureText) {
+        errors.push("R2 requires a valid https diagram image_url, diagram_table, or brochure text (>= 80 words).");
+      }
     }
 
     const clozeRange = CLOZE_RANGES[taskCode];
@@ -749,7 +762,8 @@ export function validateCelpipRowForPublish(row: {
     }
   }
 
-  return { ok: errors.length === 0, errors };
+  const dedupedErrors = Array.from(new Set(errors));
+  return { ok: dedupedErrors.length === 0, errors: dedupedErrors, warnings };
 }
 
 const STOP_WORDS = new Set([

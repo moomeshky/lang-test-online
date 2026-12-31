@@ -1752,6 +1752,16 @@ export default function AdminStudioPage() {
                 </ul>
               </div>
             )}
+            {Array.isArray(qa.warnings) && qa.warnings.length > 0 && (
+              <div dir="ltr" className="rounded-xl border border-amber-200 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/30 px-3 py-2 text-left text-[11px] text-amber-800 dark:text-amber-200 space-y-0.5">
+                <div className="font-extrabold">QA Soft Warnings ({qa.warnings.length}):</div>
+                <ul className="list-disc pl-4 space-y-0.5">
+                  {qa.warnings.map((wMsg, wi) => (
+                    <li key={wi}>{wMsg}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {isEditing && editDraft && (
               <div dir="ltr" className="rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 space-y-3 text-left text-xs">
                 <div className="font-extrabold text-indigo-900 dark:text-indigo-200">Quick Edit (Inline Save)</div>
