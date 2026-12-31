@@ -174,6 +174,21 @@ function WorkspaceInner() {
     );
   }
 
+  const handleOrderedQuestionsChange = React.useCallback(
+    (ordered: ExamQuestion[]) => {
+      setQuestions((prev) => {
+        if (
+          prev.length === ordered.length &&
+          prev.every((item, i) => item.id === ordered[i]?.id)
+        ) {
+          return prev;
+        }
+        return ordered;
+      });
+    },
+    []
+  );
+
   // 1. Catalog View (Default when navigating to a task from dashboard / cards)
   if (view === "catalog") {
     const resolvedCanonical = canonicalTaskCode(id, normExam, skill);
@@ -208,6 +223,7 @@ function WorkspaceInner() {
             );
           } catch {}
         }}
+        onOrderedQuestionsChange={handleOrderedQuestionsChange}
       />
     );
   }

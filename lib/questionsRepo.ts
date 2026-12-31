@@ -2108,6 +2108,7 @@ export async function loadQuestionsByTask(
   });
   const filtered = all.filter(
     (q) =>
+      (!q.status || q.status === "published") &&
       normTaskCode(q.exam_type) === normTaskCode(normExam) &&
       normTaskCode(q.skill) === normTaskCode(skill) &&
       (normTaskCode(q.task_code) === normTaskCode(canonicalCode) ||

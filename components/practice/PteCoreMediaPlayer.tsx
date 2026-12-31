@@ -47,6 +47,15 @@ export default function PteCoreMediaPlayer({
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const progressTimerRef = useRef<number | null>(null);
   const countdownTimerRef = useRef<number | null>(null);
+  const playSessionRef = useRef<number>(0);
+  const mountedRef = useRef<boolean>(true);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const clearTimers = useCallback(() => {
     if (progressTimerRef.current !== null) {
@@ -60,23 +69,36 @@ export default function PteCoreMediaPlayer({
   }, []);
 
   const stopPlayback = useCallback(() => {
+    playSessionRef.current += 1;
     clearTimers();
     stopNaturalSpeech();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
     if (audioElRef.current) {
       try {
+        audioElRef.current.onended = null;
+        audioElRef.current.ontimeupdate = null;
+        audioElRef.current.onerror = null;
         audioElRef.current.pause();
         audioElRef.current.currentTime = 0;
       } catch {}
+      audioElRef.current = null;
     }
   }, [clearTimers]);
 
   const startPlayback = useCallback(() => {
     if (singlePlay && playCount >= 1) return;
     stopPlayback();
+    const mySession = playSessionRef.current;
+    const isStale = () => !mountedRef.current || playSessionRef.current !== mySession;
     setStatus("playing");
     setProgress(2);
 
     const finish = () => {
+      if (isStale()) return;
       clearTimers();
       setProgress(100);
       setStatus("completed");
@@ -91,6 +113,7 @@ export default function PteCoreMediaPlayer({
       el.volume = volume;
       audioElRef.current = el;
       el.ontimeupdate = () => {
+        if (isStale()) return;
         if (el.duration && Number.isFinite(el.duration) && el.duration > 0) {
           setProgress(Math.min(99, Math.round((el.currentTime / el.duration) * 100)));
         }

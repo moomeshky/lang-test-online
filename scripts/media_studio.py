@@ -610,18 +610,32 @@ HTML = r"""<!DOCTYPE html>
   <div id="tabMedia">
   <div class="bar">
     <select id="task">
-      <option value="celpip_s3">CELPIP S3 (تصویر مشترک S3+S4)</option>
-      <option value="celpip_s4">CELPIP S4 (تصویر مشترک S3+S4)</option>
-      <option value="celpip_s5">CELPIP S5 (تصویر مقایسه‌ای)</option>
-      <option value="celpip_s8">CELPIP S8 (موقعیت عجیب)</option>
-      <option value="celpip_r2">CELPIP R2 (دیاگرام)</option>
-      <option value="celpip_l1">CELPIP L1 (صدا)</option>
-      <option value="celpip_l2">CELPIP L2 (صدا)</option>
-      <option value="celpip_l3">CELPIP L3 (صدا)</option>
-      <option value="celpip_l4">CELPIP L4 (صدا)</option>
-      <option value="celpip_l5">CELPIP L5 (صدا + پرامپت Flow)</option>
-      <option value="celpip_l6">CELPIP L6 (صدا)</option>
-      <option value="di">PTE Describe Image (تصویر)</option>
+      <optgroup label="CELPIP General">
+        <option value="celpip_s3">CELPIP S3 (تصویر مشترک S3+S4)</option>
+        <option value="celpip_s4">CELPIP S4 (تصویر مشترک S3+S4)</option>
+        <option value="celpip_s5">CELPIP S5 (تصویر مقایسه‌ای)</option>
+        <option value="celpip_s8">CELPIP S8 (موقعیت عجیب)</option>
+        <option value="celpip_r2">CELPIP R2 (دیاگرام)</option>
+        <option value="celpip_l1">CELPIP L1 (صدا)</option>
+        <option value="celpip_l2">CELPIP L2 (صدا)</option>
+        <option value="celpip_l3">CELPIP L3 (صدا)</option>
+        <option value="celpip_l4">CELPIP L4 (صدا)</option>
+        <option value="celpip_l5">CELPIP L5 (صدا + پرامپت Flow)</option>
+        <option value="celpip_l6">CELPIP L6 (صدا)</option>
+      </optgroup>
+      <optgroup label="PTE Core">
+        <option value="di">PTE Describe Image (تصویر)</option>
+        <option value="rs">PTE RS — Repeat Sentence (صدا)</option>
+        <option value="wfd">PTE WFD — Write from Dictation (صدا)</option>
+        <option value="asq">PTE ASQ — Answer Short Question (صدا)</option>
+        <option value="rts">PTE RTS — Respond to a Situation (صدا)</option>
+        <option value="sst">PTE SST — Summarize Spoken Text (صدا)</option>
+        <option value="fib_l">PTE FIB-L — Listening FIB (صدا)</option>
+        <option value="mcm_l">PTE MCM-L — Listening MCQ Multiple (صدا)</option>
+        <option value="mcs_l">PTE MCS-L — Listening MCQ Single (صدا)</option>
+        <option value="smw">PTE SMW — Select Missing Word (صدا + بوق 1kHz)</option>
+        <option value="hiw">PTE HIW — Highlight Incorrect Words (صدا)</option>
+      </optgroup>
     </select>
     <input id="limit" type="number" min="1" max="100" value="50" style="width:70px;" />
     <button type="button" onclick="loadRows()">نمایش سوالات قرنطینه</button>
@@ -1359,6 +1373,7 @@ def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_ty
         prompt = (
             f"You are extracting and formatting an official PTE Core ({tt_low}) exam question from this screenshot. "
             "Transcribe ALL visible English text, numbered blanks, dropdown options, word bank items, paragraphs, prompts, and any visible answer key with 100% accuracy. "
+            "CRITICAL: Set \"title\" to a short, specific 3-6 word topic title describing the passage/subject (e.g. 'Soft Drink Production', 'Antarctica Ice Sheet') — NEVER use generic task names like 'Read Aloud', 'Repeat Sentence', 'Describe Image', or 'Look at the text below'. "
             "Ignore website chrome/watermarks/menus.\n"
             f"Return ONLY valid JSON matching:\n{schema_hint}"
         )
@@ -1659,18 +1674,207 @@ def _corep_jaccard(a: set[str], b: set[str]) -> float:
     union = len(a | b)
     return (inter / union) if union else 0.0
 
-def _extract_corep_body(c: dict) -> str:
+GENERIC_TASK_TITLES = {
+    "read aloud",
+    "repeat sentence",
+    "describe image",
+    "respond to a situation",
+    "respond situation",
+    "answer short question",
+    "summarize written text",
+    "write email",
+    "reading writing fill in the blanks",
+    "reading and writing fill in the blanks",
+    "reading fill in the blanks",
+    "listening fill in the blanks",
+    "fill in the blanks",
+    "re order paragraphs",
+    "reorder paragraphs",
+    "multiple choice",
+    "multiple choice single answer",
+    "multiple choice multiple answers",
+    "summarize spoken text",
+    "select missing word",
+    "highlight incorrect words",
+    "write from dictation",
+    "writing an email",
+    "survey response",
+    "giving advice",
+    "personal experience",
+    "describing a scene",
+    "making predictions",
+    "comparing and persuading",
+    "difficult situation",
+    "expressing opinions",
+    "unusual situation",
+    "correspondence",
+    "apply a diagram",
+    "reading for information",
+    "reading for viewpoints",
+    "problem solving",
+    "daily life conversation",
+    "listening for information",
+    "news item",
+    "discussion",
+    "viewpoints",
+    "ra", "rs", "di", "rts", "asq", "swt", "we", "ro", "sst", "smw", "hiw", "wfd",
+    "fib r", "fib rw", "fib l", "mcm r", "mcs r", "mcm l", "mcs l",
+}
+
+GENERIC_TITLE_PREFIXES = (
+    "look at the text below",
+    "look at the image below",
+    "look at the chart below",
+    "look at the graph below",
+    "read the text below",
+    "read this text aloud",
+    "you will hear",
+    "listen to the",
+    "in 40 seconds",
+    "in 35 seconds",
+    "in 25 seconds",
+    "please speak into the microphone",
+    "reproduce the text aloud",
+    "represent the text aloud",
+)
+
+PASSAGE_BASED_TASKS = {
+    "ra", "rs", "swt", "fib_rw", "fib_r", "ro", "sst", "fib_l", "hiw", "wfd",
+    "mcm_r", "mcs_r", "mcm_l", "mcs_l", "smw",
+}
+
+_STATIC_INSTRUCTION_RE = re.compile(
+    r"(?:look at the (?:text|image|chart|graph|table|diagram) below[^.\n]*\.?\s*"
+    r"|in \d+ seconds,?\s*(?:you must|please)[^.\n]*\.?\s*"
+    r"|you will (?:not hear a recording|have \d+ seconds to give your response)[^.\n]*\.?\s*"
+    r"|(?:reproduce|represent|read) the text aloud[^.\n]*\.?\s*)",
+    re.IGNORECASE,
+)
+
+def _strip_static_instructions(text: str) -> str:
+    cleaned = _STATIC_INSTRUCTION_RE.sub(" ", str(text or ""))
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+def _is_generic_title(title: str) -> bool:
+    norm = _norm_corep_text(re.sub(r"^(?:ra|rs|di|rts|asq|swt|we|ro|sst|smw|hiw|wfd|celpip_[a-z]\d)\s*[—–\-:]+\s*", "", str(title or ""), flags=re.IGNORECASE))
+    if not norm or len(norm) < 3:
+        return True
+    if norm in GENERIC_TASK_TITLES:
+        return True
+    for pref in GENERIC_TITLE_PREFIXES:
+        if norm.startswith(pref):
+            return True
+    return False
+
+def _derive_topic_title(data: dict, task_code: str, stem: str) -> str:
+    raw = str(data.get("title") or "").strip()
+    if raw and not _is_generic_title(raw):
+        return (raw.title() if raw == raw.lower() else raw)[:140]
+    body_src = _extract_dedup_body(task_code, data)
+    if not body_src:
+        body_src = _strip_static_instructions(str(data.get("prompt_text") or ""))
+    if body_src:
+        first_clause = re.split(r"[.;:\n?!]", body_src)[0].strip()
+        words = first_clause.split()[:7]
+        candidate = " ".join(words).strip(" ,.-:;")
+        if candidate and not _is_generic_title(candidate):
+            return (candidate[0].upper() + candidate[1:])[:140]
+    return f"{task_code.upper()} ({stem})"[:140]
+
+def _extract_dedup_body(task_code: str, c: dict) -> str:
     if not isinstance(c, dict):
         return ""
+    tc = str(task_code or "").strip().lower()
+    if tc in PASSAGE_BASED_TASKS:
+        parts: list[str] = []
+        for k in ("passage_text", "passage_with_blanks", "audio_script", "transcript"):
+            v = str(c.get(k) or "").strip()
+            if v:
+                parts.append(v)
+        if isinstance(c.get("paragraphs"), list) and c["paragraphs"]:
+            para_txt = " ".join(
+                str(p.get("text") if isinstance(p, dict) else p or "").strip()
+                for p in c["paragraphs"]
+            ).strip()
+            if para_txt:
+                parts.append(para_txt)
+        if not parts:
+            # Fallback for legacy rows that stored the unique reading text inside prompt_text
+            stripped = _strip_static_instructions(str(c.get("prompt_text") or ""))
+            if len(stripped) >= 25:
+                parts.append(stripped)
+        return " ".join(parts).strip()
+
+    if tc == "di":
+        parts = []
+        for k in ("visual_description", "subtitle"):
+            v = str(c.get(k) or "").strip()
+            if v:
+                parts.append(v)
+        if isinstance(c.get("labels"), list) and c["labels"]:
+            parts.append(" ".join(str(x) for x in c["labels"]))
+        return " ".join(parts).strip()
+
     parts = [
-        str(c.get("prompt_text") or ""),
-        str(c.get("passage_text") or ""),
-        str(c.get("passage_with_blanks") or ""),
-        str(c.get("audio_script") or ""),
-        str(c.get("transcript") or ""),
-        str(c.get("visual_description") or ""),
+        _strip_static_instructions(str(c.get("prompt_text") or "")),
+        str(c.get("passage_text") or "").strip(),
+        str(c.get("passage_with_blanks") or "").strip(),
+        str(c.get("audio_script") or "").strip(),
+        str(c.get("transcript") or "").strip(),
+        str(c.get("visual_description") or "").strip(),
     ]
-    return " ".join(p.strip() for p in parts if p and p.strip())
+    return " ".join(p for p in parts if p).strip()
+
+def _extract_corep_body(c: dict) -> str:
+    return _extract_dedup_body("", c)
+
+def _find_matching_existing_row(
+    task_code: str,
+    title: str,
+    content: dict,
+    img_sha256: str,
+    existing_rows: list[dict],
+) -> tuple[dict | None, str]:
+    tc = str(task_code or "").strip().lower()
+    cand_title_generic = _is_generic_title(title)
+    cand_title_norm = "" if cand_title_generic else _norm_corep_text(title)
+    cand_title_toks = set() if cand_title_generic else _corep_tokens(title)
+    cand_body = _extract_dedup_body(tc, content)
+    cand_body_norm = _norm_corep_text(cand_body)
+    cand_body_toks = _corep_tokens(cand_body)
+
+    for ex in existing_rows:
+        ex_c = ex.get("content") if isinstance(ex.get("content"), dict) else {}
+        if img_sha256 and ex_c.get("image_sha256") == img_sha256:
+            return ex, "exact image_sha256"
+
+        ex_body = _extract_dedup_body(tc, ex_c)
+        ex_b_norm = _norm_corep_text(ex_body)
+        ex_b_toks = _corep_tokens(ex_body)
+        b_sim = _corep_jaccard(cand_body_toks, ex_b_toks) if (len(cand_body_toks) >= 4 and len(ex_b_toks) >= 4) else 0.0
+
+        # 1. Strong body match (primary signal for passage-based & text tasks)
+        if len(cand_body_norm) >= 35 and len(ex_b_norm) >= 35:
+            if cand_body_norm == ex_b_norm:
+                return ex, "exact body"
+            if len(cand_body_toks) >= 6 and b_sim >= 0.70:
+                return ex, f"body Jaccard {int(b_sim * 100)}%"
+
+        # 2. Non-generic title match (NEVER match on generic titles like "Read Aloud";
+        #    and if both rows have substantial bodies, ensure bodies don't contradict)
+        ex_title = str(ex.get("title") or "").strip()
+        if not cand_title_generic and not _is_generic_title(ex_title):
+            bodies_both_present = len(cand_body_norm) >= 40 and len(ex_b_norm) >= 40
+            if bodies_both_present and b_sim < 0.35:
+                continue
+            ex_t_norm = _norm_corep_text(ex_title)
+            if cand_title_norm and ex_t_norm and cand_title_norm == ex_t_norm:
+                return ex, "exact title"
+            t_sim = _corep_jaccard(cand_title_toks, _corep_tokens(ex_title))
+            if len(cand_title_toks) >= 2 and t_sim >= 0.75:
+                return ex, f"title Jaccard {int(t_sim * 100)}%"
+
+    return None, ""
 
 def _score_pte_completeness(title: str, c: dict) -> int:
     if not isinstance(c, dict):
@@ -1744,15 +1948,7 @@ def _send_job_to_quarantine(job_id: str) -> dict:
         )
 
     stem = str(job_copy.get("stem") or job_id)
-    title = str(data.get("title") or "").strip()
-    if not title:
-        vis = str(data.get("visual_description") or data.get("prompt_text") or data.get("passage_text") or "").strip()
-        first_clause = re.split(r"[.;:\n]", vis)[0].strip() if vis else ""
-        words = first_clause.split()[:10]
-        title = " ".join(words).strip() or f"{task_code.upper()} ({stem})"
-    if title == title.lower():
-        title = title.title()
-    title = title[:140]
+    title = _derive_topic_title(data, task_code, stem)
 
     content: dict = dict(data) if isinstance(data, dict) else {}
     content["source_type"] = "recall"
@@ -1794,37 +1990,10 @@ def _send_job_to_quarantine(job_id: str) -> dict:
         or []
     )
 
-    cand_title_norm = _norm_corep_text(title)
-    cand_title_toks = _corep_tokens(title)
-    cand_body = _extract_corep_body(content)
-    cand_body_norm = _norm_corep_text(cand_body)
-    cand_body_toks = _corep_tokens(cand_body)
-
-    matched = None
-    match_reason = ""
-    for ex in existing_rows:
-        ex_c = ex.get("content") if isinstance(ex.get("content"), dict) else {}
-        if img_sha256 and ex_c.get("image_sha256") == img_sha256:
-            matched, match_reason = ex, "exact image_sha256"
-            break
-        ex_t_norm = _norm_corep_text(ex.get("title") or "")
-        if cand_title_norm and ex_t_norm and cand_title_norm == ex_t_norm:
-            matched, match_reason = ex, "exact title"
-            break
-        t_sim = _corep_jaccard(cand_title_toks, _corep_tokens(ex.get("title") or ""))
-        if len(cand_title_toks) >= 2 and t_sim >= 0.75:
-            matched, match_reason = ex, f"title Jaccard {int(t_sim * 100)}%"
-            break
-        ex_body = _extract_corep_body(ex_c)
-        ex_b_norm = _norm_corep_text(ex_body)
-        if len(cand_body_norm) >= 40 and len(ex_b_norm) >= 40:
-            if cand_body_norm == ex_b_norm:
-                matched, match_reason = ex, "exact body"
-                break
-            b_sim = _corep_jaccard(cand_body_toks, _corep_tokens(ex_body))
-            if len(cand_body_toks) >= 6 and b_sim >= 0.70:
-                matched, match_reason = ex, f"body Jaccard {int(b_sim * 100)}%"
-                break
+    cand_body = _extract_dedup_body(task_code, content)
+    matched, match_reason = _find_matching_existing_row(
+        task_code, title, content, img_sha256, existing_rows
+    )
 
     if matched:
         if exam_type == "celpip":
@@ -1897,14 +2066,11 @@ def _send_job_to_quarantine(job_id: str) -> dict:
             msg = f"نسخه موجود کامل‌تر/مشابه بود — با تگ Core P در سایت قرار گرفت: {chosen_title} ({matched['id']})"
 
         with CHART_LOCK:
-            j = _find_chart_job(job_id)
-            if j:
-                j["quarantine_status"] = "promoted"
-                j["quarantine_id"] = matched["id"]
-                j["quarantine_label"] = lbl
+            CHART_JOBS[:] = [x for x in CHART_JOBS if x["id"] != job_id]
         return {
             "ok": True,
             "action": "promoted",
+            "removed": True,
             "id": matched["id"],
             "title": chosen_title,
             "message": msg,
@@ -1971,17 +2137,132 @@ def _send_job_to_quarantine(job_id: str) -> dict:
     SB.table("exam_questions").upsert(rows_to_insert, on_conflict="id").execute()
     sent_label = "ارسال شد به قرنطینه CELPIP" if exam_type == "celpip" else "ارسال شد به قرنطینه Core P"
     with CHART_LOCK:
-        j = _find_chart_job(job_id)
-        if j:
-            j["quarantine_status"] = "sent"
-            j["quarantine_id"] = new_id
-            j["quarantine_label"] = sent_label
+        CHART_JOBS[:] = [x for x in CHART_JOBS if x["id"] != job_id]
     return {
         "ok": True,
         "action": "inserted",
+        "removed": True,
         "id": new_id,
         "title": title,
         "message": f"{sent_label}: {title} ({new_id})",
+    }
+
+PTE_AUDIO_TASKS = {"rs", "wfd", "asq", "rts", "sst", "fib_l", "mcm_l", "mcs_l", "smw", "hiw"}
+
+PTE_ACCENT_VOICES = [
+    ("en-CA-LiamNeural", "en-CA"),
+    ("en-GB-SoniaNeural", "en-GB"),
+    ("en-AU-WilliamNeural", "en-AU"),
+    ("en-US-AriaNeural", "en-US"),
+    ("en-CA-ClaraNeural", "en-CA"),
+    ("en-GB-RyanNeural", "en-GB"),
+    ("en-AU-NatashaNeural", "en-AU"),
+    ("en-US-GuyNeural", "en-US"),
+]
+
+def _clean_pte_audio_script(raw_text: str, task_code: str) -> str:
+    s = str(raw_text or "").strip()
+    s = re.sub(r"\s*(?:\[BEEP\]|###|- - -|___+)\s*$", "", s, flags=re.I)
+    s = re.sub(r"\[[^\]]{1,40}\]", " ", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if task_code in ("rs", "wfd", "asq", "rts"):
+        s = _strip_static_instructions(s)
+    return s
+
+def generate_pte_audio(row: dict) -> dict:
+    """Synthesize clean edge-tts MP3 for PTE Core audio tasks with en-CA/en-GB/en-AU/en-US rotation
+    and 1kHz end-beep for smw, uploading under pte-core/audio/<task_code>/<id>.mp3."""
+    import asyncio, tempfile
+    try:
+        import edge_tts
+    except ImportError as exc:
+        raise RuntimeError("edge-tts is not installed (pip install edge-tts)") from exc
+
+    qid = str(row.get("id") or "").strip()
+    tc = str(row.get("task_code") or "").strip().lower()
+    if tc not in PTE_AUDIO_TASKS:
+        raise RuntimeError(f"Unsupported PTE audio task_code: {tc}")
+
+    c = dict(row.get("content") or {})
+    raw_script = (
+        c.get("audio_script")
+        or c.get("transcript")
+        or c.get("prompt_text")
+        or c.get("passage_text")
+        or ""
+    )
+    spoken = _clean_pte_audio_script(str(raw_script), tc)
+    if len(spoken) < 3:
+        raise RuntimeError(f"No clean audio_script/transcript found on {qid}")
+
+    digest = hashlib.sha256(f"pte-audio:{qid}".encode("utf-8")).digest()
+    h0 = int.from_bytes(digest[:8], "big")
+    h1 = int.from_bytes(digest[8:16], "big")
+    voice, accent = PTE_ACCENT_VOICES[h0 % len(PTE_ACCENT_VOICES)]
+    rate_val = -3 + (h1 % 7)  # -3% .. +3%
+    rate_str = f"{rate_val:+d}%"
+
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        speech_mp3 = td_p / "speech.mp3"
+        final_mp3 = td_p / "final.mp3"
+
+        async def _synth():
+            comm = edge_tts.Communicate(spoken, voice=voice, rate=rate_str)
+            await comm.save(str(speech_mp3))
+
+        asyncio.run(_synth())
+
+        if tc == "smw":
+            # Append a clean 0.35s 1kHz end-beep using ffmpeg
+            beep_mp3 = td_p / "beep.mp3"
+            concat_txt = td_p / "concat.txt"
+            p_beep = subprocess.run(
+                [
+                    "ffmpeg", "-y", "-f", "lavfi",
+                    "-i", "sine=frequency=1000:duration=0.35",
+                    "-c:a", "libmp3lame", "-b:a", "128k",
+                    str(beep_mp3),
+                ],
+                capture_output=True, text=True, timeout=20,
+            )
+            if p_beep.returncode == 0 and beep_mp3.exists():
+                concat_txt.write_text(
+                    f"file '{speech_mp3.as_posix()}'\nfile '{beep_mp3.as_posix()}'\n",
+                    encoding="utf-8",
+                )
+                p_cat = subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-f", "concat", "-safe", "0",
+                        "-i", str(concat_txt),
+                        "-c:a", "libmp3lame", "-b:a", "128k",
+                        str(final_mp3),
+                    ],
+                    capture_output=True, text=True, timeout=25,
+                )
+                mp3_bytes = final_mp3.read_bytes() if (p_cat.returncode == 0 and final_mp3.exists()) else speech_mp3.read_bytes()
+            else:
+                mp3_bytes = speech_mp3.read_bytes()
+        else:
+            mp3_bytes = speech_mp3.read_bytes()
+
+    storage_path = f"pte-core/audio/{tc}/{qid}.mp3"
+    SB.storage.from_(BUCKET).upload(storage_path, mp3_bytes, {"content-type": "audio/mpeg", "upsert": "true"})
+    raw_url = SB.storage.from_(BUCKET).get_public_url(storage_path)
+    public_url = f"{raw_url}{'&' if '?' in raw_url else '?'}v={int(time.time())}"
+
+    # Update ONLY content.audio_url (+ voice metadata) without overwriting any other fields
+    c["audio_url"] = public_url
+    c["audio_voice"] = voice
+    c["audio_accent"] = accent
+    SB.table("exam_questions").update({"content": c}).eq("id", qid).execute()
+    return {
+        "ok": True,
+        "url": public_url,
+        "voice": voice,
+        "accent": accent,
+        "output": f"Generated PTE Core ({tc}) audio [{accent} / {voice}]: {public_url}",
     }
 
 def _call_repair_llm(prompt: str):
@@ -2280,6 +2561,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             )
             if task in ("di", "describe_image"):
                 q = q.eq("exam_type", "pte").in_("task_code", ["di", "describe_image"])
+            elif task in PTE_AUDIO_TASKS:
+                q = q.eq("exam_type", "pte").eq("task_code", task)
             else:
                 q = q.eq("task_code", task)
             data = q.limit(limit).execute().data or []
@@ -2564,6 +2847,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self._json({"ok": True, "url": url, "synced": synced})
             if u.path == "/api/generate":
                 qid = json.loads(body.decode("utf-8"))["id"]
+                row = get_row(qid)
+                if (
+                    row
+                    and str(row.get("exam_type") or "").lower() == "pte"
+                    and str(row.get("task_code") or "").lower() in PTE_AUDIO_TASKS
+                ):
+                    return self._json(generate_pte_audio(row))
                 p = subprocess.run([sys.executable, str(GEN_SCRIPT), "--id", qid, "--apply"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
                 return self._json({"ok": p.returncode == 0, "output": (p.stdout + "\n" + p.stderr).strip()})
             if u.path == "/api/upload-video":

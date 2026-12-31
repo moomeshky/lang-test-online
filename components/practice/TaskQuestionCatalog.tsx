@@ -67,6 +67,7 @@ export interface TaskQuestionCatalogProps {
   backHref?: string;
   onSelectQuestion?: (index: number, question: ExamQuestion) => void;
   onStartPractice: (index: number, question: ExamQuestion) => void;
+  onOrderedQuestionsChange?: (ordered: ExamQuestion[]) => void;
 }
 
 const CELPIP_SKILL_TASKS: Record<
@@ -149,6 +150,7 @@ export default function TaskQuestionCatalog({
   backHref,
   onSelectQuestion,
   onStartPractice,
+  onOrderedQuestionsChange,
 }: TaskQuestionCatalogProps) {
   const isPte = exam === "pte-core" ? true : exam === "pte";
   const isCelpip = exam.toLowerCase().includes("celpip");
@@ -668,6 +670,25 @@ export default function TaskQuestionCatalog({
     unlockedQuestionIds,
   ]);
 
+  const defaultOrderedQuestions = useMemo(() => {
+    if (tierLoaded && !isFullAccessTier(effectiveExamTier)) {
+      const isRowLocked = (item: ExamQuestion) =>
+        Boolean((item as any).is_locked) || !unlockedQuestionIds.has(item.id);
+      return [...publishedQuestions].sort((a, b) => {
+        const la = isRowLocked(a) ? 1 : 0;
+        const lb = isRowLocked(b) ? 1 : 0;
+        return la - lb;
+      });
+    }
+    return publishedQuestions;
+  }, [publishedQuestions, tierLoaded, effectiveExamTier, unlockedQuestionIds]);
+
+  useEffect(() => {
+    if (onOrderedQuestionsChange && defaultOrderedQuestions.length > 0) {
+      onOrderedQuestionsChange(defaultOrderedQuestions);
+    }
+  }, [defaultOrderedQuestions, onOrderedQuestionsChange]);
+
   const filteredSolvedCount = useMemo(() => {
     return filteredQuestions.filter((item) => {
       const stats = mergedStatsMap[item.id];
@@ -842,10 +863,22 @@ export default function TaskQuestionCatalog({
         )}
 
         {/* سمت چپ (RTL): تنها دکمه اصلی صفحه (قرمز برای CELPIP، نیلی برای PTE Core) */}
-        {questions.length > 0 && (
+        {filteredQuestions.length > 0 && (
           <button
             type="button"
-            onClick={() => handleLaunch(0, questions[0])}
+            onClick={() => {
+              const firstQ = filteredQuestions[0];
+              const idxInOrdered = defaultOrderedQuestions.findIndex((item) => item.id === firstQ.id);
+              const idxInRaw = questions.findIndex((item) => item.id === firstQ.id);
+              handleLaunch(
+                onOrderedQuestionsChange && idxInOrdered >= 0
+                  ? idxInOrdered
+                  : idxInRaw >= 0
+                  ? idxInRaw
+                  : 0,
+                firstQ
+              );
+            }}
             className={`${
               isPte
                 ? "bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/20"
@@ -1195,9 +1228,9 @@ export default function TaskQuestionCatalog({
           {/* ردیف‌های سوالات */}
           <div className="divide-y divide-card-border">
             {paginatedQuestions.map((q, index) => {
-              const actualIndex = questions.findIndex(
-                (item) => item.id === q.id
-              );
+              const actualIndex = onOrderedQuestionsChange
+                ? defaultOrderedQuestions.findIndex((item) => item.id === q.id)
+                : questions.findIndex((item) => item.id === q.id);
               const sequentialNumber = (currentPage - 1) * PAGE_SIZE + index + 1;
               const rawQNum = q.question_number
                 ? String(q.question_number).replace(/^#+/, "").trim()

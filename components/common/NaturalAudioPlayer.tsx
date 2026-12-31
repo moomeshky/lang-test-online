@@ -58,24 +58,51 @@ export default function NaturalAudioPlayer({
     const [isAutoplayBlocked, setIsAutoplayBlocked] = useState(false);
 
     const audioRef = useRef<HTMLAudioElement | null>(null);
+    const blobUrlRef = useRef<string | null>(null);
+    const abortCtrlRef = useRef<AbortController | null>(null);
     const speechIntervalRef = useRef<NodeJS.Timeout | null>(null);
+    const playSessionRef = useRef<number>(0);
+    const mountedRef = useRef<boolean>(true);
+    const autoPlayTriggeredRef = useRef<string>("");
 
     const isLocked = enforceOnePlay && hasPlayedOnce && !isPlaying;
 
     const stopAllPlayback = useCallback(() => {
+        playSessionRef.current += 1;
+        if (abortCtrlRef.current) {
+            try {
+                abortCtrlRef.current.abort();
+            } catch {}
+            abortCtrlRef.current = null;
+        }
         if (audioRef.current) {
-            audioRef.current.pause();
-            audioRef.current.currentTime = 0;
+            try {
+                audioRef.current.onended = null;
+                audioRef.current.ontimeupdate = null;
+                audioRef.current.onerror = null;
+                audioRef.current.pause();
+                audioRef.current.currentTime = 0;
+            } catch {}
             audioRef.current = null;
         }
+        if (blobUrlRef.current) {
+            try {
+                URL.revokeObjectURL(blobUrlRef.current);
+            } catch {}
+            blobUrlRef.current = null;
+        }
         if (typeof window !== "undefined" && "speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
+            try {
+                window.speechSynthesis.cancel();
+            } catch {}
         }
         if (speechIntervalRef.current) {
             clearInterval(speechIntervalRef.current);
             speechIntervalRef.current = null;
         }
-        setIsPlaying(false);
+        if (mountedRef.current) {
+            setIsPlaying(false);
+        }
     }, []);
 
     const playWithWebSpeech = useCallback((textToSpeak: string) => {
@@ -185,16 +212,34 @@ export default function NaturalAudioPlayer({
             return;
         }
 
+        // Cancel any prior in-flight TTS fetch or playback and claim a fresh session ID
+        stopAllPlayback();
+        const mySession = playSessionRef.current;
+        const isStale = () => !mountedRef.current || playSessionRef.current !== mySession;
+
         try {
             setLoading(true);
 
-            const tryPlayAudioUrl = async (src: string): Promise<boolean> => {
-                stopAllPlayback();
+            const tryPlayAudioUrl = async (src: string, isBlob = false): Promise<boolean> => {
+                if (isStale()) return false;
+                if (audioRef.current) {
+                    try {
+                        audioRef.current.pause();
+                        audioRef.current.currentTime = 0;
+                    } catch {}
+                }
+                if (typeof window !== "undefined" && "speechSynthesis" in window) {
+                    try {
+                        window.speechSynthesis.cancel();
+                    } catch {}
+                }
 
                 const audio = new Audio(src);
                 audioRef.current = audio;
+                if (isBlob) blobUrlRef.current = src;
 
                 audio.ontimeupdate = () => {
+                    if (isStale()) return;
                     if (audio.duration && !isNaN(audio.duration) && audio.duration > 0) {
                         const pct = Math.min(100, Math.round((audio.currentTime / audio.duration) * 100));
                         onTimeUpdate?.(audio.currentTime, audio.duration, pct);
@@ -202,6 +247,7 @@ export default function NaturalAudioPlayer({
                 };
 
                 audio.onended = () => {
+                    if (isStale()) return;
                     setIsPlaying(false);
                     setHasPlayedOnce(true);
                     onTimeUpdate?.(audio.duration || 0, audio.duration || 0, 100);
@@ -210,11 +256,19 @@ export default function NaturalAudioPlayer({
 
                 try {
                     await audio.play();
+                    if (isStale()) {
+                        try {
+                            audio.pause();
+                            audio.currentTime = 0;
+                        } catch {}
+                        return false;
+                    }
                     setIsPlaying(true);
                     setIsAutoplayBlocked(false);
                     onStartPlaying?.();
                     return true;
                 } catch (playErr: any) {
+                    if (isStale()) return false;
                     if (isAutoplayError(playErr)) {
                         setIsAutoplayBlocked(true);
                         onAutoplayBlocked?.();
@@ -224,77 +278,104 @@ export default function NaturalAudioPlayer({
                 }
             };
 
-            // 1. Try provided audioUrl if available
+            // 1. Try provided audioUrl if available (strictly exclusive — never plays TTS on top)
             if (audioUrl) {
                 try {
-                    const played = await tryPlayAudioUrl(audioUrl);
-                    if (played) {
-                        setLoading(false);
+                    const played = await tryPlayAudioUrl(audioUrl, false);
+                    if (played || isStale()) {
+                        if (mountedRef.current) setLoading(false);
                         return;
                     }
                 } catch {
-                    // Autoplay blocked by browser policy
-                    setLoading(false);
+                    if (mountedRef.current) setLoading(false);
                     return;
                 }
             }
 
-            // 2. Try TTS API endpoint
+            // 2. Try TTS API endpoint (abortable so unmount/StrictMode never plays twice)
             try {
+                const ctrl = new AbortController();
+                abortCtrlRef.current = ctrl;
                 const response = await fetch("/api/tts", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ text, voice }),
+                    signal: ctrl.signal,
                 });
+
+                if (isStale()) return;
 
                 if (response.ok) {
                     const blob = await response.blob();
+                    if (isStale()) return;
                     const blobUrl = URL.createObjectURL(blob);
-                    const played = await tryPlayAudioUrl(blobUrl);
-                    if (played) {
-                        setLoading(false);
+                    const played = await tryPlayAudioUrl(blobUrl, true);
+                    if (played || isStale()) {
+                        if (mountedRef.current) setLoading(false);
                         return;
                     }
                 }
             } catch (ttsErr: any) {
+                if (ttsErr?.name === "AbortError" || isStale()) {
+                    return;
+                }
                 if (isAutoplayError(ttsErr)) {
                     setIsAutoplayBlocked(true);
                     onAutoplayBlocked?.();
-                    setLoading(false);
+                    if (mountedRef.current) setLoading(false);
                     return;
                 }
                 console.warn("[NaturalAudioPlayer] TTS endpoint failed, falling back to Web Speech Synthesis:", ttsErr);
             }
 
+            if (isStale()) return;
+
             // 3. Fallback to native Web Speech Synthesis (TTS)
             playWithWebSpeech(text);
         } catch (err: any) {
+            if (isStale()) return;
             console.error("[NaturalAudioPlayer] Error:", err);
             if (isAutoplayError(err)) {
                 setIsAutoplayBlocked(true);
                 onAutoplayBlocked?.();
             } else if (!autoPlay) {
-                // If native speech fails as well
                 alert("Erreur lors du chargement de l'audio / Error loading exam audio");
             }
         } finally {
-            setLoading(false);
+            if (mountedRef.current && playSessionRef.current === mySession) {
+                setLoading(false);
+            }
         }
     };
 
     useEffect(() => {
-        if (!autoPlay || hasPlayedOnce) return;
-        const timer = setTimeout(() => {
-            handlePlay();
-        }, autoPlayDelayMs);
-        return () => clearTimeout(timer);
-    }, [autoPlay, autoPlayDelayMs, hasPlayedOnce]);
-
-    useEffect(() => {
+        mountedRef.current = true;
         return () => {
+            mountedRef.current = false;
             stopAllPlayback();
         };
     }, [stopAllPlayback]);
+
+    // Reset playback state cleanly whenever text or audioUrl changes
+    useEffect(() => {
+        stopAllPlayback();
+        setHasPlayedOnce(false);
+        setIsAutoplayBlocked(false);
+        autoPlayTriggeredRef.current = "";
+    }, [text, audioUrl, stopAllPlayback]);
+
+    useEffect(() => {
+        if (!autoPlay || hasPlayedOnce) return;
+        const autoKey = `${audioUrl || ""}|${text}`;
+        if (autoPlayTriggeredRef.current === autoKey) return;
+        const timer = setTimeout(() => {
+            if (!mountedRef.current) return;
+            autoPlayTriggeredRef.current = autoKey;
+            void handlePlay();
+        }, Math.max(80, autoPlayDelayMs));
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [autoPlay, autoPlayDelayMs, hasPlayedOnce, text, audioUrl]);
 
     return (
         <button

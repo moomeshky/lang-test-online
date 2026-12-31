@@ -264,6 +264,21 @@ function PteCoreSpeakingContent() {
     }
   }, [view, currentIndex]);
 
+  const handleOrderedQuestionsChange = React.useCallback(
+    (ordered: ExamQuestion[]) => {
+      setQuestions((prev) => {
+        if (
+          prev.length === ordered.length &&
+          prev.every((item, i) => item.id === ordered[i]?.id)
+        ) {
+          return prev;
+        }
+        return ordered;
+      });
+    },
+    []
+  );
+
   const handleStartPractice = (idx: number, _q: ExamQuestion) => {
     if (!questions[idx]) return;
     resetEvaluationState();
@@ -717,6 +732,7 @@ function PteCoreSpeakingContent() {
           isSimulation ? "simulator" : "practice"
         }`}
         onStartPractice={handleStartPractice}
+        onOrderedQuestionsChange={handleOrderedQuestionsChange}
       />
     );
   }
@@ -865,7 +881,7 @@ function PteCoreSpeakingContent() {
               <NaturalAudioPlayer
                 key={`audio_${currentQ?.id ? currentQ.id : currentIndex}_${audioInstanceKey}`}
                 text={promptText}
-                audioUrl={null}
+                audioUrl={currentQ?.content?.audio_url || null}
                 voice="en-CA-LiamNeural"
                 allowReplay={!isSimulation}
                 label={
@@ -953,7 +969,7 @@ function PteCoreSpeakingContent() {
             </div>
           ) : (
             <div dir="ltr" className="ltr-box space-y-4">
-              {questionImageUrl ? (
+              {isDescribeImage && questionImageUrl ? (
                 <div className="space-y-2">
                   <div className="flex items-center justify-end">
                     <button
