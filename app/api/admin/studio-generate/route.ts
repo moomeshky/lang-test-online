@@ -187,16 +187,33 @@ export async function POST(req: NextRequest) {
     if (!apiKey) return NextResponse.json({ success: false, error: "GEMINI_API_KEY missing" }, { status: 500 });
 
     // Fetch existing titles/topics for taskOverride (when specified) to steer Gemini away from duplicates
-    const existingByTaskCache = new Map<string, Array<{ id?: string; title?: string; content?: Record<string, any> }>>();
+    const existingByTaskCache = new Map<
+      string,
+      Array<{
+        id?: string;
+        exam_type?: string;
+        is_prediction?: boolean;
+        status?: string;
+        title?: string;
+        content?: Record<string, any>;
+      }>
+    >();
     const loadExistingForTask = async (tc: string) => {
       if (existingByTaskCache.has(tc)) return existingByTaskCache.get(tc)!;
       const { data: exRows } = await supabase
         .from("exam_questions")
-        .select("id, title, content")
+        .select("id, exam_type, is_prediction, status, title, content")
         .eq("task_code", tc)
         .in("status", ["published", "quarantined"])
-        .limit(300);
-      const list = (exRows || []).map((r: any) => ({ id: r.id, title: r.title, content: r.content }));
+        .limit(1000);
+      const list = (exRows || []).map((r: any) => ({
+        id: r.id,
+        exam_type: r.exam_type,
+        is_prediction: Boolean(r.is_prediction),
+        status: r.status,
+        title: r.title,
+        content: r.content,
+      }));
       existingByTaskCache.set(tc, list);
       return list;
     };
@@ -249,6 +266,7 @@ export async function POST(req: NextRequest) {
 
     const pairByStem = new Map<string, { pairId: string; imageUrl?: string }>();
     const rows = [];
+    const promotedRows: any[] = [];
 
     for (const d of drafts) {
       const examRaw = String(d.exam_type || "celpip").toLowerCase();
@@ -294,6 +312,87 @@ export async function POST(req: NextRequest) {
       const existingPool = await loadExistingForTask(task_code);
       const dup = checkDuplicateContent({ title, content: c }, existingPool, 0.7);
       if (dup.isDuplicate) {
+        const matchedRow = dup.matchedId
+          ? existingPool.find((x) => x.id === dup.matchedId)
+          : undefined;
+
+        // PTE Core Core-P promotion: if an existing main-bank PTE row (is_prediction = false) matches,
+        // promote it in-place to is_prediction = true (merging cleaner/more complete content, leaving zero duplicates).
+        if (
+          exam_type === "pte" &&
+          matchedRow &&
+          String(matchedRow.exam_type || "").toLowerCase() === "pte" &&
+          !matchedRow.is_prediction
+        ) {
+          const exContent =
+            matchedRow.content && typeof matchedRow.content === "object"
+              ? { ...matchedRow.content }
+              : {};
+          const mergedContent: Record<string, any> = { ...exContent };
+
+          for (const key of [
+            "prompt_text",
+            "passage_text",
+            "audio_script",
+            "transcript",
+            "sample_answer",
+            "explanation_fa",
+            "image_url",
+            "audio_url",
+          ]) {
+            const newVal = typeof c[key] === "string" ? c[key].trim() : "";
+            const oldVal = typeof exContent[key] === "string" ? exContent[key].trim() : "";
+            if (newVal && (!oldVal || newVal.length > oldVal.length * 1.15)) {
+              mergedContent[key] = newVal;
+            }
+          }
+
+          for (const arrKey of [
+            "mcq_items",
+            "blanks",
+            "options",
+            "key_points",
+            "image_key_elements",
+          ]) {
+            if (
+              Array.isArray(c[arrKey]) &&
+              c[arrKey].length > 0 &&
+              (!Array.isArray(exContent[arrKey]) || exContent[arrKey].length === 0)
+            ) {
+              mergedContent[arrKey] = c[arrKey];
+            }
+          }
+
+          const chosenTitle =
+            String(matchedRow.title || "").trim().length >= 4 ? String(matchedRow.title).trim() : title;
+
+          const { data: promoted, error: promoteErr } = await supabase
+            .from("exam_questions")
+            .update({
+              is_prediction: true,
+              title: chosenTitle,
+              content: mergedContent,
+              audit_notes: `Promoted existing PTE question to Core P via Admin Studio (${dup.reason}).`,
+            })
+            .eq("id", matchedRow.id)
+            .select("*")
+            .single();
+
+          if (promoteErr) {
+            warnings.push(
+              `Failed to promote existing PTE question ${matchedRow.id} to Core P: ${promoteErr.message}`
+            );
+          } else {
+            matchedRow.is_prediction = true;
+            matchedRow.content = mergedContent;
+            if (promoted) promotedRows.push(promoted);
+            warnings.push(
+              `Promoted existing question to Core P: ${chosenTitle} (${matchedRow.id}) — سوال موجود به Core P ارتقا یافت`
+            );
+          }
+          continue;
+        }
+
         warnings.push(`Skipped duplicate (${dup.reason}) for ${task_code}: "${title}" ≈ "${dup.matchedTitle}"`);
         continue;
       }
@@ -414,16 +513,23 @@ export async function POST(req: NextRequest) {
         content: { ...c, source_type: "recall" },
       };
       rows.push(rowObj);
-      existingPool.push({ id: rowObj.id, title: rowObj.title, content: rowObj.content });
+      existingPool.push({
+        id: rowObj.id,
+        exam_type: rowObj.exam_type,
+        is_prediction: true,
+        status: rowObj.status,
+        title: rowObj.title,
+        content: rowObj.content,
+      });
     }
 
     if (rows.length === 0) {
-      return NextResponse.json({ success: true, rows: [], warnings });
+      return NextResponse.json({ success: true, rows: promotedRows, warnings });
     }
 
     const { error } = await supabase.from("exam_questions").upsert(rows, { onConflict: "id" });
     if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
-    return NextResponse.json({ success: true, rows, warnings });
+    return NextResponse.json({ success: true, rows: [...promotedRows, ...rows], warnings });
   } catch (e: unknown) {
     return NextResponse.json({ success: false, error: e instanceof Error ? e.message : "Unknown error" }, { status: 500 });
   }
