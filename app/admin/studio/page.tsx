@@ -314,23 +314,47 @@ export default function AdminStudioPage() {
 
 
   const toggleWatcher = async () => {
+    const taskTypeMap: Record<string, string> = {
+      di: "describe_image",
+      describe_image: "describe_image",
+      we: "write_email",
+      write_email: "write_email",
+      fib_rw: "rw_fib",
+      fib_r: "r_fib",
+      ro: "reorder_paragraphs",
+      swt: "swt",
+      sst: "sst",
+      ra: "ra",
+      rs: "rs",
+      wfd: "wfd",
+      mcm_r: "mcq",
+      mcs_r: "mcq",
+      mcm_l: "mcq",
+      mcs_l: "mcq",
+    };
+    const nextEnabled = !watching;
+    const mappedTaskType = taskTypeMap[taskOverride] || "describe_image";
     try {
-      if (watching) {
-        await fetch("http://127.0.0.1:8000/api/capture/stop", { method: "POST" });
-        setWatching(false);
-        setWatchMsg("شکارچی متوقف شد.");
-      } else {
-        const hdrs = await authHeaders();
-        const exam = examOverride === "auto" ? "auto" : examOverride;
-        const hint = taskOverride || "auto";
-        const r = await fetch(`http://127.0.0.1:8000/api/studio-capture/start?exam_type=${encodeURIComponent(exam)}&section_hint=${encodeURIComponent(hint)}`, {
-          method: "POST",
-          headers: hdrs,
-        });
-        if (!r.ok) throw new Error("اتصال به pteCrawler روی پورت 8000 برقرار نشد.");
-        setWatching(true);
-        setWatchMsg("فعال شد! با Win+Shift+S عکس بگیر تا خودکار به استودیو ارسال شود.");
+      const r = await fetch("http://127.0.0.1:8777/api/chart-watcher", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enabled: nextEnabled,
+          brand: "CLBTrack",
+          task_type: mappedTaskType,
+        }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d?.ok) {
+        throw new Error(d?.error || "اتصال به ابزار لوکال روی پورت 8777 برقرار نشد.");
       }
+      const isNowOn = Boolean(d.watcher_enabled);
+      setWatching(isNowOn);
+      setWatchMsg(
+        isNowOn
+          ? `فعال شد (${d.task_type || mappedTaskType})! با Win+Shift+S عکس بگیر تا خودکار در ابزار لوکال پردازش شود.`
+          : "شکارچی متوقف شد."
+      );
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
       if (!msg || /failed to fetch|networkerror|load failed|fetch/i.test(msg)) {
