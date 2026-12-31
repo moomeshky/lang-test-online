@@ -1275,7 +1275,14 @@ function PteCoreSpeakingContent() {
       </div>
 
       {/* Practice Mode Helper Drawer (Positioned BELOW the main task card so Recorded Answer + Passage stay above the fold) */}
-      {!isSimulation && (
+      {!isSimulation &&
+        Boolean(
+          isReadAloudTask ||
+            currentQ?.content?.fa_translation?.trim() ||
+            imageKeyElements.length > 0 ||
+            speakingTemplateLines.length > 0 ||
+            sampleAnswer?.trim()
+        ) && (
         <div
           dir="rtl"
           className="rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/25 text-slate-700 dark:text-slate-200 overflow-hidden"

@@ -525,8 +525,15 @@ function PteCoreWritingContent() {
                 </div>
             </div>
 
-            {/* Practice Mode Helper Drawer (Placed BELOW the writing response editor) */}
-            {!isExamOrMock && (
+            {/* Practice Mode Helper Drawer (Placed BELOW the writing response editor; hidden if zero guide content) */}
+            {!isExamOrMock &&
+                Boolean(
+                    currentQ?.content?.fa_translation?.trim() ||
+                        (Array.isArray(currentQ?.content?.key_points) &&
+                            currentQ.content.key_points.length > 0) ||
+                        currentQ?.content?.explanation_fa?.trim() ||
+                        currentQ?.content?.sample_answer?.trim()
+                ) && (
                 <div
                     dir="rtl"
                     className="rounded-2xl border border-indigo-200/80 dark:border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/25 overflow-hidden"
