@@ -160,20 +160,6 @@ function WorkspaceInner() {
     router.replace(back);
   };
 
-  if (q === undefined) {
-    return <div className="p-8 text-sm text-slate-500">…</div>;
-  }
-  if (q === null) {
-    return (
-      <div className="max-w-xl mx-auto p-8 space-y-3 text-center">
-        <p>سوال پیدا نشد.</p>
-        <Link href={back} className="text-indigo-600 font-medium">
-          بازگشت به فهرست
-        </Link>
-      </div>
-    );
-  }
-
   const handleOrderedQuestionsChange = React.useCallback(
     (ordered: ExamQuestion[]) => {
       setQuestions((prev) => {
@@ -188,6 +174,20 @@ function WorkspaceInner() {
     },
     []
   );
+
+  if (q === undefined) {
+    return <div className="p-8 text-sm text-slate-500">…</div>;
+  }
+  if (q === null) {
+    return (
+      <div className="max-w-xl mx-auto p-8 space-y-3 text-center">
+        <p>سوال پیدا نشد.</p>
+        <Link href={back} className="text-indigo-600 font-medium">
+          بازگشت به فهرست
+        </Link>
+      </div>
+    );
+  }
 
   // 1. Catalog View (Default when navigating to a task from dashboard / cards)
   if (view === "catalog") {
