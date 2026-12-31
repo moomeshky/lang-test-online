@@ -38,8 +38,9 @@ function WorkspaceInner() {
     usePlatform();
 
   const initialQParam = search.get("q");
+  const initialQidParam = search.get("qid");
   const [view, setView] = useState<"catalog" | "runner">(
-    initialQParam !== null ? "runner" : "catalog"
+    initialQParam !== null || Boolean(initialQidParam) ? "runner" : "catalog"
   );
   const [q, setQ] = useState<ExamQuestion | null | undefined>(undefined);
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
@@ -48,6 +49,9 @@ function WorkspaceInner() {
   );
   const [deleting, setDeleting] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const activeQuestionIdRef = React.useRef<string | null>(initialQidParam);
+  const initialQParamRef = React.useRef<string | null>(initialQParam);
+  const initialQidParamRef = React.useRef<string | null>(initialQidParam);
 
   useEffect(() => {
     setIsMounted(true);
@@ -73,19 +77,28 @@ function WorkspaceInner() {
     (async () => {
       const resolvedCanonical = canonicalTaskCode(id, normExam, skill);
       const isTaskSlug = Boolean(findTask(resolvedCanonical));
+      const qidWanted = initialQidParamRef.current;
+      const qIdxWanted = initialQParamRef.current;
 
       if (isTaskSlug) {
         const allForTask = await loadQuestionsByTask(normExam, skill, resolvedCanonical, {
           force: true,
         });
         if (!alive) return;
+        const foundByQid = qidWanted
+          ? allForTask.findIndex((item) => item.id === qidWanted)
+          : -1;
         const activeIdx =
-          initialQParam !== null
-            ? Math.min(Number(initialQParam) || 0, Math.max(0, allForTask.length - 1))
+          foundByQid >= 0
+            ? foundByQid
+            : qIdxWanted !== null
+            ? Math.min(Number(qIdxWanted) || 0, Math.max(0, allForTask.length - 1))
             : 0;
+        const chosen = allForTask[activeIdx] || null;
+        activeQuestionIdRef.current = chosen?.id ?? null;
         setQuestions(allForTask);
         setCurrentIndex(activeIdx);
-        setQ(allForTask[activeIdx] || null);
+        setQ(chosen);
         return;
       }
 
@@ -102,22 +115,26 @@ function WorkspaceInner() {
       });
       if (!alive) return;
 
-      const foundIdx = allForTask.findIndex((item) => item.id === target.id);
+      const wantedId = qidWanted || target.id;
+      const foundIdx = allForTask.findIndex((item) => item.id === wantedId);
       const activeIdx =
-        initialQParam !== null
-          ? Math.min(Number(initialQParam) || 0, Math.max(0, allForTask.length - 1))
-          : foundIdx >= 0
+        foundIdx >= 0
           ? foundIdx
+          : qIdxWanted !== null
+          ? Math.min(Number(qIdxWanted) || 0, Math.max(0, allForTask.length - 1))
           : 0;
-      setQuestions(allForTask.length > 0 ? allForTask : [target]);
+      const list = allForTask.length > 0 ? allForTask : [target];
+      const chosen = list[activeIdx] || target;
+      activeQuestionIdRef.current = chosen.id;
+      setQuestions(list);
       setCurrentIndex(activeIdx);
-      setQ(allForTask[activeIdx] || target);
+      setQ(chosen);
     })();
 
     return () => {
       alive = false;
     };
-  }, [id, exam, normExam, skill, initialQParam]);
+  }, [id, exam, normExam, skill]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -129,9 +146,11 @@ function WorkspaceInner() {
     if (!questions[newIdx]) return;
     setCurrentIndex(newIdx);
     const nextQ = questions[newIdx];
+    activeQuestionIdRef.current = nextQ.id;
     setQ(nextQ);
     try {
       const qs = new URLSearchParams(search.toString());
+      qs.set("qid", nextQ.id);
       qs.set("q", String(newIdx));
       qs.set("mode", effectiveMode);
       window.history.replaceState(
@@ -171,6 +190,13 @@ function WorkspaceInner() {
         }
         return ordered;
       });
+      const currentId = activeQuestionIdRef.current;
+      if (currentId) {
+        const syncedIdx = ordered.findIndex((item) => item.id === currentId);
+        if (syncedIdx >= 0) {
+          setCurrentIndex(syncedIdx);
+        }
+      }
     },
     []
   );
@@ -209,12 +235,16 @@ function WorkspaceInner() {
             : `/practice/${exam}/${skill}`
         }
         onStartPractice={(idx, question) => {
-          setCurrentIndex(idx);
+          const matchedIdx = questions.findIndex((item) => item.id === question.id);
+          const safeIdx = matchedIdx >= 0 ? matchedIdx : idx;
+          activeQuestionIdRef.current = question.id;
+          setCurrentIndex(safeIdx);
           setQ(question);
           setView("runner");
           try {
             const qs = new URLSearchParams(search.toString());
-            qs.set("q", String(idx));
+            qs.set("qid", question.id);
+            qs.set("q", String(safeIdx));
             qs.set("mode", effectiveMode);
             window.history.pushState(
               null,
@@ -240,6 +270,7 @@ function WorkspaceInner() {
       try {
         const qs = new URLSearchParams(search.toString());
         qs.delete("q");
+        qs.delete("qid");
         const newQuery = qs.toString();
         window.history.pushState(
           null,
