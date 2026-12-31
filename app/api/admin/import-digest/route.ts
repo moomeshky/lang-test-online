@@ -4,6 +4,11 @@ import { verifyAdminRequest } from "@/lib/verifyAdminServer";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
 import { CELPIP_20_TASKS, checkDuplicateContent } from "@/lib/celpipPublishGate";
+import {
+  ADMIN_EXAM_REGISTRY,
+  normalizeAdminExamKey,
+  type AdminExamKey,
+} from "@/lib/adminExamRegistry";
 import type { SkillKey } from "@/lib/questionsRepo";
 
 export const maxDuration = 60;
@@ -519,6 +524,190 @@ async function extractChunkWithGemini(
   }
 }
 
+const VALID_PTE_CODES = new Set(ADMIN_EXAM_REGISTRY.pte.tasks.map((t) => t.code));
+const VALID_TCF_CODES = new Set(ADMIN_EXAM_REGISTRY.tcf.tasks.map((t) => t.code));
+const PTE_ACADEMIC_EXCLUDED_RE = /\b(write\s+essay|academic\s+essay|retell\s+lecture|re-?tell\s+lecture|highlight\s+correct\s+summary|\bhcs\b|\brl\b|\bwe_essay\b)\b/i;
+
+function normalizePteTaskCode(raw: unknown): string | null {
+  const s = String(raw || "").trim().toLowerCase();
+  if (!s || PTE_ACADEMIC_EXCLUDED_RE.test(s)) return null;
+  const clean = s.replace(/[\s-]+/g, "_");
+  const aliases: Record<string, string> = {
+    read_aloud: "ra",
+    repeat_sentence: "rs",
+    describe_image: "di",
+    respond_to_a_situation: "rts",
+    respond_situation: "rts",
+    answer_short_question: "asq",
+    summarize_written_text: "swt",
+    write_email: "we",
+    rw_fill_in_blanks: "fib_rw",
+    rw_fib: "fib_rw",
+    r_fill_in_blanks: "fib_r",
+    r_fib: "fib_r",
+    l_fill_in_blanks: "fib_l",
+    l_fib: "fib_l",
+    reorder_paragraphs: "ro",
+    re_order_paragraphs: "ro",
+    reorder: "ro",
+    r_mc_multiple: "mcm_r",
+    r_mc_single: "mcs_r",
+    l_mc_multiple: "mcm_l",
+    l_mc_single: "mcs_l",
+    summarize_spoken_text: "sst",
+    select_missing_word: "smw",
+    highlight_incorrect_words: "hiw",
+    write_from_dictation: "wfd",
+  };
+  const mapped = aliases[clean] || clean;
+  return VALID_PTE_CODES.has(mapped) ? mapped : null;
+}
+
+function normalizeTcfTaskCode(raw: unknown): string | null {
+  const clean = String(raw || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+  if (VALID_TCF_CODES.has(clean)) return clean;
+  const aliases: Record<string, string> = {
+    co: "tcf_co",
+    ce: "tcf_ce",
+    ee1: "tcf_ee_t1",
+    ee_t1: "tcf_ee_t1",
+    ee2: "tcf_ee_t2",
+    ee_t2: "tcf_ee_t2",
+    ee3: "tcf_ee_t3",
+    ee_t3: "tcf_ee_t3",
+    eo1: "tcf_eo_t1",
+    eo_t1: "tcf_eo_t1",
+    eo2: "tcf_eo_t2",
+    eo_t2: "tcf_eo_t2",
+    eo3: "tcf_eo_t3",
+    eo_t3: "tcf_eo_t3",
+  };
+  const mapped = aliases[clean] || clean;
+  return VALID_TCF_CODES.has(mapped) ? mapped : null;
+}
+
+const GENERIC_PTE_TITLES = new Set([
+  "read aloud", "repeat sentence", "describe image", "respond to a situation",
+  "answer short question", "summarize written text", "write email",
+  "re order paragraphs", "reorder paragraphs", "fill in the blanks",
+  "summarize spoken text", "select missing word", "highlight incorrect words",
+  "write from dictation", "ra", "rs", "di", "rts", "asq", "swt", "we", "ro",
+  "sst", "smw", "hiw", "wfd",
+]);
+
+function normBodyForDedup(raw: string): string {
+  return String(raw || "")
+    .toLowerCase()
+    .replace(/look at the (?:text|image) below[^.\n]*\.?/gi, " ")
+    .replace(/in \d+ seconds,?\s*(?:you must|please)[^.\n]*\.?/gi, " ")
+    .replace(/[^a-z0-9àâäéèêëîïôöùûüç\s]/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function bodyTokens(norm: string): Set<string> {
+  const stop = new Set(["the", "and", "for", "with", "from", "that", "this", "into", "your", "you", "are", "have", "will"]);
+  return new Set(norm.split(" ").filter((w) => w.length >= 3 && !stop.has(w)));
+}
+
+function tokenJaccard(a: Set<string>, b: Set<string>): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  let inter = 0;
+  for (const w of a) if (b.has(w)) inter++;
+  const union = a.size + b.size - inter;
+  return union > 0 ? inter / union : 0;
+}
+
+function extractUniquePteBody(taskCode: string, c: Record<string, any>): string {
+  const passageTasks = new Set(["ra", "rs", "swt", "fib_rw", "fib_r", "ro", "sst", "fib_l", "hiw", "wfd", "mcm_r", "mcs_r", "mcm_l", "mcs_l", "smw"]);
+  if (passageTasks.has(taskCode)) {
+    const unique = [c?.passage_text, c?.passage_with_blanks, c?.audio_script, c?.transcript]
+      .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+      .join(" ");
+    if (unique.trim()) return normBodyForDedup(unique);
+  }
+  return normBodyForDedup(String(c?.prompt_text || c?.passage_text || c?.audio_script || ""));
+}
+
+async function extractMultiExamChunkWithGemini(
+  apiKey: string,
+  examType: "pte" | "tcf",
+  chunkText: string
+): Promise<{ items: ExtractedDigestItem[]; error?: string }> {
+  const validList =
+    examType === "pte"
+      ? ADMIN_EXAM_REGISTRY.pte.tasks.map((t) => `${t.code} (${t.label})`).join(", ")
+      : ADMIN_EXAM_REGISTRY.tcf.tasks.map((t) => `${t.code} (${t.label})`).join(", ");
+
+  const extraRules =
+    examType === "pte"
+      ? "- STRICTLY EXCLUDE PTE Academic-only tasks (Academic Essay / Write Essay, Retell Lecture, Highlight Correct Summary / HCS). Only output PTE Core tasks.\n- Set 'title' to a short, specific 3-6 word topic title (NEVER generic names like 'Read Aloud' or 'Repeat Sentence')."
+      : "- Only output valid TCF Canada tasks.";
+
+  const prompt = [
+    `You are a strict ${examType === "pte" ? "PTE Core" : "TCF Canada"} exam recall extractor.`,
+    "Extract ALL distinct real exam recall items from the raw digest chunk below.",
+    "RULES:",
+    "- Ignore headers, noise, duplicates, and 'no recalls found' notes.",
+    `- Use ONLY valid task_code values: ${validList}.`,
+    extraRules,
+    "- Capture exam_date as ISO YYYY-MM-DD when present, else null.",
+    "- Capture source_url when a direct URL is present, else null.",
+    'Return ONLY a valid JSON array: [{ "task_code": string, "title": string, "prompt_text": string, "exam_date": "YYYY-MM-DD"|null, "source_url": string|null }]',
+    "",
+    "DIGEST CHUNK:",
+    chunkText,
+  ].join("\n");
+
+  const res = await fetchGeminiWithFallback(apiKey, {
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.1,
+      responseMimeType: "application/json",
+      maxOutputTokens: 8192,
+    },
+  });
+  if (!res.ok) {
+    return { items: [], error: `Gemini HTTP ${res.status}` };
+  }
+  const json = await res.json();
+  const raw = stripJsonCodeFences(String(json?.candidates?.[0]?.content?.parts?.[0]?.text || "[]"));
+  let parsed: unknown[] | null = null;
+  try {
+    const p = JSON.parse(raw);
+    if (Array.isArray(p)) parsed = p;
+  } catch {
+    parsed = trySalvageTruncatedJsonArray(raw);
+  }
+  if (!parsed) return { items: [], error: "Invalid JSON from Gemini" };
+
+  const items: ExtractedDigestItem[] = [];
+  for (const rawItem of parsed) {
+    if (!rawItem || typeof rawItem !== "object") continue;
+    const obj = rawItem as Record<string, unknown>;
+    const rawCode = String(obj.task_code || "");
+    const tc = examType === "pte" ? normalizePteTaskCode(rawCode) : normalizeTcfTaskCode(rawCode);
+    if (!tc) continue;
+    const promptText = String(obj.prompt_text || "").trim();
+    if (promptText.length < 12) continue;
+    let title = String(obj.title || "").trim().slice(0, 120);
+    if (!title || GENERIC_PTE_TITLES.has(title.toLowerCase())) {
+      title = promptText.split(/[.;:\n?!]/)[0].trim().split(/\s+/).slice(0, 7).join(" ").slice(0, 120) || tc.toUpperCase();
+    }
+    const examDate = normalizeExamDate(obj.exam_date);
+    const srcUrl = typeof obj.source_url === "string" && /^https?:\/\//i.test(obj.source_url.trim()) ? obj.source_url.trim() : null;
+    items.push({
+      task_code: tc,
+      title,
+      prompt_text: promptText,
+      exam_date: examDate,
+      digest_week: computeIsoWeek(examDate),
+      source_url: srcUrl,
+    });
+  }
+  return { items };
+}
+
 export async function POST(req: NextRequest) {
   try {
     const auth = await verifyAdminRequest(req);
@@ -535,12 +724,149 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const rawText = String(body?.text || "").trim();
     const sourceLabel = String(body?.source || "weekly_digest").trim() || "weekly_digest";
+    const examType: AdminExamKey = normalizeAdminExamKey(body?.examType || body?.exam_type) || "celpip";
+    const isPredictionFlag = examType === "pte" ? Boolean(body?.isPrediction ?? body?.is_prediction ?? false) : true;
 
     if (rawText.length < 10) {
       return NextResponse.json(
         { ok: false, error: "متن دایجست هفتگی الزامی است." },
         { status: 400 }
       );
+    }
+
+    // --- PTE Core & TCF Canada branch (exam-aware parsing & body-only deduplication) ---
+    if (examType === "pte" || examType === "tcf") {
+      const apiKey = process.env.GEMINI_API_KEY;
+      if (!apiKey) {
+        return NextResponse.json({ ok: false, error: "GEMINI_API_KEY is missing on the server." }, { status: 500 });
+      }
+      const chunks = splitDigestIntoChunks(rawText);
+      const extracted: ExtractedDigestItem[] = [];
+      const chunkErrors: string[] = [];
+      for (let i = 0; i < chunks.length; i += 2) {
+        const batch = chunks.slice(i, i + 2);
+        const results = await Promise.all(
+          batch.map((ch) => extractMultiExamChunkWithGemini(apiKey, examType, ch))
+        );
+        for (const r of results) {
+          if (r.items.length > 0) extracted.push(...r.items);
+          if (r.error) chunkErrors.push(r.error);
+        }
+      }
+
+      if (extracted.length === 0 && chunkErrors.length > 0) {
+        return NextResponse.json({ ok: false, error: chunkErrors[0] }, { status: 502 });
+      }
+      if (extracted.length === 0) {
+        return NextResponse.json({ ok: true, total_found: 0, inserted: 0, skipped_duplicates: 0, items: [] });
+      }
+
+      const neededCodes = Array.from(new Set(extracted.map((x) => x.task_code)));
+      const { data: existingRows, error: exErr } = await supabase
+        .from("exam_questions")
+        .select("id, task_code, title, content")
+        .eq("exam_type", examType)
+        .in("task_code", neededCodes)
+        .in("status", ["published", "quarantined"])
+        .limit(2000);
+      if (exErr) {
+        return NextResponse.json({ ok: false, error: `Supabase lookup error: ${exErr.message}` }, { status: 500 });
+      }
+
+      const bodiesByTask = new Map<string, Array<{ norm: string; toks: Set<string> }>>();
+      for (const r of existingRows || []) {
+        const tc = String((r as any).task_code || "");
+        const bNorm = extractUniquePteBody(tc, ((r as any).content || {}) as Record<string, any>);
+        if (!bNorm) continue;
+        if (!bodiesByTask.has(tc)) bodiesByTask.set(tc, []);
+        bodiesByTask.get(tc)!.push({ norm: bNorm, toks: bodyTokens(bNorm) });
+      }
+
+      const taskSpecMap = new Map(ADMIN_EXAM_REGISTRY[examType].tasks.map((t) => [t.code, t]));
+      const rowsToInsert: Array<Record<string, any>> = [];
+      let skippedDuplicates = 0;
+
+      for (const item of extracted) {
+        const candNorm = normBodyForDedup(item.prompt_text);
+        const candToks = bodyTokens(candNorm);
+        const pool = bodiesByTask.get(item.task_code) || [];
+        const isDup = pool.some((ex) => {
+          if (candNorm.length >= 25 && ex.norm === candNorm) return true;
+          if (candToks.size >= 5 && ex.toks.size >= 5 && tokenJaccard(candToks, ex.toks) >= 0.7) return true;
+          return false;
+        });
+        if (isDup) {
+          skippedDuplicates++;
+          continue;
+        }
+
+        const cap = taskSpecMap.get(item.task_code);
+        const seed = `${examType}|${item.task_code}|${candNorm.slice(0, 220)}`;
+        const rowId = `digest_${examType}_${item.task_code}_${makeHash(seed)}`;
+        const contentObj: Record<string, any> = {
+          prompt_text: item.prompt_text,
+          source: sourceLabel,
+          source_type: "recall",
+          exam_date: item.exam_date,
+          digest_week: item.digest_week,
+          source_url: item.source_url,
+        };
+        if (examType === "pte") {
+          if (["ra", "swt", "fib_rw", "fib_r", "mcm_r", "mcs_r"].includes(item.task_code)) {
+            contentObj.passage_text = item.prompt_text;
+          }
+          if (cap?.needsAudio) {
+            contentObj.audio_script = item.prompt_text;
+          }
+        }
+
+        rowsToInsert.push({
+          id: rowId,
+          exam_type: examType,
+          skill: cap?.skill || "writing",
+          task_code: item.task_code,
+          task_title: (cap?.label || item.title).slice(0, 140),
+          title: item.title,
+          difficulty: "Medium",
+          is_prediction: isPredictionFlag,
+          status: "quarantined",
+          curation_tier: "Needs Review",
+          quality_score: 0,
+          audit_notes: `Imported from weekly digest (${examType.toUpperCase()} / ${sourceLabel}).`,
+          content: contentObj,
+        });
+        pool.push({ norm: candNorm, toks: candToks });
+        bodiesByTask.set(item.task_code, pool);
+      }
+
+      if (rowsToInsert.length > 0) {
+        for (let i = 0; i < rowsToInsert.length; i += 100) {
+          const { error: upsertErr } = await supabase
+            .from("exam_questions")
+            .upsert(rowsToInsert.slice(i, i + 100), { onConflict: "id" });
+          if (upsertErr) {
+            return NextResponse.json({ ok: false, error: `Supabase insert error: ${upsertErr.message}` }, { status: 500 });
+          }
+        }
+      }
+
+      return NextResponse.json({
+        ok: true,
+        exam_type: examType,
+        total_found: extracted.length,
+        inserted: rowsToInsert.length,
+        skipped_duplicates: skippedDuplicates,
+        items: rowsToInsert.map((r) => ({
+          id: r.id,
+          task_code: r.task_code,
+          title: r.title,
+          prompt_text: r.content.prompt_text,
+          exam_date: r.content.exam_date ?? null,
+          digest_week: r.content.digest_week,
+          source_url: r.content.source_url ?? null,
+          status: r.status,
+        })),
+      });
     }
 
     // 1. Fast deterministic parse for structured pipe-delimited lines (zero token truncation)

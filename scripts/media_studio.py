@@ -604,39 +604,17 @@ HTML = r"""<!DOCTYPE html>
 <div class="wrap">
   <h1>استودیوی گرافیکی تولید عکس، صدا و ویدیو (نسخه رایگان)</h1>
   <div class="tabs">
-    <button type="button" id="btnTabMedia" class="tabbtn active" onclick="switchStudioTab('media')">استودیوی CELPIP / مدیا</button>
+    <button type="button" id="btnTabMedia" class="tabbtn active" onclick="switchStudioTab('media')">تولید مدیا و صدا (همه آزمون‌ها)</button>
     <button type="button" id="btnTabCharts" class="tabbtn" onclick="switchStudioTab('charts')">شکارچی اسکرین‌شات و ساخت تمرین (PTE Core &amp; CELPIP)</button>
   </div>
   <div id="tabMedia">
   <div class="bar">
-    <select id="task">
-      <optgroup label="CELPIP General">
-        <option value="celpip_s3">CELPIP S3 (تصویر مشترک S3+S4)</option>
-        <option value="celpip_s4">CELPIP S4 (تصویر مشترک S3+S4)</option>
-        <option value="celpip_s5">CELPIP S5 (تصویر مقایسه‌ای)</option>
-        <option value="celpip_s8">CELPIP S8 (موقعیت عجیب)</option>
-        <option value="celpip_r2">CELPIP R2 (دیاگرام)</option>
-        <option value="celpip_l1">CELPIP L1 (صدا)</option>
-        <option value="celpip_l2">CELPIP L2 (صدا)</option>
-        <option value="celpip_l3">CELPIP L3 (صدا)</option>
-        <option value="celpip_l4">CELPIP L4 (صدا)</option>
-        <option value="celpip_l5">CELPIP L5 (صدا + پرامپت Flow)</option>
-        <option value="celpip_l6">CELPIP L6 (صدا)</option>
-      </optgroup>
-      <optgroup label="PTE Core">
-        <option value="di">PTE Describe Image (تصویر)</option>
-        <option value="rs">PTE RS — Repeat Sentence (صدا)</option>
-        <option value="wfd">PTE WFD — Write from Dictation (صدا)</option>
-        <option value="asq">PTE ASQ — Answer Short Question (صدا)</option>
-        <option value="rts">PTE RTS — Respond to a Situation (صدا)</option>
-        <option value="sst">PTE SST — Summarize Spoken Text (صدا)</option>
-        <option value="fib_l">PTE FIB-L — Listening FIB (صدا)</option>
-        <option value="mcm_l">PTE MCM-L — Listening MCQ Multiple (صدا)</option>
-        <option value="mcs_l">PTE MCS-L — Listening MCQ Single (صدا)</option>
-        <option value="smw">PTE SMW — Select Missing Word (صدا + بوق 1kHz)</option>
-        <option value="hiw">PTE HIW — Highlight Incorrect Words (صدا)</option>
-      </optgroup>
+    <select id="mediaExam" onchange="onMediaExamChange()">
+      <option value="celpip">CELPIP General</option>
+      <option value="pte">PTE Core</option>
+      <option value="tcf">TCF Canada</option>
     </select>
+    <select id="task"></select>
     <input id="limit" type="number" min="1" max="100" value="50" style="width:70px;" />
     <button type="button" onclick="loadRows()">نمایش سوالات قرنطینه</button>
   </div>
@@ -691,51 +669,113 @@ function displayTitle(r){
   if (!src) return raw || r.id;
   return (raw || r.task_code) + ' — ' + src.slice(0, 72) + (src.length > 72 ? '…' : '');
 }
+const MEDIA_TASK_REGISTRY = {
+  celpip: [
+    { code: 'celpip_s3', label: 'CELPIP S3 (تصویر مشترک S3+S4)', needsImage: true, needsAudio: false, needsVideo: false, hasMcq: false },
+    { code: 'celpip_s4', label: 'CELPIP S4 (تصویر مشترک S3+S4)', needsImage: true, needsAudio: false, needsVideo: false, hasMcq: false },
+    { code: 'celpip_s5', label: 'CELPIP S5 (تصویر مقایسه‌ای)', needsImage: true, needsAudio: false, needsVideo: false, hasMcq: false },
+    { code: 'celpip_s8', label: 'CELPIP S8 (موقعیت عجیب)', needsImage: true, needsAudio: false, needsVideo: false, hasMcq: false },
+    { code: 'celpip_r2', label: 'CELPIP R2 (دیاگرام)', needsImage: true, needsAudio: false, needsVideo: false, hasMcq: true },
+    { code: 'celpip_l1', label: 'CELPIP L1 (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'celpip_l2', label: 'CELPIP L2 (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'celpip_l3', label: 'CELPIP L3 (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'celpip_l4', label: 'CELPIP L4 (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'celpip_l5', label: 'CELPIP L5 (صدا + ویدیو)', needsImage: true, needsAudio: true, needsVideo: true, hasMcq: true },
+    { code: 'celpip_l6', label: 'CELPIP L6 (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+  ],
+  pte: [
+    { code: 'di', label: 'PTE DI — Describe Image (تصویر)', needsImage: true, needsAudio: false, needsVideo: false, hasMcq: false },
+    { code: 'rs', label: 'PTE RS — Repeat Sentence (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+    { code: 'wfd', label: 'PTE WFD — Write from Dictation (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+    { code: 'asq', label: 'PTE ASQ — Answer Short Question (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+    { code: 'rts', label: 'PTE RTS — Respond to a Situation (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+    { code: 'sst', label: 'PTE SST — Summarize Spoken Text (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+    { code: 'fib_l', label: 'PTE FIB-L — Listening FIB (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+    { code: 'mcm_l', label: 'PTE MCM-L — Listening MCQ Multiple (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'mcs_l', label: 'PTE MCS-L — Listening MCQ Single (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'smw', label: 'PTE SMW — Select Missing Word (صدا + بوق 1kHz)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'hiw', label: 'PTE HIW — Highlight Incorrect Words (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: false },
+  ],
+  tcf: [
+    { code: 'tcf_co', label: 'TCF CO — Compréhension orale (صدا)', needsImage: false, needsAudio: true, needsVideo: false, hasMcq: true },
+    { code: 'tcf_ce', label: 'TCF CE — Compréhension écrite', needsImage: false, needsAudio: false, needsVideo: false, hasMcq: true },
+    { code: 'tcf_ee_t1', label: 'TCF EE T1 — Message simple', needsImage: false, needsAudio: false, needsVideo: false, hasMcq: false },
+    { code: 'tcf_eo_t1', label: 'TCF EO T1 — Entretien dirigé', needsImage: false, needsAudio: false, needsVideo: false, hasMcq: false },
+  ],
+};
+
+function getMediaTaskCaps(exam, taskCode){
+  const ex = String(exam || '').toLowerCase();
+  const tc = String(taskCode || '').toLowerCase();
+  const pools = ex && MEDIA_TASK_REGISTRY[ex] ? [MEDIA_TASK_REGISTRY[ex]] : Object.values(MEDIA_TASK_REGISTRY);
+  for (const list of pools) {
+    const hit = list.find(x => x.code === tc);
+    if (hit) return hit;
+  }
+  return { code: tc, needsImage: false, needsAudio: false, needsVideo: false, hasMcq: false };
+}
+
+function onMediaExamChange(){
+  const exam = (document.getElementById('mediaExam')?.value || 'celpip').trim();
+  const sel = document.getElementById('task');
+  if (!sel) return;
+  const list = MEDIA_TASK_REGISTRY[exam] || MEDIA_TASK_REGISTRY.celpip;
+  sel.innerHTML = list.map(t => `<option value="${t.code}">${t.label}</option>`).join('');
+}
+onMediaExamChange();
+
 async function loadRows(preserveScroll){
   const prevY = preserveScroll ? window.scrollY : null;
+  const exam = (document.getElementById('mediaExam')?.value || 'celpip').trim();
   const task = document.getElementById('task').value;
   const limit = document.getElementById('limit').value;
-  const res = await fetch(`/api/rows?task=${encodeURIComponent(task)}&limit=${limit}`);
+  const res = await fetch(`/api/rows?exam=${encodeURIComponent(exam)}&task=${encodeURIComponent(task)}&limit=${limit}`);
   const rows = await res.json();
   const list = document.getElementById('list');
   if(!rows.length){ list.innerHTML='<div class="card">سوال قرنطینه‌ای برای این تسک پیدا نشد.</div>'; return; }
   const bust = Date.now();
   list.innerHTML = rows.map(r => {
     const c = r.content || {};
+    const caps = getMediaTaskCaps(r.exam_type || exam, r.task_code);
+    const isCelpipRow = String(r.exam_type || exam).toLowerCase() === 'celpip';
     const prompts = Array.isArray(c.video_prompts) ? c.video_prompts : [];
     const imgSrc = c.image_url ? `${c.image_url}${c.image_url.includes('?')?'&':'?'}v=${bust}` : '';
     const s5Opts = r.task_code==='celpip_s5' ? [...(c.compare_options||[]), ...(c.compare_counter_option?[c.compare_counter_option]:[])] : [];
     const s5Grid = s5Opts.length ? '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;">' + s5Opts.map((o,i)=>'<div style="background:#0f172a;border:1px solid #334155;border-radius:8px;padding:6px;text-align:center;"><div style="font-size:11px;color:#cbd5e1;margin-bottom:4px;">'+(o?.name||o?.title||('Option '+(i+1)))+'</div>'+(o?.image_url?'<a href="'+o.image_url+'" target="_blank"><img src="'+o.image_url+(o.image_url.includes('?')?'&':'?')+'v='+bust+'" style="width:100%;height:150px;object-fit:cover;border-radius:6px;"/></a>':'<div style="height:150px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:11px;">بدون عکس</div>')+'</div>').join('') + '</div>' : '';
+    const badgesHtml = [
+      caps.needsImage ? `<span class="b ${(r.task_code==='celpip_s5'?([c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length===3):!!c.image_url)?'y':''}">${r.task_code==='celpip_s5'?(`${[c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length}/3 عکس`):(c.image_url?'عکس دارد':'بدون عکس')}</span>` : '',
+      caps.needsAudio ? `<span class="b ${c.audio_url?'y':''}">${c.audio_url?'صدا دارد':'بدون صدا'}</span>` : '',
+      caps.needsVideo ? `<span class="b ${c.video_url?'y':''}">${c.video_url?'ویدیو دارد':'بدون ویدیو'}</span>` : '',
+    ].filter(Boolean).join('');
+
+    const capBtns = [
+      isCelpipRow ? `<button type="button" class="sec" onclick="autoRepairRow('${r.id}', this, false)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>` : '',
+      isCelpipRow && caps.hasMcq ? `<button type="button" class="sec" onclick="autoRepairRow('${r.id}', this, true)" style="background:#d97706;border-color:#d97706;">بازسازی MCQ</button>` : '',
+      caps.needsImage ? `<button type="button" class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>` : '',
+      caps.needsImage ? `<button type="button" class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>` : '',
+      caps.needsImage ? `<label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>` : '',
+      caps.needsImage && c.image_url ? `<button type="button" class="sec" style="background:#4f46e5;border-color:#4f46e5;color:#fff;" onclick="stampBrand('${r.id}', this)">مهر CLBTrack</button>` : '',
+      caps.needsAudio ? `<button type="button" onclick="genAudio('${r.id}', this)">تولید صدا</button>` : '',
+      caps.needsVideo ? `<button type="button" style="background:#0284c7;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="buildL5Video('${r.id}', this)">ساخت ویدیوی L5</button>` : '',
+      caps.needsVideo ? `<label class="btn vidbtn">آپلود MP4<input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)"></label>` : '',
+      `<button type="button" class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>`,
+      `<button type="button" style="background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="deleteRow('${r.id}', this)">حذف</button>`,
+    ].filter(Boolean).join('');
+
     return `<div class="card">
       <div class="row">
         <div style="flex:1;min-width:260px;">
           <div class="title">${esc(displayTitle(r))}</div>
-          <div class="meta">${esc(r.id)} | ${esc(r.task_code)}${c.shared_pair_id ? ` | pair:${esc(c.shared_pair_id)}` : ''}</div>
-          <div class="badges">
-            <span class="b ${(r.task_code==='celpip_s5'?([c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length===3):!!c.image_url)?'y':''}">${r.task_code==='celpip_s5'?(`${[c.compare_options?.[0]?.image_url,c.compare_options?.[1]?.image_url,c.compare_counter_option?.image_url].filter(Boolean).length}/3 عکس`):(c.image_url?'عکس دارد':'بدون عکس')}</span>
-            <span class="b ${c.audio_url?'y':''}">${c.audio_url?'صدا دارد':'بدون صدا'}</span>
-            <span class="b ${c.video_url?'y':''}">${c.video_url?'ویدیو دارد':'بدون ویدیو'}</span>
-          </div>
+          <div class="meta">${esc(r.exam_type || exam)} | ${esc(r.id)} | ${esc(r.task_code)}${c.shared_pair_id ? ` | pair:${esc(c.shared_pair_id)}` : ''}</div>
+          <div class="badges">${badgesHtml}</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="sec" onclick="autoRepairRow('${r.id}', this, false)" style="background:#0d9488;border-color:#0d9488;">تکمیل خودکار (MCQ/متن)</button>
-          <button type="button" class="sec" onclick="autoRepairRow('${r.id}', this, true)" style="background:#d97706;border-color:#d97706;">بازسازی MCQ</button>
-          <button type="button" class="auto" onclick="autoGenImg('${r.id}', this)">تولید خودکار عکس</button>
-          <button type="button" class="sec" onclick="makePrompt('${r.id}', this)">پرامپت عکس</button>
-          <label class="btn imgbtn">آپلود عکس<input type="file" accept="image/*" style="display:none" onchange="uploadImg('${r.id}', this)"></label>
-          ${c.image_url ? `<button type="button" class="sec" style="background:#4f46e5;border-color:#4f46e5;color:#fff;" onclick="stampBrand('${r.id}', this)">مهر CLBTrack</button>` : ''}
-          <button type="button" onclick="genAudio('${r.id}', this)">تولید صدا</button>
-          <button type="button" style="background:#0284c7;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="buildL5Video('${r.id}', this)">ساخت ویدیوی L5</button>
-          <label class="btn vidbtn">آپلود MP4<input type="file" accept="video/mp4" style="display:none" onchange="uploadMp4('${r.id}', this)"></label>
-          <button type="button" class="pub" onclick="publishRow('${r.id}', this)">انتشار در سایت</button>
-          <button type="button" style="background:#dc2626;color:#fff;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;" onclick="deleteRow('${r.id}', this)">حذف</button>
-        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">${capBtns}</div>
       </div>
       ${s5Grid}
       <div style="margin-top:8px;display:grid;gap:6px;">
         <input id="t_${r.id}" value="${esc(r.title||'')}" placeholder="عنوان سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;" />
-        <textarea id="p_${r.id}" rows="2" placeholder="متن سوال" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;">${esc(c.prompt_text||c.prompt||'')}</textarea>
-        <textarea id="ip_${r.id}" rows="2" placeholder="پرامپت عکس" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;color:#cbd5e1;">${esc(c.image_prompt||'')}</textarea>
+        <textarea id="p_${r.id}" rows="2" placeholder="متن سوال / اسکریپت" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;">${esc(c.audio_script||c.prompt_text||c.prompt||c.passage_text||'')}</textarea>
+        ${caps.needsImage ? `<textarea id="ip_${r.id}" rows="2" placeholder="پرامپت عکس" style="width:100%;box-sizing:border-box;direction:ltr;text-align:left;color:#cbd5e1;">${esc(c.image_prompt||'')}</textarea>` : ''}
         <div><button type="button" class="sec" onclick="saveEdit('${r.id}', this)">ذخیره ویرایش</button></div>
       </div>
       ${r.audit_notes ? `<div class="note">${esc(r.audit_notes)}</div>` : ''}
@@ -825,14 +865,18 @@ async function stampBrand(id, btn){
 }
 async function genAudio(id, btn){
   btn.disabled = true; btn.textContent = 'در حال تولید صدا...';
-  showLog(`Generating audio/prompts for ${id}...`);
+  showLog(`Generating audio for ${id}...`);
   try {
     const res = await fetch('/api/generate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({id}) });
-    const d = await res.json();
-    showLog(d.ok ? (d.output || 'Audio generated!') : (d.error || d.output || 'Audio generation error'));
+    const d = await res.json().catch(() => ({ ok: false, error: `HTTP ${res.status}` }));
+    if (!res.ok || !d.ok) {
+      showLog('❌ خطا در تولید صدا:\n' + (d.error || d.output || `HTTP ${res.status}`));
+    } else {
+      showLog('✅ ' + (d.output || d.url || 'Audio generated!'));
+    }
     await loadRows(true);
   } catch (e) {
-    showLog('Audio generation request failed: ' + (e?.message || e));
+    showLog('❌ Audio generation request failed: ' + (e?.message || e));
   } finally { btn.disabled = false; btn.textContent = 'تولید صدا'; }
 }
 async function uploadMp4(id, inp){
@@ -2185,16 +2229,19 @@ def generate_pte_audio(row: dict) -> dict:
         raise RuntimeError(f"Unsupported PTE audio task_code: {tc}")
 
     c = dict(row.get("content") or {})
-    raw_script = (
-        c.get("audio_script")
-        or c.get("transcript")
-        or c.get("prompt_text")
-        or c.get("passage_text")
-        or ""
-    )
-    spoken = _clean_pte_audio_script(str(raw_script), tc)
+    spoken = ""
+    for cand in (
+        c.get("audio_script"),
+        c.get("transcript"),
+        c.get("passage_text"),
+        c.get("prompt_text"),
+    ):
+        cleaned = _clean_pte_audio_script(str(cand or ""), tc)
+        if len(cleaned) >= 3:
+            spoken = cleaned
+            break
     if len(spoken) < 3:
-        raise RuntimeError(f"No clean audio_script/transcript found on {qid}")
+        raise RuntimeError(f"No clean audio_script/transcript/passage_text found on {qid}")
 
     digest = hashlib.sha256(f"pte-audio:{qid}".encode("utf-8")).digest()
     h0 = int.from_bytes(digest[:8], "big")
@@ -2552,6 +2599,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             return
         if u.path == "/api/rows":
             qs = urllib.parse.parse_qs(u.query)
+            exam_param = (qs.get("exam", [""])[0] or "").strip().lower()
             task = qs.get("task", ["celpip_s3"])[0]
             limit = int(qs.get("limit", ["50"])[0])
             q = (
@@ -2561,8 +2609,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
             )
             if task in ("di", "describe_image"):
                 q = q.eq("exam_type", "pte").in_("task_code", ["di", "describe_image"])
-            elif task in PTE_AUDIO_TASKS:
+            elif task in PTE_AUDIO_TASKS or exam_param == "pte":
                 q = q.eq("exam_type", "pte").eq("task_code", task)
+            elif exam_param == "tcf" or task.startswith("tcf_"):
+                q = q.eq("exam_type", "tcf").eq("task_code", task)
             else:
                 q = q.eq("task_code", task)
             data = q.limit(limit).execute().data or []

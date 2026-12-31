@@ -304,12 +304,12 @@ export default function AdminOverviewPage() {
 
             <div className="space-y-3">
               {[
-                { key: "celpip", title: "CELPIP General", fa: "سلپیپ کانادا", flag: "ca", count: analytics.byExam.celpip, color: "bg-red-500" },
-                { key: "pte", title: "PTE Core™", fa: "پی‌تی‌ای پیرسون", flag: "gb", count: analytics.byExam.pte, color: "bg-teal-500" },
-                { key: "tcf", title: "TCF Canada", fa: "تی‌سی‌اف فرانسه", flag: "fr", count: analytics.byExam.tcf, color: "bg-blue-500" },
-                { key: "tef", title: "TEF Canada", fa: "تف کانادا", flag: "fr", count: analytics.byExam.tef, color: "bg-rose-500" },
+                { key: "celpip", title: "CELPIP General", fa: "سلپیپ کانادا", flag: "ca", count: analytics.byExam.celpip, color: "bg-rose-600" },
+                { key: "pte", title: "PTE Core", fa: "پی‌تی‌ای پیرسون", flag: "gb", count: analytics.byExam.pte, color: "bg-indigo-600" },
+                { key: "tcf", title: "TCF Canada", fa: "تی‌سی‌اف فرانسه", flag: "fr", count: analytics.byExam.tcf, color: "bg-blue-600" },
               ].map((item) => {
-                const percent = analytics.totalQuestions > 0 ? Math.round((item.count / analytics.totalQuestions) * 100) : 0;
+                const activeTotal = analytics.byExam.celpip + analytics.byExam.pte + analytics.byExam.tcf;
+                const percent = activeTotal > 0 ? Math.round((item.count / activeTotal) * 100) : 0;
                 return (
                   <div key={item.key} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">

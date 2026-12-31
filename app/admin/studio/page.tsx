@@ -4,6 +4,11 @@ import { getSupabaseClient } from "@/lib/supabase";
 import { catalogCache } from "@/lib/catalogCache";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { CELPIP_20_TASKS, validateCelpipRowForPublish } from "@/lib/celpipPublishGate";
+import {
+  ACTIVE_ADMIN_EXAMS,
+  ADMIN_EXAM_REGISTRY,
+  type AdminExamKey,
+} from "@/lib/adminExamRegistry";
 
 
 function getMissingMedia(r: StudioRow): string[] {
@@ -49,69 +54,18 @@ function getStudioDisplayTitle(r: StudioRow): string {
   return `${raw || r.task_code} — ${src.slice(0, 72)}${src.length > 72 ? "…" : ""}`;
 }
 
-const CELPIP_CREATE_TASKS: Array<{ value: string; label: string }> = [
-  { value: "celpip_w1", label: "CELPIP W1 — Writing an Email" },
-  { value: "celpip_w2", label: "CELPIP W2 — Survey Response" },
-  { value: "celpip_s1", label: "CELPIP S1 — Giving Advice" },
-  { value: "celpip_s2", label: "CELPIP S2 — Personal Experience" },
-  { value: "celpip_s3", label: "CELPIP S3+S4 — Scene & Predictions (جفت مشترک)" },
-  { value: "celpip_s4", label: "CELPIP S4 — Making Predictions" },
-  { value: "celpip_s5", label: "CELPIP S5 — Comparing & Persuading" },
-  { value: "celpip_s6", label: "CELPIP S6 — Difficult Situation" },
-  { value: "celpip_s7", label: "CELPIP S7 — Expressing Opinions" },
-  { value: "celpip_s8", label: "CELPIP S8 — Unusual Situation" },
-  { value: "celpip_r1", label: "CELPIP R1 — Correspondence" },
-  { value: "celpip_r2", label: "CELPIP R2 — Apply a Diagram" },
-  { value: "celpip_r3", label: "CELPIP R3 — Information" },
-  { value: "celpip_r4", label: "CELPIP R4 — Viewpoints" },
-  { value: "celpip_l1", label: "CELPIP L1 — Problem Solving" },
-  { value: "celpip_l2", label: "CELPIP L2 — Daily Life Conversation" },
-  { value: "celpip_l3", label: "CELPIP L3 — Listening for Information" },
-  { value: "celpip_l4", label: "CELPIP L4 — News Item" },
-  { value: "celpip_l5", label: "CELPIP L5 — Discussion (Video)" },
-  { value: "celpip_l6", label: "CELPIP L6 — Viewpoints" },
-];
-
-const PTE_CREATE_TASKS: Array<{ value: string; label: string }> = [
-  { value: "ra", label: "PTE RA — Read Aloud" },
-  { value: "rs", label: "PTE RS — Repeat Sentence" },
-  { value: "di", label: "PTE DI — Describe Image" },
-  { value: "rts", label: "PTE RTS — Respond to a Situation" },
-  { value: "asq", label: "PTE ASQ — Answer Short Question" },
-  { value: "swt", label: "PTE SWT — Summarize Written Text" },
-  { value: "we", label: "PTE WE — Write Email" },
-  { value: "fib_rw", label: "PTE FIB-RW — Reading & Writing: Fill in the Blanks" },
-  { value: "mcm_r", label: "PTE MCM-R — Reading Multiple Choice (Multiple)" },
-  { value: "ro", label: "PTE RO — Re-order Paragraphs" },
-  { value: "fib_r", label: "PTE FIB-R — Reading: Fill in the Blanks" },
-  { value: "mcs_r", label: "PTE MCS-R — Reading Multiple Choice (Single)" },
-  { value: "sst", label: "PTE SST — Summarize Spoken Text" },
-  { value: "mcm_l", label: "PTE MCM-L — Listening Multiple Choice (Multiple)" },
-  { value: "fib_l", label: "PTE FIB-L — Listening: Fill in the Blanks" },
-  { value: "mcs_l", label: "PTE MCS-L — Listening Multiple Choice (Single)" },
-  { value: "smw", label: "PTE SMW — Select Missing Word" },
-  { value: "hiw", label: "PTE HIW — Highlight Incorrect Words" },
-  { value: "wfd", label: "PTE WFD — Write from Dictation" },
-];
-
-const TCF_CREATE_TASKS: Array<{ value: string; label: string }> = [
-  { value: "tcf_co", label: "TCF CO — Compréhension orale" },
-  { value: "tcf_ce", label: "TCF CE — Compréhension écrite" },
-  { value: "tcf_ee_t1", label: "TCF EE T1 — Message simple" },
-  { value: "tcf_ee_t2", label: "TCF EE T2 — Récit / Article" },
-  { value: "tcf_ee_t3", label: "TCF EE T3 — Synthèse & Opinion" },
-  { value: "tcf_eo_t1", label: "TCF EO T1 — Entretien dirigé" },
-  { value: "tcf_eo_t2", label: "TCF EO T2 — Exercice en interaction" },
-  { value: "tcf_eo_t3", label: "TCF EO T3 — Expression d'un point de vue" },
-];
-
 const QUEUE_PAGE_SIZE = 20;
 
 export default function AdminStudioPage() {
-  const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk">("create");
+  const [activeExam, setActiveExam] = useState<AdminExamKey>("celpip");
+  const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk" | "quarantine">("create");
   const [text, setText] = useState("");
-  const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte" | "tcf">("auto");
+  const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte" | "tcf">("celpip");
   const [taskOverride, setTaskOverride] = useState("");
+  const [digestCoreP, setDigestCoreP] = useState(false);
+  const [bankRows, setBankRows] = useState<StudioRow[]>([]);
+  const [bankLoading, setBankLoading] = useState(false);
+  const [bankSearch, setBankSearch] = useState("");
   const [imgData, setImgData] = useState<{ b64: string; mime: string; name: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -423,6 +377,48 @@ export default function AdminStudioPage() {
     }
   };
 
+  const handleSelectStudioExam = (next: AdminExamKey) => {
+    setActiveExam(next);
+    setExamOverride(next);
+    setTaskOverride("");
+    if (next === "celpip" || next === "pte") setTgExam(next);
+    setQueueExamFilter(next);
+    setQueueTaskFilter("all");
+  };
+
+  useEffect(() => {
+    if (studioToolTab !== "create") return;
+    let alive = true;
+    setBankLoading(true);
+    const params = new URLSearchParams({ exam: activeExam, limit: "80" });
+    if (taskOverride) params.set("task", taskOverride);
+    fetch(`/api/exam-questions?${params.toString()}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (alive && Array.isArray(d?.questions)) {
+          setBankRows(d.questions as StudioRow[]);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (alive) setBankLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [activeExam, taskOverride, studioToolTab]);
+
+  const filteredBankRows = useMemo(() => {
+    const q = bankSearch.trim().toLowerCase();
+    if (!q) return bankRows.slice(0, 30);
+    return bankRows
+      .filter((r) => {
+        const hay = `${r.title || ""} ${r.task_code || ""} ${r.id || ""} ${r.content?.prompt_text || ""} ${r.content?.passage_text || ""}`.toLowerCase();
+        return hay.includes(q);
+      })
+      .slice(0, 30);
+  }, [bankRows, bankSearch]);
+
   const handleImportDigest = async () => {
     if (!digestText.trim()) return;
     setDigestBusy(true);
@@ -432,7 +428,12 @@ export default function AdminStudioPage() {
       const res = await fetch("/api/admin/import-digest", {
         method: "POST",
         headers: await authHeaders(),
-        body: JSON.stringify({ text: digestText, source: "monday_weekly_digest" }),
+        body: JSON.stringify({
+          text: digestText,
+          source: "monday_weekly_digest",
+          examType: activeExam,
+          isPrediction: activeExam === "pte" ? digestCoreP : true,
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data?.ok) {
@@ -655,14 +656,43 @@ export default function AdminStudioPage() {
   return (
     <AdminLayout activeTab="studio">
     <div dir="rtl" className="max-w-5xl mx-auto space-y-5" onPaste={handlePaste}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl sm:text-2xl font-bold">استودیوی هوشمند تولید سوال و مدیا</h1>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-xl sm:text-2xl font-bold">استودیو و قرنطینه</h1>
 
-        {/* Top Compact Tool Tabs */}
+          {/* Single Unified Exam Switcher (NO TEF) */}
+          <div
+            role="tablist"
+            aria-label="انتخاب آزمون فعال استودیو"
+            className="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700"
+          >
+            {ACTIVE_ADMIN_EXAMS.map((ex) => {
+              const active = activeExam === ex.key;
+              return (
+                <button
+                  key={ex.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => handleSelectStudioExam(ex.key)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+                    active
+                      ? `${ex.accentClass} shadow-xs`
+                      : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  {ex.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Clean 3 Sub-Tabs (Zero Duplication) */}
         <div
           role="tablist"
-          aria-label="ابزارهای استودیو"
-          className="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700"
+          aria-label="بخش‌های استودیو"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 w-fit"
         >
           <button
             type="button"
@@ -675,7 +705,7 @@ export default function AdminStudioPage() {
                 : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
-            ایجاد سوال
+            ایجاد / ویرایش سوال
           </button>
           <button
             type="button"
@@ -690,10 +720,29 @@ export default function AdminStudioPage() {
           >
             ایمپورت گروهی (Digest / تلگرام / Crawler)
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioToolTab === "quarantine"}
+            onClick={() => setStudioToolTab("quarantine")}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+              studioToolTab === "quarantine"
+                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            <span>صف قرنطینه و بررسی</span>
+            <span
+              dir="ltr"
+              className="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-amber-500/15 text-amber-700 dark:text-amber-300"
+            >
+              {rows.length}
+            </span>
+          </button>
         </div>
       </div>
 
-      {studioToolTab === "create" ? (
+      {studioToolTab === "create" && (
         <div className="space-y-3">
           {/* ایجاد سریع سوال از متن یا اسکرین‌شات */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3.5">
@@ -707,69 +756,16 @@ export default function AdminStudioPage() {
 
             <div className="flex flex-wrap gap-2.5 items-center">
               <select
-                value={examOverride}
-                onChange={(e) => {
-                  const nextExam = e.target.value as "auto" | "celpip" | "pte" | "tcf";
-                  setExamOverride(nextExam);
-                  setTaskOverride("");
-                }}
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold bg-slate-50 dark:bg-slate-800"
-              >
-                <option value="auto">آزمون: تشخیص خودکار</option>
-                <option value="celpip">CELPIP</option>
-                <option value="pte">PTE Core</option>
-                <option value="tcf">TCF Canada</option>
-              </select>
-
-              <select
                 value={taskOverride}
                 onChange={(e) => setTaskOverride(e.target.value)}
                 className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm bg-slate-50 dark:bg-slate-800 max-w-full"
               >
-                <option value="">تسک: تشخیص خودکار</option>
-                {examOverride === "celpip" &&
-                  CELPIP_CREATE_TASKS.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                {examOverride === "pte" &&
-                  PTE_CREATE_TASKS.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                {examOverride === "tcf" &&
-                  TCF_CREATE_TASKS.map((t) => (
-                    <option key={t.value} value={t.value}>
-                      {t.label}
-                    </option>
-                  ))}
-                {examOverride === "auto" && (
-                  <>
-                    <optgroup label="CELPIP General (20 Tasks)">
-                      {CELPIP_CREATE_TASKS.map((t) => (
-                        <option key={t.value} value={t.value}>
-                          {t.label}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="PTE Core (19 Tasks)">
-                      {PTE_CREATE_TASKS.map((t) => (
-                        <option key={t.value} value={t.value}>
-                          {t.label}
-                        </option>
-                      ))}
-                    </optgroup>
-                    <optgroup label="TCF Canada">
-                      {TCF_CREATE_TASKS.map((t) => (
-                        <option key={t.value} value={t.value}>
-                          {t.label}
-                        </option>
-                      ))}
-                    </optgroup>
-                  </>
-                )}
+                <option value="">تسک ({ADMIN_EXAM_REGISTRY[activeExam].shortLabel}): تشخیص خودکار</option>
+                {ADMIN_EXAM_REGISTRY[activeExam].tasks.map((t) => (
+                  <option key={t.code} value={t.code}>
+                    {t.label}
+                  </option>
+                ))}
               </select>
 
               <label className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm cursor-pointer bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition">
@@ -952,13 +948,90 @@ export default function AdminStudioPage() {
               </div>
             </div>
           </details>
+
+          {/* بانک سوالات موجود در این تسک */}
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                بانک سوالات موجود در این تسک ({ADMIN_EXAM_REGISTRY[activeExam].shortLabel}{taskOverride ? ` • ${taskOverride}` : ""}) — {bankRows.length} مورد
+              </div>
+              <input
+                type="text"
+                value={bankSearch}
+                onChange={(e) => setBankSearch(e.target.value)}
+                placeholder="جستجو در عنوان یا متن..."
+                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs w-56"
+              />
+            </div>
+
+            {bankLoading ? (
+              <div className="text-xs text-slate-400 py-4 text-center">در حال بارگذاری بانک سوالات...</div>
+            ) : filteredBankRows.length === 0 ? (
+              <div className="text-xs text-slate-400 py-4 text-center">سوالی برای این انتخاب یافت نشد.</div>
+            ) : (
+              <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto">
+                {filteredBankRows.map((br) => {
+                  const practiceHref =
+                    activeExam === "pte"
+                      ? `/practice/pte-core/${br.skill || "speaking"}/${br.task_code}`
+                      : activeExam === "celpip"
+                      ? `/practice/celpip/${br.skill || "writing"}/${String(br.task_code || "").replace(/^celpip_[a-z]/i, "")}`
+                      : `/practice/tcf-canada`;
+                  return (
+                    <div key={br.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                          {getStudioDisplayTitle(br)}
+                        </div>
+                        <div dir="ltr" className="text-[11px] text-slate-400 font-mono truncate">
+                          {br.task_code} | {br.id}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setText(String(br.content?.prompt_text || br.content?.passage_text || br.content?.audio_script || br.title || ""));
+                            setTaskOverride(br.task_code || "");
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold cursor-pointer"
+                        >
+                          بارگذاری در فرم
+                        </button>
+                        <a
+                          href={practiceHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold"
+                        >
+                          لینک تمرین ↗
+                        </a>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await handleDelete(br.id);
+                            setBankRows((prev) => prev.filter((x) => x.id !== br.id));
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold cursor-pointer"
+                        >
+                          حذف
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
-      ) : (
+      )}
+
+      {studioToolTab === "bulk" && (
         <div className="space-y-3">
-          {/* ورود یک‌جای دایجست هفتگی به قرنطینه */}
+          {/* ورود یک‌جای دایجست هفتگی به قرنطینه (برای هر ۳ آزمون) */}
           <details open className="rounded-2xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/40 dark:bg-emerald-950/20 p-4">
             <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-emerald-950 dark:text-emerald-200 list-none">
-              <span>ورود یک‌جای دایجست هفتگی به قرنطینه</span>
+              <span>ورود یک‌جای دایجست هفتگی به قرنطینه ({ADMIN_EXAM_REGISTRY[activeExam].label})</span>
               {digestResult ? (
                 <span className="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-100 border border-emerald-300 dark:border-emerald-700">
                   {digestResult.total_found} پیدا شد • {digestResult.inserted} جدید • {digestResult.skipped_duplicates} تکراری
@@ -970,18 +1043,35 @@ export default function AdminStudioPage() {
 
             <div className="mt-3 space-y-2.5">
               <p className="text-xs text-slate-600 dark:text-slate-300">
-                کل متن دایجست دوشنبه را پیست کنید؛ تمام ریکال‌های جدید به‌صورت خودکار تفکیک، ضدتکراری، جفت‌سازی (S3+S4) و وارد قرنطینه می‌شوند.
+                {activeExam === "celpip"
+                  ? "کل متن دایجست CELPIP را پیست کنید؛ تمام ریکال‌های W1–W2, S1–S8, R1–R4, L1–L6 تفکیک، ضدتکراری، جفت‌سازی (S3+S4) و وارد قرنطینه می‌شوند."
+                  : activeExam === "pte"
+                  ? "کل متن دایجست PTE Core را پیست کنید؛ ۱۹ تسک رسمی PTE Core استخراج (تسک‌های Academic حذف می‌شوند)، با متن اصلی ضدتکراری و وارد قرنطینه می‌شوند."
+                  : "کل متن دایجست TCF Canada را پیست کنید؛ تمام تسک‌های CO/CE/EE/EO تفکیک و وارد قرنطینه می‌شوند."}
               </p>
               <textarea
                 rows={4}
                 value={digestText}
                 onChange={(e) => setDigestText(e.target.value)}
-                placeholder="کل متن مارک‌داون دایجست هفتگی (شامل بخش‌های W1/W2, S1-S8, R1-R4, L1-L6) را اینجا پیست کنید..."
+                placeholder={`کل متن مارک‌داون دایجست هفتگی ${ADMIN_EXAM_REGISTRY[activeExam].label} را اینجا پیست کنید...`}
                 className="w-full rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 p-3 text-xs sm:text-sm"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-xs text-rose-600 dark:text-rose-400 font-semibold">
-                  {digestError || ""}
+                <div className="flex flex-wrap items-center gap-3">
+                  {activeExam === "pte" && (
+                    <label className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-800 dark:text-indigo-200 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={digestCoreP}
+                        onChange={(e) => setDigestCoreP(e.target.checked)}
+                        className="w-4 h-4 accent-indigo-600 rounded"
+                      />
+                      <span>برچسب Core P (پیش‌فرض: بانک اصلی)</span>
+                    </label>
+                  )}
+                  <div className="text-xs text-rose-600 dark:text-rose-400 font-semibold">
+                    {digestError || ""}
+                  </div>
                 </div>
                 <button
                   type="button"
@@ -1043,6 +1133,7 @@ export default function AdminStudioPage() {
       )}
 
 
+      {studioToolTab === "quarantine" && (
       <div className="space-y-4">
         <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1525,6 +1616,7 @@ export default function AdminStudioPage() {
           </div>
         )}
       </div>
+      )}
     </div>
     </AdminLayout>
   );

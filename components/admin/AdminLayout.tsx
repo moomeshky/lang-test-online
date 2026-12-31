@@ -92,29 +92,23 @@ export default function AdminLayout({ children, activeTab }: AdminLayoutProps) {
       href: "/admin",
       label: "داشبورد و آمار",
       icon: <BarChart3 className="w-4 h-4" />,
-      active: pathname === "/admin",
+      active: activeTab ? activeTab === "overview" : pathname === "/admin",
     },
     {
       id: "questions",
       href: "/admin/questions",
       label: "مدیریت سوالات",
       icon: <BookOpen className="w-4 h-4" />,
-      active: pathname.startsWith("/admin/questions"),
+      active: activeTab ? activeTab === "questions" : pathname.startsWith("/admin/questions"),
     },
     {
-      id: "scraper",
-      href: "/admin/scraper-review",
-      label: "صف بازبینی خزشگر",
-      icon: <Layers className="w-4 h-4" />,
-      active: pathname.startsWith("/admin/scraper-review"),
-    },
-    { id: "studio", label: "استودیوی هوشمند", href: "/admin/studio", icon: <Sparkles className="w-4 h-4" /> },
-  {
-      id: "import",
-      href: "/admin/import",
-      label: "درون‌ریزی و هوش مصنوعی",
+      id: "studio",
+      href: "/admin/studio",
+      label: "استودیو و قرنطینه",
       icon: <Sparkles className="w-4 h-4" />,
-      active: pathname.startsWith("/admin/import"),
+      active: activeTab
+        ? activeTab === "studio" || activeTab === "import"
+        : pathname.startsWith("/admin/studio") || pathname.startsWith("/admin/import"),
     },
   ];
 

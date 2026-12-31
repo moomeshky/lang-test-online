@@ -332,7 +332,7 @@ export default function AdminQuestionsPage() {
               <span>مدیریت بانک جامع سوالات</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              مشاهده، ویرایش، افزودن، تغییر وضعیت فعال/غیرفعال و حذف سوالات آزمون‌های CELPIP, PTE Core, TCF و TEF
+              مشاهده، ویرایش، افزودن، تغییر وضعیت فعال/غیرفعال و حذف سوالات آزمون‌های CELPIP General, PTE Core و TCF Canada
             </p>
           </div>
 
@@ -436,9 +436,8 @@ export default function AdminQuestionsPage() {
               >
                 <option value="all">همه آزمون‌ها</option>
                 <option value="celpip">CELPIP General</option>
-                <option value="pte">PTE Core™</option>
+                <option value="pte">PTE Core</option>
                 <option value="tcf">TCF Canada</option>
-                <option value="tef">TEF Canada</option>
               </select>
 
               {/* Skill Filter */}
