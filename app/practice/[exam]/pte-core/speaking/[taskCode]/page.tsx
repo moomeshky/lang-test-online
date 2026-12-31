@@ -264,9 +264,13 @@ function PteCoreSpeakingContent() {
     }
   }, [view, currentIndex]);
 
+  // Full unfiltered bank passed to TaskQuestionCatalog; activeQuestions holds the filtered/sorted sequence for Next/Prev
+  const [activeQuestions, setActiveQuestions] = useState<ExamQuestion[]>([]);
+  const navQuestions = activeQuestions.length > 0 ? activeQuestions : questions;
+
   const handleOrderedQuestionsChange = React.useCallback(
     (ordered: ExamQuestion[]) => {
-      setQuestions((prev) => {
+      setActiveQuestions((prev) => {
         if (
           prev.length === ordered.length &&
           prev.every((item, i) => item.id === ordered[i]?.id)
@@ -279,13 +283,15 @@ function PteCoreSpeakingContent() {
     []
   );
 
-  const handleStartPractice = (idx: number, _q: ExamQuestion) => {
-    if (!questions[idx]) return;
+  const handleStartPractice = (idx: number, launchedQ: ExamQuestion) => {
+    const q = launchedQ || navQuestions[idx];
+    if (!q) return;
+    const matchedIdx = navQuestions.findIndex((item) => item.id === q.id);
+    const safeIdx = matchedIdx >= 0 ? matchedIdx : idx;
     resetEvaluationState();
     setShowTranscript(false);
     setIsPrepPaused(false);
-    setCurrentIndex(idx);
-    const q = questions[idx];
+    setCurrentIndex(safeIdx);
     setPrepSeconds(
       getDefaultPrepSeconds(taskCode, q.prep_seconds ?? taskDef?.prep)
     );
@@ -296,7 +302,7 @@ function PteCoreSpeakingContent() {
     setStatus(getInitialStatusForTask(taskCode));
     setView("runner");
     const modeStr = isSimulation ? "simulator" : "practice";
-    router.push(`/practice/pte-core/speaking/${taskCode}?q=${idx}&mode=${modeStr}`);
+    router.push(`/practice/pte-core/speaking/${taskCode}?q=${safeIdx}&mode=${modeStr}`);
   };
 
   const handleBackToList = () => {
@@ -309,12 +315,12 @@ function PteCoreSpeakingContent() {
   };
 
   const handleSelectIndex = (idx: number) => {
-    if (!questions[idx]) return;
+    if (!navQuestions[idx]) return;
     resetEvaluationState();
     setShowTranscript(false);
     setIsPrepPaused(false);
     setCurrentIndex(idx);
-    const q = questions[idx];
+    const q = navQuestions[idx];
     setPrepSeconds(
       getDefaultPrepSeconds(taskCode, q.prep_seconds ?? taskDef?.prep)
     );
@@ -330,7 +336,7 @@ function PteCoreSpeakingContent() {
   const handleSkipAudio = () => {
     setAudioProgressPct(0);
     setAudioInstanceKey((k) => k + 1);
-    const currentItem = questions[currentIndex];
+    const currentItem = navQuestions[currentIndex];
     if (isRespondSituationTask(taskCode)) {
       setPrepSeconds(
         getDefaultPrepSeconds(
@@ -384,7 +390,7 @@ function PteCoreSpeakingContent() {
     }
   };
 
-  const currentQ = questions[currentIndex];
+  const currentQ = navQuestions[currentIndex];
   const isSimulation = useIsOfficialSimulator();
   const { setPracticeMode, setExamMode } = usePlatform();
   const [isPrepPaused, setIsPrepPaused] = useState(false);
@@ -777,10 +783,10 @@ function PteCoreSpeakingContent() {
       data-exam="pte-core"
       className="flex-1 flex flex-col gap-3.5 max-w-7xl w-full mx-auto px-4 py-3.5 pb-20"
     >
-      {questions.length > 0 && (
+      {navQuestions.length > 0 && (
         <QuestionNavigatorBar
           currentIndex={currentIndex}
-          totalCount={questions.length}
+          totalCount={navQuestions.length}
           onSelectIndex={handleSelectIndex}
           onBackToList={handleBackToList}
           backToListHref={`/practice/pte-core/speaking/${taskCode}?mode=${

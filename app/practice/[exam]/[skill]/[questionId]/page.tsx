@@ -44,7 +44,10 @@ function WorkspaceInner() {
     initialQParam !== null || Boolean(initialQidParam) ? "runner" : "catalog"
   );
   const [q, setQ] = useState<ExamQuestion | null | undefined>(undefined);
+  // Full unfiltered bank passed to TaskQuestionCatalog (NEVER overwritten by filtered subset)
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+  // Active filtered & sorted sequence used strictly for Next / Prev & QuestionNavigatorBar
+  const [activeQuestions, setActiveQuestions] = useState<ExamQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(
     initialQParam ? Number(initialQParam) || 0 : 0
   );
@@ -53,11 +56,12 @@ function WorkspaceInner() {
   const activeQuestionIdRef = React.useRef<string | null>(initialQidParam);
   const initialQParamRef = React.useRef<string | null>(initialQParam);
   const initialQidParamRef = React.useRef<string | null>(initialQidParam);
-  const questionsRef = React.useRef<ExamQuestion[]>([]);
+  const navQuestions = activeQuestions.length > 0 ? activeQuestions : questions;
+  const navQuestionsRef = React.useRef<ExamQuestion[]>([]);
 
   useEffect(() => {
-    questionsRef.current = questions;
-  }, [questions]);
+    navQuestionsRef.current = navQuestions;
+  }, [navQuestions]);
 
   // Browser Back / Forward support: 1-click return to Catalog preserving URL filters, or sync exact qid
   useEffect(() => {
@@ -70,7 +74,7 @@ function WorkspaceInner() {
         setView("catalog");
         return;
       }
-      const list = questionsRef.current;
+      const list = navQuestionsRef.current;
       if (list.length === 0) return;
       let idx = -1;
       if (nextQid) {
@@ -137,6 +141,7 @@ function WorkspaceInner() {
         const chosen = allForTask[activeIdx] || null;
         activeQuestionIdRef.current = chosen?.id ?? null;
         setQuestions(allForTask);
+        setActiveQuestions(allForTask);
         setCurrentIndex(activeIdx);
         setQ(chosen);
         return;
@@ -147,6 +152,7 @@ function WorkspaceInner() {
       if (!target) {
         setQ(null);
         setQuestions([]);
+        setActiveQuestions([]);
         return;
       }
       const taskCode = target.task_code || id;
@@ -167,6 +173,7 @@ function WorkspaceInner() {
       const chosen = list[activeIdx] || target;
       activeQuestionIdRef.current = chosen.id;
       setQuestions(list);
+      setActiveQuestions(list);
       setCurrentIndex(activeIdx);
       setQ(chosen);
     })();
@@ -183,9 +190,9 @@ function WorkspaceInner() {
   }, [id, currentIndex]);
 
   const handleSelectIndex = (newIdx: number) => {
-    if (!questions[newIdx]) return;
+    if (!navQuestions[newIdx]) return;
     setCurrentIndex(newIdx);
-    const nextQ = questions[newIdx];
+    const nextQ = navQuestions[newIdx];
     activeQuestionIdRef.current = nextQ.id;
     setQ(nextQ);
     try {
@@ -223,7 +230,7 @@ function WorkspaceInner() {
 
   const handleOrderedQuestionsChange = React.useCallback(
     (ordered: ExamQuestion[]) => {
-      setQuestions((prev) => {
+      setActiveQuestions((prev) => {
         if (
           prev.length === ordered.length &&
           prev.every((item, i) => item.id === ordered[i]?.id)
@@ -277,7 +284,8 @@ function WorkspaceInner() {
             : `/practice/${exam}/${skill}`
         }
         onStartPractice={(idx, question) => {
-          const matchedIdx = questions.findIndex((item) => item.id === question.id);
+          const list = navQuestionsRef.current.length > 0 ? navQuestionsRef.current : questions;
+          const matchedIdx = list.findIndex((item) => item.id === question.id);
           const safeIdx = matchedIdx >= 0 ? matchedIdx : idx;
           activeQuestionIdRef.current = question.id;
           setCurrentIndex(safeIdx);
@@ -332,10 +340,10 @@ function WorkspaceInner() {
       data-exam={isPteExam ? "pte_core" : undefined}
       className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4"
     >
-      {questions.length > 0 && (
+      {navQuestions.length > 0 && (
         <QuestionNavigatorBar
           currentIndex={currentIndex}
-          totalCount={questions.length}
+          totalCount={navQuestions.length}
           onSelectIndex={handleSelectIndex}
           onBackToList={handleBackToCatalog}
           backToListHref={

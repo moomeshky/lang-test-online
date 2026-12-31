@@ -1087,13 +1087,17 @@ export default function TaskQuestionCatalog({
               })}
             </div>
 
-            {/* 2. Source Checkboxes (CELPIP: رسمی / تجربه قبلی, PTE Core: رسمی / پیش‌بینی Core P) */}
+            {/* 2. Source Checkboxes (CELPIP: رسمی / تجربه قبلی, PTE Core: معمولی / محتمل (Core P)) */}
             {(isCelpip || isPte) && (() => {
               const rawOpts = [
-                { id: "official" as const, label: "رسمی", alwaysShowForPte: true },
+                {
+                  id: "official" as const,
+                  label: isPte ? "معمولی" : "رسمی",
+                  alwaysShowForPte: true,
+                },
                 {
                   id: "recall" as const,
-                  label: isPte ? "پیش‌بینی Core P" : "تجربه قبلی",
+                  label: isPte ? "محتمل (Core P)" : "تجربه قبلی",
                   alwaysShowForPte: true,
                 },
                 { id: "original" as const, label: "تالیفی", alwaysShowForPte: false },
@@ -1117,7 +1121,9 @@ export default function TaskQuestionCatalog({
                   data-source-pills="true"
                   className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/75 dark:bg-slate-900/65 border border-slate-200/80 dark:border-slate-700/70"
                 >
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">منبع:</span>
+                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                    {isPte ? "احتمال تکرار:" : "منبع:"}
+                  </span>
                   {sourceOpts.map((opt) => {
                     const checked = sourceFilter === opt.id;
                     return (
