@@ -51,6 +51,96 @@ function normalizeDialogueNewlines(script: string): string {
     .trim();
 }
 
+function resolveBlankAnswerText(rawAns: unknown, options: string[]): string {
+  const s = String(rawAns ?? "").trim();
+  if (!s) return "";
+  if (options.length > 0) {
+    const exact = options.find((o) => o.toLowerCase() === s.toLowerCase());
+    if (exact) return exact;
+    if (/^[1-9]$/.test(s)) {
+      const idx = Number(s) - 1;
+      if (idx >= 0 && idx < options.length) return options[idx];
+    }
+    if (/^[A-E]$/i.test(s)) {
+      const idx = s.toUpperCase().charCodeAt(0) - 65;
+      if (idx >= 0 && idx < options.length) return options[idx];
+    }
+  }
+  return s;
+}
+
+function normalizePteFibContent(taskCode: string, c: Record<string, any>): void {
+  if (!["fib_rw", "fib_r", "fib_l"].includes(taskCode)) return;
+
+  // Normalize passage_text from passage_with_blanks and convert [[BLANK:N]] / [N] -> {{N}}
+  let passage = String(c.passage_text || c.passage_with_blanks || "").trim();
+  if (passage) {
+    passage = passage
+      .replace(/\[\[BLANK:(\d+)\]\]/gi, "{{$1}}")
+      .replace(/\[(\d{1,2})\]/g, "{{$1}}");
+    c.passage_text = passage;
+  }
+
+  const rawList: any[] =
+    Array.isArray(c.blanks) && c.blanks.length > 0
+      ? c.blanks
+      : Array.isArray(c.dropdown_gaps) && c.dropdown_gaps.length > 0
+      ? c.dropdown_gaps
+      : Array.isArray(c.mcq_items) && c.mcq_items.length > 0
+      ? c.mcq_items
+      : [];
+
+  const byIndex = new Map<number, { index: number; options: string[]; correct_answer: string }>();
+
+  rawList.forEach((item: any, i: number) => {
+    const idxNum = Number(item?.index ?? item?.blankNumber ?? item?.blank_index ?? i + 1);
+    const index = Number.isFinite(idxNum) && idxNum > 0 ? idxNum : i + 1;
+    const opts = Array.isArray(item?.options)
+      ? item.options.map((x: any) => String(x || "").trim()).filter(Boolean)
+      : Array.isArray(item?.choices)
+      ? item.choices.map((x: any) => String(x || "").trim()).filter(Boolean)
+      : [];
+    const ans = resolveBlankAnswerText(item?.correct_answer ?? item?.answer, opts);
+    const existing = byIndex.get(index);
+    // Deduplicate partial/truncated OCR blank entries by keeping the fuller entry
+    const score = opts.length * 10 + (ans ? 20 : 0);
+    const prevScore = existing ? existing.options.length * 10 + (existing.correct_answer ? 20 : 0) : -1;
+    if (!existing || score > prevScore) {
+      byIndex.set(index, { index, options: opts, correct_answer: ans });
+    }
+  });
+
+  // Fallback for fib_r / fib_l with flat correct_answers array
+  if (byIndex.size === 0 && Array.isArray(c.correct_answers) && c.correct_answers.length > 0) {
+    c.correct_answers.forEach((ans: any, i: number) => {
+      const a = String(ans || "").trim();
+      if (a) byIndex.set(i + 1, { index: i + 1, options: [], correct_answer: a });
+    });
+  }
+
+  const normalizedBlanks = Array.from(byIndex.values()).sort((a, b) => a.index - b.index);
+  if (normalizedBlanks.length > 0) {
+    c.blanks = normalizedBlanks;
+    c.dropdown_gaps = normalizedBlanks.map((b) => ({
+      index: b.index,
+      options: b.options,
+      answer: b.correct_answer,
+    }));
+  }
+
+  if (taskCode === "fib_r") {
+    const bank = Array.isArray(c.word_bank) && c.word_bank.length > 0
+      ? c.word_bank.map((x: any) => String(x || "").trim()).filter(Boolean)
+      : Array.isArray(c.options) && c.options.length > 0
+      ? c.options.map((x: any) => String(x || "").trim()).filter(Boolean)
+      : [];
+    if (bank.length > 0) {
+      c.word_bank = bank;
+      c.options = bank;
+    }
+  }
+}
+
 const IMAGE_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s5", "celpip_s8", "celpip_r2", "describe_image", "di"]);
 const CELPIP_2D_TASKS = new Set(["celpip_s3", "celpip_s4", "celpip_s8"]);
 const CELPIP_2D_SUFFIX = "Simple naive hand-drawn 2D colored cartoon illustration, thin slightly uneven black ink pen outlines, flat bright marker fills, simple everyday cartoon people and objects, clean uncluttered light background:";
@@ -244,6 +334,7 @@ export async function POST(req: NextRequest) {
       "- celpip_l1: MUST output content.audio_segments as an array of EXACTLY 3 sequential conversation parts (115-165 words per section, 370-470 words total, ~3 min at 145 wpm: [{ index: 0, label: 'Conversation Section 1', script: 'Speaker A: ...\\nSpeaker B: ...' }, { index: 1, ... }, { index: 2, ... }]). Use ONLY plain 'Speaker A:' and 'Speaker B:' labels (NO custom role names like 'Homeowner:' or 'Agent:'), with EVERY turn on its own newline (\\n). Also output content.mcq_items with EXACTLY 8 items (Q1-Q2 segment_index: 0, Q3-Q5 segment_index: 1, Q6-Q8 segment_index: 2), each strictly grounded in its assigned section, with 4 options and 1-based correct_answer '1'|'2'|'3'|'4'.",
       "- Official Listening script lengths (calibrated from 28 mocks at ~145 wpm — NEVER write short summaries!): celpip_l2 (280-375 words, ~2.3 min), celpip_l3 (325-440 words, ~2.5 min), celpip_l4 (175-225 words, ~1.3 min), celpip_l5 (375-515 words, ~3.1 min, 3 speakers A/B/C + 6 sequential 8s-10s Google Flow prompts in content.video_prompts), celpip_l6 (380-460 words, ~3.0 min).",
       `- Official Reading passage lengths: celpip_r1 (330-395 words formatted cleanly as greeting + 3-4 short paragraphs + sign-off separated by \\n\\n, NEVER a single wall of text + 90-135 word reply cloze formatted cleanly with greeting, short paragraphs, and sign-off separated by \\n\\n), celpip_r2 (115-175 word email cloze), celpip_r3 (390-460 words across 4 paragraphs A-D, NEVER a 5th content paragraph E, ending with exact line "${R3_NOT_GIVEN_LINE}", plus 9 mcq_items with options ["A","B","C","D","E"] including 1-2 "5"=E answers), celpip_r4 (330-370 words + 90-130 word comment cloze).`,
+      `- PTE Core Fill in the Blanks (fib_rw, fib_r, fib_l): ALWAYS put numbered blanks in content.passage_text as {{1}}, {{2}}, ... AND emit matching deduplicated content.blanks: [{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"exact option word"}]. Deduplicate any partial/truncated OCR lines (e.g. a cut-off "1. word1, word2," before the full "1." line — keep ONLY the complete entry per blank index). For fib_r also emit content.word_bank (all answers + distractors). For fib_l also emit content.audio_script (complete spoken text).`,
       `- Valid CELPIP codes: celpip_w1, celpip_w2, celpip_s1..celpip_s8, celpip_r1..celpip_r4, celpip_l1..celpip_l6. PTE codes: ra, rs, di, rts, asq, swt, we, fib_rw, mcm_r, ro, fib_r, mcs_r, sst, mcm_l, fib_l, mcs_l, smw, hiw, wfd.`,
       `- Tag every draft with difficulty_tier ("easy"|"medium"|"hard") and topic_category (strictly one of: ${TOPIC_CATEGORIES.join(", ")}).`,
       'Return ONLY valid JSON array: [{ "exam_type": "celpip"|"pte", "skill": string, "task_code": string, "task_title": string, "title": string, "difficulty": "Easy"|"Medium"|"Hard", "difficulty_tier": "easy"|"medium"|"hard", "topic_category": string, "content": { "prompt_text": string, "passage_text"?: string, "audio_script"?: string, "speaker_profiles"?: any[], "audio_segments"?: any[], "mcq_items"?: any[], "image_prompt"?: string, "video_prompts"?: string[], "compare_options"?: any[], "compare_counter_option"?: any, "sample_answer"?: string, "explanation_fa"?: string } }]',
@@ -278,6 +369,9 @@ export async function POST(req: NextRequest) {
       const c = d.content && typeof d.content === "object" ? { ...d.content } : {};
       if (typeof c.inline_cloze_text === "string") {
         c.inline_cloze_text = stripLeadingClozeIntro(c.inline_cloze_text);
+      }
+      if (exam_type === "pte" && ["fib_rw", "fib_r", "fib_l"].includes(task_code)) {
+        normalizePteFibContent(task_code, c);
       }
 
       // Normalize celpip_l1 3-segment structure & speaker turn newlines from canonical spec

@@ -777,6 +777,164 @@ async function generateMissingOrStubReadingPassage(
   return { generated: true, note: `generated ${taskCode.toUpperCase()} passage (${newWords}w)` };
 }
 
+async function repairPteFibBlanks(
+  taskCode: string,
+  title: string,
+  content: Record<string, any>
+): Promise<{ repaired: boolean; notes: string[] }> {
+  if (!["fib_rw", "fib_r", "fib_l"].includes(taskCode)) {
+    return { repaired: false, notes: [] };
+  }
+  const notes: string[] = [];
+
+  // 1. Normalize passage_text markers ([[BLANK:N]] / [N] -> {{N}})
+  let passage = String(content.passage_text || content.passage_with_blanks || "").trim();
+  if (passage) {
+    const normalized = passage
+      .replace(/\[\[BLANK:(\d+)\]\]/gi, "{{$1}}")
+      .replace(/\[(\d{1,2})\]/g, "{{$1}}");
+    if (normalized !== content.passage_text) {
+      content.passage_text = normalized;
+      notes.push("passage_text (normalized {{N}} blanks)");
+    }
+    passage = normalized;
+  }
+
+  const blankNums = Array.from(passage.matchAll(/\{\{(\d+)\}\}/g)).map((m) => Number(m[1]));
+  const expectedCount = blankNums.length;
+  if (expectedCount === 0) return { repaired: notes.length > 0, notes };
+
+  const resolveAns = (raw: unknown, opts: string[]): string => {
+    const s = String(raw ?? "").trim();
+    if (!s) return "";
+    if (opts.length > 0) {
+      const exact = opts.find((o) => o.toLowerCase() === s.toLowerCase());
+      if (exact) return exact;
+      if (/^[1-9]$/.test(s)) {
+        const idx = Number(s) - 1;
+        if (idx >= 0 && idx < opts.length) return opts[idx];
+      }
+      if (/^[A-E]$/i.test(s)) {
+        const idx = s.toUpperCase().charCodeAt(0) - 65;
+        if (idx >= 0 && idx < opts.length) return opts[idx];
+      }
+    }
+    return s;
+  };
+
+  // 2. Deterministic extraction from existing blanks / dropdown_gaps / mcq_items / choices / correct_answers
+  const existingBlanks = Array.isArray(content.blanks) ? content.blanks : [];
+  const hasValidExisting =
+    existingBlanks.length === expectedCount &&
+    existingBlanks.every((b: any) => {
+      const hasAns = Boolean(String(b?.correct_answer || b?.answer || "").trim());
+      if (taskCode === "fib_rw") {
+        return hasAns && Array.isArray(b?.options) && b.options.length >= 3;
+      }
+      return hasAns;
+    });
+
+  if (!hasValidExisting) {
+    const sources: any[] =
+      existingBlanks.length > 0
+        ? existingBlanks
+        : Array.isArray(content.dropdown_gaps) && content.dropdown_gaps.length > 0
+        ? content.dropdown_gaps
+        : Array.isArray(content.mcq_items) && content.mcq_items.length > 0
+        ? content.mcq_items
+        : Array.isArray(content.choices) && content.choices.length > 0
+        ? content.choices
+        : [];
+
+    const byIndex = new Map<number, { index: number; options: string[]; correct_answer: string }>();
+    sources.forEach((it: any, i: number) => {
+      const idxNum = Number(it?.index ?? it?.blankNumber ?? blankNums[i] ?? i + 1);
+      const index = Number.isFinite(idxNum) && idxNum > 0 ? idxNum : i + 1;
+      const opts = Array.isArray(it?.options)
+        ? it.options.map((x: any) => String(x || "").trim()).filter(Boolean)
+        : Array.isArray(it?.choices)
+        ? it.choices.map((x: any) => String(x || "").trim()).filter(Boolean)
+        : [];
+      const ans = resolveAns(it?.correct_answer ?? it?.answer, opts);
+      const prev = byIndex.get(index);
+      const score = opts.length * 10 + (ans ? 20 : 0);
+      const prevScore = prev ? prev.options.length * 10 + (prev.correct_answer ? 20 : 0) : -1;
+      if (!prev || score > prevScore) {
+        byIndex.set(index, { index, options: opts, correct_answer: ans });
+      }
+    });
+
+    if (byIndex.size === 0 && Array.isArray(content.correct_answers) && content.correct_answers.length > 0) {
+      content.correct_answers.forEach((a: any, i: number) => {
+        const s = String(a || "").trim();
+        if (s) byIndex.set(blankNums[i] ?? i + 1, { index: blankNums[i] ?? i + 1, options: [], correct_answer: s });
+      });
+    }
+
+    let built = Array.from(byIndex.values()).sort((a, b) => a.index - b.index);
+
+    // 3. If deterministic extraction still incomplete, ask LLM to extract/complete blanks grounded in passage
+    const deterministicOk =
+      built.length === expectedCount &&
+      built.every((b) => Boolean(b.correct_answer) && (taskCode !== "fib_rw" || b.options.length >= 3));
+
+    if (!deterministicOk) {
+      const llmPrompt = [
+        `Repair PTE Core ${taskCode.toUpperCase()} blanks for "${title}".`,
+        `PASSAGE (with ${expectedCount} blanks):\n${passage}`,
+        content.audio_script ? `AUDIO_SCRIPT:\n${content.audio_script}` : "",
+        Array.isArray(content.word_bank) ? `WORD_BANK: ${JSON.stringify(content.word_bank)}` : "",
+        Array.isArray(content.options) ? `OPTIONS: ${JSON.stringify(content.options)}` : "",
+        `Return ONLY valid JSON: {"blanks":[${
+          taskCode === "fib_rw"
+            ? '{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"opt2"}'
+            : '{"index":1,"correct_answer":"word"}'
+        }]${taskCode === "fib_r" ? ',"word_bank":["ans1","ans2",...]' : ""}}`,
+        `Rules: EXACTLY ${expectedCount} entries matching blank numbers ${blankNums.join(", ")}. Deduplicate any partial lines.`,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
+      const res = await callRepairLLM(llmPrompt);
+      if (res && Array.isArray(res.blanks) && res.blanks.length === expectedCount) {
+        built = res.blanks.map((b: any, i: number) => {
+          const opts = Array.isArray(b?.options)
+            ? b.options.map((x: any) => String(x || "").trim()).filter(Boolean)
+            : [];
+          return {
+            index: Number(b?.index || blankNums[i] || i + 1),
+            options: opts,
+            correct_answer: resolveAns(b?.correct_answer ?? b?.answer, opts),
+          };
+        });
+        if (taskCode === "fib_r" && Array.isArray(res.word_bank) && res.word_bank.length >= expectedCount) {
+          content.word_bank = res.word_bank.map((x: any) => String(x || "").trim()).filter(Boolean);
+          content.options = content.word_bank;
+        }
+      }
+    }
+
+    if (built.length > 0) {
+      content.blanks = built;
+      content.dropdown_gaps = built.map((b) => ({
+        index: b.index,
+        options: b.options,
+        answer: b.correct_answer,
+      }));
+      notes.push(`blanks (${built.length}) + dropdown_gaps synced`);
+    }
+  } else if (!Array.isArray(content.dropdown_gaps) || content.dropdown_gaps.length !== existingBlanks.length) {
+    content.dropdown_gaps = existingBlanks.map((b: any, i: number) => ({
+      index: Number(b?.index || blankNums[i] || i + 1),
+      options: Array.isArray(b?.options) ? b.options : [],
+      answer: String(b?.correct_answer || b?.answer || "").trim(),
+    }));
+    notes.push(`dropdown_gaps (${existingBlanks.length}) synced`);
+  }
+
+  return { repaired: notes.length > 0, notes };
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return NextResponse.json({ success: false, error: auth.error }, { status: auth.status });
@@ -866,6 +1024,12 @@ export async function POST(req: NextRequest) {
 
   // 2.5) Bare digest stub detection & expansion across ALL 3 exams (CELPIP, PTE Core, TCF Canada)
   const examKey = normalizeAdminExamKey(row.exam_type);
+  if (examKey === "pte" && ["fib_rw", "fib_r", "fib_l"].includes(taskCode)) {
+    const fibRes = await repairPteFibBlanks(taskCode, title, content);
+    if (fibRes.repaired) {
+      repairedFields.push(...fibRes.notes);
+    }
+  }
   const stubInfo = detectBarePromptStub(examKey, taskCode, content);
   if (stubInfo.isStub && examKey) {
     const stubRes = await expandBarePromptStub(examKey, taskCode, title, content, stubInfo);

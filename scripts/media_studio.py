@@ -643,6 +643,10 @@ HTML = r"""<!DOCTYPE html>
           انتخاب چند فایل تصویری
           <input id="chartFiles" type="file" multiple accept="image/*" style="display:none;" onchange="handleChartFiles(this.files)" />
         </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;background:#0f172a;border:1px solid #334155;padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer;color:#cbd5e1;font-weight:700;" title="برای سوالات طولانی مثل FIB-RW یا R3 یا W1 که در ۲ تا ۳ اسکرین‌شات جا شده‌اند">
+          <input id="chartMergeSingle" type="checkbox" style="accent-color:#6366f1;width:14px;height:14px;cursor:pointer;" />
+          <span>ارسال چند عکس به‌عنوان یک سوال واحد</span>
+        </label>
         <button type="button" class="sec" onclick="pollChartJobs()">به‌روزرسانی لیست</button>
         <button type="button" id="btnSendTaskQ" class="auto" onclick="sendTaskToQuarantine(this)">ارسال تسک فعلی به قرنطینه</button>
         <button type="button" id="btnSendAllCoreP" class="pub" onclick="sendAllToQuarantine(this)">ارسال همه آماده‌ها به قرنطینه</button>
@@ -1065,10 +1069,38 @@ async function submitChartFile(file){
   pollChartJobs();
 }
 
+async function submitChartFilesMerged(files){
+  const brand = (document.getElementById('chartBrand')?.value || 'CLBTrack').trim();
+  const exam_type = (document.getElementById('chartExamType')?.value || 'pte').trim();
+  const task_type = (document.getElementById('chartTaskType')?.value || 'describe_image').trim();
+  const arr = Array.from(files);
+  const images_base64 = [];
+  const filenames = [];
+  for (const f of arr) {
+    images_base64.push(await fileToBase64(f));
+    filenames.push(f.name || 'part.png');
+  }
+  showLog('ارسال ' + arr.length + ' تصویر به‌عنوان یک سوال واحد (' + exam_type.toUpperCase() + ' / ' + task_type + ')...');
+  const res = await fetch('/api/chart-rebuild', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ images_base64, filenames, filename: filenames[0] || 'merged.png', brand, exam_type, task_type })
+  });
+  const d = await res.json();
+  if (!d.ok) showLog('خطا در پردازش ترکیبی: ' + (d.error || 'unknown'));
+  else showLog('آماده شد (ترکیب ' + arr.length + ' تصویر -> ' + (d.chart_type || task_type) + ')');
+  pollChartJobs();
+}
+
 async function handleChartFiles(fileList){
   if (!fileList || !fileList.length) return;
-  for (const f of Array.from(fileList)) {
-    await submitChartFile(f);
+  const mergeSingle = !!document.getElementById('chartMergeSingle')?.checked;
+  if (mergeSingle && fileList.length > 1) {
+    await submitChartFilesMerged(fileList);
+  } else {
+    for (const f of Array.from(fileList)) {
+      await submitChartFile(f);
+    }
   }
   const inp = document.getElementById('chartFiles');
   if (inp) inp.value = '';
@@ -1333,11 +1365,103 @@ def _image_pixel_hash(raw_bytes: bytes) -> str:
     except Exception:
         return hashlib.sha256(raw_bytes).hexdigest()
 
-def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_type: str = "pte") -> tuple[dict, str]:
-    mime_type, _ = mimetypes.guess_type(str(image_path))
-    if not mime_type or not mime_type.startswith("image/"):
-        mime_type = "image/png"
-    b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+def _normalize_pte_fib_data(task_type: str, data: dict) -> dict:
+    """Normalize PTE Core fib_rw / fib_r / fib_l extracted JSON so passage_text uses {{N}} and
+    content.blanks + content.dropdown_gaps are always populated & deduplicated."""
+    tt = str(task_type or "").strip().lower()
+    if tt not in ("rw_fib", "fib_rw", "r_fib", "fib_r", "fib_l"):
+        return data
+    if not isinstance(data, dict):
+        return data
+
+    raw_passage = str(data.get("passage_text") or data.get("passage_with_blanks") or "").strip()
+    if raw_passage:
+        norm_passage = re.sub(r"\[\[BLANK:(\d+)\]\]", r"{{\1}}", raw_passage, flags=re.I)
+        norm_passage = re.sub(r"\[(\d{1,2})\]", r"{{\1}}", norm_passage)
+        data["passage_text"] = norm_passage
+
+    def _resolve_ans(raw_ans, opts: list[str]) -> str:
+        s = str(raw_ans or "").strip()
+        if not s:
+            return ""
+        if opts:
+            for o in opts:
+                if o.lower() == s.lower():
+                    return o
+            if re.fullmatch(r"[1-9]", s):
+                idx = int(s) - 1
+                if 0 <= idx < len(opts):
+                    return opts[idx]
+            if re.fullmatch(r"[A-Ea-e]", s):
+                idx = ord(s.upper()) - 65
+                if 0 <= idx < len(opts):
+                    return opts[idx]
+        return s
+
+    raw_list = (
+        data.get("blanks")
+        if isinstance(data.get("blanks"), list) and data.get("blanks")
+        else data.get("dropdown_gaps")
+        if isinstance(data.get("dropdown_gaps"), list) and data.get("dropdown_gaps")
+        else data.get("mcq_items")
+        if isinstance(data.get("mcq_items"), list) and data.get("mcq_items")
+        else []
+    )
+
+    by_idx: dict[int, dict] = {}
+    for i, item in enumerate(raw_list):
+        if not isinstance(item, dict):
+            continue
+        raw_i = item.get("index") or item.get("blankNumber") or item.get("blank_index") or (i + 1)
+        try:
+            idx_num = int(raw_i)
+        except Exception:
+            idx_num = i + 1
+        opts = [str(x).strip() for x in (item.get("options") or item.get("choices") or []) if str(x).strip()]
+        ans = _resolve_ans(item.get("correct_answer") or item.get("answer"), opts)
+        score = len(opts) * 10 + (20 if ans else 0)
+        prev = by_idx.get(idx_num)
+        prev_score = (len(prev["options"]) * 10 + (20 if prev["correct_answer"] else 0)) if prev else -1
+        if prev is None or score > prev_score:
+            by_idx[idx_num] = {"index": idx_num, "options": opts, "correct_answer": ans}
+
+    if not by_idx and isinstance(data.get("correct_answers"), list):
+        for i, a in enumerate(data["correct_answers"]):
+            s = str(a or "").strip()
+            if s:
+                by_idx[i + 1] = {"index": i + 1, "options": [], "correct_answer": s}
+
+    if by_idx:
+        ordered = [by_idx[k] for k in sorted(by_idx.keys())]
+        data["blanks"] = ordered
+        data["dropdown_gaps"] = [
+            {"index": b["index"], "options": b["options"], "answer": b["correct_answer"]}
+            for b in ordered
+        ]
+
+    if tt in ("r_fib", "fib_r"):
+        bank = [str(x).strip() for x in (data.get("word_bank") or data.get("options") or []) if str(x).strip()]
+        if bank:
+            data["word_bank"] = bank
+            data["options"] = bank
+
+    return data
+
+def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_type: str = "pte", extra_image_paths: list[Path] | None = None) -> tuple[dict, str]:
+    all_paths = [image_path] + [p for p in (extra_image_paths or []) if p and p.exists()]
+    image_parts = []
+    for p in all_paths:
+        mime_type, _ = mimetypes.guess_type(str(p))
+        if not mime_type or not mime_type.startswith("image/"):
+            mime_type = "image/png"
+        b64_item = base64.b64encode(p.read_bytes()).decode("ascii")
+        image_parts.append({"inline_data": {"mime_type": mime_type, "data": b64_item}})
+    multi_note = (
+        f" You are given {len(image_parts)} sequential screenshots of ONE single exam question. "
+        "Merge all visible text, blanks, options, and answers into ONE unified question JSON and deduplicate any repeated/truncated lines at screenshot boundaries."
+        if len(image_parts) > 1
+        else ""
+    )
     ex_low = (exam_type or "pte").strip().lower()
     tt_low = (task_type or "").strip().lower()
 
@@ -1394,15 +1518,20 @@ def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_ty
             f"Return ONLY valid JSON matching:\n{schema_hint}"
         )
     else:
-        if tt_low == "rw_fib":
+        if tt_low in ("rw_fib", "fib_rw"):
             schema_hint = (
-                '{"task_type":"rw_fib","title":"...","passage_with_blanks":"Full passage with numbered blanks [1], [2], ...",'
-                '"blanks":[{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"exact answer or null"}],"notes":"..."}'
+                '{"task_type":"rw_fib","title":"...","passage_text":"Full passage with numbered blanks {{1}}, {{2}}, ...",'
+                '"blanks":[{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"exact option word"}],"notes":"..."}'
             )
-        elif tt_low == "r_fib":
+        elif tt_low in ("r_fib", "fib_r"):
             schema_hint = (
-                '{"task_type":"r_fib","title":"...","passage_with_blanks":"Full passage with numbered blanks [1], [2], ...",'
-                '"word_bank":["word1","word2",...],"correct_answers":["ans1","ans2",...],"notes":"..."}'
+                '{"task_type":"r_fib","title":"...","passage_text":"Full passage with numbered blanks {{1}}, {{2}}, ...",'
+                '"word_bank":["word1","word2",...],"blanks":[{"index":1,"correct_answer":"ans1"}],"notes":"..."}'
+            )
+        elif tt_low == "fib_l":
+            schema_hint = (
+                '{"task_type":"fib_l","title":"...","passage_text":"Transcript with numbered blanks {{1}}, {{2}}, ...",'
+                '"audio_script":"Full spoken transcript with all answers filled in","blanks":[{"index":1,"correct_answer":"ans1"}],"notes":"..."}'
             )
         elif tt_low == "reorder_paragraphs":
             schema_hint = (
@@ -1415,8 +1544,9 @@ def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_ty
                 '"audio_script":null,"options":[],"correct_answer":null,"sample_answer":null,"notes":"..."}}'
             )
         prompt = (
-            f"You are extracting and formatting an official PTE Core ({tt_low}) exam question from this screenshot. "
-            "Transcribe ALL visible English text, numbered blanks, dropdown options, word bank items, paragraphs, prompts, and any visible answer key with 100% accuracy. "
+            f"You are extracting and formatting an official PTE Core ({tt_low}) exam question from this screenshot.{multi_note} "
+            "Transcribe ALL visible English text, numbered blanks ({{1}}, {{2}}, ...), dropdown options, word bank items, paragraphs, prompts, and any visible answer key with 100% accuracy. "
+            "For FIB tasks, ALWAYS emit matching deduplicated entries in \"blanks\" (deduplicate any partial/truncated OCR lines such as a cut-off '1. word1, word2,' appearing before the full '1.' line — keep ONLY the complete entry per blank index). "
             "CRITICAL: Set \"title\" to a short, specific 3-6 word topic title describing the passage/subject (e.g. 'Soft Drink Production', 'Antarctica Ice Sheet') — NEVER use generic task names like 'Read Aloud', 'Repeat Sentence', 'Describe Image', or 'Look at the text below'. "
             "Ignore website chrome/watermarks/menus.\n"
             f"Return ONLY valid JSON matching:\n{schema_hint}"
@@ -1426,17 +1556,18 @@ def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_ty
     for model in rebuild_chart.GEMINI_VISION_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
         body = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}, {"inline_data": {"mime_type": mime_type, "data": b64}}]}],
+            "contents": [{"role": "user", "parts": [{"text": prompt + (multi_note if (ex_low == "celpip" or tt_low.startswith("celpip_")) else "")}] + image_parts}],
             "generationConfig": {"temperature": 0.1, "maxOutputTokens": 4096, "responseMimeType": "application/json"},
         }
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             raw_text = "".join(p.get("text", "") for p in data.get("candidates", [{}])[0].get("content", {}).get("parts", []))
             parsed = json.loads(rebuild_chart.strip_json_fences(raw_text))
             if isinstance(parsed, dict):
                 parsed.setdefault("task_type", task_type)
+                parsed = _normalize_pte_fib_data(task_type, parsed)
                 return parsed, model
             last_err = f"{model}: non-object JSON"
         except Exception as exc:
@@ -1457,6 +1588,7 @@ def _process_chart_job(job_id: str) -> dict:
             return {"ok": False, "error": "Job not found"}
         job["status"] = "processing"
         in_path = Path(job["_in_path"])
+        extra_paths = [Path(p) for p in (job.get("_extra_in_paths") or []) if p]
         brand = job.get("brand") or "CLBTrack"
         exam_type = job.get("exam_type") or ("celpip" if str(job.get("task_type") or "").startswith("celpip_") else "pte")
         task_type = job.get("task_type") or "describe_image"
@@ -1473,7 +1605,7 @@ def _process_chart_job(job_id: str) -> dict:
         CORE_P_OUT_DIR.mkdir(parents=True, exist_ok=True)
         out_json = CORE_P_OUT_DIR / f"{stem}.json"
         try:
-            data, _model = _extract_core_p_json(in_path, task_type, api_key, exam_type=exam_type)
+            data, _model = _extract_core_p_json(in_path, task_type, api_key, exam_type=exam_type, extra_image_paths=extra_paths)
             pretty = json.dumps(data, indent=2, ensure_ascii=False)
             out_json.write_text(pretty, encoding="utf-8")
             json_url = f"/chart-files/core_p/{urllib.parse.quote(out_json.name)}?v={int(time.time())}"
@@ -1558,7 +1690,7 @@ def _ensure_chart_worker():
         t.start()
         CHART_WORKER_STARTED = True
 
-def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = ".png", sync: bool = False, task_type: str = "describe_image", exam_type: str = "pte") -> dict:
+def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = ".png", sync: bool = False, task_type: str = "describe_image", exam_type: str = "pte", extra_images: list[tuple[bytes, str]] | None = None) -> dict:
     CHART_IN_DIR.mkdir(parents=True, exist_ok=True)
     digest = _image_pixel_hash(raw_bytes)
     short_h = digest[:8]
@@ -1567,6 +1699,11 @@ def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = "
     stem = f"{safe_prefix}_{ts}_{short_h}"
     in_path = CHART_IN_DIR / f"{stem}{ext}"
     in_path.write_bytes(raw_bytes)
+    extra_in_paths: list[str] = []
+    for idx, (eb, eext) in enumerate(extra_images or [], start=2):
+        ep = CHART_IN_DIR / f"{stem}_p{idx}{eext}"
+        ep.write_bytes(eb)
+        extra_in_paths.append(str(ep))
     job_id = f"cj_{ts}_{short_h}"
     resolved_exam = (exam_type or ("celpip" if str(task_type or "").startswith("celpip_") else "pte")).strip().lower()
     job = {
@@ -1583,6 +1720,7 @@ def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = "
         "json_url": "",
         "json_preview": "",
         "error": "",
+        "_extra_in_paths": extra_in_paths,
         "created_at": ts,
         "_in_path": str(in_path),
     }
@@ -1996,6 +2134,8 @@ def _send_job_to_quarantine(job_id: str) -> dict:
 
     content: dict = dict(data) if isinstance(data, dict) else {}
     content["source_type"] = "recall"
+    if exam_type == "pte" and task_code in ("fib_rw", "fib_r", "fib_l"):
+        content = _normalize_pte_fib_data(task_code, content)
 
     # Upload clean/generated image if present (DI or CELPIP S3/S4/S8)
     img_sha256 = ""
@@ -2630,22 +2770,34 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 return self._json(_set_chart_watcher(bool(d.get("enabled")), d.get("brand"), d.get("task_type"), d.get("exam_type")))
             if u.path == "/api/chart-rebuild":
                 d = json.loads(body.decode("utf-8"))
-                raw_b64 = str(d.get("image_base64") or "").strip()
-                if not raw_b64:
-                    return self._json({"ok": False, "error": "Missing image_base64"}, code=400)
-                ext = ".png"
-                if raw_b64.startswith("data:"):
-                    hdr, raw_b64 = raw_b64.split(",", 1)
-                    if "jpeg" in hdr or "jpg" in hdr:
-                        ext = ".jpg"
-                    elif "webp" in hdr:
-                        ext = ".webp"
-                img_bytes = base64.b64decode(raw_b64)
+                def _decode_b64_img(raw_val: str) -> tuple[bytes, str]:
+                    s = str(raw_val or "").strip()
+                    ex = ".png"
+                    if s.startswith("data:"):
+                        hdr, s = s.split(",", 1)
+                        if "jpeg" in hdr or "jpg" in hdr:
+                            ex = ".jpg"
+                        elif "webp" in hdr:
+                            ex = ".webp"
+                    return base64.b64decode(s), ex
+
+                raw_list = d.get("images_base64")
+                extra_imgs: list[tuple[bytes, str]] = []
+                if isinstance(raw_list, list) and len(raw_list) > 0:
+                    img_bytes, ext = _decode_b64_img(raw_list[0])
+                    for extra_raw in raw_list[1:]:
+                        if str(extra_raw or "").strip():
+                            extra_imgs.append(_decode_b64_img(extra_raw))
+                else:
+                    raw_b64 = str(d.get("image_base64") or "").strip()
+                    if not raw_b64:
+                        return self._json({"ok": False, "error": "Missing image_base64"}, code=400)
+                    img_bytes, ext = _decode_b64_img(raw_b64)
                 brand = str(d.get("brand") or WATCHER_BRAND or "CLBTrack").strip()
                 task_type = str(d.get("task_type") or WATCHER_TASK_TYPE or "describe_image").strip()
                 exam_type = str(d.get("exam_type") or WATCHER_EXAM or ("celpip" if task_type.startswith("celpip_") else "pte")).strip()
                 fname = str(d.get("filename") or "paste.png")
-                res = _enqueue_chart_bytes(img_bytes, fname, brand, ext=ext, sync=True, task_type=task_type, exam_type=exam_type)
+                res = _enqueue_chart_bytes(img_bytes, fname, brand, ext=ext, sync=True, task_type=task_type, exam_type=exam_type, extra_images=extra_imgs)
                 return self._json(res)
             if u.path == "/api/chart-gen-other":
                 d = json.loads(body.decode("utf-8"))

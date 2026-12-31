@@ -91,7 +91,24 @@ function GapEngine({
   const c = q.content;
   const code = q.task_code;
   const isPte = q.exam_type === "pte";
-  const gaps = c.dropdown_gaps ?? [];
+  const gaps = useMemo<Array<{ index: number; options: string[]; answer: string }>>(() => {
+    if (Array.isArray(c.dropdown_gaps) && c.dropdown_gaps.length > 0) {
+      return c.dropdown_gaps.map((g) => ({
+        index: g.index,
+        options: Array.isArray(g.options) ? g.options : [],
+        answer: g.answer,
+      }));
+    }
+    const rawBlanks = (c as any).blanks;
+    if (Array.isArray(rawBlanks) && rawBlanks.length > 0) {
+      return rawBlanks.map((b: any, i: number) => ({
+        index: Number(b?.index ?? i + 1),
+        options: Array.isArray(b?.options) ? b.options.map((x: any) => String(x || "")) : [],
+        answer: String(b?.correct_answer ?? b?.answer ?? "").trim(),
+      }));
+    }
+    return [];
+  }, [c]);
   const lang = langFor(q.exam_type);
   const isSimulator = mode === "simulator";
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -108,9 +125,14 @@ function GapEngine({
     setShowHint(false);
   }, [q.id, mode]);
 
-  const parts = useMemo(
-    () => (c.passage_text ?? "").split(/(\{\{\d+\}\})/g),
+  const normalizedPassage = useMemo(
+    () => (c.passage_text ?? "").replace(/\[\[BLANK:(\d+)\]\]/gi, "{{$1}}"),
     [c.passage_text]
+  );
+
+  const parts = useMemo(
+    () => normalizedPassage.split(/(\{\{\d+\}\})/g),
+    [normalizedPassage]
   );
 
   if (!c.passage_text || gaps.length === 0) {
