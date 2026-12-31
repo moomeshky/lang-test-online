@@ -63,6 +63,7 @@ export default function AdminStudioPage() {
   const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk" | "quarantine">("create");
   const [text, setText] = useState("");
   const [loadedQuestion, setLoadedQuestion] = useState<StudioRow | null>(null);
+  const [loadedStatusBusy, setLoadedStatusBusy] = useState(false);
   const [repairToast, setRepairToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte" | "tcf">("celpip");
   const [taskOverride, setTaskOverride] = useState("");
@@ -644,9 +645,11 @@ export default function AdminStudioPage() {
   };
 
   const handleAutoRepair = async (id: string, opts?: { forceMcq?: boolean }) => {
+    const isLoadedFormItem = loadedQuestion?.id === id;
     setRepairBusyId(id);
     setError("");
     setRepairToast(null);
+    if (isLoadedFormItem) setWarnings([]);
     try {
       const res = await fetch("/api/admin/studio-repair", {
         method: "POST",
@@ -662,7 +665,7 @@ export default function AdminStudioPage() {
             ? prev.map((r) => (r.id === id ? updated : r))
             : [updated, ...prev]
         );
-        if (loadedQuestion?.id === id) {
+        if (isLoadedFormItem) {
           setLoadedQuestion(updated);
           const refreshedText = String(
             updated.content?.prompt_text ||
@@ -683,14 +686,65 @@ export default function AdminStudioPage() {
         ? "✅ همه قوانین QA پاس شد — آماده انتشار است."
         : `موارد باقی‌مانده (${data.qa?.errors?.length || 0}): ${(data.qa?.errors || []).slice(0, 2).join(" | ")}`;
       const msg = `${repaired} — ${rem}`;
-      setWarnings([msg]);
-      setRepairToast({ type: "success", text: msg });
+      if (isLoadedFormItem) {
+        setRepairToast({ type: "success", text: msg });
+      } else {
+        setWarnings([msg]);
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "خطا در تکمیل خودکار";
-      setError(msg);
-      setRepairToast({ type: "error", text: msg });
+      if (isLoadedFormItem) {
+        setRepairToast({ type: "error", text: msg });
+      } else {
+        setError(msg);
+      }
     } finally {
       setRepairBusyId(null);
+    }
+  };
+
+  const handleLoadedQuestionStatus = async (action: "publish" | "quarantine") => {
+    if (!loadedQuestion) return;
+    setLoadedStatusBusy(true);
+    setError("");
+    setWarnings([]);
+    setRepairToast(null);
+    try {
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id: loadedQuestion.id, action }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(
+          data?.error || (action === "publish" ? "خطا در انتشار سوال" : "خطا در بازگشت به قرنطینه")
+        );
+      }
+      catalogCache.invalidate();
+      const nextStatus = action === "publish" ? "published" : "quarantined";
+      setLoadedQuestion((prev) => (prev ? { ...prev, status: nextStatus } : null));
+      setBankRefreshKey((k) => k + 1);
+      await refreshQuarantineList();
+      setRepairToast({
+        type: "success",
+        text:
+          action === "publish"
+            ? "✅ سوال با موفقیت در سایت منتشر شد."
+            : "سوال به صف قرنطینه منتقل شد.",
+      });
+    } catch (err) {
+      setRepairToast({
+        type: "error",
+        text:
+          err instanceof Error
+            ? err.message
+            : action === "publish"
+            ? "خطا در انتشار سوال"
+            : "خطا در بازگشت به قرنطینه",
+      });
+    } finally {
+      setLoadedStatusBusy(false);
     }
   };
 
@@ -946,16 +1000,38 @@ export default function AdminStudioPage() {
               </button>
 
               {loadedQuestion && (
-                <button
-                  type="button"
-                  disabled={repairBusyId === loadedQuestion.id}
-                  onClick={() => handleAutoRepair(loadedQuestion.id)}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
-                >
-                  {repairBusyId === loadedQuestion.id
-                    ? "در حال تکمیل خودکار..."
-                    : "تکمیل خودکار موارد ناقص"}
-                </button>
+                <>
+                  <button
+                    type="button"
+                    disabled={repairBusyId === loadedQuestion.id || loadedStatusBusy}
+                    onClick={() => handleAutoRepair(loadedQuestion.id)}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
+                  >
+                    {repairBusyId === loadedQuestion.id
+                      ? "در حال تکمیل خودکار..."
+                      : "تکمیل خودکار موارد ناقص"}
+                  </button>
+
+                  {loadedQuestion.status !== "published" ? (
+                    <button
+                      type="button"
+                      disabled={loadedStatusBusy || repairBusyId === loadedQuestion.id}
+                      onClick={() => handleLoadedQuestionStatus("publish")}
+                      className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
+                    >
+                      {loadedStatusBusy ? "در حال انتشار..." : "انتشار در سایت"}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={loadedStatusBusy || repairBusyId === loadedQuestion.id}
+                      onClick={() => handleLoadedQuestionStatus("quarantine")}
+                      className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
+                    >
+                      {loadedStatusBusy ? "در حال انتقال..." : "بازگشت به قرنطینه"}
+                    </button>
+                  )}
+                </>
               )}
 
               <button
