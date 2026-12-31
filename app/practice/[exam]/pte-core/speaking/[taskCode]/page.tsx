@@ -789,6 +789,7 @@ function PteCoreSpeakingContent() {
           exam="pte-core"
           skill="speaking"
           taskId={taskCode}
+          questionId={currentQ?.id}
           modeParam={isSimulation ? "simulator" : "practice"}
           isPrediction={currentQ?.is_prediction}
           difficulty={currentQ?.difficulty}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronRight, ChevronLeft, ChevronDown, Flame, ArrowRight, CornerDownLeft } from "lucide-react";
 import CelpipInlineTaskSwitcher from "./CelpipInlineTaskSwitcher";
 import PteInlineTaskSwitcher from "./PteInlineTaskSwitcher";
+import AdminInlineQuestionToolbar from "@/components/admin/AdminInlineQuestionToolbar";
 
 export interface QuestionNavigatorBarProps {
   currentIndex: number;
@@ -13,6 +14,7 @@ export interface QuestionNavigatorBarProps {
   exam?: string;
   skill?: string;
   taskId?: string | number;
+  questionId?: string;
   modeParam?: string;
   isPrediction?: boolean;
   difficulty?: "Easy" | "Medium" | "Hard" | "easy" | "medium" | "hard" | string;
@@ -31,6 +33,7 @@ export default function QuestionNavigatorBar({
   exam,
   skill,
   taskId,
+  questionId,
   modeParam,
   isPrediction,
   difficulty,
@@ -192,6 +195,7 @@ export default function QuestionNavigatorBar({
               <span>پیش‌بینی ماه (Core P)</span>
             </span>
           )}
+          <AdminInlineQuestionToolbar questionId={questionId} exam={exam} />
         </div>
       </div>
     );
@@ -326,6 +330,8 @@ export default function QuestionNavigatorBar({
           <span>Core P</span>
         </span>
       )}
+
+      <AdminInlineQuestionToolbar questionId={questionId} exam={exam} />
     </div>
   );
 

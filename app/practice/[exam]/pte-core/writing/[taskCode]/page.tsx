@@ -370,6 +370,7 @@ function PteCoreWritingContent() {
                     exam="pte-core"
                     skill="writing"
                     taskId={taskCode}
+                    questionId={currentQ?.id}
                     modeParam={isSimulation ? "simulator" : "practice"}
                     isPrediction={currentQ?.is_prediction}
                     difficulty={currentQ?.difficulty}

@@ -452,6 +452,7 @@ function TcfWritingContent() {
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     exam="tcf-canada"
+                    questionId={currentQ?.id}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}
@@ -693,6 +694,7 @@ function TcfWritingContent() {
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     exam="tcf-canada"
+                    questionId={currentQ?.id}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
                     title={currentQ?.title}

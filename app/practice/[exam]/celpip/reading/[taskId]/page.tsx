@@ -402,6 +402,7 @@ function CelpipReadingContent() {
                     exam="celpip"
                     skill="reading"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

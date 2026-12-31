@@ -14,6 +14,21 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const mode = (searchParams.get("mode") || "").trim().toLowerCase();
 
+  // Mode: fetch a single question by id (for /admin/studio?edit=<id>)
+  if (mode === "single") {
+    const id = (searchParams.get("id") || "").trim();
+    if (!id) return NextResponse.json({ row: null }, { status: 400 });
+    const { data, error } = await sb
+      .from("exam_questions")
+      .select("*")
+      .eq("id", id)
+      .single();
+    if (error || !data) {
+      return NextResponse.json({ row: null }, { status: 404 });
+    }
+    return NextResponse.json({ row: data });
+  }
+
   // Mode: server-side paginated & searchable question bank for "بانک سوالات موجود در این تسک"
   if (mode === "bank") {
     const rawExam = (searchParams.get("exam") || "celpip").trim().toLowerCase();

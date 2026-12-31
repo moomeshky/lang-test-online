@@ -342,6 +342,7 @@ function CelpipWritingContent() {
                     exam="celpip"
                     skill="writing"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -671,6 +672,7 @@ function CelpipWritingContent() {
                     exam="celpip"
                     skill="writing"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

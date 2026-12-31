@@ -475,6 +475,8 @@ function TcfReadingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
+                    exam="tcf-canada"
+                    questionId={currentQ?.id}
                     isPrediction={currentQ?.is_prediction}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -773,6 +775,8 @@ function TcfReadingContent() {
                     totalCount={questions.length}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
+                    exam="tcf-canada"
+                    questionId={currentQ?.id}
                     isPrediction={currentQ?.is_prediction}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

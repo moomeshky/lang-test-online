@@ -270,6 +270,7 @@ function WorkspaceInner() {
           exam={isPteExam ? "pte-core" : exam}
           skill={skill}
           taskId={q.task_code}
+          questionId={q.id}
           modeParam={effectiveMode}
           isPrediction={q.is_prediction}
           difficulty={q.difficulty}

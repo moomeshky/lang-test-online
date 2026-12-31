@@ -8,6 +8,7 @@ import {
   ACTIVE_ADMIN_EXAMS,
   ADMIN_EXAM_REGISTRY,
   buildAdminQuestionPracticeHref,
+  normalizeAdminExamKey,
   type AdminExamKey,
 } from "@/lib/adminExamRegistry";
 
@@ -383,11 +384,66 @@ export default function AdminStudioPage() {
     }
   };
 
+  const loadQuestionIntoForm = (br: StudioRow) => {
+    const bodyText = String(
+      br.content?.prompt_text ||
+        br.content?.passage_text ||
+        br.content?.audio_script ||
+        br.content?.transcript ||
+        br.title ||
+        ""
+    );
+    setText(bodyText);
+    setTaskOverride(br.task_code || "");
+    setStudioToolTab("create");
+  };
+
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const t = new URLSearchParams(window.location.search).get("tab");
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get("tab");
     if (t === "create" || t === "bulk" || t === "quarantine") {
       setStudioToolTab(t);
+    }
+    const ex = normalizeAdminExamKey(params.get("exam"));
+    if (ex) {
+      setActiveExam(ex);
+      setExamOverride(ex);
+      setQueueExamFilter(ex);
+      setOrigTask(ex === "celpip" ? "celpip_r3" : ADMIN_EXAM_REGISTRY[ex].tasks[0]?.code || "");
+    }
+    const editId = (params.get("edit") || "").trim();
+    if (editId) {
+      let alive = true;
+      (async () => {
+        try {
+          const hdrs = await authHeaders();
+          const res = await fetch(
+            `/api/admin/studio-recent?mode=single&id=${encodeURIComponent(editId)}`,
+            { headers: hdrs, cache: "no-store" }
+          );
+          if (!res.ok) return;
+          const d = await res.json();
+          if (!alive || !d?.row) return;
+          const row = d.row as StudioRow;
+          const rowExam = normalizeAdminExamKey(row.exam_type);
+          if (rowExam) {
+            setActiveExam(rowExam);
+            setExamOverride(rowExam);
+            setQueueExamFilter(rowExam);
+            setOrigTask(
+              rowExam === "celpip"
+                ? "celpip_r3"
+                : ADMIN_EXAM_REGISTRY[rowExam].tasks[0]?.code || ""
+            );
+          }
+          loadQuestionIntoForm(row);
+          setWarnings([`سوال «${getStudioDisplayTitle(row)}» (${row.id}) در فرم بارگذاری شد.`]);
+        } catch {}
+      })();
+      return () => {
+        alive = false;
+      };
     }
   }, []);
 
@@ -1037,10 +1093,7 @@ export default function AdminStudioPage() {
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
-                            onClick={() => {
-                              setText(String(br.content?.prompt_text || br.content?.passage_text || br.content?.audio_script || br.title || ""));
-                              setTaskOverride(br.task_code || "");
-                            }}
+                            onClick={() => loadQuestionIntoForm(br)}
                             className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold cursor-pointer"
                           >
                             بارگذاری در فرم

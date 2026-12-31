@@ -548,6 +548,7 @@ function CelpipListeningContent() {
                     exam="celpip"
                     skill="listening"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -1283,6 +1284,7 @@ function CelpipListeningContent() {
                     exam="celpip"
                     skill="listening"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}

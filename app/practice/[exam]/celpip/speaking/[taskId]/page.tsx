@@ -718,6 +718,7 @@ function CelpipSpeakingContent() {
                     exam="celpip"
                     skill="speaking"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
@@ -1421,6 +1422,7 @@ function CelpipSpeakingContent() {
                     exam="celpip"
                     skill="speaking"
                     taskId={taskNum}
+                    questionId={currentQ?.id}
                     modeParam={modeParamValue}
                     difficulty={currentQ?.difficulty}
                     questionNumber={currentQ?.question_number}
