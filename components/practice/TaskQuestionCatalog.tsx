@@ -1347,51 +1347,63 @@ export default function TaskQuestionCatalog({
               Questions
             </div>
 
-            <div className="flex items-center gap-4 flex-wrap">
-              <div className="inline-flex items-center gap-1.5">
-                <label
-                  htmlFor="catalog-sort-select"
-                  className="text-[11px] font-semibold text-slate-400 dark:text-slate-500"
-                >
-                  Sort:
-                </label>
-                <select
-                  id="catalog-sort-select"
-                  value={sortMode}
-                  onChange={(e) => {
-                    const next = e.target.value as CatalogSortMode;
-                    setSortMode(next);
-                    setScoreSort(next === "score" ? "high" : "default");
-                  }}
-                  className="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
-                >
-                  <option value="default">Default</option>
-                  <option value="score">Score</option>
-                  <option value="difficulty">Difficulty</option>
-                  <option value="newest">Newest</option>
-                </select>
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleScoreSort}
-                className={`inline-flex items-center gap-1 font-bold transition cursor-pointer ${
-                  scoreSort !== "default"
-                    ? "text-slate-900 dark:text-white"
-                    : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                }`}
-                title="مرتب‌سازی بر اساس نمره (My Score)"
+            <div className="flex items-center gap-3 flex-wrap">
+              <div
+                dir="rtl"
+                role="tablist"
+                aria-label="مرتب‌سازی سوالات"
+                className="inline-flex items-center gap-1 p-0.5 rounded-xl bg-slate-100/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-700/75 font-sans"
               >
-                <span>
-                  My Score{" "}
-                  {scoreSort === "high"
-                    ? "↓"
-                    : scoreSort === "low"
-                    ? "↑"
-                    : ""}
+                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 px-2 select-none">
+                  مرتب‌سازی:
                 </span>
-                <ArrowUpDown className="w-3.5 h-3.5" />
-              </button>
+                {(
+                  [
+                    { id: "default", label: "پیش‌فرض" },
+                    {
+                      id: "score",
+                      label:
+                        sortMode === "score"
+                          ? scoreSort === "low"
+                            ? "امتیاز ↑"
+                            : "امتیاز ↓"
+                          : "امتیاز",
+                    },
+                    { id: "difficulty", label: "سختی" },
+                    { id: "newest", label: "جدیدترین" },
+                  ] as const
+                ).map((opt) => {
+                  const active = sortMode === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        if (opt.id === "score") {
+                          if (sortMode === "score") {
+                            setScoreSort((prev) => (prev === "high" ? "low" : "high"));
+                          } else {
+                            setSortMode("score");
+                            setScoreSort("high");
+                          }
+                        } else {
+                          setSortMode(opt.id);
+                          setScoreSort("default");
+                        }
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
+                        active
+                          ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-2xs"
+                          : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/75 dark:hover:bg-slate-800/70"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
 
               {solvedCount > 0 && (
                 <button
