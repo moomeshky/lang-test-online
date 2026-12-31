@@ -190,8 +190,10 @@ function validatePteCoreTask(
       const wc = countQaWords(scenario);
       if (!scenario) {
         errors.push("PTE RTS requires an everyday scenario in prompt_text or audio_script.");
-      } else if (wc < 10 || wc > 80) {
-        errors.push(`PTE RTS scenario must be 10–80 words (found ${wc}w).`);
+      } else if (wc < 10 || wc > 140) {
+        errors.push(`PTE RTS scenario must be 10–140 words (found ${wc}w).`);
+      } else if (wc > 80) {
+        warnings.push(`PTE RTS scenario is slightly long (${wc}w; typical 10–80w, allowed up to 140w).`);
       }
       break;
     }
@@ -217,16 +219,20 @@ function validatePteCoreTask(
 
     case "swt": {
       const wc = countQaWords(passageText);
-      if (wc < 80 || wc > 250) {
-        errors.push(`PTE SWT passage_text must be 80–250 words (found ${wc}w).`);
+      if (wc < 80 || wc > 400) {
+        errors.push(`PTE SWT passage_text must be 80–400 words (found ${wc}w).`);
+      } else if (wc > 250) {
+        warnings.push(`PTE SWT passage_text exceeds typical 250w (${wc}w; allowed up to 400w for verbatim recalls).`);
       }
       break;
     }
 
     case "we": {
       const wc = countQaWords(promptText);
-      if (wc < 20 || wc > 130) {
-        errors.push(`PTE WE email prompt_text must be 20–130 words (found ${wc}w).`);
+      if (wc < 20 || wc > 220) {
+        errors.push(`PTE WE email prompt_text must be 20–220 words (found ${wc}w).`);
+      } else if (wc > 130) {
+        warnings.push(`PTE WE email prompt_text exceeds typical 130w (${wc}w; allowed up to 220w for verbatim recalls).`);
       }
       if (ACADEMIC_ESSAY_RE.test(`${title} ${promptText}`)) {
         errors.push("PTE WE contains Academic Essay wording (PTE Core uses Write Email only).");
