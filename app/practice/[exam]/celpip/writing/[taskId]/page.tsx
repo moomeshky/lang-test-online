@@ -194,17 +194,21 @@ function CelpipWritingContent() {
     const emailRecipient = currentQ?.content?.email_recipient || "";
 
     // Dynamically resolve Option A & Option B from structured survey_options or prompt_text
+    const stripSurveyOptPrefix = (s: string) =>
+        s.replace(/^(?:option\s*[ab12]\s*[:\-–—]?\s*)+/i, "").trim();
     const surveyOptions = currentQ?.content?.survey_options;
-    const optAMatch = topicText.match(/Option\s*A\s*[:\-–]\s*([^\n]+)/i);
-    const optBMatch = topicText.match(/Option\s*B\s*[:\-–]\s*([^\n]+)/i);
-    const optionAText =
+    const optAMatch = topicText.match(/Option\s*A\s*[:\-–—]\s*([^\n]+)/i);
+    const optBMatch = topicText.match(/Option\s*B\s*[:\-–—]\s*([^\n]+)/i);
+    const optionAText = stripSurveyOptPrefix(
         (Array.isArray(surveyOptions) && surveyOptions[0]?.trim()) ||
-        optAMatch?.[1]?.trim() ||
-        "Option A as described in the survey prompt.";
-    const optionBText =
+            optAMatch?.[1]?.trim() ||
+            "Option A as described in the survey prompt."
+    );
+    const optionBText = stripSurveyOptPrefix(
         (Array.isArray(surveyOptions) && surveyOptions[1]?.trim()) ||
-        optBMatch?.[1]?.trim() ||
-        "Option B as described in the survey prompt.";
+            optBMatch?.[1]?.trim() ||
+            "Option B as described in the survey prompt."
+    );
 
     const effectivePromptText = (() => {
         let base = topicText;

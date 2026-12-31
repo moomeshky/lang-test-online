@@ -7,6 +7,7 @@ import {
   validateCelpipRowForPublish,
 } from "@/lib/celpipPublishGate";
 import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
+import { normalizeAdminExamKey, type AdminExamKey } from "@/lib/adminExamRegistry";
 
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
@@ -22,6 +23,259 @@ const S5_LEAK_RE =
 
 const normBullet = (s: unknown) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const normDigits = (s: unknown) => String(s || "").replace(/[^0-9]/g, "");
+
+const OPTION_PREFIX_RE = /^(?:option\s*[a-e1-5]|choice\s*[a-e1-5]|[a-e]\s*[).:])\s*[:\-–—]?\s*/i;
+
+function stripDuplicateOptionPrefix(raw: unknown): string {
+  let s = String(raw || "").trim();
+  // Strip up to 2 stacked prefixes (e.g. "Option A: Option A: ...")
+  for (let i = 0; i < 2; i++) {
+    const next = s.replace(OPTION_PREFIX_RE, "").trim();
+    if (next === s) break;
+    s = next;
+  }
+  return s;
+}
+
+const PROMPT_STUB_TASKS_BY_EXAM: Record<AdminExamKey, Set<string>> = {
+  celpip: new Set([
+    "celpip_w1",
+    "celpip_w2",
+    "celpip_s1",
+    "celpip_s2",
+    "celpip_s5",
+    "celpip_s6",
+    "celpip_s7",
+    "celpip_s8",
+  ]),
+  pte: new Set(["we", "rts", "swt", "sst"]),
+  tcf: new Set([
+    "tcf_ee_t1",
+    "tcf_ee_t2",
+    "tcf_ee_t3",
+    "tcf_eo_t1",
+    "tcf_eo_t2",
+    "tcf_eo_t3",
+  ]),
+};
+
+function detectBarePromptStub(
+  examKey: AdminExamKey | null,
+  taskCode: string,
+  content: Record<string, any>
+): { isStub: boolean; targetField: "prompt_text" | "passage_text" | "audio_script"; currentText: string; wordCount: number } {
+  if (!examKey || !PROMPT_STUB_TASKS_BY_EXAM[examKey]?.has(taskCode)) {
+    return { isStub: false, targetField: "prompt_text", currentText: "", wordCount: 0 };
+  }
+  if (content.source_type === "official") {
+    return { isStub: false, targetField: "prompt_text", currentText: "", wordCount: 0 };
+  }
+
+  if (examKey === "pte" && taskCode === "swt") {
+    const txt = String(content.passage_text || content.prompt_text || "").trim();
+    const wc = countWords(txt);
+    return { isStub: wc > 0 && wc < 85, targetField: "passage_text", currentText: txt, wordCount: wc };
+  }
+
+  if (examKey === "pte" && taskCode === "sst") {
+    const txt = String(content.audio_script || content.transcript || content.prompt_text || "").trim();
+    const wc = countWords(txt);
+    return { isStub: wc > 0 && wc < 70, targetField: "audio_script", currentText: txt, wordCount: wc };
+  }
+
+  if (examKey === "pte" && taskCode === "rts") {
+    const txt = String(content.audio_script || content.transcript || content.prompt_text || "").trim();
+    const wc = countWords(txt);
+    const sentences = txt.split(/[.!?]+/).filter((s) => s.trim().length > 4).length;
+    const isStub = wc > 0 && (wc < 35 || (wc < 45 && sentences <= 1));
+    return { isStub, targetField: "audio_script", currentText: txt, wordCount: wc };
+  }
+
+  const txt = String(content.prompt_text || "").trim();
+  const wc = countWords(txt);
+  if (wc === 0) {
+    return { isStub: true, targetField: "prompt_text", currentText: "", wordCount: 0 };
+  }
+  const sentences = txt.split(/[.!?؟]+/).filter((s) => s.trim().length > 6).length;
+  const hasScenarioFraming =
+    /\b(you|your|you're|you've|vous|votre|vos|tu|ton|ta|write an email|write a response|choose one|in your email)\b/i.test(
+      txt
+    );
+  // Bare digest stubs are typically < 35 words, or < 46 words with <= 1 sentence / no sender-context framing
+  const isStub = wc < 35 || (wc < 46 && (!hasScenarioFraming || sentences <= 1));
+  return { isStub, targetField: "prompt_text", currentText: txt, wordCount: wc };
+}
+
+async function expandBarePromptStub(
+  examKey: AdminExamKey,
+  taskCode: string,
+  title: string,
+  content: Record<string, any>,
+  stubInfo: { targetField: "prompt_text" | "passage_text" | "audio_script"; currentText: string; wordCount: number }
+): Promise<{ expanded: boolean; fields: string[] }> {
+  const fields: string[] = [];
+  const rawContext = [
+    title ? `TITLE: ${title}` : "",
+    content.prompt_text ? `CURRENT PROMPT: ${content.prompt_text}` : "",
+    content.passage_text ? `CURRENT PASSAGE: ${content.passage_text}` : "",
+    content.audio_script || content.transcript
+      ? `CURRENT SCRIPT: ${content.audio_script || content.transcript}`
+      : "",
+    Array.isArray(content.survey_options) && content.survey_options.length
+      ? `CURRENT SURVEY OPTIONS: ${JSON.stringify(content.survey_options)}`
+      : "",
+    Array.isArray(content.email_bullets) && content.email_bullets.length
+      ? `CURRENT EMAIL BULLETS: ${JSON.stringify(content.email_bullets)}`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  let taskGuidance = "";
+  let jsonSchema = "";
+
+  if (examKey === "celpip" && taskCode === "celpip_w2") {
+    taskGuidance = [
+      `Expand this bare CELPIP Writing Task 2 (Survey Response) digest stub into a full, realistic official CELPIP survey scenario.`,
+      `Write 3–5 natural Canadian English sentences specifying: who is sending the survey (e.g., your company's HR department, city council, building committee), the concrete background/reason for the survey, and what the two choices involve — strictly preserving the EXACT original topic and both options.`,
+      `End with a clear instruction asking the candidate to choose Option A or Option B and explain the reasons for their choice.`,
+      `Also return "survey_options" with EXACTLY 2 clean option descriptions WITHOUT any leading "Option A:" or "Option B:" prefix.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Full 3-5 sentence official survey scenario...","survey_options":["Clean description of option A without prefix","Clean description of option B without prefix"]}`;
+  } else if (examKey === "celpip" && taskCode === "celpip_w1") {
+    taskGuidance = [
+      `Expand this bare CELPIP Writing Task 1 (Writing an Email) digest stub into a full, realistic official CELPIP email scenario.`,
+      `Write 3–4 natural Canadian English sentences specifying the situation, who you are writing to, and why, followed by 3–4 concrete bullet points to cover — strictly preserving the original recall topic.`,
+      `Also return "email_recipient", "email_tone" ("formal"|"semi-formal"|"informal"), and "email_bullets" (3-4 strings).`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Full 3-4 sentence official email scenario + bullet instructions","email_recipient":"e.g. Store Manager","email_tone":"formal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"]}`;
+  } else if (examKey === "celpip" && taskCode === "celpip_s6") {
+    taskGuidance = [
+      `Expand this bare CELPIP Speaking Task 6 (Difficult Situation) digest stub into a full, realistic official CELPIP scenario (3–4 natural sentences explaining the relationship and dilemma) ending strictly with:`,
+      `Choose ONE:\nEITHER\n...\nOR\n...`,
+      `Strictly preserve the original recall topic and choices.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Full 3-4 sentence scenario...\\n\\nChoose ONE:\\nEITHER\\n...\\nOR\\n..."}`;
+  } else if (examKey === "celpip") {
+    taskGuidance = [
+      `Expand this bare CELPIP ${taskCode.toUpperCase()} speaking digest stub into a realistic 3–5 sentence official CELPIP speaking prompt.`,
+      `Specify who you are talking to, the concrete background/situation, and clear details of what to address — strictly preserving the original recall topic.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Full 3-5 sentence official CELPIP speaking prompt..."}`;
+  } else if (examKey === "pte" && taskCode === "we") {
+    taskGuidance = [
+      `Expand this bare PTE Core Write Email (we) digest stub into a full, realistic official Pearson PTE Core email prompt (3–5 sentences specifying the sender/recipient context, exact reason for writing, and 3 clear bullet points to cover in 50–120 words, 9 minutes).`,
+      `Strictly preserve the original recall topic. Do NOT turn it into an academic essay.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Full 3-5 sentence official PTE Core Write Email prompt with 3 bullet points","email_bullets":["Point 1","Point 2","Point 3"]}`;
+  } else if (examKey === "pte" && taskCode === "rts") {
+    taskGuidance = [
+      `Expand this bare PTE Core Respond to a Situation (rts) stub into a realistic 45–75 word everyday/workplace situation (3–4 natural sentences) clearly stating the setting, who you are speaking to, and what you need to explain or ask.`,
+      `Strictly preserve the original recall topic.`,
+    ].join("\n");
+    jsonSchema = `{"audio_script":"Full 3-4 sentence everyday/workplace situation (45-75 words)"}`;
+  } else if (examKey === "pte" && taskCode === "swt") {
+    taskGuidance = [
+      `Expand this bare PTE Core Summarize Written Text (swt) stub into a coherent, realistic 130–190 word informational passage (2–3 short paragraphs separated by \\n\\n) strictly on the exact same topic.`,
+    ].join("\n");
+    jsonSchema = `{"passage_text":"Full 130-190 word informational passage separated by \\n\\n"}`;
+  } else if (examKey === "pte" && taskCode === "sst") {
+    taskGuidance = [
+      `Expand this bare PTE Core Summarize Spoken Text (sst) stub into a natural 120–170 word spoken workplace/community briefing or talk strictly on the exact same topic.`,
+    ].join("\n");
+    jsonSchema = `{"audio_script":"Full 120-170 word natural spoken briefing"}`;
+  } else {
+    // TCF Canada writing & speaking tasks (French)
+    const isT3 = taskCode === "tcf_ee_t3";
+    taskGuidance = [
+      `Expand this bare TCF Canada (${taskCode.toUpperCase()}) stub into a full, realistic official FEI/TCF Canada prompt in authentic French (3–5 sentences specifying the recipient/interlocutor, concrete situation/purpose, and expected elements).`,
+      `Strictly preserve the original recall topic.`,
+      isT3
+        ? `Also provide two short contrasting French opinion extracts ("doc1" and "doc2", ~65-85 words each) if missing or bare.`
+        : "",
+      `Also provide a concise Persian translation in "fa_translation" if not already present.`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+    jsonSchema = isT3
+      ? `{"prompt_text":"Consigne officielle complète en français (3-5 phrases)...","doc1":"Document 1...","doc2":"Document 2...","fa_translation":"ترجمه روان فارسی"}`
+      : `{"prompt_text":"Consigne officielle complète en français (3-5 phrases)...","fa_translation":"ترجمه روان فارسی"}`;
+  }
+
+  const llmPrompt = [
+    `You are an official exam item editor for ${examKey.toUpperCase()} (${taskCode}).`,
+    taskGuidance,
+    `\nRAW RECALL STUB (preserve topic & choices faithfully):\n${rawContext}`,
+    `\nReturn ONLY valid JSON matching:\n${jsonSchema}`,
+  ].join("\n");
+
+  const res = await callRepairLLM(llmPrompt);
+  if (!res) return { expanded: false, fields };
+
+  if (stubInfo.targetField === "passage_text") {
+    const next = String(res.passage_text || "").trim();
+    if (countWords(next) >= Math.max(90, stubInfo.wordCount + 25)) {
+      content.passage_text = next;
+      fields.push(`passage_text (expanded stub -> ${countWords(next)}w)`);
+    }
+  } else if (stubInfo.targetField === "audio_script") {
+    const next = String(res.audio_script || res.transcript || "").trim();
+    const minNeeded = taskCode === "sst" ? 90 : 38;
+    if (countWords(next) >= Math.max(minNeeded, stubInfo.wordCount + 12)) {
+      content.audio_script = next;
+      content.transcript = next;
+      if (taskCode === "rts" && (!content.prompt_text || countWords(String(content.prompt_text)) < 35)) {
+        content.prompt_text = next;
+      }
+      fields.push(`audio_script (expanded stub -> ${countWords(next)}w)`);
+    }
+  } else {
+    const next = String(res.prompt_text || "").trim();
+    if (countWords(next) >= Math.max(36, stubInfo.wordCount + 12)) {
+      content.prompt_text = next;
+      fields.push(`prompt_text (expanded stub -> ${countWords(next)}w)`);
+    }
+  }
+
+  if (taskCode === "celpip_w2" && Array.isArray(res.survey_options) && res.survey_options.length === 2) {
+    const cleaned = res.survey_options.map(stripDuplicateOptionPrefix).filter(Boolean);
+    if (cleaned.length === 2) {
+      content.survey_options = cleaned;
+      fields.push("survey_options (cleaned)");
+    }
+  }
+  if ((taskCode === "celpip_w1" || taskCode === "we") && Array.isArray(res.email_bullets) && res.email_bullets.length >= 3) {
+    content.email_bullets = res.email_bullets.map((b: any) => String(b || "").trim()).filter(Boolean).slice(0, 4);
+    fields.push("email_bullets");
+  }
+  if (taskCode === "celpip_w1") {
+    if (typeof res.email_recipient === "string" && res.email_recipient.trim()) {
+      content.email_recipient = res.email_recipient.trim();
+      fields.push("email_recipient");
+    }
+    const tone = String(res.email_tone || "").trim().toLowerCase();
+    if (["formal", "semi-formal", "informal"].includes(tone)) {
+      content.email_tone = tone;
+      fields.push("email_tone");
+    }
+  }
+  if (taskCode === "tcf_ee_t3") {
+    if (typeof res.doc1 === "string" && res.doc1.trim().length >= 40 && !content.doc1) {
+      content.doc1 = res.doc1.trim();
+      fields.push("doc1");
+    }
+    if (typeof res.doc2 === "string" && res.doc2.trim().length >= 40 && !content.doc2) {
+      content.doc2 = res.doc2.trim();
+      fields.push("doc2");
+    }
+  }
+  if (examKey === "tcf" && typeof res.fa_translation === "string" && res.fa_translation.trim() && !content.fa_translation) {
+    content.fa_translation = res.fa_translation.trim();
+    fields.push("fa_translation");
+  }
+
+  return { expanded: fields.length > 0, fields };
+}
 
 async function requireAdmin(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -477,6 +731,43 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  // Deterministic option-prefix cleanup (fixes "Option A: Option A:" across all 3 exams)
+  if (Array.isArray(content.survey_options) && content.survey_options.length > 0) {
+    const cleanedSurveyOpts = content.survey_options.map(stripDuplicateOptionPrefix);
+    if (cleanedSurveyOpts.some((v: string, idx: number) => v !== String(content.survey_options[idx] ?? "").trim())) {
+      content.survey_options = cleanedSurveyOpts;
+      repairedFields.push("survey_options (stripped duplicate Option A/B prefix)");
+    }
+  }
+  if (Array.isArray(content.options) && content.options.length > 0) {
+    const hasPrefixedOpt = content.options.some((o: any) => typeof o === "string" && OPTION_PREFIX_RE.test(o.trim()));
+    if (hasPrefixedOpt) {
+      const cleanedOpts = content.options.map((o: any) =>
+        typeof o === "string" ? stripDuplicateOptionPrefix(o) : o
+      );
+      content.options = cleanedOpts;
+      if (typeof content.correct_answer === "string" && OPTION_PREFIX_RE.test(content.correct_answer.trim())) {
+        content.correct_answer = stripDuplicateOptionPrefix(content.correct_answer);
+      }
+      if (Array.isArray(content.correct_answers)) {
+        content.correct_answers = content.correct_answers.map((a: any) =>
+          typeof a === "string" ? stripDuplicateOptionPrefix(a) : a
+        );
+      }
+      repairedFields.push("options (stripped duplicate Option prefix)");
+    }
+  }
+
+  // 2.5) Bare digest stub detection & expansion across ALL 3 exams (CELPIP, PTE Core, TCF Canada)
+  const examKey = normalizeAdminExamKey(row.exam_type);
+  const stubInfo = detectBarePromptStub(examKey, taskCode, content);
+  if (stubInfo.isStub && examKey) {
+    const stubRes = await expandBarePromptStub(examKey, taskCode, title, content, stubInfo);
+    if (stubRes.expanded) {
+      repairedFields.push(...stubRes.fields);
+    }
+  }
+
   // Re-evaluate after deterministic pass
   const midQa = validateCelpipRowForPublish({
     exam_type: row.exam_type,
@@ -659,9 +950,9 @@ export async function POST(req: NextRequest) {
 
     if (taskCode === "celpip_w2" && nonMediaErrors.length > 0) {
       instructions.push(
-        `Extract/repair strictly from the W2 prompt: survey_options as an array of EXACTLY 2 distinct option strings (each >= 8 chars).`
+        `Extract/repair strictly from the W2 prompt: survey_options as an array of EXACTLY 2 distinct option descriptions (each >= 8 chars) WITHOUT leading "Option A:" or "Option B:" prefixes.`
       );
-      schemaHints.push(`"survey_options": ["Option A: ...", "Option B: ..."]`);
+      schemaHints.push(`"survey_options": ["Clean description for first choice", "Clean description for second choice"]`);
     }
 
     if (taskCode === "celpip_s6" && nonMediaErrors.some((e) => /Choose ONE/i.test(e))) {
@@ -760,7 +1051,7 @@ export async function POST(req: NextRequest) {
         }
 
         if (taskCode === "celpip_w2" && Array.isArray(repaired.survey_options) && repaired.survey_options.length === 2) {
-          content.survey_options = repaired.survey_options.map((o: any) => String(o || "").trim());
+          content.survey_options = repaired.survey_options.map(stripDuplicateOptionPrefix);
           repairedFields.push("survey_options");
         }
 
