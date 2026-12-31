@@ -7,6 +7,7 @@ import { CELPIP_20_TASKS, validateCelpipRowForPublish } from "@/lib/celpipPublis
 import {
   ACTIVE_ADMIN_EXAMS,
   ADMIN_EXAM_REGISTRY,
+  buildAdminQuestionPracticeHref,
   type AdminExamKey,
 } from "@/lib/adminExamRegistry";
 
@@ -66,6 +67,11 @@ export default function AdminStudioPage() {
   const [bankRows, setBankRows] = useState<StudioRow[]>([]);
   const [bankLoading, setBankLoading] = useState(false);
   const [bankSearch, setBankSearch] = useState("");
+  const [debouncedBankSearch, setDebouncedBankSearch] = useState("");
+  const [bankPage, setBankPage] = useState(1);
+  const [bankTotal, setBankTotal] = useState(0);
+  const [bankTotalPages, setBankTotalPages] = useState(1);
+  const [bankRefreshKey, setBankRefreshKey] = useState(0);
   const [imgData, setImgData] = useState<{ b64: string; mime: string; name: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -377,47 +383,76 @@ export default function AdminStudioPage() {
     }
   };
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t === "create" || t === "bulk" || t === "quarantine") {
+      setStudioToolTab(t);
+    }
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedBankSearch(bankSearch.trim());
+      setBankPage(1);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [bankSearch]);
+
   const handleSelectStudioExam = (next: AdminExamKey) => {
     setActiveExam(next);
     setExamOverride(next);
     setTaskOverride("");
+    setBankPage(1);
+    const defaultOrig =
+      next === "celpip"
+        ? "celpip_r3"
+        : ADMIN_EXAM_REGISTRY[next].tasks[0]?.code || "";
+    setOrigTask(defaultOrig);
     if (next === "celpip" || next === "pte") setTgExam(next);
     setQueueExamFilter(next);
     setQueueTaskFilter("all");
   };
 
   useEffect(() => {
+    setBankPage(1);
+  }, [activeExam, taskOverride]);
+
+  useEffect(() => {
     if (studioToolTab !== "create") return;
     let alive = true;
     setBankLoading(true);
-    const params = new URLSearchParams({ exam: activeExam, limit: "80" });
-    if (taskOverride) params.set("task", taskOverride);
-    fetch(`/api/exam-questions?${params.toString()}`, { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => {
-        if (alive && Array.isArray(d?.questions)) {
-          setBankRows(d.questions as StudioRow[]);
+    (async () => {
+      try {
+        const hdrs = await authHeaders();
+        const params = new URLSearchParams({
+          mode: "bank",
+          exam: activeExam,
+          page: String(bankPage),
+          pageSize: "20",
+        });
+        if (taskOverride) params.set("task", taskOverride);
+        if (debouncedBankSearch) params.set("q", debouncedBankSearch);
+        const r = await fetch(`/api/admin/studio-recent?${params.toString()}`, {
+          headers: hdrs,
+          cache: "no-store",
+        });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (alive) {
+          setBankRows(Array.isArray(d?.rows) ? (d.rows as StudioRow[]) : []);
+          setBankTotal(Number(d?.total || 0));
+          setBankTotalPages(Math.max(1, Number(d?.totalPages || 1)));
         }
-      })
-      .catch(() => {})
-      .finally(() => {
+      } catch {
+      } finally {
         if (alive) setBankLoading(false);
-      });
+      }
+    })();
     return () => {
       alive = false;
     };
-  }, [activeExam, taskOverride, studioToolTab]);
-
-  const filteredBankRows = useMemo(() => {
-    const q = bankSearch.trim().toLowerCase();
-    if (!q) return bankRows.slice(0, 30);
-    return bankRows
-      .filter((r) => {
-        const hay = `${r.title || ""} ${r.task_code || ""} ${r.id || ""} ${r.content?.prompt_text || ""} ${r.content?.passage_text || ""}`.toLowerCase();
-        return hay.includes(q);
-      })
-      .slice(0, 30);
-  }, [bankRows, bankSearch]);
+  }, [activeExam, taskOverride, debouncedBankSearch, bankPage, studioToolTab, bankRefreshKey]);
 
   const handleImportDigest = async () => {
     if (!digestText.trim()) return;
@@ -633,6 +668,7 @@ export default function AdminStudioPage() {
         method: "POST",
         headers: await authHeaders(),
         body: JSON.stringify({
+          examType: activeExam,
           taskCode: origTask,
           count: origCount,
           difficulty: origDifficulty,
@@ -643,7 +679,22 @@ export default function AdminStudioPage() {
       });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در ساخت سوال تالیفی");
-      setRows((prev) => [...(data.rows || []), ...prev]);
+      const created = Array.isArray(data.rows) ? (data.rows as StudioRow[]) : [];
+      const quarantinedOnly = created.filter((r) => r.status === "quarantined");
+      if (quarantinedOnly.length > 0) {
+        setRows((prev) => [...quarantinedOnly, ...prev]);
+      }
+      const publishedNew = created.filter((r) => r.status === "published");
+      if (publishedNew.length > 0) {
+        setPublishedCounts((prev) => {
+          const next = { ...prev };
+          for (const r of publishedNew) {
+            if (r.task_code) next[r.task_code] = (next[r.task_code] || 0) + 1;
+          }
+          return next;
+        });
+      }
+      setBankRefreshKey((k) => k + 1);
       setWarnings(data.warnings || []);
       setOrigTopic("");
     } catch (err) {
@@ -798,18 +849,21 @@ export default function AdminStudioPage() {
           {/* بخش‌های کمکی تاشو (بسته به‌صورت پیش‌فرض برای خلوت نگه داشتن صفحه) */}
           <details className="rounded-2xl border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 group">
             <summary className="cursor-pointer select-none flex flex-wrap items-center justify-between gap-2 text-sm font-extrabold text-indigo-950 dark:text-indigo-200 list-none">
-              <span>کارخانه ساخت سوال تالیفی (Original) + موجودی زنده ۲۰ تسک CELPIP</span>
+              <span>
+                کارخانه ساخت سوال تالیفی (Original) + موجودی زنده {ADMIN_EXAM_REGISTRY[activeExam].tasks.length} تسک{" "}
+                {ADMIN_EXAM_REGISTRY[activeExam].label}
+              </span>
               <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
                 باز / بسته
               </span>
             </summary>
 
             <div className="mt-4 space-y-4">
-              {/* آمار زنده سوالات منتشرشده ۲۰ تسک CELPIP */}
+              {/* آمار زنده سوالات منتشرشده آزمون فعال */}
               <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
-                    موجودی زنده سوالات منتشرشده CELPIP (هدف: ۵۰+ برای هر تسک)
+                    موجودی زنده سوالات منتشرشده {ADMIN_EXAM_REGISTRY[activeExam].label} (هدف: ۵۰+ برای هر تسک)
                   </div>
                   <div className="flex items-center gap-3 text-[11px] font-bold">
                     <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
@@ -820,8 +874,15 @@ export default function AdminStudioPage() {
                     </span>
                   </div>
                 </div>
-                <div dir="ltr" className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-10 gap-1.5">
-                  {CELPIP_20_TASKS.map((t) => {
+                <div
+                  dir="ltr"
+                  className={`grid gap-1.5 ${
+                    activeExam === "tcf"
+                      ? "grid-cols-2 sm:grid-cols-4 md:grid-cols-8"
+                      : "grid-cols-4 sm:grid-cols-5 md:grid-cols-10"
+                  }`}
+                >
+                  {ADMIN_EXAM_REGISTRY[activeExam].tasks.map((t) => {
                     const cnt = publishedCounts[t.code] ?? 0;
                     const under50 = cnt < 50;
                     const isActive = origTask === t.code;
@@ -832,7 +893,7 @@ export default function AdminStudioPage() {
                         title={`${t.label}: ${cnt} published — click to select for batch generation`}
                         onClick={() => {
                           setOrigTask(t.code);
-                          setQueueExamFilter("celpip");
+                          setQueueExamFilter(activeExam);
                           setQueueTaskFilter(t.code);
                         }}
                         className={`px-2 py-1.5 rounded-xl border text-center transition cursor-pointer ${
@@ -853,28 +914,13 @@ export default function AdminStudioPage() {
                 <select
                   value={origTask}
                   onChange={(e) => setOrigTask(e.target.value)}
-                  className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold"
+                  className="px-3 py-2 rounded-xl border border-indigo-200 dark:border-indigo-700 bg-white dark:bg-slate-900 text-sm font-bold max-w-full"
                 >
-                  <option value="celpip_r1">CELPIP Reading — Part 1 (Correspondence)</option>
-                  <option value="celpip_r2">CELPIP Reading — Part 2 (Apply a Diagram • Auto SVG)</option>
-                  <option value="celpip_r3">CELPIP Reading — Part 3 (Information)</option>
-                  <option value="celpip_r4">CELPIP Reading — Part 4 (Viewpoints)</option>
-                  <option value="celpip_l1">CELPIP Listening — Part 1 (Problem Solving)</option>
-                  <option value="celpip_l2">CELPIP Listening — Part 2 (Daily Life Conversation)</option>
-                  <option value="celpip_l3">CELPIP Listening — Part 3 (Information)</option>
-                  <option value="celpip_l4">CELPIP Listening — Part 4 (News Item)</option>
-                  <option value="celpip_l5">CELPIP Listening — Part 5 (Video Discussion Slot)</option>
-                  <option value="celpip_l6">CELPIP Listening — Part 6 (Viewpoints)</option>
-                  <option value="celpip_s1">CELPIP Speaking — Task 1 (Advice)</option>
-                  <option value="celpip_s2">CELPIP Speaking — Task 2 (Experience)</option>
-                  <option value="celpip_s3">CELPIP Speaking — Task 3 (Scene)</option>
-                  <option value="celpip_s4">CELPIP Speaking — Task 4 (Predictions)</option>
-                  <option value="celpip_s5">CELPIP Speaking — Task 5 (Comparing)</option>
-                  <option value="celpip_s6">CELPIP Speaking — Task 6 (Difficult)</option>
-                  <option value="celpip_s7">CELPIP Speaking — Task 7 (Opinions)</option>
-                  <option value="celpip_s8">CELPIP Speaking — Task 8 (Unusual)</option>
-                  <option value="celpip_w1">CELPIP Writing — Task 1 (Email)</option>
-                  <option value="celpip_w2">CELPIP Writing — Task 2 (Survey)</option>
+                  {ADMIN_EXAM_REGISTRY[activeExam].tasks.map((t) => (
+                    <option key={t.code} value={t.code}>
+                      {t.label}
+                    </option>
+                  ))}
                 </select>
 
                 <select
@@ -949,78 +995,104 @@ export default function AdminStudioPage() {
             </div>
           </details>
 
-          {/* بانک سوالات موجود در این تسک */}
+          {/* بانک سوالات موجود در این تسک (جستجو و صفحه‌بندی واقعی سمت سرور روی کل بانک) */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                بانک سوالات موجود در این تسک ({ADMIN_EXAM_REGISTRY[activeExam].shortLabel}{taskOverride ? ` • ${taskOverride}` : ""}) — {bankRows.length} مورد
+                بانک سوالات موجود در این تسک ({ADMIN_EXAM_REGISTRY[activeExam].shortLabel}{taskOverride ? ` • ${taskOverride}` : ""}) — {bankTotal} مورد
               </div>
               <input
                 type="text"
                 value={bankSearch}
                 onChange={(e) => setBankSearch(e.target.value)}
-                placeholder="جستجو در عنوان یا متن..."
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs w-56"
+                placeholder="جستجوی سرور در عنوان، شناسه یا متن..."
+                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs w-64"
               />
             </div>
 
             {bankLoading ? (
               <div className="text-xs text-slate-400 py-4 text-center">در حال بارگذاری بانک سوالات...</div>
-            ) : filteredBankRows.length === 0 ? (
+            ) : bankRows.length === 0 ? (
               <div className="text-xs text-slate-400 py-4 text-center">سوالی برای این انتخاب یافت نشد.</div>
             ) : (
-              <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto">
-                {filteredBankRows.map((br) => {
-                  const practiceHref =
-                    activeExam === "pte"
-                      ? `/practice/pte-core/${br.skill || "speaking"}/${br.task_code}`
-                      : activeExam === "celpip"
-                      ? `/practice/celpip/${br.skill || "writing"}/${String(br.task_code || "").replace(/^celpip_[a-z]/i, "")}`
-                      : `/practice/tcf-canada`;
-                  return (
-                    <div key={br.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="min-w-0 flex-1">
-                        <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
-                          {getStudioDisplayTitle(br)}
+              <>
+                <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-96 overflow-y-auto">
+                  {bankRows.map((br) => {
+                    const practiceHref = buildAdminQuestionPracticeHref(
+                      activeExam,
+                      br.skill,
+                      br.task_code,
+                      br.id
+                    );
+                    return (
+                      <div key={br.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="min-w-0 flex-1">
+                          <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                            {getStudioDisplayTitle(br)}
+                          </div>
+                          <div dir="ltr" className="text-[11px] text-slate-400 font-mono truncate">
+                            {br.task_code} | {br.status || "published"} | {br.id}
+                          </div>
                         </div>
-                        <div dir="ltr" className="text-[11px] text-slate-400 font-mono truncate">
-                          {br.task_code} | {br.id}
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setText(String(br.content?.prompt_text || br.content?.passage_text || br.content?.audio_script || br.title || ""));
+                              setTaskOverride(br.task_code || "");
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold cursor-pointer"
+                          >
+                            بارگذاری در فرم
+                          </button>
+                          <a
+                            href={practiceHref}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold"
+                          >
+                            لینک تمرین ↗
+                          </a>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await handleDelete(br.id);
+                              setBankRefreshKey((k) => k + 1);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold cursor-pointer"
+                          >
+                            حذف
+                          </button>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setText(String(br.content?.prompt_text || br.content?.passage_text || br.content?.audio_script || br.title || ""));
-                            setTaskOverride(br.task_code || "");
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold cursor-pointer"
-                        >
-                          بارگذاری در فرم
-                        </button>
-                        <a
-                          href={practiceHref}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-bold"
-                        >
-                          لینک تمرین ↗
-                        </a>
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            await handleDelete(br.id);
-                            setBankRows((prev) => prev.filter((x) => x.id !== br.id));
-                          }}
-                          className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold cursor-pointer"
-                        >
-                          حذف
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+
+                {bankTotalPages > 1 && (
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                    <button
+                      type="button"
+                      disabled={bankPage <= 1 || bankLoading}
+                      onClick={() => setBankPage((p) => Math.max(1, p - 1))}
+                      className="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold disabled:opacity-40 cursor-pointer"
+                    >
+                      صفحه قبل
+                    </button>
+                    <span className="text-slate-500 dark:text-slate-400 font-semibold">
+                      صفحه {bankPage} از {bankTotalPages} ({bankTotal} سوال)
+                    </span>
+                    <button
+                      type="button"
+                      disabled={bankPage >= bankTotalPages || bankLoading}
+                      onClick={() => setBankPage((p) => Math.min(bankTotalPages, p + 1))}
+                      className="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold disabled:opacity-40 cursor-pointer"
+                    >
+                      صفحه بعد
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

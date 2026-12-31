@@ -41,8 +41,6 @@ import {
   resolveSourceType,
 } from "@/lib/questionsRepo";
 import { FlagIcon } from "@/components/FlagIcon";
-import BulkQuestionImporter from "@/components/admin/BulkQuestionImporter";
-import AIQuestionGeneratorModal from "@/components/admin/AIQuestionGeneratorModal";
 
 const EXAM_DATA: Record<ExamKey, { title: string; flag: "ca" | "gb" | "fr"; color: string }> = {
   celpip: { title: "CELPIP General", flag: "ca", color: "bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300 border-red-200 dark:border-red-900" },
@@ -77,10 +75,7 @@ export default function AdminQuestionsPage() {
     }
   });
 
-  // Modals state
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [isBulkImportOpen, setIsBulkImportOpen] = useState(false);
-  const [isAIGeneratorOpen, setIsAIGeneratorOpen] = useState(false);
+  // Modals state (only inline edit modal remains here; creation/import/quarantine live in /admin/studio)
   const [editingQuestion, setEditingQuestion] = useState<ExamQuestion | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [unpublishingId, setUnpublishingId] = useState<string | null>(null);
@@ -337,44 +332,29 @@ export default function AdminQuestionsPage() {
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Tool 0: Quarantine Box */}
             <Link
-              href="/admin/questions/quarantine"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-300/60 dark:border-amber-800 transition cursor-pointer shadow-2xs"
+              href="/admin/studio?tab=create"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition cursor-pointer"
             >
-              <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-              <span>صندوق قرنطینه و نیازمند بررسی</span>
+              <Sparkles className="w-4 h-4 text-amber-300" />
+              <span>ایجاد / تولید سوال</span>
             </Link>
 
-            {/* Tool 1: Smart Bulk Paste & Importer */}
-            <button
-              type="button"
-              onClick={() => setIsBulkImportOpen(true)}
+            <Link
+              href="/admin/studio?tab=bulk"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer shadow-2xs"
             >
               <Layers className="w-4 h-4 text-indigo-500" />
-              <span>ثبت دسته‌جمعی سوالات (Bulk Import)</span>
-            </button>
+              <span>ایمپورت گروهی</span>
+            </Link>
 
-            {/* Tool 2: Standard AI Question Generator */}
-            <button
-              type="button"
-              onClick={() => setIsAIGeneratorOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-indigo-700 hover:from-purple-700 hover:to-indigo-800 text-white text-xs font-bold shadow-md shadow-purple-600/20 transition cursor-pointer"
+            <Link
+              href="/admin/studio?tab=quarantine"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold border border-amber-300/60 dark:border-amber-800 transition cursor-pointer shadow-2xs"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
-              <span>تولید هوشمند سوال با AI</span>
-            </button>
-
-            {/* Manual Add Single Question */}
-            <button
-              type="button"
-              onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>افزودن دستی سوال</span>
-            </button>
+              <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <span>صف قرنطینه</span>
+            </Link>
           </div>
         </div>
 
@@ -714,20 +694,6 @@ export default function AdminQuestionsPage() {
         </div>
       </div>
 
-      {/* Add New Question Modal */}
-      {isAddModalOpen && (
-        <QuestionFormModal
-          isOpen={isAddModalOpen}
-          onClose={() => setIsAddModalOpen(false)}
-          onSaved={(newQ) => {
-            setQuestions((prev) => [newQ, ...prev]);
-            setIsAddModalOpen(false);
-            setActionMessage({ type: "success", text: "سوال جدید با موفقیت به بانک سوالات افزوده شد." });
-            setTimeout(() => setActionMessage(null), 3000);
-          }}
-        />
-      )}
-
       {/* Edit Question Modal */}
       {editingQuestion && (
         <QuestionFormModal
@@ -742,34 +708,6 @@ export default function AdminQuestionsPage() {
           }}
         />
       )}
-
-      {/* Tool 1: Smart Bulk Paste & Importer Modal */}
-      <BulkQuestionImporter
-        isOpen={isBulkImportOpen}
-        onClose={() => setIsBulkImportOpen(false)}
-        onQuestionsImported={() => {
-          loadQuestionsData();
-          setActionMessage({
-            type: "success",
-            text: "سوالات با موفقیت به صورت دسته‌جمعی به بانک اضافه شدند.",
-          });
-          setTimeout(() => setActionMessage(null), 3000);
-        }}
-      />
-
-      {/* Tool 2: Standard AI Question Generator Modal */}
-      <AIQuestionGeneratorModal
-        isOpen={isAIGeneratorOpen}
-        onClose={() => setIsAIGeneratorOpen(false)}
-        onQuestionCreated={(newQ) => {
-          loadQuestionsData();
-          setActionMessage({
-            type: "success",
-            text: `سوال جدید با موفقیت توسط هوش مصنوعی تولید و ذخیره شد: "${newQ.title}"`,
-          });
-          setTimeout(() => setActionMessage(null), 3500);
-        }}
-      />
     </AdminLayout>
   );
 }

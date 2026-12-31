@@ -13,6 +13,13 @@ import {
   CELPIP_SUPPORTED_TASK_CODES,
   getCelpipTaskSpec,
 } from "@/lib/celpipCanonicalSpec";
+import {
+  ADMIN_EXAM_REGISTRY,
+  getAdminTaskCapability,
+  normalizeAdminExamKey,
+  type AdminExamKey,
+  type AdminTaskCapability,
+} from "@/lib/adminExamRegistry";
 
 const MODELS = [
   "gemini-3.5-flash-lite",
@@ -363,6 +370,287 @@ async function generateL1SegmentGroup(
   return null;
 }
 
+const PTE_TIMINGS: Record<string, { prep: number; duration: number }> = {
+  ra: { prep: 35, duration: 40 },
+  rs: { prep: 0, duration: 40 },
+  di: { prep: 25, duration: 40 },
+  rts: { prep: 20, duration: 40 },
+  asq: { prep: 0, duration: 10 },
+  swt: { prep: 0, duration: 600 },
+  we: { prep: 0, duration: 540 },
+  fib_rw: { prep: 0, duration: 0 },
+  mcm_r: { prep: 0, duration: 0 },
+  ro: { prep: 0, duration: 0 },
+  fib_r: { prep: 0, duration: 0 },
+  mcs_r: { prep: 0, duration: 0 },
+  sst: { prep: 0, duration: 480 },
+  mcm_l: { prep: 0, duration: 0 },
+  fib_l: { prep: 0, duration: 0 },
+  mcs_l: { prep: 0, duration: 0 },
+  smw: { prep: 0, duration: 0 },
+  hiw: { prep: 0, duration: 0 },
+  wfd: { prep: 0, duration: 0 },
+};
+
+const TCF_TIMINGS: Record<string, { prep: number; duration: number }> = {
+  tcf_co: { prep: 0, duration: 180 },
+  tcf_ce: { prep: 0, duration: 240 },
+  tcf_ee_t1: { prep: 0, duration: 900 },
+  tcf_ee_t2: { prep: 0, duration: 1200 },
+  tcf_ee_t3: { prep: 0, duration: 1500 },
+  tcf_eo_t1: { prep: 0, duration: 120 },
+  tcf_eo_t2: { prep: 120, duration: 210 },
+  tcf_eo_t3: { prep: 0, duration: 270 },
+};
+
+function buildPteCorePrompt(
+  taskCode: string,
+  avoidList: string,
+  topicHint: string,
+  seed: string,
+  difficultyTier: DifficultyTier,
+  topicCategory: TopicCategory
+): string {
+  const diff = DIFFICULTY_TIERS[difficultyTier];
+  const meta = [
+    `\nTarget difficulty: ${diff.label} (${diff.clb}). ${diff.guidance}`,
+    `Topic category: ${topicCategory} (practical everyday, community, or workplace context suitable for PTE Core — NOT Academic essay/lecture style).`,
+    topicHint ? `Preferred topic/theme: ${topicHint}` : "",
+    avoidList ? `Avoid repeating these existing titles: ${avoidList}` : "",
+    `Seed: ${seed}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  switch (taskCode) {
+    case "ra":
+      return `Create ONE brand-new PTE Core Read Aloud (ra) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title (never 'Read Aloud')","prompt_text":"Look at the text below. In 40 seconds, you must read this text aloud as naturally and clearly as possible. You have 40 seconds to read aloud.","passage_text":"Natural, well-paced 45-60 word paragraph suitable for reading aloud.","sample_answer":"Same passage_text","explanation_fa":"نکته کوتاه تلفظ و مکث به فارسی"}${meta}`;
+    case "rs":
+      return `Create ONE brand-new PTE Core Repeat Sentence (rs) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title (never 'Repeat Sentence')","prompt_text":"You will hear a sentence. Please repeat the sentence exactly as you hear it. You will hear the sentence only once.","audio_script":"One clear, natural 9-15 word spoken English sentence.","sample_answer":"Exact same sentence","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+    case "di":
+      return `Create ONE brand-new PTE Core Describe Image (di) item (chart, graph, table, or process diagram).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word chart title (never 'Describe Image')","prompt_text":"Look at the chart/diagram below. In 25 seconds, please speak into the microphone and describe in detail what the chart/diagram is showing. You will have 40 seconds to give your response.","image_prompt":"Clean flat data visualization chart with clear labels and numbers on white background (bar/line/pie chart or simple process diagram) showing ...","key_points":["Main trend 1","Highest/lowest value","Key comparison or conclusion"],"sample_answer":"40-second structured spoken description (~95-115 words)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+    case "rts":
+      return `Create ONE brand-new PTE Core Respond to a Situation (rts) item (everyday/workplace scenario).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word scenario title","prompt_text":"Listen to and read a description of a situation. You will have 20 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question.","audio_script":"45-70 word realistic everyday or workplace situation describing who you are talking to and what you need to say.","sample_answer":"Polite, natural 40-second spoken response (~90-110 words)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+    case "asq":
+      return `Create ONE brand-new PTE Core Answer Short Question (asq) item.
+Return ONLY valid JSON:
+{"title":"Short 3-4 word topic title","prompt_text":"You will hear a question. Please give a simple and short answer. Often just one or a few words is enough.","audio_script":"Clear general-knowledge question answerable in 1-3 words.","correct_answer":"1-3 word exact answer","acceptable_answers":["exact answer","synonym if any"],"explanation_fa":"توضیح کوتاه فارسی"}${meta}`;
+    case "swt":
+      return `Create ONE brand-new PTE Core Summarize Written Text (swt) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"Read the passage below and summarize it using between 25 and 50 words. You have 10 minutes to finish this task.","passage_text":"Coherent 130-195 word informational passage (2-3 short paragraphs separated by \\n\\n).","sample_answer":"Concise 30-45 word summary covering main points.","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+    case "we":
+      return `Create ONE brand-new PTE Core Write Email (we) item (NO academic essay).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word email topic title","prompt_text":"Realistic workplace or community email prompt ending with 3 clear bullet points to address in 50-120 words (9 minutes).","email_bullets":["Point 1","Point 2","Point 3"],"sample_answer":"Well-structured 85-115 word email with greeting, body covering all 3 bullets, and sign-off.","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+    case "fib_rw":
+      return `Create ONE brand-new PTE Core Reading & Writing: Fill in the Blanks (fib_rw) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"Below is a text with blanks. Click on each blank, a list of choices will appear. Select the appropriate answer choice for each blank.","passage_text":"Coherent 120-185 word text containing EXACTLY 5 inline blanks marked [[BLANK:1]], [[BLANK:2]], [[BLANK:3]], [[BLANK:4]], [[BLANK:5]].","blanks":[{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"opt2"}],"explanation_fa":"نکته کوتاه فارسی"}
+Rules: EXACTLY 5 blanks (index 1..5). Each blank has 4 distinct single-word/short-phrase options and correct_answer MUST exactly match one of its 4 options.${meta}`;
+    case "fib_r":
+      return `Create ONE brand-new PTE Core Reading: Fill in the Blanks (fib_r) drag-and-drop item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"In the text below some words are missing. Drag words from the box below to the appropriate place in the text.","passage_text":"Coherent 110-175 word text containing EXACTLY 4 inline blanks marked [[BLANK:1]], [[BLANK:2]], [[BLANK:3]], [[BLANK:4]].","word_bank":["ans1","ans2","ans3","ans4","distractor1","distractor2","distractor3"],"blanks":[{"index":1,"correct_answer":"ans1"}],"explanation_fa":"نکته کوتاه فارسی"}
+Rules: EXACTLY 4 blanks (index 1..4). word_bank MUST contain all 4 correct_answer words plus 3 plausible distractors (7 unique words total, shuffled).${meta}`;
+    case "ro":
+      return `Create ONE brand-new PTE Core Re-order Paragraphs (ro) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.","paragraphs":[{"id":"A","text":"Sentence/paragraph 1 (topic intro)"},{"id":"B","text":"Sentence/paragraph 2 (logical follow-up with pronoun/connector)"},{"id":"C","text":"Sentence/paragraph 3"},{"id":"D","text":"Sentence/paragraph 4 (conclusion)"}],"correct_order":["A","B","C","D"],"explanation_fa":"توضیح ترتیب منطقی پاراگراف‌ها به فارسی"}
+Rules: 4 distinct paragraphs (total 110-150 words) with clear logical cohesion so only one order is correct.${meta}`;
+    case "mcm_r":
+      return `Create ONE brand-new PTE Core Reading Multiple Choice, Multiple Answers (mcm_r) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"Read the text and answer the question by selecting all the correct responses. More than one response is correct.","passage_text":"Informational passage (160-240 words).","question":"Clear comprehension question stem.","options":["Option 1","Option 2","Option 3","Option 4","Option 5"],"correct_answers":["Option 1","Option 4"],"explanation_fa":"توضیح کوتاه فارسی"}
+Rules: EXACTLY 5 options; correct_answers MUST contain 2 or 3 strings that exactly match entries in options.${meta}`;
+    case "mcs_r":
+      return `Create ONE brand-new PTE Core Reading Multiple Choice, Single Answer (mcs_r) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"Read the text and answer the multiple-choice question by selecting the correct response. Only one response is correct.","passage_text":"Informational passage (120-190 words).","question":"Clear comprehension question stem.","options":["Option 1","Option 2","Option 3","Option 4"],"correct_answer":"Option 2","explanation_fa":"توضیح کوتاه فارسی"}
+Rules: EXACTLY 4 options; correct_answer MUST exactly match one entry in options.${meta}`;
+    case "sst":
+      return `Create ONE brand-new PTE Core Summarize Spoken Text (sst) item (8 minutes, 20-30 words).
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"You will hear a short report. Write a summary for a fellow student who was not present. You should write 20-30 words. You have 8 minutes to finish this task.","audio_script":"Natural 120-170 word spoken workplace/community briefing or talk.","sample_answer":"Concise 22-28 word summary capturing key facts.","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+    case "mcm_l":
+      return `Create ONE brand-new PTE Core Listening Multiple Choice, Multiple Answers (mcm_l) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"Listen to the recording and answer the question by selecting all the correct responses. You will need to select more than one response.","audio_script":"Natural 110-160 word spoken clip.","question":"Clear comprehension question stem.","options":["Option 1","Option 2","Option 3","Option 4","Option 5"],"correct_answers":["Option 2","Option 5"],"explanation_fa":"توضیح کوتاه فارسی"}
+Rules: EXACTLY 5 options; correct_answers MUST contain 2 or 3 exact matches from options.${meta}`;
+    case "fib_l":
+      return `Create ONE brand-new PTE Core Listening: Fill in the Blanks (fib_l) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"You will hear a recording. Type the missing words in each blank.","audio_script":"Complete spoken text (95-140 words) with all words intact.","passage_text":"Exact same text as audio_script, except 5 key content words are replaced by [[BLANK:1]], [[BLANK:2]], [[BLANK:3]], [[BLANK:4]], [[BLANK:5]].","blanks":[{"index":1,"correct_answer":"word1"}],"explanation_fa":"نکته کوتاه فارسی"}
+Rules: EXACTLY 5 blanks (index 1..5), each a single clearly-spelled English word.${meta}`;
+    case "mcs_l":
+      return `Create ONE brand-new PTE Core Listening Multiple Choice, Single Answer (mcs_l) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"Listen to the recording and answer the multiple-choice question by selecting the correct response. Only one response is correct.","audio_script":"Natural 90-140 word spoken clip.","question":"Clear comprehension question stem.","options":["Option 1","Option 2","Option 3","Option 4"],"correct_answer":"Option 3","explanation_fa":"توضیح کوتاه فارسی"}
+Rules: EXACTLY 4 options; correct_answer MUST exactly match one option.${meta}`;
+    case "smw":
+      return `Create ONE brand-new PTE Core Select Missing Word (smw) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"You will hear a recording. At the end of the recording the last word or group of words has been replaced by a beep. Select the correct option to complete the recording.","audio_script":"Natural 85-130 word spoken monologue stopping RIGHT BEFORE the final missing word/phrase (do NOT include the answer or '[BEEP]' at the end).","options":["Option 1","Option 2","Option 3","Option 4"],"correct_answer":"Option 1","explanation_fa":"توضیح کوتاه فارسی"}
+Rules: EXACTLY 4 options; correct_answer MUST exactly match one option and MUST NOT appear at the end of audio_script.${meta}`;
+    case "hiw":
+      return `Create ONE brand-new PTE Core Highlight Incorrect Words (hiw) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"You will hear a recording. Below is a transcription of the recording. Some words in the transcription differ from what the speaker said. Click on the words that are different.","audio_script":"True spoken monologue (85-120 words).","passage_text":"Same text as audio_script EXCEPT 5 single words have been replaced by plausible wrong words.","correct_answer":["wrongWord1","wrongWord2","wrongWord3","wrongWord4","wrongWord5"],"explanation_fa":"توضیح کوتاه فارسی"}
+Rules: Every word in correct_answer MUST appear in passage_text and differ from audio_script.${meta}`;
+    case "wfd":
+    default:
+      return `Create ONE brand-new PTE Core Write from Dictation (wfd) item.
+Return ONLY valid JSON:
+{"title":"Short 3-5 word topic title","prompt_text":"You will hear a sentence. Type the sentence in the box below exactly as you hear it.","audio_script":"One clear, natural 8-14 word spoken English sentence.","correct_answer":"Exact same sentence","explanation_fa":"نکته کوتاه املایی به فارسی"}${meta}`;
+  }
+}
+
+function validateAndNormalizePteContent(taskCode: string, j: any): { ok: boolean; content: Record<string, any> } {
+  if (!j || typeof j !== "object" || !String(j.title || "").trim()) return { ok: false, content: {} };
+  const c: Record<string, any> = { ...j };
+
+  if (["rs", "rts", "asq", "sst", "mcm_l", "fib_l", "mcs_l", "smw", "hiw", "wfd"].includes(taskCode)) {
+    const script = String(c.audio_script || c.transcript || "").trim();
+    if (script.length < 15) return { ok: false, content: {} };
+    c.audio_script = script;
+    c.transcript = script;
+    c.audio_url = null;
+  }
+
+  if (taskCode === "ra" || taskCode === "swt") {
+    if (String(c.passage_text || "").trim().length < 40) return { ok: false, content: {} };
+  }
+  if (taskCode === "we") {
+    if (String(c.prompt_text || "").trim().length < 40) return { ok: false, content: {} };
+  }
+  if (taskCode === "fib_rw") {
+    const blanks = Array.isArray(c.blanks) ? c.blanks : [];
+    if (!String(c.passage_text || "").includes("[[BLANK:1]]") || blanks.length < 3) return { ok: false, content: {} };
+    const valid = blanks.every(
+      (b: any) => Array.isArray(b?.options) && b.options.length === 4 && b.options.includes(b.correct_answer)
+    );
+    if (!valid) return { ok: false, content: {} };
+  }
+  if (taskCode === "fib_r") {
+    const blanks = Array.isArray(c.blanks) ? c.blanks : [];
+    const bank = Array.isArray(c.word_bank) ? c.word_bank : [];
+    if (!String(c.passage_text || "").includes("[[BLANK:1]]") || blanks.length < 3 || bank.length < blanks.length + 2) {
+      return { ok: false, content: {} };
+    }
+  }
+  if (taskCode === "fib_l") {
+    const blanks = Array.isArray(c.blanks) ? c.blanks : [];
+    if (!String(c.passage_text || "").includes("[[BLANK:1]]") || blanks.length < 3) return { ok: false, content: {} };
+  }
+  if (taskCode === "ro") {
+    const paras = Array.isArray(c.paragraphs) ? c.paragraphs : [];
+    if (paras.length < 4) return { ok: false, content: {} };
+    if (!Array.isArray(c.correct_order) || c.correct_order.length !== paras.length) {
+      c.correct_order = paras.map((p: any) => String(p.id || ""));
+    }
+  }
+  if (taskCode === "mcm_r" || taskCode === "mcm_l") {
+    const opts = Array.isArray(c.options) ? c.options : [];
+    const ans = Array.isArray(c.correct_answers) ? c.correct_answers : [];
+    if (opts.length < 4 || ans.length < 2 || !ans.every((a: any) => opts.includes(a))) return { ok: false, content: {} };
+  }
+  if (taskCode === "mcs_r" || taskCode === "mcs_l" || taskCode === "smw") {
+    const opts = Array.isArray(c.options) ? c.options : [];
+    if (opts.length < 4 || !opts.includes(c.correct_answer)) return { ok: false, content: {} };
+  }
+  if (taskCode === "hiw") {
+    const passage = String(c.passage_text || "").trim();
+    const ans = Array.isArray(c.correct_answer) ? c.correct_answer : [];
+    if (passage.length < 40 || ans.length < 3) return { ok: false, content: {} };
+  }
+  if (taskCode === "wfd" || taskCode === "asq") {
+    if (!String(c.correct_answer || "").trim()) return { ok: false, content: {} };
+  }
+
+  return { ok: true, content: c };
+}
+
+function buildTcfPrompt(
+  taskCode: string,
+  avoidList: string,
+  topicHint: string,
+  seed: string,
+  difficultyTier: DifficultyTier,
+  topicCategory: TopicCategory
+): string {
+  const cefr =
+    difficultyTier === "easy" ? "A2–B1" : difficultyTier === "medium" ? "B2" : "C1";
+  const meta = [
+    `\nTarget CEFR level: ${cefr}. Write authentic Canadian/Standard French.`,
+    `Topic category: ${topicCategory}.`,
+    topicHint ? `Preferred topic/theme: ${topicHint}` : "",
+    avoidList ? `Avoid repeating these existing titles: ${avoidList}` : "",
+    `Seed: ${seed}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  if (taskCode === "tcf_co") {
+    return `Create ONE brand-new TCF Canada Compréhension orale (tcf_co) French listening set (${cefr}).
+Return ONLY valid JSON:
+{"title":"Short French title (3-6 words)","prompt_text":"Écoutez l'extrait sonore et répondez aux questions.","audio_script":"Authentic French dialogue or radio announcement (90-140 words).","mcq_items":[{"id":"tcf-co-q1","prompt":"Question en français ?","options":["Option A","Option B","Option C","Option D"],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 3 mcq_items, 4 French options each, correct_answer "1"|"2"|"3"|"4".${meta}`;
+  }
+  if (taskCode === "tcf_ce") {
+    return `Create ONE brand-new TCF Canada Compréhension écrite (tcf_ce) French reading set (${cefr}).
+Return ONLY valid JSON:
+{"title":"Short French title (3-6 words)","prompt_text":"Lisez le document et répondez aux questions.","passage_text":"Authentic French article, email, or notice (140-220 words).","mcq_items":[{"id":"tcf-ce-q1","prompt":"Question en français ?","options":["Option A","Option B","Option C","Option D"],"correct_answer":"2","explanation_fa":"توضیح کوتاه فارسی"}]}
+Rules: EXACTLY 3 mcq_items, 4 French options each, correct_answer "1"|"2"|"3"|"4".${meta}`;
+  }
+  if (taskCode === "tcf_ee_t1") {
+    return `Create ONE brand-new TCF Canada Expression écrite — Tâche 1 (tcf_ee_t1, 60-120 words, French).
+Return ONLY valid JSON:
+{"title":"Short French title","prompt_text":"Consigne officielle en français (60 à 120 mots) — message/courriel à un ami ou collègue.","fa_translation":"ترجمه دقیق و روان صورت سوال به فارسی","sample_answer":"Réponse modèle en français (80-110 mots)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+  }
+  if (taskCode === "tcf_ee_t2") {
+    return `Create ONE brand-new TCF Canada Expression écrite — Tâche 2 (tcf_ee_t2, 120-150 words, French).
+Return ONLY valid JSON:
+{"title":"Short French title","prompt_text":"Consigne officielle en français (120 à 150 mots) — récit, article de blog ou témoignage.","fa_translation":"ترجمه دقیق و روان صورت سوال به فارسی","sample_answer":"Réponse modèle en français (130-145 mots)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+  }
+  if (taskCode === "tcf_ee_t3") {
+    return `Create ONE brand-new TCF Canada Expression écrite — Tâche 3 (tcf_ee_t3, 120-180 words, synthèse + opinion, French).
+Return ONLY valid JSON:
+{"title":"Short French title","prompt_text":"Consigne officielle en français demandant de comparer les deux documents (40-60 mots) puis donner son point de vue (80-120 mots).","doc1":"Document 1 : Court extrait d'opinion (~75 words in French).","doc2":"Document 2 : Court extrait d'opinion contrastée (~75 words in French).","fa_translation":"ترجمه کوتاه صورت سوال به فارسی","sample_answer":"Réponse modèle en français (145-170 mots)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+  }
+  return `Create ONE brand-new TCF Canada Expression orale (${taskCode}) French speaking prompt (${cefr}).
+Return ONLY valid JSON:
+{"title":"Short French title","prompt_text":"Consigne officielle d'expression orale en français (${taskCode === "tcf_eo_t1" ? "entretien dirigé" : taskCode === "tcf_eo_t2" ? "exercice en interaction avec rôle" : "expression d'un point de vue argumenté"}).","fa_translation":"ترجمه کوتاه صورت سوال به فارسی","sample_answer":"Réponse modèle orale en français (~120 words)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+}
+
+function validateAndNormalizeTcfContent(taskCode: string, j: any): { ok: boolean; content: Record<string, any> } {
+  if (!j || typeof j !== "object" || !String(j.title || "").trim()) return { ok: false, content: {} };
+  const c: Record<string, any> = { ...j };
+  if (taskCode === "tcf_co" || taskCode === "tcf_ce") {
+    const items = Array.isArray(c.mcq_items) ? c.mcq_items : [];
+    if (items.length < 2) return { ok: false, content: {} };
+    if (taskCode === "tcf_co") {
+      const sc = String(c.audio_script || c.transcript || "").trim();
+      if (sc.length < 30) return { ok: false, content: {} };
+      c.audio_script = sc;
+      c.transcript = sc;
+      c.audio_url = null;
+    } else if (String(c.passage_text || "").trim().length < 40) {
+      return { ok: false, content: {} };
+    }
+  } else if (String(c.prompt_text || "").trim().length < 25) {
+    return { ok: false, content: {} };
+  }
+  return { ok: true, content: c };
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return NextResponse.json({ success: false, error: auth.error }, { status: auth.status });
@@ -371,7 +659,19 @@ export async function POST(req: NextRequest) {
   if (!apiKey) return NextResponse.json({ success: false, error: "Missing GEMINI_API_KEY" }, { status: 500 });
 
   const body = await req.json();
-  const taskCode = String(body.taskCode || "").toLowerCase().trim();
+  const taskCode = String(body.taskCode || "").toLowerCase().trim().replace(/-/g, "_");
+  const requestedExam = normalizeAdminExamKey(body.examType);
+  const taskCap: AdminTaskCapability | undefined = getAdminTaskCapability(requestedExam || "", taskCode);
+  const examKey: AdminExamKey | null =
+    requestedExam ||
+    (SUPPORTED_TASKS.has(taskCode)
+      ? "celpip"
+      : ADMIN_EXAM_REGISTRY.pte.tasks.some((t) => t.code === taskCode)
+      ? "pte"
+      : ADMIN_EXAM_REGISTRY.tcf.tasks.some((t) => t.code === taskCode)
+      ? "tcf"
+      : null);
+
   const count = Math.max(1, Math.min(5, Number(body.count) || 1));
   const topicHint = String(body.topicHint || "").trim();
   const publishNow = Boolean(body.publishNow);
@@ -384,6 +684,146 @@ export async function POST(req: NextRequest) {
   const requestedCategory: TopicCategory | "auto" = (TOPIC_CATEGORIES as readonly string[]).includes(rawCategory)
     ? (rawCategory as TopicCategory)
     : "auto";
+
+  if (!examKey || !taskCap) {
+    return NextResponse.json({ success: false, error: `Unsupported taskCode: ${taskCode}` }, { status: 400 });
+  }
+
+  // Handle PTE Core (19 official tasks) & TCF Canada (8 active tasks)
+  if (examKey === "pte" || examKey === "tcf") {
+    const { data: existing } = await auth.sb
+      .from("exam_questions")
+      .select("id, title, content")
+      .eq("exam_type", examKey)
+      .eq("task_code", taskCode)
+      .in("status", ["published", "quarantined"]);
+
+    const existingPool: Array<{ id?: string; title?: string; content?: Record<string, any> }> = (existing || []).map(
+      (r: any) => ({ id: r.id, title: r.title, content: r.content })
+    );
+    const recentTitles = existingPool.map((r) => String(r.title || "").trim()).filter(Boolean);
+
+    const diffCounts: Record<DifficultyTier, number> = { easy: 0, medium: 0, hard: 0 };
+    const catCounts: Record<TopicCategory, number> = Object.fromEntries(
+      TOPIC_CATEGORIES.map((c) => [c, 0])
+    ) as Record<TopicCategory, number>;
+    for (const r of existingPool) {
+      const dt = String(r.content?.difficulty_tier || "").toLowerCase().trim();
+      if (dt === "easy" || dt === "medium" || dt === "hard") diffCounts[dt]++;
+      const inferredCat = inferCategoryFromRow(r);
+      if (inferredCat) catCounts[inferredCat]++;
+    }
+
+    const timing =
+      examKey === "pte"
+        ? PTE_TIMINGS[taskCode] || { prep: 0, duration: 0 }
+        : TCF_TIMINGS[taskCode] || { prep: 0, duration: 0 };
+    const createdRows: any[] = [];
+    const warnings: string[] = [];
+
+    for (let i = 1; i <= count; i++) {
+      const itemDifficulty: DifficultyTier =
+        requestedDifficulty === "auto" ? pickLeastUsedDifficulty(diffCounts) : requestedDifficulty;
+      const itemCategory: TopicCategory =
+        requestedCategory === "auto" ? pickLeastUsedCategory(catCounts) : requestedCategory;
+
+      const prompt =
+        examKey === "pte"
+          ? buildPteCorePrompt(taskCode, recentTitles.slice(-40).join("; "), topicHint, `${i}-${Date.now()}`, itemDifficulty, itemCategory)
+          : buildTcfPrompt(taskCode, recentTitles.slice(-40).join("; "), topicHint, `${i}-${Date.now()}`, itemDifficulty, itemCategory);
+
+      let parsedContent: Record<string, any> | null = null;
+
+      for (const model of MODELS) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: AbortSignal.timeout(45000),
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json", temperature: 0.7, maxOutputTokens: 4096 },
+              }),
+            }
+          );
+          if (!res.ok) continue;
+          const txt = (await res.json())?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          const j = JSON.parse(txt.replace(/```json|```/g, "").trim());
+          const checked =
+            examKey === "pte"
+              ? validateAndNormalizePteContent(taskCode, j)
+              : validateAndNormalizeTcfContent(taskCode, j);
+          if (!checked.ok) continue;
+
+          const dup = checkDuplicateContent({ title: checked.content.title, content: checked.content }, existingPool, 0.7);
+          if (dup.isDuplicate) {
+            warnings.push(`Skipped duplicate (${dup.reason}): "${checked.content.title}" ≈ "${dup.matchedTitle}"`);
+            continue;
+          }
+          parsedContent = checked.content;
+          break;
+        } catch {}
+      }
+
+      if (!parsedContent) {
+        warnings.push(`Failed to generate valid item #${i} for ${taskCode}`);
+        continue;
+      }
+
+      const shortId = crypto.randomBytes(6).toString("hex");
+      const id = `orig_${examKey}_${taskCode}_${shortId}`;
+      const content: Record<string, any> = {
+        ...parsedContent,
+        source_type: "original",
+        difficulty_tier: itemDifficulty,
+        topic_category: itemCategory,
+      };
+
+      let status: "quarantined" | "published" = "quarantined";
+      if (publishNow) {
+        if (taskCap.needsAudio || taskCap.needsImage || taskCap.needsVideo) {
+          warnings.push(`Kept "${parsedContent.title}" in quarantined (needs media generation before publish)`);
+        } else {
+          status = "published";
+        }
+      }
+
+      const row = {
+        id,
+        exam_type: examKey,
+        skill: taskCap.skill,
+        task_code: taskCode,
+        task_title: taskCap.label,
+        question_number: `#OR-${shortId.slice(0, 4).toUpperCase()}`,
+        title: String(parsedContent.title).trim(),
+        status,
+        is_prediction: false,
+        prep_seconds: timing.prep,
+        duration_seconds: timing.duration,
+        content,
+      };
+
+      const { error: iErr } = await auth.sb.from("exam_questions").insert(row);
+      if (iErr) {
+        warnings.push(`DB insert failed for ${id}: ${iErr.message}`);
+        continue;
+      }
+      existingPool.push({ id: row.id, title: row.title, content: row.content });
+      recentTitles.push(row.title);
+      diffCounts[itemDifficulty]++;
+      catCounts[itemCategory]++;
+      createdRows.push(row);
+    }
+
+    return NextResponse.json({
+      success: true,
+      rows: createdRows,
+      warnings,
+      createdCount: createdRows.length,
+    });
+  }
 
   if (!SUPPORTED_TASKS.has(taskCode)) {
     return NextResponse.json({ success: false, error: `Unsupported taskCode: ${taskCode}` }, { status: 400 });

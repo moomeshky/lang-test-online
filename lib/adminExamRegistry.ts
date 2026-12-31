@@ -136,3 +136,38 @@ export function getAdminTaskCapability(
   }
   return undefined;
 }
+
+/**
+ * Builds the direct deep-link practice URL for a specific question ID across all 3 active exams.
+ * - CELPIP:     /practice/celpip/<skill>/<taskNum>?qid=<id>&mode=practice
+ * - PTE Core:   /practice/pte/<skill>/<id>
+ * - TCF Canada: /practice/tcf/<skill>/<id>
+ */
+export function buildAdminQuestionPracticeHref(
+  exam: AdminExamKey | string,
+  skill: string | undefined | null,
+  taskCode: string | undefined | null,
+  questionId: string
+): string {
+  const examKey = normalizeAdminExamKey(exam) || "celpip";
+  const cap = getAdminTaskCapability(examKey, String(taskCode || ""));
+  const resolvedSkill = (
+    cap?.skill ||
+    String(skill || "").trim().toLowerCase() ||
+    "writing"
+  );
+  const encodedId = encodeURIComponent(questionId);
+
+  if (examKey === "celpip") {
+    const tc = String(taskCode || "").trim().toLowerCase();
+    const numMatch = tc.match(/(\d+)$/);
+    const taskNum = numMatch ? numMatch[1] : "1";
+    return `/practice/celpip/${resolvedSkill}/${taskNum}?qid=${encodedId}&mode=practice`;
+  }
+
+  if (examKey === "pte") {
+    return `/practice/pte/${resolvedSkill}/${encodedId}`;
+  }
+
+  return `/practice/tcf/${resolvedSkill}/${encodedId}`;
+}
