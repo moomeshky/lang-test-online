@@ -228,18 +228,25 @@ function PteCoreWritingContent() {
 
     const situationText =
         currentQ?.content?.prompt_text ||
-        "You are organizing a team-building dinner for your department next Friday. Write an email to your colleagues:";
+        "";
     const passageText =
         currentQ?.content?.passage_text ||
-        "Urbanization has accelerated over the past five decades, causing unprecedented shifts in rural demographics and agricultural productivity worldwide. While metropolises attract young professionals with enhanced economic opportunities, the consequent depletion of the agricultural workforce poses substantial challenges for sustained global food security and requires strategic technological intervention.";
-    const emailBullets = currentQ?.content?.email_bullets || [
-        "Give details of the dinner time and venue.",
-        "Explain the purpose of the team-building event.",
-        "Ask colleagues to confirm their attendance and dietary requirements.",
-    ];
+        "";
+    const rawEmailBullets = Array.isArray(currentQ?.content?.email_bullets)
+        ? currentQ.content.email_bullets
+              .map((b) => String(b || "").trim())
+              .filter(Boolean)
+        : [];
+    const normSituation = situationText.toLowerCase().replace(/\s+/g, " ");
+    const emailBullets = rawEmailBullets.filter((b) => {
+        const normB = b.toLowerCase().replace(/^[-•*]\s*/, "").replace(/\s+/g, " ").trim();
+        return normB.length > 0 && !normSituation.includes(normB);
+    });
 
     const effectivePromptText = isEmail
-        ? `${situationText}\n${emailBullets.map((b) => `- ${b}`).join("\n")}`
+        ? emailBullets.length > 0
+            ? `${situationText}\n${emailBullets.map((b) => `- ${b}`).join("\n")}`
+            : situationText
         : currentQ?.content?.passage_text || currentQ?.content?.prompt_text || passageText;
 
     const handleEvaluateWriting = async () => {
@@ -423,28 +430,15 @@ function PteCoreWritingContent() {
                     {isEmail ? (
                         <div className="space-y-3">
                             <p className="font-semibold text-slate-900 dark:text-white whitespace-pre-line">
-                                {(() => {
-                                    // Avoid duplicating inline bullets when emailBullets are rendered as <ul> below
-                                    if (!emailBullets || emailBullets.length === 0) return situationText;
-                                    const inlineBulletMatch = situationText.match(
-                                        /^([\s\S]*?(?:include|cover|address|mention|points)\s*:)\s*(?:[-•*]\s+[\s\S]+)$/i
-                                    );
-                                    if (inlineBulletMatch) return inlineBulletMatch[1].trim();
-                                    const dashListIdx = situationText.search(/\s+-\s+/);
-                                    if (
-                                        dashListIdx > 20 &&
-                                        situationText.slice(dashListIdx).includes(emailBullets[0].slice(0, 18))
-                                    ) {
-                                        return situationText.slice(0, dashListIdx).trim();
-                                    }
-                                    return situationText;
-                                })()}
+                                {situationText}
                             </p>
-                            <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200">
-                                {emailBullets.map((b, i) => (
-                                    <li key={i}>{b}</li>
-                                ))}
-                            </ul>
+                            {emailBullets.length > 0 && (
+                                <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200">
+                                    {emailBullets.map((b, i) => (
+                                        <li key={i}>{b}</li>
+                                    ))}
+                                </ul>
+                            )}
                         </div>
                     ) : (
                         <p className="font-serif leading-loose whitespace-pre-line">{passageText}</p>

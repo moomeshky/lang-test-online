@@ -134,11 +134,21 @@ export default function WritingEngine({
   const min = q.min_words;
   const max = q.max_words;
 
+  const normPrompt = String(c.prompt_text || "").toLowerCase().replace(/\s+/g, " ");
+  const visibleEmailBullets = Array.isArray(c.email_bullets)
+    ? c.email_bullets
+        .map((b) => String(b || "").trim())
+        .filter((b) => {
+          const normB = b.toLowerCase().replace(/^[-•*]\s*/, "").replace(/\s+/g, " ").trim();
+          return normB.length > 0 && !normPrompt.includes(normB);
+        })
+    : [];
+
   const taskPrompt = [
     c.passage_text,
     c.prompt_text,
-    c.email_bullets?.length
-      ? `Cover these points:\n- ${c.email_bullets.join("\n- ")}`
+    visibleEmailBullets.length > 0
+      ? `Cover these points:\n- ${visibleEmailBullets.join("\n- ")}`
       : "",
     c.document_2 ? `Document 2:\n${c.document_2}` : "",
     c.audio_script && !c.prompt_text && !c.passage_text
@@ -353,9 +363,9 @@ export default function WritingEngine({
             {c.prompt_text}
           </p>
         )}
-        {c.email_bullets && c.email_bullets.length > 0 && (
+        {visibleEmailBullets.length > 0 && (
           <ul className="list-disc ps-6 space-y-1 text-slate-700 dark:text-slate-300">
-            {c.email_bullets.map((b) => (
+            {visibleEmailBullets.map((b) => (
               <li key={b}>{b}</li>
             ))}
           </ul>
