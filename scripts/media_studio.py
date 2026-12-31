@@ -605,7 +605,7 @@ HTML = r"""<!DOCTYPE html>
   <h1>استودیوی گرافیکی تولید عکس، صدا و ویدیو (نسخه رایگان)</h1>
   <div class="tabs">
     <button type="button" id="btnTabMedia" class="tabbtn active" onclick="switchStudioTab('media')">استودیوی CELPIP / مدیا</button>
-    <button type="button" id="btnTabCharts" class="tabbtn" onclick="switchStudioTab('charts')">بازسازی نمودار (PTE Core)</button>
+    <button type="button" id="btnTabCharts" class="tabbtn" onclick="switchStudioTab('charts')">شکارچی اسکرین‌شات و ساخت تمرین (PTE Core &amp; CELPIP)</button>
   </div>
   <div id="tabMedia">
   <div class="bar">
@@ -633,39 +633,26 @@ HTML = r"""<!DOCTYPE html>
       <div class="row" style="align-items:center;gap:10px;">
         <button type="button" id="btnWatcher" onclick="toggleChartWatcher()" style="background:#334155;border:1px solid #475569;padding:10px 16px;font-size:13px;">پایش خودکار کلیپ‌بورد: خاموش (OFF)</button>
         <div style="display:flex;align-items:center;gap:6px;">
-          <label for="chartTaskType" style="font-size:12px;color:#cbd5e1;font-weight:700;">نوع تسک:</label>
-          <select id="chartTaskType" onchange="onChartTaskTypeChange()" style="min-width:210px;">
-            <option value="describe_image">DI — Describe Image (نمودار / تصویر)</option>
-            <option value="ra">RA — Read Aloud</option>
-            <option value="rs">RS — Repeat Sentence</option>
-            <option value="rts">RTS — Respond to a Situation</option>
-            <option value="asq">ASQ — Answer Short Question</option>
-            <option value="swt">SWT — Summarize Written Text</option>
-            <option value="write_email">WE — Write Email</option>
-            <option value="rw_fib">FIB-RW — R&amp;W Fill in the Blanks</option>
-            <option value="mcm_r">MCM-R — Reading MCQ (Multiple)</option>
-            <option value="reorder_paragraphs">RO — Re-order Paragraphs</option>
-            <option value="r_fib">FIB-R — Reading Fill in the Blanks</option>
-            <option value="mcs_r">MCS-R — Reading MCQ (Single)</option>
-            <option value="sst">SST — Summarize Spoken Text</option>
-            <option value="mcm_l">MCM-L — Listening MCQ (Multiple)</option>
-            <option value="fib_l">FIB-L — Listening Fill in the Blanks</option>
-            <option value="mcs_l">MCS-L — Listening MCQ (Single)</option>
-            <option value="smw">SMW — Select Missing Word</option>
-            <option value="hiw">HIW — Highlight Incorrect Words</option>
-            <option value="wfd">WFD — Write from Dictation</option>
-            <option value="mcq">MCQ — Multiple Choice (عمومی)</option>
+          <label for="chartExamType" style="font-size:12px;color:#cbd5e1;font-weight:700;">آزمون:</label>
+          <select id="chartExamType" onchange="onChartExamChange()" style="min-width:130px;">
+            <option value="pte">PTE Core</option>
+            <option value="celpip">CELPIP General</option>
           </select>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
+          <label for="chartTaskType" style="font-size:12px;color:#cbd5e1;font-weight:700;">تسک:</label>
+          <select id="chartTaskType" onchange="onChartTaskTypeChange()" style="min-width:230px;"></select>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
           <label for="chartBrand" style="font-size:12px;color:#cbd5e1;font-weight:700;">فوتر برند:</label>
-          <input id="chartBrand" type="text" value="CLBTrack" style="width:140px;direction:ltr;" />
+          <input id="chartBrand" type="text" value="CLBTrack" style="width:120px;direction:ltr;" />
         </div>
         <label style="background:#1e293b;border:1px solid #475569;padding:8px 12px;border-radius:8px;font-size:12px;cursor:pointer;color:#e2e8f0;font-weight:700;">
           انتخاب چند فایل تصویری
           <input id="chartFiles" type="file" multiple accept="image/*" style="display:none;" onchange="handleChartFiles(this.files)" />
         </label>
         <button type="button" class="sec" onclick="pollChartJobs()">به‌روزرسانی لیست</button>
+        <button type="button" id="btnSendTaskQ" class="auto" onclick="sendTaskToQuarantine(this)">ارسال تسک فعلی به قرنطینه</button>
         <button type="button" id="btnSendAllCoreP" class="pub" onclick="sendAllToQuarantine(this)">ارسال همه آماده‌ها به قرنطینه</button>
       </div>
       <div id="chartPasteZone" class="paste-zone" tabindex="0" style="margin-top:10px;">
@@ -896,21 +883,83 @@ function updateWatcherBtn(){
   }
 }
 
+const EXAM_TASK_OPTIONS = {
+  pte: [
+    ['describe_image', 'DI — Describe Image (نمودار / تصویر)'],
+    ['ra', 'RA — Read Aloud'],
+    ['rs', 'RS — Repeat Sentence'],
+    ['rts', 'RTS — Respond to a Situation'],
+    ['asq', 'ASQ — Answer Short Question'],
+    ['swt', 'SWT — Summarize Written Text'],
+    ['write_email', 'WE — Write Email'],
+    ['rw_fib', 'FIB-RW — R&W Fill in the Blanks'],
+    ['mcm_r', 'MCM-R — Reading MCQ (Multiple)'],
+    ['reorder_paragraphs', 'RO — Re-order Paragraphs'],
+    ['r_fib', 'FIB-R — Reading Fill in the Blanks'],
+    ['mcs_r', 'MCS-R — Reading MCQ (Single)'],
+    ['sst', 'SST — Summarize Spoken Text'],
+    ['mcm_l', 'MCM-L — Listening MCQ (Multiple)'],
+    ['fib_l', 'FIB-L — Listening Fill in the Blanks'],
+    ['mcs_l', 'MCS-L — Listening MCQ (Single)'],
+    ['smw', 'SMW — Select Missing Word'],
+    ['hiw', 'HIW — Highlight Incorrect Words'],
+    ['wfd', 'WFD — Write from Dictation'],
+  ],
+  celpip: [
+    ['celpip_w1', 'W1 — Writing an Email'],
+    ['celpip_w2', 'W2 — Survey Response'],
+    ['celpip_s1', 'S1 — Giving Advice'],
+    ['celpip_s2', 'S2 — Personal Experience'],
+    ['celpip_s3', 'S3 — Describing a Scene (جفت خودکار S3+S4)'],
+    ['celpip_s4', 'S4 — Making Predictions'],
+    ['celpip_s5', 'S5 — Comparing & Persuading'],
+    ['celpip_s6', 'S6 — Difficult Situation'],
+    ['celpip_s7', 'S7 — Expressing Opinions'],
+    ['celpip_s8', 'S8 — Unusual Situation'],
+    ['celpip_r1', 'R1 — Reading Correspondence'],
+    ['celpip_r2', 'R2 — Apply a Diagram'],
+    ['celpip_r3', 'R3 — Reading for Information'],
+    ['celpip_r4', 'R4 — Reading for Viewpoints'],
+    ['celpip_l1', 'L1 — Listening Problem Solving'],
+    ['celpip_l2', 'L2 — Daily Life Conversation'],
+    ['celpip_l3', 'L3 — Listening for Information'],
+    ['celpip_l4', 'L4 — News Item'],
+    ['celpip_l5', 'L5 — Discussion (Video)'],
+    ['celpip_l6', 'L6 — Viewpoints'],
+  ],
+};
+
+function populateChartTasks(exam){
+  const sel = document.getElementById('chartTaskType');
+  if (!sel) return;
+  const list = EXAM_TASK_OPTIONS[exam] || EXAM_TASK_OPTIONS.pte;
+  sel.innerHTML = list.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+}
+
+function onChartExamChange(){
+  const exam = (document.getElementById('chartExamType')?.value || 'pte').trim();
+  populateChartTasks(exam);
+  onChartTaskTypeChange();
+}
+
+populateChartTasks('pte');
+
 async function toggleChartWatcher(){
   const brand = (document.getElementById('chartBrand')?.value || 'CLBTrack').trim();
+  const exam_type = (document.getElementById('chartExamType')?.value || 'pte').trim();
   const task_type = (document.getElementById('chartTaskType')?.value || 'describe_image').trim();
   const next = !chartWatcherOn;
   try {
     const res = await fetch('/api/chart-watcher', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ enabled: next, brand, task_type })
+      body: JSON.stringify({ enabled: next, brand, exam_type, task_type })
     });
     const d = await res.json();
     if (d.ok) {
       chartWatcherOn = !!d.watcher_enabled;
       updateWatcherBtn();
-      showLog(chartWatcherOn ? 'پایش خودکار کلیپ‌بورد فعال شد (' + task_type + ') — در هر جای ویندوز Win+Shift+S بگیرید.' : 'پایش خودکار کلیپ‌بورد متوقف شد.');
+      showLog(chartWatcherOn ? 'پایش خودکار کلیپ‌بورد فعال شد (' + exam_type.toUpperCase() + ' / ' + task_type + ') — در هر جای ویندوز Win+Shift+S بگیرید.' : 'پایش خودکار کلیپ‌بورد متوقف شد.');
       pollChartJobs();
     } else {
       showLog('Watcher error: ' + (d.error || 'unknown'));
@@ -923,11 +972,12 @@ async function toggleChartWatcher(){
 async function onChartTaskTypeChange(){
   if (!chartWatcherOn) return;
   const brand = (document.getElementById('chartBrand')?.value || 'CLBTrack').trim();
+  const exam_type = (document.getElementById('chartExamType')?.value || 'pte').trim();
   const task_type = (document.getElementById('chartTaskType')?.value || 'describe_image').trim();
   await fetch('/api/chart-watcher', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ enabled: true, brand, task_type })
+    body: JSON.stringify({ enabled: true, brand, exam_type, task_type })
   }).catch(() => {});
 }
 
@@ -942,13 +992,14 @@ function fileToBase64(file){
 
 async function submitChartFile(file){
   const brand = (document.getElementById('chartBrand')?.value || 'CLBTrack').trim();
+  const exam_type = (document.getElementById('chartExamType')?.value || 'pte').trim();
   const task_type = (document.getElementById('chartTaskType')?.value || 'describe_image').trim();
   const b64 = await fileToBase64(file);
-  showLog('ارسال تصویر (' + task_type + '): ' + (file.name || 'clipboard.png'));
+  showLog('ارسال تصویر (' + exam_type.toUpperCase() + ' / ' + task_type + '): ' + (file.name || 'clipboard.png'));
   const res = await fetch('/api/chart-rebuild', {
     method: 'POST',
     headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ image_base64: b64, filename: file.name || 'paste.png', brand, task_type })
+    body: JSON.stringify({ image_base64: b64, filename: file.name || 'paste.png', brand, exam_type, task_type })
   });
   const d = await res.json();
   if (!d.ok) showLog('خطا در پردازش: ' + (d.error || 'unknown'));
@@ -1052,6 +1103,31 @@ async function sendToQuarantine(id, btn){
   }
 }
 
+async function sendTaskToQuarantine(btn){
+  const exam_type = (document.getElementById('chartExamType')?.value || 'pte').trim();
+  const task_type = (document.getElementById('chartTaskType')?.value || 'describe_image').trim();
+  const orig = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'در حال ارسال تسک...'; }
+  try {
+    const res = await fetch('/api/send-to-quarantine', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ all: true, exam_type, task_type })
+    });
+    const d = await res.json();
+    if (d.ok) {
+      showLog(`ارسال تسک (${exam_type.toUpperCase()} / ${task_type}): ${d.inserted||0} جدید | ${d.promoted||0} ارتقا | ${d.duplicates||0} تکراری | ${d.errors||0} خطا`);
+    } else {
+      showLog('خطا: ' + (d.error || 'unknown'));
+    }
+    await pollChartJobs();
+  } catch (e) {
+    showLog('خطا در ارسال تسک: ' + e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
 async function sendAllToQuarantine(btn){
   const orig = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = 'در حال ارسال همه...'; }
@@ -1098,15 +1174,19 @@ async function pollChartJobs(){
     }
     el.innerHTML = jobs.map(j => {
       const isDi = !j.task_type || j.task_type === 'describe_image';
+      const canGenImage = !isDi && ['celpip_s3', 'celpip_s4', 'celpip_s8'].includes(j.task_type || '') && j.json_path;
       const origBox = j.original_url
         ? '<a href="' + esc(j.original_url) + '" target="_blank"><img src="' + esc(j.original_url) + '" /></a>'
         : '<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">—</div>';
-      const rightTitle = isDi ? 'نمودار بازسازی‌شده (200 DPI)' : ('خروجی JSON استخراج‌شده (' + esc(j.task_type) + ')');
+      const rightTitle = isDi ? 'نمودار بازسازی‌شده (200 DPI)' : ('خروجی تمرین استاندارد (' + esc((j.exam_type || 'pte').toUpperCase()) + ' / ' + esc(j.task_type) + ')');
       let rightBox = '';
       if (!isDi) {
-        rightBox = j.json_preview
-          ? '<pre id="cjson_' + esc(j.id) + '" style="margin:0;text-align:left;direction:ltr;max-height:280px;overflow:auto;font-size:11px;color:#e2e8f0;background:#020617;padding:8px;border-radius:6px;white-space:pre-wrap;">' + esc(j.json_preview) + '</pre>'
-          : '<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">' + (j.status === 'error' ? esc(j.error || 'خطا') : 'در حال استخراج JSON...') + '</div>';
+        const imgPreview = j.clean_url
+          ? '<div style="margin-bottom:8px;"><a href="' + esc(j.clean_url) + '" target="_blank"><img src="' + esc(j.clean_url) + '" style="max-height:180px;" /></a></div>'
+          : '';
+        rightBox = imgPreview + (j.json_preview
+          ? '<pre id="cjson_' + esc(j.id) + '" style="margin:0;text-align:left;direction:ltr;max-height:240px;overflow:auto;font-size:11px;color:#e2e8f0;background:#020617;padding:8px;border-radius:6px;white-space:pre-wrap;">' + esc(j.json_preview) + '</pre>'
+          : '<div style="height:220px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12px;">' + (j.status === 'error' ? esc(j.error || 'خطا') : 'در حال ساخت تمرین استاندارد...') + '</div>');
       } else {
         rightBox = j.clean_url
           ? '<a href="' + esc(j.clean_url) + '" target="_blank"><img src="' + esc(j.clean_url) + '" /></a>'
@@ -1123,18 +1203,23 @@ async function pollChartJobs(){
           + (j.clean_url
             ? '<a href="' + esc(j.clean_url) + '" download="' + esc((j.stem || j.id) + '_clean.png') + '" style="background:#059669;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">دانلود PNG</a>'
             : '')
-        : ((j.json_preview
+        : ((canGenImage
+            ? '<button type="button" class="auto" style="background:#7c3aed;" onclick="genOtherChartImg(\'' + esc(j.id) + '\', \'' + jpEsc + '\', this)">' + (j.clean_url ? 'بازتولید تصویر' : 'تولید تصویر تمرین') + '</button>'
+            : '')
+          + (j.json_preview
             ? '<button type="button" class="sec" onclick="copyChartJson(\'' + esc(j.id) + '\')">کپی JSON</button>'
             : '')
           + (j.json_url
             ? '<a href="' + esc(j.json_url) + '" download="' + esc((j.stem || j.id) + '.json') + '" style="background:#059669;color:#fff;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">دانلود JSON</a>'
             : ''));
 
+      const examLabel = (j.exam_type || 'pte') === 'celpip' ? 'CELPIP' : 'PTE Core';
+      const sendLabel = (j.exam_type || 'pte') === 'celpip' ? 'ارسال به قرنطینه CELPIP' : 'ارسال به قرنطینه Core P';
       const qBadge = j.quarantine_status
-        ? '<span class="st-badge ' + (j.quarantine_status === 'duplicate' ? 'st-other' : 'st-ready') + '">' + esc(j.quarantine_label || (j.quarantine_status === 'promoted' ? 'ارتقا به Core P' : j.quarantine_status === 'duplicate' ? 'تکراری در Core P' : 'ارسال شد به قرنطینه Core P')) + '</span>'
+        ? '<span class="st-badge ' + (j.quarantine_status === 'duplicate' ? 'st-other' : 'st-ready') + '">' + esc(j.quarantine_label || (j.quarantine_status === 'promoted' ? 'ارتقا به Core P' : j.quarantine_status === 'duplicate' ? 'تکراری' : 'ارسال شد به قرنطینه')) + '</span>'
         : '';
       const sendBtn = (!j.quarantine_status && (j.status === 'ready' || j.status === 'other') && j.json_path)
-        ? '<button type="button" class="pub" onclick="sendToQuarantine(\'' + esc(j.id) + '\', this)">ارسال به قرنطینه Core P</button>'
+        ? '<button type="button" class="pub" onclick="sendToQuarantine(\'' + esc(j.id) + '\', this)">' + sendLabel + '</button>'
         : '';
 
       return '<div class="card">'
@@ -1142,6 +1227,7 @@ async function pollChartJobs(){
         + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
         + statusBadgeHtml(j.status)
         + qBadge
+        + '<span class="b" style="background:#1e3a8a;color:#bfdbfe;">' + esc(examLabel) + '</span>'
         + '<span class="b">' + esc(j.task_type || 'describe_image') + '</span>'
         + '<strong style="font-size:13px;direction:ltr;">' + esc(j.stem || j.id) + '</strong>'
         + (j.chart_type ? '<span class="b y">' + esc(j.chart_type) + '</span>' : '')
@@ -1173,6 +1259,7 @@ CHART_WORKER_STARTED = False
 WATCHER_STOP_EVENT = threading.Event()
 WATCHER_ENABLED = False
 WATCHER_BRAND = "CLBTrack"
+WATCHER_EXAM = "pte"
 WATCHER_TASK_TYPE = "describe_image"
 WATCHER_THREAD = None
 
@@ -1188,39 +1275,93 @@ def _image_pixel_hash(raw_bytes: bytes) -> str:
     except Exception:
         return hashlib.sha256(raw_bytes).hexdigest()
 
-def _extract_core_p_json(image_path: Path, task_type: str, api_key: str) -> tuple[dict, str]:
+def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_type: str = "pte") -> tuple[dict, str]:
     mime_type, _ = mimetypes.guess_type(str(image_path))
     if not mime_type or not mime_type.startswith("image/"):
         mime_type = "image/png"
     b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+    ex_low = (exam_type or "pte").strip().lower()
+    tt_low = (task_type or "").strip().lower()
 
-    if task_type == "rw_fib":
-        schema_hint = (
-            '{"task_type":"rw_fib","title":"...","passage_with_blanks":"Full passage with numbered blanks [1], [2], ...",'
-            '"blanks":[{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"exact answer or null"}],"notes":"..."}'
-        )
-    elif task_type == "r_fib":
-        schema_hint = (
-            '{"task_type":"r_fib","title":"...","passage_with_blanks":"Full passage with numbered blanks [1], [2], ...",'
-            '"word_bank":["word1","word2",...],"correct_answers":["ans1","ans2",...],"notes":"..."}'
-        )
-    elif task_type == "reorder_paragraphs":
-        schema_hint = (
-            '{"task_type":"reorder_paragraphs","title":"...","paragraphs":[{"label":"A","text":"..."}],'
-            '"correct_order":["B","A","D","C"],"notes":"..."}'
+    if ex_low == "celpip" or tt_low.startswith("celpip_"):
+        if tt_low == "celpip_w1":
+            schema_hint = (
+                '{"task_type":"celpip_w1","title":"...","prompt_text":"Full official CELPIP Writing Task 1 scenario + instructions",'
+                '"email_recipient":"...","email_tone":"formal|semi-formal|informal","email_bullets":["...","...","..."],"sample_answer":"..."}'
+            )
+        elif tt_low == "celpip_w2":
+            schema_hint = (
+                '{"task_type":"celpip_w2","title":"...","prompt_text":"Full official CELPIP Writing Task 2 survey scenario",'
+                '"survey_options":["Option A: ...","Option B: ..."],"sample_answer":"..."}'
+            )
+        elif tt_low in ("celpip_s3", "celpip_s4", "celpip_s8"):
+            schema_hint = (
+                f'{{"task_type":"{tt_low}","title":"...","prompt_text":"Official CELPIP speaking prompt",'
+                '"image_prompt":"Detailed description of the scene/object in simple 2D hand-drawn CELPIP illustration style (no text overlays)","sample_answer":"..."}}'
+            )
+        elif tt_low == "celpip_s5":
+            schema_hint = (
+                '{"task_type":"celpip_s5","title":"...","prompt_text":"Official CELPIP S5 scenario",'
+                '"compare_options":[{"name":"Option A","price":"","specs":["...","...","..."],"image_prompt":"..."},{"name":"Option B","price":"","specs":["...","...","..."],"image_prompt":"..."}],'
+                '"compare_counter_option":{"name":"Option C","price":"","specs":["...","...","..."],"image_prompt":"..."},"sample_answer":"..."}'
+            )
+        elif tt_low == "celpip_s6":
+            schema_hint = (
+                '{"task_type":"celpip_s6","title":"...","prompt_text":"Official CELPIP S6 scenario ending with Choose ONE:\\nEITHER\\n...\\nOR\\n...","sample_answer":"..."}'
+            )
+        elif tt_low in ("celpip_r1", "celpip_r2", "celpip_r4"):
+            schema_hint = (
+                f'{{"task_type":"{tt_low}","title":"...","passage_text":"Full formatted passage (with \\n\\n paragraphs)",'
+                '"inline_cloze_text":"Reply/email/comment with [[BLANK:1]], [[BLANK:2]], ...","image_prompt":"Diagram/brochure description if R2 else empty",'
+                '"mcq_items":[{"id":"q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}}'
+            )
+        elif tt_low == "celpip_r3":
+            schema_hint = (
+                '{"task_type":"celpip_r3","title":"...","passage_text":"Paragraphs A, B, C, D separated by \\n\\n ending with E. Information not given in any of the above paragraphs.",'
+                '"mcq_items":[{"id":"r3-q1","prompt":"...","options":["A","B","C","D","E"],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}'
+            )
+        elif tt_low.startswith("celpip_l"):
+            schema_hint = (
+                f'{{"task_type":"{tt_low}","title":"...","speaker_profiles":[{{"label":"Speaker A","name":"...","role":"...","gender":"male|female"}}],'
+                '"audio_script":"Full natural Canadian dialogue/talk transcript","mcq_items":[{"id":"q1","prompt":"...","options":["...","...","...","..."],"correct_answer":"1","explanation_fa":"توضیح کوتاه فارسی"}]}}'
+            )
+        else:
+            schema_hint = (
+                f'{{"task_type":"{tt_low}","title":"...","prompt_text":"Full official CELPIP prompt","sample_answer":"..."}}'
+            )
+        prompt = (
+            f"You are an official CELPIP General exam question studio engine creating a standard {tt_low.upper()} practice exercise from this screenshot. "
+            "The screenshot may show exam text, student recall notes, a chart/diagram, or a visual scene. "
+            "Convert it faithfully into ONE complete, official-format CELPIP exercise matching the exact target task. Ignore website menus/watermarks.\n"
+            f"Return ONLY valid JSON matching:\n{schema_hint}"
         )
     else:
-        schema_hint = (
-            f'{{"task_type":"{task_type}","title":"...","prompt_text":"...","passage_text":"...",'
-            '"options":[],"correct_answer":null,"sample_answer":null,"notes":"..."}}'
+        if tt_low == "rw_fib":
+            schema_hint = (
+                '{"task_type":"rw_fib","title":"...","passage_with_blanks":"Full passage with numbered blanks [1], [2], ...",'
+                '"blanks":[{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"exact answer or null"}],"notes":"..."}'
+            )
+        elif tt_low == "r_fib":
+            schema_hint = (
+                '{"task_type":"r_fib","title":"...","passage_with_blanks":"Full passage with numbered blanks [1], [2], ...",'
+                '"word_bank":["word1","word2",...],"correct_answers":["ans1","ans2",...],"notes":"..."}'
+            )
+        elif tt_low == "reorder_paragraphs":
+            schema_hint = (
+                '{"task_type":"reorder_paragraphs","title":"...","paragraphs":[{"label":"A","text":"..."}],'
+                '"correct_order":["B","A","D","C"],"notes":"..."}'
+            )
+        else:
+            schema_hint = (
+                f'{{"task_type":"{tt_low}","title":"...","prompt_text":"...","passage_text":"...",'
+                '"audio_script":null,"options":[],"correct_answer":null,"sample_answer":null,"notes":"..."}}'
+            )
+        prompt = (
+            f"You are extracting and formatting an official PTE Core ({tt_low}) exam question from this screenshot. "
+            "Transcribe ALL visible English text, numbered blanks, dropdown options, word bank items, paragraphs, prompts, and any visible answer key with 100% accuracy. "
+            "Ignore website chrome/watermarks/menus.\n"
+            f"Return ONLY valid JSON matching:\n{schema_hint}"
         )
-
-    prompt = (
-        f"You are extracting a PTE Core ({task_type}) exam question from a screenshot. "
-        "Transcribe ALL visible English text, numbered blanks, dropdown options, word bank items, paragraphs, and any visible answer key with 100% accuracy. "
-        "Ignore website chrome/watermarks/menus.\n"
-        f"Return ONLY valid JSON matching:\n{schema_hint}"
-    )
 
     last_err = "No model succeeded"
     for model in rebuild_chart.GEMINI_VISION_MODELS:
@@ -1258,6 +1399,7 @@ def _process_chart_job(job_id: str) -> dict:
         job["status"] = "processing"
         in_path = Path(job["_in_path"])
         brand = job.get("brand") or "CLBTrack"
+        exam_type = job.get("exam_type") or ("celpip" if str(job.get("task_type") or "").startswith("celpip_") else "pte")
         task_type = job.get("task_type") or "describe_image"
         stem = job["stem"]
 
@@ -1268,16 +1410,17 @@ def _process_chart_job(job_id: str) -> dict:
             job["error"] = "GEMINI_API_KEY missing in .env.local"
         return {"ok": False, "id": job_id, "error": "GEMINI_API_KEY missing in .env.local"}
 
-    if task_type != "describe_image":
+    if task_type != "describe_image" or exam_type == "celpip":
         CORE_P_OUT_DIR.mkdir(parents=True, exist_ok=True)
         out_json = CORE_P_OUT_DIR / f"{stem}.json"
         try:
-            data, _model = _extract_core_p_json(in_path, task_type, api_key)
+            data, _model = _extract_core_p_json(in_path, task_type, api_key, exam_type=exam_type)
             pretty = json.dumps(data, indent=2, ensure_ascii=False)
             out_json.write_text(pretty, encoding="utf-8")
             json_url = f"/chart-files/core_p/{urllib.parse.quote(out_json.name)}?v={int(time.time())}"
             with CHART_LOCK:
                 job["status"] = "ready"
+                job["exam_type"] = exam_type
                 job["chart_type"] = task_type
                 job["json_path"] = str(out_json)
                 job["json_url"] = json_url
@@ -1286,6 +1429,7 @@ def _process_chart_job(job_id: str) -> dict:
             return {
                 "ok": True,
                 "id": job_id,
+                "exam_type": exam_type,
                 "task_type": task_type,
                 "chart_type": task_type,
                 "original_url": job["original_url"],
@@ -1355,7 +1499,7 @@ def _ensure_chart_worker():
         t.start()
         CHART_WORKER_STARTED = True
 
-def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = ".png", sync: bool = False, task_type: str = "describe_image") -> dict:
+def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = ".png", sync: bool = False, task_type: str = "describe_image", exam_type: str = "pte") -> dict:
     CHART_IN_DIR.mkdir(parents=True, exist_ok=True)
     digest = _image_pixel_hash(raw_bytes)
     short_h = digest[:8]
@@ -1365,9 +1509,11 @@ def _enqueue_chart_bytes(raw_bytes: bytes, prefix: str, brand: str, ext: str = "
     in_path = CHART_IN_DIR / f"{stem}{ext}"
     in_path.write_bytes(raw_bytes)
     job_id = f"cj_{ts}_{short_h}"
+    resolved_exam = (exam_type or ("celpip" if str(task_type or "").startswith("celpip_") else "pte")).strip().lower()
     job = {
         "id": job_id,
         "stem": stem,
+        "exam_type": resolved_exam,
         "task_type": task_type or "describe_image",
         "status": "queued",
         "chart_type": "",
@@ -1439,22 +1585,27 @@ def _chart_watcher_loop():
                     already = h in CHART_SEEN_HASHES
                     in_cooldown = (now - LAST_CLIP_GRAB_TS) < 2.0
                     brand = WATCHER_BRAND
+                    exam_type = WATCHER_EXAM
                     task_type = WATCHER_TASK_TYPE
                 if not already and not in_cooldown:
                     with CHART_LOCK:
                         LAST_CLIP_GRAB_TS = now
-                    _enqueue_chart_bytes(raw, "clip", brand, ext=".png", sync=False, task_type=task_type)
+                    _enqueue_chart_bytes(raw, "clip", brand, ext=".png", sync=False, task_type=task_type, exam_type=exam_type)
         except Exception:
             pass
         WATCHER_STOP_EVENT.wait(0.8)
 
-def _set_chart_watcher(enabled: bool, brand: str | None = None, task_type: str | None = None):
-    global WATCHER_ENABLED, WATCHER_BRAND, WATCHER_TASK_TYPE, WATCHER_THREAD
+def _set_chart_watcher(enabled: bool, brand: str | None = None, task_type: str | None = None, exam_type: str | None = None):
+    global WATCHER_ENABLED, WATCHER_BRAND, WATCHER_EXAM, WATCHER_TASK_TYPE, WATCHER_THREAD
     with CHART_LOCK:
         if brand is not None and brand.strip():
             WATCHER_BRAND = brand.strip()
+        if exam_type is not None and exam_type.strip():
+            WATCHER_EXAM = exam_type.strip().lower()
         if task_type is not None and task_type.strip():
             WATCHER_TASK_TYPE = task_type.strip()
+            if WATCHER_TASK_TYPE.startswith("celpip_"):
+                WATCHER_EXAM = "celpip"
         if enabled:
             if not WATCHER_ENABLED or not (WATCHER_THREAD and WATCHER_THREAD.is_alive()):
                 WATCHER_STOP_EVENT.clear()
@@ -1514,11 +1665,58 @@ def _extract_corep_body(c: dict) -> str:
     parts = [
         str(c.get("prompt_text") or ""),
         str(c.get("passage_text") or ""),
+        str(c.get("passage_with_blanks") or ""),
         str(c.get("audio_script") or ""),
         str(c.get("transcript") or ""),
         str(c.get("visual_description") or ""),
     ]
     return " ".join(p.strip() for p in parts if p and p.strip())
+
+def _score_pte_completeness(title: str, c: dict) -> int:
+    if not isinstance(c, dict):
+        c = {}
+    score = 0
+    if len(str(title or "").strip()) >= 5:
+        score += 10
+    for k in ("prompt_text", "passage_text", "passage_with_blanks", "audio_script", "transcript", "sample_answer", "visual_description"):
+        val = str(c.get(k) or "").strip()
+        if val:
+            score += min(len(val), 800) // 12
+    if str(c.get("image_url") or "").strip():
+        score += 25
+    if str(c.get("audio_url") or "").strip():
+        score += 25
+    if c.get("correct_answer") not in (None, "", []):
+        score += 20
+    if isinstance(c.get("correct_answers"), list) and c["correct_answers"]:
+        score += 20
+    for ak in ("mcq_items", "blanks", "word_bank", "options", "paragraphs", "correct_order", "key_points", "image_key_elements"):
+        if isinstance(c.get(ak), list) and len(c[ak]) > 0:
+            score += 15
+    return score
+
+CELPIP_TASK_SPECS = {
+    "celpip_w1": ("celpip_w1", "writing", "CELPIP Writing Task 1 — Email", 0, 1620),
+    "celpip_w2": ("celpip_w2", "writing", "CELPIP Writing Task 2 — Survey", 0, 1560),
+    "celpip_s1": ("celpip_s1", "speaking", "CELPIP Speaking Task 1 — Giving Advice", 30, 90),
+    "celpip_s2": ("celpip_s2", "speaking", "CELPIP Speaking Task 2 — Personal Experience", 30, 60),
+    "celpip_s3": ("celpip_s3", "speaking", "CELPIP Speaking Task 3 — Describing a Scene", 30, 60),
+    "celpip_s4": ("celpip_s4", "speaking", "CELPIP Speaking Task 4 — Making Predictions", 30, 60),
+    "celpip_s5": ("celpip_s5", "speaking", "CELPIP Speaking Task 5 — Comparing & Persuading", 60, 60),
+    "celpip_s6": ("celpip_s6", "speaking", "CELPIP Speaking Task 6 — Difficult Situation", 60, 60),
+    "celpip_s7": ("celpip_s7", "speaking", "CELPIP Speaking Task 7 — Expressing Opinions", 30, 90),
+    "celpip_s8": ("celpip_s8", "speaking", "CELPIP Speaking Task 8 — Unusual Situation", 30, 60),
+    "celpip_r1": ("celpip_r1", "reading", "CELPIP Reading Part 1 — Correspondence", 0, 660),
+    "celpip_r2": ("celpip_r2", "reading", "CELPIP Reading Part 2 — Apply a Diagram", 0, 540),
+    "celpip_r3": ("celpip_r3", "reading", "CELPIP Reading Part 3 — Information", 0, 600),
+    "celpip_r4": ("celpip_r4", "reading", "CELPIP Reading Part 4 — Viewpoints", 0, 780),
+    "celpip_l1": ("celpip_l1", "listening", "CELPIP Listening Part 1 — Problem Solving", 0, 480),
+    "celpip_l2": ("celpip_l2", "listening", "CELPIP Listening Part 2 — Daily Life Conversation", 0, 300),
+    "celpip_l3": ("celpip_l3", "listening", "CELPIP Listening Part 3 — Information", 0, 360),
+    "celpip_l4": ("celpip_l4", "listening", "CELPIP Listening Part 4 — News Item", 0, 300),
+    "celpip_l5": ("celpip_l5", "listening", "CELPIP Listening Part 5 — Discussion", 0, 480),
+    "celpip_l6": ("celpip_l6", "listening", "CELPIP Listening Part 6 — Viewpoints", 0, 480),
+}
 
 def _send_job_to_quarantine(job_id: str) -> dict:
     with CHART_LOCK:
@@ -1533,9 +1731,17 @@ def _send_job_to_quarantine(job_id: str) -> dict:
 
     data = json.loads(Path(json_path_str).read_text(encoding="utf-8"))
     raw_tt = str(job_copy.get("task_type") or "describe_image").strip().lower()
-    task_code, skill, task_title, prep_s, dur_s = PTE_CORE_TASK_SPECS.get(
-        raw_tt, ("di", "speaking", "DI — Describe Image", 25, 40)
-    )
+    exam_type = str(job_copy.get("exam_type") or ("celpip" if raw_tt.startswith("celpip_") else "pte")).strip().lower()
+    if exam_type == "celpip" or raw_tt.startswith("celpip_"):
+        exam_type = "celpip"
+        task_code, skill, task_title, prep_s, dur_s = CELPIP_TASK_SPECS.get(
+            raw_tt, (raw_tt or "celpip_w1", "writing", f"CELPIP {raw_tt.upper()}", 0, 600)
+        )
+    else:
+        exam_type = "pte"
+        task_code, skill, task_title, prep_s, dur_s = PTE_CORE_TASK_SPECS.get(
+            raw_tt, ("di", "speaking", "DI — Describe Image", 25, 40)
+        )
 
     stem = str(job_copy.get("stem") or job_id)
     title = str(data.get("title") or "").strip()
@@ -1551,33 +1757,36 @@ def _send_job_to_quarantine(job_id: str) -> dict:
     content: dict = dict(data) if isinstance(data, dict) else {}
     content["source_type"] = "recall"
 
-    # Upload clean/stamped image for DI (or any card with *_clean.png)
+    # Upload clean/generated image if present (DI or CELPIP S3/S4/S8)
     img_sha256 = ""
     clean_png = CHART_OUT_DIR / f"{stem}_clean.png"
     in_path_str = str(job_copy.get("_in_path") or "")
-    upload_candidate = clean_png if clean_png.exists() else (Path(in_path_str) if task_code == "di" and in_path_str and Path(in_path_str).exists() else None)
+    upload_candidate = clean_png if clean_png.exists() else (Path(in_path_str) if (exam_type == "pte" and task_code == "di" and in_path_str and Path(in_path_str).exists()) else None)
     if upload_candidate and upload_candidate.is_file():
         img_bytes = upload_candidate.read_bytes()
         img_sha256 = hashlib.sha256(img_bytes).hexdigest()
         ext = upload_candidate.suffix.lower() or ".png"
         ct = "image/jpeg" if ext in (".jpg", ".jpeg") else "image/webp" if ext == ".webp" else "image/png"
-        sp = f"pte-core/core-p-di/corep_di_{img_sha256[:12]}{ext}"
+        if exam_type == "celpip":
+            sp = f"images/studio_{task_code}_{img_sha256[:12]}{ext}"
+        else:
+            sp = f"pte-core/core-p-di/corep_di_{img_sha256[:12]}{ext}"
         SB.storage.from_(BUCKET).upload(sp, img_bytes, {"content-type": ct, "upsert": "true"})
         raw_url = SB.storage.from_(BUCKET).get_public_url(sp)
         content["image_url"] = f"{raw_url}{'&' if '?' in raw_url else '?'}v={int(time.time())}"
         content["image_sha256"] = img_sha256
 
-    if task_code == "di" and not content.get("prompt_text"):
+    if exam_type == "pte" and task_code == "di" and not content.get("prompt_text"):
         content["prompt_text"] = (
             f"Look at the image below ({title}). In 25 seconds, please speak into the microphone "
             "and describe in detail what the image is showing. You will have 40 seconds to give your response."
         )
 
-    # Duplicate check against existing exam_type='pte', task_code=<task_code> rows
+    # Duplicate check against existing rows for this exam_type + task_code
     existing_rows = (
         SB.table("exam_questions")
         .select("id, title, is_prediction, status, content")
-        .eq("exam_type", "pte")
+        .eq("exam_type", exam_type)
         .eq("task_code", task_code)
         .limit(1000)
         .execute()
@@ -1618,84 +1827,161 @@ def _send_job_to_quarantine(job_id: str) -> dict:
                 break
 
     if matched:
-        if bool(matched.get("is_prediction")):
+        if exam_type == "celpip":
+            is_pub = str(matched.get("status") or "").lower() == "published"
+            dup_label = "تکراری (منتشر شده در سایت)" if is_pub else "تکراری در قرنطینه"
             with CHART_LOCK:
                 j = _find_chart_job(job_id)
                 if j:
                     j["quarantine_status"] = "duplicate"
                     j["quarantine_id"] = matched["id"]
-                    j["quarantine_label"] = "تکراری در Core P"
+                    j["quarantine_label"] = dup_label
+                if is_pub:
+                    # Already published on site -> mark duplicate, exclude from send, and remove from queue
+                    CHART_JOBS[:] = [x for x in CHART_JOBS if x["id"] != job_id]
             return {
                 "ok": True,
                 "action": "duplicate",
+                "removed": is_pub,
                 "id": matched["id"],
                 "title": matched.get("title") or title,
-                "message": f"تکراری در Core P ({match_reason}): {matched.get('title') or title}",
+                "message": (
+                    f"تکراری (منتشر شده در سایت — از لیست ارسال خارج و پاک شد): {matched.get('title') or title}"
+                    if is_pub
+                    else f"تکراری در قرنطینه ({match_reason}): {matched.get('title') or title}"
+                ),
             }
 
-        # Existing main-bank PTE row (is_prediction = false) -> promote in-place to Core P!
+        # PTE Core duplicate comparison: compare completeness of existing vs new capture
         ex_c = dict(matched.get("content") or {}) if isinstance(matched.get("content"), dict) else {}
-        merged = dict(ex_c)
-        for k in ("prompt_text", "passage_text", "audio_script", "transcript", "sample_answer", "explanation_fa", "image_url", "image_sha256", "visual_description"):
-            nv = str(content.get(k) or "").strip()
-            ov = str(ex_c.get(k) or "").strip()
-            if nv and (k in ("image_url", "image_sha256") or not ov or len(nv) > len(ov) * 1.15):
-                merged[k] = nv
-        for ak in ("mcq_items", "blanks", "options", "key_points", "image_key_elements", "paragraphs", "correct_order"):
-            if isinstance(content.get(ak), list) and content[ak] and not ex_c.get(ak):
-                merged[ak] = content[ak]
-        chosen_title = str(matched.get("title") or "").strip() or title
-        SB.table("exam_questions").update({
-            "is_prediction": True,
-            "title": chosen_title,
-            "content": merged,
-            "audit_notes": f"Promoted existing PTE question to Core P via Media Studio ({match_reason}).",
-        }).eq("id", matched["id"]).execute()
+        old_title = str(matched.get("title") or "").strip()
+        old_score = _score_pte_completeness(old_title, ex_c)
+        new_score = _score_pte_completeness(title, content)
+
+        if new_score > old_score + 15:
+            # New capture is more complete -> replace existing row and publish as Core P
+            replaced = dict(ex_c)
+            for k, v in content.items():
+                if v not in (None, "", []):
+                    replaced[k] = v
+            if not replaced.get("audio_url") and ex_c.get("audio_url"):
+                replaced["audio_url"] = ex_c["audio_url"]
+            if not replaced.get("image_url") and ex_c.get("image_url"):
+                replaced["image_url"] = ex_c["image_url"]
+            chosen_title = title if len(title) >= len(old_title) else old_title
+            SB.table("exam_questions").update({
+                "is_prediction": True,
+                "status": "published",
+                "title": chosen_title,
+                "content": replaced,
+                "audit_notes": f"Replaced with more complete capture & published as Core P via Media Studio ({match_reason}, score {new_score}>{old_score}).",
+            }).eq("id", matched["id"]).execute()
+            lbl = "جایگزین و منتشر شد (Core P)"
+            msg = f"سوال جدید کامل‌تر بود — جایگزین و با تگ Core P منتشر شد: {chosen_title} ({matched['id']})"
+        else:
+            # Existing/published question is equal or better -> keep it and publish/tag as Core P
+            kept = dict(ex_c)
+            if not kept.get("image_url") and content.get("image_url"):
+                kept["image_url"] = content["image_url"]
+                if content.get("image_sha256"):
+                    kept["image_sha256"] = content["image_sha256"]
+            chosen_title = old_title or title
+            SB.table("exam_questions").update({
+                "is_prediction": True,
+                "status": "published",
+                "title": chosen_title,
+                "content": kept,
+                "audit_notes": f"Existing question kept & published with Core P tag via Media Studio ({match_reason}, score {old_score}>={new_score}).",
+            }).eq("id", matched["id"]).execute()
+            lbl = "منتشر با تگ Core P (نسخه موجود)"
+            msg = f"نسخه موجود کامل‌تر/مشابه بود — با تگ Core P در سایت قرار گرفت: {chosen_title} ({matched['id']})"
+
         with CHART_LOCK:
             j = _find_chart_job(job_id)
             if j:
                 j["quarantine_status"] = "promoted"
                 j["quarantine_id"] = matched["id"]
-                j["quarantine_label"] = "ارتقا به Core P"
+                j["quarantine_label"] = lbl
         return {
             "ok": True,
             "action": "promoted",
             "id": matched["id"],
             "title": chosen_title,
-            "message": f"ارتقا به Core P: {chosen_title} ({matched['id']})",
+            "message": msg,
         }
 
-    # Insert new quarantined Core P row
-    seed_hash = img_sha256[:12] if img_sha256 else hashlib.sha256(f"{task_code}|{title}|{cand_body[:200]}".encode("utf-8")).hexdigest()[:12]
-    new_id = f"pte_corep_{task_code}_{seed_hash}"
-    row_payload = {
-        "id": new_id,
-        "exam_type": "pte",
-        "skill": skill,
-        "task_code": task_code,
-        "task_title": task_title,
-        "title": title,
-        "difficulty": "Medium",
-        "is_prediction": True,
-        "status": "quarantined",
-        "prep_seconds": prep_s,
-        "duration_seconds": dur_s,
-        "audit_notes": "Sent from Media Studio watcher to Core P quarantine.",
-        "content": content,
-    }
-    SB.table("exam_questions").upsert(row_payload, on_conflict="id").execute()
+    # Insert new quarantined row
+    seed_hash = img_sha256[:12] if img_sha256 else hashlib.sha256(f"{exam_type}|{task_code}|{title}|{cand_body[:200]}".encode("utf-8")).hexdigest()[:12]
+    rows_to_insert = []
+    if exam_type == "celpip" and task_code == "celpip_s3":
+        pair_id = seed_hash
+        content["shared_pair_id"] = pair_id
+        new_id = f"pair_s3_{pair_id}"
+        rows_to_insert.append({
+            "id": new_id,
+            "exam_type": "celpip",
+            "skill": "speaking",
+            "task_code": "celpip_s3",
+            "task_title": task_title,
+            "title": title,
+            "difficulty": "Medium",
+            "is_prediction": True,
+            "status": "quarantined",
+            "prep_seconds": 30,
+            "duration_seconds": 60,
+            "audit_notes": "Sent from Media Studio watcher to CELPIP quarantine (paired S3+S4).",
+            "content": content,
+        })
+        s4_content = dict(content)
+        s4_content["prompt_text"] = "In this picture, what do you think will most probably happen next?"
+        rows_to_insert.append({
+            "id": f"pair_s4_{pair_id}",
+            "exam_type": "celpip",
+            "skill": "speaking",
+            "task_code": "celpip_s4",
+            "task_title": "CELPIP Speaking Task 4 — Making Predictions",
+            "title": title,
+            "difficulty": "Medium",
+            "is_prediction": True,
+            "status": "quarantined",
+            "prep_seconds": 30,
+            "duration_seconds": 60,
+            "audit_notes": "Auto-paired S4 from Media Studio watcher.",
+            "content": s4_content,
+        })
+    else:
+        prefix = "celpip_cap" if exam_type == "celpip" else "pte_corep"
+        new_id = f"{prefix}_{task_code}_{seed_hash}"
+        rows_to_insert.append({
+            "id": new_id,
+            "exam_type": exam_type,
+            "skill": skill,
+            "task_code": task_code,
+            "task_title": task_title,
+            "title": title,
+            "difficulty": "Medium",
+            "is_prediction": True,
+            "status": "quarantined",
+            "prep_seconds": prep_s,
+            "duration_seconds": dur_s,
+            "audit_notes": f"Sent from Media Studio watcher to {exam_type.upper()} quarantine.",
+            "content": content,
+        })
+
+    SB.table("exam_questions").upsert(rows_to_insert, on_conflict="id").execute()
+    sent_label = "ارسال شد به قرنطینه CELPIP" if exam_type == "celpip" else "ارسال شد به قرنطینه Core P"
     with CHART_LOCK:
         j = _find_chart_job(job_id)
         if j:
             j["quarantine_status"] = "sent"
             j["quarantine_id"] = new_id
-            j["quarantine_label"] = "ارسال شد به قرنطینه Core P"
+            j["quarantine_label"] = sent_label
     return {
         "ok": True,
         "action": "inserted",
         "id": new_id,
         "title": title,
-        "message": f"ارسال شد به قرنطینه Core P: {title} ({new_id})",
+        "message": f"{sent_label}: {title} ({new_id})",
     }
 
 def _call_repair_llm(prompt: str):
@@ -2008,7 +2294,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         try:
             if u.path == "/api/chart-watcher":
                 d = json.loads(body.decode("utf-8"))
-                return self._json(_set_chart_watcher(bool(d.get("enabled")), d.get("brand"), d.get("task_type")))
+                return self._json(_set_chart_watcher(bool(d.get("enabled")), d.get("brand"), d.get("task_type"), d.get("exam_type")))
             if u.path == "/api/chart-rebuild":
                 d = json.loads(body.decode("utf-8"))
                 raw_b64 = str(d.get("image_base64") or "").strip()
@@ -2024,25 +2310,32 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 img_bytes = base64.b64decode(raw_b64)
                 brand = str(d.get("brand") or WATCHER_BRAND or "CLBTrack").strip()
                 task_type = str(d.get("task_type") or WATCHER_TASK_TYPE or "describe_image").strip()
+                exam_type = str(d.get("exam_type") or WATCHER_EXAM or ("celpip" if task_type.startswith("celpip_") else "pte")).strip()
                 fname = str(d.get("filename") or "paste.png")
-                res = _enqueue_chart_bytes(img_bytes, fname, brand, ext=ext, sync=True, task_type=task_type)
+                res = _enqueue_chart_bytes(img_bytes, fname, brand, ext=ext, sync=True, task_type=task_type, exam_type=exam_type)
                 return self._json(res)
             if u.path == "/api/chart-gen-other":
                 d = json.loads(body.decode("utf-8"))
                 jp_str = str(d.get("json_path") or "").strip()
                 brand = str(d.get("brand") or "CLBTrack").strip()
                 jp = Path(jp_str).resolve()
-                if not str(jp).startswith(str(CHART_OUT_DIR.resolve())) or not jp.exists():
+                allowed_dir = str(jp).startswith(str(CHART_OUT_DIR.resolve())) or str(jp).startswith(str(CORE_P_OUT_DIR.resolve()))
+                if not allowed_dir or not jp.exists():
                     return self._json({"ok": False, "error": "Invalid json_path"}, code=400)
                 data = json.loads(jp.read_text(encoding="utf-8"))
                 title = str(data.get("title") or "").strip()
-                vis_desc = str(data.get("visual_description") or data.get("subtitle") or title or "educational diagram").strip()
-                img_prompt = (
-                    "Clean modern high-resolution educational illustration/diagram on a crisp white background, "
-                    "clear well-spaced visual elements, zero watermarks, zero stock logos, zero garbled text: "
-                    f"{(title + ' — ') if title else ''}{vis_desc}"
-                )
+                tt = str(data.get("task_type") or "").strip().lower()
+                vis_desc = str(data.get("image_prompt") or data.get("visual_description") or data.get("subtitle") or title or "educational diagram").strip()
+                if tt in ("celpip_s3", "celpip_s4", "celpip_s8"):
+                    img_prompt = apply_celpip_2d_style(vis_desc, tt)
+                else:
+                    img_prompt = (
+                        "Clean modern high-resolution educational illustration/diagram on a crisp white background, "
+                        "clear well-spaced visual elements, zero watermarks, zero stock logos, zero garbled text: "
+                        f"{(title + ' — ') if title else ''}{vis_desc}"
+                    )
                 img_bytes, _ct, _ext = generate_free_image_bytes(img_prompt)
+                CHART_OUT_DIR.mkdir(parents=True, exist_ok=True)
                 out_png = CHART_OUT_DIR / f"{jp.stem}_clean.png"
                 try:
                     from PIL import Image
@@ -2090,6 +2383,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if u.path == "/api/send-to-quarantine":
                 d = json.loads(body.decode("utf-8")) if body else {}
                 if d.get("all"):
+                    filter_exam = str(d.get("exam_type") or "").strip().lower()
+                    filter_task = str(d.get("task_type") or "").strip().lower()
                     with CHART_LOCK:
                         ready_ids = [
                             j["id"]
@@ -2097,6 +2392,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                             if j.get("status") in ("ready", "other")
                             and j.get("json_path")
                             and not j.get("quarantine_status")
+                            and (not filter_exam or str(j.get("exam_type") or "pte").lower() == filter_exam)
+                            and (not filter_task or str(j.get("task_type") or "").lower() == filter_task)
                         ]
                     inserted = promoted = duplicates = errors = 0
                     results = []
