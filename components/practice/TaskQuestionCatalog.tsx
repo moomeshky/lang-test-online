@@ -410,6 +410,7 @@ export default function TaskQuestionCatalog({
   const [scoreSort, setScoreSort] = useState<"default" | "high" | "low">(
     initialFilters.sort === "score" ? "high" : "default"
   );
+  const [sortDir, setSortDir] = useState<"desc" | "asc">("desc");
   const [solvedSet, setSolvedSet] = useState<Set<string>>(new Set());
   const [bookmarkedSet, setBookmarkedSet] = useState<Set<string>>(() => loadBookmarkedIds());
   const [localStatsMap, setLocalStatsMap] = useState<
@@ -772,28 +773,35 @@ export default function TaskQuestionCatalog({
       if (d === "easy") return 1;
       if (d === "medium") return 2;
       if (d === "hard") return 3;
-      return 4;
+      return 0;
     };
 
     let sortedList = list;
     if (sortMode === "score" || scoreSort !== "default") {
-      const dir = scoreSort === "low" ? "low" : "high";
+      const isDesc = sortMode === "score" ? sortDir === "desc" : scoreSort !== "low";
       sortedList = [...list].sort((a, b) => {
         const scoreA = getNormalizedScore(a);
         const scoreB = getNormalizedScore(b);
         if (scoreA === -1 && scoreB === -1) return 0;
         if (scoreA === -1) return 1;
         if (scoreB === -1) return -1;
-        return dir === "high" ? scoreB - scoreA : scoreA - scoreB;
+        return isDesc ? scoreB - scoreA : scoreA - scoreB;
       });
     } else if (sortMode === "difficulty") {
-      sortedList = [...list].sort((a, b) => getDifficultyRank(a) - getDifficultyRank(b));
+      sortedList = [...list].sort((a, b) => {
+        const ra = getDifficultyRank(a);
+        const rb = getDifficultyRank(b);
+        if (ra === 0 && rb === 0) return 0;
+        if (ra === 0) return 1;
+        if (rb === 0) return -1;
+        return sortDir === "desc" ? rb - ra : ra - rb;
+      });
     } else if (sortMode === "newest") {
       sortedList = [...list].sort((a, b) => {
         const ca = String((a as any).created_at || "");
         const cb = String((b as any).created_at || "");
-        if (ca !== cb) return cb.localeCompare(ca);
-        return String(b.id || "").localeCompare(String(a.id || ""));
+        const cmp = ca !== cb ? ca.localeCompare(cb) : String(a.id || "").localeCompare(String(b.id || ""));
+        return sortDir === "desc" ? -cmp : cmp;
       });
     }
 
@@ -814,6 +822,7 @@ export default function TaskQuestionCatalog({
     searchQuery,
     activeTab,
     sortMode,
+    sortDir,
     scoreSort,
     solvedSet,
     bookmarkedSet,
@@ -1359,18 +1368,37 @@ export default function TaskQuestionCatalog({
                 </span>
                 {(
                   [
-                    { id: "default", label: "پیش‌فرض" },
+                    { id: "default", label: "پیش‌فرض", title: "ترتیب پیش‌فرض" },
                     {
                       id: "score",
                       label:
                         sortMode === "score"
-                          ? scoreSort === "low"
-                            ? "امتیاز ↑"
-                            : "امتیاز ↓"
+                          ? sortDir === "desc"
+                            ? "امتیاز ↓"
+                            : "امتیاز ↑"
                           : "امتیاز",
+                      title: sortDir === "desc" ? "بیشترین به کمترین امتیاز" : "کمترین به بیشترین امتیاز",
                     },
-                    { id: "difficulty", label: "سختی" },
-                    { id: "newest", label: "جدیدترین" },
+                    {
+                      id: "difficulty",
+                      label:
+                        sortMode === "difficulty"
+                          ? sortDir === "desc"
+                            ? "سختی ↓"
+                            : "سختی ↑"
+                          : "سختی",
+                      title: sortDir === "desc" ? "سخت به آسان (Hard → Easy)" : "آسان به سخت (Easy → Hard)",
+                    },
+                    {
+                      id: "newest",
+                      label:
+                        sortMode === "newest"
+                          ? sortDir === "desc"
+                            ? "جدیدترین ↓"
+                            : "جدیدترین ↑"
+                          : "جدیدترین",
+                      title: sortDir === "desc" ? "جدیدترین به قدیمی‌ترین" : "قدیمی‌ترین به جدیدترین",
+                    },
                   ] as const
                 ).map((opt) => {
                   const active = sortMode === opt.id;
@@ -1380,17 +1408,22 @@ export default function TaskQuestionCatalog({
                       type="button"
                       role="tab"
                       aria-selected={active}
+                      title={opt.title}
                       onClick={() => {
-                        if (opt.id === "score") {
-                          if (sortMode === "score") {
-                            setScoreSort((prev) => (prev === "high" ? "low" : "high"));
-                          } else {
-                            setSortMode("score");
-                            setScoreSort("high");
+                        if (opt.id === "default") {
+                          setSortMode("default");
+                          setSortDir("desc");
+                          setScoreSort("default");
+                        } else if (sortMode === opt.id) {
+                          const nextDir = sortDir === "desc" ? "asc" : "desc";
+                          setSortDir(nextDir);
+                          if (opt.id === "score") {
+                            setScoreSort(nextDir === "desc" ? "high" : "low");
                           }
                         } else {
                           setSortMode(opt.id);
-                          setScoreSort("default");
+                          setSortDir("desc");
+                          setScoreSort(opt.id === "score" ? "high" : "default");
                         }
                       }}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer whitespace-nowrap ${
