@@ -62,6 +62,8 @@ export default function AdminStudioPage() {
   const [activeExam, setActiveExam] = useState<AdminExamKey>("celpip");
   const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk" | "quarantine">("create");
   const [text, setText] = useState("");
+  const [loadedQuestion, setLoadedQuestion] = useState<StudioRow | null>(null);
+  const [repairToast, setRepairToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte" | "tcf">("celpip");
   const [taskOverride, setTaskOverride] = useState("");
   const [digestCoreP, setDigestCoreP] = useState(false);
@@ -393,6 +395,8 @@ export default function AdminStudioPage() {
         br.title ||
         ""
     );
+    setLoadedQuestion(br);
+    setRepairToast(null);
     setText(bodyText);
     setTaskOverride(br.task_code || "");
     setStudioToolTab("create");
@@ -459,6 +463,8 @@ export default function AdminStudioPage() {
     setActiveExam(next);
     setExamOverride(next);
     setTaskOverride("");
+    setLoadedQuestion(null);
+    setRepairToast(null);
     setBankPage(1);
     const defaultOrig =
       next === "celpip"
@@ -640,6 +646,7 @@ export default function AdminStudioPage() {
   const handleAutoRepair = async (id: string, opts?: { forceMcq?: boolean }) => {
     setRepairBusyId(id);
     setError("");
+    setRepairToast(null);
     try {
       const res = await fetch("/api/admin/studio-repair", {
         method: "POST",
@@ -649,7 +656,25 @@ export default function AdminStudioPage() {
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در تکمیل خودکار");
       if (data.row) {
-        setRows((prev) => prev.map((r) => (r.id === id ? data.row : r)));
+        const updated = data.row as StudioRow;
+        setRows((prev) =>
+          prev.some((r) => r.id === id)
+            ? prev.map((r) => (r.id === id ? updated : r))
+            : [updated, ...prev]
+        );
+        if (loadedQuestion?.id === id) {
+          setLoadedQuestion(updated);
+          const refreshedText = String(
+            updated.content?.prompt_text ||
+              updated.content?.passage_text ||
+              updated.content?.audio_script ||
+              updated.content?.transcript ||
+              updated.title ||
+              ""
+          );
+          setText(refreshedText);
+          setBankRefreshKey((k) => k + 1);
+        }
       }
       const repaired = Array.isArray(data.repairedFields) && data.repairedFields.length
         ? `تکمیل شد: ${data.repairedFields.join("، ")}`
@@ -657,9 +682,13 @@ export default function AdminStudioPage() {
       const rem = data.qa?.ok
         ? "✅ همه قوانین QA پاس شد — آماده انتشار است."
         : `موارد باقی‌مانده (${data.qa?.errors?.length || 0}): ${(data.qa?.errors || []).slice(0, 2).join(" | ")}`;
-      setWarnings([`${repaired} — ${rem}`]);
+      const msg = `${repaired} — ${rem}`;
+      setWarnings([msg]);
+      setRepairToast({ type: "success", text: msg });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "خطا در تکمیل خودکار");
+      const msg = err instanceof Error ? err.message : "خطا در تکمیل خودکار";
+      setError(msg);
+      setRepairToast({ type: "error", text: msg });
     } finally {
       setRepairBusyId(null);
     }
@@ -853,8 +882,35 @@ export default function AdminStudioPage() {
         <div className="space-y-3">
           {/* ایجاد سریع سوال از متن یا اسکرین‌شات */}
           <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3.5">
+            {loadedQuestion && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 text-xs">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="font-extrabold text-indigo-800 dark:text-indigo-200 shrink-0">
+                    سوال بارگذاری‌شده:
+                  </span>
+                  <span className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                    {getStudioDisplayTitle(loadedQuestion)}
+                  </span>
+                  <span dir="ltr" className="font-mono text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
+                    ({loadedQuestion.id})
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLoadedQuestion(null);
+                    setRepairToast(null);
+                  }}
+                  className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer shrink-0"
+                >
+                  پاک کردن انتخاب ×
+                </button>
+              </div>
+            )}
+
             <textarea
-              rows={4}
+              dir="auto"
+              rows={5}
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="توصیف ۲ خطی دانش‌آموز (فارسی یا انگلیسی) یا گزارش چند تسک همزمان را اینجا پیست کن... (اسکرین‌شات را هم می‌توانی با Ctrl+V همین‌جا بیندازی)"
@@ -888,6 +944,20 @@ export default function AdminStudioPage() {
               >
                 {busy ? "در حال ساخت..." : "ساخت سوال + مدیا"}
               </button>
+
+              {loadedQuestion && (
+                <button
+                  type="button"
+                  disabled={repairBusyId === loadedQuestion.id}
+                  onClick={() => handleAutoRepair(loadedQuestion.id)}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
+                >
+                  {repairBusyId === loadedQuestion.id
+                    ? "در حال تکمیل خودکار..."
+                    : "تکمیل خودکار موارد ناقص"}
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={toggleWatcher}
@@ -896,6 +966,18 @@ export default function AdminStudioPage() {
                 {watching ? "توقف شکارچی اسکرین‌شات" : "شکارچی اسکرین‌شات (Win+Shift+S)"}
               </button>
             </div>
+
+            {repairToast && (
+              <div
+                className={`px-3.5 py-2.5 rounded-xl border text-xs font-bold ${
+                  repairToast.type === "success"
+                    ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200"
+                    : "bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300"
+                }`}
+              >
+                {repairToast.text}
+              </div>
+            )}
 
             {watchMsg && <div className="text-xs text-amber-700 dark:text-amber-300 font-semibold">{watchMsg}</div>}
             {error && <div className="text-sm text-rose-600 dark:text-rose-400 font-bold">{error}</div>}
