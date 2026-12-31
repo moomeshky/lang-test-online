@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { Sparkles, Loader2 } from "lucide-react";
 import type { ExamQuestion, McqItem } from "@/lib/questionsRepo";
+import { getSupabaseClient } from "@/lib/supabase";
+import { usePlatform } from "@/components/PlatformContext";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import {
@@ -29,6 +32,65 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"];
 function toArray(v: string | string[] | undefined): string[] {
   if (v === undefined) return [];
   return Array.isArray(v) ? v : [v];
+}
+
+function normWords(s: string): string[] {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 4);
+}
+
+/**
+ * Strips duplicated passage_text from the right-hand question prompt when both
+ * left passage and right prompt contain the same body text before the actual question sentence(s).
+ */
+function stripDuplicatedPassageFromPrompt(prompt: string, passage?: string): string {
+  const p = String(prompt || "").trim();
+  const src = String(passage || "").trim();
+  if (!p || !src || src.length < 40 || p.length < 40) return p;
+
+  // 1. Exact or normalized prefix match
+  const normP = p.replace(/\s+/g, " ");
+  const normSrc = src.replace(/\s+/g, " ");
+  if (normP.toLowerCase().startsWith(normSrc.toLowerCase())) {
+    const rest = normP.slice(normSrc.length).replace(/^[\s\-–—:]+/, "").trim();
+    if (rest.length >= 12) return rest;
+  }
+
+  // 2. Sentence-level overlap stripping from the front of prompt
+  const srcWordSet = new Set(normWords(src));
+  if (srcWordSet.size < 6) return p;
+
+  const sentences = p
+    .split(/(?<=[.!?؟])\s+|\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (sentences.length <= 1) return p;
+
+  let firstKeepIdx = 0;
+  for (let i = 0; i < sentences.length - 1; i++) {
+    const sent = sentences[i];
+    if (sent.endsWith("?")) break;
+    const words = normWords(sent);
+    if (words.length < 3) {
+      firstKeepIdx = i + 1;
+      continue;
+    }
+    const matched = words.filter((w) => srcWordSet.has(w)).length;
+    if (matched / words.length >= 0.6) {
+      firstKeepIdx = i + 1;
+    } else {
+      break;
+    }
+  }
+
+  if (firstKeepIdx > 0 && firstKeepIdx < sentences.length) {
+    const remaining = sentences.slice(firstKeepIdx).join(" ").trim();
+    if (remaining.length >= 12) return remaining;
+  }
+  return p;
 }
 
 function scoreMcqItem(
@@ -83,12 +145,100 @@ export default function McqEngine({
   const [picked, setPicked] = useState<Record<number, string[]>>({});
   const [locked, setLocked] = useState<Record<number, boolean>>({});
   const [showScript, setShowScript] = useState(false);
+  const [explanations, setExplanations] = useState<Record<number, string>>({});
+  const [explainLoading, setExplainLoading] = useState<Record<number, boolean>>({});
+  const [explainError, setExplainError] = useState<Record<number, string>>({});
+  const { openAuthModal } = usePlatform();
 
   useEffect(() => {
     setPicked({});
     setLocked({});
     setShowScript(false);
+    setExplanations({});
+    setExplainLoading({});
+    setExplainError({});
   }, [q.id, mode]);
+
+  const handleRequestExplanation = async (qi: number) => {
+    setExplainLoading((p) => ({ ...p, [qi]: true }));
+    setExplainError((p) => ({ ...p, [qi]: "" }));
+    try {
+      const sb = getSupabaseClient();
+      const token = (await sb?.auth.getSession())?.data.session?.access_token;
+      if (!token) {
+        openAuthModal?.();
+        setExplainError((p) => ({
+          ...p,
+          [qi]: "برای مشاهده توضیح فارسی پاسخ لطفاً ابتدا وارد حساب کاربری شوید.",
+        }));
+        return;
+      }
+      const res = await fetch("/api/ai/explain-question", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ questionId: q.id, itemIndex: qi }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.explanation_fa) {
+        throw new Error(data?.error || "خطا در دریافت توضیح فارسی");
+      }
+      setExplanations((p) => ({ ...p, [qi]: String(data.explanation_fa) }));
+    } catch (err) {
+      setExplainError((p) => ({
+        ...p,
+        [qi]: err instanceof Error ? err.message : "خطا در دریافت توضیح فارسی",
+      }));
+    } finally {
+      setExplainLoading((p) => ({ ...p, [qi]: false }));
+    }
+  };
+
+  const renderExplanationBlock = (qi: number, existingExplanation?: string) => {
+    const resolved = (explanations[qi] || existingExplanation || "").trim();
+    if (resolved) {
+      return (
+        <div
+          dir="rtl"
+          className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/60 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line space-y-1"
+        >
+          <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+            💡 توضیح فارسی پاسخ:
+          </div>
+          <p>{resolved}</p>
+        </div>
+      );
+    }
+    return (
+      <div dir="rtl" className="pt-1 space-y-1.5">
+        <button
+          type="button"
+          disabled={Boolean(explainLoading[qi])}
+          onClick={() => handleRequestExplanation(qi)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 text-xs font-bold transition cursor-pointer disabled:opacity-60"
+        >
+          {explainLoading[qi] ? (
+            <>
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <span>در حال تولید توضیح فارسی...</span>
+            </>
+          ) : (
+            <>
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>توضیح فارسی پاسخ</span>
+            </>
+          )}
+        </button>
+        {explainError[qi] && (
+          <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+            {explainError[qi]}
+          </p>
+        )}
+      </div>
+    );
+  };
 
   if (items.length === 0) {
     return (
@@ -290,11 +440,7 @@ export default function McqEngine({
                       </button>
                     </div>
                   )}
-                  {isLocked && it.explanation_fa && (
-                    <p dir="rtl" className="p-3 rounded-xl bg-[var(--theme-surface)] text-sm whitespace-pre-line">
-                      💡 {it.explanation_fa}
-                    </p>
-                  )}
+                  {isLocked && renderExplanationBlock(qi, it.explanation_fa)}
                 </div>
               );
             })}
@@ -446,12 +592,13 @@ export default function McqEngine({
             : want.length > 1;
           const sel = picked[qi] ?? [];
           const isLocked = Boolean(locked[qi]);
+          const displayPrompt = stripDuplicatedPassageFromPrompt(it.prompt, c.passage_text);
           return (
             <div key={qi} className={`${CARD} space-y-3`}>
-              {it.prompt && (
+              {displayPrompt && (
                 <p className="ltr-box text-base font-semibold leading-relaxed">
                   {items.length > 1 && <span className="text-slate-400 me-2">{qi + 1}.</span>}
-                  {it.prompt}
+                  {displayPrompt}
                 </p>
               )}
               {multi && !isLocked && (
@@ -543,11 +690,7 @@ export default function McqEngine({
                   </button>
                 </div>
               )}
-              {isLocked && it.explanation_fa && (
-                <p className="p-3 rounded-xl bg-[var(--theme-surface)] text-sm whitespace-pre-line">
-                  💡 {it.explanation_fa}
-                </p>
-              )}
+              {isLocked && renderExplanationBlock(qi, it.explanation_fa)}
             </div>
           );
         })}

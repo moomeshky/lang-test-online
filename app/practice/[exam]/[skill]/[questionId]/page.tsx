@@ -13,6 +13,7 @@ import TaskContextBanner from "@/components/practice/TaskContextBanner";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
+import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
 import {
   deleteQuestion,
   engineForTask,
@@ -260,6 +261,7 @@ function WorkspaceInner() {
 
   // 2. Runner View (Only when candidate clicks "شروع تمرین" on a question)
   const engine = engineForTask(q.task_code);
+  const displayTitle = cleanQuestionDisplayTitle(q, currentIndex + 1);
   const cleanQuestionNumber = String(q.question_number ?? "").trim();
   const hasQuestionNumber = Boolean(cleanQuestionNumber && cleanQuestionNumber !== "#");
   const cleanDifficulty = String(q.difficulty ?? "").trim();
@@ -306,12 +308,12 @@ function WorkspaceInner() {
           isPrediction={q.is_prediction}
           difficulty={q.difficulty}
           questionNumber={q.question_number}
-          title={q.title}
+          title={displayTitle}
         />
       )}
 
       {!isPteExam && (
-        <TaskContextBanner defaultExamKey={exam} skill={skill} taskTitle={q.task_title || q.title} />
+        <TaskContextBanner defaultExamKey={exam} skill={skill} taskTitle={q.task_title || displayTitle} />
       )}
 
       <div className="ui-card dark:!bg-slate-900 dark:!border-slate-800 !p-4 flex flex-wrap items-center justify-between gap-4">
@@ -329,7 +331,7 @@ function WorkspaceInner() {
           )}
           <div className="min-w-0">
             <h1 dir="ltr" className="ltr-box text-base font-bold text-slate-900 dark:text-white truncate">
-              {q.title}
+              {displayTitle}
             </h1>
             <p dir="ltr" className="ltr-box text-xs text-slate-500 dark:text-slate-400 truncate">
               {q.task_title}

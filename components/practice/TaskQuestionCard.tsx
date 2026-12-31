@@ -5,6 +5,7 @@ import { Flame, Bookmark } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import type { QuestionAttemptStats } from "@/lib/submissionsRepo";
 import { formatCelpipPracticeScore } from "@/lib/celpipScoring";
+import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
 
 export interface TaskQuestionCardProps {
   question: ExamQuestion;
@@ -122,63 +123,7 @@ export default function TaskQuestionCard({
   };
 
   const formattedNum = resolveCleanQuestionNumber();
-
-  // حذف پیشوندهای تکراری و شناسه‌های سیستمی از عنوان برای نمایش تمیز به سبک APEUni
-  const deriveDisplayTitle = (): string => {
-    const raw = (question.title || "")
-      .replace(
-        /^(?:RA|RS|DI|RTS|ASQ|SWT|WE|SST|FIB[-_\s]*[A-Z]*|MCM[-_\s]*[A-Z]*|MCS[-_\s]*[A-Z]*|RO|ROP|SMW|HIW|WFD)\s*[—–\-:]+\s*/i,
-        ""
-      )
-      .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")
-      .replace(
-        /^(?:(?:Speaking|Writing|Reading|Listening)\s+)?(?:Task|Part)\s+\d+\s*[—–\-:·]+\s*/i,
-        ""
-      )
-      .replace(
-        /^(?:Giving\s+Advice|Advice|Personal\s+Experience|Describing\s+a\s+Scene|Describe\s+a\s+Scene|Making\s+Predictions|Predictions|Comparing\s*(?:&|and)\s*Persuading|Comparing|Dealing\s+with\s+a\s+Difficult\s+Situation|Difficult\s+Situation|Expressing\s+Opinions|Describe\s+an\s+Unusual\s+Situation|Unusual\s+Situation|Writing\s+an\s+Email|Email|Responding\s+to\s+Survey|Survey|Read\s+Aloud|Repeat\s+Sentence|Describe\s+Image|Respond\s+to\s+a?\s*Situation|Answer\s+Short\s+Question|Summarize\s+Written\s+Text|Write\s+Email|Summarize\s+Spoken\s+Text|Re-order\s+Paragraphs|Select\s+Missing\s+Word|Highlight\s+Incorrect\s+Words|Write\s+from\s+Dictation|Fill\s+in\s+the\s+Blanks)\s*[—–\-:·]+\s*/i,
-        ""
-      )
-      .replace(
-        /#?(?:pte-core|pte_core|pte|celpip|tcf-canada|tef-canada)[-_][a-z0-9\-_]+/gi,
-        ""
-      )
-      .replace(/^#?\d+\s*[—–\-:·]?\s*/, "")
-      .replace(/^[—–\-:·\s]+/, "")
-      .trim();
-
-    const isUglySlug =
-      !raw ||
-      raw.length <= 2 ||
-      /^[a-f0-9\-_]{8,}$/i.test(raw) ||
-      (raw.includes("-") && !raw.includes(" ") && raw.length > 12);
-
-    if (!isUglySlug) {
-      return raw;
-    }
-
-    const passage =
-      question.content?.passage_text ||
-      question.content?.prompt_text ||
-      question.content?.audio_script ||
-      "";
-    if (passage) {
-      const words = passage
-        .replace(/[^a-zA-Z0-9\s]/g, " ")
-        .split(/\s+/)
-        .filter((w) => w.length > 2)
-        .slice(0, 4);
-      if (words.length > 0) {
-        return words
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-          .join(" ");
-      }
-    }
-
-    return `Question ${formattedNum}`;
-  };
-
-  const cleanTitle = deriveDisplayTitle();
+  const cleanTitle = cleanQuestionDisplayTitle(question, formattedNum);
 
   return (
     <div
