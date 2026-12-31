@@ -8,6 +8,7 @@ import {
   ACTIVE_ADMIN_EXAMS,
   ADMIN_EXAM_REGISTRY,
   buildAdminQuestionPracticeHref,
+  getAdminTaskCapability,
   normalizeAdminExamKey,
   type AdminExamKey,
 } from "@/lib/adminExamRegistry";
@@ -104,7 +105,7 @@ export default function AdminStudioPage() {
   const [queueQaFilter, setQueueQaFilter] = useState<"all" | "ready" | "blocked">("all");
   const [queuePage, setQueuePage] = useState<number>(1);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState<{ title: string; content: Record<string, any> } | null>(null);
+  const [editDraft, setEditDraft] = useState<{ title: string; task_code: string; content: Record<string, any> } | null>(null);
   const [saveBusyId, setSaveBusyId] = useState<string | null>(null);
   const [repairBusyId, setRepairBusyId] = useState<string | null>(null);
   const [visionBusyId, setVisionBusyId] = useState<string | null>(null);
@@ -620,7 +621,11 @@ export default function AdminStudioPage() {
   const startQuickEdit = (r: StudioRow) => {
     setExpandedId(r.id);
     setEditingId(r.id);
-    setEditDraft({ title: r.title, content: structuredClone(r.content || {}) });
+    setEditDraft({
+      title: r.title,
+      task_code: r.task_code || "",
+      content: structuredClone(r.content || {}),
+    });
   };
 
   const handleVisionCheck = async (id: string) => {
@@ -753,6 +758,10 @@ export default function AdminStudioPage() {
     setSaveBusyId(id);
     setError("");
     try {
+      const nextContent = {
+        ...editDraft.content,
+        ...(editDraft.task_code ? { task_type: editDraft.task_code } : {}),
+      };
       const res = await fetch("/api/admin/studio-row-action", {
         method: "POST",
         headers: await authHeaders(),
@@ -760,18 +769,28 @@ export default function AdminStudioPage() {
           id,
           action: "update",
           title: editDraft.title,
-          content: editDraft.content,
+          task_code: editDraft.task_code,
+          content: nextContent,
         }),
       });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در ذخیره ویرایش");
+      catalogCache.invalidate();
       setRows((prev) =>
         prev.map((r) =>
           r.id === id
-            ? { ...r, title: data.row?.title ?? editDraft.title, content: data.row?.content ?? editDraft.content }
+            ? {
+                ...r,
+                title: data.row?.title ?? editDraft.title,
+                task_code: data.row?.task_code ?? editDraft.task_code,
+                skill: data.row?.skill ?? r.skill,
+                content: data.row?.content ?? nextContent,
+              }
             : r
         )
       );
+      setBankRefreshKey((k) => k + 1);
+      await refreshQuarantineList();
       setEditingId(null);
       setEditDraft(null);
     } catch (err) {
@@ -1561,6 +1580,11 @@ export default function AdminStudioPage() {
         {paginatedRows.map((r) => {
           const qa = validateCelpipRowForPublish(r);
           const isEditing = editingId === r.id && editDraft !== null;
+          const rowExamKey = normalizeAdminExamKey(r.exam_type) || "celpip";
+          const taskCap = getAdminTaskCapability(rowExamKey, r.task_code);
+          const showImageActions = Boolean(taskCap?.needsImage);
+          const showAudioAction = Boolean(taskCap?.needsAudio);
+          const showVideoAction = Boolean(taskCap?.needsVideo);
           return (
           <div key={r.id} className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 space-y-3">
             <div className="flex flex-wrap justify-between items-center gap-2">
@@ -1636,26 +1660,34 @@ export default function AdminStudioPage() {
                       {visionBusyId === r.id ? "در حال بررسی..." : "بررسی تصویر (Vision)"}
                     </button>
                   )}
-                  <button
-                    type="button"
-                    disabled={genBusyId === r.id}
-                    onClick={() => handleAutoGenMedia(r.id)}
-                    className="px-2.5 py-1.5 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
-                  >
-                    {genBusyId === r.id ? "در حال ساخت..." : (r.task_code === "celpip_r2" ? "ساخت SVG" : "تولید خودکار عکس")}
-                  </button>
-                  <label className="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
-                    آپلود عکس
-                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "image_url", e.target.files?.[0])} />
-                  </label>
-                  <label className="px-2.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
-                    MP3
-                    <input type="file" accept="audio/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "audio_url", e.target.files?.[0])} />
-                  </label>
-                  <label className="px-2.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer">
-                    MP4
-                    <input type="file" accept="video/mp4" className="hidden" onChange={(e) => handleUploadMedia(r.id, "video_url", e.target.files?.[0])} />
-                  </label>
+                  {showImageActions && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={genBusyId === r.id}
+                        onClick={() => handleAutoGenMedia(r.id)}
+                        className="px-2.5 py-1.5 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                      >
+                        {genBusyId === r.id ? "در حال ساخت..." : (r.task_code === "celpip_r2" ? "ساخت SVG" : "تولید خودکار عکس")}
+                      </button>
+                      <label className="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                        آپلود عکس
+                        <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "image_url", e.target.files?.[0])} />
+                      </label>
+                    </>
+                  )}
+                  {showAudioAction && (
+                    <label className="px-2.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                      MP3
+                      <input type="file" accept="audio/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "audio_url", e.target.files?.[0])} />
+                    </label>
+                  )}
+                  {showVideoAction && (
+                    <label className="px-2.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer">
+                      MP4
+                      <input type="file" accept="video/mp4" className="hidden" onChange={(e) => handleUploadMedia(r.id, "video_url", e.target.files?.[0])} />
+                    </label>
+                  )}
                   {(() => {
                   const missing = r.status === "published" ? [] : getMissingMedia(r);
                   if (r.status !== "published" && !qa.ok) {
@@ -1723,13 +1755,42 @@ export default function AdminStudioPage() {
             {isEditing && editDraft && (
               <div dir="ltr" className="rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 space-y-3 text-left text-xs">
                 <div className="font-extrabold text-indigo-900 dark:text-indigo-200">Quick Edit (Inline Save)</div>
-                <div className="space-y-1">
-                  <label className="font-bold text-slate-600 dark:text-slate-300 block">Title</label>
-                  <input
-                    value={editDraft.title}
-                    onChange={(e) => setEditDraft({ ...editDraft, title: e.target.value })}
-                    className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Title</label>
+                    <input
+                      value={editDraft.title}
+                      onChange={(e) => setEditDraft({ ...editDraft, title: e.target.value })}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">
+                      Task Code ({ADMIN_EXAM_REGISTRY[rowExamKey].shortLabel})
+                    </label>
+                    <select
+                      value={editDraft.task_code}
+                      onChange={(e) => {
+                        const nextCode = e.target.value;
+                        setEditDraft({
+                          ...editDraft,
+                          task_code: nextCode,
+                          content: { ...editDraft.content, task_type: nextCode },
+                        });
+                      }}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    >
+                      {!ADMIN_EXAM_REGISTRY[rowExamKey].tasks.some((t) => t.code === editDraft.task_code) &&
+                        editDraft.task_code && (
+                          <option value={editDraft.task_code}>{editDraft.task_code} (current)</option>
+                        )}
+                      {ADMIN_EXAM_REGISTRY[rowExamKey].tasks.map((t) => (
+                        <option key={t.code} value={t.code}>
+                          {t.short} — {t.code} ({t.label})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
                 {typeof editDraft.content.prompt_text === "string" && (
                   <div className="space-y-1">

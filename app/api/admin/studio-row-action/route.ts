@@ -8,6 +8,7 @@ import {
   shiftAndSetQuestionNumber,
   syncCelpipS3ToS4,
 } from "@/lib/celpipQuestionOrdering";
+import { getAdminTaskCapability } from "@/lib/adminExamRegistry";
 
 async function requireAdmin(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -99,7 +100,7 @@ export async function POST(req: NextRequest) {
   if (action === "update") {
     const { data: existingRow } = await auth.sb
       .from("exam_questions")
-      .select("id, task_code, question_number, content")
+      .select("id, exam_type, task_code, question_number, content")
       .eq("id", id)
       .single();
 
@@ -107,8 +108,29 @@ export async function POST(req: NextRequest) {
     if (typeof body.title === "string" && body.title.trim()) {
       patch.title = body.title.trim();
     }
+
+    const nextTaskCode =
+      typeof body.task_code === "string" && body.task_code.trim()
+        ? body.task_code.trim().toLowerCase()
+        : "";
+    if (nextTaskCode) {
+      patch.task_code = nextTaskCode;
+      const cap = getAdminTaskCapability(existingRow?.exam_type || "", nextTaskCode);
+      if (cap) {
+        patch.skill = cap.skill;
+        patch.task_title = cap.label;
+      }
+    }
+
     if (body.content && typeof body.content === "object") {
-      patch.content = body.content;
+      patch.content = nextTaskCode
+        ? { ...body.content, task_type: nextTaskCode }
+        : body.content;
+    } else if (nextTaskCode) {
+      patch.content = {
+        ...(existingRow?.content && typeof existingRow.content === "object" ? existingRow.content : {}),
+        task_type: nextTaskCode,
+      };
     }
 
     const requestedNum =
