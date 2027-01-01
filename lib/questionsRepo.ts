@@ -1391,7 +1391,10 @@ export function getSeedQuestions(): ExamQuestion[] {
     for (const it of getSeedPteItemsByModule(m.slug)) pte.push(pteToUnified(it));
   }
   const scrapedExtra: ExamQuestion[] = Array.isArray(MOCK_QUESTIONS_EXTRA)
-    ? (MOCK_QUESTIONS_EXTRA as ExamQuestion[])
+    ? (MOCK_QUESTIONS_EXTRA as ExamQuestion[]).filter((q) => {
+        const ex = String(q?.exam_type || "").toLowerCase().trim();
+        return ex !== "pte" && ex !== "pte-core" && ex !== "pte_core";
+      })
     : [];
   const all = [
     ...pte,
