@@ -488,14 +488,17 @@ export default function WritingEngine({
                 taskId={q.task_code}
                 taskTitle={q.title || `${EXAM_LABEL[q.exam_type]} Writing`}
                 question={q}
-                sampleAnswer={c.sample_answer}
+                sampleAnswer={isPteSst ? String(c.sample_answer || "").trim() || undefined : c.sample_answer}
                 goldenRewrite={evaluation?.model_rewrite_clb9}
                 minWords={min ?? 150}
                 maxWords={max ?? 250}
                 isSimulation={isSimulator}
+                disableGhost={isPteSst && !String(c.sample_answer || "").trim()}
                 placeholder={
                   isSimulator
                     ? "Type your response here..."
+                    : isPteSst && !String(c.sample_answer || "").trim()
+                    ? "خلاصه ۲۰ تا ۳۰ کلمه‌ای خود را در این بخش تایپ کنید..."
                     : "پاسخ خود را در این بخش تایپ نمایید یا با فعال‌سازی سایه‌نویسی، ساختار استاندارد را تمرین کنید..."
                 }
               />

@@ -47,6 +47,8 @@ export interface GhostWritingEditorProps {
   maxWords?: number;
   disabled?: boolean;
   isSimulation?: boolean;
+  /** Hide the سایه‌نویسی toolbar completely (e.g. SST rows without sample_answer) */
+  disableGhost?: boolean;
   placeholder?: string;
   className?: string;
   onPasteBlock?: () => void;
@@ -93,6 +95,7 @@ export default function GhostWritingEditor({
   maxWords = 200,
   disabled = false,
   isSimulation = false,
+  disableGhost = false,
   placeholder = "پاسخ خود را در این بخش تایپ نمایید...",
   className = "",
   onPasteBlock,
@@ -103,9 +106,9 @@ export default function GhostWritingEditor({
   warnMaxWords,
   textareaRef: externalTextareaRef,
 }: GhostWritingEditorProps) {
-  // سایه‌نویسی toggle (OFF by default, hidden in official simulation mode)
+  // سایه‌نویسی toggle (OFF by default, hidden in official simulation mode or when disabled)
   const [shadowMode, setShadowMode] = useState<boolean>(false);
-  const effectiveShadowMode = !isSimulation && shadowMode;
+  const effectiveShadowMode = !isSimulation && !disableGhost && shadowMode;
   const [guideExpanded, setGuideExpanded] = useState<boolean>(false);
 
   // Source selection: "system" | "golden" | "history:<id>" | "custom:<id>"
@@ -168,10 +171,12 @@ export default function GhostWritingEditor({
         ? (question as any).metadata.sample_answers[0]
         : (question as any)?.metadata?.sample_answers) ||
       (question as any)?.sample_answer;
-    const passageFallback =
-      question?.content?.passage_text ||
-      question?.content?.prompt_text ||
-      "";
+    const isSstTask = String(taskId || "").trim().toLowerCase() === "sst";
+    const passageFallback = isSstTask
+      ? ""
+      : question?.content?.passage_text ||
+        question?.content?.prompt_text ||
+        "";
 
     return getAvailableBlueprints(
       exam,
@@ -601,7 +606,7 @@ export default function GhostWritingEditor({
       {/* =========================================================================
           Toolbar 1: سایه‌نویسی Controls & Source Picker (Hidden in Official Simulator Mode)
           ========================================================================= */}
-      {!isSimulation && (
+      {!isSimulation && !disableGhost && (
         <div
           dir="rtl"
           className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 dark:from-slate-900 dark:via-indigo-950/20 dark:to-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-2.5"
