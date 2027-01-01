@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
   BarChart3,
@@ -17,6 +17,11 @@ import {
   FileText,
   Flame,
   Globe,
+  Activity,
+  RefreshCw,
+  AlertCircle,
+  MailCheck,
+  MailWarning,
 } from "lucide-react";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { loadAllQuestions, type ExamQuestion } from "@/lib/questionsRepo";
@@ -44,6 +49,123 @@ interface AnalyticsData {
   activeStudyPlans: number;
 }
 
+interface UserActivityKpis {
+  totalUsers: number;
+  activeUsers7d: number;
+  totalSubmissions: number;
+  submissions7d: number;
+}
+
+interface RecentUserRow {
+  id: string;
+  email: string;
+  plan_tier: string;
+  allowed_exams: string[];
+  email_confirmed_at: string | null;
+  last_sign_in_at: string | null;
+  created_at: string | null;
+  submission_count: number;
+  ai_quota_today: number;
+  ai_quota_month: number;
+}
+
+interface RecentPracticeRow {
+  id: string;
+  user_id: string | null;
+  email: string;
+  exam_type: string;
+  skill: string;
+  task_code: string;
+  score: number | null;
+  benchmark_level: string | null;
+  created_at: string | null;
+}
+
+interface UserActivityResponse {
+  ok: boolean;
+  kpis: UserActivityKpis;
+  recentUsers: RecentUserRow[];
+  recentActivity: RecentPracticeRow[];
+  warnings?: string[];
+  generatedAt?: string;
+  error?: string;
+}
+
+function formatRelativeFa(iso: string | null | undefined): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+  if (diffSec < 60) return "لحظاتی پیش";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin.toLocaleString("fa-IR")} دقیقه پیش`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr.toLocaleString("fa-IR")} ساعت پیش`;
+  const diffDay = Math.floor(diffHr / 24);
+  if (diffDay < 14) return `${diffDay.toLocaleString("fa-IR")} روز پیش`;
+  try {
+    return new Intl.DateTimeFormat("fa-IR", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(d);
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+
+function formatExamLabel(examType: string): { label: string; cls: string } {
+  const key = (examType || "").toLowerCase();
+  if (key === "celpip") {
+    return {
+      label: "CELPIP",
+      cls: "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900/60",
+    };
+  }
+  if (key === "pte" || key === "pte_core" || key === "pte-core") {
+    return {
+      label: "PTE Core",
+      cls: "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-900/60",
+    };
+  }
+  if (key === "tcf" || key === "tcf_canada" || key === "tcf-canada") {
+    return {
+      label: "TCF Canada",
+      cls: "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-900/60",
+    };
+  }
+  return {
+    label: examType || "—",
+    cls: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700",
+  };
+}
+
+function formatTierBadge(tier: string): { label: string; cls: string } {
+  const key = (tier || "free").toLowerCase();
+  if (key === "admin") {
+    return {
+      label: "Admin",
+      cls: "bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+    };
+  }
+  if (key === "pro") {
+    return {
+      label: "Pro",
+      cls: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+    };
+  }
+  if (key === "beta") {
+    return {
+      label: "Beta",
+      cls: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+    };
+  }
+  return {
+    label: "Free",
+    cls: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700",
+  };
+}
+
 export default function AdminOverviewPage() {
   const [loading, setLoading] = useState(true);
   const [analytics, setAnalytics] = useState<AnalyticsData>({
@@ -56,6 +178,46 @@ export default function AdminOverviewPage() {
     activeStudyPlans: 1,
   });
   const [recentPlans, setRecentPlans] = useState<any[]>([]);
+  const [activityLoading, setActivityLoading] = useState(true);
+  const [activityError, setActivityError] = useState<string | null>(null);
+  const [userActivity, setUserActivity] = useState<UserActivityResponse | null>(null);
+
+  const fetchUserActivity = useCallback(async () => {
+    setActivityLoading(true);
+    setActivityError(null);
+    try {
+      const authHeaders = await getAdminAuthHeaders();
+      const res = await fetch("/api/admin/user-activity", {
+        headers: authHeaders,
+        cache: "no-store",
+      });
+      const json: UserActivityResponse = await res.json().catch(() => ({
+        ok: false,
+        kpis: { totalUsers: 0, activeUsers7d: 0, totalSubmissions: 0, submissions7d: 0 },
+        recentUsers: [],
+        recentActivity: [],
+        error: "پاسخ نامعتبر از سرور دریافت شد.",
+      }));
+
+      if (!res.ok || !json.ok) {
+        setActivityError(
+          res.status === 401 || res.status === 403
+            ? "دسترسی ادمین تایید نشد. لطفاً دوباره وارد شوید."
+            : json.error || "خطا در دریافت اطلاعات فعالیت کاربران."
+        );
+        return;
+      }
+
+      setUserActivity(json);
+      if (typeof json.kpis?.totalUsers === "number" && json.kpis.totalUsers > 0) {
+        setAnalytics((prev) => ({ ...prev, totalCandidates: json.kpis.totalUsers }));
+      }
+    } catch {
+      setActivityError("خطا در برقراری ارتباط با سرور برای دریافت فعالیت کاربران.");
+    } finally {
+      setActivityLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     async function loadData() {
@@ -158,7 +320,8 @@ export default function AdminOverviewPage() {
     }
 
     loadData();
-  }, []);
+    fetchUserActivity();
+  }, [fetchUserActivity]);
 
   return (
     <AdminLayout activeTab="overview">
@@ -366,6 +529,289 @@ export default function AdminOverviewPage() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+
+        {/* User Activity Section (Read-Only) */}
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h2 className="text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                <Activity className="w-4 h-4 text-indigo-500" />
+                <span>فعالیت کاربران</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                نمای زنده کاربران ثبت‌نام‌شده، سهمیه ارزیابی AI و آخرین تمرین‌های ثبت‌شده (فقط خواندنی)
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              {userActivity?.generatedAt && !activityLoading && (
+                <span className="text-[11px] text-slate-400">
+                  آخرین بروزرسانی: {formatRelativeFa(userActivity.generatedAt)}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={fetchUserActivity}
+                disabled={activityLoading}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition disabled:opacity-60"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${activityLoading ? "animate-spin" : ""}`} />
+                <span>به‌روزرسانی</span>
+              </button>
+            </div>
+          </div>
+
+          {activityError && (
+            <div className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-xs">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{activityError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={fetchUserActivity}
+                className="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition shrink-0"
+              >
+                تلاش مجدد
+              </button>
+            </div>
+          )}
+
+          {/* 4 Activity KPIs */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              {
+                label: "کل کاربران ثبت‌نام‌شده",
+                value: userActivity?.kpis.totalUsers,
+                icon: Users,
+                accent: "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400",
+              },
+              {
+                label: "کاربران فعال ۷ روز اخیر",
+                value: userActivity?.kpis.activeUsers7d,
+                icon: Flame,
+                accent: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400",
+              },
+              {
+                label: "کل تمرین‌های ثبت‌شده",
+                value: userActivity?.kpis.totalSubmissions,
+                icon: FileText,
+                accent: "bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400",
+              },
+              {
+                label: "تمرین‌های ۷ روز اخیر",
+                value: userActivity?.kpis.submissions7d,
+                icon: Sparkles,
+                accent: "bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400",
+              },
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.label}
+                  className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 p-4 flex flex-col justify-between gap-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      {card.label}
+                    </span>
+                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${card.accent}`}>
+                      <Icon className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
+                  <div className="text-2xl font-black text-slate-900 dark:text-white">
+                    {activityLoading && !userActivity
+                      ? "..."
+                      : (card.value ?? 0).toLocaleString("fa-IR")}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Two-column or stacked tables: Recent Users + Recent Practice Activity */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            {/* Recent Users Table (latest 30) */}
+            <div className="xl:col-span-7 space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-indigo-500" />
+                  <span>کاربران اخیر (۳۰ کاربر آخر)</span>
+                </h3>
+                <span className="text-[11px] text-slate-400">
+                  {(userActivity?.recentUsers.length ?? 0).toLocaleString("fa-IR")} کاربر
+                </span>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                <div className="overflow-x-auto max-h-[420px] overflow-y-auto">
+                  <table className="w-full text-xs text-start">
+                    <thead className="bg-slate-50 dark:bg-slate-800/70 sticky top-0 z-10">
+                      <tr className="border-b border-slate-200/70 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                        <th className="py-2.5 px-3 font-semibold text-start">ایمیل</th>
+                        <th className="py-2.5 px-3 font-semibold text-start">پلن و دسترسی</th>
+                        <th className="py-2.5 px-3 font-semibold text-start">وضعیت ایمیل</th>
+                        <th className="py-2.5 px-3 font-semibold text-start">آخرین ورود</th>
+                        <th className="py-2.5 px-3 font-semibold text-center">تمرین</th>
+                        <th className="py-2.5 px-3 font-semibold text-center">AI (امروز/ماه)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+                      {activityLoading && !userActivity ? (
+                        <tr>
+                          <td colSpan={6} className="py-8 text-center text-slate-400">
+                            در حال بارگذاری لیست کاربران...
+                          </td>
+                        </tr>
+                      ) : !userActivity || userActivity.recentUsers.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="py-8 text-center text-slate-400">
+                            هنوز کاربری ثبت‌نام نکرده است.
+                          </td>
+                        </tr>
+                      ) : (
+                        userActivity.recentUsers.map((u) => {
+                          const tier = formatTierBadge(u.plan_tier);
+                          const confirmed = Boolean(u.email_confirmed_at);
+                          return (
+                            <tr
+                              key={u.id}
+                              className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition"
+                            >
+                              <td className="py-2.5 px-3 font-medium text-slate-800 dark:text-slate-100 max-w-[190px] truncate" dir="ltr" title={u.email}>
+                                {u.email}
+                              </td>
+                              <td className="py-2.5 px-3">
+                                <div className="flex flex-wrap items-center gap-1" dir="ltr">
+                                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${tier.cls}`}>
+                                    {tier.label}
+                                  </span>
+                                  {u.allowed_exams.map((ex) => {
+                                    const badge = formatExamLabel(ex);
+                                    return (
+                                      <span
+                                        key={ex}
+                                        className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${badge.cls}`}
+                                      >
+                                        {badge.label}
+                                      </span>
+                                    );
+                                  })}
+                                </div>
+                              </td>
+                              <td className="py-2.5 px-3">
+                                {confirmed ? (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                    <MailCheck className="w-3 h-3" />
+                                    <span>تأیید شده</span>
+                                  </span>
+                                ) : (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                                    <MailWarning className="w-3 h-3" />
+                                    <span>در انتظار تأیید</span>
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2.5 px-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                                {formatRelativeFa(u.last_sign_in_at)}
+                              </td>
+                              <td className="py-2.5 px-3 text-center font-bold text-slate-700 dark:text-slate-200">
+                                {u.submission_count.toLocaleString("fa-IR")}
+                              </td>
+                              <td className="py-2.5 px-3 text-center text-slate-600 dark:text-slate-300 whitespace-nowrap" dir="ltr">
+                                <span className="font-bold text-indigo-600 dark:text-indigo-400">
+                                  {u.ai_quota_today}
+                                </span>
+                                <span className="text-slate-400"> / {u.ai_quota_month}</span>
+                              </td>
+                            </tr>
+                          );
+                        })
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Practice Activity Feed (latest 25) */}
+            <div className="xl:col-span-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-emerald-500" />
+                  <span>آخرین فعالیت‌های تمرینی (۲۵ مورد اخیر)</span>
+                </h3>
+                <span className="text-[11px] text-slate-400">
+                  {(
+                    userActivity?.recentActivity.filter(
+                      (row) => row.exam_type !== "tef_canada" && row.exam_type !== "tef"
+                    ).length ?? 0
+                  ).toLocaleString("fa-IR")}{" "}
+                  تمرین
+                </span>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+                <div className="max-h-[420px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60">
+                  {activityLoading && !userActivity ? (
+                    <div className="py-8 text-center text-xs text-slate-400">
+                      در حال بارگذاری آخرین تمرین‌ها...
+                    </div>
+                  ) : !userActivity ||
+                    userActivity.recentActivity.filter(
+                      (row) => row.exam_type !== "tef_canada" && row.exam_type !== "tef"
+                    ).length === 0 ? (
+                    <div className="py-8 text-center text-xs text-slate-400">
+                      هنوز تمرینی توسط کاربران ثبت نشده است.
+                    </div>
+                  ) : (
+                    userActivity.recentActivity
+                      .filter((row) => row.exam_type !== "tef_canada" && row.exam_type !== "tef")
+                      .map((item) => {
+                        const examBadge = formatExamLabel(item.exam_type);
+                        return (
+                          <div
+                            key={item.id}
+                            className="p-3.5 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition flex items-center justify-between gap-3"
+                          >
+                            <div className="min-w-0 space-y-1">
+                              <div className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate" dir="ltr" title={item.email}>
+                                {item.email}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-1.5" dir="ltr">
+                                <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold border ${examBadge.cls}`}>
+                                  {examBadge.label}
+                                </span>
+                                {item.task_code && (
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                    {item.task_code}
+                                  </span>
+                                )}
+                                {item.benchmark_level && (
+                                  <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
+                                    {item.benchmark_level}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="text-end shrink-0 space-y-1">
+                              <div className="text-xs font-black text-slate-900 dark:text-white" dir="ltr">
+                                {item.score !== null ? item.score : "—"}
+                              </div>
+                              <div className="text-[10px] text-slate-400 whitespace-nowrap">
+                                {formatRelativeFa(item.created_at)}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
