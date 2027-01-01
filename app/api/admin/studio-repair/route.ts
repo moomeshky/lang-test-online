@@ -9,6 +9,7 @@ import {
 import { getCelpipTaskSpec } from "@/lib/celpipCanonicalSpec";
 import { normalizeAdminExamKey, type AdminExamKey } from "@/lib/adminExamRegistry";
 import { isGenericOrInvalidTitle } from "@/lib/qaGate";
+import { formatGoldCalibrationBlock } from "@/lib/officialGoldExamples";
 
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
@@ -137,59 +138,76 @@ async function expandBarePromptStub(
 
   if (examKey === "celpip" && taskCode === "celpip_w2") {
     taskGuidance = [
-      `Expand this bare CELPIP Writing Task 2 (Survey Response) digest stub into a full, realistic official CELPIP survey scenario.`,
-      `Write 3–5 natural Canadian English sentences specifying: who is sending the survey (e.g., your company's HR department, city council, building committee), the concrete background/reason for the survey, and what the two choices involve — strictly preserving the EXACT original topic and both options.`,
-      `End with a clear instruction asking the candidate to choose Option A or Option B and explain the reasons for their choice.`,
-      `Also return "survey_options" with EXACTLY 2 clean option descriptions WITHOUT any leading "Option A:" or "Option B:" prefix.`,
+      `Expand this bare CELPIP Writing Task 2 (Survey Response) digest stub into a concise, realistic official CELPIP survey scenario (3–4 sentences, ~45–75 words).`,
+      `Specify who is sending the survey and the concrete reason/context, then ask the candidate to choose Option A or Option B and explain their reasons in 150–200 words — strictly preserving the EXACT original topic and both options.`,
+      `Also return "survey_options" with EXACTLY 2 concise 1-sentence option descriptions WITHOUT any leading "Option A:" or "Option B:" prefix.`,
     ].join("\n");
-    jsonSchema = `{"prompt_text":"Full 3-5 sentence official survey scenario...","survey_options":["Clean description of option A without prefix","Clean description of option B without prefix"]}`;
+    jsonSchema = `{"prompt_text":"Concise 3-4 sentence (45-75w) official survey scenario...","survey_options":["Clean description of option A without prefix","Clean description of option B without prefix"]}`;
   } else if (examKey === "celpip" && taskCode === "celpip_w1") {
     taskGuidance = [
-      `Expand this bare CELPIP Writing Task 1 (Writing an Email) digest stub into a full, realistic official CELPIP email scenario.`,
-      `Write 3–4 natural Canadian English sentences specifying the situation, who you are writing to, and why, followed by 3–4 concrete bullet points to cover — strictly preserving the original recall topic.`,
-      `Also return "email_recipient", "email_tone" ("formal"|"semi-formal"|"informal"), and "email_bullets" (3-4 strings).`,
+      `Expand this bare CELPIP Writing Task 1 (Writing an Email) digest stub into a concise, realistic official CELPIP email scenario (3–4 sentences, ~40–65 words).`,
+      `State the situation, who you are writing to, and ask for 150–200 words, plus 3 concise action bullets — strictly preserving the original recall topic.`,
+      `Also return "email_recipient", "email_tone" ("formal"|"semi-formal"|"informal"), and "email_bullets" (3 concise strings).`,
     ].join("\n");
-    jsonSchema = `{"prompt_text":"Full 3-4 sentence official email scenario + bullet instructions","email_recipient":"e.g. Store Manager","email_tone":"formal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"]}`;
+    jsonSchema = `{"prompt_text":"Concise 3-4 sentence (40-65w) official email scenario","email_recipient":"e.g. Store Manager","email_tone":"formal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"]}`;
+  } else if (examKey === "celpip" && taskCode === "celpip_s1") {
+    taskGuidance = [
+      `Expand this bare CELPIP Speaking Task 1 (Giving Advice) digest stub into a concise 2–3 sentence (~25–40 words) official CELPIP prompt.`,
+      `Strictly preserve the original recall topic. NEVER pre-list advice criteria, hints, or bullet points — the test-taker must invent their own advice.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Concise 2-3 sentence (25-40w) official CELPIP S1 prompt..."}`;
+  } else if (examKey === "celpip" && taskCode === "celpip_s2") {
+    taskGuidance = [
+      `Expand this bare CELPIP Speaking Task 2 (Personal Experience) digest stub into a concise 2–3 sentence (~20–35 words) official CELPIP prompt asking about a past personal experience.`,
+      `Strictly preserve the original recall topic and keep it open-ended.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Concise 2-3 sentence (20-35w) official CELPIP S2 prompt..."}`;
   } else if (examKey === "celpip" && taskCode === "celpip_s6") {
     taskGuidance = [
-      `Expand this bare CELPIP Speaking Task 6 (Difficult Situation) digest stub into a full, realistic official CELPIP scenario (3–4 natural sentences explaining the relationship and dilemma) ending strictly with:`,
+      `Expand this bare CELPIP Speaking Task 6 (Difficult Situation) digest stub into a concise 3–4 sentence (~35–55 words) official CELPIP dilemma ending strictly with:`,
       `Choose ONE:\nEITHER\n...\nOR\n...`,
-      `Strictly preserve the original recall topic and choices.`,
+      `Strictly preserve the original recall topic and choices. Do NOT bloat with extra backstory.`,
     ].join("\n");
-    jsonSchema = `{"prompt_text":"Full 3-4 sentence scenario...\\n\\nChoose ONE:\\nEITHER\\n...\\nOR\\n..."}`;
-  } else if (examKey === "celpip") {
+    jsonSchema = `{"prompt_text":"Concise 3-4 sentence scenario...\\n\\nChoose ONE:\\nEITHER\\n...\\nOR\\n..."}`;
+  } else if (examKey === "celpip" && taskCode === "celpip_s7") {
     taskGuidance = [
-      `Expand this bare CELPIP ${taskCode.toUpperCase()} speaking digest stub into a realistic 3–5 sentence official CELPIP speaking prompt.`,
-      `Specify who you are talking to, the concrete background/situation, and clear details of what to address — strictly preserving the original recall topic.`,
-    ].join("\n");
-    jsonSchema = `{"prompt_text":"Full 3-5 sentence official CELPIP speaking prompt..."}`;
-  } else if (examKey === "pte" && taskCode === "we") {
-    taskGuidance = [
-      `Expand this bare PTE Core Write Email (we) digest stub into a full, realistic official Pearson PTE Core email prompt (3–5 sentences specifying the sender/recipient context, exact reason for writing, and 3 clear bullet points to cover in 50–120 words, 9 minutes).`,
-      `Strictly preserve the original recall topic. Do NOT turn it into an academic essay.`,
-    ].join("\n");
-    jsonSchema = `{"prompt_text":"Full 3-5 sentence official PTE Core Write Email prompt with 3 bullet points","email_bullets":["Point 1","Point 2","Point 3"]}`;
-  } else if (examKey === "pte" && taskCode === "rts") {
-    taskGuidance = [
-      `Expand this bare PTE Core Respond to a Situation (rts) stub into a realistic 45–75 word everyday/workplace situation (3–4 natural sentences) clearly stating the setting, who you are speaking to, and what you need to explain or ask.`,
+      `Expand this bare CELPIP Speaking Task 7 (Expressing Opinions) digest stub into a crisp 1–2 sentence (~15–30 words) debatable "Do you think...?" question ending with "Explain your reasons."`,
       `Strictly preserve the original recall topic.`,
     ].join("\n");
-    jsonSchema = `{"audio_script":"Full 3-4 sentence everyday/workplace situation (45-75 words)"}`;
+    jsonSchema = `{"prompt_text":"Do you think ...? Explain your reasons."}`;
+  } else if (examKey === "celpip") {
+    taskGuidance = [
+      `Expand this bare CELPIP ${taskCode.toUpperCase()} speaking digest stub into a concise 2–4 sentence official CELPIP speaking prompt.`,
+      `Match exact official CELPIP brevity — do NOT over-explain or pre-list hints the candidate should invent. Strictly preserve the original recall topic.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Concise official CELPIP speaking prompt..."}`;
+  } else if (examKey === "pte" && taskCode === "we") {
+    taskGuidance = [
+      `Expand this bare PTE Core Write Email (we) digest stub into a concise, realistic official Pearson PTE Core email prompt (60–100 words specifying sender/recipient context, reason for writing, and 3 clear bullet points to address in 50–120 words, 9 minutes).`,
+      `Strictly preserve the original recall topic. Do NOT turn it into an academic essay.`,
+    ].join("\n");
+    jsonSchema = `{"prompt_text":"Concise 60-100w official PTE Core Write Email prompt","email_bullets":["Point 1","Point 2","Point 3"]}`;
+  } else if (examKey === "pte" && taskCode === "rts") {
+    taskGuidance = [
+      `Expand this bare PTE Core Respond to a Situation (rts) stub into a crisp 40–60 word (strictly <= 60 words) everyday/workplace situation (2–3 natural sentences) clearly stating the setting, who you are speaking to, and what you need to say.`,
+      `Strictly preserve the original recall topic.`,
+    ].join("\n");
+    jsonSchema = `{"audio_script":"Crisp 2-3 sentence everyday/workplace situation (40-60 words)"}`;
   } else if (examKey === "pte" && taskCode === "swt") {
     taskGuidance = [
-      `Expand this bare PTE Core Summarize Written Text (swt) stub into a coherent, realistic 130–190 word informational passage (2–3 short paragraphs separated by \\n\\n) strictly on the exact same topic.`,
+      `Expand this bare PTE Core Summarize Written Text (swt) stub into a coherent, realistic 130–195 word (strictly <= 200 words) informational passage (2–3 short paragraphs separated by \\n\\n) strictly on the exact same topic.`,
     ].join("\n");
-    jsonSchema = `{"passage_text":"Full 130-190 word informational passage separated by \\n\\n"}`;
+    jsonSchema = `{"passage_text":"Full 130-195 word informational passage separated by \\n\\n"}`;
   } else if (examKey === "pte" && taskCode === "sst") {
     taskGuidance = [
-      `Expand this bare PTE Core Summarize Spoken Text (sst) stub into a natural 120–170 word spoken workplace/community briefing or talk strictly on the exact same topic.`,
+      `Expand this bare PTE Core Summarize Spoken Text (sst) stub into a natural 110–160 word spoken workplace/community briefing or talk strictly on the exact same topic.`,
     ].join("\n");
-    jsonSchema = `{"audio_script":"Full 120-170 word natural spoken briefing"}`;
+    jsonSchema = `{"audio_script":"Full 110-160 word natural spoken briefing"}`;
   } else {
     // TCF Canada writing & speaking tasks (French)
     const isT3 = taskCode === "tcf_ee_t3";
     taskGuidance = [
-      `Expand this bare TCF Canada (${taskCode.toUpperCase()}) stub into a full, realistic official FEI/TCF Canada prompt in authentic French (3–5 sentences specifying the recipient/interlocutor, concrete situation/purpose, and expected elements).`,
+      `Expand this bare TCF Canada (${taskCode.toUpperCase()}) stub into a concise, realistic official FEI/TCF Canada prompt in authentic French matching the official brevity and structure below.`,
       `Strictly preserve the original recall topic.`,
       isT3
         ? `Also provide two short contrasting French opinion extracts ("doc1" and "doc2", ~65-85 words each) if missing or bare.`
@@ -199,16 +217,20 @@ async function expandBarePromptStub(
       .filter(Boolean)
       .join("\n");
     jsonSchema = isT3
-      ? `{"prompt_text":"Consigne officielle complète en français (3-5 phrases)...","doc1":"Document 1...","doc2":"Document 2...","fa_translation":"ترجمه روان فارسی"}`
-      : `{"prompt_text":"Consigne officielle complète en français (3-5 phrases)...","fa_translation":"ترجمه روان فارسی"}`;
+      ? `{"prompt_text":"Consigne officielle concise en français...","doc1":"Document 1...","doc2":"Document 2...","fa_translation":"ترجمه روان فارسی"}`
+      : `{"prompt_text":"Consigne officielle concise en français...","fa_translation":"ترجمه روان فارسی"}`;
   }
 
+  const goldBlock = formatGoldCalibrationBlock(examKey, taskCode);
   const llmPrompt = [
     `You are an official exam item editor for ${examKey.toUpperCase()} (${taskCode}).`,
     taskGuidance,
+    goldBlock,
     `\nRAW RECALL STUB (preserve topic & choices faithfully):\n${rawContext}`,
     `\nReturn ONLY valid JSON matching:\n${jsonSchema}`,
-  ].join("\n");
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const res = await callRepairLLM(llmPrompt);
   if (!res) return { expanded: false, fields };
@@ -221,8 +243,8 @@ async function expandBarePromptStub(
     }
   } else if (stubInfo.targetField === "audio_script") {
     const next = String(res.audio_script || res.transcript || "").trim();
-    const minNeeded = taskCode === "sst" ? 90 : 38;
-    if (countWords(next) >= Math.max(minNeeded, stubInfo.wordCount + 12)) {
+    const minNeeded = taskCode === "sst" ? 90 : 35;
+    if (countWords(next) >= Math.max(minNeeded, stubInfo.wordCount + 10)) {
       content.audio_script = next;
       content.transcript = next;
       if (taskCode === "rts" && (!content.prompt_text || countWords(String(content.prompt_text)) < 35)) {
@@ -232,7 +254,13 @@ async function expandBarePromptStub(
     }
   } else {
     const next = String(res.prompt_text || "").trim();
-    if (countWords(next) >= Math.max(36, stubInfo.wordCount + 12)) {
+    const minPromptWords =
+      taskCode === "celpip_s7" || taskCode === "tcf_eo_t1" || taskCode === "tcf_eo_t3"
+        ? 15
+        : taskCode === "celpip_s2" || taskCode === "celpip_s1"
+        ? 20
+        : 32;
+    if (countWords(next) >= Math.max(minPromptWords, stubInfo.wordCount + 8)) {
       content.prompt_text = next;
       fields.push(`prompt_text (expanded stub -> ${countWords(next)}w)`);
     }

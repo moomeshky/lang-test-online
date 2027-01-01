@@ -20,6 +20,7 @@ import {
   type AdminExamKey,
   type AdminTaskCapability,
 } from "@/lib/adminExamRegistry";
+import { formatGoldCalibrationBlock } from "@/lib/officialGoldExamples";
 
 const MODELS = [
   "gemini-3.5-flash-lite",
@@ -204,11 +205,12 @@ function buildPrompt(
 ): string {
   const spec = getCelpipTaskSpec(taskCode);
   const diff = DIFFICULTY_TIERS[difficultyTier];
+  const goldBlock = formatGoldCalibrationBlock("celpip", taskCode);
   const diffBlock = `\nTarget difficulty: ${diff.label} (${diff.clb}). ${diff.guidance}`;
   const catBlock = `\nTopic category: ${topicCategory} (ground the scenario naturally in this domain).`;
   const hint = topicHint ? `\nPreferred topic/theme: ${topicHint}` : "";
   const avoid = avoidList ? `\nAvoid repeating these existing titles: ${avoidList}` : "";
-  const meta = `${diffBlock}${catBlock}${hint}${avoid}`;
+  const meta = `${goldBlock}${diffBlock}${catBlock}${hint}${avoid}`;
 
   if (taskCode === "celpip_r1") {
     const pRange = `${spec?.minWords ?? 330}-${spec?.maxWords ?? 395}`;
@@ -298,14 +300,14 @@ Rules: Do NOT use photography words in image_prompt; keep it simple 2D cartoon.$
   if (taskCode === "celpip_w1") {
     return `Create ONE brand-new CELPIP Writing Task 1 (Email) prompt (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Full CELPIP email scenario ending with 3 clear bullet points to cover (150-200 words)","email_recipient":"e.g. Store Manager","email_tone":"formal|semi-formal|informal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"],"sample_answer":"${diff.clb} email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+{"title":"Short 3-5 word title","prompt_text":"Concise 3-4 sentence (40-65 words) CELPIP email scenario naming recipient and asking for 150-200 words","email_recipient":"e.g. Store Manager","email_tone":"formal|semi-formal|informal","email_bullets":["Bullet 1","Bullet 2","Bullet 3"],"sample_answer":"${diff.clb} email response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
 Choose an appropriate natural email_tone (formal, semi-formal, or informal) that genuinely fits the recipient and category.${meta}\nSeed: ${seed}`;
   }
 
   if (taskCode === "celpip_w2") {
     return `Create ONE brand-new CELPIP Writing Task 2 (Survey Response) prompt (${diff.clb}).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word title","prompt_text":"Survey title + context + Option A: ...\\nOption B: ...","survey_options":["Option A: ...","Option B: ..."],"sample_answer":"${diff.clb} survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
+{"title":"Short 3-5 word title","prompt_text":"Concise 3-4 sentence (45-75 words) survey scenario asking candidate to choose and explain reasons in 150-200 words","survey_options":["Clean 1-sentence description of first option WITHOUT 'Option A:' prefix","Clean 1-sentence description of second option WITHOUT 'Option B:' prefix"],"sample_answer":"${diff.clb} survey response (165-190 words)","explanation_fa":"نکته کوتاه فارسی"}
 ${meta}\nSeed: ${seed}`;
   }
 
@@ -412,7 +414,9 @@ function buildPteCorePrompt(
   topicCategory: TopicCategory
 ): string {
   const diff = DIFFICULTY_TIERS[difficultyTier];
+  const goldBlock = formatGoldCalibrationBlock("pte", taskCode);
   const meta = [
+    goldBlock,
     `\nTarget difficulty: ${diff.label} (${diff.clb}). ${diff.guidance}`,
     `Topic category: ${topicCategory} (practical everyday, community, or workplace context suitable for PTE Core — NOT Academic essay/lecture style).`,
     topicHint ? `Preferred topic/theme: ${topicHint}` : "",
@@ -438,7 +442,7 @@ Return ONLY valid JSON:
     case "rts":
       return `Create ONE brand-new PTE Core Respond to a Situation (rts) item (everyday/workplace scenario).
 Return ONLY valid JSON:
-{"title":"Short 3-5 word scenario title","prompt_text":"Listen to and read a description of a situation. You will have 20 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question.","audio_script":"45-70 word realistic everyday or workplace situation describing who you are talking to and what you need to say.","sample_answer":"Polite, natural 40-second spoken response (~90-110 words)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
+{"title":"Short 3-5 word scenario title","prompt_text":"Listen to and read a description of a situation. You will have 20 seconds to think about your answer. Then you will hear a beep. You will have 40 seconds to answer the question.","audio_script":"40-60 word realistic everyday or workplace situation describing who you are talking to and what you need to say.","sample_answer":"Polite, natural 40-second spoken response (~90-110 words)","explanation_fa":"نکته کوتاه فارسی"}${meta}`;
     case "asq":
       return `Create ONE brand-new PTE Core Answer Short Question (asq) item.
 Return ONLY valid JSON:
@@ -465,7 +469,7 @@ Rules: EXACTLY 4 blanks (index 1..4). word_bank MUST contain all 4 correct_answe
       return `Create ONE brand-new PTE Core Re-order Paragraphs (ro) item.
 Return ONLY valid JSON:
 {"title":"Short 3-5 word topic title","prompt_text":"The text boxes in the left panel have been placed in a random order. Restore the original order by dragging the text boxes from the left panel to the right panel.","paragraphs":[{"id":"A","text":"Sentence/paragraph 1 (topic intro)"},{"id":"B","text":"Sentence/paragraph 2 (logical follow-up with pronoun/connector)"},{"id":"C","text":"Sentence/paragraph 3"},{"id":"D","text":"Sentence/paragraph 4 (conclusion)"}],"correct_order":["A","B","C","D"],"explanation_fa":"توضیح ترتیب منطقی پاراگراف‌ها به فارسی"}
-Rules: 4 distinct paragraphs (total 110-150 words) with clear logical cohesion so only one order is correct.${meta}`;
+Rules: 4 distinct paragraphs (total 85-110 words, strictly <= 110 words) with clear logical cohesion so only one order is correct.${meta}`;
     case "mcm_r":
       return `Create ONE brand-new PTE Core Reading Multiple Choice, Multiple Answers (mcm_r) item.
 Return ONLY valid JSON:
@@ -588,7 +592,9 @@ function buildTcfPrompt(
 ): string {
   const cefr =
     difficultyTier === "easy" ? "A2–B1" : difficultyTier === "medium" ? "B2" : "C1";
+  const goldBlock = formatGoldCalibrationBlock("tcf", taskCode);
   const meta = [
+    goldBlock,
     `\nTarget CEFR level: ${cefr}. Write authentic Canadian/Standard French.`,
     `Topic category: ${topicCategory}.`,
     topicHint ? `Preferred topic/theme: ${topicHint}` : "",
