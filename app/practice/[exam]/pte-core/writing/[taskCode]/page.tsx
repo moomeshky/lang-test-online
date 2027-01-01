@@ -55,10 +55,20 @@ function PteCoreWritingContent() {
     };
 
     const initialQParam = searchParams.get("q");
-    const [view, setView] = useState<"catalog" | "runner">(initialQParam !== null ? "runner" : "catalog");
+    const initialQidParam = searchParams.get("qid");
+    const initialQParamRef = useRef<string | null>(initialQParam);
+    const initialQidParamRef = useRef<string | null>(initialQidParam);
+    const [view, setView] = useState<"catalog" | "runner">(
+        initialQParam !== null || Boolean(initialQidParam) ? "runner" : "catalog"
+    );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+    const questionsRef = useRef<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
+
+    useEffect(() => {
+        questionsRef.current = questions;
+    }, [questions]);
     const [text, setText] = useState("");
     const [isEvaluating, setIsEvaluating] = useState(false);
     const [evaluation, setEvaluation] = useState<WritingEvaluationResponse | null>(null);
@@ -167,7 +177,13 @@ function PteCoreWritingContent() {
                 setQuestions(items);
                 setIsLoading(false);
                 if (items.length > 0) {
-                    const startIdx = initialQParam !== null ? Math.min(Number(initialQParam) || 0, items.length - 1) : 0;
+                    const wantedQid = initialQidParamRef.current;
+                    const wantedQ = initialQParamRef.current;
+                    let startIdx = wantedQ !== null ? Math.min(Number(wantedQ) || 0, items.length - 1) : 0;
+                    if (wantedQid) {
+                        const foundById = items.findIndex((item) => item.id === wantedQid);
+                        if (foundById >= 0) startIdx = foundById;
+                    }
                     setCurrentIndex(startIdx);
                 }
             }
@@ -175,7 +191,7 @@ function PteCoreWritingContent() {
         return () => {
             alive = false;
         };
-    }, [taskCode, initialQParam]);
+    }, [taskCode]);
 
     // Bug 2 Fix: Scroll window to top on mount or question switch
     useEffect(() => {
@@ -184,16 +200,58 @@ function PteCoreWritingContent() {
         }
     }, [view, currentIndex]);
 
-    const handleStartPractice = (idx: number, _q: ExamQuestion) => {
-        if (!questions[idx]) return;
-        setCurrentIndex(idx);
+    // 1-click Browser Back / Forward support
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const onPopState = () => {
+            const sp = new URLSearchParams(window.location.search);
+            const nextQid = sp.get("qid");
+            const nextQIdx = sp.get("q");
+            if (!nextQid && nextQIdx === null) {
+                setView("catalog");
+                return;
+            }
+            const list = questionsRef.current;
+            if (list.length === 0) return;
+            let idx = nextQid ? list.findIndex((item) => item.id === nextQid) : -1;
+            if (idx < 0 && nextQIdx !== null) {
+                const parsed = Number(nextQIdx);
+                if (Number.isFinite(parsed) && parsed >= 0 && parsed < list.length) {
+                    idx = parsed;
+                }
+            }
+            if (idx >= 0 && list[idx]) {
+                setCurrentIndex(idx);
+                setText("");
+                setEvaluation(null);
+                setEvalError("");
+                setView("runner");
+            }
+        };
+        window.addEventListener("popstate", onPopState);
+        return () => window.removeEventListener("popstate", onPopState);
+    }, []);
+
+    const handleStartPractice = (idx: number, launchedQ: ExamQuestion) => {
+        const list = questionsRef.current.length > 0 ? questionsRef.current : questions;
+        const matchedIdx = launchedQ ? list.findIndex((item) => item.id === launchedQ.id) : -1;
+        const safeIdx = matchedIdx >= 0 ? matchedIdx : idx;
+        const q = list[safeIdx] || launchedQ;
+        if (!q) return;
+        setCurrentIndex(safeIdx);
         setText("");
         setEvaluation(null);
         setEvalError("");
         setView("runner");
         const modeStr = isSimulation ? "simulator" : "practice";
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeStr}`);
+            const qs = new URLSearchParams(
+                typeof window !== "undefined" ? window.location.search : searchParams.toString()
+            );
+            qs.set("qid", q.id);
+            qs.set("q", String(safeIdx));
+            qs.set("mode", modeStr);
+            window.history.pushState(null, "", `${window.location.pathname}?${qs.toString()}`);
         } catch {}
     };
 
@@ -201,19 +259,32 @@ function PteCoreWritingContent() {
         setView("catalog");
         const modeStr = isSimulation ? "simulator" : "practice";
         try {
-            window.history.pushState(null, "", `${window.location.pathname}?mode=${modeStr}`);
+            const qs = new URLSearchParams(
+                typeof window !== "undefined" ? window.location.search : searchParams.toString()
+            );
+            qs.delete("q");
+            qs.delete("qid");
+            qs.set("mode", modeStr);
+            window.history.replaceState(null, "", `${window.location.pathname}?${qs.toString()}`);
         } catch {}
     };
 
     const handleSelectIndex = (idx: number) => {
-        if (!questions[idx]) return;
+        const nextQ = questions[idx];
+        if (!nextQ) return;
         setCurrentIndex(idx);
         setText("");
         setEvaluation(null);
         setEvalError("");
         const modeStr = isSimulation ? "simulator" : "practice";
         try {
-            window.history.replaceState(null, "", `${window.location.pathname}?q=${idx}&mode=${modeStr}`);
+            const qs = new URLSearchParams(
+                typeof window !== "undefined" ? window.location.search : searchParams.toString()
+            );
+            qs.set("qid", nextQ.id);
+            qs.set("q", String(idx));
+            qs.set("mode", modeStr);
+            window.history.replaceState(null, "", `${window.location.pathname}?${qs.toString()}`);
         } catch {}
     };
 

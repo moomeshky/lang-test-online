@@ -64,6 +64,7 @@ export default function AdminStudioPage() {
   const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk" | "quarantine">("create");
   const [text, setText] = useState("");
   const [loadedQuestion, setLoadedQuestion] = useState<StudioRow | null>(null);
+  const [loadedSaveBusy, setLoadedSaveBusy] = useState(false);
   const [loadedStatusBusy, setLoadedStatusBusy] = useState(false);
   const [repairToast, setRepairToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [examOverride, setExamOverride] = useState<"auto" | "celpip" | "pte" | "tcf">("celpip");
@@ -708,6 +709,85 @@ export default function AdminStudioPage() {
     }
   };
 
+  const handleSaveLoadedQuestion = async () => {
+    if (!loadedQuestion) return;
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setRepairToast({ type: "error", text: "متن سوال نمی‌تواند خالی باشد." });
+      return;
+    }
+    setLoadedSaveBusy(true);
+    setError("");
+    setWarnings([]);
+    setRepairToast(null);
+    try {
+      const nextTaskCode = (taskOverride || loadedQuestion.task_code || "").trim().toLowerCase();
+      const prevContent =
+        loadedQuestion.content && typeof loadedQuestion.content === "object"
+          ? { ...loadedQuestion.content }
+          : {};
+      const nextContent: Record<string, any> = { ...prevContent };
+
+      if (typeof prevContent.prompt_text === "string" && prevContent.prompt_text.trim()) {
+        nextContent.prompt_text = trimmed;
+      } else if (typeof prevContent.passage_text === "string" && prevContent.passage_text.trim()) {
+        nextContent.passage_text = trimmed;
+      } else if (typeof prevContent.audio_script === "string" && prevContent.audio_script.trim()) {
+        nextContent.audio_script = trimmed;
+      } else if (typeof prevContent.transcript === "string" && prevContent.transcript.trim()) {
+        nextContent.transcript = trimmed;
+      } else if (
+        /^(rs|sst|mcm_l|fib_l|mcs_l|smw|hiw|wfd|celpip_l|tcf_l)/i.test(nextTaskCode)
+      ) {
+        nextContent.audio_script = trimmed;
+      } else if (
+        /^(ra|swt|fib_rw|fib_r|mcm_r|mcs_r|celpip_r|tcf_r)/i.test(nextTaskCode)
+      ) {
+        nextContent.passage_text = trimmed;
+      } else {
+        nextContent.prompt_text = trimmed;
+      }
+
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({
+          id: loadedQuestion.id,
+          action: "update",
+          task_code: nextTaskCode || undefined,
+          content: nextContent,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || "خطا در ذخیره ویرایش سوال");
+      }
+
+      catalogCache.invalidate();
+      const updatedRow: StudioRow = data.row || {
+        ...loadedQuestion,
+        task_code: nextTaskCode || loadedQuestion.task_code,
+        content: nextContent,
+      };
+      setLoadedQuestion(updatedRow);
+      setRows((prev) => prev.map((r) => (r.id === updatedRow.id ? { ...r, ...updatedRow } : r)));
+      setBankRows((prev) => prev.map((r) => (r.id === updatedRow.id ? { ...r, ...updatedRow } : r)));
+      setBankRefreshKey((k) => k + 1);
+      await refreshQuarantineList();
+      setRepairToast({
+        type: "success",
+        text: "✅ تغییرات با موفقیت ذخیره شد.",
+      });
+    } catch (err) {
+      setRepairToast({
+        type: "error",
+        text: err instanceof Error ? err.message : "خطا در ذخیره ویرایش سوال",
+      });
+    } finally {
+      setLoadedSaveBusy(false);
+    }
+  };
+
   const handleLoadedQuestionStatus = async (action: "publish" | "quarantine") => {
     if (!loadedQuestion) return;
     setLoadedStatusBusy(true);
@@ -1022,7 +1102,16 @@ export default function AdminStudioPage() {
                 <>
                   <button
                     type="button"
-                    disabled={repairBusyId === loadedQuestion.id || loadedStatusBusy}
+                    disabled={loadedSaveBusy || loadedStatusBusy || repairBusyId === loadedQuestion.id || !text.trim()}
+                    onClick={handleSaveLoadedQuestion}
+                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
+                  >
+                    {loadedSaveBusy ? "در حال ذخیره..." : "ذخیره ویرایش"}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={repairBusyId === loadedQuestion.id || loadedStatusBusy || loadedSaveBusy}
                     onClick={() => handleAutoRepair(loadedQuestion.id)}
                     className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
                   >
@@ -1034,7 +1123,7 @@ export default function AdminStudioPage() {
                   {loadedQuestion.status !== "published" ? (
                     <button
                       type="button"
-                      disabled={loadedStatusBusy || repairBusyId === loadedQuestion.id}
+                      disabled={loadedStatusBusy || loadedSaveBusy || repairBusyId === loadedQuestion.id}
                       onClick={() => handleLoadedQuestionStatus("publish")}
                       className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
                     >
@@ -1043,7 +1132,7 @@ export default function AdminStudioPage() {
                   ) : (
                     <button
                       type="button"
-                      disabled={loadedStatusBusy || repairBusyId === loadedQuestion.id}
+                      disabled={loadedStatusBusy || loadedSaveBusy || repairBusyId === loadedQuestion.id}
                       onClick={() => handleLoadedQuestionStatus("quarantine")}
                       className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm disabled:opacity-50 cursor-pointer shadow-xs transition"
                     >

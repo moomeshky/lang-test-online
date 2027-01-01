@@ -1,7 +1,7 @@
 "use client";
 
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import {
   Sparkles,
@@ -155,8 +155,11 @@ function PteCoreSpeakingContent() {
       };
 
   const initialQParam = searchParams.get("q");
+  const initialQidParam = searchParams.get("qid");
+  const initialQParamRef = useRef<string | null>(initialQParam);
+  const initialQidParamRef = useRef<string | null>(initialQidParam);
   const [view, setView] = useState<"catalog" | "runner">(
-    initialQParam !== null ? "runner" : "catalog"
+    initialQParam !== null || Boolean(initialQidParam) ? "runner" : "catalog"
   );
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -209,21 +212,6 @@ function PteCoreSpeakingContent() {
   };
 
   useEffect(() => {
-    const qParam = searchParams.get("q");
-    if (qParam !== null) {
-      const parsedIdx = Number(qParam) ? Number(qParam) : 0;
-      const idx = Math.max(
-        0,
-        Math.min(parsedIdx, questions.length > 0 ? questions.length - 1 : 0)
-      );
-      setCurrentIndex(idx);
-      setView("runner");
-    } else {
-      setView("catalog");
-    }
-  }, [searchParams, questions.length]);
-
-  useEffect(() => {
     let alive = true;
     setIsLoading(true);
     loadQuestionsByTask("pte", "speaking", taskCode).then((items) => {
@@ -231,11 +219,16 @@ function PteCoreSpeakingContent() {
         setQuestions(items);
         setIsLoading(false);
         if (items.length > 0) {
-          const parsedStart = Number(initialQParam) ? Number(initialQParam) : 0;
-          const startIdx =
-            initialQParam !== null
-              ? Math.min(parsedStart, items.length - 1)
+          const wantedQid = initialQidParamRef.current;
+          const wantedQ = initialQParamRef.current;
+          let startIdx =
+            wantedQ !== null
+              ? Math.min(Number(wantedQ) || 0, items.length - 1)
               : 0;
+          if (wantedQid) {
+            const foundById = items.findIndex((item) => item.id === wantedQid);
+            if (foundById >= 0) startIdx = foundById;
+          }
           setCurrentIndex(startIdx);
           const q = items[startIdx];
           setPrepSeconds(
@@ -267,6 +260,59 @@ function PteCoreSpeakingContent() {
   // Full unfiltered bank passed to TaskQuestionCatalog; activeQuestions holds the filtered/sorted sequence for Next/Prev
   const [activeQuestions, setActiveQuestions] = useState<ExamQuestion[]>([]);
   const navQuestions = activeQuestions.length > 0 ? activeQuestions : questions;
+  const navQuestionsRef = useRef<ExamQuestion[]>([]);
+
+  useEffect(() => {
+    navQuestionsRef.current = navQuestions;
+  }, [navQuestions]);
+
+  // 1-click Browser Back / Forward support
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPopState = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const nextQid = sp.get("qid");
+      const nextQIdx = sp.get("q");
+      if (!nextQid && nextQIdx === null) {
+        resetEvaluationState();
+        setShowTranscript(false);
+        setIsPrepPaused(false);
+        setView("catalog");
+        return;
+      }
+      const list = navQuestionsRef.current;
+      if (list.length === 0) return;
+      let idx = nextQid ? list.findIndex((item) => item.id === nextQid) : -1;
+      if (idx < 0 && nextQIdx !== null) {
+        const parsed = Number(nextQIdx);
+        if (Number.isFinite(parsed) && parsed >= 0 && parsed < list.length) {
+          idx = parsed;
+        }
+      }
+      if (idx >= 0 && list[idx]) {
+        const q = list[idx];
+        resetEvaluationState();
+        setShowTranscript(false);
+        setIsPrepPaused(false);
+        setCurrentIndex(idx);
+        setPrepSeconds(
+          getDefaultPrepSeconds(taskCode, q.prep_seconds ?? taskDef?.prep)
+        );
+        setRecordSeconds(
+          getDefaultRecordSeconds(
+            taskCode,
+            q.duration_seconds ?? taskDef?.duration
+          )
+        );
+        setAudioInstanceKey((k) => k + 1);
+        setStatus(getInitialStatusForTask(taskCode));
+        setView("runner");
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [taskCode, taskDef?.prep, taskDef?.duration]);
 
   const handleOrderedQuestionsChange = React.useCallback(
     (ordered: ExamQuestion[]) => {
@@ -284,9 +330,10 @@ function PteCoreSpeakingContent() {
   );
 
   const handleStartPractice = (idx: number, launchedQ: ExamQuestion) => {
-    const q = launchedQ || navQuestions[idx];
+    const list = navQuestionsRef.current.length > 0 ? navQuestionsRef.current : navQuestions;
+    const q = launchedQ || list[idx];
     if (!q) return;
-    const matchedIdx = navQuestions.findIndex((item) => item.id === q.id);
+    const matchedIdx = list.findIndex((item) => item.id === q.id);
     const safeIdx = matchedIdx >= 0 ? matchedIdx : idx;
     resetEvaluationState();
     setShowTranscript(false);
@@ -302,7 +349,15 @@ function PteCoreSpeakingContent() {
     setStatus(getInitialStatusForTask(taskCode));
     setView("runner");
     const modeStr = isSimulation ? "simulator" : "practice";
-    router.push(`/practice/pte-core/speaking/${taskCode}?q=${safeIdx}&mode=${modeStr}`);
+    try {
+      const qs = new URLSearchParams(
+        typeof window !== "undefined" ? window.location.search : searchParams.toString()
+      );
+      qs.set("qid", q.id);
+      qs.set("q", String(safeIdx));
+      qs.set("mode", modeStr);
+      window.history.pushState(null, "", `${window.location.pathname}?${qs.toString()}`);
+    } catch {}
   };
 
   const handleBackToList = () => {
@@ -311,7 +366,15 @@ function PteCoreSpeakingContent() {
     setIsPrepPaused(false);
     setView("catalog");
     const modeStr = isSimulation ? "simulator" : "practice";
-    router.replace(`/practice/pte-core/speaking/${taskCode}?mode=${modeStr}`);
+    try {
+      const qs = new URLSearchParams(
+        typeof window !== "undefined" ? window.location.search : searchParams.toString()
+      );
+      qs.delete("q");
+      qs.delete("qid");
+      qs.set("mode", modeStr);
+      window.history.replaceState(null, "", `${window.location.pathname}?${qs.toString()}`);
+    } catch {}
   };
 
   const handleSelectIndex = (idx: number) => {
@@ -330,7 +393,15 @@ function PteCoreSpeakingContent() {
     setAudioInstanceKey((k) => k + 1);
     setStatus(getInitialStatusForTask(taskCode));
     const modeStr = isSimulation ? "simulator" : "practice";
-    router.replace(`/practice/pte-core/speaking/${taskCode}?q=${idx}&mode=${modeStr}`);
+    try {
+      const qs = new URLSearchParams(
+        typeof window !== "undefined" ? window.location.search : searchParams.toString()
+      );
+      qs.set("qid", q.id);
+      qs.set("q", String(idx));
+      qs.set("mode", modeStr);
+      window.history.replaceState(null, "", `${window.location.pathname}?${qs.toString()}`);
+    } catch {}
   };
 
   const handleSkipAudio = () => {

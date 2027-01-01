@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, Sparkles, Loader2 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
@@ -92,8 +92,13 @@ function CelpipWritingContent() {
         initialQParam !== null || Boolean(targetQuestionId) ? "runner" : "catalog"
     );
     const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+    const questionsRef = useRef<ExamQuestion[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [currentIndex, setCurrentIndex] = useState(initialQParam ? Number(initialQParam) || 0 : 0);
+
+    useEffect(() => {
+        questionsRef.current = questions;
+    }, [questions]);
     const [text, setText] = useState("");
     const [selectedOption, setSelectedOption] = useState<"A" | "B" | null>(null);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
@@ -143,15 +148,58 @@ function CelpipWritingContent() {
         }
     }, [view, currentIndex]);
 
-    const handleStartPractice = (idx: number, _q: ExamQuestion) => {
-        if (!questions[idx]) return;
+    // 1-click Browser Back / Forward support
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+        const onPopState = () => {
+            const sp = new URLSearchParams(window.location.search);
+            const nextQid = sp.get("qid");
+            const nextQIdx = sp.get("q");
+            if (!nextQid && nextQIdx === null) {
+                resetEvaluationState();
+                setView("catalog");
+                return;
+            }
+            const list = questionsRef.current;
+            if (list.length === 0) return;
+            let idx = nextQid ? list.findIndex((item) => item.id === nextQid) : -1;
+            if (idx < 0 && nextQIdx !== null) {
+                const parsed = Number(nextQIdx);
+                if (Number.isFinite(parsed) && parsed >= 0 && parsed < list.length) {
+                    idx = parsed;
+                }
+            }
+            if (idx >= 0 && list[idx]) {
+                resetEvaluationState();
+                setCurrentIndex(idx);
+                setText("");
+                setSelectedOption(null);
+                setView("runner");
+            }
+        };
+        window.addEventListener("popstate", onPopState);
+        return () => window.removeEventListener("popstate", onPopState);
+    }, []);
+
+    const handleStartPractice = (idx: number, launchedQ: ExamQuestion) => {
+        const list = questionsRef.current.length > 0 ? questionsRef.current : questions;
+        const matchedIdx = launchedQ ? list.findIndex((item) => item.id === launchedQ.id) : -1;
+        const safeIdx = matchedIdx >= 0 ? matchedIdx : idx;
+        const q = list[safeIdx] || launchedQ;
+        if (!q) return;
         resetEvaluationState();
-        setCurrentIndex(idx);
+        setCurrentIndex(safeIdx);
         setText("");
         setSelectedOption(null);
         setView("runner");
         try {
-            window.history.pushState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
+            const qs = new URLSearchParams(
+                typeof window !== "undefined" ? window.location.search : searchParams.toString()
+            );
+            qs.set("qid", q.id);
+            qs.set("q", String(safeIdx));
+            qs.set("mode", modeParamValue);
+            window.history.pushState(null, "", `${window.location.pathname}?${qs.toString()}`);
         } catch {}
     };
 
@@ -160,20 +208,31 @@ function CelpipWritingContent() {
         setView("catalog");
         if (typeof window !== "undefined") {
             try {
-                window.history.pushState(null, "", `/practice/celpip/writing/${taskNum}?mode=${modeParamValue}`);
+                const qs = new URLSearchParams(window.location.search);
+                qs.delete("q");
+                qs.delete("qid");
+                qs.set("mode", modeParamValue);
+                window.history.replaceState(null, "", `${window.location.pathname}?${qs.toString()}`);
             } catch {}
             window.dispatchEvent(new CustomEvent("practice-submission-created"));
         }
     };
 
     const handleSelectIndex = (idx: number) => {
-        if (!questions[idx]) return;
+        const nextQ = questions[idx];
+        if (!nextQ) return;
         resetEvaluationState();
         setCurrentIndex(idx);
         setText("");
         setSelectedOption(null);
         try {
-            window.history.replaceState(null, "", `/practice/celpip/writing/${taskNum}?q=${idx}&mode=${modeParamValue}`);
+            const qs = new URLSearchParams(
+                typeof window !== "undefined" ? window.location.search : searchParams.toString()
+            );
+            qs.set("qid", nextQ.id);
+            qs.set("q", String(idx));
+            qs.set("mode", modeParamValue);
+            window.history.replaceState(null, "", `${window.location.pathname}?${qs.toString()}`);
         } catch {}
     };
 
