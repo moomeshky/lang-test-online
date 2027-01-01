@@ -283,6 +283,12 @@ function validatePteCoreTask(
     }
 
     case "ro": {
+      const reorderItems = Array.isArray(c.reorder_items)
+        ? c.reorder_items.map((x: any) => String(x || "").trim()).filter(Boolean)
+        : [];
+      if (reorderItems.length >= 4) {
+        break;
+      }
       const paras = Array.isArray(c.paragraphs)
         ? c.paragraphs
         : Array.isArray(c.items)

@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "GEMINI_API_KEY missing" }, { status: 500 });
     }
 
-    // 2. Build concise explanation prompt grounded in the exact question
+    // 2. Build concise explanation prompt grounded in the exact question (supports MCQ, RO, FIB, HIW)
     const sourceText = String(
       content.passage_text || content.audio_script || content.transcript || content.document_2 || ""
     ).trim();
@@ -117,18 +117,67 @@ export async function POST(req: NextRequest) {
       : content.correct_answer ?? content.correct_answers;
     const correctList = Array.isArray(rawCorrect) ? rawCorrect : rawCorrect ? [rawCorrect] : [];
 
+    const roParts: string[] = [];
+    if (Array.isArray(content.reorder_items) && content.reorder_items.length > 0) {
+      roParts.push(
+        `CORRECT PARAGRAPH ORDER:\n${content.reorder_items
+          .map((t: any, i: number) => `${i + 1}. ${String(t || "").trim()}`)
+          .join("\n")}`
+      );
+    } else if (Array.isArray(content.paragraphs) && content.paragraphs.length > 0) {
+      roParts.push(
+        `PARAGRAPHS:\n${content.paragraphs
+          .map((p: any, i: number) =>
+            typeof p === "string"
+              ? `${i + 1}. ${p}`
+              : `[${p?.label || p?.id || i + 1}] ${String(p?.text || p?.content || "").trim()}`
+          )
+          .join("\n")}`
+      );
+      if (Array.isArray(content.correct_order) && content.correct_order.length > 0) {
+        roParts.push(`CORRECT ORDER: ${content.correct_order.join(" → ")}`);
+      }
+    }
+
+    const fibList = Array.isArray(content.blanks) && content.blanks.length > 0
+      ? content.blanks
+      : Array.isArray(content.dropdown_gaps) && content.dropdown_gaps.length > 0
+      ? content.dropdown_gaps
+      : [];
+    const fibBlock =
+      fibList.length > 0
+        ? `BLANKS & ANSWERS:\n${fibList
+            .map(
+              (b: any, i: number) =>
+                `Blank ${b?.index ?? i + 1}: answer="${b?.correct_answer ?? b?.answer ?? ""}"${
+                  Array.isArray(b?.options) && b.options.length > 0
+                    ? ` | options=${JSON.stringify(b.options)}`
+                    : ""
+                }`
+            )
+            .join("\n")}`
+        : "";
+
+    const tc = String(row.task_code || "").toLowerCase();
+    const taskSpecificGuidance =
+      tc === "ro" || tc === "rop" || tc === "reorder_paragraphs"
+        ? `- Explain in Persian (3–5 short bullets, 70–130 words) WHY this exact paragraph order is logically correct (topic sentence intro, pronoun/connector links between each adjacent pair).`
+        : tc.startsWith("fib")
+        ? `- Explain in Persian concisely for each blank why the correct word fits grammatically/semantically and why key distractors fail.`
+        : `- Explain clearly in Persian (3–6 short bullet points, total 70–140 words):\n  1) چرا گزینه(های) صحیح درست هستند (با ارجاع مستقیم به جمله یا دلیل داخل متن).\n  2) چرا گزینه‌های نادرست غلط هستند (اشاره کوتاه به تله یا تناقض هر گزینه اشتباه).`;
+
     const prompt = [
       `You are an expert ${String(row.exam_type || "PTE Core").toUpperCase()} (${row.task_code}) instructor explaining an exam answer in clear, natural, concise Persian (فارسی).`,
       sourceText ? `PASSAGE / TRANSCRIPT:\n${sourceText.slice(0, 3000)}` : "",
       questionPrompt ? `QUESTION:\n${questionPrompt}` : "",
+      ...roParts,
+      fibBlock,
       options.length > 0
         ? `OPTIONS:\n${options.map((o, i) => `${i + 1}. ${o}`).join("\n")}`
         : "",
       correctList.length > 0 ? `CORRECT ANSWER(S): ${JSON.stringify(correctList)}` : "",
       `INSTRUCTIONS:`,
-      `- Explain clearly in Persian (3–6 short bullet points, total 70–140 words):`,
-      `  1) چرا گزینه(های) صحیح درست هستند (با ارجاع مستقیم به جمله یا دلیل داخل متن).`,
-      `  2) چرا گزینه‌های نادرست غلط هستند (اشاره کوتاه به تله یا تناقض هر گزینه اشتباه).`,
+      taskSpecificGuidance,
       `- Return plain Persian text only (no markdown code fences, no English intro).`,
     ]
       .filter(Boolean)

@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Sparkles, Loader2 } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
+import { getSupabaseClient } from "@/lib/supabase";
+import { usePlatform } from "@/components/PlatformContext";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
 import PteCoreMediaPlayer from "./PteCoreMediaPlayer";
@@ -58,16 +61,111 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function Explanation({ q }: { q: ExamQuestion }) {
-  if (!q.content.explanation_fa) return null;
+function Explanation({
+  q,
+  allowOnDemand = true,
+}: {
+  q: ExamQuestion;
+  allowOnDemand?: boolean;
+}) {
+  const [generated, setGenerated] = useState<string>("");
+  const [loading, setLoading] = useState(false);
+  const [errMsg, setErrMsg] = useState("");
+  const { openAuthModal } = usePlatform();
+
+  useEffect(() => {
+    setGenerated("");
+    setLoading(false);
+    setErrMsg("");
+  }, [q.id]);
+
+  const resolved = (generated || q.content.explanation_fa || "").trim();
+
+  if (resolved) {
+    return (
+      <div
+        dir="rtl"
+        className="p-4 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/35 border border-indigo-200/80 dark:border-indigo-800/60 text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line space-y-1"
+      >
+        <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
+          💡 توضیح فارسی پاسخ:
+        </div>
+        <p>{resolved}</p>
+      </div>
+    );
+  }
+
+  if (!allowOnDemand) return null;
+
+  const handleRequest = async () => {
+    setLoading(true);
+    setErrMsg("");
+    try {
+      const sb = getSupabaseClient();
+      const token = (await sb?.auth.getSession())?.data.session?.access_token;
+      if (!token) {
+        openAuthModal?.();
+        setErrMsg("برای مشاهده توضیح فارسی پاسخ لطفاً ابتدا وارد حساب کاربری شوید.");
+        return;
+      }
+      const res = await fetch("/api/ai/explain-question", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ questionId: q.id, itemIndex: 0 }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.explanation_fa) {
+        throw new Error(data?.error || "خطا در دریافت توضیح فارسی");
+      }
+      setGenerated(String(data.explanation_fa));
+    } catch (err) {
+      setErrMsg(err instanceof Error ? err.message : "خطا در دریافت توضیح فارسی");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="p-4 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line">
-      💡 {q.content.explanation_fa}
+    <div dir="rtl" className="pt-1 space-y-1.5">
+      <button
+        type="button"
+        disabled={loading}
+        onClick={handleRequest}
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 text-xs font-bold transition cursor-pointer disabled:opacity-60"
+      >
+        {loading ? (
+          <>
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            <span>در حال تولید توضیح فارسی...</span>
+          </>
+        ) : (
+          <>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>توضیح فارسی پاسخ</span>
+          </>
+        )}
+      </button>
+      {errMsg && (
+        <p className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+          {errMsg}
+        </p>
+      )}
     </div>
   );
 }
 
-function ScoreBar({ right, total }: { right: number; total: number }) {
+function ScoreBar({
+  right,
+  total,
+  hidePct = false,
+}: {
+  right: number;
+  total: number;
+  hidePct?: boolean;
+}) {
   const pct = total ? Math.round((right / total) * 100) : 0;
   return (
     <div className="flex items-center gap-3">
@@ -80,10 +178,83 @@ function ScoreBar({ right, total }: { right: number; total: number }) {
               : "bg-rose-50 text-rose-700 border-rose-100"
         }`}
       >
-        {right}/{total} · {pct}%
+        {hidePct ? `${right}/${total}` : `${right}/${total} · ${pct}%`}
       </span>
     </div>
   );
+}
+
+/**
+ * Resolves the canonical ordered paragraph list for PTE Core Re-order Paragraphs (RO)
+ * from any supported schema:
+ *  - content.reorder_items: string[]
+ *  - content.paragraphs: [{ label?: string, id?: string, text?: string }] + content.correct_order: string[]
+ *  - content.items / content.sentences + content.correct_order / content.correct_answer
+ */
+function resolveReorderCorrectItems(content: Record<string, any>): string[] {
+  if (Array.isArray(content.reorder_items) && content.reorder_items.length >= 2) {
+    const cleaned = content.reorder_items.map((x: any) => String(x || "").trim()).filter(Boolean);
+    if (cleaned.length >= 2) return cleaned;
+  }
+
+  const rawList: any[] = Array.isArray(content.paragraphs)
+    ? content.paragraphs
+    : Array.isArray(content.items)
+    ? content.items
+    : Array.isArray(content.sentences)
+    ? content.sentences
+    : [];
+
+  if (rawList.length < 2) return [];
+
+  const normalized = rawList
+    .map((p: any, idx: number) => {
+      if (typeof p === "string") {
+        return { key: String(idx + 1), altKey: String.fromCharCode(65 + idx), text: p.trim() };
+      }
+      const text = String(p?.text ?? p?.content ?? "").trim();
+      const key = String(p?.label ?? p?.id ?? idx + 1).trim();
+      const altKey = String(p?.id ?? p?.label ?? String.fromCharCode(65 + idx)).trim();
+      return { key, altKey, text };
+    })
+    .filter((x) => x.text.length > 0);
+
+  if (normalized.length < 2) return [];
+
+  const rawOrder: any[] = Array.isArray(content.correct_order)
+    ? content.correct_order
+    : Array.isArray(content.correct_answer)
+    ? content.correct_answer
+    : [];
+
+  if (rawOrder.length >= 2) {
+    const ordered: string[] = [];
+    const usedIndices = new Set<number>();
+    for (const token of rawOrder) {
+      const t = String(token ?? "").trim();
+      if (!t) continue;
+      let matchIdx = normalized.findIndex(
+        (item, i) =>
+          !usedIndices.has(i) &&
+          (item.key.toLowerCase() === t.toLowerCase() || item.altKey.toLowerCase() === t.toLowerCase())
+      );
+      if (matchIdx < 0 && /^\d+$/.test(t)) {
+        const oneBased = Number(t) - 1;
+        if (oneBased >= 0 && oneBased < normalized.length && !usedIndices.has(oneBased)) {
+          matchIdx = oneBased;
+        }
+      }
+      if (matchIdx >= 0) {
+        usedIndices.add(matchIdx);
+        ordered.push(normalized[matchIdx].text);
+      }
+    }
+    if (ordered.length === normalized.length) {
+      return ordered;
+    }
+  }
+
+  return normalized.map((x) => x.text);
 }
 
 /* ---------------- Gap-based (FIB-RW, FIB-R, FIB-L) ---------------- */
@@ -496,7 +667,7 @@ function ReorderEngine({
   q: ExamQuestion;
   mode?: "simulator" | "practice";
 }) {
-  const correct = q.content.reorder_items ?? [];
+  const correct = useMemo(() => resolveReorderCorrectItems(q.content as Record<string, any>), [q.content]);
   const isPte = q.exam_type === "pte";
   const isSimulator = mode === "simulator";
   const [order, setOrder] = useState<string[]>([]);
@@ -810,7 +981,7 @@ function ReorderEngine({
             </>
           ) : (
             <>
-              <ScoreBar right={targetPairs} total={correct.length - 1} />
+              <ScoreBar right={targetPairs} total={correct.length - 1} hidePct />
               <span className="text-xs text-slate-500">
                 امتیاز جفت‌های متوالی (Adjacent Pairs: {targetPairs}/{correct.length - 1})
               </span>
@@ -831,7 +1002,29 @@ function ReorderEngine({
             </>
           )}
         </div>
-        {(checked || (!isSimulator && showHint)) && <Explanation q={q} />}
+        {checked && (
+          <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200/80 dark:border-emerald-800/60 space-y-2.5">
+            <div dir="rtl" className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+              ✓ ترتیب صحیح پاراگراف‌ها (Correct Order):
+            </div>
+            <ol dir="ltr" className="space-y-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100">
+              {correct.map((para, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/85 dark:bg-slate-900/70 border border-emerald-200/70 dark:border-emerald-900/60"
+                >
+                  <span className="w-5 h-5 rounded-md bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    {idx + 1}
+                  </span>
+                  <span className="leading-relaxed">{para}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {(checked || (!isSimulator && showHint)) && (
+          <Explanation q={q} allowOnDemand={checked} />
+        )}
       </div>
     );
   }
@@ -954,7 +1147,7 @@ function ReorderEngine({
           </button>
         ) : (
           <>
-            <ScoreBar right={pairs} total={correct.length - 1} />
+            <ScoreBar right={pairs} total={correct.length - 1} hidePct />
             <span className="text-xs text-slate-500">
               امتیاز جفت‌های متوالی (Adjacent Pairs: {pairs}/{correct.length - 1})
             </span>
