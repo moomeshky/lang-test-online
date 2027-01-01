@@ -81,3 +81,31 @@ export function cleanQuestionDisplayTitle(
     .trim();
   return numStr ? `Question #${numStr}` : "Question";
 }
+
+/**
+ * Formats a CELPIP header like "Speaking Task 1: Giving Advice" without ever
+ * duplicating the task prefix (e.g. prevents "Speaking Task 1: Speaking Task 1 (Advice)").
+ */
+export function formatCelpipTaskHeaderTitle(
+  prefix: string,
+  rawTaskTitle: string | null | undefined,
+  fallbackSubtitle: string
+): string {
+  let sub = String(rawTaskTitle || "").trim();
+  for (let pass = 0; pass < 3; pass++) {
+    const before = sub;
+    sub = sub
+      .replace(
+        /^(?:CELPIP\s+)?(?:(?:Speaking|Writing|Reading|Listening)\s+)?(?:Task|Part)\s*\d+\s*(?:[:\-–—·]+\s*)?/i,
+        ""
+      )
+      .trim();
+    if (sub === before) break;
+  }
+  // Unwrap bare outer parentheses left after stripping prefix, e.g. "(Advice)" -> "Advice"
+  if (/^\([^()]{2,60}\)$/.test(sub)) {
+    sub = sub.slice(1, -1).trim();
+  }
+  const finalSub = sub || fallbackSubtitle;
+  return finalSub ? `${prefix}: ${finalSub}` : prefix;
+}

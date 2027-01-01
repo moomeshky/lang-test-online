@@ -118,10 +118,10 @@ export default function AdminInlineQuestionToolbar({
   return (
     <div
       dir="rtl"
-      className={`inline-flex flex-wrap items-center gap-1.5 px-2 py-1 rounded-lg border border-dashed border-slate-300/90 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900/80 text-[11px] font-bold ${className}`}
+      className={`flex flex-wrap items-center gap-1 sm:gap-1.5 max-w-full px-2 py-1 rounded-lg border border-dashed border-slate-300/90 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900/80 text-[10px] sm:text-[11px] font-bold ${className}`}
       title={`Admin Quick Actions — ID: ${questionId}`}
     >
-      <span className="text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 select-none">
+      <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 select-none shrink-0">
         Admin
       </span>
 
@@ -142,9 +142,9 @@ export default function AdminInlineQuestionToolbar({
             type="button"
             disabled={busyAction !== null}
             onClick={() => runAdminAction("quarantine")}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/90 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 dark:text-amber-300 dark:border-amber-800/80 transition cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/90 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 dark:text-amber-300 dark:border-amber-800/80 transition cursor-pointer disabled:opacity-50 whitespace-nowrap"
           >
-            <ArchiveRestore className="w-3 h-3" />
+            <ArchiveRestore className="w-3 h-3 shrink-0" />
             <span>{busyAction === "quarantine" ? "..." : "بازگشت به قرنطینه"}</span>
           </button>
 
@@ -152,10 +152,10 @@ export default function AdminInlineQuestionToolbar({
             href={studioEditHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/90 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 dark:text-indigo-300 dark:border-indigo-800/80 transition"
+            className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/90 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 dark:text-indigo-300 dark:border-indigo-800/80 transition whitespace-nowrap"
           >
             <span>ویرایش / مدیا در استودیو</span>
-            <ExternalLink className="w-3 h-3" />
+            <ExternalLink className="w-3 h-3 shrink-0" />
           </a>
 
           {confirmDelete ? (
@@ -164,9 +164,9 @@ export default function AdminInlineQuestionToolbar({
                 type="button"
                 disabled={busyAction !== null}
                 onClick={() => runAdminAction("delete")}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer disabled:opacity-50 whitespace-nowrap"
               >
-                <Trash2 className="w-3 h-3" />
+                <Trash2 className="w-3 h-3 shrink-0" />
                 <span>{busyAction === "delete" ? "..." : "مطمئنی؟ تایید حذف"}</span>
               </button>
               <button
@@ -183,9 +183,9 @@ export default function AdminInlineQuestionToolbar({
               type="button"
               disabled={busyAction !== null}
               onClick={() => setConfirmDelete(true)}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/90 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 dark:text-rose-300 dark:border-rose-800/80 transition cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/90 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 dark:text-rose-300 dark:border-rose-800/80 transition cursor-pointer disabled:opacity-50 whitespace-nowrap"
             >
-              <Trash2 className="w-3 h-3" />
+              <Trash2 className="w-3 h-3 shrink-0" />
               <span>حذف</span>
             </button>
           )}

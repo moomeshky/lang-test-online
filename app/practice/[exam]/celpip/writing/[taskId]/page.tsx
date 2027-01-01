@@ -24,6 +24,7 @@ import {
 } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
+import { formatCelpipTaskHeaderTitle } from "@/lib/cleanQuestionTitle";
 
 const CELPIP_WRITING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
@@ -410,7 +411,11 @@ function CelpipWritingContent() {
             )}
 
             <ParagonExamFrame
-                title={`Writing Task ${taskNum}: ${(currentQ?.task_title || taskMeta.title).replace(/^Task\s+\d+:\s*/i, "")}`}
+                title={formatCelpipTaskHeaderTitle(
+                    `Writing Task ${taskNum}`,
+                    currentQ?.task_title,
+                    taskMeta.title
+                )}
                 rightHeaderContent={
                     <div className="flex items-center gap-3 text-[12px] text-[#53565a] font-en">
                         <span>

@@ -25,6 +25,7 @@ import {
 } from "@/lib/questionsRepo";
 import { resolveCelpipTaskParam } from "@/lib/celpipRouteHelper";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
+import { formatCelpipTaskHeaderTitle } from "@/lib/cleanQuestionTitle";
 
 const CELPIP_SPEAKING_METAS: Record<string, { title: string; faTitle: string; duration: string; desc: string }> = {
     "1": {
@@ -786,9 +787,13 @@ function CelpipSpeakingContent() {
             )}
 
             <ParagonExamFrame
-                title={`Speaking Task ${taskNum}: ${(currentQ?.task_title || taskMeta.title).replace(/^Task\s+\d+:\s*/i, "")}`}
+                title={formatCelpipTaskHeaderTitle(
+                    `Speaking Task ${taskNum}`,
+                    currentQ?.task_title,
+                    taskMeta.title
+                )}
                 rightHeaderContent={
-                    <div className="flex flex-wrap items-center gap-3 text-[12px] font-en">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[12px] font-en max-w-full">
                         {!isSimulation && (
                             <div className="flex items-center gap-1.5" dir="rtl">
                                 {(phase === "select" || phase === "prep" || phase === "recording") && (
@@ -853,7 +858,7 @@ function CelpipSpeakingContent() {
                                 )}
                             </div>
                         )}
-                        <div dir="ltr" className="flex items-center gap-3 pr-10">
+                        <div dir="ltr" className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 px-1.5 sm:px-0 sm:pr-4 max-w-full">
                             {isTask5 && (
                                 <span className="text-[#53565a]">
                                     Selection:{" "}

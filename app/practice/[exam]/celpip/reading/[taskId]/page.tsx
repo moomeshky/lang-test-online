@@ -19,6 +19,7 @@ import {
 } from "@/components/celpip/CelpipInlineDropdown";
 import { ParagonExamFrame, ParagonInstructionHeader } from "@/components/celpip/ParagonExamFrame";
 import { formatReadingPassage } from "@/lib/formatReadingPassage";
+import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
 
 const CELPIP_READING_METAS: Record<
     string,
@@ -468,7 +469,7 @@ function CelpipReadingContent() {
             )}
 
             <ParagonExamFrame
-                title={`Reading ${taskMeta.title}${currentQ?.title ? ` — ${currentQ.title}` : ""}`}
+                title={`Reading ${taskMeta.title}${currentQ ? ` — ${cleanQuestionDisplayTitle(currentQ, currentIndex + 1)}` : ""}`}
                 rightHeaderContent={
                     <>
                         {!isSimulation && !isSubmitted && (

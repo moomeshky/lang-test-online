@@ -2176,17 +2176,42 @@ export async function fetchRemoteTaskCounts(
 ): Promise<Record<string, number>> {
   const normExam = (canonicalExamKey(exam) || exam).toLowerCase();
   const counts: Record<string, number> = {};
-  const sb = getSupabaseClient();
 
+  // Prefer the same server /api/exam-questions endpoint used by the Catalog so Hub and Catalog counts never diverge
+  if (typeof window !== "undefined") {
+    try {
+      const res = await fetch(
+        `/api/exam-questions?exam=${encodeURIComponent(normExam)}&countsOnly=true`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        const json = await res.json();
+        const rawCounts = (json?.counts || {}) as Record<string, number>;
+        const normalized: Record<string, number> = {};
+        for (const [tc, cnt] of Object.entries(rawCounts)) {
+          const key = normTaskCode(tc);
+          normalized[key] = (normalized[key] || 0) + Number(cnt || 0);
+        }
+        if (Object.keys(normalized).length > 0) {
+          return normalized;
+        }
+      }
+    } catch {
+      // fall through to direct Supabase client
+    }
+  }
+
+  const sb = getSupabaseClient();
   if (sb) {
     try {
       let hadError = false;
-      for (let from = 0; from < 5000; from += 1000) {
+      for (let from = 0; from < 10000; from += 1000) {
         const { data, error } = await sb
           .from("exam_questions")
           .select("task_code")
           .eq("exam_type", normExam)
           .or("status.is.null,status.eq.published")
+          .order("id", { ascending: true })
           .range(from, from + 999);
         if (error) {
           hadError = true;
@@ -2204,28 +2229,7 @@ export async function fetchRemoteTaskCounts(
         return counts;
       }
     } catch {
-      // fall through to /api/exam-questions
-    }
-  }
-
-  if (typeof window !== "undefined") {
-    try {
-      const res = await fetch(
-        `/api/exam-questions?exam=${encodeURIComponent(normExam)}&countsOnly=true`,
-        { cache: "no-store" }
-      );
-      if (res.ok) {
-        const json = await res.json();
-        const rawCounts = (json?.counts || {}) as Record<string, number>;
-        const normalized: Record<string, number> = {};
-        for (const [tc, cnt] of Object.entries(rawCounts)) {
-          const key = normTaskCode(tc);
-          normalized[key] = (normalized[key] || 0) + Number(cnt || 0);
-        }
-        return normalized;
-      }
-    } catch {
-      // ignore network fallback failure
+      // ignore fallback failure
     }
   }
 

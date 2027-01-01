@@ -99,10 +99,9 @@ export async function GET(req: NextRequest) {
         if (skill) {
           cQuery = cQuery.eq("skill", skill.toLowerCase());
         }
-        const { data: rows, error: cErr } = await cQuery.range(
-          chunkOffset,
-          chunkOffset + 999
-        );
+        const { data: rows, error: cErr } = await cQuery
+          .order("id", { ascending: true })
+          .range(chunkOffset, chunkOffset + 999);
         if (cErr) {
           return NextResponse.json(
             {
@@ -119,24 +118,27 @@ export async function GET(req: NextRequest) {
                     : undefined),
               },
             },
-            { status: 200 }
+            { status: 200, headers: { "Cache-Control": "no-store" } }
           );
         }
         const batch = (rows as Array<{ task_code?: string | null }>) || [];
         for (const row of batch) {
-          const tc = (row.task_code || "").trim().toLowerCase();
+          const tc = (row.task_code || "").trim().toLowerCase().replace(/-/g, "_");
           if (!tc) continue;
           counts[tc] = (counts[tc] || 0) + 1;
           total++;
         }
         if (batch.length < 1000) break;
       }
-      return NextResponse.json({
-        success: true,
-        counts,
-        total,
-        error: null,
-      });
+      return NextResponse.json(
+        {
+          success: true,
+          counts,
+          total,
+          error: null,
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     // 2. Projection: List/Catalog queries select lightweight columns

@@ -27,11 +27,80 @@ const PTE_MCQ_INSTRUCTIONS: Record<string, string> = {
   smw: "You will hear a recording. At the end of the recording the last word or group of words has been replaced by a beep. Select the correct option to complete the recording.",
 };
 
-const LETTERS = ["A", "B", "C", "D", "E", "F"];
+const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
 
 function toArray(v: string | string[] | undefined): string[] {
   if (v === undefined) return [];
   return Array.isArray(v) ? v : [v];
+}
+
+function normalizeMcqText(s: string): string {
+  return String(s || "")
+    .trim()
+    .replace(/^\(?\s*[A-G]\s*[).:\-–—]\s+/i, "")
+    .replace(/^\(?\s*[1-9]\s*[).:\-–—]\s+/, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/**
+ * Resolves raw correct_answer values ("B", "B) true", "true", "2", etc.) into the exact
+ * matching strings from `options` so grading and highlighting never mismatch on prefixes or letters.
+ */
+function resolveCorrectOptionValues(
+  options: string[],
+  rawAnswers: string | string[] | undefined
+): string[] {
+  const rawList = toArray(rawAnswers)
+    .map((x) => String(x || "").trim())
+    .filter(Boolean);
+  if (rawList.length === 0 || options.length === 0) return rawList;
+
+  const resolved = new Set<string>();
+  const normOptions = options.map((o) => normalizeMcqText(o));
+
+  for (const ans of rawList) {
+    // 1. Exact string match
+    if (options.includes(ans)) {
+      resolved.add(ans);
+      continue;
+    }
+
+    // 2. Single-letter answer ("A".."G", optionally with ")" or ".")
+    const letterMatch = ans.match(/^\(?([A-G])\)?[).:\-]?$/i);
+    if (letterMatch) {
+      const idx = LETTERS.indexOf(letterMatch[1].toUpperCase());
+      if (idx >= 0 && idx < options.length) {
+        resolved.add(options[idx]);
+        continue;
+      }
+    }
+
+    // 3. 1-based numeric index ("1".."7")
+    if (/^[1-7]$/.test(ans)) {
+      const idx = parseInt(ans, 10) - 1;
+      if (idx >= 0 && idx < options.length) {
+        resolved.add(options[idx]);
+        continue;
+      }
+    }
+
+    // 4. Normalized text match (strips "A) " / "B. " / case / whitespace)
+    const normAns = normalizeMcqText(ans);
+    if (normAns) {
+      const matchedIdx = normOptions.findIndex((no) => no === normAns);
+      if (matchedIdx >= 0) {
+        resolved.add(options[matchedIdx]);
+        continue;
+      }
+    }
+
+    // Fallback: keep raw answer
+    resolved.add(ans);
+  }
+
+  return Array.from(resolved);
 }
 
 function normWords(s: string): string[] {
@@ -260,7 +329,7 @@ export default function McqEngine({
     let totalMax = 0;
     items.forEach((it, idx) => {
       const s = scoreMcqItem(
-        toArray(it.correct_answer),
+        resolveCorrectOptionValues(it.options, it.correct_answer),
         nextPicked[idx] ?? [],
         applyNegativeMarking
       );
@@ -300,7 +369,7 @@ export default function McqEngine({
   let totalMaxPoints = 0;
   items.forEach((it, i) => {
     const s = scoreMcqItem(
-      toArray(it.correct_answer),
+      resolveCorrectOptionValues(it.options, it.correct_answer),
       picked[i] ?? [],
       applyNegativeMarking
     );
@@ -360,7 +429,7 @@ export default function McqEngine({
           {/* LEFT: Question + Checkboxes/Radios */}
           <div className="lg:col-span-7 space-y-4">
             {items.map((it, qi) => {
-              const want = toArray(it.correct_answer);
+              const want = resolveCorrectOptionValues(it.options, it.correct_answer);
               const multi = q.task_code === "mcm_l" || want.length > 1;
               const sel = picked[qi] ?? [];
               const isLocked = Boolean(locked[qi]);
@@ -591,7 +660,7 @@ export default function McqEngine({
           </div>
         )}
         {items.map((it, qi) => {
-          const want = toArray(it.correct_answer);
+          const want = resolveCorrectOptionValues(it.options, it.correct_answer);
           const multi = isPteReadingMcq
             ? q.task_code === "mcm_r"
             : want.length > 1;
