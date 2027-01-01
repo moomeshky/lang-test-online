@@ -282,83 +282,89 @@ export default function WritingEngine({
 
       {/* Source material */}
       <div className={`${isSimulator ? "rounded-sm border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs" : `${CARD} p-6`} ltr-box space-y-4`}>
-        {c.audio_script && isPteSst ? (
-          <div className="space-y-3">
-            <PteCoreMediaPlayer
-              text={c.audio_script}
-              audioUrl={c.audio_url}
-              lang={lang}
-              singlePlay={isSimulator}
-              countdownSeconds={5}
-              centered
-              resetKey={`${q.id}-${mode}`}
-            />
-            {(!isSimulator || Boolean(evaluation)) && (
-              <div dir="rtl" className="text-center">
-                <button
-                  type="button"
-                  onClick={() => setShowTranscript((p) => !p)}
-                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
-                >
-                  {showTranscript
-                    ? "👁️ پنهان کردن متن صوتی (Transcript)"
-                    : "👁️ نمایش متن فایل صوتی (Transcript)"}
-                </button>
+        {(() => {
+          const sstAudioScript = String(c.audio_script || (isPteSst ? c.passage_text : "") || "").trim();
+          if (isPteSst && (sstAudioScript || c.audio_url)) {
+            return (
+              <div className="space-y-3">
+                <PteCoreMediaPlayer
+                  text={sstAudioScript}
+                  audioUrl={c.audio_url}
+                  lang={lang}
+                  singlePlay={isSimulator}
+                  countdownSeconds={5}
+                  centered
+                  resetKey={`${q.id}-${mode}`}
+                />
+                {sstAudioScript && (!isSimulator || Boolean(evaluation)) && (
+                  <div dir="rtl" className="text-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowTranscript((p) => !p)}
+                      className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                    >
+                      {showTranscript
+                        ? "👁️ پنهان کردن متن صوتی (Transcript)"
+                        : "👁️ نمایش متن فایل صوتی (Transcript)"}
+                    </button>
+                  </div>
+                )}
+                {sstAudioScript && showTranscript && (!isSimulator || Boolean(evaluation)) && (
+                  <div
+                    dir="ltr"
+                    className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
+                  >
+                    {sstAudioScript}
+                  </div>
+                )}
               </div>
-            )}
-            {showTranscript && (!isSimulator || Boolean(evaluation)) && (
-              <div
-                dir="ltr"
-                className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
-              >
-                {c.audio_script}
+            );
+          }
+          return c.audio_script ? (
+            <div className="rtl-fa space-y-3" dir="rtl">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <TtsButton
+                  text={c.audio_script}
+                  lang={lang}
+                  singlePlay={isSimulator}
+                  hideSpeed={isSimulator}
+                  label={
+                    isSimulator
+                      ? lang.startsWith("fr")
+                        ? "🔊 Écouter l'enregistrement (1 écoute)"
+                        : "🔊 Play Official Audio (Plays Once)"
+                      : "🔊 پخش متن شنیداری"
+                  }
+                />
+                {(!isSimulator || Boolean(evaluation)) && (
+                  <button
+                    type="button"
+                    onClick={() => setShowTranscript((p) => !p)}
+                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                  >
+                    {showTranscript
+                      ? "👁️ پنهان کردن متن صوتی (Transcript)"
+                      : "👁️ نمایش متن فایل صوتی (Transcript)"}
+                  </button>
+                )}
               </div>
-            )}
-          </div>
-        ) : c.audio_script ? (
-          <div className="rtl-fa space-y-3" dir="rtl">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <TtsButton
-                text={c.audio_script}
-                lang={lang}
-                singlePlay={isSimulator}
-                hideSpeed={isSimulator}
-                label={
-                  isSimulator
-                    ? lang.startsWith("fr")
-                      ? "🔊 Écouter l'enregistrement (1 écoute)"
-                      : "🔊 Play Official Audio (Plays Once)"
-                    : "🔊 پخش متن شنیداری"
-                }
-              />
-              {(!isSimulator || Boolean(evaluation)) && (
-                <button
-                  type="button"
-                  onClick={() => setShowTranscript((p) => !p)}
-                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+              {showTranscript && (!isSimulator || Boolean(evaluation)) && (
+                <div
+                  dir="ltr"
+                  className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
                 >
-                  {showTranscript
-                    ? "👁️ پنهان کردن متن صوتی (Transcript)"
-                    : "👁️ نمایش متن فایل صوتی (Transcript)"}
-                </button>
+                  {c.audio_script}
+                </div>
               )}
             </div>
-            {showTranscript && (!isSimulator || Boolean(evaluation)) && (
-              <div
-                dir="ltr"
-                className="ltr-box p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"
-              >
-                {c.audio_script}
-              </div>
-            )}
-          </div>
-        ) : null}
-        {c.passage_text && (
+          ) : null;
+        })()}
+        {c.passage_text && !isPteSst && (
           <p className="text-lg leading-relaxed whitespace-pre-line">
             {c.passage_text}
           </p>
         )}
-        {c.prompt_text && (
+        {c.prompt_text && !isPteSst && (
           <p className="text-lg leading-relaxed whitespace-pre-line">
             {c.prompt_text}
           </p>

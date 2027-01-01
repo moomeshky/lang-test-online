@@ -1030,6 +1030,27 @@ export async function POST(req: NextRequest) {
       repairedFields.push(...fibRes.notes);
     }
   }
+  // Verbatim passage_text -> audio_script copy for PTE Core listening tasks (sst, mcm_l, mcs_l, smw)
+  // so real recalled scripts are NEVER rewritten by an LLM into a fabricated "Welcome everyone..." talk
+  if (examKey === "pte" && ["sst", "mcm_l", "mcs_l", "smw"].includes(taskCode)) {
+    const existingScript = String(content.audio_script || content.transcript || "").trim();
+    const existingPassage = String(content.passage_text || "").trim();
+    if (countWords(existingScript) < 50 && countWords(existingPassage) >= 50) {
+      content.audio_script = existingPassage;
+      content.transcript = existingPassage;
+      content.passage_text = "";
+      repairedFields.push("audio_script (copied verbatim from passage_text)");
+    }
+    if (
+      taskCode === "sst" &&
+      typeof content.prompt_text === "string" &&
+      /\b(?:50\s*[-–—to]+\s*70|10\s+minutes?)\b/i.test(content.prompt_text)
+    ) {
+      content.prompt_text =
+        "You will hear a short report. Write a summary for a fellow student who was not present. You should write 20-30 words. You have 8 minutes to finish this task.";
+      repairedFields.push("prompt_text (normalized to PTE Core SST 20-30w / 8m)");
+    }
+  }
   const stubInfo = detectBarePromptStub(examKey, taskCode, content);
   if (stubInfo.isStub && examKey) {
     const stubRes = await expandBarePromptStub(examKey, taskCode, title, content, stubInfo);
