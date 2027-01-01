@@ -1552,19 +1552,53 @@ def _extract_core_p_json(image_path: Path, task_type: str, api_key: str, exam_ty
             f"Return ONLY valid JSON matching:\n{schema_hint}"
         )
 
+    fallback_models = [
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash",
+    ]
+    for m in getattr(rebuild_chart, "GEMINI_VISION_MODELS", []):
+        if m and m not in fallback_models:
+            fallback_models.append(m)
+
     last_err = "No model succeeded"
-    for model in rebuild_chart.GEMINI_VISION_MODELS:
+    for model in fallback_models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt + (multi_note if (ex_low == "celpip" or tt_low.startswith("celpip_")) else "")}] + image_parts}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 4096, "responseMimeType": "application/json"},
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 8192,
+                "responseMimeType": "application/json",
+            },
         }
         try:
             req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            raw_text = "".join(p.get("text", "") for p in data.get("candidates", [{}])[0].get("content", {}).get("parts", []))
-            parsed = json.loads(rebuild_chart.strip_json_fences(raw_text))
+            cands = data.get("candidates") or []
+            parts_out = (cands[0].get("content") or {}).get("parts") or [] if cands else []
+            non_thought_texts = [
+                str(p.get("text") or "")
+                for p in parts_out
+                if isinstance(p, dict) and not p.get("thought") and str(p.get("text") or "").strip()
+            ]
+            raw_text = "\n".join(non_thought_texts).strip()
+            if not raw_text:
+                last_err = f"{model}: empty response text"
+                continue
+            cleaned = rebuild_chart.strip_json_fences(raw_text).strip()
+            try:
+                parsed = json.loads(cleaned)
+            except json.JSONDecodeError:
+                start_i = cleaned.find("{")
+                end_i = cleaned.rfind("}")
+                if start_i >= 0 and end_i > start_i:
+                    parsed = json.loads(cleaned[start_i : end_i + 1])
+                else:
+                    last_err = f"{model}: invalid JSON ({cleaned[:80]!r})"
+                    continue
             if isinstance(parsed, dict):
                 parsed.setdefault("task_type", task_type)
                 parsed = _normalize_pte_fib_data(task_type, parsed)
