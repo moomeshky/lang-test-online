@@ -56,47 +56,76 @@ interface AcademicPalette {
   name: string;
   headerBg: string;
   singleFill: string;
+  mutedFill: string;
   accentSoft: string;
   series: string[];
 }
+
+type SingleSeriesColorMode = "cohesive_multi" | "peak_highlight" | "single_hue";
 
 const ACADEMIC_PALETTES: AcademicPalette[] = [
   {
     name: "Classic Steel Blue",
     headerBg: "#1e3a5f",
     singleFill: "#2b5b84",
+    mutedFill: "#94a3b8",
     accentSoft: "#e0edf7",
-    series: ["#2b5b84", "#64748b", "#4a89c8", "#1e3a5f", "#94a3b8", "#3b82f6"],
+    series: ["#2b5b84", "#4a89c8", "#5c7a99", "#3b6e8c", "#7c9ab5", "#1e3a5f"],
   },
   {
     name: "Deep Teal & Coral",
     headerBg: "#134e4a",
     singleFill: "#0f766e",
+    mutedFill: "#94a3b8",
     accentSoft: "#e6f4f1",
-    series: ["#0f766e", "#d97757", "#2d9d92", "#475569", "#e9a27c", "#115e59"],
+    series: ["#0f766e", "#d97757", "#2d9d92", "#64748b", "#c98b63", "#115e59"],
   },
   {
     name: "Indigo & Warm Amber",
     headerBg: "#312e81",
     singleFill: "#4338ca",
+    mutedFill: "#9ca3af",
     accentSoft: "#eef2ff",
-    series: ["#4338ca", "#d97706", "#6366f1", "#64748b", "#eab308", "#3730a3"],
+    series: ["#4338ca", "#d97706", "#6366f1", "#64748b", "#b45309", "#3730a3"],
   },
   {
     name: "Forest Sage & Charcoal",
     headerBg: "#14532d",
     singleFill: "#2f6f4e",
+    mutedFill: "#94a3b8",
     accentSoft: "#ecfdf5",
-    series: ["#2f6f4e", "#475569", "#5b9a72", "#94a3b8", "#166534", "#64748b"],
+    series: ["#2f6f4e", "#5b9a72", "#475569", "#76a88a", "#3f6256", "#64748b"],
   },
   {
     name: "Warm Terracotta & Navy",
     headerBg: "#1e293b",
     singleFill: "#b45309",
+    mutedFill: "#94a3b8",
     accentSoft: "#fef3c7",
-    series: ["#b45309", "#1e3a8a", "#d97706", "#475569", "#9a3412", "#334155"],
+    series: ["#b45309", "#1e3a8a", "#c97b36", "#475569", "#3b5998", "#8c4a1c"],
   },
 ];
+
+function pickSingleSeriesColorMode(seed: string): SingleSeriesColorMode {
+  const modes: SingleSeriesColorMode[] = ["cohesive_multi", "peak_highlight", "single_hue"];
+  return modes[hashString(`${seed}::color_mode`) % modes.length];
+}
+
+function getSingleSeriesFill(
+  categoryIndex: number,
+  value: number,
+  maxValue: number,
+  palette: AcademicPalette,
+  colorMode: SingleSeriesColorMode
+): string {
+  if (colorMode === "cohesive_multi") {
+    return palette.series[categoryIndex % palette.series.length];
+  }
+  if (colorMode === "peak_highlight") {
+    return value >= maxValue && maxValue > 0 ? palette.singleFill : palette.mutedFill;
+  }
+  return palette.singleFill;
+}
 
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",
@@ -145,12 +174,21 @@ export function hasDiChartIntent(row: any, customPrompt?: string): boolean {
  * Returns null if no explicit cue is present.
  */
 function detectExplicitChartCue(text: string): DiChartType | null {
-  const s = String(text || "");
+  const s = String(text || "").trim();
+  if (!s) return null;
   if (/\b(dot\s*chart|dot\s*plot|lollipop\s*(?:chart|plot)?)\b/i.test(s)) return "dot";
   if (/\b(horizontal\s*bar|horizontal\s*chart|horizontal\s*graph)\b/i.test(s)) return "bar_horizontal";
-  if (/\b(pie\s*chart|donut\s*chart|percentage\s*share|proportion|market\s*share)\b/i.test(s)) return "pie";
+  if (
+    /\b(pie\s*(?:chart|graph|diagram)|donut\s*(?:chart|graph)|percentage\s*share|proportion|market\s*share)\b/i.test(s) ||
+    /^\s*pie\s*$/i.test(s)
+  ) {
+    return "pie";
+  }
   if (/\b(table|schedule|timetable|comparison\s*table|matrix)\b/i.test(s)) return "table";
-  if (/\b(line\s*graph|line\s*chart|trend|over\s*time|from\s*(?:19|20)\d{2}\s*to\s*(?:19|20)\d{2})\b/i.test(s)) {
+  if (
+    /\b(line\s*(?:graph|chart|plot|diagram)|trend|over\s*time|from\s*(?:19|20)\d{2}\s*to\s*(?:19|20)\d{2})\b/i.test(s) ||
+    /^\s*line\s*$/i.test(s)
+  ) {
     return "line";
   }
   const years = s.match(/\b(?:19|20)\d{2}\b/g);
@@ -221,6 +259,17 @@ function formatNum(val: number, unit?: string): string {
   return str;
 }
 
+function pickWeightedCategoricalChartType(
+  seed: string,
+  isProportional: boolean
+): DiChartType {
+  const bucket = hashString(`${seed}::chart_type`) % 100;
+  if (bucket < 50) return "bar_vertical"; // ~50%
+  if (bucket < 80) return "bar_horizontal"; // ~30%
+  if (isProportional && bucket >= 90) return "pie"; // ~10% pie when proportional
+  return "dot"; // remaining ~10-20% dot plot
+}
+
 function normalizeChartSpec(
   raw: any,
   fallbackTitle: string,
@@ -241,19 +290,21 @@ function normalizeChartSpec(
   const rawTypeStr = String(raw?.chart_type || raw?.type || "").toLowerCase();
 
   let chartType: DiChartType;
+  let deferredWeightedCategorical = false;
   if (options.override && options.override !== "auto") {
     chartType = options.override;
   } else if (options.explicitCue) {
     chartType = options.explicitCue;
-  } else if (rawTypeFromModel && rawTypeFromModel !== "bar_vertical") {
+  } else if (
+    rawTypeFromModel &&
+    rawTypeFromModel !== "bar_vertical" &&
+    rawTypeStr !== "bar"
+  ) {
     chartType = rawTypeFromModel;
   } else {
-    // Deterministic variety for unspecified categorical charts
-    const categoricalPool: DiChartType[] = ["bar_vertical", "bar_horizontal", "dot"];
-    chartType =
-      rawTypeStr === "bar" || !rawTypeFromModel
-        ? categoricalPool[hashString(options.seed) % categoricalPool.length]
-        : rawTypeFromModel;
+    // Unspecified categorical chart: defer weighted Pearson distribution until series are parsed
+    chartType = "bar_vertical";
+    deferredWeightedCategorical = true;
   }
 
   // Handle table output
@@ -337,6 +388,17 @@ function normalizeChartSpec(
           },
         ];
 
+  if (deferredWeightedCategorical) {
+    const singleVals = finalSeries.length === 1 ? finalSeries[0].values : [];
+    const sum = singleVals.reduce((acc, v) => acc + Math.max(0, v), 0);
+    const isProportional =
+      finalSeries.length === 1 &&
+      finalCategories.length >= 3 &&
+      finalCategories.length <= 6 &&
+      (unit === "%" || (sum >= 95 && sum <= 105 && singleVals.every((v) => v > 0)));
+    chartType = pickWeightedCategoricalChartType(options.seed, isProportional);
+  }
+
   // Auto-upgrade vertical bar to horizontal bar when category labels are long (unless explicitly overridden)
   if (
     chartType === "bar_vertical" &&
@@ -346,7 +408,7 @@ function normalizeChartSpec(
     const maxLen = Math.max(...finalCategories.map((c) => c.length));
     const avgLen =
       finalCategories.reduce((sum, c) => sum + c.length, 0) / Math.max(1, finalCategories.length);
-    if (maxLen >= 16 || avgLen >= 13 || finalCategories.length >= 7) {
+    if (maxLen >= 16 || avgLen >= 13 || finalCategories.length >= 8) {
       chartType = "bar_horizontal";
     }
   }
@@ -402,9 +464,9 @@ async function extractDiChartSpecWithGemini(
     "Extract or design realistic, internally consistent data matching the context below. Preserve every exact number, category, year, and unit mentioned in the context/sample answer.",
     forcedTypeHint,
     "CRITICAL RULES:",
-    "- PRESERVE THE EXACT ORDER of categories/items as they appear in the source/prompt (or natural chronological/logical order). Do NOT sort descending or ascending unless the prompt explicitly asks for ranked/sorted order.",
+    "- PRESERVE THE EXACT ORDER written in the recall/prompt (or natural chronological/logical order for years, months, or age brackets). NEVER sort ascending or descending unless the prompt explicitly says \"ranked\", \"sorted\", or \"from highest to lowest\".",
     "- Keep labels concise and readable so they fit cleanly on an 1100x680 academic chart.",
-    "- For bar_vertical / bar_horizontal / dot / line: 4 to 7 categories, 1 to 3 series.",
+    "- For bar_vertical / bar_horizontal / dot / line: 3 to 10 categories matching the recall, 1 to 3 series.",
     "- For pie: 4 to 6 slices summing to ~100 (set unit: \"%\").",
     "- For table: 3 to 5 columns, 4 to 6 concise rows.",
     "Return ONLY valid JSON matching this schema:",
@@ -485,7 +547,11 @@ function renderLegend(series: DiChartSeries[], y: number, W: number, palette: Ac
     .join("");
 }
 
-function renderVerticalBarSvg(spec: DiChartSpec, palette: AcademicPalette): string {
+function renderVerticalBarSvg(
+  spec: DiChartSpec,
+  palette: AcademicPalette,
+  colorMode: SingleSeriesColorMode
+): string {
   const W = 1100;
   const H = 680;
   const categories = spec.categories || [];
@@ -501,6 +567,7 @@ function renderVerticalBarSvg(spec: DiChartSpec, palette: AcademicPalette): stri
   const allVals = series.flatMap((s) => s.values);
   const rawMax = Math.max(1, ...allVals);
   const axis = computeNiceAxis(rawMax);
+  const singlePeak = series.length === 1 ? Math.max(0, ...series[0].values) : 0;
 
   const gridLines: string[] = [];
   for (let i = 0; i <= axis.ticks; i++) {
@@ -513,12 +580,18 @@ function renderVerticalBarSvg(spec: DiChartSpec, palette: AcademicPalette): stri
   }
 
   const groupW = plotW / Math.max(1, categories.length);
-  const barGap = 7;
-  const usableGroupW = Math.min(groupW * 0.68, 156);
-  const barW = Math.max(
-    18,
-    (usableGroupW - barGap * (series.length - 1)) / Math.max(1, series.length)
+  const isCompactCount = categories.length <= 5;
+  const barGap = isCompactCount ? 8 : 5;
+  const usableGroupW = isCompactCount
+    ? Math.min(groupW * 0.62, 136)
+    : Math.min(groupW * 0.74, 118);
+  const maxBarW = isCompactCount ? 84 : 56;
+  const barW = Math.min(
+    maxBarW,
+    Math.max(14, (usableGroupW - barGap * (series.length - 1)) / Math.max(1, series.length))
   );
+  const catFontSize = categories.length >= 7 ? 13 : 14.5;
+  const valFontSize = categories.length >= 8 ? 11.5 : 13;
 
   const bars: string[] = [];
   categories.forEach((cat, ci) => {
@@ -533,17 +606,17 @@ function renderVerticalBarSvg(spec: DiChartSpec, palette: AcademicPalette): stri
       const by = plotBottom - bh;
       const color =
         series.length === 1
-          ? palette.singleFill
+          ? getSingleSeriesFill(ci, v, singlePeak, palette, colorMode)
           : palette.series[si % palette.series.length];
 
       bars.push(
         `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(2, bh).toFixed(1)}" rx="4" fill="${color}" />`,
-        `<text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">${escXml(formatNum(v, spec.unit))}</text>`
+        `<text x="${(bx + barW / 2).toFixed(1)}" y="${(by - 8).toFixed(1)}" fill="#0f172a" font-size="${valFontSize}" font-weight="700" text-anchor="middle">${escXml(formatNum(v, spec.unit))}</text>`
       );
     });
 
     bars.push(
-      `<text x="${groupCenterX.toFixed(1)}" y="${plotBottom + 28}" fill="#0f172a" font-size="14.5" font-weight="600" text-anchor="middle">${escXml(truncate(cat, 18))}</text>`
+      `<text x="${groupCenterX.toFixed(1)}" y="${plotBottom + 28}" fill="#0f172a" font-size="${catFontSize}" font-weight="600" text-anchor="middle">${escXml(truncate(cat, categories.length >= 7 ? 13 : 18))}</text>`
     );
   });
 
@@ -569,7 +642,11 @@ function renderVerticalBarSvg(spec: DiChartSpec, palette: AcademicPalette): stri
   );
 }
 
-function renderHorizontalBarSvg(spec: DiChartSpec, palette: AcademicPalette): string {
+function renderHorizontalBarSvg(
+  spec: DiChartSpec,
+  palette: AcademicPalette,
+  colorMode: SingleSeriesColorMode
+): string {
   const W = 1100;
   const H = 680;
   const categories = spec.categories || [];
@@ -587,6 +664,7 @@ function renderHorizontalBarSvg(spec: DiChartSpec, palette: AcademicPalette): st
   const allVals = series.flatMap((s) => s.values);
   const rawMax = Math.max(1, ...allVals);
   const axis = computeNiceAxis(rawMax);
+  const singlePeak = series.length === 1 ? Math.max(0, ...series[0].values) : 0;
 
   const gridLines: string[] = [];
   for (let i = 0; i <= axis.ticks; i++) {
@@ -599,12 +677,17 @@ function renderHorizontalBarSvg(spec: DiChartSpec, palette: AcademicPalette): st
   }
 
   const groupH = plotH / Math.max(1, categories.length);
-  const barGap = 5;
-  const usableGroupH = Math.min(groupH * 0.68, 66);
+  const isCompactCount = categories.length <= 5;
+  const barGap = isCompactCount ? 6 : 4;
+  const usableGroupH = isCompactCount
+    ? Math.min(groupH * 0.58, 58)
+    : Math.min(groupH * 0.7, 44);
   const barH = Math.max(
-    14,
+    12,
     (usableGroupH - barGap * (series.length - 1)) / Math.max(1, series.length)
   );
+  const catFontSize = categories.length >= 8 ? 13 : 14.5;
+  const valFontSize = categories.length >= 8 ? 12.5 : 13.5;
 
   const bars: string[] = [];
   categories.forEach((cat, ci) => {
@@ -618,17 +701,17 @@ function renderHorizontalBarSvg(spec: DiChartSpec, palette: AcademicPalette): st
       const by = startY + si * (barH + barGap);
       const color =
         series.length === 1
-          ? palette.singleFill
+          ? getSingleSeriesFill(ci, v, singlePeak, palette, colorMode)
           : palette.series[si % palette.series.length];
 
       bars.push(
         `<rect x="${plotLeft}" y="${by.toFixed(1)}" width="${Math.max(2, bw).toFixed(1)}" height="${barH.toFixed(1)}" rx="4" fill="${color}" />`,
-        `<text x="${(plotLeft + bw + 10).toFixed(1)}" y="${(by + barH / 2 + 5).toFixed(1)}" fill="#0f172a" font-size="13.5" font-weight="700">${escXml(formatNum(v, spec.unit))}</text>`
+        `<text x="${(plotLeft + bw + 10).toFixed(1)}" y="${(by + barH / 2 + 4.5).toFixed(1)}" fill="#0f172a" font-size="${valFontSize}" font-weight="700">${escXml(formatNum(v, spec.unit))}</text>`
       );
     });
 
     bars.push(
-      `<text x="${plotLeft - 14}" y="${(groupCenterY + 5).toFixed(1)}" fill="#0f172a" font-size="14.5" font-weight="600" text-anchor="end">${escXml(truncate(cat, 30))}</text>`
+      `<text x="${plotLeft - 14}" y="${(groupCenterY + 5).toFixed(1)}" fill="#0f172a" font-size="${catFontSize}" font-weight="600" text-anchor="end">${escXml(truncate(cat, 30))}</text>`
     );
   });
 
@@ -651,7 +734,11 @@ function renderHorizontalBarSvg(spec: DiChartSpec, palette: AcademicPalette): st
   );
 }
 
-function renderDotPlotSvg(spec: DiChartSpec, palette: AcademicPalette): string {
+function renderDotPlotSvg(
+  spec: DiChartSpec,
+  palette: AcademicPalette,
+  colorMode: SingleSeriesColorMode
+): string {
   const W = 1100;
   const H = 680;
   const categories = spec.categories || [];
@@ -669,6 +756,7 @@ function renderDotPlotSvg(spec: DiChartSpec, palette: AcademicPalette): string {
   const allVals = series.flatMap((s) => s.values);
   const rawMax = Math.max(1, ...allVals);
   const axis = computeNiceAxis(rawMax);
+  const singlePeak = series.length === 1 ? Math.max(0, ...series[0].values) : 0;
 
   const gridLines: string[] = [];
   for (let i = 0; i <= axis.ticks; i++) {
@@ -694,9 +782,10 @@ function renderDotPlotSvg(spec: DiChartSpec, palette: AcademicPalette): string {
     if (series.length === 1) {
       const v = Math.max(0, series[0].values[ci] ?? 0);
       const dx = plotLeft + (v / axis.max) * plotW;
+      const dotColor = getSingleSeriesFill(ci, v, singlePeak, palette, colorMode);
       items.push(
-        `<line x1="${plotLeft}" y1="${cy.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${palette.singleFill}" stroke-width="3.2" stroke-linecap="round" opacity="0.72" />`,
-        `<circle cx="${dx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="${palette.singleFill}" stroke="#ffffff" stroke-width="2.5" />`,
+        `<line x1="${plotLeft}" y1="${cy.toFixed(1)}" x2="${dx.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${dotColor}" stroke-width="3.2" stroke-linecap="round" opacity="0.72" />`,
+        `<circle cx="${dx.toFixed(1)}" cy="${cy.toFixed(1)}" r="9" fill="${dotColor}" stroke="#ffffff" stroke-width="2.5" />`,
         `<text x="${(dx + 16).toFixed(1)}" y="${(cy + 5).toFixed(1)}" fill="#0f172a" font-size="13.5" font-weight="700">${escXml(formatNum(v, spec.unit))}</text>`
       );
     } else {
@@ -990,14 +1079,13 @@ export async function composeDiChartSvg(
   const fallbackTitle = String(row?.title || "Data Overview").trim();
   const seed = String(row?.id || fallbackTitle || "di");
   const palette = pickPalette(seed);
+  const colorMode = pickSingleSeriesColorMode(seed);
 
-  const cueText = [
-    customPrompt || "",
-    row?.title || "",
-    c.image_prompt || "",
-    c.prompt_text || "",
-  ].join(" ");
-  const explicitCue = detectExplicitChartCue(cueText);
+  // Check explicit cues in priority order: customPrompt -> title -> image_prompt/prompt_text
+  const explicitCue =
+    detectExplicitChartCue(customPrompt || "") ||
+    detectExplicitChartCue(row?.title || "") ||
+    detectExplicitChartCue([c.image_prompt || "", c.prompt_text || ""].join(" "));
 
   const specOptions = {
     seed,
@@ -1013,10 +1101,10 @@ export async function composeDiChartSvg(
   let svg: string;
   switch (spec.chart_type) {
     case "bar_horizontal":
-      svg = renderHorizontalBarSvg(spec, palette);
+      svg = renderHorizontalBarSvg(spec, palette, colorMode);
       break;
     case "dot":
-      svg = renderDotPlotSvg(spec, palette);
+      svg = renderDotPlotSvg(spec, palette, colorMode);
       break;
     case "line":
       svg = renderLineSvg(spec, palette);
@@ -1029,7 +1117,7 @@ export async function composeDiChartSvg(
       break;
     case "bar_vertical":
     default:
-      svg = renderVerticalBarSvg(spec, palette);
+      svg = renderVerticalBarSvg(spec, palette, colorMode);
       break;
   }
 
