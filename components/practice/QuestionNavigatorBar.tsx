@@ -144,103 +144,109 @@ export default function QuestionNavigatorBar({
   const isCustomRow = className.includes("flex-row") || (className.includes("flex") && !className.includes("flex-col"));
 
   const leadingControls = (
-    <div className="flex items-center gap-2 shrink-0 flex-wrap">
-      {(onBackToList || backToListHref) && (
-        backToListHref ? (
-          <Link
-            href={backToListHref}
-            onClick={onBackToList}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer shrink-0"
-            title="مشاهده لیست کامل تمرین‌های این تسک"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-            <span>کاتالوگ کامل</span>
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={onBackToList}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer shrink-0"
-            title="مشاهده لیست کامل تمرین‌های این تسک"
-          >
-            <ArrowRight className="w-3.5 h-3.5" />
-            <span>کاتالوگ کامل</span>
-          </button>
-        )
+    <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2 w-full sm:w-auto min-w-0">
+      {((onBackToList || backToListHref) || (questions && questions.length > 0)) && (
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          {(onBackToList || backToListHref) && (
+            backToListHref ? (
+              <Link
+                href={backToListHref}
+                onClick={onBackToList}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer shrink-0 whitespace-nowrap"
+                title="مشاهده لیست کامل تمرین‌های این تسک"
+              >
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                <span>کاتالوگ کامل</span>
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={onBackToList}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] hover:text-[var(--theme-primary)] text-xs font-bold transition shadow-2xs cursor-pointer shrink-0 whitespace-nowrap"
+                title="مشاهده لیست کامل تمرین‌های این تسک"
+              >
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                <span>کاتالوگ کامل</span>
+              </button>
+            )
+          )}
+
+          {questions && questions.length > 0 && (
+            <button
+              type="button"
+              aria-expanded={showSlideDrawer}
+              onClick={() => setShowSlideDrawer((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-bold transition shadow-2xs cursor-pointer shrink-0 whitespace-nowrap ${
+                showSlideDrawer
+                  ? isCelpip
+                    ? "bg-rose-600 text-white border-rose-600"
+                    : isPte
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-blue-600 text-white border-blue-600"
+                  : isCelpip
+                  ? "border-rose-200/90 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300"
+                  : isPte
+                  ? "border-indigo-200/90 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300"
+                  : "border-blue-200/90 dark:border-blue-800/70 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300"
+              }`}
+              title="باز کردن لیست سریع سوالات این تسک"
+            >
+              <List className="w-3.5 h-3.5 shrink-0" />
+              <span dir="rtl">لیست سوالات</span>
+            </button>
+          )}
+        </div>
       )}
 
-      {questions && questions.length > 0 && (
+      <div className="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">
         <button
           type="button"
-          aria-expanded={showSlideDrawer}
-          onClick={() => setShowSlideDrawer((prev) => !prev)}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold transition shadow-2xs cursor-pointer shrink-0 ${
-            showSlideDrawer
-              ? isCelpip
-                ? "bg-rose-600 text-white border-rose-600"
-                : isPte
-                ? "bg-indigo-600 text-white border-indigo-600"
-                : "bg-blue-600 text-white border-blue-600"
-              : isCelpip
-              ? "border-rose-200/90 dark:border-rose-800/70 bg-rose-50/80 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300"
-              : isPte
-              ? "border-indigo-200/90 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300"
-              : "border-blue-200/90 dark:border-blue-800/70 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-700 dark:text-blue-300"
-          }`}
-          title="باز کردن لیست سریع سوالات این تسک"
+          onClick={handlePrev}
+          disabled={!canPrev}
+          aria-label="Previous question"
+          title="سوال قبلی (Previous Question)"
+          className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0 whitespace-nowrap"
         >
-          <List className="w-3.5 h-3.5 shrink-0" />
-          <span dir="rtl">لیست سوالات</span>
+          <ChevronRight className="w-4 h-4 rtl:rotate-0 ltr:rotate-180 shrink-0" />
+          <span dir="rtl">سوال قبلی</span>
         </button>
-      )}
 
-      <button
-        type="button"
-        onClick={handlePrev}
-        disabled={!canPrev}
-        aria-label="Previous question"
-        title="سوال قبلی (Previous Question)"
-        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0"
-      >
-        <ChevronRight className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
-        <span dir="rtl">سوال قبلی</span>
-      </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (questions && questions.length > 0) {
+              setShowSlideDrawer((prev) => !prev);
+            }
+          }}
+          disabled={!questions || questions.length === 0}
+          aria-expanded={questions && questions.length > 0 ? showSlideDrawer : undefined}
+          title="باز کردن لیست سوالات این تسک"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900/5 dark:bg-white/10 hover:bg-slate-900/10 dark:hover:bg-white/15 border border-slate-200/80 dark:border-slate-700/70 text-slate-900 dark:text-white font-bold text-xs whitespace-nowrap shrink-0 transition cursor-pointer disabled:cursor-default"
+          dir="rtl"
+        >
+          <span>
+            تمرین <span className="font-mono text-[13px]">{currentIndex + 1}</span> از{" "}
+            <span className="font-mono text-[13px]">{totalCount}</span>
+          </span>
+        </button>
 
-      <button
-        type="button"
-        onClick={() => {
-          if (questions && questions.length > 0) {
-            setShowSlideDrawer((prev) => !prev);
-          }
-        }}
-        disabled={!questions || questions.length === 0}
-        aria-expanded={questions && questions.length > 0 ? showSlideDrawer : undefined}
-        title="باز کردن لیست سوالات این تسک"
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/5 dark:bg-white/10 hover:bg-slate-900/10 dark:hover:bg-white/15 border border-slate-200/80 dark:border-slate-700/70 text-slate-900 dark:text-white font-bold text-xs whitespace-nowrap shrink-0 transition cursor-pointer disabled:cursor-default"
-        dir="rtl"
-      >
-        <span>
-          تمرین <span className="font-mono text-[13px]">{currentIndex + 1}</span> از{" "}
-          <span className="font-mono text-[13px]">{totalCount}</span>
-        </span>
-      </button>
-
-      <button
-        type="button"
-        onClick={handleNext}
-        disabled={!canNext}
-        aria-label="Next question"
-        title="سوال بعدی (Next Question)"
-        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0"
-      >
-        <span dir="rtl">سوال بعدی</span>
-        <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
-      </button>
+        <button
+          type="button"
+          onClick={handleNext}
+          disabled={!canNext}
+          aria-label="Next question"
+          title="سوال بعدی (Next Question)"
+          className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0 whitespace-nowrap"
+        >
+          <span dir="rtl">سوال بعدی</span>
+          <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180 shrink-0" />
+        </button>
+      </div>
     </div>
   );
 
   const trailingControls = (
-    <div className="flex items-center gap-2 shrink-0 flex-wrap">
+    <div className="flex items-center gap-2 flex-wrap min-w-0">
       {diffLabel && (
         <span
           className={`px-2.5 py-0.5 rounded border text-[11px] font-medium whitespace-nowrap shrink-0 ${diffColor}`}

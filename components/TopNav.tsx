@@ -993,39 +993,6 @@ export default function TopNav() {
           </div>
 ​
           <div className="grid grid-cols-2 gap-2">
-            {SKILL_KEYS.map((s) => {
-              const modeSuffix =
-                practiceMode === "simulator" || practiceMode === "practice"
-                  ? `&mode=${practiceMode}`
-                  : "";
-              const href = `${examHubBase}?skill=${s}${modeSuffix}`;
-              const active =
-                querySkill === s ||
-                pathname.startsWith(`${examHubBase}/${s}`) ||
-                pathname.startsWith(`/practice/${examKey}/${s}`);
-              const meta = getSkillMeta(s, examKey);
-
-              return (
-                <Link
-                  key={s}
-                  href={href}
-                  onClick={() => {
-                    setQuerySkill(s);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`p-2.5 rounded-xl transition text-start flex items-center gap-2 border ${
-                    active
-                      ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white"
-                      : "bg-surface text-text-main border-card-border"
-                  }`}
-                >
-                  <span className="text-sm shrink-0">{meta.icon}</span>
-                  <span dir="ltr" className="font-en font-bold text-xs truncate">
-                    {meta.title}
-                  </span>
-                </Link>
-              );
-            })}
             {examKey === "celpip" && (
               <Link
                 href="/practice/celpip/mocks"

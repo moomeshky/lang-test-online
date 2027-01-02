@@ -308,14 +308,14 @@ export default function PracticeQuestionDrawer({
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-bold pb-0.5">
             {/* Source Pills */}
             {specialCount > 0 && (
               <>
                 <button
                   type="button"
                   onClick={() => setSourceFilter("all")}
-                  className={`px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg border transition cursor-pointer whitespace-nowrap shrink-0 ${
                     sourceFilter === "all"
                       ? "bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white"
                       : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
@@ -328,7 +328,7 @@ export default function PracticeQuestionDrawer({
                   onClick={() =>
                     setSourceFilter((prev) => (prev === "special" ? "all" : "special"))
                   }
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border transition cursor-pointer whitespace-nowrap shrink-0 ${
                     sourceFilter === "special"
                       ? "bg-amber-500 text-slate-950 border-amber-500"
                       : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
@@ -339,7 +339,7 @@ export default function PracticeQuestionDrawer({
                     {specialLabel} ({specialCount})
                   </span>
                 </button>
-                <span className="text-slate-300 dark:text-slate-700 px-0.5">|</span>
+                <span className="text-slate-300 dark:text-slate-700 px-0.5 shrink-0">|</span>
               </>
             )}
 
@@ -356,7 +356,7 @@ export default function PracticeQuestionDrawer({
                 key={pill.id}
                 type="button"
                 onClick={() => setStatusFilter(pill.id)}
-                className={`px-2.5 py-1 rounded-lg border transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg border transition cursor-pointer whitespace-nowrap shrink-0 ${
                   statusFilter === pill.id
                     ? "bg-indigo-600 text-white border-indigo-600"
                     : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
