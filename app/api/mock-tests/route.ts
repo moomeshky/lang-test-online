@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
   }
 
   const mocks = manifests.map((m) => {
-    const isFree = m.mock_index === 1 || m.is_free;
+    const isFree = Boolean(m.is_free);
     const isLocked = !isFree && !hasFullAccess;
     const attempt = attemptByMock.get(m.id) || null;
     return {

@@ -133,12 +133,14 @@ export default function PteCoreMockCatalogPage() {
           </Link>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300 pt-1">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 font-bold">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>اولین آزمون کامل ماک برای همه کاربران ثبت‌نام‌شده رایگان است</span>
-          </span>
-        </div>
+        {mocks.some((m) => m.is_free) && (
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-slate-300 pt-1">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 font-bold">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>آزمون ماک رایگان برای کاربران ثبت‌نام‌شده در دسترس است</span>
+            </span>
+          </div>
+        )}
       </section>
 
       {error && (

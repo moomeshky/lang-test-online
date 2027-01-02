@@ -41,7 +41,7 @@ export async function GET(
     resolvedUser.userId,
     manifest.exam_type
   );
-  const isFree = manifest.mock_index === 1 || manifest.is_free;
+  const isFree = Boolean(manifest.is_free);
   const hasFullAccess = isFullAccessTier(effectiveTier);
 
   if (manifest.status === "draft" && effectiveTier !== "admin") {
