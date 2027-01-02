@@ -56,3 +56,8 @@ CREATE POLICY "Users manage own mock attempts"
   FOR ALL
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
+
+-- Explicit role grants for PostgREST / Supabase API access
+GRANT ALL ON TABLE public.mock_tests TO service_role;
+GRANT SELECT ON TABLE public.mock_tests TO anon, authenticated;
+GRANT ALL ON TABLE public.mock_attempts TO service_role, authenticated;

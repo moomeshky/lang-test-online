@@ -32,6 +32,17 @@ function normalizeExam(raw?: string | null): MockExamKey {
   return "pte";
 }
 
+function isMissingMockTableError(error: { code?: string; message?: string } | null | undefined): boolean {
+  if (!error) return false;
+  const code = String(error.code || "").toUpperCase();
+  const msg = String(error.message || "").toLowerCase();
+  if (code === "42P01" || code === "PGRST205") return true;
+  return (
+    msg.includes("mock_tests") &&
+    (msg.includes("does not exist") || msg.includes("could not find the table"))
+  );
+}
+
 export async function GET(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) {
@@ -44,6 +55,7 @@ export async function GET(req: NextRequest) {
 
   let mocks: any[] = [];
   let tableReady = true;
+  let tableError: { code?: string; message: string; hint?: string } | null = null;
   try {
     const { data, error } = await auth.sb
       .from("mock_tests")
@@ -52,12 +64,25 @@ export async function GET(req: NextRequest) {
       .order("mock_index", { ascending: true });
 
     if (error) {
-      tableReady = false;
+      if (isMissingMockTableError(error)) {
+        tableReady = false;
+      } else {
+        tableError = {
+          code: error.code,
+          message: error.message,
+          hint:
+            error.code === "42501"
+              ? "GRANT ALL ON TABLE public.mock_tests, public.mock_attempts TO service_role; GRANT SELECT ON TABLE public.mock_tests TO anon, authenticated; GRANT ALL ON TABLE public.mock_attempts TO authenticated;"
+              : error.hint || undefined,
+        };
+      }
     } else if (Array.isArray(data)) {
       mocks = data;
     }
-  } catch {
-    tableReady = false;
+  } catch (err: any) {
+    tableError = {
+      message: err?.message || "Failed to query public.mock_tests",
+    };
   }
 
   return NextResponse.json(
@@ -71,6 +96,7 @@ export async function GET(req: NextRequest) {
         slots: blueprint.slots,
       },
       tableReady,
+      tableError,
       mocks,
     },
     { headers: { "Cache-Control": "no-store" } }
@@ -216,8 +242,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           ok: false,
-          error: error.message.includes("mock_tests")
+          error: isMissingMockTableError(error)
             ? "جدول mock_tests در Supabase ایجاد نشده است. لطفاً فایل migration را در SQL Editor اجرا کنید."
+            : error.code === "42501"
+            ? `خطای دسترسی (42501): ${error.message} — در SQL Editor اجرا کنید: GRANT ALL ON TABLE public.mock_tests, public.mock_attempts TO service_role;`
             : error.message,
         },
         { status: 500 }

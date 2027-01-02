@@ -12,6 +12,7 @@ import {
   Globe,
   ExternalLink,
 } from "lucide-react";
+import { getQuestionBadgeLabels } from "@/lib/adminExamRegistry";
 import { getSupabaseClient } from "@/lib/supabase";
 import { ADMIN_EXAM_REGISTRY, type AdminExamKey } from "@/lib/adminExamRegistry";
 import type { AssembledMockSlot, MockDifficulty } from "@/lib/mockEngine";
@@ -39,9 +40,11 @@ interface SavedMockRow {
 
 export default function AdminMockManager({ activeExam }: { activeExam: AdminExamKey }) {
   const examMeta = ADMIN_EXAM_REGISTRY[activeExam];
+  const predictionBadgeLabel = getQuestionBadgeLabels(activeExam).predictionBadge;
 
   const [loadingList, setLoadingList] = useState(false);
   const [tableReady, setTableReady] = useState(true);
+  const [tableError, setTableError] = useState<{ code?: string; message: string; hint?: string } | null>(null);
   const [savedMocks, setSavedMocks] = useState<SavedMockRow[]>([]);
   const [toast, setToast] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
@@ -86,8 +89,15 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
       });
       const data = await res.json();
       if (res.ok && data?.ok) {
-        setTableReady(Boolean(data.tableReady));
+        setTableReady(data.tableReady !== false);
+        setTableError(data.tableError || null);
         setSavedMocks(Array.isArray(data.mocks) ? data.mocks : []);
+      } else if (!res.ok) {
+        setTableReady(true);
+        setTableError({
+          code: String(res.status),
+          message: data?.error || `HTTP ${res.status}`,
+        });
       }
     } catch {}
     finally {
@@ -298,6 +308,27 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
         </div>
       )}
 
+      {tableError && (
+        <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-xs font-semibold space-y-2">
+          <div className="flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              خطا در خواندن جدول <code dir="ltr">public.mock_tests</code>
+              {tableError.code ? ` (${tableError.code})` : ""}:{" "}
+              <span dir="ltr" className="font-mono">{tableError.message}</span>
+            </span>
+          </div>
+          {tableError.hint && (
+            <pre
+              dir="ltr"
+              className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-rose-200/80 dark:border-rose-800/70 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap text-slate-800 dark:text-slate-100"
+            >
+              {tableError.hint}
+            </pre>
+          )}
+        </div>
+      )}
+
       {/* Generator Controls Card */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -366,7 +397,7 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
                 onChange={(e) => setPrioritizeCoreP(e.target.checked)}
                 className="rounded accent-indigo-600"
               />
-              <span>اولویت با سوالات Core P / Prediction</span>
+              <span>اولویت با سوالات {predictionBadgeLabel}</span>
             </label>
           </div>
 
@@ -490,7 +521,7 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
                     </span>
                     {slot.isPrediction && (
                       <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[10px] font-bold">
-                        Core P
+                        {predictionBadgeLabel}
                       </span>
                     )}
                   </div>
@@ -525,7 +556,7 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
                               {cand.title}
                             </span>
                             <span className="shrink-0 text-[10px] text-slate-400">
-                              {cand.isPrediction ? "Core P • " : ""}
+                              {cand.isPrediction ? `${predictionBadgeLabel} • ` : ""}
                               {cand.hasAudio ? "🔊 " : ""}
                               {cand.hasImage ? "🖼️ " : ""}
                               Select

@@ -19,8 +19,8 @@ export interface MockSlotSpec {
   timerBlockId: string;
   /** Standalone per-item timer in seconds (for swt=600, we=540, sst=480) */
   standaloneTimerSec?: number;
-  /** Whether this task needs audio_url or image_url for media readiness checks */
-  requiresMedia?: "audio" | "image" | null;
+  /** Whether this task needs audio_url, image_url, or video_url for media readiness checks */
+  requiresMedia?: "audio" | "image" | "video" | null;
 }
 
 export interface MockTimerBlockSpec {
@@ -235,7 +235,7 @@ export const MOCK_BLUEPRINTS_BY_EXAM: Record<MockExamKey, MockExamBlueprint> = {
       { taskCode: "celpip_l2", skill: "listening", count: 1, partIndex: 1, partTitle: "Listening", timerBlockId: "celpip_listening", requiresMedia: "audio" },
       { taskCode: "celpip_l3", skill: "listening", count: 1, partIndex: 1, partTitle: "Listening", timerBlockId: "celpip_listening", requiresMedia: "audio" },
       { taskCode: "celpip_l4", skill: "listening", count: 1, partIndex: 1, partTitle: "Listening", timerBlockId: "celpip_listening", requiresMedia: "audio" },
-      { taskCode: "celpip_l5", skill: "listening", count: 1, partIndex: 1, partTitle: "Listening", timerBlockId: "celpip_listening", requiresMedia: "audio" },
+      { taskCode: "celpip_l5", skill: "listening", count: 1, partIndex: 1, partTitle: "Listening", timerBlockId: "celpip_listening", requiresMedia: "video" },
       { taskCode: "celpip_l6", skill: "listening", count: 1, partIndex: 1, partTitle: "Listening", timerBlockId: "celpip_listening", requiresMedia: "audio" },
       { taskCode: "celpip_r1", skill: "reading", count: 1, partIndex: 2, partTitle: "Reading", timerBlockId: "celpip_reading", requiresMedia: null },
       { taskCode: "celpip_r2", skill: "reading", count: 1, partIndex: 2, partTitle: "Reading", timerBlockId: "celpip_reading", requiresMedia: "image" },
@@ -364,11 +364,17 @@ export function assembleMockFromPool(params: {
       const c = r.content || {};
       const audioUrl = String(c.audio_url || "").trim();
       const imageUrl = String(c.image_url || "").trim();
+      const videoUrl = String(c.video_url || "").trim();
       const hasAudio = audioUrl.startsWith("https://") || audioUrl.startsWith("/");
       const hasImage = imageUrl.startsWith("https://") || imageUrl.startsWith("/");
+      const hasVideo = videoUrl.startsWith("https://") || videoUrl.startsWith("/");
       const mediaScore =
         spec.requiresMedia === "audio"
           ? hasAudio
+            ? 2
+            : 0
+          : spec.requiresMedia === "video"
+          ? hasVideo
             ? 2
             : 0
           : spec.requiresMedia === "image"
@@ -377,7 +383,7 @@ export function assembleMockFromPool(params: {
             : 0
           : 1;
       const predScore = prioritizeCoreP && r.is_prediction ? 1 : 0;
-      return { r, hasAudio, hasImage, mediaScore, predScore };
+      return { r, hasAudio, hasImage, hasVideo, mediaScore, predScore };
     });
 
     // Deterministic sort: valid media first -> Core P first -> deterministic id order rotated by seedOffset
@@ -408,6 +414,7 @@ export function assembleMockFromPool(params: {
       usedIds.add(item.r.id);
       if (
         (spec.requiresMedia === "audio" && !item.hasAudio) ||
+        (spec.requiresMedia === "video" && !item.hasVideo) ||
         (spec.requiresMedia === "image" && !item.hasImage)
       ) {
         missingMediaCount++;
@@ -439,7 +446,11 @@ export function assembleMockFromPool(params: {
     if (missingMediaCount > 0) {
       warnings.push(
         `تسک ${tc.toUpperCase()}: ${missingMediaCount} سوال انتخاب‌شده بدون فایل ${
-          spec.requiresMedia === "audio" ? "صوتی (audio_url)" : "تصویری (image_url)"
+          spec.requiresMedia === "audio"
+            ? "صوتی (audio_url)"
+            : spec.requiresMedia === "video"
+            ? "ویدیویی (video_url)"
+            : "تصویری (image_url)"
         } است.`
       );
     }
