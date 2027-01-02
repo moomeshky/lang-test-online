@@ -37,6 +37,7 @@ interface StudioRow {
   task_code: string;
   title: string;
   status: string;
+  is_prediction?: boolean;
   content: Record<string, any>;
 }
 
@@ -554,6 +555,36 @@ export default function AdminStudioPage() {
   };
 
   const [genBusyId, setGenBusyId] = useState<string | null>(null);
+  const [corePBusyId, setCorePBusyId] = useState<string | null>(null);
+
+  const handleToggleCoreP = async (row: StudioRow) => {
+    const nextVal = !Boolean(row.is_prediction);
+    setCorePBusyId(row.id);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-row-action", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({
+          id: row.id,
+          action: "update",
+          is_prediction: nextVal,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || "خطا در تغییر تگ Core P");
+      }
+      setRows((prev) =>
+        prev.map((x) => (x.id === row.id ? { ...x, is_prediction: nextVal } : x))
+      );
+      catalogCache.invalidate();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to toggle Core P");
+    } finally {
+      setCorePBusyId(null);
+    }
+  };
   const [dedupeBusyId, setDedupeBusyId] = useState<string | null>(null);
   const [dedupeBatchBusy, setDedupeBatchBusy] = useState<boolean>(false);
   const [dedupeMap, setDedupeMap] = useState<
@@ -1906,6 +1937,25 @@ export default function AdminStudioPage() {
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold text-base">{getStudioDisplayTitle(r)}</span>
+                  {rowExamKey === "pte" && (
+                    <button
+                      type="button"
+                      disabled={corePBusyId === r.id}
+                      onClick={() => handleToggleCoreP(r)}
+                      title={
+                        r.is_prediction
+                          ? "حذف تگ Core P (کلیک برای تغییر)"
+                          : "افزودن تگ Core P (کلیک برای تغییر)"
+                      }
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-black border transition cursor-pointer disabled:opacity-50 ${
+                        r.is_prediction
+                          ? "bg-amber-500 text-slate-950 border-amber-500 shadow-2xs hover:bg-amber-400"
+                          : "bg-transparent text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-600 hover:border-amber-400 hover:text-amber-700 dark:hover:text-amber-300"
+                      }`}
+                    >
+                      {corePBusyId === r.id ? "..." : "Core P"}
+                    </button>
+                  )}
                   {r.status !== "published" && (
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-extrabold border ${

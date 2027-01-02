@@ -108,6 +108,9 @@ export async function POST(req: NextRequest) {
     if (typeof body.title === "string" && body.title.trim()) {
       patch.title = body.title.trim();
     }
+    if (typeof body.is_prediction === "boolean") {
+      patch.is_prediction = body.is_prediction;
+    }
 
     const nextTaskCode =
       typeof body.task_code === "string" && body.task_code.trim()

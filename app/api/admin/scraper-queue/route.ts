@@ -383,9 +383,10 @@ export async function POST(req: NextRequest) {
           "tef-canada": "tef",
           tef: "tef",
         };
+        const mappedExam = examTypeMap[question.exam] || question.exam;
         recordsToUpsert.push({
           id: question.id,
-          exam_type: examTypeMap[question.exam] || question.exam,
+          exam_type: mappedExam,
           skill: question.skill,
           task_code: edits?.task_code || question.task_id || "general",
           task_title: edits?.title || question.title || "Scraped Question",
@@ -395,7 +396,7 @@ export async function POST(req: NextRequest) {
             ? question.metadata.difficulty.charAt(0).toUpperCase() +
               question.metadata.difficulty.slice(1)
             : "Medium",
-          is_prediction: question.metadata?.frequency === "high",
+          is_prediction: mappedExam === "pte" ? false : question.metadata?.frequency === "high",
           status: targetStatus,
           content: {
             prompt_text: edits?.prompt_text ?? question.prompt_text,

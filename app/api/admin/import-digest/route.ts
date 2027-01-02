@@ -725,7 +725,7 @@ export async function POST(req: NextRequest) {
     const rawText = String(body?.text || "").trim();
     const sourceLabel = String(body?.source || "weekly_digest").trim() || "weekly_digest";
     const examType: AdminExamKey = normalizeAdminExamKey(body?.examType || body?.exam_type) || "celpip";
-    const isPredictionFlag = examType === "pte" ? Boolean(body?.isPrediction ?? body?.is_prediction ?? false) : true;
+    const isPredictionFlag = examType === "pte" ? Boolean(body?.isPrediction ?? body?.is_prediction ?? true) : true;
 
     if (rawText.length < 10) {
       return NextResponse.json(

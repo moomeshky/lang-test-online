@@ -590,6 +590,7 @@ export async function POST(req: NextRequest) {
         }
       }
 
+      const isPredDefault = exam_type === "pte" ? Boolean(body?.isPrediction ?? body?.is_prediction ?? false) : true;
       const rowObj = {
         id,
         exam_type,
@@ -599,7 +600,7 @@ export async function POST(req: NextRequest) {
         title,
         difficulty,
         ...(canonicalSpec ? { prep_seconds: canonicalSpec.prepSeconds, duration_seconds: canonicalSpec.durationSeconds } : {}),
-        is_prediction: true,
+        is_prediction: isPredDefault,
         status: "quarantined" as const,
         curation_tier: "Needs Review" as const,
         quality_score: 0,
@@ -610,7 +611,7 @@ export async function POST(req: NextRequest) {
       existingPool.push({
         id: rowObj.id,
         exam_type: rowObj.exam_type,
-        is_prediction: true,
+        is_prediction: isPredDefault,
         status: rowObj.status,
         title: rowObj.title,
         content: rowObj.content,

@@ -2334,7 +2334,7 @@ def _send_job_to_quarantine(job_id: str) -> dict:
             "content": s4_content,
         })
     else:
-        prefix = "celpip_cap" if exam_type == "celpip" else "pte_corep"
+        prefix = "celpip_cap" if exam_type == "celpip" else "pte_cap"
         new_id = f"{prefix}_{task_code}_{seed_hash}"
         rows_to_insert.append({
             "id": new_id,
@@ -2344,7 +2344,7 @@ def _send_job_to_quarantine(job_id: str) -> dict:
             "task_title": task_title,
             "title": title,
             "difficulty": "Medium",
-            "is_prediction": True,
+            "is_prediction": False if exam_type == "pte" else True,
             "status": "quarantined",
             "prep_seconds": prep_s,
             "duration_seconds": dur_s,
