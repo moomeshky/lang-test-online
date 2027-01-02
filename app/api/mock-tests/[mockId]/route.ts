@@ -8,7 +8,6 @@ import {
   loadMockManifestById,
 } from "@/lib/mockServerStore";
 
-export const dynamic = "force-dynamic";
 
 export async function GET(
   req: NextRequest,

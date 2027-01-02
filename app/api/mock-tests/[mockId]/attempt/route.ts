@@ -19,7 +19,6 @@ import {
 } from "@/lib/mockServerStore";
 import { pteCoreScoreToClb, type PteCoreSkill } from "@/data/pteCoreOfficialSpec";
 
-export const dynamic = "force-dynamic";
 
 const GEMINI_MODELS = [
   "gemini-3.5-flash-lite",

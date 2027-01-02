@@ -9,7 +9,6 @@ import {
 } from "@/lib/mockEngine";
 import { fetchPublishedExamPool } from "@/lib/mockServerStore";
 
-export const dynamic = "force-dynamic";
 
 async function requireAdmin(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

@@ -4,7 +4,6 @@ import { isFullAccessTier } from "@/lib/accessPolicy";
 import { MOCK_BLUEPRINTS_BY_EXAM, type MockExamKey } from "@/lib/mockEngine";
 import { getServiceSupabase, loadPublishedMocksForExam } from "@/lib/mockServerStore";
 
-export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
