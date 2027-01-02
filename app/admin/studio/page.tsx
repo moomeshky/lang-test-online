@@ -561,6 +561,9 @@ export default function AdminStudioPage() {
   const [imgModalRow, setImgModalRow] = useState<StudioRow | null>(null);
   const [imgModalPrompt, setImgModalPrompt] = useState<string>("");
   const [imgModalStyle, setImgModalStyle] = useState<"auto" | "cartoon" | "photo" | "chart_svg">("auto");
+  const [imgModalChartType, setImgModalChartType] = useState<
+    "auto" | "bar_vertical" | "bar_horizontal" | "dot" | "line" | "pie" | "table"
+  >("auto");
 
   const getVoiceOptionsForRow = (row: StudioRow): { id: string; label: string }[] => {
     const e = String(row.exam_type || "").toLowerCase();
@@ -651,11 +654,16 @@ export default function AdminStudioPage() {
     setImgModalRow(row);
     setImgModalPrompt(defaultPrompt);
     setImgModalStyle(defaultStyle);
+    setImgModalChartType("auto");
   };
 
   const handleAutoGenMedia = async (
     id: string,
-    opts?: { customPrompt?: string; styleMode?: "auto" | "cartoon" | "photo" | "chart_svg" }
+    opts?: {
+      customPrompt?: string;
+      styleMode?: "auto" | "cartoon" | "photo" | "chart_svg";
+      chartTypeOverride?: "auto" | "bar_vertical" | "bar_horizontal" | "dot" | "line" | "pie" | "table";
+    }
   ) => {
     setGenBusyId(id); setError("");
     try {
@@ -667,6 +675,9 @@ export default function AdminStudioPage() {
           action: "generate_image",
           ...(opts?.customPrompt !== undefined ? { customPrompt: opts.customPrompt } : {}),
           ...(opts?.styleMode ? { styleMode: opts.styleMode } : {}),
+          ...(opts?.chartTypeOverride && opts.chartTypeOverride !== "auto"
+            ? { chartTypeOverride: opts.chartTypeOverride }
+            : {}),
         }),
       });
       const data = await res.json();
@@ -2352,6 +2363,39 @@ export default function AdminStudioPage() {
             </div>
           </div>
 
+          {imgModalStyle === "chart_svg" && (
+            <div className="space-y-1.5">
+              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+                نوع نمودار (Chart Type)
+              </label>
+              <select
+                dir="ltr"
+                value={imgModalChartType}
+                onChange={(e) =>
+                  setImgModalChartType(
+                    e.target.value as
+                      | "auto"
+                      | "bar_vertical"
+                      | "bar_horizontal"
+                      | "dot"
+                      | "line"
+                      | "pie"
+                      | "table"
+                  )
+                }
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-en font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-fuchsia-500/40"
+              >
+                <option value="auto">Auto (Smart Cue / Varied)</option>
+                <option value="bar_vertical">Vertical Bar</option>
+                <option value="bar_horizontal">Horizontal Bar</option>
+                <option value="dot">Dot Plot</option>
+                <option value="line">Line Graph</option>
+                <option value="pie">Pie Chart</option>
+                <option value="table">Table</option>
+              </select>
+            </div>
+          )}
+
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
               پرامپت سفارشی (اختیاری — انگلیسی)
@@ -2381,6 +2425,7 @@ export default function AdminStudioPage() {
                 handleAutoGenMedia(imgModalRow.id, {
                   customPrompt: imgModalPrompt.trim() || undefined,
                   styleMode: imgModalStyle,
+                  chartTypeOverride: imgModalStyle === "chart_svg" ? imgModalChartType : "auto",
                 })
               }
               className="px-4 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer shadow-xs"

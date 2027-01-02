@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
-import { composeDiChartSvg, hasDiChartIntent } from "@/lib/diChartComposer";
+import { composeDiChartSvg, hasDiChartIntent, type DiChartTypeOverride } from "@/lib/diChartComposer";
 import { syncCelpipS3ToS4 } from "@/lib/celpipQuestionOrdering";
 
 type StyleMode = "auto" | "cartoon" | "photo" | "chart_svg";
@@ -187,6 +187,21 @@ function normalizeStyleMode(raw: unknown): StyleMode {
   return "auto";
 }
 
+function normalizeChartTypeOverride(raw: unknown): DiChartTypeOverride {
+  const s = String(raw || "auto").trim().toLowerCase();
+  if (
+    s === "bar_vertical" ||
+    s === "bar_horizontal" ||
+    s === "dot" ||
+    s === "line" ||
+    s === "pie" ||
+    s === "table"
+  ) {
+    return s;
+  }
+  return "auto";
+}
+
 export async function POST(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -202,6 +217,7 @@ export async function POST(req: NextRequest) {
   const action = String(body.action || "generate_image").trim();
   const customPrompt = typeof body.customPrompt === "string" ? body.customPrompt.trim() : "";
   const styleMode = normalizeStyleMode(body.styleMode);
+  const chartTypeOverride = normalizeChartTypeOverride(body.chartTypeOverride);
   if (!id) return NextResponse.json({ ok: false, error: "Missing id" }, { status: 400 });
 
   const { data: row, error: rErr } = await sb.from("exam_questions").select("*").eq("id", id).single();
@@ -242,7 +258,11 @@ export async function POST(req: NextRequest) {
       styleMode === "chart_svg" ||
       (styleMode === "auto" && isDiTask && hasDiChartIntent(row, customPrompt))
     ) {
-      const { svg, chartType } = await composeDiChartSvg(row, customPrompt || undefined);
+      const { svg, chartType } = await composeDiChartSvg(
+        row,
+        customPrompt || undefined,
+        chartTypeOverride
+      );
       assertValidSvg(svg, `PTE Core DI ${chartType} SVG`);
       const sp = `images/${id}_di_${Date.now()}.svg`;
       const { error: upErr } = await sb.storage
