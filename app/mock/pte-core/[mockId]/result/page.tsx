@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -30,7 +30,7 @@ const SKILL_TABS: Array<{ key: MockSkill; label: string; color: string }> = [
   { key: "listening", label: "Listening", color: "bg-amber-500" },
 ];
 
-export default function PteCoreMockResultPage() {
+function PteCoreMockResultInner() {
   const params = useParams();
   const mockId = decodeURIComponent(String(params?.mockId || ""));
   const storageKey = `clbtrack_mock_attempt_${mockId}`;
@@ -469,5 +469,20 @@ export default function PteCoreMockResultPage() {
         </div>
       )}
     </main>
+  );
+}
+
+export default function PteCoreMockResultPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center gap-2 text-sm font-bold text-slate-600 dark:text-slate-300">
+          <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+          <span>در حال بارگذاری کارنامه...</span>
+        </div>
+      }
+    >
+      <PteCoreMockResultInner />
+    </Suspense>
   );
 }

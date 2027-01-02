@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Headphones, BookOpen, ArrowRight, Loader2, Lock } from "lucide-react";
 import Link from "next/link";
@@ -27,7 +27,7 @@ function getBlockTotalSec(blockId: string, standaloneSec?: number): number {
   return 30 * 60;
 }
 
-export default function PteCoreMockRunnerPage() {
+function PteCoreMockRunnerInner() {
   const params = useParams();
   const router = useRouter();
   const mockId = decodeURIComponent(String(params?.mockId || ""));
@@ -474,5 +474,20 @@ export default function PteCoreMockRunnerPage() {
         }}
       />
     </MockExamShell>
+  );
+}
+
+export default function PteCoreMockRunnerPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-100 dark:bg-slate-950 gap-2 text-sm font-bold text-slate-600 dark:text-slate-300">
+          <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+          <span>در حال آماده‌سازی آزمون کامل ماک...</span>
+        </div>
+      }
+    >
+      <PteCoreMockRunnerInner />
+    </Suspense>
   );
 }

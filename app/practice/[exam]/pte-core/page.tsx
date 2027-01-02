@@ -629,7 +629,7 @@ function PteCoreDashboardContent() {
         </div>
 
         <Link
-          href="/practice/pte-core/mocks"
+          href="/mock/pte-core"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm shadow-indigo-500/20 transition-colors whitespace-nowrap shrink-0"
         >
           <Target className="w-4 h-4 shrink-0" />

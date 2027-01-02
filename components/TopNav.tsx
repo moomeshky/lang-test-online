@@ -344,7 +344,8 @@ export default function TopNav() {
   );
   const isOnMocks =
     pathname.startsWith("/practice/celpip/mocks") ||
-    pathname.startsWith("/practice/pte-core/mocks");
+    pathname.startsWith("/practice/pte-core/mocks") ||
+    pathname.startsWith("/mock/pte-core");
   const activeSkillMeta = activeSkillKey
     ? getSkillMeta(activeSkillKey, examKey)
     : null;
@@ -511,7 +512,8 @@ export default function TopNav() {
           {/* Always-Visible Compact Skill Tabs (hidden on main exam hub pages where the hero heading is the skill switcher) */}
           {!isRoot &&
             !/^\/practice\/(?:celpip|pte-core|tcf-canada)\/?$/.test(pathname) &&
-            !/^\/practice\/(?:celpip|pte-core)\/mocks\/[^/]+/.test(pathname) && (
+            !/^\/practice\/(?:celpip|pte-core)\/mocks\/[^/]+/.test(pathname) &&
+            !/^\/mock\/[^/]+\/[^/]+$/.test(pathname) && (
             <nav
               data-testid="top-nav-skill-tabs"
               aria-label="Exam Skills"
@@ -1047,6 +1049,25 @@ export default function TopNav() {
                   <span className="text-sm">🎯</span>
                   <span className="font-en font-bold text-xs">
                     CELPIP Full Mock Exams (Tests 1–28)
+                  </span>
+                </div>
+                <span className="text-[11px] font-bold">آزمون ماک</span>
+              </Link>
+            )}
+            {examKey === "pte" && (
+              <Link
+                href="/mock/pte-core"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`col-span-2 p-2.5 rounded-xl transition text-start flex items-center justify-between border ${
+                  pathname.startsWith("/mock/pte-core")
+                    ? "bg-indigo-700 text-white border-indigo-700"
+                    : "bg-indigo-500/10 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-200 border-indigo-300 dark:border-indigo-800"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <span className="text-sm">🎯</span>
+                  <span className="font-en font-bold text-xs">
+                    PTE Core Full Mock Tests (65 Items)
                   </span>
                 </div>
                 <span className="text-[11px] font-bold">آزمون ماک</span>
