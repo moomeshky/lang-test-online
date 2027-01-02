@@ -554,17 +554,125 @@ export default function AdminStudioPage() {
   };
 
   const [genBusyId, setGenBusyId] = useState<string | null>(null);
-  const handleAutoGenMedia = async (id: string) => {
+  const [audioGenBusyId, setAudioGenBusyId] = useState<string | null>(null);
+  const [audioModalRow, setAudioModalRow] = useState<StudioRow | null>(null);
+  const [audioModalVoice, setAudioModalVoice] = useState<string>("en-CA-ClaraNeural");
+  const [audioModalText, setAudioModalText] = useState<string>("");
+  const [imgModalRow, setImgModalRow] = useState<StudioRow | null>(null);
+  const [imgModalPrompt, setImgModalPrompt] = useState<string>("");
+  const [imgModalStyle, setImgModalStyle] = useState<"auto" | "cartoon" | "photo" | "chart_svg">("auto");
+
+  const getVoiceOptionsForRow = (row: StudioRow): { id: string; label: string }[] => {
+    const e = String(row.exam_type || "").toLowerCase();
+    const t = String(row.task_code || "").toLowerCase();
+    if (e.includes("tcf") || t.startsWith("tcf_")) {
+      return [
+        { id: "fr-CA-SylvieNeural", label: "fr-CA · Sylvie (Female)" },
+        { id: "fr-CA-JeanNeural", label: "fr-CA · Jean (Male)" },
+        { id: "fr-FR-DeniseNeural", label: "fr-FR · Denise (Female)" },
+        { id: "fr-FR-HenriNeural", label: "fr-FR · Henri (Male)" },
+      ];
+    }
+    if (
+      e.includes("pte") ||
+      ["rs", "rts", "asq", "sst", "mcm_l", "fib_l", "mcs_l", "smw", "hiw", "wfd"].includes(t)
+    ) {
+      return [
+        { id: "en-AU-WilliamNeural", label: "en-AU · William (Male)" },
+        { id: "en-AU-NatashaNeural", label: "en-AU · Natasha (Female)" },
+        { id: "en-GB-SoniaNeural", label: "en-GB · Sonia (Female)" },
+        { id: "en-GB-RyanNeural", label: "en-GB · Ryan (Male)" },
+        { id: "en-US-AriaNeural", label: "en-US · Aria (Female)" },
+        { id: "en-CA-ClaraNeural", label: "en-CA · Clara (Female)" },
+      ];
+    }
+    return [
+      { id: "en-CA-ClaraNeural", label: "en-CA · Clara (Female)" },
+      { id: "en-CA-LiamNeural", label: "en-CA · Liam (Male)" },
+      { id: "en-US-AriaNeural", label: "en-US · Aria (Female)" },
+      { id: "en-US-GuyNeural", label: "en-US · Guy (Male)" },
+    ];
+  };
+
+  const openAudioGenModal = (row: StudioRow) => {
+    const c = row.content || {};
+    const voices = getVoiceOptionsForRow(row);
+    const defaultScript = String(
+      c.audio_script || c.transcript || c.listening_script || c.passage_text || c.prompt_text || ""
+    ).trim();
+    setAudioModalRow(row);
+    setAudioModalVoice(voices[0]?.id || "en-CA-ClaraNeural");
+    setAudioModalText(defaultScript);
+  };
+
+  const handleAutoGenAudio = async (
+    id: string,
+    opts?: { voice?: string; textOverride?: string }
+  ) => {
+    setAudioGenBusyId(id);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-gen-audio", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({
+          id,
+          ...(opts?.voice ? { voice: opts.voice } : {}),
+          ...(opts?.textOverride !== undefined ? { textOverride: opts.textOverride } : {}),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) throw new Error(data?.error || "خطا در تولید فایل صوتی");
+      setRows((prev) =>
+        prev.map((x) =>
+          x.id === id
+            ? { ...x, content: data.content || { ...(x.content || {}), audio_url: data.audioUrl } }
+            : x
+        )
+      );
+      setAudioModalRow((prev) => (prev && prev.id === id ? null : prev));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Audio generation failed");
+    } finally {
+      setAudioGenBusyId(null);
+    }
+  };
+
+  const openImageGenModal = (row: StudioRow) => {
+    const c = row.content || {};
+    const tc = String(row.task_code || "").toLowerCase();
+    const defaultPrompt = String(c.image_prompt || c.prompt_text || row.title || "").trim();
+    const defaultStyle: "auto" | "cartoon" | "photo" | "chart_svg" =
+      tc === "di" || tc === "describe_image"
+        ? "chart_svg"
+        : ["celpip_s3", "celpip_s4", "celpip_s8"].includes(tc)
+        ? "cartoon"
+        : "auto";
+    setImgModalRow(row);
+    setImgModalPrompt(defaultPrompt);
+    setImgModalStyle(defaultStyle);
+  };
+
+  const handleAutoGenMedia = async (
+    id: string,
+    opts?: { customPrompt?: string; styleMode?: "auto" | "cartoon" | "photo" | "chart_svg" }
+  ) => {
     setGenBusyId(id); setError("");
     try {
       const res = await fetch("/api/admin/studio-gen-media", {
         method: "POST",
         headers: await authHeaders(),
-        body: JSON.stringify({ id, action: "generate_image" }),
+        body: JSON.stringify({
+          id,
+          action: "generate_image",
+          ...(opts?.customPrompt !== undefined ? { customPrompt: opts.customPrompt } : {}),
+          ...(opts?.styleMode ? { styleMode: opts.styleMode } : {}),
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data?.ok) throw new Error(data?.error || "خطا در تولید مدیا");
       setRows((prev) => prev.map((x) => (x.id === id ? { ...x, content: data.content } : x)));
+      setImgModalRow((prev) => (prev && prev.id === id ? null : prev));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Generation failed");
     } finally { setGenBusyId(null); }
@@ -1775,6 +1883,15 @@ export default function AdminStudioPage() {
                       >
                         {genBusyId === r.id ? "در حال ساخت..." : (r.task_code === "celpip_r2" ? "ساخت SVG" : "تولید خودکار عکس")}
                       </button>
+                      <button
+                        type="button"
+                        disabled={genBusyId === r.id}
+                        onClick={() => openImageGenModal(r)}
+                        className="px-2.5 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                        title="ویرایش پرامپت و انتخاب سبک تصویر (Cartoon / Photo / Chart SVG) قبل از بازتولید"
+                      >
+                        تنظیم پرامپت و سبک
+                      </button>
                       <label className="px-2.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
                         آپلود عکس
                         <input type="file" accept="image/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "image_url", e.target.files?.[0])} />
@@ -1782,10 +1899,21 @@ export default function AdminStudioPage() {
                     </>
                   )}
                   {showAudioAction && (
-                    <label className="px-2.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
-                      MP3
-                      <input type="file" accept="audio/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "audio_url", e.target.files?.[0])} />
-                    </label>
+                    <>
+                      <button
+                        type="button"
+                        disabled={audioGenBusyId === r.id}
+                        onClick={() => openAudioGenModal(r)}
+                        className="px-2.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                        title="تولید خودکار فایل صوتی MP3 با انتخاب گوینده و پیش‌نمایش متن"
+                      >
+                        {audioGenBusyId === r.id ? "در حال ساخت صدا..." : "تولید خودکار صدا"}
+                      </button>
+                      <label className="px-2.5 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+                        MP3
+                        <input type="file" accept="audio/*" className="hidden" onChange={(e) => handleUploadMedia(r.id, "audio_url", e.target.files?.[0])} />
+                      </label>
+                    </>
                   )}
                   {showVideoAction && (
                     <label className="px-2.5 py-1.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer">
@@ -1992,6 +2120,9 @@ export default function AdminStudioPage() {
             ) : (
               r.content?.image_url && <img src={r.content.image_url} alt={r.title} className="max-h-60 rounded-xl border" />
             )}
+            {showAudioAction && r.content?.audio_url && (
+              <audio controls src={r.content.audio_url} className="w-full max-w-md h-9" />
+            )}
             {expandedId === r.id && (
               <div dir="ltr" className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-4 space-y-3 text-left text-xs text-slate-800 dark:text-slate-100">
                 {r.content?.prompt_text && <div><div className="font-bold text-slate-500 mb-1">Prompt</div><div className="whitespace-pre-wrap">{r.content.prompt_text}</div></div>}
@@ -2077,6 +2208,189 @@ export default function AdminStudioPage() {
       </div>
       )}
     </div>
+
+    {audioModalRow && (
+      <div
+        className="fixed inset-0 z-[120] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+        onClick={() => setAudioModalRow(null)}
+      >
+        <div
+          dir="rtl"
+          className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                تولید خودکار فایل صوتی (Edge TTS)
+              </h3>
+              <p dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate max-w-sm">
+                {audioModalRow.exam_type} · {audioModalRow.task_code} · {audioModalRow.title}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAudioModalRow(null)}
+              className="px-2 py-1 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              انتخاب گوینده (Voice)
+            </label>
+            <select
+              dir="ltr"
+              value={audioModalVoice}
+              onChange={(e) => setAudioModalVoice(e.target.value)}
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-en font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+            >
+              {getVoiceOptionsForRow(audioModalRow).map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              متن گفتار (پیش‌نمایش / ویرایش اختیاری)
+            </label>
+            <textarea
+              dir="ltr"
+              rows={5}
+              value={audioModalText}
+              onChange={(e) => setAudioModalText(e.target.value)}
+              placeholder="Spoken transcript text..."
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs font-en text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+            />
+          </div>
+
+          <div className="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setAudioModalRow(null)}
+              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              انصراف
+            </button>
+            <button
+              type="button"
+              disabled={audioGenBusyId === audioModalRow.id || !audioModalText.trim()}
+              onClick={() =>
+                handleAutoGenAudio(audioModalRow.id, {
+                  voice: audioModalVoice,
+                  textOverride: audioModalText.trim(),
+                })
+              }
+              className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer shadow-xs"
+            >
+              {audioGenBusyId === audioModalRow.id ? "در حال تولید صدا..." : "ساخت و ذخیره MP3"}
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {imgModalRow && (
+      <div
+        className="fixed inset-0 z-[120] bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+        onClick={() => setImgModalRow(null)}
+      >
+        <div
+          dir="rtl"
+          className="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                تنظیم پرامپت و سبک بازتولید تصویر
+              </h3>
+              <p dir="ltr" className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate max-w-sm">
+                {imgModalRow.task_code} · {imgModalRow.title}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setImgModalRow(null)}
+              className="px-2 py-1 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              سبک خروجی (Style Mode)
+            </label>
+            <div className="grid grid-cols-4 gap-1.5" dir="ltr">
+              {(
+                [
+                  { id: "auto", label: "Auto" },
+                  { id: "cartoon", label: "Cartoon" },
+                  { id: "photo", label: "Photo" },
+                  { id: "chart_svg", label: "Chart SVG" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setImgModalStyle(opt.id)}
+                  className={`px-2.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    imgModalStyle === opt.id
+                      ? "bg-fuchsia-600 text-white border-fuchsia-600 shadow-xs"
+                      : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-200">
+              پرامپت سفارشی (اختیاری — انگلیسی)
+            </label>
+            <textarea
+              dir="ltr"
+              rows={4}
+              value={imgModalPrompt}
+              onChange={(e) => setImgModalPrompt(e.target.value)}
+              placeholder="Describe the scene, photo, or chart data..."
+              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 text-xs font-en text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-fuchsia-500/40"
+            />
+          </div>
+
+          <div className="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setImgModalRow(null)}
+              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              انصراف
+            </button>
+            <button
+              type="button"
+              disabled={genBusyId === imgModalRow.id}
+              onClick={() =>
+                handleAutoGenMedia(imgModalRow.id, {
+                  customPrompt: imgModalPrompt.trim() || undefined,
+                  styleMode: imgModalStyle,
+                })
+              }
+              className="px-4 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer shadow-xs"
+            >
+              {genBusyId === imgModalRow.id ? "در حال تولید..." : "بازتولید تصویر"}
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
     </AdminLayout>
   );
 }
