@@ -22,6 +22,7 @@ import {
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import { resolveSourceType } from "@/lib/questionsRepo";
 import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
+import { getQuestionBadgeLabels } from "@/lib/adminExamRegistry";
 import { getSupabaseClient } from "@/lib/supabase";
 import { usePlatform } from "@/components/PlatformContext";
 import {
@@ -1147,20 +1148,21 @@ export default function TaskQuestionCatalog({
               })}
             </div>
 
-            {/* 2. Source Checkboxes (CELPIP: رسمی / تجربه قبلی, PTE Core: معمولی / محتمل (Core P)) */}
+            {/* 2. Source Checkboxes (driven by centralized exam-specific labels) */}
             {(isCelpip || isPte) && (() => {
+              const badgeLabels = getQuestionBadgeLabels(exam);
               const rawOpts = [
                 {
                   id: "official" as const,
-                  label: isPte ? "معمولی" : "رسمی",
+                  label: badgeLabels.defaultLabel,
                   alwaysShowForPte: true,
                 },
                 {
                   id: "recall" as const,
-                  label: isPte ? "محتمل (Core P)" : "تجربه قبلی",
+                  label: badgeLabels.recallLabel,
                   alwaysShowForPte: true,
                 },
-                { id: "original" as const, label: "تالیفی", alwaysShowForPte: false },
+                { id: "original" as const, label: badgeLabels.originalLabel, alwaysShowForPte: false },
               ];
               const sourceOpts = rawOpts
                 .map((opt) => ({
@@ -1182,7 +1184,7 @@ export default function TaskQuestionCatalog({
                   className="inline-flex flex-wrap items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/75 dark:bg-slate-900/65 border border-slate-200/80 dark:border-slate-700/70"
                 >
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                    {isPte ? "احتمال تکرار:" : "منبع:"}
+                    {badgeLabels.filterGroupLabel}
                   </span>
                   {sourceOpts.map((opt) => {
                     const checked = sourceFilter === opt.id;

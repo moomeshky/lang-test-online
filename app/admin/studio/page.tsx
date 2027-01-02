@@ -9,6 +9,8 @@ import {
   ADMIN_EXAM_REGISTRY,
   buildAdminQuestionPracticeHref,
   getAdminTaskCapability,
+  getQuestionBadgeLabels,
+  getQuestionSourceBadgeText,
   normalizeAdminExamKey,
   type AdminExamKey,
 } from "@/lib/adminExamRegistry";
@@ -1937,7 +1939,7 @@ export default function AdminStudioPage() {
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold text-base">{getStudioDisplayTitle(r)}</span>
-                  {rowExamKey === "pte" && (
+                  {rowExamKey === "pte" ? (
                     <button
                       type="button"
                       disabled={corePBusyId === r.id}
@@ -1953,8 +1955,36 @@ export default function AdminStudioPage() {
                           : "bg-transparent text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-600 hover:border-amber-400 hover:text-amber-700 dark:hover:text-amber-300"
                       }`}
                     >
-                      {corePBusyId === r.id ? "..." : "Core P"}
+                      {corePBusyId === r.id ? "..." : getQuestionBadgeLabels("pte").predictionBadge}
                     </button>
+                  ) : (
+                    <>
+                      {(() => {
+                        const srcBadge = getQuestionSourceBadgeText(
+                          rowExamKey,
+                          r.content?.source_type,
+                          r.is_prediction
+                        );
+                        const predBadge =
+                          r.is_prediction
+                            ? getQuestionBadgeLabels(rowExamKey).predictionBadge
+                            : null;
+                        return (
+                          <>
+                            {srcBadge && (
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold border bg-slate-100 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-600">
+                                {srcBadge}
+                              </span>
+                            )}
+                            {predBadge && predBadge !== srcBadge && (
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold border bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700">
+                                {predBadge}
+                              </span>
+                            )}
+                          </>
+                        );
+                      })()}
+                    </>
                   )}
                   {r.status !== "published" && (
                     <span

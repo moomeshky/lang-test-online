@@ -171,3 +171,83 @@ export function buildAdminQuestionPracticeHref(
 
   return `/practice/tcf/${resolvedSkill}/${encodedId}`;
 }
+
+export interface QuestionBadgeLabels {
+  filterGroupLabel: string;
+  officialLabel: string | null;
+  defaultLabel: string;
+  recallLabel: string;
+  originalLabel: string;
+  predictionBadge: string;
+  drawerSpecialPill: string;
+  drawerRowSpecialTag: string;
+}
+
+/**
+ * Single source of truth for exam-specific source/prediction badge labels.
+ * Ensures each exam displays ONLY its own accurate terminology while leaving
+ * DB columns (`is_prediction`, `content.source_type`) untouched.
+ */
+export function getQuestionBadgeLabels(
+  exam?: AdminExamKey | string | null
+): QuestionBadgeLabels {
+  const key = normalizeAdminExamKey(exam) || "celpip";
+  if (key === "pte") {
+    return {
+      filterGroupLabel: "احتمال تکرار:",
+      officialLabel: null,
+      defaultLabel: "معمولی",
+      recallLabel: "محتمل (Core P)",
+      originalLabel: "تالیفی",
+      predictionBadge: "Core P",
+      drawerSpecialPill: "Core P",
+      drawerRowSpecialTag: "Core P",
+    };
+  }
+  if (key === "tcf") {
+    return {
+      filterGroupLabel: "منبع:",
+      officialLabel: null,
+      defaultLabel: "تجربه قبلی",
+      recallLabel: "تجربه قبلی",
+      originalLabel: "تالیفی",
+      predictionBadge: "پرتکرار",
+      drawerSpecialPill: "پرتکرار",
+      drawerRowSpecialTag: "پرتکرار",
+    };
+  }
+  return {
+    filterGroupLabel: "منبع:",
+    officialLabel: "رسمی",
+    defaultLabel: "رسمی",
+    recallLabel: "تجربه قبلی",
+    originalLabel: "تالیفی",
+    predictionBadge: "پرتکرار",
+    drawerSpecialPill: "رسمی",
+    drawerRowSpecialTag: "رسمی",
+  };
+}
+
+export function getQuestionSourceBadgeText(
+  exam?: AdminExamKey | string | null,
+  sourceType?: string | null,
+  isPrediction?: boolean | null
+): string | null {
+  const key = normalizeAdminExamKey(exam) || "celpip";
+  const labels = getQuestionBadgeLabels(key);
+  const st = String(sourceType || "").trim().toLowerCase();
+
+  if (key === "pte") {
+    return isPrediction ? labels.predictionBadge : labels.defaultLabel;
+  }
+  if (key === "tcf") {
+    if (st === "original") return labels.originalLabel;
+    if (st === "recall") return labels.recallLabel;
+    return isPrediction ? labels.predictionBadge : null;
+  }
+  // celpip
+  if (st === "official") return labels.officialLabel;
+  if (st === "original") return labels.originalLabel;
+  if (st === "recall") return labels.recallLabel;
+  return null;
+}

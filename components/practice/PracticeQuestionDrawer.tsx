@@ -17,6 +17,7 @@ import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import { getLocalQuestionStatsMap } from "@/lib/submissionsRepo";
 import { usePlatform } from "@/components/PlatformContext";
 import { formatAllowedExamsRestrictionFa } from "@/lib/accessPolicy";
+import { getQuestionBadgeLabels } from "@/lib/adminExamRegistry";
 import { useQuestionAccessGate } from "./useQuestionAccessGate";
 
 const BOOKMARKS_STORAGE_KEY = "linguaprep_bookmarked_questions_v1";
@@ -159,7 +160,7 @@ export default function PracticeQuestionDrawer({
         originalIndex: idx,
         displayNum: idx + 1,
         displayTitle,
-        isSpecial: isPte ? isCoreP : isCelpip ? isOfficialCelpip : src === "official",
+        isSpecial: isPte ? isCoreP : isCelpip ? isOfficialCelpip : Boolean(q.is_prediction),
       };
     });
   }, [questions, isPte, isCelpip]);
@@ -186,7 +187,8 @@ export default function PracticeQuestionDrawer({
 
   if (!open || !mounted) return null;
 
-  const specialLabel = isPte ? "Core P" : isCelpip ? "Official" : "Official";
+  const badgeLabels = getQuestionBadgeLabels(exam);
+  const specialLabel = badgeLabels.drawerSpecialPill;
   const specialCount = indexedRows.filter((r) => r.isSpecial).length;
   const accentRing = isCelpip
     ? "bg-rose-50/90 dark:bg-rose-950/40 border-rose-300 dark:border-rose-700"
@@ -432,9 +434,16 @@ export default function PracticeQuestionDrawer({
                       </span>
                     ) : (
                       <>
-                        {isPte && row.isSpecial && (
-                          <span className="px-1.5 py-0.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border border-orange-200/80 dark:border-orange-800/70 text-[10px] font-extrabold">
-                            P
+                        {row.isSpecial && (
+                          <span
+                            dir={isPte ? "ltr" : "rtl"}
+                            className={`px-1.5 py-0.5 rounded border text-[10px] font-extrabold ${
+                              isPte
+                                ? "bg-orange-50 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300 border-orange-200/80 dark:border-orange-800/70"
+                                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
+                            }`}
+                          >
+                            {badgeLabels.drawerRowSpecialTag}
                           </span>
                         )}
                         {diffRaw && (
