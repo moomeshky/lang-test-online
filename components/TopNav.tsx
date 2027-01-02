@@ -345,9 +345,13 @@ export default function TopNav() {
       pathname.startsWith(`/${s}`)
   );
   const isOnMocks =
+    pathname.startsWith("/mock/") ||
+    pathname === "/mock" ||
     pathname.startsWith("/practice/celpip/mocks") ||
-    pathname.startsWith("/practice/pte-core/mocks") ||
-    pathname.startsWith("/mock/pte-core");
+    pathname.startsWith("/practice/pte-core/mocks");
+  const isActiveMockSession =
+    /^\/mock\/[^/]+\/[^/]+/.test(pathname) ||
+    /^\/practice\/celpip\/mocks\/[^/]+/.test(pathname);
   const activeSkillMeta = activeSkillKey
     ? getSkillMeta(activeSkillKey, examKey)
     : null;
@@ -522,7 +526,7 @@ export default function TopNav() {
               />
             )}
 
-          {!hideTopModePill && !hasUniversalModeBar && (
+          {!hideTopModePill && !hasUniversalModeBar && !isOnMocks && (
             <div
               className="hidden xl:inline-flex items-center h-10 bg-surface p-1 rounded-xl border border-card-border text-xs shrink-0 gap-1"
               role="radiogroup"
@@ -558,7 +562,7 @@ export default function TopNav() {
           )}
 ​
           {/* منوی کشویی کمک آموزشی (مبتنی بر آزمون فعال؛ روی موبایل داخل منوی همبرگری نیز هست) */}
-          {!isRoot && (
+          {!isRoot && !isActiveMockSession && (
           <div
             className="relative hidden sm:block"
             ref={learningDropdownRef}
@@ -969,32 +973,34 @@ export default function TopNav() {
             </span>
           </div>
 ​
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleModeSwitch("simulator")}
-              className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
-                practiceMode === "simulator"
-                  ? "bg-rose-600 text-white border-rose-600"
-                  : "bg-surface text-text-main border-card-border"
-              }`}
-            >
-              <span>⏱️</span>
-              <span>شبیه‌ساز آزمون</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleModeSwitch("practice")}
-              className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
-                practiceMode === "practice"
-                  ? "bg-emerald-600 text-white border-emerald-600"
-                  : "bg-surface text-text-main border-card-border"
-              }`}
-            >
-              <span>💡</span>
-              <span>تمرینی-آموزشی</span>
-            </button>
-          </div>
+          {!isOnMocks && (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => handleModeSwitch("simulator")}
+                className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
+                  practiceMode === "simulator"
+                    ? "bg-rose-600 text-white border-rose-600"
+                    : "bg-surface text-text-main border-card-border"
+                }`}
+              >
+                <span>⏱️</span>
+                <span>شبیه‌ساز آزمون</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleModeSwitch("practice")}
+                className={`p-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition border ${
+                  practiceMode === "practice"
+                    ? "bg-emerald-600 text-white border-emerald-600"
+                    : "bg-surface text-text-main border-card-border"
+                }`}
+              >
+                <span>💡</span>
+                <span>تمرینی-آموزشی</span>
+              </button>
+            </div>
+          )}
 ​
           <div className="grid grid-cols-2 gap-2">
             {examKey === "celpip" && (
@@ -1043,7 +1049,7 @@ export default function TopNav() {
                 onNavigate={() => setMobileMenuOpen(false)}
               />
             )}
-            {!isRoot && (
+            {!isRoot && !isActiveMockSession && (
             <div className="col-span-2 pt-2 mt-1 border-t border-card-border space-y-1.5">
               <div className="text-[11px] font-extrabold text-text-muted px-1">
                 🎓 کمک آموزشی ({activeBrand.shortName})
