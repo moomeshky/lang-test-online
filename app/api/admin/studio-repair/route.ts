@@ -183,10 +183,15 @@ async function expandBarePromptStub(
     jsonSchema = `{"prompt_text":"Concise official CELPIP speaking prompt..."}`;
   } else if (examKey === "pte" && taskCode === "we") {
     taskGuidance = [
-      `Expand this bare PTE Core Write Email (we) digest stub into a concise, realistic official Pearson PTE Core email prompt (60–100 words specifying sender/recipient context, reason for writing, and 3 clear bullet points to address in 50–120 words, 9 minutes).`,
+      `Expand this bare PTE Core Write Email (we) digest stub into a concise, realistic official Pearson PTE Core email prompt (45–85 words specifying sender/recipient context, reason for writing, and 3 clear bullet points to address in 80–120 words, 9 minutes).`,
       `Strictly preserve the original recall topic. Do NOT turn it into an academic essay.`,
+      `Also return:`,
+      `- "email_bullets": array of 3 concise bullet strings`,
+      `- "prompt_fa": fluent Persian translation of the full prompt + all 3 bullets`,
+      `- "explanation_fa": 1-2 concise Persian scoring tips for this email`,
+      `- "sample_answer": realistic official-target PTE Core email response strictly 80–120 words with greeting, body covering all 3 bullets, and sign-off.`,
     ].join("\n");
-    jsonSchema = `{"prompt_text":"Concise 60-100w official PTE Core Write Email prompt","email_bullets":["Point 1","Point 2","Point 3"]}`;
+    jsonSchema = `{"prompt_text":"Concise 45-85w official PTE Core Write Email prompt","email_bullets":["Point 1","Point 2","Point 3"],"prompt_fa":"ترجمه روان فارسی صورت سوال و هر ۳ مورد","explanation_fa":"نکته کوتاه فارسی","sample_answer":"Official 80-120 word sample email..."}`;
   } else if (examKey === "pte" && taskCode === "rts") {
     taskGuidance = [
       `Expand this bare PTE Core Respond to a Situation (rts) stub into a crisp 40–60 word (strictly <= 60 words) everyday/workplace situation (2–3 natural sentences) clearly stating the setting, who you are speaking to, and what you need to say.`,
@@ -196,8 +201,9 @@ async function expandBarePromptStub(
   } else if (examKey === "pte" && taskCode === "swt") {
     taskGuidance = [
       `Expand this bare PTE Core Summarize Written Text (swt) stub into a coherent, realistic 130–195 word (strictly <= 200 words) informational passage (2–3 short paragraphs separated by \\n\\n) strictly on the exact same topic.`,
+      `Also return concise "prompt_fa" (Persian summary/translation), "explanation_fa" (1-2 Persian tips), and "sample_answer" (25–50 words).`,
     ].join("\n");
-    jsonSchema = `{"passage_text":"Full 130-195 word informational passage separated by \\n\\n"}`;
+    jsonSchema = `{"passage_text":"Full 130-195 word informational passage separated by \\n\\n","prompt_fa":"ترجمه کوتاه فارسی","explanation_fa":"نکته کوتاه فارسی","sample_answer":"Official 25-50 word summary..."}`;
   } else if (examKey === "pte" && taskCode === "sst") {
     taskGuidance = [
       `Expand this bare PTE Core Summarize Spoken Text (sst) stub into a natural 110–160 word spoken workplace/community briefing or talk strictly on the exact same topic.`,
@@ -276,6 +282,24 @@ async function expandBarePromptStub(
   if ((taskCode === "celpip_w1" || taskCode === "we") && Array.isArray(res.email_bullets) && res.email_bullets.length >= 3) {
     content.email_bullets = res.email_bullets.map((b: any) => String(b || "").trim()).filter(Boolean).slice(0, 4);
     fields.push("email_bullets");
+  }
+  if (examKey === "pte" && (taskCode === "we" || taskCode === "swt")) {
+    const pFa = String(res.prompt_fa || res.fa_translation || "").trim();
+    if (pFa && !content.fa_translation) {
+      content.fa_translation = pFa;
+      content.prompt_fa = pFa;
+      fields.push("prompt_fa");
+    }
+    const expFa = String(res.explanation_fa || "").trim();
+    if (expFa && !content.explanation_fa) {
+      content.explanation_fa = expFa;
+      fields.push("explanation_fa");
+    }
+    const sample = String(res.sample_answer || "").trim();
+    if (sample && !content.sample_answer) {
+      content.sample_answer = sample;
+      fields.push("sample_answer");
+    }
   }
   if (taskCode === "celpip_w1") {
     if (typeof res.email_recipient === "string" && res.email_recipient.trim()) {
@@ -813,6 +837,9 @@ async function repairPteFibBlanks(
   if (!["fib_rw", "fib_r", "fib_l"].includes(taskCode)) {
     return { repaired: false, notes: [] };
   }
+  if (content.source_type === "official") {
+    return { repaired: false, notes: [] };
+  }
   const notes: string[] = [];
 
   // 1. Normalize passage_text markers ([[BLANK:N]] / [N] -> {{N}})
@@ -828,9 +855,8 @@ async function repairPteFibBlanks(
     passage = normalized;
   }
 
-  const blankNums = Array.from(passage.matchAll(/\{\{(\d+)\}\}/g)).map((m) => Number(m[1]));
-  const expectedCount = blankNums.length;
-  if (expectedCount === 0) return { repaired: notes.length > 0, notes };
+  let blankNums = Array.from(passage.matchAll(/\{\{(\d+)\}\}/g)).map((m) => Number(m[1]));
+  let expectedCount = blankNums.length;
 
   const resolveAns = (raw: unknown, opts: string[]): string => {
     const s = String(raw ?? "").trim();
@@ -850,16 +876,145 @@ async function repairPteFibBlanks(
     return s;
   };
 
+  // 1b. Bare digest stub with ZERO {{N}} markers in passage_text -> generate full official-style passage + blanks
+  if (expectedCount === 0) {
+    const seedContext = [
+      title ? `TOPIC / TITLE: ${title}` : "",
+      passage ? `EXISTING STUB TEXT: ${passage.slice(0, 600)}` : "",
+      content.prompt_text ? `PROMPT HINT: ${String(content.prompt_text).slice(0, 400)}` : "",
+      content.audio_script ? `EXISTING AUDIO_SCRIPT: ${String(content.audio_script).slice(0, 800)}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const goldBlock = formatGoldCalibrationBlock("pte", taskCode);
+    let stubPrompt = "";
+
+    if (taskCode === "fib_rw") {
+      stubPrompt = [
+        `Create a complete, authentic PTE Core Reading & Writing: Fill in the Blanks (fib_rw) passage on the topic below.`,
+        `Write a natural academic/workplace informational passage of 120–180 words containing EXACTLY 5 inline blanks marked {{1}}, {{2}}, {{3}}, {{4}}, {{5}}.`,
+        `For each blank, provide EXACTLY 4 plausible options and set "answer" verbatim to one of those 4 options.`,
+        goldBlock,
+        `\nSOURCE STUB:\n${seedContext}`,
+        `\nReturn ONLY valid JSON: {"passage_text":"... {{1}} ... {{2}} ... {{3}} ... {{4}} ... {{5}} ...","blanks":[{"index":1,"options":["opt1","opt2","opt3","opt4"],"answer":"opt2"}],"explanation_fa":"توضیح کوتاه فارسی"}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+    } else if (taskCode === "fib_r") {
+      stubPrompt = [
+        `Create a complete, authentic PTE Core Reading: Fill in the Blanks (fib_r) drag-and-drop passage on the topic below.`,
+        `Write a natural practical/informational passage of 90–140 words containing EXACTLY 4 inline blanks marked {{1}}, {{2}}, {{3}}, {{4}}.`,
+        `Each blank answer must be a single clear English word.`,
+        `Provide "word_bank" containing ALL 4 exact blank answers PLUS 3–4 plausible single-word distractors (7–8 unique words total, shuffled).`,
+        goldBlock,
+        `\nSOURCE STUB:\n${seedContext}`,
+        `\nReturn ONLY valid JSON: {"passage_text":"... {{1}} ... {{2}} ... {{3}} ... {{4}} ...","blanks":[{"index":1,"answer":"word1"}],"word_bank":["word1","distractor1","word2",...],"explanation_fa":"توضیح کوتاه فارسی"}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+    } else {
+      // fib_l
+      stubPrompt = [
+        `Create a complete, authentic PTE Core Listening: Fill in the Blanks (fib_l) item on the topic below.`,
+        `If EXISTING AUDIO_SCRIPT is already >= 60 words, preserve it verbatim and create "passage_text" by replacing 5 single content words with {{1}}..{{5}}. Otherwise write a natural 95–135 word spoken briefing as "audio_script" and the exact matching "passage_text" with {{1}}..{{5}}.`,
+        goldBlock,
+        `\nSOURCE STUB:\n${seedContext}`,
+        `\nReturn ONLY valid JSON: {"audio_script":"Full spoken text...","passage_text":"Same text with {{1}} ... {{2}} ... {{3}} ... {{4}} ... {{5}}","blanks":[{"index":1,"answer":"word1"}],"explanation_fa":"توضیح کوتاه فارسی"}`,
+      ]
+        .filter(Boolean)
+        .join("\n");
+    }
+
+    const gen = await callRepairLLM(stubPrompt);
+    if (gen && typeof gen.passage_text === "string") {
+      const genPassage = gen.passage_text
+        .trim()
+        .replace(/\[\[BLANK:(\d+)\]\]/gi, "{{$1}}");
+      const genNums = Array.from(genPassage.matchAll(/\{\{(\d+)\}\}/g)).map((m) => Number(m[1]));
+      const genBlanksRaw = Array.isArray(gen.blanks) ? gen.blanks : [];
+
+      if (genNums.length >= 4 && genBlanksRaw.length === genNums.length) {
+        const builtBlanks = genBlanksRaw.map((b: any, i: number) => {
+          const opts = Array.isArray(b?.options)
+            ? b.options.map((x: any) => String(x || "").trim()).filter(Boolean)
+            : [];
+          const ans = resolveAns(b?.answer ?? b?.correct_answer, opts);
+          const finalOpts =
+            taskCode === "fib_rw" && ans && opts.length > 0 && !opts.includes(ans)
+              ? [ans, ...opts.slice(0, 3)]
+              : opts;
+          return {
+            index: Number(b?.index || genNums[i] || i + 1),
+            options: finalOpts,
+            correct_answer: ans,
+            answer: ans,
+          };
+        });
+
+        const allValid = builtBlanks.every(
+          (b: any) =>
+            Boolean(b.correct_answer) &&
+            (taskCode !== "fib_rw" || (b.options.length === 4 && b.options.includes(b.correct_answer)))
+        );
+
+        if (allValid) {
+          content.passage_text = genPassage;
+          content.blanks = builtBlanks;
+          content.dropdown_gaps = builtBlanks.map((b: any) => ({
+            index: b.index,
+            options: b.options,
+            answer: b.correct_answer,
+          }));
+          content.correct_answers = builtBlanks.map((b: any) => b.correct_answer);
+
+          if (taskCode === "fib_r") {
+            const rawBank = Array.isArray(gen.word_bank)
+              ? gen.word_bank.map((x: any) => String(x || "").trim()).filter(Boolean)
+              : [];
+            const bankSet = new Set<string>(rawBank);
+            for (const b of builtBlanks) {
+              if (b.correct_answer) bankSet.add(b.correct_answer);
+            }
+            content.word_bank = Array.from(bankSet);
+            content.options = content.word_bank;
+          }
+
+          if (taskCode === "fib_l") {
+            const script = String(gen.audio_script || content.audio_script || "").trim();
+            if (script) {
+              content.audio_script = script;
+              content.transcript = script;
+            }
+          }
+
+          if (typeof gen.explanation_fa === "string" && gen.explanation_fa.trim() && !content.explanation_fa) {
+            content.explanation_fa = gen.explanation_fa.trim();
+          }
+
+          notes.push(`generated ${taskCode} passage (${countWords(genPassage)}w) + ${builtBlanks.length} blanks`);
+          return { repaired: true, notes };
+        }
+      }
+    }
+    return { repaired: notes.length > 0, notes };
+  }
+
   // 2. Deterministic extraction from existing blanks / dropdown_gaps / mcq_items / choices / correct_answers
   const existingBlanks = Array.isArray(content.blanks) ? content.blanks : [];
+  const hasValidWordBank =
+    taskCode !== "fib_r" ||
+    (Array.isArray(content.word_bank) && content.word_bank.length >= expectedCount);
   const hasValidExisting =
+    hasValidWordBank &&
     existingBlanks.length === expectedCount &&
     existingBlanks.every((b: any) => {
-      const hasAns = Boolean(String(b?.correct_answer || b?.answer || "").trim());
+      const ans = String(b?.correct_answer || b?.answer || "").trim();
+      if (!ans) return false;
       if (taskCode === "fib_rw") {
-        return hasAns && Array.isArray(b?.options) && b.options.length >= 3;
+        return Array.isArray(b?.options) && b.options.length >= 3 && b.options.includes(ans);
       }
-      return hasAns;
+      return true;
     });
 
   if (!hasValidExisting) {
@@ -874,7 +1029,7 @@ async function repairPteFibBlanks(
         ? content.choices
         : [];
 
-    const byIndex = new Map<number, { index: number; options: string[]; correct_answer: string }>();
+    const byIndex = new Map<number, { index: number; options: string[]; correct_answer: string; answer: string }>();
     sources.forEach((it: any, i: number) => {
       const idxNum = Number(it?.index ?? it?.blankNumber ?? blankNums[i] ?? i + 1);
       const index = Number.isFinite(idxNum) && idxNum > 0 ? idxNum : i + 1;
@@ -888,23 +1043,24 @@ async function repairPteFibBlanks(
       const score = opts.length * 10 + (ans ? 20 : 0);
       const prevScore = prev ? prev.options.length * 10 + (prev.correct_answer ? 20 : 0) : -1;
       if (!prev || score > prevScore) {
-        byIndex.set(index, { index, options: opts, correct_answer: ans });
+        byIndex.set(index, { index, options: opts, correct_answer: ans, answer: ans });
       }
     });
 
     if (byIndex.size === 0 && Array.isArray(content.correct_answers) && content.correct_answers.length > 0) {
       content.correct_answers.forEach((a: any, i: number) => {
         const s = String(a || "").trim();
-        if (s) byIndex.set(blankNums[i] ?? i + 1, { index: blankNums[i] ?? i + 1, options: [], correct_answer: s });
+        if (s) byIndex.set(blankNums[i] ?? i + 1, { index: blankNums[i] ?? i + 1, options: [], correct_answer: s, answer: s });
       });
     }
 
     let built = Array.from(byIndex.values()).sort((a, b) => a.index - b.index);
 
-    // 3. If deterministic extraction still incomplete, ask LLM to extract/complete blanks grounded in passage
+    // 3. If deterministic extraction still incomplete (or fib_r word_bank missing), ask LLM to complete grounded in passage
     const deterministicOk =
+      hasValidWordBank &&
       built.length === expectedCount &&
-      built.every((b) => Boolean(b.correct_answer) && (taskCode !== "fib_rw" || b.options.length >= 3));
+      built.every((b) => Boolean(b.correct_answer) && (taskCode !== "fib_rw" || (b.options.length >= 3 && b.options.includes(b.correct_answer))));
 
     if (!deterministicOk) {
       const llmPrompt = [
@@ -917,8 +1073,10 @@ async function repairPteFibBlanks(
           taskCode === "fib_rw"
             ? '{"index":1,"options":["opt1","opt2","opt3","opt4"],"correct_answer":"opt2"}'
             : '{"index":1,"correct_answer":"word"}'
-        }]${taskCode === "fib_r" ? ',"word_bank":["ans1","ans2",...]' : ""}}`,
-        `Rules: EXACTLY ${expectedCount} entries matching blank numbers ${blankNums.join(", ")}. Deduplicate any partial lines.`,
+        }]${taskCode === "fib_r" ? ',"word_bank":["ans1","ans2","distractor1",...]' : ""}}`,
+        `Rules: EXACTLY ${expectedCount} entries matching blank numbers ${blankNums.join(", ")}. Deduplicate any partial lines.${
+          taskCode === "fib_r" ? ` word_bank MUST include all ${expectedCount} answers plus 3–4 plausible single-word distractors.` : ""
+        }`,
       ]
         .filter(Boolean)
         .join("\n\n");
@@ -929,15 +1087,31 @@ async function repairPteFibBlanks(
           const opts = Array.isArray(b?.options)
             ? b.options.map((x: any) => String(x || "").trim()).filter(Boolean)
             : [];
+          const ans = resolveAns(b?.correct_answer ?? b?.answer, opts);
+          const finalOpts =
+            taskCode === "fib_rw" && ans && opts.length > 0 && !opts.includes(ans)
+              ? [ans, ...opts.slice(0, 3)]
+              : opts;
           return {
             index: Number(b?.index || blankNums[i] || i + 1),
-            options: opts,
-            correct_answer: resolveAns(b?.correct_answer ?? b?.answer, opts),
+            options: finalOpts,
+            correct_answer: ans,
+            answer: ans,
           };
         });
-        if (taskCode === "fib_r" && Array.isArray(res.word_bank) && res.word_bank.length >= expectedCount) {
-          content.word_bank = res.word_bank.map((x: any) => String(x || "").trim()).filter(Boolean);
-          content.options = content.word_bank;
+        if (taskCode === "fib_r") {
+          const rawBank = Array.isArray(res.word_bank)
+            ? res.word_bank.map((x: any) => String(x || "").trim()).filter(Boolean)
+            : [];
+          const bankSet = new Set<string>(rawBank);
+          for (const b of built) {
+            if (b.correct_answer) bankSet.add(b.correct_answer);
+          }
+          if (bankSet.size >= expectedCount) {
+            content.word_bank = Array.from(bankSet);
+            content.options = content.word_bank;
+            notes.push(`word_bank (${content.word_bank.length})`);
+          }
         }
       }
     }
@@ -949,6 +1123,7 @@ async function repairPteFibBlanks(
         options: b.options,
         answer: b.correct_answer,
       }));
+      content.correct_answers = built.map((b) => b.correct_answer);
       notes.push(`blanks (${built.length}) + dropdown_gaps synced`);
     }
   } else if (!Array.isArray(content.dropdown_gaps) || content.dropdown_gaps.length !== existingBlanks.length) {

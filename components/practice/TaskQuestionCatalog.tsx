@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -349,7 +349,22 @@ export default function TaskQuestionCatalog({
     return "";
   }, [isPte, isCelpip, celpipSkillMeta, activeCelpipTaskNum, taskId, taskBadge, taskTitleEn]);
 
+  const buildScrollStorageKey = () => {
+    if (typeof window === "undefined") return "";
+    const sp = new URLSearchParams(window.location.search);
+    sp.delete("q");
+    sp.delete("qid");
+    const qs = sp.toString();
+    return `clbtrack_catalog_scroll:${window.location.pathname}${qs ? `?${qs}` : ""}`;
+  };
+
   const handleLaunch = (index: number, question?: ExamQuestion) => {
+    if (typeof window !== "undefined") {
+      try {
+        const key = buildScrollStorageKey();
+        if (key) sessionStorage.setItem(key, String(Math.round(window.scrollY)));
+      } catch {}
+    }
     const targetQ = question
       ? question
       : questions[index]
@@ -371,6 +386,7 @@ export default function TaskQuestionCatalog({
         tab: "all" as QuickFilterTab,
         sort: "default" as CatalogSortMode,
         source: "all" as "all" | "official" | "recall" | "original",
+        page: 1,
       };
     }
     const sp = new URLSearchParams(window.location.search);
@@ -400,7 +416,9 @@ export default function TaskQuestionCatalog({
         ? rawSort
         : "default";
     const search = sp.get("search") || "";
-    return { search, tab, sort, source };
+    const parsedPage = Number.parseInt(sp.get("page") || "1", 10);
+    const page = Number.isFinite(parsedPage) && parsedPage >= 1 ? parsedPage : 1;
+    return { search, tab, sort, source, page };
   };
 
   const initialFilters = readInitialUrlFilters();
@@ -418,7 +436,8 @@ export default function TaskQuestionCatalog({
   >({});
 
   const PAGE_SIZE = 15;
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [currentPage, setCurrentPage] = useState<number>(initialFilters.page);
+  const scrollRestoredRef = useRef<boolean>(false);
   const [showTopicPanel, setShowTopicPanel] = useState<boolean>(false);
   const [selectedTopicId, setSelectedTopicId] = useState<string>("all");
   const isCelpipW1 = isCelpip && resolveCelpipCanonicalTask(skill, taskId) === "celpip_w1";
@@ -444,20 +463,45 @@ export default function TaskQuestionCatalog({
       const n = Number(s);
       return Number.isFinite(n) && n > 0 ? n : null;
     };
+    const isOfficialItem = (q: ExamQuestion, num: number | null): boolean => {
+      const src = String(
+        q.content?.source_type ?? q.metadata?.source_type ?? q.source_type ?? ""
+      )
+        .trim()
+        .toLowerCase();
+      if (src === "official") return true;
+      return isCelpip && num !== null && num <= 28;
+    };
+
     const filtered = questions.filter((q) => (!q.status ? true : q.status === "published"));
-    // Strict numeric question_number ASC (deterministic id ASC tie-break, never created_at)
+    // Deterministic ordering across all 3 exams (CELPIP, PTE Core, TCF Canada):
+    // 1. Official items first (preserving canonical 1-28 slot order, numeric ASC)
+    // 2. Numbered non-official items (e.g. 29, 30) next in numeric ASC (never pushed behind unnumbered rows)
+    // 3. Unnumbered / #CR-xxxx items last in deterministic id ASC order (never updated_at)
+    const canonicalIdx = new Map<string, number>();
+    filtered.forEach((q, i) => canonicalIdx.set(q.id, i));
+
     return [...filtered].sort((a, b) => {
       const an = parseNum(a.question_number);
       const bn = parseNum(b.question_number);
+      const aOff = isOfficialItem(a, an);
+      const bOff = isOfficialItem(b, bn);
+
+      if (aOff !== bOff) return aOff ? -1 : 1;
+
       if (an !== null && bn !== null) {
         if (an !== bn) return an - bn;
         return String(a.id || "").localeCompare(String(b.id || ""));
       }
-      if (an !== null && bn === null) return an <= 28 ? -1 : 1;
-      if (an === null && bn !== null) return bn <= 28 ? 1 : -1;
-      return 0; // preserve canonical 1-28 mock slot order from sortQuestionsCanonical
+      if (an !== null && bn === null) return -1;
+      if (an === null && bn !== null) return 1;
+
+      if (aOff && bOff) {
+        return (canonicalIdx.get(a.id) ?? 0) - (canonicalIdx.get(b.id) ?? 0);
+      }
+      return String(a.id || "").localeCompare(String(b.id || ""));
     });
-  }, [questions]);
+  }, [questions, isCelpip]);
 
   const unlockedQuestionIds = useMemo(
     () => getUnlockedQuestionIdsForTask(publishedQuestions, effectiveExamTier),
@@ -500,7 +544,7 @@ export default function TaskQuestionCatalog({
     }
   }, [taskId, skill, exam]);
 
-  // Persist active catalog filters into URL query params via replaceState (preserves filters on Back / مشاهده تمرین‌ها)
+  // Persist active catalog filters + page into URL query params via replaceState (preserves state on Back / مشاهده تمرین‌ها)
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
@@ -520,17 +564,38 @@ export default function TaskQuestionCatalog({
       if (!trimmedQ) sp.delete("search");
       else sp.set("search", trimmedQ);
 
+      if (currentPage <= 1) sp.delete("page");
+      else sp.set("page", String(currentPage));
+
       const nextQs = sp.toString();
       const nextUrl = `${window.location.pathname}${nextQs ? `?${nextQs}` : ""}`;
       if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
         window.history.replaceState(null, "", nextUrl);
       }
     } catch {}
-  }, [sourceFilter, activeTab, sortMode, searchQuery, isPte]);
+  }, [sourceFilter, activeTab, sortMode, searchQuery, currentPage, isPte]);
 
+  // Reset to page 1 ONLY when filters/search/sort/task actually change (never on initial mount!)
+  const filterKey = `${taskId}|${searchQuery}|${activeTab}|${sortMode}|${scoreSort}|${selectedTopicId}|${emailToneFilter}|${sourceFilter}`;
+  const prevFilterKeyRef = useRef<string>(filterKey);
   useEffect(() => {
-    setCurrentPage(1);
-  }, [taskId, searchQuery, activeTab, sortMode, scoreSort, selectedTopicId, emailToneFilter, sourceFilter]);
+    if (prevFilterKeyRef.current !== filterKey) {
+      prevFilterKeyRef.current = filterKey;
+      setCurrentPage(1);
+    }
+  }, [filterKey]);
+
+  // Sync ?page=N on browser Back/Forward (popstate)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPopState = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const parsed = Number.parseInt(sp.get("page") || "1", 10);
+      setCurrentPage(Number.isFinite(parsed) && parsed >= 1 ? parsed : 1);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   const { statsMap: remoteStatsMap, resetStatsMap } = useQuestionAttemptHistory(
     exam,
@@ -853,10 +918,40 @@ export default function TaskQuestionCatalog({
   }, [filteredQuestions, mergedStatsMap, solvedSet]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / PAGE_SIZE));
+
+  // Clamp currentPage safely if filtered results shrink below currentPage
+  useEffect(() => {
+    if (filteredQuestions.length > 0 && currentPage > totalPages) {
+      setCurrentPage(totalPages);
+    }
+  }, [filteredQuestions.length, currentPage, totalPages]);
+
   const paginatedQuestions = useMemo(() => {
     const start = (currentPage - 1) * PAGE_SIZE;
     return filteredQuestions.slice(start, start + PAGE_SIZE);
   }, [filteredQuestions, currentPage, PAGE_SIZE]);
+
+  // Restore saved scroll position once when returning to the catalog
+  useEffect(() => {
+    if (scrollRestoredRef.current || isLoading || paginatedQuestions.length === 0) return;
+    if (typeof window === "undefined") return;
+    scrollRestoredRef.current = true;
+    try {
+      const key = buildScrollStorageKey();
+      if (!key) return;
+      const raw = sessionStorage.getItem(key);
+      if (raw !== null) {
+        sessionStorage.removeItem(key);
+        const y = Number.parseInt(raw, 10);
+        if (Number.isFinite(y) && y > 0) {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: y, behavior: "instant" });
+          });
+        }
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, paginatedQuestions.length]);
 
   const handlePageChange = (p: number) => {
     setCurrentPage(p);
@@ -1459,15 +1554,7 @@ export default function TaskQuestionCatalog({
                 ? filteredQuestions.findIndex((item) => item.id === q.id)
                 : questions.findIndex((item) => item.id === q.id);
               const sequentialNumber = (currentPage - 1) * PAGE_SIZE + index + 1;
-              const rawQNum = q.question_number
-                ? String(q.question_number).replace(/^#+/, "").trim()
-                : "";
-              const isCleanQNum = /^\d{1,6}$/.test(rawQNum);
-              const displayNumber = isPte
-                ? sequentialNumber
-                : isCleanQNum
-                ? rawQNum
-                : sequentialNumber;
+              const displayNumber = sequentialNumber;
               const cleanLockedTitle = cleanQuestionDisplayTitle(q, displayNumber);
               const stats = mergedStatsMap[q.id];
               const isLocked =
