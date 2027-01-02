@@ -58,6 +58,7 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
   // Preview state
   const [previewBusy, setPreviewBusy] = useState(false);
   const [saveBusy, setSaveBusy] = useState(false);
+  const [previewPublished, setPreviewPublished] = useState(false);
   const [previewId, setPreviewId] = useState("");
   const [previewIndex, setPreviewIndex] = useState(1);
   const [previewItems, setPreviewItems] = useState<AssembledMockSlot[]>([]);
@@ -80,30 +81,39 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
     };
   };
 
-  const loadMocks = useCallback(async () => {
-    setLoadingList(true);
-    try {
-      const res = await fetch(`/api/admin/mock-tests?exam=${activeExam}`, {
-        headers: await getAuthHeaders(),
-        cache: "no-store",
-      });
-      const data = await res.json();
-      if (res.ok && data?.ok) {
-        setTableReady(data.tableReady !== false);
-        setTableError(data.tableError || null);
-        setSavedMocks(Array.isArray(data.mocks) ? data.mocks : []);
-      } else if (!res.ok) {
-        setTableReady(true);
-        setTableError({
-          code: String(res.status),
-          message: data?.error || `HTTP ${res.status}`,
+  const loadMocks = useCallback(
+    async (syncDefaultTitle = false) => {
+      setLoadingList(true);
+      try {
+        const res = await fetch(`/api/admin/mock-tests?exam=${activeExam}`, {
+          headers: await getAuthHeaders(),
+          cache: "no-store",
         });
+        const data = await res.json();
+        if (res.ok && data?.ok) {
+          const list = Array.isArray(data.mocks) ? data.mocks : [];
+          setTableReady(data.tableReady !== false);
+          setTableError(data.tableError || null);
+          setSavedMocks(list);
+          if (syncDefaultTitle) {
+            const nextNum = list.length + 1;
+            setTitle(`${ADMIN_EXAM_REGISTRY[activeExam].label} Full Mock Test ${nextNum}`);
+            setIsFree(false);
+          }
+        } else if (!res.ok) {
+          setTableReady(true);
+          setTableError({
+            code: String(res.status),
+            message: data?.error || `HTTP ${res.status}`,
+          });
+        }
+      } catch {}
+      finally {
+        setLoadingList(false);
       }
-    } catch {}
-    finally {
-      setLoadingList(false);
-    }
-  }, [activeExam]);
+    },
+    [activeExam]
+  );
 
   useEffect(() => {
     setPreviewItems([]);
@@ -111,11 +121,15 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
     setSlotSummary([]);
     setToast(null);
     setSwappingSlotIdx(null);
-    void loadMocks();
+    setPreviewPublished(false);
+    setIsFree(false);
+    setTitle(`${ADMIN_EXAM_REGISTRY[activeExam].label} Full Mock Test 1`);
+    void loadMocks(true);
   }, [activeExam, loadMocks]);
 
   const handleGeneratePreview = async () => {
     setPreviewBusy(true);
+    setPreviewPublished(false);
     setToast(null);
     setSwappingSlotIdx(null);
     try {
@@ -136,7 +150,7 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
       setPreviewId(data.suggestedId || `${activeExam}_mock_${data.nextIndex || 1}`);
       setPreviewIndex(Number(data.nextIndex || 1));
       setTitle(data.suggestedTitle || `${examMeta.label} Full Mock Test ${data.nextIndex || 1}`);
-      setIsFree(Number(data.nextIndex || 1) === 1);
+      setIsFree(false);
       setPreviewItems(Array.isArray(data.items) ? data.items : []);
       setPreviewWarnings(Array.isArray(data.warnings) ? data.warnings : []);
       setSlotSummary(Array.isArray(data.slotSummary) ? data.slotSummary : []);
@@ -199,6 +213,7 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
       )
     );
     setSwappingSlotIdx(null);
+    setPreviewPublished(false);
   };
 
   const handleSaveMock = async (status: "draft" | "published") => {
@@ -226,6 +241,11 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
       const data = await res.json();
       if (!res.ok || !data?.ok) {
         throw new Error(data?.error || "خطا در ذخیره ماک");
+      }
+      if (status === "published") {
+        setPreviewPublished(true);
+      } else {
+        setPreviewPublished(false);
       }
       setToast({
         type: "ok",
@@ -361,7 +381,10 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
               type="text"
               dir="ltr"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+                setPreviewPublished(false);
+              }}
               placeholder={`${examMeta.label} Full Mock Test 1`}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm"
             />
@@ -371,7 +394,10 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
             <label className="text-[11px] font-bold text-slate-500">سطح سختی</label>
             <select
               value={difficulty}
-              onChange={(e) => setDifficulty(e.target.value as MockDifficulty)}
+              onChange={(e) => {
+                setDifficulty(e.target.value as MockDifficulty);
+                setPreviewPublished(false);
+              }}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm"
             >
               <option value="easy">Easy</option>
@@ -385,7 +411,10 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
               <input
                 type="checkbox"
                 checked={isFree}
-                onChange={(e) => setIsFree(e.target.checked)}
+                onChange={(e) => {
+                  setIsFree(e.target.checked);
+                  setPreviewPublished(false);
+                }}
                 className="rounded accent-indigo-600"
               />
               <span>ماک رایگان (Free)</span>
@@ -394,7 +423,10 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
               <input
                 type="checkbox"
                 checked={prioritizeCoreP}
-                onChange={(e) => setPrioritizeCoreP(e.target.checked)}
+                onChange={(e) => {
+                  setPrioritizeCoreP(e.target.checked);
+                  setPreviewPublished(false);
+                }}
                 className="rounded accent-indigo-600"
               />
               <span>اولویت با سوالات {predictionBadgeLabel}</span>
@@ -406,7 +438,10 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
               <input
                 type="checkbox"
                 checked={excludeExistingMocks}
-                onChange={(e) => setExcludeExistingMocks(e.target.checked)}
+                onChange={(e) => {
+                  setExcludeExistingMocks(e.target.checked);
+                  setPreviewPublished(false);
+                }}
                 className="rounded accent-indigo-600"
               />
               <span>حذف سوالات تکراری ماک‌های قبلی</span>
@@ -462,12 +497,25 @@ export default function AdminMockManager({ activeExam }: { activeExam: AdminExam
               </button>
               <button
                 type="button"
-                disabled={saveBusy}
+                disabled={saveBusy || previewPublished}
                 onClick={() => void handleSaveMock("published")}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50"
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition ${
+                  previewPublished
+                    ? "bg-emerald-700/90 text-white border border-emerald-500/40 cursor-default opacity-90"
+                    : "bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer disabled:opacity-50"
+                }`}
               >
-                <Globe className="w-3.5 h-3.5" />
-                <span>ذخیره و انتشار در سایت</span>
+                {previewPublished ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>منتشر شد</span>
+                  </>
+                ) : (
+                  <>
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>ذخیره و انتشار در سایت</span>
+                  </>
+                )}
               </button>
             </div>
           </div>
