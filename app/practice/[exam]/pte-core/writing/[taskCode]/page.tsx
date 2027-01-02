@@ -7,6 +7,8 @@ import { usePlatform } from "@/components/PlatformContext";
 import { getWritingSpec } from "@/lib/scoring/officialWritingSpecs";
 import { ShieldAlert, Sliders, BookOpen } from "lucide-react";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
+import LockedQuestionCard from "@/components/practice/LockedQuestionCard";
+import { useQuestionAccessGate } from "@/components/practice/useQuestionAccessGate";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import GhostWritingEditor from "@/components/practice/GhostWritingEditor";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
@@ -203,6 +205,13 @@ function PteCoreWritingContent() {
             window.scrollTo({ top: 0, behavior: "instant" });
         }
     }, [view, currentIndex]);
+
+    const {
+        effectiveExamTier,
+        allowedExams,
+        examRestrictedByPlan,
+        isQuestionLocked,
+    } = useQuestionAccessGate(questions, "pte-core");
 
     // 1-click Browser Back / Forward support
     useEffect(() => {
@@ -439,6 +448,39 @@ function PteCoreWritingContent() {
     }
 
     // Runner View
+    if (isQuestionLocked(currentQ as any)) {
+        return (
+            <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4">
+                {questions.length > 0 && (
+                    <QuestionNavigatorBar
+                        currentIndex={currentIndex}
+                        totalCount={questions.length}
+                        questions={questions}
+                        onSelectIndex={handleSelectIndex}
+                        onBackToList={handleBackToList}
+                        backToListHref={`/practice/pte-core/writing/${taskCode}?mode=${isSimulation ? "simulator" : "practice"}`}
+                        exam="pte-core"
+                        skill="writing"
+                        taskId={taskCode}
+                        questionId={currentQ?.id}
+                        modeParam={isSimulation ? "simulator" : "practice"}
+                        isPrediction={currentQ?.is_prediction}
+                        difficulty={currentQ?.difficulty}
+                        questionNumber={currentQ?.question_number}
+                        title={currentQ?.title}
+                    />
+                )}
+                <LockedQuestionCard
+                    effectiveExamTier={effectiveExamTier}
+                    examRestrictedByPlan={examRestrictedByPlan}
+                    allowedExams={allowedExams}
+                    questionTitle={currentQ?.title}
+                    onBackToList={handleBackToList}
+                />
+            </div>
+        );
+    }
+
     return (
         <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4">
             {/* Question Navigator Carousel with Back to List Button */}

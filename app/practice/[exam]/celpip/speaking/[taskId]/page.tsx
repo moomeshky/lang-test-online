@@ -6,6 +6,8 @@ import { Mic, HelpCircle, ArrowRight, Sparkles, Loader2, Play, Pause, RotateCcw,
 import NaturalAudioPlayer from "@/components/common/NaturalAudioPlayer";
 import ExamAudioRecorder, { playOfficialStartBeep } from "@/components/common/ExamAudioRecorder";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
+import LockedQuestionCard from "@/components/practice/LockedQuestionCard";
+import { useQuestionAccessGate } from "@/components/practice/useQuestionAccessGate";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import SpeakingFeedbackCard from "@/components/practice/SpeakingFeedbackCard";
 import type { SpeakingEvaluationResponse } from "@/app/api/ai/evaluate-speaking/route";
@@ -332,6 +334,13 @@ function CelpipSpeakingContent() {
     useEffect(() => {
         questionsRef.current = questions;
     }, [questions]);
+
+    const {
+        effectiveExamTier,
+        allowedExams,
+        examRestrictedByPlan,
+        isQuestionLocked,
+    } = useQuestionAccessGate(questions, "celpip");
 
     // Task 5 has 3 official stages: 60s Selection -> 60s Preparation -> 60s Recording
     const isTask5 = taskNum === "5";
@@ -755,6 +764,38 @@ function CelpipSpeakingContent() {
     }
 
     // Runner View
+    if (isQuestionLocked(currentQ as any)) {
+        return (
+            <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4 overflow-x-hidden">
+                {questions.length > 0 && (
+                    <QuestionNavigatorBar
+                        currentIndex={currentIndex}
+                        totalCount={questions.length}
+                        questions={questions}
+                        onSelectIndex={handleSelectIndex}
+                        onBackToList={handleBackToList}
+                        backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}
+                        exam="celpip"
+                        skill="speaking"
+                        taskId={taskNum}
+                        questionId={currentQ?.id}
+                        modeParam={modeParamValue}
+                        difficulty={currentQ?.difficulty}
+                        questionNumber={currentQ?.question_number}
+                        title={currentQ?.title}
+                    />
+                )}
+                <LockedQuestionCard
+                    effectiveExamTier={effectiveExamTier}
+                    examRestrictedByPlan={examRestrictedByPlan}
+                    allowedExams={allowedExams}
+                    questionTitle={currentQ?.title}
+                    onBackToList={handleBackToList}
+                />
+            </div>
+        );
+    }
+
     const hasSceneVisual = !hasStructuredTask5 && Boolean(imageUrl || isUnusualItemTask || isSceneParkTask);
     const totalPrepSec = currentQ?.prep_seconds ?? (taskNum === "5" ? 60 : 30);
     const totalRecSec = currentQ?.duration_seconds ?? taskDef?.duration ?? 60;

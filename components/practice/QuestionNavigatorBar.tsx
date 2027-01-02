@@ -2,10 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, ChevronLeft, Flame, ArrowRight, List } from "lucide-react";
+import { ChevronRight, ChevronLeft, Flame, ArrowRight, List, Lock, X } from "lucide-react";
 import type { ExamQuestion } from "@/lib/questionsRepo";
 import PracticeQuestionDrawer from "./PracticeQuestionDrawer";
 import AdminInlineQuestionToolbar from "@/components/admin/AdminInlineQuestionToolbar";
+import { usePlatform } from "@/components/PlatformContext";
+import { formatAllowedExamsRestrictionFa } from "@/lib/accessPolicy";
+import { useQuestionAccessGate } from "./useQuestionAccessGate";
 
 export interface QuestionNavigatorBarProps {
   currentIndex: number;
@@ -46,13 +49,23 @@ export default function QuestionNavigatorBar({
   onBackToList,
   backToListHref,
 }: QuestionNavigatorBarProps) {
+  const { openAuthModal } = usePlatform();
   const isPte = exam === "pte-core" || exam === "pte";
   const isCelpip = String(exam || "").toLowerCase().includes("celpip");
   const showCoreP = isPte && Boolean(isPrediction);
   const [showSlideDrawer, setShowSlideDrawer] = useState<boolean>(false);
+  const [lockedNotice, setLockedNotice] = useState<string | null>(null);
+
+  const {
+    effectiveExamTier,
+    allowedExams,
+    examRestrictedByPlan,
+    isQuestionLocked,
+  } = useQuestionAccessGate(questions || [], exam);
 
   // Bug 2 Fix: Ensure the window scroll position stays firmly at the top on mount or question switch
   useEffect(() => {
+    setLockedNotice(null);
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -62,13 +75,38 @@ export default function QuestionNavigatorBar({
 
   const canPrev = currentIndex > 0;
   const canNext = currentIndex < totalCount - 1;
+  const nextQuestion = canNext && questions ? questions[currentIndex + 1] : null;
+  const isNextLocked = isQuestionLocked(nextQuestion as any);
+
+  const triggerLockedFeedback = () => {
+    if (effectiveExamTier === "guest") {
+      openAuthModal("general_convert");
+    } else {
+      setLockedNotice(
+        examRestrictedByPlan
+          ? `${formatAllowedExamsRestrictionFa(allowedExams)} نمونه‌های رایگان این بخش برای شما باز است.`
+          : "نمونه‌های رایگان این تسک باز هستند؛ برای دسترسی به کل بانک سوالات، نسخه Pro را فعال کنید."
+      );
+    }
+  };
+
+  const guardedSelectIndex = (index: number) => {
+    const targetQ =
+      questions && index >= 0 && index < questions.length ? questions[index] : null;
+    if (isQuestionLocked(targetQ as any)) {
+      triggerLockedFeedback();
+      return;
+    }
+    setLockedNotice(null);
+    onSelectIndex(index);
+  };
 
   const handlePrev = () => {
-    if (canPrev) onSelectIndex(currentIndex - 1);
+    if (canPrev) guardedSelectIndex(currentIndex - 1);
   };
 
   const handleNext = () => {
-    if (canNext) onSelectIndex(currentIndex + 1);
+    if (canNext) guardedSelectIndex(currentIndex + 1);
   };
 
   const diffLabel: string | null = null;
@@ -235,9 +273,22 @@ export default function QuestionNavigatorBar({
           onClick={handleNext}
           disabled={!canNext}
           aria-label="Next question"
-          title="سوال بعدی (Next Question)"
-          className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0 whitespace-nowrap"
+          title={
+            isNextLocked
+              ? effectiveExamTier === "guest"
+                ? "برای باز شدن سوال بعدی رایگان وارد شوید"
+                : "این تمرین ویژه نسخه Pro است"
+              : "سوال بعدی (Next Question)"
+          }
+          className={`inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer shrink-0 whitespace-nowrap ${
+            isNextLocked
+              ? "border-amber-300/80 dark:border-amber-800/70 bg-amber-50/70 dark:bg-amber-950/30 hover:bg-amber-100/80 dark:hover:bg-amber-950/50 text-amber-900 dark:text-amber-200"
+              : "border-[var(--card-border)] bg-[var(--theme-surface)] hover:bg-[var(--card-border)]/50 text-[var(--text-main)]"
+          }`}
         >
+          {isNextLocked && (
+            <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+          )}
           <span dir="rtl">سوال بعدی</span>
           <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180 shrink-0" />
         </button>
@@ -274,18 +325,41 @@ export default function QuestionNavigatorBar({
         questions={questions}
         currentIndex={currentIndex}
         currentQuestionId={questionId}
-        onSelectIndex={onSelectIndex}
+        onSelectIndex={guardedSelectIndex}
         exam={exam}
       />
     ) : null;
 
+  const lockedNoticeBanner = lockedNotice ? (
+    <div
+      dir="rtl"
+      className="mt-2 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs font-semibold flex items-center justify-between gap-2"
+    >
+      <div className="flex items-center gap-1.5">
+        <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+        <span>{lockedNotice}</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => setLockedNotice(null)}
+        aria-label="بستن اعلان"
+        className="p-0.5 rounded text-amber-700 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/50 cursor-pointer shrink-0"
+      >
+        <X className="w-3.5 h-3.5" />
+      </button>
+    </div>
+  ) : null;
+
   if (isCustomRow) {
     return (
-      <div className={className}>
-        {leadingControls}
-        {trailingControls}
-        {slideDrawer}
-      </div>
+      <>
+        <div className={className}>
+          {leadingControls}
+          {trailingControls}
+          {slideDrawer}
+        </div>
+        {lockedNoticeBanner}
+      </>
     );
   }
 
@@ -299,6 +373,7 @@ export default function QuestionNavigatorBar({
         {trailingControls}
       </div>
 
+      {lockedNoticeBanner}
       {slideDrawer}
     </div>
   );

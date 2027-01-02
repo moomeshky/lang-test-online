@@ -11,6 +11,8 @@ import FibEngine from "@/components/practice/FibEngine";
 import McqEngine from "@/components/practice/McqEngine";
 import TaskContextBanner from "@/components/practice/TaskContextBanner";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
+import LockedQuestionCard from "@/components/practice/LockedQuestionCard";
+import { useQuestionAccessGate } from "@/components/practice/useQuestionAccessGate";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
@@ -105,6 +107,13 @@ function WorkspaceInner() {
   const skill = params?.skill ?? "";
   const id = decodeURIComponent(params?.questionId ?? "");
   const normExam = canonicalExamKey(exam) || (exam.toLowerCase() as any);
+
+  const {
+    effectiveExamTier,
+    allowedExams,
+    examRestrictedByPlan,
+    isQuestionLocked,
+  } = useQuestionAccessGate(questions, exam);
 
   const isSim = useIsOfficialSimulator();
   const effectiveMode = isSim ? "simulator" : "practice";
@@ -338,6 +347,46 @@ function WorkspaceInner() {
       window.dispatchEvent(new CustomEvent("practice-submission-created"));
     }
   };
+
+  if (isQuestionLocked(q as any)) {
+    return (
+      <div
+        data-exam={isPteExam ? "pte_core" : undefined}
+        className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4"
+      >
+        {navQuestions.length > 0 && (
+          <QuestionNavigatorBar
+            currentIndex={currentIndex}
+            totalCount={navQuestions.length}
+            questions={navQuestions}
+            onSelectIndex={handleSelectIndex}
+            onBackToList={handleBackToCatalog}
+            backToListHref={
+              isPteExam
+                ? `/practice/pte-core/${skill}/${q.task_code}?mode=${effectiveMode}`
+                : back
+            }
+            exam={isPteExam ? "pte-core" : exam}
+            skill={skill}
+            taskId={q.task_code}
+            questionId={q.id}
+            modeParam={effectiveMode}
+            isPrediction={q.is_prediction}
+            difficulty={q.difficulty}
+            questionNumber={q.question_number}
+            title={displayTitle}
+          />
+        )}
+        <LockedQuestionCard
+          effectiveExamTier={effectiveExamTier}
+          examRestrictedByPlan={examRestrictedByPlan}
+          allowedExams={allowedExams}
+          questionTitle={displayTitle}
+          onBackToList={handleBackToCatalog}
+        />
+      </div>
+    );
+  }
 
   return (
     <div

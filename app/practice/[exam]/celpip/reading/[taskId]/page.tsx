@@ -6,6 +6,8 @@ import { Check, X, Clock, Eye, RotateCcw } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import { useIsOfficialSimulator } from "@/hooks/useIsOfficialSimulator";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
+import LockedQuestionCard from "@/components/practice/LockedQuestionCard";
+import { useQuestionAccessGate } from "@/components/practice/useQuestionAccessGate";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import { markQuestionAsSolved } from "@/lib/solvedQuestions";
 import { recordLocalQuestionAttempt } from "@/lib/submissionsRepo";
@@ -158,6 +160,13 @@ function CelpipReadingContent() {
     useEffect(() => {
         questionsRef.current = questions;
     }, [questions]);
+
+    const {
+        effectiveExamTier,
+        allowedExams,
+        examRestrictedByPlan,
+        isQuestionLocked,
+    } = useQuestionAccessGate(questions, "celpip");
 
     // Multi-question selection state: map of item.id -> optionIndex
     const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
@@ -448,6 +457,38 @@ function CelpipReadingContent() {
                 backHref={`/practice/celpip?skill=reading&mode=${modeParamValue}`}
                 onStartPractice={handleStartPractice}
             />
+        );
+    }
+
+    if (isQuestionLocked(currentQ as any)) {
+        return (
+            <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4">
+                {questions.length > 0 && (
+                    <QuestionNavigatorBar
+                        currentIndex={currentIndex}
+                        totalCount={questions.length}
+                        questions={questions}
+                        onSelectIndex={handleSelectIndex}
+                        onBackToList={handleBackToList}
+                        backToListHref={`/practice/celpip/reading/${taskNum}?mode=${modeParamValue}`}
+                        exam="celpip"
+                        skill="reading"
+                        taskId={taskNum}
+                        questionId={currentQ?.id}
+                        modeParam={modeParamValue}
+                        difficulty={currentQ?.difficulty}
+                        questionNumber={currentQ?.question_number}
+                        title={currentQ?.title}
+                    />
+                )}
+                <LockedQuestionCard
+                    effectiveExamTier={effectiveExamTier}
+                    examRestrictedByPlan={examRestrictedByPlan}
+                    allowedExams={allowedExams}
+                    questionTitle={currentQ?.title}
+                    onBackToList={handleBackToList}
+                />
+            </div>
         );
     }
 

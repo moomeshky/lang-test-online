@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useRouter } from "next/navigation";
 import {
   X,
   Search,
@@ -16,16 +15,9 @@ import type { ExamQuestion } from "@/lib/questionsRepo";
 import { cleanQuestionDisplayTitle } from "@/lib/cleanQuestionTitle";
 import { getSolvedQuestionIds } from "@/lib/solvedQuestions";
 import { getLocalQuestionStatsMap } from "@/lib/submissionsRepo";
-import { getSupabaseClient } from "@/lib/supabase";
 import { usePlatform } from "@/components/PlatformContext";
-import {
-  getEffectiveTierForExam,
-  getUnlockedQuestionIdsForTask,
-  isFullAccessTier,
-  parseAllowedExams,
-  type AllowedExamKey,
-  type EffectiveAccessTier,
-} from "@/lib/accessPolicy";
+import { formatAllowedExamsRestrictionFa } from "@/lib/accessPolicy";
+import { useQuestionAccessGate } from "./useQuestionAccessGate";
 
 const BOOKMARKS_STORAGE_KEY = "linguaprep_bookmarked_questions_v1";
 
@@ -69,7 +61,6 @@ export default function PracticeQuestionDrawer({
   onSelectIndex,
   exam,
 }: PracticeQuestionDrawerProps) {
-  const router = useRouter();
   const { openAuthModal } = usePlatform();
   const normExam = String(exam || "").toLowerCase();
   const isPte = normExam === "pte" || normExam === "pte-core";
@@ -81,9 +72,7 @@ export default function PracticeQuestionDrawer({
   const [bookmarks, setBookmarks] = useState<Set<string>>(() => new Set());
   const [practicedSet, setPracticedSet] = useState<Set<string>>(() => new Set());
   const [mounted, setMounted] = useState(false);
-  const [accessTier, setAccessTier] = useState<EffectiveAccessTier>("guest");
-  const [allowedExams, setAllowedExams] = useState<AllowedExamKey[]>([]);
-  const [tierLoaded, setTierLoaded] = useState(false);
+  const [upgradeNotice, setUpgradeNotice] = useState<string | null>(null);
 
   const listRef = useRef<HTMLDivElement | null>(null);
 
@@ -91,65 +80,16 @@ export default function PracticeQuestionDrawer({
     setMounted(true);
   }, []);
 
-  // Resolve guest / free / pro / beta / admin tier from current Supabase auth session (zero extra DB fetches)
   useEffect(() => {
-    if (!open) return;
-    let alive = true;
-    (async () => {
-      try {
-        const sb = getSupabaseClient();
-        if (!sb) {
-          if (alive) {
-            setAccessTier("guest");
-            setAllowedExams([]);
-            setTierLoaded(true);
-          }
-          return;
-        }
-        const {
-          data: { session },
-        } = await sb.auth.getSession();
-        if (!alive) return;
-        const user = session?.user;
-        if (!user) {
-          setAccessTier("guest");
-          setAllowedExams([]);
-        } else {
-          const meta = (user.app_metadata || {}) as Record<string, any>;
-          if (meta.role === "admin") {
-            setAccessTier("admin");
-            setAllowedExams([]);
-          } else {
-            const rawPlan = String(meta.plan_tier || "free").toLowerCase().trim();
-            const tier: EffectiveAccessTier =
-              rawPlan === "pro" || rawPlan === "beta" ? rawPlan : "free";
-            setAccessTier(tier);
-            setAllowedExams(parseAllowedExams(meta.allowed_exams));
-          }
-        }
-      } catch {
-        if (alive) {
-          setAccessTier("guest");
-          setAllowedExams([]);
-        }
-      } finally {
-        if (alive) setTierLoaded(true);
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [open, exam]);
+    if (!open) setUpgradeNotice(null);
+  }, [open]);
 
-  const effectiveExamTier = useMemo(
-    () => getEffectiveTierForExam({ tier: accessTier, allowedExams }, exam),
-    [accessTier, allowedExams, exam]
-  );
-
-  const unlockedQuestionIds = useMemo(
-    () => getUnlockedQuestionIdsForTask(questions, effectiveExamTier),
-    [questions, effectiveExamTier]
-  );
+  const {
+    effectiveExamTier,
+    allowedExams,
+    examRestrictedByPlan,
+    isQuestionLocked,
+  } = useQuestionAccessGate(questions, exam, open);
 
   // Refresh solved + bookmarked state whenever drawer opens (zero network calls)
   useEffect(() => {
@@ -368,6 +308,24 @@ export default function PracticeQuestionDrawer({
           </div>
         </div>
 
+        {/* Inline Upgrade Notice (Free / Plan-Restricted Users) */}
+        {upgradeNotice && (
+          <div className="mx-3 mt-2.5 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300/80 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-[11px] font-semibold flex items-start justify-between gap-2 shrink-0">
+            <div className="flex items-start gap-1.5 leading-relaxed">
+              <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <span>{upgradeNotice}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setUpgradeNotice(null)}
+              aria-label="بستن اعلان"
+              className="p-0.5 rounded text-amber-700 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-900/50 cursor-pointer shrink-0"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Scrollable Question List */}
         <div
           ref={listRef}
@@ -382,11 +340,7 @@ export default function PracticeQuestionDrawer({
               const isActive = currentQuestionId
                 ? row.q.id === currentQuestionId
                 : row.originalIndex === currentIndex;
-              const isLocked =
-                Boolean((row.q as any).is_locked) ||
-                (tierLoaded &&
-                  !isFullAccessTier(effectiveExamTier) &&
-                  !unlockedQuestionIds.has(row.q.id));
+              const isLocked = isQuestionLocked(row.q as any);
               const isPracticed = practicedSet.has(row.q.id);
               const isBookmarked = bookmarks.has(row.q.id);
               const diffRaw = String(row.q.difficulty || "").trim();
@@ -402,14 +356,19 @@ export default function PracticeQuestionDrawer({
 
               const handleRowActivate = () => {
                 if (isLocked) {
-                  onClose();
                   if (effectiveExamTier === "guest") {
+                    onClose();
                     openAuthModal("general_convert");
                   } else {
-                    router.push("/pricing");
+                    setUpgradeNotice(
+                      examRestrictedByPlan
+                        ? `${formatAllowedExamsRestrictionFa(allowedExams)} نمونه‌های رایگان این بخش برای شما باز است.`
+                        : "نمونه‌های رایگان این تسک باز هستند؛ برای دسترسی به کل بانک سوالات، نسخه Pro را فعال کنید."
+                    );
                   }
                   return;
                 }
+                setUpgradeNotice(null);
                 onSelectIndex(row.originalIndex);
                 onClose();
               };

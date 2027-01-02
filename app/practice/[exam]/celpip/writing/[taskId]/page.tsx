@@ -5,6 +5,8 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, Sparkles, Loader2 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
+import LockedQuestionCard from "@/components/practice/LockedQuestionCard";
+import { useQuestionAccessGate } from "@/components/practice/useQuestionAccessGate";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import WritingFeedbackCard from "@/components/practice/WritingFeedbackCard";
 import GhostWritingEditor from "@/components/practice/GhostWritingEditor";
@@ -100,6 +102,13 @@ function CelpipWritingContent() {
     useEffect(() => {
         questionsRef.current = questions;
     }, [questions]);
+
+    const {
+        effectiveExamTier,
+        allowedExams,
+        examRestrictedByPlan,
+        isQuestionLocked,
+    } = useQuestionAccessGate(questions, "celpip");
     const [text, setText] = useState("");
     const [selectedOption, setSelectedOption] = useState<"A" | "B" | null>(null);
     const [showPracticeHelper, setShowPracticeHelper] = useState(false);
@@ -392,6 +401,38 @@ function CelpipWritingContent() {
     }
 
     // Runner View
+    if (isQuestionLocked(currentQ as any)) {
+        return (
+            <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4 overflow-x-hidden">
+                {questions.length > 0 && (
+                    <QuestionNavigatorBar
+                        currentIndex={currentIndex}
+                        totalCount={questions.length}
+                        questions={questions}
+                        onSelectIndex={handleSelectIndex}
+                        onBackToList={handleBackToList}
+                        backToListHref={`/practice/celpip/writing/${rawTaskId}?mode=${modeParamValue}`}
+                        exam="celpip"
+                        skill="writing"
+                        taskId={taskNum}
+                        questionId={currentQ?.id}
+                        modeParam={modeParamValue}
+                        difficulty={currentQ?.difficulty}
+                        questionNumber={currentQ?.question_number}
+                        title={currentQ?.title}
+                    />
+                )}
+                <LockedQuestionCard
+                    effectiveExamTier={effectiveExamTier}
+                    examRestrictedByPlan={examRestrictedByPlan}
+                    allowedExams={allowedExams}
+                    questionTitle={currentQ?.title}
+                    onBackToList={handleBackToList}
+                />
+            </div>
+        );
+    }
+
     return (
         <div className="flex-1 flex flex-col gap-4 max-w-7xl w-full mx-auto px-4 py-4 overflow-x-hidden">
             

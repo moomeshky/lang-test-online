@@ -20,6 +20,8 @@ import {
 import ExamAudioRecorder from "@/components/common/ExamAudioRecorder";
 import NaturalAudioPlayer from "@/components/common/NaturalAudioPlayer";
 import QuestionNavigatorBar from "@/components/practice/QuestionNavigatorBar";
+import LockedQuestionCard from "@/components/practice/LockedQuestionCard";
+import { useQuestionAccessGate } from "@/components/practice/useQuestionAccessGate";
 import TaskQuestionCatalog from "@/components/practice/TaskQuestionCatalog";
 import SpeakingFeedbackCard from "@/components/practice/SpeakingFeedbackCard";
 import type { SpeakingEvaluationResponse } from "@/app/api/ai/evaluate-speaking/route";
@@ -263,6 +265,13 @@ function PteCoreSpeakingContent() {
 
   // Full unfiltered bank passed to TaskQuestionCatalog; activeQuestions holds the filtered/sorted sequence for Next/Prev
   const [activeQuestions, setActiveQuestions] = useState<ExamQuestion[]>([]);
+
+  const {
+    effectiveExamTier,
+    allowedExams,
+    examRestrictedByPlan,
+    isQuestionLocked,
+  } = useQuestionAccessGate(questions, "pte-core");
   const navQuestions = activeQuestions.length > 0 ? activeQuestions : questions;
   const navQuestionsRef = useRef<ExamQuestion[]>([]);
 
@@ -852,6 +861,44 @@ function PteCoreSpeakingContent() {
         "4. Polite Sign-off: Please let me know if that works for you, and thank you for your understanding!",
       ]
     : [];
+
+  if (isQuestionLocked(currentQ as any)) {
+    return (
+      <div
+        data-exam="pte-core"
+        className="flex-1 flex flex-col gap-3.5 max-w-7xl w-full mx-auto px-4 py-3.5 pb-20"
+      >
+        {navQuestions.length > 0 && (
+          <QuestionNavigatorBar
+            currentIndex={currentIndex}
+            totalCount={navQuestions.length}
+            questions={navQuestions}
+            onSelectIndex={handleSelectIndex}
+            onBackToList={handleBackToList}
+            backToListHref={`/practice/pte-core/speaking/${taskCode}?mode=${
+              isSimulation ? "simulator" : "practice"
+            }`}
+            exam="pte-core"
+            skill="speaking"
+            taskId={taskCode}
+            questionId={currentQ?.id}
+            modeParam={isSimulation ? "simulator" : "practice"}
+            isPrediction={currentQ?.is_prediction}
+            difficulty={currentQ?.difficulty}
+            questionNumber={currentQ?.question_number}
+            title={currentQ?.title}
+          />
+        )}
+        <LockedQuestionCard
+          effectiveExamTier={effectiveExamTier}
+          examRestrictedByPlan={examRestrictedByPlan}
+          allowedExams={allowedExams}
+          questionTitle={currentQ?.title}
+          onBackToList={handleBackToList}
+        />
+      </div>
+    );
+  }
 
   return (
     <div
