@@ -389,6 +389,9 @@ function CelpipSpeakingContent() {
 
     useEffect(() => {
         let alive = true;
+        if (initialQParam === null && !targetQuestionId) {
+            setView("catalog");
+        }
         setIsLoading(true);
         loadQuestionsByTask("celpip", "speaking", canonical).then((items) => {
             if (alive) {
@@ -399,6 +402,8 @@ function CelpipSpeakingContent() {
                     if (targetQuestionId) {
                         const found = items.findIndex((it) => it.id === targetQuestionId);
                         if (found >= 0) startIdx = found;
+                        setView("runner");
+                    } else if (initialQParam !== null) {
                         setView("runner");
                     }
                     setCurrentIndex(startIdx);
@@ -772,6 +777,7 @@ function CelpipSpeakingContent() {
             <QuestionNavigatorBar
                     currentIndex={currentIndex}
                     totalCount={questions.length}
+                    questions={questions}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}
@@ -1480,6 +1486,7 @@ function CelpipSpeakingContent() {
                 <QuestionNavigatorBar
                     currentIndex={currentIndex}
                     totalCount={questions.length}
+                    questions={questions}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/speaking/${rawTaskId}?mode=${modeParamValue}`}

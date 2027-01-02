@@ -171,6 +171,10 @@ function PteCoreWritingContent() {
 
     useEffect(() => {
         let alive = true;
+        const liveSp = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+        if (!liveSp?.has("q") && !liveSp?.has("qid")) {
+            setView("catalog");
+        }
         setIsLoading(true);
         loadQuestionsByTask("pte", "writing", taskCode).then((items) => {
             if (alive) {
@@ -442,6 +446,7 @@ function PteCoreWritingContent() {
                 <QuestionNavigatorBar
                     currentIndex={currentIndex}
                     totalCount={questions.length}
+                    questions={questions}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/pte-core/writing/${taskCode}?mode=${isSimulation ? "simulator" : "practice"}`}

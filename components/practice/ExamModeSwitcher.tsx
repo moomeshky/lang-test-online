@@ -97,11 +97,18 @@ export default function ExamModeSwitcher({
     setExamMode("simulation");
     setPracticeMode("simulator");
     if (resolvedExamKey === "pte-core") {
-      router.push("/practice/pte-core/mocks");
+      router.push("/mock/pte-core");
     } else {
       router.push("/practice/celpip/mocks");
     }
   };
+
+  const examActiveAccent =
+    resolvedExamKey === "pte-core"
+      ? "bg-indigo-600 text-white shadow-xs"
+      : resolvedExamKey === "tcf-canada"
+      ? "bg-blue-600 text-white shadow-xs"
+      : "bg-rose-600 text-white shadow-xs";
 ​
   return (
     <div
@@ -120,7 +127,7 @@ export default function ExamModeSwitcher({
           onClick={() => handleSelect("practice")}
           className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && !isSimulation
-              ? "bg-slate-900 text-white dark:bg-emerald-600 dark:text-white shadow-2xs"
+              ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-xs"
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isMocksPage && !isSimulation}
@@ -129,13 +136,13 @@ export default function ExamModeSwitcher({
           <BookOpen className="w-3.5 h-3.5 shrink-0" />
           <span>تمرین آزاد</span>
         </button>
-​
+
         <button
           type="button"
           onClick={() => handleSelect("simulation")}
           className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             !isMocksPage && isSimulation
-              ? "bg-rose-600 text-white shadow-2xs"
+              ? examActiveAccent
               : "text-text-muted hover:text-text-main"
           }`}
           aria-checked={!isMocksPage && isSimulation}

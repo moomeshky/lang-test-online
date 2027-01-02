@@ -16,22 +16,57 @@ function UniversalPracticeBar() {
     }
     return "";
   });
+  const [liveSearch, setLiveSearch] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      return window.location.search;
+    }
+    return "";
+  });
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (typeof window === "undefined") return;
+    const syncUrl = () => {
       setCurrentPath(window.location.pathname);
-    }
-  }, [pathname]);
+      setLiveSearch(window.location.search);
+    };
+    syncUrl();
+
+    // Observe pushState / replaceState / popstate so CELPIP & PTE runners using history API
+    // immediately update ?q= / ?qid= visibility without needing a full router navigation.
+    const origPush = window.history.pushState;
+    const origReplace = window.history.replaceState;
+    window.history.pushState = function (...args) {
+      const ret = origPush.apply(this, args);
+      queueMicrotask(syncUrl);
+      return ret;
+    };
+    window.history.replaceState = function (...args) {
+      const ret = origReplace.apply(this, args);
+      queueMicrotask(syncUrl);
+      return ret;
+    };
+    window.addEventListener("popstate", syncUrl);
+    return () => {
+      window.history.pushState = origPush;
+      window.history.replaceState = origReplace;
+      window.removeEventListener("popstate", syncUrl);
+    };
+  }, [pathname, searchParams]);
 
   const effectivePath = pathname || currentPath;
+  const activeSearchParams = new URLSearchParams(
+    liveSearch || (searchParams ? searchParams.toString() : "")
+  );
 
-  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب‌های اصلی آزمون‌ها (CELPIP/PTE Core/TCF Canada)، صفحات کاتالوگ تسک‌های CELPIP، و داخل محیط فعال اجرای یک آزمون ماک
-  const isInsideActiveMockRunner = /^\/practice\/(celpip|pte-core)\/mocks\/[^/]+/.test(effectivePath);
+  // عدم نمایش نوار در صفحه انتخاب حالت آزمون، هاب‌های اصلی آزمون‌ها، صفحات کاتالوگ تسک‌های CELPIP، و داخل محیط فعال اجرای یک آزمون ماک
+  const isInsideActiveMockRunner =
+    /^\/practice\/(celpip|pte-core)\/mocks\/[^/]+/.test(effectivePath) ||
+    /^\/mock\/[^/]+\/[^/]+$/.test(effectivePath);
   const isMainExamHub = /^\/practice\/(celpip|pte-core|tcf-canada)\/?$/.test(effectivePath);
   const isCelpipTaskCatalog =
     /^\/practice\/celpip\/(speaking|writing|reading|listening)\/\d+\/?$/.test(effectivePath) &&
-    !searchParams?.has("q") &&
-    !searchParams?.has("qid");
+    !activeSearchParams.has("q") &&
+    !activeSearchParams.has("qid");
   if (
     effectivePath.includes("/mode-select") ||
     isInsideActiveMockRunner ||

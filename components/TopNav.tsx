@@ -23,6 +23,7 @@ import { AIQuotaBadge } from "@/components/practice/AIQuotaBadge";
 import { QuotaExceededModal } from "@/components/practice/QuotaExceededModal";
 import ExamGuideModal from "@/components/common/ExamGuideModal";
 import SiteGuideModal from "@/components/SiteGuideModal";
+import PracticeMegaMenu, { MobilePracticeAccordion } from "@/components/common/PracticeMegaMenu";
 import { getGuestPendingCount } from "@/lib/guestStore";
 import { getVisibleExamConfigs, isExamKeyVisible } from "@/lib/examConfig";
 ​
@@ -116,6 +117,7 @@ export default function TopNav() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const skillDropdownRef = useRef<HTMLDivElement>(null);
   const learningDropdownRef = useRef<HTMLDivElement>(null);
+  const learningCloseTimerRef = useRef<number | null>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
 ​
   const handleModeSwitch = (nextMode: "simulator" | "practice") => {
@@ -508,50 +510,18 @@ export default function TopNav() {
         </div>
 
         {/* ۲. چپ: تغییر حالت آزمون، بانک لغات، پروفایل و دارک‌مود */}
-        
-          {/* Always-Visible Compact Skill Tabs (hidden on main exam hub pages where the hero heading is the skill switcher) */}
-          {!isRoot &&
-            !/^\/practice\/(?:celpip|pte-core|tcf-canada)\/?$/.test(pathname) &&
-            !/^\/practice\/(?:celpip|pte-core)\/mocks\/[^/]+/.test(pathname) &&
-            !/^\/mock\/[^/]+\/[^/]+$/.test(pathname) && (
-            <nav
-              data-testid="top-nav-skill-tabs"
-              aria-label="Exam Skills"
-              dir="ltr"
-              className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/75 dark:border-slate-700/65 shrink-0"
-            >
-              {SKILL_KEYS.map((sKey) => {
-                const meta = getSkillMeta(sKey, examKey);
-                const urlSkill = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("skill") : null;
-                const resolvedSkill = querySkill || urlSkill || activeSkillKey;
-                const active = resolvedSkill ? resolvedSkill === sKey : (pathname === examHubBase && sKey === "speaking");
-                const modeSuffix =
-                  practiceMode === "simulator" || practiceMode === "practice"
-                    ? `&mode=${practiceMode}`
-                    : "";
-                const href = `${examHubBase}?skill=${sKey}${modeSuffix}`;
-                return (
-                  <button
-                    key={sKey}
-                    type="button"
-                    onClick={() => {
-                      setQuerySkill(sKey);
-                      router.push(href);
-                    }}
-                    className={`px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-[13px] font-en font-bold tracking-tight transition-all cursor-pointer whitespace-nowrap shrink-0 ${
-                      active
-                        ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-950"
-                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/70"
-                    }`}
-                  >
-                    {meta.title}
-                  </button>
-                );
-              })}
-            </nav>
-          )}
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {!isRoot &&
+            !/^\/practice\/(?:celpip|pte-core)\/mocks\/[^/]+/.test(pathname) &&
+            !/^\/mock\/[^/]+\/[^/]+$/.test(pathname) && (
+              <PracticeMegaMenu
+                examKey={
+                  examKey === "celpip" ? "celpip" : examKey === "tcf" ? "tcf" : "pte"
+                }
+              />
+            )}
+
           {!hideTopModePill && !hasUniversalModeBar && (
             <div
               className="hidden xl:inline-flex items-center h-10 bg-surface p-1 rounded-xl border border-card-border text-xs shrink-0 gap-1"
@@ -588,15 +558,35 @@ export default function TopNav() {
           )}
 ​
           {/* منوی کشویی کمک آموزشی (مبتنی بر آزمون فعال؛ روی موبایل داخل منوی همبرگری نیز هست) */}
-          <div className="relative hidden sm:block" ref={learningDropdownRef}>
+          {!isRoot && (
+          <div
+            className="relative hidden sm:block"
+            ref={learningDropdownRef}
+            onMouseEnter={() => {
+              if (learningCloseTimerRef.current !== null) {
+                window.clearTimeout(learningCloseTimerRef.current);
+                learningCloseTimerRef.current = null;
+              }
+              setLearningDropdownOpen(true);
+            }}
+            onMouseLeave={() => {
+              learningCloseTimerRef.current = window.setTimeout(() => {
+                setLearningDropdownOpen(false);
+              }, 140);
+            }}
+          >
             <button
               type="button"
               aria-haspopup="menu"
               aria-expanded={learningDropdownOpen}
               onClick={() => setLearningDropdownOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 h-10 px-3 rounded-xl text-xs font-bold transition shrink-0 border whitespace-nowrap cursor-pointer ${
-                pathname === "/vocabulary" || pathname.startsWith("/learn")
-                  ? "bg-amber-500 text-slate-950 border-amber-500 shadow-2xs"
+                learningDropdownOpen || pathname === "/vocabulary" || pathname.startsWith("/learn")
+                  ? examKey === "celpip"
+                    ? "bg-rose-50 text-rose-700 border-rose-200/90 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/70 shadow-2xs"
+                    : examKey === "tcf"
+                    ? "bg-blue-50 text-blue-700 border-blue-200/90 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/70 shadow-2xs"
+                    : "bg-indigo-50 text-indigo-700 border-indigo-200/90 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/70 shadow-2xs"
                   : "bg-surface hover:bg-surface/80 text-text-main border-card-border"
               }`}
               title="منوی کمک آموزشی و مرور فاصله‌دار"
@@ -604,7 +594,7 @@ export default function TopNav() {
               <span className="shrink-0">🎓</span>
               <span>کمک آموزشی</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
                   learningDropdownOpen ? "rotate-180" : ""
                 }`}
               />
@@ -613,7 +603,7 @@ export default function TopNav() {
             {learningDropdownOpen && (
               <div
                 role="menu"
-                className="absolute end-0 mt-2 w-64 rounded-2xl bg-card border border-card-border shadow-xl p-2 z-50 text-start space-y-1"
+                className="absolute end-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-2 z-50 text-start space-y-1"
               >
                 <div className="px-3 py-1.5 border-b border-card-border flex items-center justify-between">
                   <span className="text-[11px] font-extrabold text-text-muted">
@@ -792,6 +782,7 @@ export default function TopNav() {
               </div>
             )}
           </div>
+          )}
 ​
           {/* منوی پروفایل کاربر (پلنر، پنل مدیریت و سهمیه AI داخل منو برای خلوتی هدر) */}
           {currentUser ? (
@@ -1073,6 +1064,15 @@ export default function TopNav() {
                 <span className="text-[11px] font-bold">آزمون ماک</span>
               </Link>
             )}
+            {!isRoot && (
+              <MobilePracticeAccordion
+                examKey={
+                  examKey === "celpip" ? "celpip" : examKey === "tcf" ? "tcf" : "pte"
+                }
+                onNavigate={() => setMobileMenuOpen(false)}
+              />
+            )}
+            {!isRoot && (
             <div className="col-span-2 pt-2 mt-1 border-t border-card-border space-y-1.5">
               <div className="text-[11px] font-extrabold text-text-muted px-1">
                 🎓 کمک آموزشی ({activeBrand.shortName})
@@ -1207,6 +1207,7 @@ export default function TopNav() {
                 </button>
               </div>
             </div>
+            )}
           </div>
         </div>
       )}
