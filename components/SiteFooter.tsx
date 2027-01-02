@@ -13,7 +13,10 @@ export default function SiteFooter() {
     (e) => e.slug === "tcf-canada" || e.key === "tcf"
   );
 
-  if (/^\/practice\/celpip\/mocks\/[^/]+/.test(pathname)) {
+  if (
+    /^\/practice\/celpip\/mocks\/[^/]+/.test(pathname) ||
+    /^\/mock\/[^/]+\/[^/]+$/.test(pathname)
+  ) {
     return null;
   }
 
@@ -182,19 +185,37 @@ export default function SiteFooter() {
                   شبیه‌ساز رسمی ۱۶۰ دقیقه‌ای
                 </Link>
               </li>
+              <li>
+                <Link href="/pricing" className="hover:text-primary transition font-semibold">
+                  تعرفه‌ها و اشتراک
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Copyright & Disclaimer Bar */}
         <div className="mt-10 pt-6 border-t border-card-border flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-text-muted text-center sm:text-start">
-          <p className="shrink-0">
-            © 2026 <bdi dir="ltr" className="font-en font-bold text-text-main">CLBTrack</bdi> — تمامی حقوق محفوظ است.
-          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 shrink-0">
+            <p>
+              © 2026 <bdi dir="ltr" className="font-en font-bold text-text-main">CLBTrack</bdi> — تمامی حقوق محفوظ است.
+            </p>
+            <span className="opacity-40" aria-hidden="true">•</span>
+            <Link href="/pricing" className="hover:text-primary transition">
+              تعرفه‌ها
+            </Link>
+            <Link href="/privacy" className="hover:text-primary transition">
+              حریم خصوصی
+            </Link>
+            <Link href="/terms" className="hover:text-primary transition">
+              قوانین استفاده
+            </Link>
+          </div>
           <p className="opacity-80 leading-relaxed">
             <bdi dir="ltr" className="font-en font-semibold">CLBTrack</bdi> یک پلتفرم مستقل آموزشی است و وابستگی به{" "}
-            <bdi dir="ltr" className="font-en">Paragon Testing Enterprises</bdi> یا{" "}
-            <bdi dir="ltr" className="font-en">Pearson</bdi> ندارد.
+            <bdi dir="ltr" className="font-en">Paragon Testing Enterprises</bdi>،{" "}
+            <bdi dir="ltr" className="font-en">Pearson</bdi> یا{" "}
+            <bdi dir="ltr" className="font-en">FEI</bdi> ندارد.
           </p>
         </div>
       </div>

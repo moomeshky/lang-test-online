@@ -12,6 +12,7 @@ import {
   normalizeAdminExamKey,
   type AdminExamKey,
 } from "@/lib/adminExamRegistry";
+import AdminMockManager from "@/components/admin/AdminMockManager";
 
 
 function getMissingMedia(r: StudioRow): string[] {
@@ -61,7 +62,7 @@ const QUEUE_PAGE_SIZE = 20;
 
 export default function AdminStudioPage() {
   const [activeExam, setActiveExam] = useState<AdminExamKey>("celpip");
-  const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk" | "quarantine">("create");
+  const [studioToolTab, setStudioToolTab] = useState<"create" | "bulk" | "quarantine" | "mocks">("create");
   const [text, setText] = useState("");
   const [loadedQuestion, setLoadedQuestion] = useState<StudioRow | null>(null);
   const [loadedSaveBusy, setLoadedSaveBusy] = useState(false);
@@ -409,7 +410,7 @@ export default function AdminStudioPage() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const t = params.get("tab");
-    if (t === "create" || t === "bulk" || t === "quarantine") {
+    if (t === "create" || t === "bulk" || t === "quarantine" || t === "mocks") {
       setStudioToolTab(t);
     }
     const ex = normalizeAdminExamKey(params.get("exam"));
@@ -1028,8 +1029,23 @@ export default function AdminStudioPage() {
               {rows.length}
             </span>
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={studioToolTab === "mocks"}
+            onClick={() => setStudioToolTab("mocks")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+              studioToolTab === "mocks"
+                ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs"
+                : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            ساخت و مدیریت ماک
+          </button>
         </div>
       </div>
+
+      {studioToolTab === "mocks" && <AdminMockManager activeExam={activeExam} />}
 
       {studioToolTab === "create" && (
         <div className="space-y-3">
