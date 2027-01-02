@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { validateCelpipRowForPublish } from "@/lib/celpipPublishGate";
 import {
@@ -78,6 +79,7 @@ export async function POST(req: NextRequest) {
     if (String(existingRow.task_code || "").toLowerCase() === "celpip_s3" && !isOfficialRow(existingRow)) {
       s4Sync = await syncCelpipS3ToS4(auth.sb, id);
     }
+    try { revalidatePath("/practice", "layout"); } catch {}
 
     return NextResponse.json({
       success: true,
@@ -94,6 +96,7 @@ export async function POST(req: NextRequest) {
       .update({ status: "quarantined" })
       .eq("id", id);
     if (error) return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    try { revalidatePath("/practice", "layout"); } catch {}
     return NextResponse.json({ success: true, id, status: "quarantined" });
   }
 
@@ -126,9 +129,22 @@ export async function POST(req: NextRequest) {
     }
 
     if (body.content && typeof body.content === "object") {
-      patch.content = nextTaskCode
-        ? { ...body.content, task_type: nextTaskCode }
-        : body.content;
+      const existingContent =
+        existingRow?.content && typeof existingRow.content === "object"
+          ? existingRow.content
+          : {};
+      const mergedContent: Record<string, any> = {
+        ...existingContent,
+        ...body.content,
+      };
+      // Preserve existing media/source_type if client payload omitted or sent undefined
+      for (const keepKey of ["image_url", "audio_url", "video_url", "source_type"]) {
+        if (mergedContent[keepKey] === undefined && existingContent[keepKey] !== undefined) {
+          mergedContent[keepKey] = existingContent[keepKey];
+        }
+      }
+      if (nextTaskCode) mergedContent.task_type = nextTaskCode;
+      patch.content = mergedContent;
     } else if (nextTaskCode) {
       patch.content = {
         ...(existingRow?.content && typeof existingRow.content === "object" ? existingRow.content : {}),
@@ -183,6 +199,7 @@ export async function POST(req: NextRequest) {
     if (String(updated?.task_code || "").toLowerCase() === "celpip_s3" && !isOfficialRow(updated || { id })) {
       s4Sync = await syncCelpipS3ToS4(auth.sb, id);
     }
+    try { revalidatePath("/practice", "layout"); } catch {}
 
     return NextResponse.json({ success: true, row: updated, s4Sync });
   }

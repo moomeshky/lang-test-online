@@ -1056,15 +1056,22 @@ export default function AdminStudioPage() {
     }
   };
 
+  const [quickEditNotice, setQuickEditNotice] = useState<{ id: string; text: string; qaOk: boolean } | null>(null);
+
   const handleSaveQuickEdit = async (id: string) => {
     if (!editDraft) return;
     setSaveBusyId(id);
     setError("");
+    setQuickEditNotice(null);
     try {
-      const nextContent = {
+      const nextContent: Record<string, any> = {
         ...editDraft.content,
         ...(editDraft.task_code ? { task_type: editDraft.task_code } : {}),
       };
+      // Keep audio_script and transcript synced when edited
+      if (typeof nextContent.audio_script === "string") {
+        nextContent.transcript = nextContent.audio_script;
+      }
       const res = await fetch("/api/admin/studio-row-action", {
         method: "POST",
         headers: await authHeaders(),
@@ -1079,21 +1086,37 @@ export default function AdminStudioPage() {
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "خطا در ذخیره ویرایش");
       catalogCache.invalidate();
+      let updatedRowForQa: StudioRow | null = null;
       setRows((prev) =>
-        prev.map((r) =>
-          r.id === id
-            ? {
-                ...r,
-                title: data.row?.title ?? editDraft.title,
-                task_code: data.row?.task_code ?? editDraft.task_code,
-                skill: data.row?.skill ?? r.skill,
-                content: data.row?.content ?? nextContent,
-              }
-            : r
-        )
+        prev.map((r) => {
+          if (r.id !== id) return r;
+          const merged: StudioRow = {
+            ...r,
+            title: data.row?.title ?? editDraft.title,
+            task_code: data.row?.task_code ?? editDraft.task_code,
+            skill: data.row?.skill ?? r.skill,
+            status: data.row?.status ?? r.status,
+            is_prediction: data.row?.is_prediction ?? r.is_prediction,
+            content: data.row?.content ?? nextContent,
+          };
+          updatedRowForQa = merged;
+          return merged;
+        })
       );
+      if (updatedRowForQa) {
+        const qaAfter = validateCelpipRowForPublish(updatedRowForQa);
+        setQuickEditNotice({
+          id,
+          qaOk: qaAfter.ok,
+          text:
+            (updatedRowForQa as StudioRow).status === "published"
+              ? "✅ تغییرات ذخیره شد و بلافاصله روی سایت اعمال گردید."
+              : qaAfter.ok
+              ? "✅ تغییرات ذخیره شد — QA تایید شد و دکمه «انتشار در سایت» فعال است."
+              : `✅ تغییرات ذخیره شد (${qaAfter.errors.length} مورد QA باقی مانده).`,
+        });
+      }
       setBankRefreshKey((k) => k + 1);
-      await refreshQuarantineList();
       setEditingId(null);
       setEditDraft(null);
     } catch (err) {
@@ -2013,15 +2036,13 @@ export default function AdminStudioPage() {
                   >
                     {expandedId === r.id ? "بستن محتوا" : "مشاهده محتوا"}
                   </button>
-                  {r.status !== "published" && (
-                    <button
-                      type="button"
-                      onClick={() => (isEditing ? (setEditingId(null), setEditDraft(null)) : startQuickEdit(r))}
-                      className="px-3 py-1.5 rounded-full border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 text-xs font-bold cursor-pointer"
-                    >
-                      {isEditing ? "انصراف از ویرایش" : "ویرایش سریع"}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => (isEditing ? (setEditingId(null), setEditDraft(null)) : startQuickEdit(r))}
+                    className="px-3 py-1.5 rounded-full border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 text-xs font-bold cursor-pointer"
+                  >
+                    {isEditing ? "انصراف از ویرایش" : "ویرایش سریع"}
+                  </button>
                   {r.status !== "published" && (
                     <button
                       type="button"
@@ -2257,9 +2278,78 @@ export default function AdminStudioPage() {
                 </ul>
               </div>
             )}
-            {isEditing && editDraft && (
+            {quickEditNotice && quickEditNotice.id === r.id && (
+              <div
+                dir="rtl"
+                className={`rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-between gap-2 ${
+                  quickEditNotice.qaOk
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                    : "border-amber-300 bg-amber-50 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                }`}
+              >
+                <span>{quickEditNotice.text}</span>
+                <button
+                  type="button"
+                  onClick={() => setQuickEditNotice(null)}
+                  className="text-xs opacity-70 hover:opacity-100 cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+            )}
+            {isEditing && editDraft && (() => {
+              const tc = String(editDraft.task_code || r.task_code || "").toLowerCase();
+              const showPassage =
+                typeof editDraft.content.passage_text === "string" ||
+                ["ra", "swt", "fib_rw", "fib_r", "mcm_r", "mcs_r", "celpip_r1", "celpip_r2", "celpip_r3", "celpip_r4", "tcf_ce"].includes(tc);
+              const showAudioScript =
+                typeof editDraft.content.audio_script === "string" ||
+                typeof editDraft.content.transcript === "string" ||
+                Boolean(taskCap?.needsAudio || taskCap?.needsVideo);
+              const showEmailBullets =
+                Array.isArray(editDraft.content.email_bullets) || tc === "celpip_w1" || tc === "we";
+              const showSurveyOptions =
+                Array.isArray(editDraft.content.survey_options) || tc === "celpip_w2";
+              const showS5Structured =
+                tc === "celpip_s5" ||
+                (Array.isArray(editDraft.content.compare_options) && editDraft.content.compare_options.length > 0);
+              const showRoParagraphs =
+                tc === "ro" ||
+                (Array.isArray(editDraft.content.reorder_items) && editDraft.content.reorder_items.length > 0) ||
+                (Array.isArray(editDraft.content.paragraphs) && editDraft.content.paragraphs.length > 0);
+
+              const updateS5Option = (idx: number, patchObj: Record<string, any>) => {
+                const prevOpts = Array.isArray(editDraft.content.compare_options)
+                  ? [...editDraft.content.compare_options]
+                  : [{}, {}];
+                while (prevOpts.length <= idx) prevOpts.push({});
+                prevOpts[idx] = { ...(prevOpts[idx] || {}), ...patchObj };
+                setEditDraft({
+                  ...editDraft,
+                  content: { ...editDraft.content, compare_options: prevOpts },
+                });
+              };
+
+              const updateS5Counter = (patchObj: Record<string, any>) => {
+                const prevCounter =
+                  editDraft.content.compare_counter_option &&
+                  typeof editDraft.content.compare_counter_option === "object"
+                    ? editDraft.content.compare_counter_option
+                    : {};
+                setEditDraft({
+                  ...editDraft,
+                  content: {
+                    ...editDraft.content,
+                    compare_counter_option: { ...prevCounter, ...patchObj },
+                  },
+                });
+              };
+
+              return (
               <div dir="ltr" className="rounded-xl border-2 border-indigo-300 dark:border-indigo-700 bg-indigo-50/40 dark:bg-indigo-950/20 p-4 space-y-3 text-left text-xs">
-                <div className="font-extrabold text-indigo-900 dark:text-indigo-200">Quick Edit (Inline Save)</div>
+                <div className="font-extrabold text-indigo-900 dark:text-indigo-200">
+                  Quick Edit (Inline Save — {r.status === "published" ? "Live Published Row" : "Quarantine Draft"})
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div className="space-y-1">
                     <label className="font-bold text-slate-600 dark:text-slate-300 block">Title</label>
@@ -2297,18 +2387,51 @@ export default function AdminStudioPage() {
                     </select>
                   </div>
                 </div>
-                {typeof editDraft.content.prompt_text === "string" && (
+
+                <div className="space-y-1">
+                  <label className="font-bold text-slate-600 dark:text-slate-300 block">Prompt Text</label>
+                  <textarea
+                    rows={3}
+                    value={String(editDraft.content.prompt_text ?? "")}
+                    onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, prompt_text: e.target.value } })}
+                    className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                  />
+                </div>
+
+                {showPassage && (
                   <div className="space-y-1">
-                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Prompt Text</label>
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Passage Text</label>
                     <textarea
-                      rows={3}
-                      value={editDraft.content.prompt_text}
-                      onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, prompt_text: e.target.value } })}
+                      rows={4}
+                      value={String(editDraft.content.passage_text ?? "")}
+                      onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, passage_text: e.target.value } })}
                       className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
                     />
                   </div>
                 )}
-                {r.task_code === "celpip_w1" && (
+
+                {showAudioScript && (
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Audio Script / Transcript</label>
+                    <textarea
+                      rows={4}
+                      value={String(editDraft.content.audio_script ?? editDraft.content.transcript ?? "")}
+                      onChange={(e) =>
+                        setEditDraft({
+                          ...editDraft,
+                          content: {
+                            ...editDraft.content,
+                            audio_script: e.target.value,
+                            transcript: e.target.value,
+                          },
+                        })
+                      }
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                )}
+
+                {tc === "celpip_w1" && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <div className="space-y-1">
                       <label className="font-bold text-slate-600 dark:text-slate-300 block">Email Recipient</label>
@@ -2332,6 +2455,183 @@ export default function AdminStudioPage() {
                     </div>
                   </div>
                 )}
+
+                {showEmailBullets && (
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Email Bullets (one per line)</label>
+                    <textarea
+                      rows={3}
+                      value={(Array.isArray(editDraft.content.email_bullets) ? editDraft.content.email_bullets : []).join("\n")}
+                      onChange={(e) =>
+                        setEditDraft({
+                          ...editDraft,
+                          content: {
+                            ...editDraft.content,
+                            email_bullets: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                          },
+                        })
+                      }
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                )}
+
+                {showSurveyOptions && (
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Survey Options (one per line)</label>
+                    <textarea
+                      rows={2}
+                      value={(Array.isArray(editDraft.content.survey_options) ? editDraft.content.survey_options : [])
+                        .map((o: any) => (typeof o === "string" ? o : String(o?.text || o?.label || "")))
+                        .join("\n")}
+                      onChange={(e) =>
+                        setEditDraft({
+                          ...editDraft,
+                          content: {
+                            ...editDraft.content,
+                            survey_options: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                          },
+                        })
+                      }
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                )}
+
+                {showS5Structured && (
+                  <div className="space-y-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white/80 dark:bg-slate-900/60 p-3">
+                    <div className="font-extrabold text-indigo-800 dark:text-indigo-300">
+                      CELPIP S5 Comparison Options &amp; Prompts
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="space-y-1">
+                        <label className="font-bold text-slate-600 dark:text-slate-300 block">Step 1 Selection Prompt</label>
+                        <textarea
+                          rows={2}
+                          value={String(editDraft.content.compare_step1_prompt ?? "")}
+                          onChange={(e) =>
+                            setEditDraft({
+                              ...editDraft,
+                              content: { ...editDraft.content, compare_step1_prompt: e.target.value },
+                            })
+                          }
+                          className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="font-bold text-slate-600 dark:text-slate-300 block">Step 2 Persuasion Prompt</label>
+                        <textarea
+                          rows={2}
+                          value={String(editDraft.content.compare_step2_prompt ?? "")}
+                          onChange={(e) =>
+                            setEditDraft({
+                              ...editDraft,
+                              content: { ...editDraft.content, compare_step2_prompt: e.target.value },
+                            })
+                          }
+                          className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {[0, 1].map((optIdx) => {
+                        const opt = (Array.isArray(editDraft.content.compare_options) ? editDraft.content.compare_options[optIdx] : null) || {};
+                        const specsArr = Array.isArray(opt.specs) ? opt.specs : Array.isArray(opt.bullets) ? opt.bullets : [];
+                        return (
+                          <div key={optIdx} className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 space-y-1.5 bg-slate-50/70 dark:bg-slate-950/40">
+                            <div className="font-bold text-slate-700 dark:text-slate-200">Option {optIdx === 0 ? "A" : "B"}</div>
+                            <input
+                              placeholder="Option Title / Name"
+                              value={String(opt.title ?? opt.name ?? "")}
+                              onChange={(e) => updateS5Option(optIdx, { title: e.target.value, name: e.target.value })}
+                              className="w-full px-2 py-1 rounded border bg-white dark:bg-slate-900"
+                            />
+                            <input
+                              placeholder="Price (optional)"
+                              value={String(opt.price ?? "")}
+                              onChange={(e) => updateS5Option(optIdx, { price: e.target.value })}
+                              className="w-full px-2 py-1 rounded border bg-white dark:bg-slate-900"
+                            />
+                            <textarea
+                              rows={3}
+                              placeholder="Specs / Bullets (one per line)"
+                              value={specsArr.join("\n")}
+                              onChange={(e) => {
+                                const lines = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean);
+                                updateS5Option(optIdx, { specs: lines, bullets: lines });
+                              }}
+                              className="w-full px-2 py-1 rounded border bg-white dark:bg-slate-900"
+                            />
+                          </div>
+                        );
+                      })}
+                      {(() => {
+                        const co = editDraft.content.compare_counter_option || {};
+                        const coSpecs = Array.isArray(co.specs) ? co.specs : Array.isArray(co.bullets) ? co.bullets : [];
+                        return (
+                          <div className="rounded-lg border border-slate-200 dark:border-slate-700 p-2 space-y-1.5 bg-slate-50/70 dark:bg-slate-950/40">
+                            <div className="font-bold text-slate-700 dark:text-slate-200">Counter Option (C)</div>
+                            <input
+                              placeholder="Counter Option Title / Name"
+                              value={String(co.title ?? co.name ?? "")}
+                              onChange={(e) => updateS5Counter({ title: e.target.value, name: e.target.value })}
+                              className="w-full px-2 py-1 rounded border bg-white dark:bg-slate-900"
+                            />
+                            <input
+                              placeholder="Price (optional)"
+                              value={String(co.price ?? "")}
+                              onChange={(e) => updateS5Counter({ price: e.target.value })}
+                              className="w-full px-2 py-1 rounded border bg-white dark:bg-slate-900"
+                            />
+                            <textarea
+                              rows={3}
+                              placeholder="Specs / Bullets (one per line)"
+                              value={coSpecs.join("\n")}
+                              onChange={(e) => {
+                                const lines = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean);
+                                updateS5Counter({ specs: lines, bullets: lines });
+                              }}
+                              className="w-full px-2 py-1 rounded border bg-white dark:bg-slate-900"
+                            />
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                )}
+
+                {showRoParagraphs && (
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">
+                      Re-order Paragraphs (in correct target order, one paragraph per line)
+                    </label>
+                    <textarea
+                      rows={5}
+                      value={(Array.isArray(editDraft.content.reorder_items) && editDraft.content.reorder_items.length > 0
+                        ? editDraft.content.reorder_items
+                        : Array.isArray(editDraft.content.paragraphs)
+                        ? editDraft.content.paragraphs.map((p: any) => (typeof p === "string" ? p : String(p?.text || "")))
+                        : []
+                      ).join("\n")}
+                      onChange={(e) => {
+                        const ordered = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean);
+                        const paras = ordered.map((text, idx) => ({ label: String(idx + 1), text }));
+                        const order = ordered.map((_, idx) => String(idx + 1));
+                        setEditDraft({
+                          ...editDraft,
+                          content: {
+                            ...editDraft.content,
+                            reorder_items: ordered,
+                            paragraphs: paras,
+                            correct_order: order,
+                          },
+                        });
+                      }}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                    />
+                  </div>
+                )}
+
                 {typeof editDraft.content.inline_cloze_text === "string" && (
                   <div className="space-y-1">
                     <label className="font-bold text-slate-600 dark:text-slate-300 block">Inline Cloze Text</label>
@@ -2343,6 +2643,40 @@ export default function AdminStudioPage() {
                     />
                   </div>
                 )}
+
+                <div className="space-y-1">
+                  <label className="font-bold text-slate-600 dark:text-slate-300 block">Sample Answer</label>
+                  <textarea
+                    rows={3}
+                    value={String(editDraft.content.sample_answer ?? "")}
+                    onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, sample_answer: e.target.value } })}
+                    className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Prompt / Translation (Persian)</label>
+                    <textarea
+                      dir="rtl"
+                      rows={2}
+                      value={String(editDraft.content.prompt_fa ?? "")}
+                      onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, prompt_fa: e.target.value } })}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900 text-right"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="font-bold text-slate-600 dark:text-slate-300 block">Explanation / Tip (Persian)</label>
+                    <textarea
+                      dir="rtl"
+                      rows={2}
+                      value={String(editDraft.content.explanation_fa ?? "")}
+                      onChange={(e) => setEditDraft({ ...editDraft, content: { ...editDraft.content, explanation_fa: e.target.value } })}
+                      className="w-full px-2.5 py-1.5 rounded-lg border bg-white dark:bg-slate-900 text-right"
+                    />
+                  </div>
+                </div>
+
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -2361,7 +2695,8 @@ export default function AdminStudioPage() {
                   </button>
                 </div>
               </div>
-            )}
+              );
+            })()}
             {r.task_code === "celpip_s5" && Array.isArray(r.content?.compare_options) ? (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {r.content.compare_options.map((o: any, i: number) => (

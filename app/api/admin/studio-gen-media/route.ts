@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { composeHybridR2BrochureSvg } from "@/lib/r2BrochureComposer";
 import { composeDiChartSvg, hasDiChartIntent, type DiChartTypeOverride } from "@/lib/diChartComposer";
@@ -238,6 +239,7 @@ export async function POST(req: NextRequest) {
     if (String(row.task_code || "").toLowerCase() === "celpip_s3") {
       await syncCelpipS3ToS4(sb, id);
     }
+    try { revalidatePath("/practice", "layout"); } catch {}
     return NextResponse.json({ ok: true, title: newTitle, content: c });
   }
 
@@ -351,6 +353,7 @@ export async function POST(req: NextRequest) {
     if (t === "celpip_s3") {
       await syncCelpipS3ToS4(sb, id);
     }
+    try { revalidatePath("/practice", "layout"); } catch {}
     return NextResponse.json({ ok: true, content: c });
   } catch (e) {
     console.error("[studio-gen-media] Failed for row", id, e);
