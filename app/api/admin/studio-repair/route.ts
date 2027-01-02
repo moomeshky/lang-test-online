@@ -1138,6 +1138,195 @@ async function repairPteFibBlanks(
   return { repaired: notes.length > 0, notes };
 }
 
+const STATIC_RA_INSTRUCTION_RE =
+  /^(?:look\s+at\s+the\s+(?:text|chart|diagram|image)\s+below|read\s+the\s+(?:text|passage|following)\s+aloud)/i;
+
+async function repairPteReadAloud(
+  title: string,
+  content: Record<string, any>
+): Promise<{ repaired: boolean; notes: string[] }> {
+  if (String(content.source_type || "").toLowerCase() === "official") {
+    return { repaired: false, notes: [] };
+  }
+  const existingPassage = String(content.passage_text || "").trim();
+  const wc = countWords(existingPassage);
+  const isInvalid =
+    !existingPassage ||
+    STATIC_RA_INSTRUCTION_RE.test(existingPassage) ||
+    wc < 15 ||
+    wc > 80;
+
+  if (!isInvalid) {
+    return { repaired: false, notes: [] };
+  }
+
+  const contextHints = [
+    title ? `Title / Topic: ${title}` : "",
+    content.prompt_text ? `Existing prompt_text: ${String(content.prompt_text).slice(0, 600)}` : "",
+    existingPassage ? `Existing passage_text (${wc}w): ${existingPassage.slice(0, 800)}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const llmPrompt = [
+    "You are an official Pearson PTE Core item writer for Read Aloud (ra).",
+    "Write a natural, exam-authentic academic/workplace Read Aloud passage of STRICTLY 45 to 65 words (3–4 well-paced sentences with natural punctuation, suitable for reading aloud in 30–40 seconds).",
+    "Ground the passage faithfully in the topic/notes below. Do NOT include any exam instructions like 'Look at the text below', headings, bullet points, or markdown.",
+    "Also provide concise Persian study helpers if helpful: prompt_fa (1–2 sentence Persian translation/summary) and explanation_fa (1 short pronunciation/phrasing tip in Persian).",
+    "Return ONLY valid JSON matching:",
+    '{"passage_text":"45-65 word clean Read Aloud passage","prompt_fa":"ترجمه روان فارسی متن","explanation_fa":"نکته کوتاه تلفظ و مکث به فارسی"}',
+    "",
+    contextHints,
+  ].join("\n");
+
+  const res = await callRepairLLM(llmPrompt);
+  const newPassage = String(res?.passage_text || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  const newWc = countWords(newPassage);
+  if (!newPassage || STATIC_RA_INSTRUCTION_RE.test(newPassage) || newWc < 15 || newWc > 80) {
+    return { repaired: false, notes: [] };
+  }
+
+  const notes: string[] = [];
+  content.passage_text = newPassage;
+  notes.push(`passage_text (RA ${newWc}w)`);
+
+  if (!String(content.prompt_fa || "").trim() && typeof res?.prompt_fa === "string" && res.prompt_fa.trim()) {
+    content.prompt_fa = res.prompt_fa.trim();
+    notes.push("prompt_fa");
+  }
+  if (
+    !String(content.explanation_fa || "").trim() &&
+    typeof res?.explanation_fa === "string" &&
+    res.explanation_fa.trim()
+  ) {
+    content.explanation_fa = res.explanation_fa.trim();
+    notes.push("explanation_fa");
+  }
+
+  return { repaired: true, notes };
+}
+
+async function repairPteReorderParagraphs(
+  title: string,
+  content: Record<string, any>
+): Promise<{ repaired: boolean; notes: string[] }> {
+  if (String(content.source_type || "").toLowerCase() === "official") {
+    return { repaired: false, notes: [] };
+  }
+
+  const existingReorder = Array.isArray(content.reorder_items)
+    ? content.reorder_items.map((x: any) => String(x || "").trim()).filter(Boolean)
+    : [];
+  const rawParas = Array.isArray(content.paragraphs)
+    ? content.paragraphs
+    : Array.isArray(content.items)
+    ? content.items
+    : Array.isArray(content.sentences)
+    ? content.sentences
+    : [];
+  const nonEmptyParas = rawParas
+    .map((p: any) => (typeof p === "string" ? p.trim() : String(p?.text || p?.content || "").trim()))
+    .filter(Boolean);
+  const existingOrder = Array.isArray(content.correct_order)
+    ? content.correct_order.map((x: any) => String(x || "").trim()).filter(Boolean)
+    : Array.isArray(content.correct_answer)
+    ? content.correct_answer.map((x: any) => String(x || "").trim()).filter(Boolean)
+    : [];
+
+  const alreadyValid =
+    existingReorder.length >= 4 ||
+    (new Set(nonEmptyParas).size >= 4 && existingOrder.length >= 4);
+
+  if (alreadyValid) {
+    return { repaired: false, notes: [] };
+  }
+
+  const contextHints = [
+    title ? `Title / Topic: ${title}` : "",
+    content.prompt_text ? `Existing prompt_text: ${String(content.prompt_text).slice(0, 600)}` : "",
+    content.passage_text ? `Existing passage/snippet: ${String(content.passage_text).slice(0, 900)}` : "",
+    nonEmptyParas.length > 0 ? `Existing partial paragraphs:\n- ${nonEmptyParas.join("\n- ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const llmPrompt = [
+    "You are an official Pearson PTE Core item writer for Re-order Paragraphs (ro).",
+    "Create 4 or 5 distinct, coherent paragraphs in their EXACT logical/chronological target order grounded in the topic/notes below.",
+    "CRITICAL COHESION RULES:",
+    "- Paragraph 1 MUST be a clear, self-contained topic introduction (no unresolved pronouns like 'This' or 'However' at the start).",
+    "- Each subsequent paragraph (2..N) MUST have unmistakable discourse clues linking to the previous paragraph (pronoun reference, definite noun reference, chronological progression, cause-effect, or transition words like 'However', 'As a result', 'In addition', 'Finally').",
+    "- Each paragraph should be 1–2 concise sentences (~18–38 words), authentic academic or workplace English, zero numbering/labels inside the paragraph text.",
+    "- Also include concise Persian helpers: prompt_fa (short Persian topic overview) and explanation_fa (brief Persian explanation of the logical order clues).",
+    "Return ONLY valid JSON matching:",
+    '{"paragraphs_in_correct_order":["Paragraph 1 text...","Paragraph 2 text...","Paragraph 3 text...","Paragraph 4 text..."],"prompt_fa":"توضیح کوتاه فارسی موضوع","explanation_fa":"توضیح کوتاه فارسی منطق ترتیب پاراگراف‌ها"}',
+    "",
+    contextHints,
+  ].join("\n");
+
+  const res = await callRepairLLM(llmPrompt);
+  const rawOrdered = Array.isArray(res?.paragraphs_in_correct_order)
+    ? res.paragraphs_in_correct_order
+    : Array.isArray(res?.reorder_items)
+    ? res.reorder_items
+    : [];
+  const seen = new Set<string>();
+  const cleanOrdered: string[] = [];
+  for (const item of rawOrdered) {
+    const cleaned = String(item || "")
+      .replace(/^\s*(?:\d+[.)]\s*|[A-E][.)]\s*)/i, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const key = cleaned.toLowerCase();
+    if (cleaned.length >= 20 && !seen.has(key)) {
+      seen.add(key);
+      cleanOrdered.push(cleaned);
+    }
+  }
+
+  if (cleanOrdered.length < 4) {
+    return { repaired: false, notes: [] };
+  }
+
+  const finalOrdered = cleanOrdered.slice(0, 5);
+  // Deterministic non-trivial permutation for displayed source labels ("1".."N")
+  const n = finalOrdered.length;
+  const perm =
+    n === 4 ? [2, 0, 3, 1] : [2, 4, 0, 3, 1];
+  const paragraphs = perm.map((origIdx, dispIdx) => ({
+    label: String(dispIdx + 1),
+    text: finalOrdered[origIdx],
+  }));
+  // Map each original correct position (0..n-1) to its assigned display label ("1".."N")
+  const correctOrder = finalOrdered.map((_, origIdx) => {
+    const dispIdx = perm.indexOf(origIdx);
+    return String(dispIdx + 1);
+  });
+
+  const notes: string[] = [];
+  content.reorder_items = finalOrdered;
+  content.paragraphs = paragraphs;
+  content.correct_order = correctOrder;
+  notes.push(`RO paragraphs (${finalOrdered.length}) + correct_order + reorder_items`);
+
+  if (!String(content.prompt_fa || "").trim() && typeof res?.prompt_fa === "string" && res.prompt_fa.trim()) {
+    content.prompt_fa = res.prompt_fa.trim();
+    notes.push("prompt_fa");
+  }
+  if (
+    !String(content.explanation_fa || "").trim() &&
+    typeof res?.explanation_fa === "string" &&
+    res.explanation_fa.trim()
+  ) {
+    content.explanation_fa = res.explanation_fa.trim();
+    notes.push("explanation_fa");
+  }
+
+  return { repaired: true, notes };
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.ok) return NextResponse.json({ success: false, error: auth.error }, { status: auth.status });
@@ -1231,6 +1420,18 @@ export async function POST(req: NextRequest) {
     const fibRes = await repairPteFibBlanks(taskCode, title, content);
     if (fibRes.repaired) {
       repairedFields.push(...fibRes.notes);
+    }
+  }
+  if (examKey === "pte" && taskCode === "ra") {
+    const raRes = await repairPteReadAloud(title, content);
+    if (raRes.repaired) {
+      repairedFields.push(...raRes.notes);
+    }
+  }
+  if (examKey === "pte" && taskCode === "ro") {
+    const roRes = await repairPteReorderParagraphs(title, content);
+    if (roRes.repaired) {
+      repairedFields.push(...roRes.notes);
     }
   }
   // Verbatim passage_text -> audio_script copy for PTE Core listening tasks (sst, mcm_l, mcs_l, smw)

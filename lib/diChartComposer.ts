@@ -65,44 +65,44 @@ type SingleSeriesColorMode = "cohesive_multi" | "peak_highlight" | "single_hue";
 
 const ACADEMIC_PALETTES: AcademicPalette[] = [
   {
-    name: "Classic Steel Blue",
+    name: "Classic Steel & Terracotta",
     headerBg: "#1e3a5f",
-    singleFill: "#2b5b84",
-    mutedFill: "#94a3b8",
+    singleFill: "#2563eb",
+    mutedFill: "#cbd5e1",
     accentSoft: "#e0edf7",
-    series: ["#2b5b84", "#4a89c8", "#5c7a99", "#3b6e8c", "#7c9ab5", "#1e3a5f"],
+    series: ["#2b5b84", "#d97757", "#3b8ea5", "#e0a458", "#6b7280", "#4f6d7a"],
   },
   {
     name: "Deep Teal & Coral",
     headerBg: "#134e4a",
     singleFill: "#0f766e",
-    mutedFill: "#94a3b8",
+    mutedFill: "#cbd5e1",
     accentSoft: "#e6f4f1",
-    series: ["#0f766e", "#d97757", "#2d9d92", "#64748b", "#c98b63", "#115e59"],
+    series: ["#0f766e", "#e07a5f", "#3d5a80", "#e9c46a", "#6d597a", "#2a9d8f"],
   },
   {
     name: "Indigo & Warm Amber",
     headerBg: "#312e81",
     singleFill: "#4338ca",
-    mutedFill: "#9ca3af",
+    mutedFill: "#cbd5e1",
     accentSoft: "#eef2ff",
-    series: ["#4338ca", "#d97706", "#6366f1", "#64748b", "#b45309", "#3730a3"],
+    series: ["#4338ca", "#d97706", "#0d9488", "#c2410c", "#64748b", "#6366f1"],
   },
   {
-    name: "Forest Sage & Charcoal",
+    name: "Forest Sage & Slate",
     headerBg: "#14532d",
     singleFill: "#2f6f4e",
-    mutedFill: "#94a3b8",
+    mutedFill: "#cbd5e1",
     accentSoft: "#ecfdf5",
-    series: ["#2f6f4e", "#5b9a72", "#475569", "#76a88a", "#3f6256", "#64748b"],
+    series: ["#2f6f4e", "#3b6e8c", "#c98b32", "#b85c5c", "#5c6b73", "#5b9a72"],
   },
   {
-    name: "Warm Terracotta & Navy",
+    name: "Warm Ochre & Navy",
     headerBg: "#1e293b",
     singleFill: "#b45309",
-    mutedFill: "#94a3b8",
+    mutedFill: "#cbd5e1",
     accentSoft: "#fef3c7",
-    series: ["#b45309", "#1e3a8a", "#c97b36", "#475569", "#3b5998", "#8c4a1c"],
+    series: ["#b45309", "#1e3a8a", "#2a7b6f", "#9f4a54", "#64748b", "#d97706"],
   },
 ];
 
@@ -298,11 +298,13 @@ function normalizeChartSpec(
   } else if (
     rawTypeFromModel &&
     rawTypeFromModel !== "bar_vertical" &&
+    rawTypeFromModel !== "bar_horizontal" &&
     rawTypeStr !== "bar"
   ) {
     chartType = rawTypeFromModel;
   } else {
-    // Unspecified categorical chart: defer weighted Pearson distribution until series are parsed
+    // Unspecified categorical chart (whether Gemini said bar / bar_vertical / bar_horizontal):
+    // defer to deterministic weighted Pearson distribution (~50% vertical, ~30% horizontal, ~20% dot/pie)
     chartType = "bar_vertical";
     deferredWeightedCategorical = true;
   }
@@ -399,16 +401,14 @@ function normalizeChartSpec(
     chartType = pickWeightedCategoricalChartType(options.seed, isProportional);
   }
 
-  // Auto-upgrade vertical bar to horizontal bar when category labels are long (unless explicitly overridden)
+  // Only force bar_horizontal on EXTREME label lengths (> 22 chars) or 10+ categories
   if (
     chartType === "bar_vertical" &&
     (!options.override || options.override === "auto") &&
     !options.explicitCue
   ) {
     const maxLen = Math.max(...finalCategories.map((c) => c.length));
-    const avgLen =
-      finalCategories.reduce((sum, c) => sum + c.length, 0) / Math.max(1, finalCategories.length);
-    if (maxLen >= 16 || avgLen >= 13 || finalCategories.length >= 8) {
+    if (maxLen > 22 || finalCategories.length >= 10) {
       chartType = "bar_horizontal";
     }
   }
@@ -615,9 +615,20 @@ function renderVerticalBarSvg(
       );
     });
 
-    bars.push(
-      `<text x="${groupCenterX.toFixed(1)}" y="${plotBottom + 28}" fill="#0f172a" font-size="${catFontSize}" font-weight="600" text-anchor="middle">${escXml(truncate(cat, categories.length >= 7 ? 13 : 18))}</text>`
-    );
+    const cleanCat = truncate(cat, categories.length >= 7 ? 16 : 22);
+    const spaceIdx = cleanCat.length > 13 ? cleanCat.lastIndexOf(" ", 14) : -1;
+    if (spaceIdx > 2 && spaceIdx < cleanCat.length - 2) {
+      const line1 = cleanCat.slice(0, spaceIdx);
+      const line2 = cleanCat.slice(spaceIdx + 1);
+      bars.push(
+        `<text x="${groupCenterX.toFixed(1)}" y="${plotBottom + 24}" fill="#0f172a" font-size="${catFontSize}" font-weight="600" text-anchor="middle">${escXml(line1)}</text>`,
+        `<text x="${groupCenterX.toFixed(1)}" y="${plotBottom + 42}" fill="#0f172a" font-size="${catFontSize}" font-weight="600" text-anchor="middle">${escXml(line2)}</text>`
+      );
+    } else {
+      bars.push(
+        `<text x="${groupCenterX.toFixed(1)}" y="${plotBottom + 28}" fill="#0f172a" font-size="${catFontSize}" font-weight="600" text-anchor="middle">${escXml(cleanCat)}</text>`
+      );
+    }
   });
 
   const yAxisLabel = spec.y_label
