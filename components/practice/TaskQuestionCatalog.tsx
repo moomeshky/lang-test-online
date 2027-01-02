@@ -49,7 +49,6 @@ import {
 } from "@/lib/submissionsRepo";
 import { useQuestionAttemptHistory } from "@/hooks/useQuestionAttemptHistory";
 import TaskQuestionCard from "./TaskQuestionCard";
-import PteInlineTaskSwitcher from "./PteInlineTaskSwitcher";
 
 export interface TaskQuestionCatalogProps {
   exam: string;
@@ -463,7 +462,10 @@ export default function TaskQuestionCatalog({
       const n = Number(s);
       return Number.isFinite(n) && n > 0 ? n : null;
     };
-    const isOfficialItem = (q: ExamQuestion, num: number | null): boolean => {
+    const isTier1 = (q: ExamQuestion, num: number | null): boolean => {
+      if (isPte) {
+        return Boolean(q.is_prediction);
+      }
       const src = String(
         q.content?.source_type ?? q.metadata?.source_type ?? q.source_type ?? ""
       )
@@ -474,20 +476,20 @@ export default function TaskQuestionCatalog({
     };
 
     const filtered = questions.filter((q) => (!q.status ? true : q.status === "published"));
-    // Deterministic ordering across all 3 exams (CELPIP, PTE Core, TCF Canada):
-    // 1. Official items first (preserving canonical 1-28 slot order, numeric ASC)
-    // 2. Numbered non-official items (e.g. 29, 30) next in numeric ASC (never pushed behind unnumbered rows)
-    // 3. Unnumbered / #CR-xxxx items last in deterministic id ASC order (never updated_at)
+    // Deterministic ordering tailored to each exam's real data model:
+    // - CELPIP General: official (source_type === "official" or <= 28) first -> numbered non-official ASC -> unnumbered by id ASC
+    // - PTE Core: Core P (is_prediction === true) first -> non-Core-P next (each sorted by numeric question_number ASC, then id ASC)
+    // - TCF Canada: source_type === "official" first -> numeric question_number ASC -> id ASC
     const canonicalIdx = new Map<string, number>();
     filtered.forEach((q, i) => canonicalIdx.set(q.id, i));
 
     return [...filtered].sort((a, b) => {
       const an = parseNum(a.question_number);
       const bn = parseNum(b.question_number);
-      const aOff = isOfficialItem(a, an);
-      const bOff = isOfficialItem(b, bn);
+      const aT1 = isTier1(a, an);
+      const bT1 = isTier1(b, bn);
 
-      if (aOff !== bOff) return aOff ? -1 : 1;
+      if (aT1 !== bT1) return aT1 ? -1 : 1;
 
       if (an !== null && bn !== null) {
         if (an !== bn) return an - bn;
@@ -496,12 +498,12 @@ export default function TaskQuestionCatalog({
       if (an !== null && bn === null) return -1;
       if (an === null && bn !== null) return 1;
 
-      if (aOff && bOff) {
+      if (!isPte && aT1 && bT1) {
         return (canonicalIdx.get(a.id) ?? 0) - (canonicalIdx.get(b.id) ?? 0);
       }
       return String(a.id || "").localeCompare(String(b.id || ""));
     });
-  }, [questions, isCelpip]);
+  }, [questions, isCelpip, isPte]);
 
   const unlockedQuestionIds = useMemo(
     () => getUnlockedQuestionIdsForTask(publishedQuestions, effectiveExamTier),
@@ -1073,52 +1075,6 @@ export default function TaskQuestionCatalog({
             )}
           </div>
         </div>
-
-        {/* مرکز: نوار جابه‌جایی سریع بین تسک‌های همین مهارت (CELPIP) */}
-        {celpipSkillMeta && (
-          <nav
-            dir="rtl"
-            aria-label="تغییر تسک"
-            className="flex flex-wrap items-center gap-2 max-w-full shrink-0"
-          >
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap shrink-0">
-              تغییر تسک:
-            </span>
-            <div
-              dir="ltr"
-              className="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-xl bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/70 shadow-2xs"
-            >
-              {celpipSkillMeta.tasks.map((t) => {
-                const isActive = activeCelpipTaskNum === t.num;
-                const href = `/practice/celpip/${normalizedSkillKey}/${t.num}${preservedModeQuery}`;
-                return (
-                  <Link
-                    key={t.label}
-                    href={href}
-                    title={`${t.label} — ${t.name}`}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-en font-extrabold transition whitespace-nowrap shrink-0 ${
-                      isActive
-                        ? "bg-slate-900 text-white shadow-xs dark:bg-white dark:text-slate-950"
-                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/70"
-                    }`}
-                  >
-                    {t.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </nav>
-        )}
-
-        {/* مرکز: نوار جابه‌جایی سریع بین تسک‌های همین مهارت (PTE Core) */}
-        {isPte && !celpipSkillMeta && (
-          <PteInlineTaskSwitcher
-            skill={skill}
-            activeTaskId={taskId}
-            modeParam={preservedModeQuery ? preservedModeQuery.replace(/^\?mode=/, "") : undefined}
-          />
-        )}
 
         {/* سمت چپ (RTL): تنها دکمه اصلی صفحه (قرمز برای CELPIP، نیلی برای PTE Core) */}
         {filteredQuestions.length > 0 && (

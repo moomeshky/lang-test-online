@@ -213,6 +213,10 @@ function PteCoreSpeakingContent() {
 
   useEffect(() => {
     let alive = true;
+    const liveSp = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    if (!liveSp?.has("q") && !liveSp?.has("qid")) {
+      setView("catalog");
+    }
     setIsLoading(true);
     loadQuestionsByTask("pte", "speaking", taskCode).then((items) => {
       if (alive) {
@@ -858,6 +862,7 @@ function PteCoreSpeakingContent() {
         <QuestionNavigatorBar
           currentIndex={currentIndex}
           totalCount={navQuestions.length}
+          questions={navQuestions}
           onSelectIndex={handleSelectIndex}
           onBackToList={handleBackToList}
           backToListHref={`/practice/pte-core/speaking/${taskCode}?mode=${

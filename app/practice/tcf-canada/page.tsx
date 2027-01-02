@@ -25,6 +25,7 @@ import {
   Megaphone,
 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
+import ExamDashboardStrip from "@/components/common/ExamDashboardStrip";
 import StudyPaceWidget from "@/src/components/dashboard/StudyPaceWidget";
 import { getQuestionCountForTask } from "@/lib/questionsRepo";
 
@@ -473,6 +474,8 @@ function TcfCanadaHubContent() {
           <span>شبیه‌ساز رسمی TCF</span>
         </Link>
       </header>
+
+      <ExamDashboardStrip examKey="tcf" />
 
       {/* Centered Vertical Bento Task Grid — Unified Glass × Obsidian (Cobalt Blue Accent) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

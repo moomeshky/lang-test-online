@@ -36,6 +36,7 @@ import {
   normTaskCode,
 } from "@/lib/questionsRepo";
 import { usePlatform } from "@/components/PlatformContext";
+import ExamDashboardStrip from "@/components/common/ExamDashboardStrip";
 
 type PteTileTone =
   | "indigo"
@@ -636,6 +637,8 @@ function PteCoreDashboardContent() {
           <span>آزمون کامل ماک PTE</span>
         </Link>
       </header>
+
+      <ExamDashboardStrip examKey="pte" />
 
       {/* Centered Vertical Bento Task Grid — Unified Glass × Obsidian (Royal Indigo Accent) */}
       <div

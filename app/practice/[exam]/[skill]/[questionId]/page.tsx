@@ -121,6 +121,10 @@ function WorkspaceInner() {
     (async () => {
       const resolvedCanonical = canonicalTaskCode(id, normExam, skill);
       const isTaskSlug = Boolean(findTask(resolvedCanonical));
+      const liveSp = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+      if (isTaskSlug && !liveSp?.has("q") && !liveSp?.has("qid")) {
+        setView("catalog");
+      }
       const qidWanted = initialQidParamRef.current;
       const qIdxWanted = initialQParamRef.current;
 
@@ -344,6 +348,7 @@ function WorkspaceInner() {
         <QuestionNavigatorBar
           currentIndex={currentIndex}
           totalCount={navQuestions.length}
+          questions={navQuestions}
           onSelectIndex={handleSelectIndex}
           onBackToList={handleBackToCatalog}
           backToListHref={

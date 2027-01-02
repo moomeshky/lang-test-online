@@ -14,6 +14,7 @@ import {
     Target,
 } from "lucide-react";
 import { usePlatform } from "@/components/PlatformContext";
+import ExamDashboardStrip from "@/components/common/ExamDashboardStrip";
 import StudyPaceWidget from "@/components/dashboard/StudyPaceWidget";
 import {
     getQuestionCountForTask,
@@ -305,6 +306,8 @@ function CelpipDashboardContent() {
                     <span>آزمون کامل ماک (۲۸)</span>
                 </Link>
             </header>
+
+            <ExamDashboardStrip examKey="celpip" />
 
             {/* Centered Vertical Bento Task Grid — Style 12 Obsidian Bento × Style 8 Frosted Glass */}
             <div className={`grid gap-4 ${currentSection.gridCols}`}>

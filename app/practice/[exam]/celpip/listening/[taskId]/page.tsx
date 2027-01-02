@@ -238,6 +238,9 @@ function CelpipListeningContent() {
 
     useEffect(() => {
         let alive = true;
+        if (initialQParam === null && !targetQuestionId) {
+            setView("catalog");
+        }
         setIsLoading(true);
         loadQuestionsByTask("celpip", "listening", resolvedRoute.canonicalTaskCode, { force: true }).then((items) => {
             if (alive) {
@@ -248,6 +251,8 @@ function CelpipListeningContent() {
                     if (targetQuestionId) {
                         const found = items.findIndex((it) => it.id === targetQuestionId);
                         if (found >= 0) startIdx = found;
+                        setView("runner");
+                    } else if (initialQParam !== null) {
                         setView("runner");
                     }
                     setCurrentIndex(startIdx);
@@ -599,6 +604,7 @@ function CelpipListeningContent() {
                 <QuestionNavigatorBar
                     currentIndex={currentIndex}
                     totalCount={questions.length}
+                    questions={questions}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`}
@@ -1335,6 +1341,7 @@ function CelpipListeningContent() {
                 <QuestionNavigatorBar
                     currentIndex={currentIndex}
                     totalCount={questions.length}
+                    questions={questions}
                     onSelectIndex={handleSelectIndex}
                     onBackToList={handleBackToList}
                     backToListHref={`/practice/celpip/listening/${taskNum}?mode=${modeParamValue}`}
