@@ -554,6 +554,76 @@ export default function AdminStudioPage() {
   };
 
   const [genBusyId, setGenBusyId] = useState<string | null>(null);
+  const [dedupeBusyId, setDedupeBusyId] = useState<string | null>(null);
+  const [dedupeBatchBusy, setDedupeBatchBusy] = useState<boolean>(false);
+  const [dedupeMap, setDedupeMap] = useState<
+    Record<
+      string,
+      {
+        verdict: "EXACT_SAME" | "SIMILAR_TOPIC" | "UNIQUE";
+        confidence: number;
+        match_id: string | null;
+        match_title: string | null;
+        match_status: string | null;
+        match_is_official: boolean;
+        match_is_prediction: boolean;
+        reason_fa: string;
+        local_score: number;
+      }
+    >
+  >({});
+
+  const handleSemanticDedupe = async (id: string) => {
+    setDedupeBusyId(id);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-dedupe", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ id }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) throw new Error(data?.error || "خطا در بررسی تکراری معنایی");
+      const item = data.result || data.results?.[0];
+      if (item) {
+        setDedupeMap((prev) => ({ ...prev, [id]: item }));
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Semantic dedupe failed");
+    } finally {
+      setDedupeBusyId(null);
+    }
+  };
+
+  const handleSemanticDedupeBatch = async (targetIds: string[]) => {
+    const cleanIds = targetIds.slice(0, 25);
+    if (cleanIds.length === 0) return;
+    setDedupeBatchBusy(true);
+    setError("");
+    try {
+      const res = await fetch("/api/admin/studio-dedupe", {
+        method: "POST",
+        headers: await authHeaders(),
+        body: JSON.stringify({ ids: cleanIds }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.ok) throw new Error(data?.error || "خطا در اسکن تکراری معنایی");
+      const list = Array.isArray(data.results) ? data.results : [];
+      if (list.length > 0) {
+        setDedupeMap((prev) => {
+          const next = { ...prev };
+          for (const item of list) {
+            if (item?.id) next[item.id] = item;
+          }
+          return next;
+        });
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Batch semantic dedupe failed");
+    } finally {
+      setDedupeBatchBusy(false);
+    }
+  };
   const [audioGenBusyId, setAudioGenBusyId] = useState<string | null>(null);
   const [audioModalRow, setAudioModalRow] = useState<StudioRow | null>(null);
   const [audioModalVoice, setAudioModalVoice] = useState<string>("en-CA-ClaraNeural");
@@ -1663,8 +1733,29 @@ export default function AdminStudioPage() {
       <div className="space-y-4">
         <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
-              صف قرنطینه و بررسی ({filteredRows.length} از {rows.length})
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100">
+                صف قرنطینه و بررسی ({filteredRows.length} از {rows.length})
+              </div>
+              {(() => {
+                const scanTargets = paginatedRows
+                  .filter((row) => row.status !== "published")
+                  .map((row) => row.id);
+                if (scanTargets.length === 0) return null;
+                return (
+                  <button
+                    type="button"
+                    disabled={dedupeBatchBusy}
+                    onClick={() => handleSemanticDedupeBatch(scanTargets)}
+                    className="px-3 py-1 rounded-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold cursor-pointer shadow-2xs"
+                    title="بررسی تکراری معنایی برای همه پیش‌نویس‌های همین صفحه با هوش مصنوعی"
+                  >
+                    {dedupeBatchBusy
+                      ? `در حال اسکن (${scanTargets.length})...`
+                      : `بررسی تکراری معنایی صفحه (${scanTargets.length})`}
+                  </button>
+                );
+              })()}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1957,6 +2048,17 @@ export default function AdminStudioPage() {
                     </button>
                   );
                 })()}
+                  {r.status !== "published" && (
+                    <button
+                      type="button"
+                      disabled={dedupeBusyId === r.id || dedupeBatchBusy}
+                      onClick={() => handleSemanticDedupe(r.id)}
+                      className="px-2.5 py-1.5 rounded-full bg-cyan-700 hover:bg-cyan-600 disabled:opacity-50 text-white text-xs font-bold cursor-pointer"
+                      title="بررسی شباهت معنایی این پیش‌نویس با بانک سوالات همین تسک"
+                    >
+                      {dedupeBusyId === r.id ? "در حال بررسی..." : "بررسی تکراری معنایی"}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleDelete(r.id)}
@@ -1966,6 +2068,75 @@ export default function AdminStudioPage() {
                   </button>
                 </div>
             </div>
+            {dedupeMap[r.id] && (() => {
+              const dm = dedupeMap[r.id];
+              const isExact = dm.verdict === "EXACT_SAME";
+              const isSimilar = dm.verdict === "SIMILAR_TOPIC";
+              const isCurrentOfficial =
+                String(r.content?.source_type || "").toLowerCase() === "official";
+              return (
+                <div
+                  dir="rtl"
+                  className={`rounded-xl border px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2 ${
+                    isExact
+                      ? "border-rose-300 bg-rose-50/90 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200"
+                      : isSimilar
+                      ? "border-amber-300 bg-amber-50/90 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                      : "border-emerald-300 bg-emerald-50/90 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                  }`}
+                >
+                  <div className="space-y-0.5 min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2 font-extrabold">
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-black text-white ${
+                          isExact
+                            ? "bg-rose-600"
+                            : isSimilar
+                            ? "bg-amber-600"
+                            : "bg-emerald-600"
+                        }`}
+                      >
+                        {isExact
+                          ? "تکراری احتمالی"
+                          : isSimilar
+                          ? "موضوع مشابه"
+                          : "یکتا"}
+                      </span>
+                      {dm.match_title && (
+                        <span dir="ltr" className="font-en font-bold truncate max-w-md">
+                          {dm.match_title}
+                        </span>
+                      )}
+                      {dm.match_id && (
+                        <span dir="ltr" className="font-mono text-[10px] opacity-80">
+                          #{dm.match_id}
+                        </span>
+                      )}
+                      {dm.match_is_official && (
+                        <span className="px-1.5 py-0.5 rounded bg-slate-900 text-white dark:bg-white dark:text-slate-950 text-[10px] font-bold">
+                          نسخه Official (محافظت‌شده)
+                        </span>
+                      )}
+                      {dm.match_status === "published" && !dm.match_is_official && (
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-700/15 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold">
+                          منتشرشده
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] opacity-90">{dm.reason_fa}</p>
+                  </div>
+                  {isExact && r.status !== "published" && !isCurrentOfficial && (
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(r.id)}
+                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer shrink-0 shadow-2xs"
+                    >
+                      حذف این پیش‌نویس
+                    </button>
+                  )}
+                </div>
+              );
+            })()}
             {visionResults[r.id] && (
               <div
                 dir="ltr"
